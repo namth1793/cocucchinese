@@ -1,0 +1,6 @@
+# Chính sách báo lỗi bảo mật của HSK 360 (RFC 9116).
+# Gửi mô tả lỗi qua biểu mẫu liên hệ; vui lòng không công khai trước khi chúng tôi khắc phục.
+Contact: https://hsk360.com.vn/#dang-ky
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: vi, en
+Canonical: https://hsk360.com.vn/.well-known/security.txt

@@ -20,11 +20,14 @@ app.set('trust proxy', 1);
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({ origin: process.env.FRONTEND_URL || '*' }));
+// Báo cáo vi phạm CSP gửi với Content-Type riêng, phải đặt trước express.json chung.
+app.use('/api/csp-report', require('./routes/cspReport'));
 app.use(express.json({ limit: '5mb' }));
 app.use(morgan('dev'));
 
-app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600 }));
-app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }));
+// Trả header RateLimit chuẩn (draft-7) để client/scanner thấy API có giới hạn tần suất.
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 // Chế độ lưu trữ cục bộ (dev/demo): phục vụ ảnh minh hoạ qua route riêng, yêu
 // cầu đăng nhập. Khi chạy chế độ R2 (production), ảnh được phục vụ trực tiếp
