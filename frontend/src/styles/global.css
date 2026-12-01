@@ -1677,6 +1677,17 @@ td.sort-cell button + button { margin-left: 4px; }
 .html-viewer-nav button:disabled { opacity: .35; }
 .html-viewer-frame { flex: 1; width: 100%; border: none; }
 @media (max-width: 520px) { .html-viewer-back span { display: none; } }
+.classroom-update { white-space: nowrap; }
+.classroom-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(31, 20, 16, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.classroom-panel { width: min(680px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.classroom-panel > * { flex-shrink: 0; }
+.classroom-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.classroom-panel-head h2 { margin: 0; font-size: 18px; }
+.classroom-panel-head .btn-secondary { padding: 7px; display: inline-flex; }
+.classroom-panel-note { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.classroom-row-title { padding: 0 6px; font-size: 14.5px; overflow-wrap: anywhere; }
+.classroom-msg { margin: 0; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; background: var(--bg-alt); color: var(--jade-dark); }
+.classroom-msg.is-error { background: var(--wrong-soft); color: var(--wrong); }
 
 /* Font chữ & hiển thị */
 .typo-layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }

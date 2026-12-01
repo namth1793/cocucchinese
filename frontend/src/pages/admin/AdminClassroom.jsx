@@ -1,23 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Upload } from 'lucide-react';
 import api from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import ClassroomVersions from '../../components/ClassroomVersions';
 import { API_BASE } from '../HtmlLesson';
 
 /**
- * Điểm danh học sinh: ứng dụng quản lý lớp (file HTML riêng, xem backend/classroom) mở toàn màn
- * hình. Không dùng sandbox: file do mình cung cấp và cần localStorage, Firebase, in, tải Excel.
+ * Điểm danh học sinh: ứng dụng quản lý lớp (file HTML riêng, admin thay được) mở toàn màn
+ * hình. Không dùng sandbox: file do admin cung cấp và cần localStorage, Firebase, in, tải Excel.
  */
 export default function AdminClassroom() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const [panelOpen, setPanelOpen] = useState(false);
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  // Thêm mốc thời gian để iframe luôn tải lại đúng bản đang dùng.
+  const loadApp = useCallback(() => {
+    setError('');
     api.get('/classroom/token')
-      .then((res) => setSrc(`${API_BASE}/classroom/view?token=${encodeURIComponent(res.data.token)}`))
+      .then((res) => setSrc(`${API_BASE}/classroom/view?token=${encodeURIComponent(res.data.token)}&t=${Date.now()}`))
       .catch(() => setError('Không tải được trang điểm danh, vui lòng thử lại.'));
   }, []);
+  const closePanel = useCallback(() => setPanelOpen(false), []);
+
+  useEffect(() => { loadApp(); }, [loadApp]);
 
   return (
     <div className="html-viewer">
@@ -26,10 +35,16 @@ export default function AdminClassroom() {
           <ArrowLeft size={16} /> <span>Về trang quản trị</span>
         </button>
         <div className="html-viewer-title">Điểm danh học sinh</div>
+        {user?.role === 'admin' && (
+          <button type="button" className="html-viewer-back classroom-update" onClick={() => setPanelOpen(true)}>
+            <Upload size={16} /> Cập nhật HTML
+          </button>
+        )}
       </div>
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải...</p>}
-      {src && <iframe title="Điểm danh học sinh" src={src} allow="autoplay; fullscreen" className="html-viewer-frame" />}
+      {src && !error && <iframe key={src} title="Điểm danh học sinh" src={src} allow="autoplay; fullscreen" className="html-viewer-frame" />}
+      {panelOpen && <ClassroomVersions onClose={closePanel} onChanged={loadApp} />}
     </div>
   );
 }

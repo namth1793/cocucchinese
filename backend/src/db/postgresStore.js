@@ -26,7 +26,7 @@ const COLLECTIONS = [
   'images', 'slides', 'slideProgress', 'songs', 'videos', 'examPapers',
   'progress', 'flashcardStatus', 'activityLogs', 'instructors',
   'enrollments', 'orders', 'migrations',
-  'htmlPages', 'lessonDocuments', 'settings', 'consultations', 'libraryBooks', 'courseTests', 'testCodes'
+  'htmlPages', 'lessonDocuments', 'settings', 'consultations', 'libraryBooks', 'courseTests', 'testCodes', 'classroomFiles'
 ];
 const COLLECTION_SET = new Set(COLLECTIONS);
 
