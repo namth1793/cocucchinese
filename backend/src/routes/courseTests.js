@@ -9,6 +9,7 @@ const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const { streamHtml } = require('../utils/resultCapture');
 const { testKind, cleanKind } = require('../utils/testKinds');
 
 /**
@@ -239,8 +240,9 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  const sent = await storage.sendHtmlPage(res, test.id, test.fileKey);
-  if (!sent) res.status(404).send('File không tồn tại.');
+  const file = await storage.openHtmlPage(test.id, test.fileKey);
+  if (!file) return res.status(404).send('File không tồn tại.');
+  return streamHtml(res, file);
 }));
 
 module.exports = router;

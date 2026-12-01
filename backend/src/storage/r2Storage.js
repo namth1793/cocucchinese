@@ -110,6 +110,16 @@ async function sendHtmlPage(res, pageId, key) {
   return true;
 }
 
+/** Luồng đọc file HTML - dùng khi cần nối thêm nội dung lúc phục vụ. */
+async function openHtmlPage(pageId, key) {
+  try {
+    return (await client.send(new GetObjectCommand({ Bucket: SLIDES_BUCKET, Key: `html/${pageId}/${key}` }))).Body;
+  } catch (e) {
+    if (e.name === 'NoSuchKey') return null;
+    throw e;
+  }
+}
+
 async function deleteHtmlPage(pageId, key) {
   if (key) {
     await client.send(new DeleteObjectsCommand({ Bucket: SLIDES_BUCKET, Delete: { Objects: [{ Key: `html/${pageId}/${key}` }] } }));
@@ -196,4 +206,4 @@ async function deleteSlideDeck(slideId) {
 // Bucket media đã công khai qua CDN nên ảnh bìa dùng chung cách lưu với ảnh minh hoạ.
 const saveCover = saveMedia;
 
-module.exports = { mode: 'r2', saveMedia, saveCover, saveExamFile, saveFile, saveHtmlPage, sendHtmlPage, deleteHtmlPage, saveSlidePage, sendSlidePage, saveSlideSource, sendSlideSource, deleteSlideDeck };
+module.exports = { mode: 'r2', saveMedia, saveCover, saveExamFile, saveFile, saveHtmlPage, sendHtmlPage, openHtmlPage, deleteHtmlPage, saveSlidePage, sendSlidePage, saveSlideSource, sendSlideSource, deleteSlideDeck };

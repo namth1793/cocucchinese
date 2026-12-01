@@ -159,6 +159,7 @@ export default function PublicLayout() {
           <span className="site-topbar-right">
             <Link to="/">Trang chủ</Link>
             <Link to="/courses">Khoá học</Link>
+            {user && !isStaff && <Link to="/results">Kết quả bài thi</Link>}
             {user
               ? <Link to={isStaff ? '/admin' : '/'}>{isStaff ? 'Quản trị' : 'Vào học'}</Link>
               : <Link to="/login">Đăng nhập</Link>}
@@ -244,6 +245,7 @@ export default function PublicLayout() {
                 ))}
               </li>
             ))}
+            {user && !isStaff && <li><Link to="/results">Kết quả bài thi</Link></li>}
             <li>
               {user
                 ? <Link to={isStaff ? '/admin' : '/'}>{isStaff ? 'Quản trị' : 'Vào học'}</Link>

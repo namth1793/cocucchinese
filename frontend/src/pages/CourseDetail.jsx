@@ -274,6 +274,7 @@ export default function CourseDetail() {
                 })}
               </ol>
               {!tabTests.length && <p className="empty-state" style={{ textAlign: 'left' }}>Khoá này chưa có {activeTab.label.toLowerCase()}.</p>}
+              {user && !isStaff && tabTests.length > 0 && <p className="pub-field-note"><Link to="/results">Xem lịch sử kết quả bài thi</Link></p>}
               {testsOpen && !isStaff && (
                 <p className="pub-field-note">
                   Đã mở bằng mã code trên trình duyệt này.{' '}

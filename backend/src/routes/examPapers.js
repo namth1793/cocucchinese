@@ -7,6 +7,7 @@ const { requireAuth, optionalAuth, requireRole, JWT_SECRET } = require('../middl
 const access = require('../utils/access');
 const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
+const { streamHtml, proxyHtml } = require('../utils/resultCapture');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = crudRoute({ collection: 'examPapers', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId', 'group'] });
@@ -59,13 +60,14 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   if (!item || !item.url) return res.status(404).send('Không tìm thấy đề thi.');
   if (!(await access.canAccessItem(user, item))) return res.status(403).send('Bạn chưa được cấp quyền truy cập khoá học này.');
   const file = localFile(item.url);
-  if (!file) return res.redirect(item.url);
-  if (!fs.existsSync(file)) return res.status(404).send('File đề thi không tồn tại trên máy chủ.');
+  if (file && !fs.existsSync(file)) return res.status(404).send('File đề thi không tồn tại trên máy chủ.');
   const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  res.set('Cache-Control', 'no-store');
-  res.type('html').sendFile(file);
+  if (file) return streamHtml(res, fs.createReadStream(file));
+  // Đề trên R2: đi qua server để gắn bộ ghi kết quả; không được thì mở thẳng địa chỉ gốc.
+  if (await proxyHtml(res, item.url)) return undefined;
+  return res.redirect(item.url);
 }));
 
 module.exports = router;

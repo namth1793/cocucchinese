@@ -54,6 +54,7 @@ import AdminLibrary from './pages/admin/AdminLibrary';
 import AdminTests from './pages/admin/AdminTests';
 import AdminClassroom from './pages/admin/AdminClassroom';
 import TestViewer from './pages/TestViewer';
+import TestResults, { TestResultView } from './pages/TestResults';
 import HtmlLessonViewer, { HtmlLessonList } from './pages/HtmlLesson';
 import LessonDocuments from './pages/LessonDocuments';
 import ChangePassword from './pages/ChangePassword';
@@ -136,8 +137,10 @@ export default function App() {
 
       <Route element={<RequireAuth />}>
         <Route path="/exam/:paperId" element={<ExamViewer />} />
+        <Route path="/results/:resultId" element={<TestResultView />} />
         <Route element={<Layout />}>
           <Route path="/review" element={<Review />} />
+          <Route path="/results" element={<TestResults />} />
           <Route path="/instructors" element={<Instructors />} />
           <Route path="/account/password" element={<ChangePassword />} />
           <Route element={<LevelGate />}>

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, RotateCw } from 'lucide-react';
 import api from '../api/client';
 import { API_BASE, sandboxFor } from './HtmlLesson';
+import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import TestCodeForm from '../components/TestCodeForm';
 import { testKindOf } from '../constants/testKinds';
 import { forgetTestUnlock, getTestUnlock, testUnlockHeaders } from '../utils/testUnlock';
@@ -11,6 +12,8 @@ import { forgetTestUnlock, getTestUnlock, testUnlockHeaders } from '../utils/tes
 export default function TestViewer() {
   const { testId } = useParams();
   const navigate = useNavigate();
+  const iframeRef = useRef(null);
+  const saver = useResultSaver({ source: 'test', testId, iframeRef });
   const [test, setTest] = useState(null);
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
@@ -64,10 +67,12 @@ export default function TestViewer() {
           <ArrowLeft size={16} /> <span>Về khoá học</span>
         </button>
         <div className="html-viewer-title">{test?.title || needCode?.title || ''}</div>
+        {src && <ResultActions saver={saver} />}
         <div className="html-viewer-nav">
           <button type="button" onClick={() => setReloadKey((k) => k + 1)} title="Tải lại"><RotateCw size={16} /></button>
         </div>
       </div>
+      <ResultNotice saver={saver} />
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {needCode && (
         <div className="test-code-page">
@@ -77,6 +82,7 @@ export default function TestViewer() {
       {!error && !src && !needCode && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài kiểm tra...</p>}
       {src && (
         <iframe
+          ref={iframeRef}
           key={src}
           title={test?.title || 'Bài kiểm tra'}
           src={src}

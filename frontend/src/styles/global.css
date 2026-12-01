@@ -1678,6 +1678,22 @@ td.sort-cell button + button { margin-left: 4px; }
 .html-viewer-frame { flex: 1; width: 100%; border: none; }
 @media (max-width: 520px) { .html-viewer-back span { display: none; } }
 .classroom-update { white-space: nowrap; }
+.html-viewer-nav.result-actions button, .html-viewer-nav.result-actions a, .result-actions button, .result-actions a {
+  width: auto; height: 32px; padding: 0 10px; gap: 5px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.45);
+  background: rgba(255,255,255,.12); color: #fff; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; white-space: nowrap; text-decoration: none;
+}
+.result-notice { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; font-size: 14px; font-weight: 600; background: #ECFDF5; color: #065F46; flex-shrink: 0; }
+.result-notice a, .result-notice .link-btn { color: inherit; text-decoration: underline; font-weight: 700; }
+.result-notice.is-error, .result-notice.is-guest { background: #FEF3C7; color: #92400E; }
+.result-notice-close { border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; padding: 4px 8px; }
+@media (max-width: 480px) { .bottom-nav { gap: 2px; padding-left: 6px; padding-right: 6px; } .bottom-nav .bottom-nav-item { flex-direction: column; gap: 2px; font-size: 11.5px; white-space: nowrap; } }
+.result-group { margin-bottom: 24px; }
+.result-group h2 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.result-group-meta { margin: 2px 0 10px; font-size: 13.5px; color: var(--ink-soft); }
+.result-score { font-size: 17px; color: var(--primary); white-space: nowrap; }
+.result-bar-score { white-space: nowrap; font-size: 16px; }
+.result-view-meta { margin: 0; padding: 7px 14px; font-size: 13px; background: var(--bg-alt); color: var(--ink-soft); flex-shrink: 0; }
+@media (max-width: 640px) { .result-actions span { display: none; } }
 .classroom-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(31, 20, 16, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
 .classroom-panel { width: min(680px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .classroom-panel > * { flex-shrink: 0; }

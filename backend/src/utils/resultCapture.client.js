@@ -1,0 +1,205 @@
+/* Chạy BÊN TRONG file HTML bài thi (máy chủ nối vào cuối file, xem resultCapture.js).
+ * Nhận biết lúc bài đã chấm xong, đọc điểm và chụp lại trang kết quả rồi gửi cho trang web (postMessage).
+ * File bài thi không cần sửa gì; file nào muốn báo điểm chính xác có thể gọi HSK360.submitResult({ score, max }). */
+(function () {
+  if (window.parent === window || window.__hskCapture) return;
+  window.__hskCapture = true;
+
+  var MAX_SNAPSHOT = 1500000;
+  var SUBMIT = /nộp bài|chấm điểm|xem (kết quả|điểm)|hoàn thành|kết thúc|提交|评分|交卷|完成|submit|finish/i;
+  var CONFIRM = /(^|\s)(ok|đồng ý|có|xác nhận|chắc chắn|yes)(\s|[!,.]|$)|确定|^是/i;
+  var RESET = /làm lại|làm bài lại|thử lại|chơi lại|bắt đầu lại|重做|重新|再做|reset|restart|try again|redo/i;
+  var HEADING = /kết quả|bảng điểm|tổng điểm|tổng kết|điểm (số|của)|hoàn thành|成绩|总分|得分|result/i;
+  var PENDING = /chưa nộp bài|chưa chấm/i;
+  var NOT_SCORE = /đã làm|đã trả lời|còn lại|câu (số )?\d+ ?\/|câu hỏi \d+|第 ?\d+ ?题|trang \d|题号|系统初评|chấm sơ bộ/i;
+  var FRACTION = /(\d+(?:[.,]\d+)?)\s*(?:điểm|分|câu)?\s*[\/／]\s*(\d+(?:[.,]\d+)?)/i;
+  var POINTS = /(\d+(?:[.,]\d+)?)\s*(?:điểm|分(?!钟)|points?)/i;
+  var PERCENT = /(\d+(?:[.,]\d+)?)\s*%/;
+
+  var num = function (s) { return parseFloat(String(s).replace(',', '.')); };
+  /** Chữ của phần tử, có khoảng trắng giữa các thẻ con để 2 ô bảng cạnh nhau không dính số vào nhau. */
+  var textOf = function (el) {
+    var out = [];
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) out.push(w.currentNode.nodeValue);
+    return out.join(' ').replace(/\s+/g, ' ').trim();
+  };
+  var nameOf = function (el) { return (el.id || '') + ' ' + (el.getAttribute('class') || ''); };
+
+  function visible(el) {
+    if (!el.getClientRects().length) return false;
+    var cs = getComputedStyle(el);
+    return cs.visibility !== 'hidden' && cs.display !== 'none' && cs.opacity !== '0';
+  }
+
+  function parse(text) {
+    var m = text.match(FRACTION);
+    if (m && num(m[2]) > 0 && num(m[1]) <= num(m[2])) return { score: num(m[1]), max: num(m[2]), kind: 'fraction' };
+    m = text.match(PERCENT);
+    if (m && num(m[1]) <= 100) return { score: num(m[1]), max: 100, kind: 'percent' };
+    m = text.match(POINTS);
+    if (m) return { score: num(m[1]), max: null, kind: 'points' };
+    return null;
+  }
+
+  /** Tìm phần tử hiện điểm tổng: chấm "độ giống điểm tổng" cho mọi đoạn chữ ngắn có dạng điểm. */
+  function findScore() {
+    var best = null;
+    var all = document.body.querySelectorAll('*');
+    for (var i = 0; i < all.length; i += 1) {
+      var el = all[i];
+      if (/^(SCRIPT|STYLE|BUTTON|OPTION|TEXTAREA|RT)$/.test(el.tagName) || el.closest('svg') || el.closest('button')) continue;
+      var raw = el.textContent || '';
+      if (raw.length > 400 || !/\d/.test(raw)) continue;
+      var text = textOf(el);
+      if (text.length > 90 || NOT_SCORE.test(text)) continue;
+      var found = parse(text);
+      if (!found || !visible(el)) continue;
+      var s = found.kind === 'fraction' ? 3 : found.kind === 'percent' ? 1 : 0;
+      // Nhiều điểm trong cùng một dòng: không rõ đâu là điểm tổng.
+      if ((text.match(/\d\s*[\/／]\s*\d/g) || []).length > 1) s -= 8;
+      if (/总分|总成绩|tổng (điểm|kết|cộng)|điểm (số|tổng|của|bài)|得分|kết quả|your score|total/i.test(text)) s += 5;
+      var own = nameOf(el);
+      if (/score|result|diem|ketqua|total|big|final|point/i.test(own)) s += 3;
+      if (/mini|progress|counter|timer|clock|rubric|legend/i.test(own)) s -= 6;
+      var skip = false;
+      var p = el.parentElement;
+      for (var d = 0; p && p !== document.body && d < 6; d += 1, p = p.parentElement) {
+        var pn = nameOf(p);
+        if (/hist|rubric|toolbar|nav/i.test(pn)) { if (/hist|rubric/i.test(pn)) skip = true; else s -= 2; }
+        if (/result|summary|score|ketqua|modal|sum/i.test(pn)) { s += 3; break; }
+      }
+      if (skip) continue;
+      s += Math.min(4, parseFloat(getComputedStyle(el).fontSize) / 12);
+      if (el.tagName === 'TD') s -= 1;
+      s -= text.length / 45;
+      if (!best || s > best.rank) best = { el: el, score: found.score, max: found.max, rank: s, text: text };
+    }
+    return best;
+  }
+
+  function headings() {
+    var out = {};
+    var list = document.body.querySelectorAll('h1,h2,h3,h4,[class*="title"],[class*="head"],[class*="result"],[id*="result"],[class*="score"],[id*="score"]');
+    for (var i = 0; i < list.length; i += 1) {
+      var t = textOf(list[i]).slice(0, 80);
+      if (HEADING.test(t) && visible(list[i])) out[t.replace(/\d+/g, '#')] = true;
+    }
+    return out;
+  }
+
+  /** Bản sao tĩnh của trang (không script, không âm thanh), giữ nguyên lựa chọn và chữ đã gõ. */
+  function snapshot(resultEl) {
+    if (resultEl) resultEl.setAttribute('data-hsk-result', '');
+    var overlays = [];
+    for (var p = resultEl; p && p !== document.body; p = p.parentElement) {
+      var pos = getComputedStyle(p);
+      if (pos.position === 'fixed' || /(auto|scroll)/.test(pos.overflowY)) { p.setAttribute('data-hsk-flat', ''); overlays.push(p); }
+    }
+    var root = document.documentElement;
+    var live = root.querySelectorAll('input,textarea,option,canvas');
+    var clone = root.cloneNode(true);
+    var copy = clone.querySelectorAll('input,textarea,option,canvas');
+    for (var i = 0; i < live.length; i += 1) {
+      var a = live[i]; var b = copy[i];
+      if (a.tagName === 'INPUT') {
+        if (a.type === 'checkbox' || a.type === 'radio') { if (a.checked) b.setAttribute('checked', ''); else b.removeAttribute('checked'); }
+        else if (a.type !== 'file' && a.type !== 'password') b.setAttribute('value', a.value);
+      } else if (a.tagName === 'TEXTAREA') b.textContent = a.value;
+      else if (a.tagName === 'OPTION') { if (a.selected) b.setAttribute('selected', ''); else b.removeAttribute('selected'); }
+      else {
+        try { var img = document.createElement('img'); img.src = a.toDataURL('image/jpeg', 0.6); b.parentNode.replaceChild(img, b); } catch (e) { /* canvas bị khoá */ }
+      }
+    }
+    if (resultEl) resultEl.removeAttribute('data-hsk-result');
+    overlays.forEach(function (o) { o.removeAttribute('data-hsk-flat'); });
+    clone.querySelectorAll('script,noscript,template,audio,video,source,iframe,object,embed,base,meta[http-equiv]').forEach(function (n) { n.remove(); });
+    // Âm thanh / phông chữ nhúng thẳng trong thuộc tính hay CSS chỉ làm nặng, bản xem lại không cần.
+    var heavy = /data:(?:audio|video|font|application)\/[^"')\s>]+/g;
+    var html = '<!doctype html>' + clone.outerHTML.replace(heavy, '');
+    if (html.length > MAX_SNAPSHOT) {
+      clone.querySelectorAll('img').forEach(function (n) { if ((n.getAttribute('src') || '').length > 20000) n.removeAttribute('src'); });
+      html = '<!doctype html>' + clone.outerHTML.replace(heavy, '').replace(/data:image\/[^"')\s>]{20000,}/g, '');
+    }
+    return html.length > MAX_SNAPSHOT ? '' : html;
+  }
+
+  function send(type, best) {
+    var data = { hsk360: type, score: best ? best.score : null, max: best ? best.max : null, snapshot: '' };
+    try { data.snapshot = snapshot(best && best.el); } catch (e) { /* vẫn lưu điểm dù không chụp được trang */ }
+    window.parent.postMessage(data, '*');
+  }
+
+  var armedUntil = 0;
+  var lastSent = '';
+  var firstHeadings = {};
+
+  function report(best) {
+    // Kèm tiêu đề trang: file có nhiều bài bên trong, 2 bài trùng điểm vẫn là 2 kết quả.
+    var h1 = [].filter.call(document.querySelectorAll('h1'), visible)[0];
+    var key = best.score + '/' + best.max + '|' + (h1 ? textOf(h1) : '');
+    if (key === lastSent) return;
+    lastSent = key;
+    armedUntil = 0;
+    send('result', best);
+  }
+
+  function check() {
+    var armed = Date.now() < armedUntil;
+    var seen = headings();
+    var fresh = Object.keys(seen).some(function (h) { return !firstHeadings[h]; });
+    // Dò điểm khá tốn nên chỉ làm khi vừa bấm nộp bài hoặc có tiêu đề kết quả mới hiện ra.
+    if (!armed && !fresh) return;
+    var best = findScore();
+    if (!best || best.rank < (armed ? 5 : 8)) return;
+    for (var p = best.el, d = 0; p && p !== document.body && d < 4; d += 1, p = p.parentElement) {
+      if ((p.textContent || '').length < 3000 && PENDING.test(p.textContent)) return;
+    }
+    report(best);
+  }
+
+  var timer = null;
+  var waitingSince = 0;
+  function schedule() {
+    var now = Date.now();
+    if (!timer) waitingSince = now;
+    else if (now - waitingSince > 2500) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () { timer = null; try { check(); } catch (e) { /* không làm hỏng bài thi */ } }, 700);
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('button,a,input[type=button],input[type=submit],[onclick],[role=button],label') : null;
+    if (!el) return;
+    var t = (textOf(el) || el.value || '').slice(0, 80);
+    if (RESET.test(t)) { lastSent = ''; armedUntil = 0; }
+    else if (SUBMIT.test(t) && t.length < 60) armedUntil = Date.now() + 20000;
+    else if (CONFIRM.test(t) && Date.now() < armedUntil) armedUntil = Date.now() + 20000;
+    else return;
+    schedule();
+  }, true);
+
+  function start() {
+    firstHeadings = headings();
+    new MutationObserver(schedule).observe(document.body, {
+      childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden']
+    });
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+
+  // Nút "Lưu kết quả" trên thanh tiêu đề: học sinh tự lưu khi file không được nhận biết tự động.
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || !e.data || e.data.hsk360 !== 'capture') return;
+    var best = findScore();
+    send('manual', best && best.rank >= 5 ? best : null);
+  });
+
+  window.HSK360 = {
+    submitResult: function (r) {
+      var score = r && num(r.score);
+      if (!isFinite(score)) return;
+      var best = findScore();
+      report({ el: best && best.el, score: score, max: isFinite(num(r.max)) ? num(r.max) : null });
+    }
+  };
+}());
