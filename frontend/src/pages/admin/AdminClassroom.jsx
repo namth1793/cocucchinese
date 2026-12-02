@@ -10,7 +10,7 @@ import { API_BASE } from '../HtmlLesson';
  * Điểm danh học sinh: ứng dụng quản lý lớp (file HTML riêng, admin thay được) mở toàn màn
  * hình. Không dùng sandbox: file do admin cung cấp và cần localStorage, Firebase, in, tải Excel.
  */
-export default function AdminClassroom() {
+export default function AdminClassroom({ isPublic = false }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [panelOpen, setPanelOpen] = useState(false);
@@ -20,10 +20,12 @@ export default function AdminClassroom() {
   // Thêm mốc thời gian để iframe luôn tải lại đúng bản đang dùng.
   const loadApp = useCallback(() => {
     setError('');
+    // Bản công khai (menu trang chủ): file HTML tự có mật khẩu, không cần token đăng nhập.
+    if (isPublic) { setSrc(`${API_BASE}/classroom/public?t=${Date.now()}`); return; }
     api.get('/classroom/token')
       .then((res) => setSrc(`${API_BASE}/classroom/view?token=${encodeURIComponent(res.data.token)}&t=${Date.now()}`))
       .catch(() => setError('Không tải được trang điểm danh, vui lòng thử lại.'));
-  }, []);
+  }, [isPublic]);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
   useEffect(() => { loadApp(); }, [loadApp]);
@@ -31,8 +33,8 @@ export default function AdminClassroom() {
   return (
     <div className="html-viewer">
       <div className="html-viewer-bar">
-        <button type="button" className="html-viewer-back" onClick={() => navigate('/admin')}>
-          <ArrowLeft size={16} /> <span>Về trang quản trị</span>
+        <button type="button" className="html-viewer-back" onClick={() => navigate(isPublic ? '/' : '/admin')}>
+          <ArrowLeft size={16} /> <span>{isPublic ? 'Về trang chủ' : 'Về trang quản trị'}</span>
         </button>
         <div className="html-viewer-title">Điểm danh học sinh</div>
         {user?.role === 'admin' && (

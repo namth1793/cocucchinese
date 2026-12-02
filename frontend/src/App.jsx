@@ -101,6 +101,8 @@ export default function App() {
 
       {/* Trang học: bài học thử (bài 1-2 mỗi khoá) mở cho cả khách - quyền thật do backend kiểm tra */}
       <Route path="/tests/:testId" element={<TestViewer />} />
+      {/* Điểm danh công khai ở menu trang chủ: file HTML tự có mật khẩu riêng */}
+      <Route path="/diem-danh" element={<AdminClassroom isPublic />} />
       <Route element={<LessonGate banner={false} />}>
         {/* Bài học HTML xem toàn màn hình (ngoài khung Layout) */}
         <Route path="/lessons/:lessonId/html/:pageId" element={<HtmlLessonViewer />} />

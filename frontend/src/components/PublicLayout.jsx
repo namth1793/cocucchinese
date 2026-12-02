@@ -55,6 +55,7 @@ function buildNav(content, courses, library) {
     content?.news?.length ? { label: 'Tin tức', to: '#tin-tuc' } : null,
     library?.length ? { label: 'Kho tài liệu', to: '#kho-tai-lieu' } : null,
     { label: 'Văn hoá', to: '#van-hoa' },
+    { label: 'Điểm danh', to: '/diem-danh' },
     { label: 'Liên hệ', to: '#dang-ky' }
   ].filter(Boolean);
 }

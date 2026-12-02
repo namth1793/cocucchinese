@@ -132,6 +132,24 @@ router.get('/token', requireAuth, requireRole('admin', 'teacher'), (req, res) =>
   res.json({ token: jwt.sign({ sub: req.user.id, jti: req.jti, classroom: true }, JWT_SECRET, { expiresIn: '5m' }) });
 });
 
+/** Ứng dụng cần script CDN/Firebase của nó: bỏ CSP mặc định, chỉ giới hạn trang được nhúng. */
+function setAppHeaders(res) {
+  const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
+  res.removeHeader('X-Frame-Options');
+  res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
+  res.set('Cache-Control', 'no-store, private');
+}
+
+/**
+ * Bản công khai cho mục "Điểm danh" ở menu trang chủ: ai cũng mở được, file HTML tự có mật khẩu
+ * riêng nên không cần đăng nhập web. Không cho máy tìm kiếm lập chỉ mục.
+ */
+router.get('/public', asyncHandler(async (req, res) => {
+  setAppHeaders(res);
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.type('html').send(await readCurrent(await getConfig()));
+}));
+
 router.get('/view', asyncHandler(async (req, res) => {
   let payload;
   try {
@@ -146,11 +164,7 @@ router.get('/view', asyncHandler(async (req, res) => {
   }
   if (user.role !== 'admin' && user.role !== 'teacher') return res.status(403).send('Bạn không có quyền xem trang này.');
 
-  // Ứng dụng cần script CDN/Firebase của nó: bỏ CSP mặc định, chỉ giới hạn trang được nhúng.
-  const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
-  res.removeHeader('X-Frame-Options');
-  res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  res.set('Cache-Control', 'no-store, private');
+  setAppHeaders(res);
   res.type('html').send(await readCurrent(await getConfig()));
 }));
 
