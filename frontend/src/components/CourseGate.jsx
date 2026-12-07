@@ -41,7 +41,7 @@ function TrialBanner({ info }) {
       <span className="trial-banner-icon"><Gift size={18} /></span>
       <span className="trial-banner-text">
         <b>Bạn đang học thử miễn phí</b>
-        {' '}— bài 1 và 2 {info.courseName ? <>của khoá <b>{info.courseName}</b> </> : ''}mở cho mọi người. Đăng ký khoá học để học tiếp từ bài 3
+        {' '}— {info.freeLessonCount || ''} bài đầu {info.courseName ? <>của khoá <b>{info.courseName}</b> </> : ''}mở cho mọi người. Đăng ký khoá học để học tiếp từ bài {(info.freeLessonCount || 0) + 1}
         {user ? '.' : ' và lưu tiến độ học.'}
       </span>
       <Link to={`/courses/${info.courseId}`} className="btn-primary trial-banner-btn">Đăng ký khoá học</Link>

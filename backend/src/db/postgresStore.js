@@ -27,7 +27,7 @@ const COLLECTIONS = [
   'progress', 'flashcardStatus', 'activityLogs', 'instructors',
   'enrollments', 'orders', 'migrations',
   'htmlPages', 'lessonDocuments', 'settings', 'consultations', 'libraryBooks', 'courseTests', 'testCodes', 'classroomFiles',
-  'testResults', 'testResultFiles'
+  'testResults', 'testResultFiles', 'attendanceQueue'
 ];
 const COLLECTION_SET = new Set(COLLECTIONS);
 

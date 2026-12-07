@@ -8,6 +8,9 @@ const db = require('../db');
 const { requireAuth, requireRole, JWT_SECRET } = require('../middleware/auth');
 const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
+const attendance = require('../services/attendanceQueue');
+
+const SYNC_CLIENT = fs.readFileSync(path.join(__dirname, '..', 'utils', 'attendanceSync.client.js'), 'utf8');
 
 /**
  * Ứng dụng quản lý lớp & điểm danh: 1 file HTML tự chứa, dữ liệu nằm trên Firebase của chính nó.
@@ -165,7 +168,44 @@ router.get('/view', asyncHandler(async (req, res) => {
   if (user.role !== 'admin' && user.role !== 'teacher') return res.status(403).send('Bạn không có quyền xem trang này.');
 
   setAppHeaders(res);
-  res.type('html').send(await readCurrent(await getConfig()));
+  // Nối script thêm học viên vừa thanh toán vào danh sách (chỉ bản cho staff, không có ở bản công khai).
+  const syncToken = jwt.sign({ sub: user.id, jti: payload.jti, classroomSync: true }, JWT_SECRET, { expiresIn: '3h' });
+  const script = SYNC_CLIENT
+    .replace('__BASE__', JSON.stringify(req.baseUrl))
+    .replace('__TOKEN__', JSON.stringify(syncToken))
+    .replace(/<\/script/gi, '<\\/script');
+  const html = (await readCurrent(await getConfig())).toString('utf8');
+  res.type('html').send(`${html}
+<script>${script}</script>
+`);
+}));
+
+/** Người gọi phải là admin/GV còn phiên đăng nhập; token chỉ có trong trang điểm danh vừa mở. */
+async function syncUser(token) {
+  try {
+    const p = jwt.verify(String(token || ''), JWT_SECRET);
+    if (!p.classroomSync) return null;
+    const user = await db.find('users', p.sub);
+    if (!user || (user.role !== 'admin' && user.role !== 'teacher')) return null;
+    return (user.activeSessions || []).some((s) => s.jti === p.jti) ? user : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+router.get('/sync', asyncHandler(async (req, res) => {
+  if (!(await syncUser(req.query.token))) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  res.set('Cache-Control', 'no-store');
+  res.json((await attendance.pending()).map((q) => ({ id: q.id, orderId: q.orderId, student: q.student })));
+}));
+
+router.post('/sync/ack', asyncHandler(async (req, res) => {
+  const user = await syncUser(req.body && req.body.token);
+  if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  const ids = Array.isArray(req.body.ids) ? req.body.ids.map(String).slice(0, 500) : [];
+  const done = await attendance.markSynced(ids);
+  if (done.length) await db.logActivity(user.id, 'attendance_sync', { count: done.length });
+  res.json({ synced: done.length });
 }));
 
 module.exports = router;

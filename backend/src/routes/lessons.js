@@ -39,7 +39,7 @@ router.get('/:id/access', optionalAuth, asyncHandler(async (req, res) => {
   const level = freeTrial ? await db.find('levels', lesson.levelId) : null;
   res.json({
     lessonId: lesson.id, courseId: lesson.levelId, freeTrial,
-    courseName: level ? level.name : null, freeLessonCount: access.FREE_LESSON_COUNT
+    courseName: level ? level.name : null, freeLessonCount: level ? access.freeLimit(level) : null
   });
 }));
 

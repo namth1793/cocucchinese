@@ -75,10 +75,13 @@ function OrdersTab({ setNotice, onChanged }) {
               <tr key={o.id}>
                 <td><b>{o.code}</b></td>
                 <td>{fmtDate(o.createdAt)}</td>
-                <td>{o.name}<br /><span className="cell-sub">{o.email}{o.phone ? ` · ${o.phone}` : ''}</span>{o.note && <><br /><span className="cell-sub">“{o.note}”</span></>}</td>
+                <td>{o.name}<br /><span className="cell-sub">{o.email}{o.phone ? ` · ${o.phone}` : ''}</span>{o.profile && Object.keys(o.profile).length > 0 && <><br /><span className="cell-sub">{['dob', 'parent', 'address', 'goal', 'schedule'].map((k) => o.profile[k]).filter(Boolean).join(' · ')}</span></>}{o.note && <><br /><span className="cell-sub">“{o.note}”</span></>}</td>
                 <td>{o.courseName}</td>
                 <td>{formatVnd(o.amount)}</td>
-                <td><StatusBadge kind="order" status={o.status} /></td>
+                <td>
+                  <StatusBadge kind="order" status={o.status} />
+                  {o.status === 'paid' && <><br /><span className="cell-sub">{o.attendanceSyncedAt ? 'Đã vào danh sách điểm danh' : 'Chờ vào điểm danh (tự thêm khi mở trang Điểm danh)'}</span></>}
+                </td>
                 <td style={{ whiteSpace: 'nowrap' }}>
                   {o.status === 'pending' && (
                     <>

@@ -23,11 +23,10 @@ async function publicCourse(level) {
     lessonCount: lessons.length,
     // Khoá luyện đề: trang khoá chỉ có mục Đề thi mẫu + Đề thi thật (không có Giáo trình/Sách bài tập).
     examOnly: level.examOnly === true,
-    // Mở toàn bộ (OPEN_ACCESS): mọi bài miễn phí, frontend ẩn giá/form đăng ký.
-    openAccess: access.OPEN_ACCESS,
-    // Số bài học thử miễn phí thực có (khoá ít bài hơn FREE_LESSON_COUNT thì ít hơn); 0 nếu chưa mở bán.
-    freeLessons: access.OPEN_ACCESS ? lessons.length
-      : isListed(level) ? Math.min(lessons.length, access.FREE_LESSON_COUNT) : 0
+    // Khoá miễn phí toàn bộ: mọi bài học được ngay, frontend ẩn giá/form đăng ký.
+    openAccess: access.isFreeCourse(level),
+    // Số bài học thử miễn phí thực có (khoá ít bài hơn giới hạn thì ít hơn).
+    freeLessons: access.isFreeCourse(level) ? lessons.length : Math.min(lessons.length, access.freeLimit(level))
   };
 }
 
@@ -77,15 +76,18 @@ router.get('/mine/list', requireAuth, asyncHandler(async (req, res) => {
 router.get('/:id', asyncHandler(async (req, res) => {
   const level = await db.find('levels', req.params.id);
   if (!level || !access.isOpenCourse(level)) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
-  const roadmapOf = async (levelId) => (await db.findWhere('lessons', (l) => l.levelId === levelId))
-    .sort(access.lessonSort)
-    .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', free: access.OPEN_ACCESS || i < access.FREE_LESSON_COUNT }));
-  const lessons = await roadmapOf(level.id);
+  const roadmapOf = async (lv) => {
+    const limit = access.freeLimit(lv);
+    return (await db.findWhere('lessons', (l) => l.levelId === lv.id))
+      .sort(access.lessonSort)
+      .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', free: limit === null || i < limit }));
+  };
+  const lessons = await roadmapOf(level);
   const allLevels = await db.all('levels');
   const workbooks = await Promise.all(allLevels
     .filter((l) => l.listed !== false && workbookParentId(l, allLevels) === level.id)
     .sort((a, b) => (a.order || 0) - (b.order || 0))
-    .map(async (l) => ({ id: l.id, code: l.code, name: l.name, lessons: await roadmapOf(l.id) })));
+    .map(async (l) => ({ id: l.id, code: l.code, name: l.name, lessons: await roadmapOf(l) })));
   const lessonIds = new Set(lessons.map((l) => l.id));
   const [words, grammarPoints, sentences, tests] = await Promise.all([
     db.findWhere('words', (w) => lessonIds.has(w.lessonId)),

@@ -6,6 +6,7 @@ const db = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
 const svc = require('../services/enrollmentService');
+const attendance = require('../services/attendanceQueue');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -67,12 +68,18 @@ router.post('/', createLimiter, asyncHandler(async (req, res) => {
 
   // Cùng email + cùng khoá đang chờ thanh toán -> dùng lại đơn cũ, tránh tạo trùng.
   const pending = (await db.findWhere('orders', (o) => o.email === email && o.levelId === level.id && o.status === 'pending'))[0];
-  if (pending) return res.status(200).json(await publicOrder(pending));
+  if (pending) {
+    // Gửi lại form: cập nhật thông tin mới nhất cho danh sách điểm danh.
+    const profile = attendance.cleanProfile(req.body);
+    const changed = Object.keys(profile).length ? await db.update('orders', pending.id, { profile: { ...pending.profile, ...profile } }) : pending;
+    return res.status(200).json(await publicOrder(changed));
+  }
 
   const order = await db.insert('orders', {
     code: await newOrderCode(),
     levelId: level.id, amount: level.price,
     name: String(name).trim(), email, phone: String(phone || '').trim(), note: String(note || '').slice(0, 500),
+    profile: attendance.cleanProfile(req.body), // ngày sinh, phụ huynh... để đưa vào danh sách điểm danh
     // Mật khẩu chỉ dùng khi email chưa có tài khoản; chỉ lưu dạng băm.
     passwordHash: !existingUser && password ? bcrypt.hashSync(String(password), 10) : null,
     status: 'pending'
@@ -104,7 +111,8 @@ router.post('/:id/confirm', requireAuth, requireRole('admin'), asyncHandler(asyn
   const order = await db.find('orders', req.params.id);
   if (!order) return res.status(404).json({ error: 'Không tìm thấy đơn' });
   if (order.status === 'paid') return res.status(409).json({ error: 'Đơn này đã được xác nhận trước đó' });
-  if (!(await db.find('levels', order.levelId))) return res.status(400).json({ error: 'Khoá học của đơn này không còn tồn tại' });
+  const level = await db.find('levels', order.levelId);
+  if (!level) return res.status(400).json({ error: 'Khoá học của đơn này không còn tồn tại' });
 
   const existing = await svc.findUserByEmail(order.email);
   if (existing && existing.role !== 'student') {
@@ -116,6 +124,8 @@ router.post('/:id/confirm', requireAuth, requireRole('admin'), asyncHandler(asyn
     status: 'paid', paidAt: new Date().toISOString(), confirmedBy: req.user.id, userId: user.id,
     passwordHash: null // đã chuyển sang tài khoản, không giữ lại
   });
+  // Lỗi hàng chờ điểm danh không được làm hỏng việc cấp quyền học đã xong ở trên.
+  await attendance.enqueueOrder(updated, level).catch((e) => console.error('Hàng chờ điểm danh:', e.message));
   await db.logActivity(req.user.id, 'order_confirm', { orderId: order.id, email: order.email, levelId: order.levelId });
   res.json({ order: await adminView(updated), enrollment, accountCreated: created, tempPassword });
 }));

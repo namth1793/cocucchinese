@@ -12,11 +12,23 @@ function OrderForm({ course }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: user?.name || '', email: user?.email || '', phone: '', password: '', note: ''
+    name: user?.name || '', email: user?.email || '', phone: '', password: '', note: '',
+    dob: '', parent: '', address: '', goal: '', schedule: ''
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+  // Khoá chưa đặt học phí thì chưa đặt mua trực tuyến được: mời để lại thông tin tư vấn.
+  if (typeof course.price !== 'number') {
+    return (
+      <div className="card pub-order-card" id="dang-ky-khoa">
+        <div className="pub-order-price" style={{ fontSize: 18 }}>Đăng ký học tiếp</div>
+        <p className="pub-order-hint">Bạn đã học thử {course.freeLessons} bài miễn phí. Để lại thông tin, trung tâm sẽ liên hệ báo học phí và mở các bài tiếp theo.</p>
+        <Link to="/#dang-ky" className="btn-primary btn-block">Để lại thông tin tư vấn</Link>
+      </div>
+    );
+  }
 
   const submit = async (e) => {
     e.preventDefault();
@@ -54,6 +66,29 @@ function OrderForm({ course }) {
         <input type="password" value={form.password} onChange={set('password')} minLength={6} autoComplete="new-password" />
         <span className="pub-field-note">Nếu email này đã có tài khoản, bạn vẫn dùng mật khẩu cũ để đăng nhập.</span>
       </div>
+      <details className="pub-order-more">
+        <summary>Thông tin học viên (không bắt buộc, giúp trung tâm xếp lớp)</summary>
+        <div className="form-field">
+          <label>Ngày sinh</label>
+          <input value={form.dob} onChange={set('dob')} placeholder="VD: 24/05/2015" />
+        </div>
+        <div className="form-field">
+          <label>Phụ huynh (nếu học viên nhỏ tuổi)</label>
+          <input value={form.parent} onChange={set('parent')} />
+        </div>
+        <div className="form-field">
+          <label>Địa chỉ</label>
+          <input value={form.address} onChange={set('address')} />
+        </div>
+        <div className="form-field">
+          <label>Trình độ / mục tiêu</label>
+          <input value={form.goal} onChange={set('goal')} placeholder="VD: mới bắt đầu, thi HSK 3" />
+        </div>
+        <div className="form-field">
+          <label>Lịch học mong muốn</label>
+          <input value={form.schedule} onChange={set('schedule')} placeholder="VD: tối T3, T5" />
+        </div>
+      </details>
       <div className="form-field">
         <label>Ghi chú (không bắt buộc)</label>
         <textarea rows={2} value={form.note} onChange={set('note')} />
@@ -184,8 +219,8 @@ export default function CourseDetail() {
             <div className="trial-callout">
               <span className="trial-callout-icon"><Gift size={20} /></span>
               <span className="trial-callout-text">
-                <b>Học thử miễn phí bài 1 và bài 2</b>
-                <span>Không cần đăng ký hay đăng nhập. Khoá học chính bắt đầu từ bài 3.</span>
+                <b>Học thử miễn phí {course.freeLessons} bài đầu tiên</b>
+                <span>Không cần đăng ký hay đăng nhập. Từ bài {course.freeLessons + 1} cần đăng ký khoá học.</span>
               </span>
               <Link to={`/lessons/${firstFree.id}`} className="btn-primary">Học thử ngay</Link>
             </div>

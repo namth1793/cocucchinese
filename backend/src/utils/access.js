@@ -29,6 +29,14 @@ const FREE_LESSON_COUNT = 2;
  */
 const OPEN_ACCESS = process.env.OPEN_ACCESS !== '0';
 
+/**
+ * Khi OPEN_ACCESS: khoá HSK (HSK 1–6, HSK1 2.0, sách bài tập HSK - KHÔNG gồm HSKK) chỉ miễn phí
+ * HSK_FREE_LESSONS bài đầu, bài sau phải mua/được cấp quyền; các khoá khác vẫn miễn phí toàn bộ.
+ * Admin đặt riêng từng khoá bằng level.freeLessons: số bài học thử, hoặc -1 = miễn phí toàn bộ.
+ */
+const HSK_FREE_LESSONS = 5;
+const isHskCourse = (level) => !!level && (level.type === 'HSK' || /(^|\s)HSK\s*\d/i.test(level.name || ''));
+
 const isStaff = (user) => !!user && (user.role === 'admin' || user.role === 'teacher');
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
 
@@ -37,6 +45,19 @@ const isForSale = (level) => !!level && typeof level.price === 'number' && level
 
 /** Khoá xem/học được công khai: đang mở bán, hoặc mọi khoá không bị ẩn khi OPEN_ACCESS. */
 const isOpenCourse = (level) => (OPEN_ACCESS ? !!level && level.listed !== false : isForSale(level));
+
+/** Số bài học thử miễn phí của khoá; null = miễn phí toàn bộ. */
+function freeLimit(level) {
+  if (!level) return 0;
+  const n = level.freeLessons;
+  if (n === -1) return null;
+  if (Number.isInteger(n) && n >= 0) return n;
+  if (OPEN_ACCESS) return isHskCourse(level) ? HSK_FREE_LESSONS : null;
+  return isForSale(level) ? FREE_LESSON_COUNT : 0;
+}
+
+/** Khoá miễn phí toàn bộ: ai cũng học được mọi bài, kể cả khách chưa đăng nhập. */
+const isFreeCourse = (level) => !!level && freeLimit(level) === null;
 
 /** Thứ tự bài trong khoá - dùng chung cho lộ trình công khai và việc xác định bài học thử. */
 const lessonSort = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.createdAt).localeCompare(String(b.createdAt));
@@ -51,9 +72,11 @@ async function freeLessonIds() {
   if (freeCache && freeCache.expires > Date.now()) return freeCache.ids;
   const [levels, lessons] = await Promise.all([db.all('levels'), db.all('lessons')]);
   const ids = new Set();
-  levels.filter(isForSale).forEach((level) => {
+  levels.forEach((level) => {
+    const limit = freeLimit(level);
+    if (limit === null || limit === 0) return; // khoá miễn phí toàn bộ được xét riêng (isFreeCourse)
     lessons.filter((l) => l.levelId === level.id).sort(lessonSort)
-      .slice(0, FREE_LESSON_COUNT).forEach((l) => ids.add(l.id));
+      .slice(0, limit).forEach((l) => ids.add(l.id));
   });
   freeCache = { ids, expires: Date.now() + FREE_CACHE_MS };
   return ids;
@@ -77,21 +100,22 @@ async function hasAnyAccess(user) {
 
 /** null = không giới hạn (staff); ngược lại là Set các levelId được phép xem (khách: rỗng). */
 async function allowedLevelIds(user) {
-  if (OPEN_ACCESS || isStaff(user)) return null;
-  if (!user) return new Set();
-  return new Set((await activeEnrollments(user.id)).map((e) => e.levelId));
+  if (isStaff(user)) return null;
+  const ids = new Set(user ? (await activeEnrollments(user.id)).map((e) => e.levelId) : []);
+  (await db.all('levels')).filter(isFreeCourse).forEach((l) => ids.add(l.id));
+  return ids;
 }
 
 async function canAccessLevel(user, levelId) {
-  if (OPEN_ACCESS) return true;
-  const allowed = await allowedLevelIds(user);
-  return allowed === null || allowed.has(levelId);
+  if (isStaff(user)) return true;
+  if (isFreeCourse(await db.find('levels', levelId))) return true;
+  if (!user) return false;
+  return (await activeEnrollments(user.id)).some((e) => e.levelId === levelId);
 }
 
 async function canAccessLesson(user, lessonId) {
-  if (OPEN_ACCESS || isStaff(user)) return true;
+  if (isStaff(user)) return true;
   if (await isFreeLesson(lessonId)) return true;
-  if (!user) return false;
   const lesson = await db.find('lessons', lessonId);
   return !!lesson && canAccessLevel(user, lesson.levelId);
 }
@@ -195,7 +219,7 @@ async function courseProgressPercent(userId, levelId) {
 }
 
 module.exports = {
-  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, OPEN_ACCESS, isStaff, normalizeEmail, isForSale, isOpenCourse, lessonSort,
+  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, allowedLevelIds, allowedLessonIds,
   canAccessLevel, canAccessLesson, canAccessItem, itemLevelId,

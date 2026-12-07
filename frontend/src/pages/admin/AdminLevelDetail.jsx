@@ -30,7 +30,9 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
     duration: level.duration || '', audience: level.audience || '', description: level.description || '',
     outcomes: (level.outcomes || []).join('\n'),
     listed: level.listed !== false,
-    examOnly: level.examOnly === true
+    examOnly: level.examOnly === true,
+    // '' = mặc định (khoá HSK học thử 5 bài, khoá khác miễn phí toàn bộ); 'all' = miễn phí toàn bộ; số = số bài học thử.
+    freeLessons: level.freeLessons === -1 ? 'all' : Number.isInteger(level.freeLessons) ? String(level.freeLessons) : ''
   });
   const [error, setError] = useState('');
 
@@ -42,6 +44,7 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
         ...form,
         order: Number(form.order) || 1,
         price: form.price === '' ? null : Math.max(0, Number(form.price) || 0),
+        freeLessons: form.freeLessons === 'all' ? -1 : form.freeLessons === '' ? null : Math.max(0, parseInt(form.freeLessons, 10) || 0),
         outcomes: form.outcomes.split('\n').map((x) => x.trim()).filter(Boolean)
       });
       onSaved(res.data);
@@ -89,6 +92,18 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
       </div>
       <div className="form-field">
         <label className="check-label"><input type="checkbox" checked={form.examOnly} onChange={(e) => setForm({ ...form, examOnly: e.target.checked })} /> Khoá luyện đề (trang khoá chỉ có mục Đề thi mẫu và Đề thi thật, không có Giáo trình / Sách bài tập)</label>
+      </div>
+      <div className="form-field">
+        <label>Học thử miễn phí</label>
+        <select value={form.freeLessons === '' || form.freeLessons === 'all' ? form.freeLessons : 'n'} onChange={(e) => setForm({ ...form, freeLessons: e.target.value === 'n' ? '5' : e.target.value })}>
+          <option value="">Mặc định (khoá HSK: 5 bài đầu · khoá khác: miễn phí toàn bộ)</option>
+          <option value="all">Miễn phí toàn bộ</option>
+          <option value="n">Chỉ miễn phí vài bài đầu</option>
+        </select>
+        {form.freeLessons !== '' && form.freeLessons !== 'all' && (
+          <input type="number" min="0" value={form.freeLessons} onChange={(e) => setForm({ ...form, freeLessons: e.target.value })} style={{ marginTop: 6 }} aria-label="Số bài học thử miễn phí" />
+        )}
+        <small className="lib-muted">Bài sau số bài học thử chỉ mở cho học viên đã mua hoặc được cấp quyền.</small>
       </div>
       <div className="form-field">
         <label className="check-label"><input type="checkbox" checked={form.listed} onChange={(e) => setForm({ ...form, listed: e.target.checked })} /> Hiển thị công khai (bỏ chọn để tạm ẩn khoá khỏi trang đăng ký)</label>
