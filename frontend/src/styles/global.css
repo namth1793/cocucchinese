@@ -1928,3 +1928,15 @@ td.sort-cell button + button { margin-left: 4px; }
 /* Trang quản trị 1 khoá: lối tắt tới sách bài tập, bài kiểm tra, đề thi */
 .level-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
 .level-shortcuts .btn-secondary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 12px; }
+
+/* Học phí: trang admin + trang công khai gửi phụ huynh */
+.tuition-row { padding: 14px 16px; margin-bottom: 12px; }
+.tuition-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tuition-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: 13px; text-decoration: none; }
+.tuition-link { margin-top: 12px; display: grid; gap: 6px; }
+.tuition-link-label { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.tuition-link input { width: 100%; padding: 8px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; font-size: 14px; background: #f8fafc; }
+.tuition-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tuition-order { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tuition-order code { word-break: break-all; }
+.tuition-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }

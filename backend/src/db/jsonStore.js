@@ -21,7 +21,7 @@ const COLLECTIONS = [
   'progress', 'flashcardStatus', 'activityLogs', 'instructors',
   'enrollments', 'orders', 'migrations',
   'htmlPages', 'lessonDocuments', 'settings', 'consultations', 'libraryBooks', 'courseTests', 'testCodes', 'classroomFiles',
-  'testResults', 'testResultFiles', 'attendanceQueue'
+  'testResults', 'testResultFiles', 'attendanceQueue', 'tuitionPages', 'tuitionPageFiles'
 ];
 
 function emptyDb() {

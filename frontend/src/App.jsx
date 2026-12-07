@@ -46,6 +46,8 @@ import AdminLessonEditor from './pages/admin/AdminLessonEditor';
 import AdminInstructors from './pages/admin/AdminInstructors';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminStudents from './pages/admin/AdminStudents';
+import AdminTuition from './pages/admin/AdminTuition';
+import TuitionPage from './pages/TuitionPage';
 import AdminGuide from './pages/admin/AdminGuide';
 import AdminTypography from './pages/admin/AdminTypography';
 import AdminHomepage from './pages/admin/AdminHomepage';
@@ -103,6 +105,8 @@ export default function App() {
       <Route path="/tests/:testId" element={<TestViewer />} />
       {/* Điểm danh công khai ở menu trang chủ: file HTML tự có mật khẩu riêng */}
       <Route path="/diem-danh" element={<AdminClassroom isPublic />} />
+      {/* Trang học phí từng khoá (file HTML admin tải lên), gửi đường dẫn cho phụ huynh */}
+      <Route path="/hoc-phi/:slug" element={<TuitionPage />} />
       <Route element={<LessonGate banner={false} />}>
         {/* Bài học HTML xem toàn màn hình (ngoài khung Layout) */}
         <Route path="/lessons/:lessonId/html/:pageId" element={<HtmlLessonViewer />} />
@@ -161,6 +165,7 @@ export default function App() {
             <Route path="instructors" element={<AdminInstructors />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="students" element={<AdminStudents />} />
+            <Route path="tuition" element={<AdminTuition />} />
             <Route path="guide" element={<AdminGuide />} />
             <Route path="typography" element={<AdminTypography />} />
             <Route path="homepage" element={<AdminHomepage />} />

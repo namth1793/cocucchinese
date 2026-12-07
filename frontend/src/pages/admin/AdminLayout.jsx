@@ -160,6 +160,11 @@ export default function AdminLayout() {
             Kho tài liệu
           </NavLink>
           {user.role === 'admin' && (
+            <NavLink to="/admin/tuition" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Học phí
+            </NavLink>
+          )}
+          {user.role === 'admin' && (
             <NavLink to="/admin/students" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Học viên &amp; thanh toán
             </NavLink>
@@ -240,6 +245,11 @@ export default function AdminLayout() {
           <NavLink to="/admin/library" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
             <Library size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Kho tài liệu
           </NavLink>
+          {user.role === 'admin' && (
+            <NavLink to="/admin/tuition" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+              <ReceiptText size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Học phí
+            </NavLink>
+          )}
           {user.role === 'admin' && (
             <NavLink to="/admin/students" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <ReceiptText size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Học viên

@@ -74,6 +74,7 @@ app.use('/api/instructors', require('./routes/instructors'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/html-pages', require('./routes/htmlPages'));
 app.use('/api/classroom', require('./routes/classroom'));
+app.use('/api/tuition', require('./routes/tuition'));
 app.use('/api/course-tests', require('./routes/courseTests'));
 app.use('/api/test-results', require('./routes/testResults'));
 app.use('/api/lesson-documents', require('./routes/lessonDocuments'));
