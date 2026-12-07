@@ -6,12 +6,7 @@ const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
 
-function moduleScore(m) {
-  if (!m) return null;
-  if (m.completed !== undefined) return m.completed ? 100 : 0;
-  if (!m.attempts) return null;
-  return Math.round((m.correct / m.attempts) * 100);
-}
+const { moduleScore } = access;
 
 function dateKey(d) {
   return d.toISOString().slice(0, 10);
@@ -99,6 +94,20 @@ router.post('/:lessonId/complete-module', optionalAuth, access.requireLessonAcce
   const prog = await db.getOrCreateProgress(req.user.id, req.params.lessonId);
   const modules = { ...prog.modules, [moduleName]: { completed: true } };
   res.json(await db.update('progress', prog.id, { modules }));
+}));
+
+// Điểm do file bài học HTML tự chấm (script nhận điểm nối vào file lúc xem, xem utils/resultCapture.client.js).
+router.post('/:lessonId/html-result', optionalAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {
+  if (!req.user) return res.json(guestProgress(req.params.lessonId));
+  const page = await db.find('htmlPages', String(req.body.htmlPageId || ''));
+  if (!page || page.lessonId !== req.params.lessonId) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  const { score, max } = req.body;
+  const ok = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+  if (!ok(score) || !ok(max) || max <= 0 || score > max) return res.status(400).json({ error: 'Điểm không hợp lệ' });
+  const prog = await db.getOrCreateProgress(req.user.id, req.params.lessonId);
+  const html = (prog.modules && prog.modules.html) || {};
+  const pages = { ...html.pages, [page.id]: { score, max, percent: Math.round((score / max) * 100), at: new Date().toISOString() } };
+  res.json(await db.update('progress', prog.id, { modules: { ...prog.modules, html: { pages } } }));
 }));
 
 router.get('/:lessonId', optionalAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {

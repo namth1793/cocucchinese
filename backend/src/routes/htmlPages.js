@@ -8,6 +8,7 @@ const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const { streamHtml } = require('../utils/resultCapture');
 
 const router = express.Router();
 const staffOnly = requireRole('admin', 'teacher');
@@ -157,8 +158,10 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  const sent = await storage.sendHtmlPage(res, page.id, page.fileKey);
-  if (!sent) res.status(404).send('File không tồn tại.');
+  // Nối script nhận điểm (như bài kiểm tra) để điểm bài làm trong file được ghi vào "Kết quả cuối bài".
+  const file = await storage.openHtmlPage(page.id, page.fileKey);
+  if (!file) return res.status(404).send('File không tồn tại.');
+  return streamHtml(res, file);
 }));
 
 module.exports = router;

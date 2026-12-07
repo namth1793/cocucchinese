@@ -168,6 +168,19 @@ function requireLevelAccess(param = 'levelId') {
   });
 }
 
+/** % của 1 phần trong bài; null = chưa có dữ liệu. */
+function moduleScore(m) {
+  if (!m) return null;
+  // Bài học HTML: điểm lần làm gần nhất của từng trang, lấy trung bình các trang đã làm.
+  if (m.pages) {
+    const list = Object.values(m.pages).map((p) => p.percent).filter((v) => typeof v === 'number');
+    return list.length ? Math.round(list.reduce((a, b) => a + b, 0) / list.length) : null;
+  }
+  if (m.completed !== undefined) return m.completed ? 100 : 0;
+  if (!m.attempts) return null;
+  return Math.round((m.correct / m.attempts) * 100);
+}
+
 /** Phần trăm tiến độ trung bình của các bài trong 1 khoá (theo % hoàn thành từng module đã làm). */
 async function courseProgressPercent(userId, levelId) {
   const lessons = await db.findWhere('lessons', (l) => l.levelId === levelId);
@@ -175,10 +188,7 @@ async function courseProgressPercent(userId, levelId) {
   let total = 0;
   for (const l of lessons) {
     const prog = (await db.findWhere('progress', (p) => p.userId === userId && p.lessonId === l.id))[0];
-    const scores = Object.values((prog && prog.modules) || {}).map((m) => {
-      if (m.completed !== undefined) return m.completed ? 100 : 0;
-      return m.attempts ? Math.round((m.correct / m.attempts) * 100) : null;
-    }).filter((v) => typeof v === 'number');
+    const scores = Object.values((prog && prog.modules) || {}).map(moduleScore).filter((v) => typeof v === 'number');
     if (scores.length) total += scores.reduce((a, b) => a + b, 0) / scores.length;
   }
   return Math.round(total / lessons.length);
@@ -189,6 +199,6 @@ module.exports = {
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, allowedLevelIds, allowedLessonIds,
   canAccessLevel, canAccessLesson, canAccessItem, itemLevelId,
-  markLearning, markLessonLearning, deny, requireLessonAccess, requireLevelAccess, courseProgressPercent,
+  markLearning, markLessonLearning, deny, requireLessonAccess, requireLevelAccess, courseProgressPercent, moduleScore,
   filterAsync
 };

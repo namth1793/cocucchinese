@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucide-react';
 import api from '../api/client';
 import PageHeader from '../components/PageHeader';
+import { useAuth } from '../context/AuthContext';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -55,6 +56,25 @@ export default function HtmlLessonViewer() {
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [saved, setSaved] = useState(null);
+  const iframeRef = useRef(null);
+  const { user } = useAuth();
+
+  // File bài học tự chấm điểm; script máy chủ nối vào file báo điểm lên đây -> ghi vào "Kết quả cuối bài".
+  useEffect(() => {
+    setSaved(null);
+    if (!user) return undefined;
+    const onMessage = (e) => {
+      if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
+      const d = e.data;
+      if (!d || d.hsk360 !== 'result' || typeof d.score !== 'number' || !d.max) return;
+      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max })
+        .then(() => setSaved({ score: d.score, max: d.max }))
+        .catch(() => {});
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [lessonId, pageId, user]);
 
   useEffect(() => {
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => {});
@@ -96,12 +116,19 @@ export default function HtmlLessonViewer() {
       {src && (
         <iframe
           key={src}
+          ref={iframeRef}
           title={current?.title || 'Bài học'}
           src={src}
           sandbox={sandboxFor(src)}
           allow="autoplay; fullscreen; microphone"
           className="html-viewer-frame"
         />
+      )}
+      {saved && (
+        <div className="result-notice is-saved" role="status">
+          <span>Đã ghi điểm {saved.score}/{saved.max} vào kết quả bài học. <Link to={`/lessons/${lessonId}/result`}>Xem kết quả</Link></span>
+          <button type="button" className="result-notice-close" aria-label="Đóng thông báo" onClick={() => setSaved(null)}>×</button>
+        </div>
       )}
     </div>
   );
