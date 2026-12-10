@@ -12,6 +12,9 @@ const asyncHandler = require('../utils/asyncHandler');
 const router = express.Router();
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// SĐT Việt Nam/quốc tế: 9-15 chữ số sau khi bỏ khoảng trắng, dấu chấm, gạch, ngoặc, dấu +.
+const normalizePhone = (p) => String(p || '').replace(/[\s.\-()]/g, '').trim();
+const PHONE_RE = /^\+?\d{9,15}$/;
 
 function paymentInfo(order) {
   return {
@@ -28,7 +31,7 @@ async function publicOrder(order) {
   const level = await db.find('levels', order.levelId);
   return {
     code: order.code, status: order.status, amount: order.amount,
-    courseName: level ? level.name : '', name: order.name, email: order.email,
+    courseName: level ? level.name : '', name: order.name, email: order.email || '', phone: order.phone || '',
     createdAt: order.createdAt,
     payment: paymentInfo(order)
   };
@@ -48,17 +51,19 @@ const createLimiter = rateLimit({
 });
 
 router.post('/', createLimiter, asyncHandler(async (req, res) => {
-  const { levelId, name, phone, note, password } = req.body || {};
+  const { levelId, name, note, password } = req.body || {};
+  // SĐT bắt buộc, email không bắt buộc (có email thì mới tạo được tài khoản học online).
   const email = access.normalizeEmail(req.body && req.body.email);
-  if (!name || !String(name).trim() || !EMAIL_RE.test(email)) {
-    return res.status(400).json({ error: 'Vui lòng nhập họ tên và email hợp lệ' });
-  }
+  const phone = normalizePhone(req.body && req.body.phone);
+  if (!name || !String(name).trim()) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
+  if (!PHONE_RE.test(phone)) return res.status(400).json({ error: 'Vui lòng nhập số điện thoại hợp lệ' });
+  if (email && !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Email không hợp lệ (có thể để trống)' });
   const level = await db.find('levels', levelId);
   if (!level || typeof level.price !== 'number' || level.listed === false) {
     return res.status(404).json({ error: 'Khoá học không tồn tại hoặc chưa mở đăng ký' });
   }
-  const existingUser = await svc.findUserByEmail(email);
-  if (!existingUser && (!password || String(password).length < 6)) {
+  const existingUser = email ? await svc.findUserByEmail(email) : null;
+  if (email && !existingUser && (!password || String(password).length < 6)) {
     return res.status(400).json({ error: 'Vui lòng đặt mật khẩu tối thiểu 6 ký tự để đăng nhập sau khi thanh toán' });
   }
   if (existingUser) {
@@ -67,7 +72,9 @@ router.post('/', createLimiter, asyncHandler(async (req, res) => {
   }
 
   // Cùng email + cùng khoá đang chờ thanh toán -> dùng lại đơn cũ, tránh tạo trùng.
-  const pending = (await db.findWhere('orders', (o) => o.email === email && o.levelId === level.id && o.status === 'pending'))[0];
+  // Không có email thì nhận diện theo SĐT.
+  const pending = (await db.findWhere('orders', (o) => o.levelId === level.id && o.status === 'pending'
+    && (email ? o.email === email : !o.email && normalizePhone(o.phone) === phone)))[0];
   if (pending) {
     // Gửi lại form: cập nhật thông tin mới nhất cho danh sách điểm danh.
     const profile = attendance.cleanProfile(req.body);
@@ -78,10 +85,10 @@ router.post('/', createLimiter, asyncHandler(async (req, res) => {
   const order = await db.insert('orders', {
     code: await newOrderCode(),
     levelId: level.id, amount: level.price,
-    name: String(name).trim(), email, phone: String(phone || '').trim(), note: String(note || '').slice(0, 500),
+    name: String(name).trim(), email, phone, note: String(note || '').slice(0, 500),
     profile: attendance.cleanProfile(req.body), // ngày sinh, phụ huynh... để đưa vào danh sách điểm danh
     // Mật khẩu chỉ dùng khi email chưa có tài khoản; chỉ lưu dạng băm.
-    passwordHash: !existingUser && password ? bcrypt.hashSync(String(password), 10) : null,
+    passwordHash: email && !existingUser && password ? bcrypt.hashSync(String(password), 10) : null,
     status: 'pending'
   });
   res.status(201).json(await publicOrder(order));
@@ -114,20 +121,29 @@ router.post('/:id/confirm', requireAuth, requireRole('admin'), asyncHandler(asyn
   const level = await db.find('levels', order.levelId);
   if (!level) return res.status(400).json({ error: 'Khoá học của đơn này không còn tồn tại' });
 
-  const existing = await svc.findUserByEmail(order.email);
-  if (existing && existing.role !== 'student') {
-    return res.status(400).json({ error: 'Email này thuộc tài khoản giáo viên/quản trị, không thể cấp quyền học viên' });
+  // Đơn không có email: admin có thể nhập email lúc xác nhận để tạo tài khoản học online;
+  // bỏ trống -> chỉ ghi nhận đã thanh toán + đưa vào danh sách điểm danh (học trực tiếp).
+  const extraEmail = access.normalizeEmail(req.body && req.body.email);
+  if (!order.email && extraEmail && !EMAIL_RE.test(extraEmail)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  const email = order.email || extraEmail || '';
+  let user = null, created = false, tempPassword = null, enrollment = null;
+  if (email) {
+    const existing = await svc.findUserByEmail(email);
+    if (existing && existing.role !== 'student') {
+      return res.status(400).json({ error: 'Email này thuộc tài khoản giáo viên/quản trị, không thể cấp quyền học viên' });
+    }
+    ({ user, created, tempPassword } = await svc.ensureStudent({ name: order.name, email, passwordHash: order.passwordHash }));
+    enrollment = await svc.grantEnrollment({ user, levelId: order.levelId, orderId: order.id, grantedBy: req.user.id });
   }
-  const { user, created, tempPassword } = await svc.ensureStudent({ name: order.name, email: order.email, passwordHash: order.passwordHash });
-  const enrollment = await svc.grantEnrollment({ user, levelId: order.levelId, orderId: order.id, grantedBy: req.user.id });
   const updated = await db.update('orders', order.id, {
-    status: 'paid', paidAt: new Date().toISOString(), confirmedBy: req.user.id, userId: user.id,
+    status: 'paid', paidAt: new Date().toISOString(), confirmedBy: req.user.id, userId: user ? user.id : null,
+    email,
     passwordHash: null // đã chuyển sang tài khoản, không giữ lại
   });
   // Lỗi hàng chờ điểm danh không được làm hỏng việc cấp quyền học đã xong ở trên.
   await attendance.enqueueOrder(updated, level).catch((e) => console.error('Hàng chờ điểm danh:', e.message));
-  await db.logActivity(req.user.id, 'order_confirm', { orderId: order.id, email: order.email, levelId: order.levelId });
-  res.json({ order: await adminView(updated), enrollment, accountCreated: created, tempPassword });
+  await db.logActivity(req.user.id, 'order_confirm', { orderId: order.id, email, phone: order.phone, levelId: order.levelId });
+  res.json({ order: await adminView(updated), enrollment, accountCreated: created, tempPassword, noAccount: !user });
 }));
 
 router.post('/:id/reject', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {

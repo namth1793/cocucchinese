@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, LogIn, Sparkles, UserPlus } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, LogIn, Mail, Sparkles, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import Logo from '../components/Logo';
@@ -61,6 +61,58 @@ function RegisterForm({ onDone }) {
   );
 }
 
+/** Quên mật khẩu: nhập email -> hệ thống gửi link đặt lại mật khẩu vào email đó. */
+function ForgotForm({ initialEmail, onBack }) {
+  const [email, setEmail] = useState(initialEmail || '');
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      await api.post('/auth/forgot-password', { email });
+      setSent(email.trim());
+    } catch (err) {
+      setError(err?.response?.data?.error || 'Không gửi được yêu cầu, vui lòng thử lại');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (sent) {
+    return (
+      <div className="auth-pending-note">
+        <CheckCircle2 size={22} />
+        <div>
+          <b>Đã gửi yêu cầu cho {sent}</b>
+          <span>Nếu email này có tài khoản, bạn sẽ nhận được thư chứa link đặt lại mật khẩu trong vài phút (link hết hạn sau 30 phút). Không thấy thư thì kiểm tra cả mục Spam/Quảng cáo.</span>
+          <button type="button" className="link-btn" onClick={onBack}>Về trang đăng nhập</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit}>
+      {error && <div className="form-error">{error}</div>}
+      <div className="form-field">
+        <label>Email đã dùng để đăng ký</label>
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" autoFocus />
+      </div>
+      <button type="submit" className="btn-primary btn-block" disabled={loading}>
+        <Mail size={17} />
+        {loading ? 'Đang gửi...' : 'Gửi link đặt lại mật khẩu'}
+      </button>
+      <p className="auth-switch-note">
+        Nhớ ra mật khẩu rồi? <button type="button" className="link-btn" onClick={onBack}>Đăng nhập</button>
+      </p>
+    </form>
+  );
+}
+
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -68,10 +120,9 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showForgotNote, setShowForgotNote] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
-  const mode = searchParams.get('dang-ky') !== null ? 'register' : 'login';
-  const setMode = (m) => { setError(''); setRegistered(''); setSearchParams(m === 'register' ? { 'dang-ky': '' } : {}, { replace: true }); };
+  const mode = searchParams.get('dang-ky') !== null ? 'register' : searchParams.get('quen-mat-khau') !== null ? 'forgot' : 'login';
+  const setMode = (m) => { setError(''); setRegistered(''); setSearchParams(m === 'register' ? { 'dang-ky': '' } : m === 'forgot' ? { 'quen-mat-khau': '' } : {}, { replace: true }); };
   // Email vừa đăng ký xong (đang chờ duyệt) - hiện thông báo thay cho form.
   const [registered, setRegistered] = useState('');
 
@@ -97,16 +148,21 @@ export default function Login() {
           <div className="auth-panel-form-logo"><Logo size="sm" /></div>
           <div className="auth-panel-form-inner">
             <span className="auth-badge-pill"><Sparkles size={12} /> Học mỗi ngày, giỏi tiếng Trung nhanh hơn</span>
-            <h1 className="auth-title">{mode === 'register' ? 'Tạo tài khoản mới ✨' : 'Chào mừng trở lại 👋'}</h1>
+            <h1 className="auth-title">{mode === 'register' ? 'Tạo tài khoản mới ✨' : mode === 'forgot' ? 'Quên mật khẩu? 🔑' : 'Chào mừng trở lại 👋'}</h1>
             <p className="auth-sub">
               {mode === 'register'
                 ? 'Đăng ký xong, tài khoản cần quản trị viên duyệt trước khi đăng nhập được.'
+                : mode === 'forgot'
+                ? 'Nhập email của bạn, chúng tôi sẽ gửi link để tạo mật khẩu mới.'
                 : 'Đăng nhập để tiếp tục hành trình chinh phục HSK/YCT'}
             </p>
+            {mode !== 'forgot' && (
             <div className="auth-mode-tabs" role="tablist">
               <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Đăng nhập</button>
               <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Đăng ký</button>
             </div>
+            )}
+            {mode === 'forgot' && <ForgotForm initialEmail={email} onBack={() => setMode('login')} />}
             {mode === 'register' && registered && (
               <div className="auth-pending-note">
                 <CheckCircle2 size={22} />
@@ -128,13 +184,10 @@ export default function Login() {
               <div className="form-field">
                 <div className="auth-field-row">
                   <label>Mật khẩu</label>
-                  <button type="button" className="auth-forgot-link" onClick={() => setShowForgotNote((v) => !v)}>Quên mật khẩu?</button>
+                  <button type="button" className="auth-forgot-link" onClick={() => setMode('forgot')}>Quên mật khẩu?</button>
                 </div>
                 <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
               </div>
-              {showForgotNote && (
-                <p className="auth-forgot-note">Vui lòng liên hệ quản trị viên để được cấp lại mật khẩu.</p>
-              )}
               <button type="submit" className="btn-primary btn-block" disabled={loading}>
                 <LogIn size={17} />
                 {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}

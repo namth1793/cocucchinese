@@ -504,7 +504,6 @@ input, select, textarea { font-family: inherit; }
 .auth-pending-note > svg { flex-shrink: 0; margin-top: 2px; }
 .auth-pending-note b { display: block; margin-bottom: 4px; }
 .auth-pending-note span { display: block; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
-.auth-forgot-note { font-size: 12px; color: var(--ink-soft); background: var(--bg-alt); border-radius: var(--radius-sm); padding: 8px 10px; margin: -6px 0 12px; }
 .auth-field-row { display: flex; align-items: baseline; justify-content: space-between; }
 
 .auth-illustration { display: flex; flex-direction: column; align-items: center; margin-bottom: 22px; position: relative; z-index: 1; }

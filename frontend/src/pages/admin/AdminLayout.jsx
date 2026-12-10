@@ -169,11 +169,9 @@ export default function AdminLayout() {
               Học viên &amp; thanh toán
             </NavLink>
           )}
-          {user.role === 'admin' && (
-            <NavLink to="/admin/users" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-              Người dùng
-            </NavLink>
-          )}
+          <NavLink to="/admin/users" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+            {user.role === 'admin' ? 'Tài khoản' : 'Tài khoản học sinh'}
+          </NavLink>
           {user.role === 'admin' && (
             <NavLink to="/admin/consultations" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Đăng ký tư vấn
@@ -255,11 +253,9 @@ export default function AdminLayout() {
               <ReceiptText size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Học viên
             </NavLink>
           )}
-          {user.role === 'admin' && (
-            <NavLink to="/admin/users" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
-              <ShieldCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Người dùng
-            </NavLink>
-          )}
+          <NavLink to="/admin/users" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+            <ShieldCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />{user.role === 'admin' ? 'Tài khoản' : 'Học sinh'}
+          </NavLink>
           {user.role === 'admin' && (
             <NavLink to="/admin/consultations" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <Inbox size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Tư vấn

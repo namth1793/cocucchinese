@@ -47,25 +47,27 @@ function OrderForm({ course }) {
   return (
     <form className="card pub-order-card" id="dang-ky-khoa" onSubmit={submit}>
       <div className="pub-order-price">{formatVnd(course.price)}</div>
-      <p className="pub-order-hint">Đăng ký → chuyển khoản → nhận quyền học bằng email bạn nhập bên dưới.</p>
+      <p className="pub-order-hint">Đăng ký → chuyển khoản → trung tâm liên hệ qua số điện thoại. Có email thì bạn nhận thêm tài khoản học online.</p>
       {error && <div className="form-error">{error}</div>}
       <div className="form-field">
         <label>Họ và tên</label>
         <input value={form.name} onChange={set('name')} required />
       </div>
       <div className="form-field">
-        <label>Email dùng để đăng nhập học</label>
-        <input type="email" value={form.email} onChange={set('email')} required />
+        <label>Số điện thoại</label>
+        <input value={form.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" required pattern="[\d\s.+()\-]{9,20}" title="Nhập số điện thoại hợp lệ" />
       </div>
       <div className="form-field">
-        <label>Số điện thoại (không bắt buộc)</label>
-        <input value={form.phone} onChange={set('phone')} inputMode="tel" />
+        <label>Email (không bắt buộc, dùng để đăng nhập học online)</label>
+        <input type="email" value={form.email} onChange={set('email')} autoComplete="email" />
       </div>
+      {form.email.trim() && (
       <div className="form-field">
         <label>Mật khẩu đăng nhập (tối thiểu 6 ký tự)</label>
         <input type="password" value={form.password} onChange={set('password')} minLength={6} autoComplete="new-password" />
         <span className="pub-field-note">Nếu email này đã có tài khoản, bạn vẫn dùng mật khẩu cũ để đăng nhập.</span>
       </div>
+      )}
       <details className="pub-order-more">
         <summary>Thông tin học viên (không bắt buộc, giúp trung tâm xếp lớp)</summary>
         <div className="form-field">

@@ -65,7 +65,7 @@ router.post('/register', registerLimit, asyncHandler(async (req, res) => {
     return res.status(409).json({
       error: existing.status === 'pending'
         ? 'Email này đã đăng ký và đang chờ quản trị viên duyệt.'
-        : 'Email này đã có tài khoản. Vui lòng đăng nhập (quên mật khẩu thì liên hệ quản trị viên).'
+        : 'Email này đã có tài khoản. Vui lòng đăng nhập (quên mật khẩu thì bấm "Quên mật khẩu?" để lấy lại qua email).'
     });
   }
   const user = await db.insert('users', {
@@ -103,6 +103,91 @@ router.post('/change-password', requireAuth, asyncHandler(async (req, res) => {
   await db.update('users', user.id, { passwordHash: bcrypt.hashSync(newPassword, 10), activeSessions: sessions });
   await db.logActivity(user.id, 'change_password', { ip: req.ip });
   res.json({ success: true });
+}));
+
+// ---------- Quên mật khẩu: tự lấy lại qua email ----------
+// 1) POST /forgot-password {email}: nếu email có tài khoản -> gửi mail kèm link đặt lại
+//    (token ngẫu nhiên, DB chỉ lưu SHA-256 của token, hết hạn sau 30 phút, dùng 1 lần).
+//    Luôn trả cùng 1 câu trả lời để không lộ email nào có tài khoản.
+// 2) POST /reset-password {token, password}: đổi mật khẩu, đăng xuất mọi thiết bị.
+const mailer = require('../services/mailer');
+const RESET_TTL_MS = 30 * 60 * 1000;
+const hashToken = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
+const forgotLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 5, message: { error: 'Bạn yêu cầu quá nhiều lần, vui lòng thử lại sau 15 phút.' } });
+const resetLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { error: 'Thử quá nhiều lần, vui lòng thử lại sau.' } });
+
+// Link trong mail trỏ về đúng trang web người dùng đang mở (nếu nằm trong FRONTEND_URL).
+function frontendBase(req) {
+  const allowed = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+  const origin = String(req.headers.origin || '').replace(/\/$/, '');
+  if (origin && allowed.includes(origin)) return origin;
+  return allowed[0] || origin || 'http://localhost:5173';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+router.post('/forgot-password', forgotLimit, asyncHandler(async (req, res) => {
+  const email = access.normalizeEmail(req.body.email);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  if (!mailer.isConfigured() && process.env.MAIL_DEV_LOG !== '1') {
+    return res.status(503).json({ error: 'Hệ thống chưa bật gửi email. Vui lòng liên hệ quản trị viên để được cấp lại mật khẩu.' });
+  }
+  const done = () => res.json({ success: true });
+  const user = (await db.findWhere('users', (u) => access.normalizeEmail(u.email) === email))[0];
+  if (!user || user.status === 'locked') return done();
+  // Chống gửi dồn: mỗi tài khoản tối đa 1 mail/phút.
+  const last = user.passwordResetRequestedAt ? Date.parse(user.passwordResetRequestedAt) : 0;
+  if (Date.now() - last < 60 * 1000) return done();
+
+  const token = crypto.randomBytes(32).toString('hex');
+  const now = new Date();
+  await db.update('users', user.id, {
+    passwordResetHash: hashToken(token),
+    passwordResetExpires: new Date(now.getTime() + RESET_TTL_MS).toISOString(),
+    passwordResetRequestedAt: now.toISOString()
+  });
+  const link = `${frontendBase(req)}/dat-lai-mat-khau?token=${token}`;
+  const name = escapeHtml(user.name || 'bạn');
+  try {
+    await mailer.sendMail({
+      to: user.email,
+      subject: 'HSK 360 - Đặt lại mật khẩu',
+      text: `Xin chào ${user.name || 'bạn'},\n\nBạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu tài khoản HSK 360.\nMở link sau để tạo mật khẩu mới (hết hạn sau 30 phút):\n${link}\n\nNếu không phải bạn yêu cầu, hãy bỏ qua email này - mật khẩu hiện tại vẫn giữ nguyên.`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;max-width:520px">
+        <p>Xin chào <b>${name}</b>,</p>
+        <p>Bạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu tài khoản <b>HSK 360</b>.</p>
+        <p style="margin:24px 0"><a href="${link}" style="background:#e53935;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;display:inline-block">Đặt lại mật khẩu</a></p>
+        <p style="font-size:13px;color:#666">Link hết hạn sau 30 phút và chỉ dùng được 1 lần. Nếu nút không bấm được, chép link này vào trình duyệt:<br><span style="word-break:break-all">${link}</span></p>
+        <p style="font-size:13px;color:#666">Nếu không phải bạn yêu cầu, hãy bỏ qua email này - mật khẩu hiện tại vẫn giữ nguyên.</p>
+      </div>`
+    });
+  } catch (err) {
+    console.error('[forgot-password] gửi mail lỗi:', err?.response?.data || err.message);
+    await db.update('users', user.id, { passwordResetRequestedAt: null });
+    return res.status(502).json({ error: 'Không gửi được email lúc này, vui lòng thử lại sau ít phút.' });
+  }
+  await db.logActivity(user.id, 'forgot_password_request', { ip: req.ip });
+  done();
+}));
+
+router.post('/reset-password', resetLimit, asyncHandler(async (req, res) => {
+  const token = String(req.body.token || '');
+  const password = String(req.body.password || '');
+  if (password.length < 6 || password.length > 128) return res.status(400).json({ error: 'Mật khẩu mới phải từ 6 đến 128 ký tự' });
+  const invalid = () => res.status(400).json({ error: 'Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu gửi lại email.', code: 'RESET_TOKEN_INVALID' });
+  if (!/^[a-f0-9]{64}$/.test(token)) return invalid();
+  const h = hashToken(token);
+  const user = (await db.findWhere('users', (u) => u.passwordResetHash === h))[0];
+  if (!user || !user.passwordResetExpires || Date.parse(user.passwordResetExpires) < Date.now()) return invalid();
+  await db.update('users', user.id, {
+    passwordHash: bcrypt.hashSync(password, 10),
+    activeSessions: [],
+    passwordResetHash: null, passwordResetExpires: null, passwordResetRequestedAt: null
+  });
+  await db.logActivity(user.id, 'reset_password_via_email', { ip: req.ip });
+  res.json({ success: true, email: user.email });
 }));
 
 module.exports = router;

@@ -4,6 +4,7 @@ import { RequireAuth, RequireStaff } from './components/RequireAuth';
 import { useAuth } from './context/AuthContext';
 
 import Login from './pages/Login';
+import ResetPassword from './pages/ResetPassword';
 import Home from './pages/Home';
 import Courses from './pages/Courses';
 import CourseDetail from './pages/CourseDetail';
@@ -89,6 +90,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/dat-lai-mat-khau" element={<ResetPassword />} />
       <Route path="/register" element={<Navigate to="/courses" replace />} />
 
       <Route element={<PublicLayout />}>

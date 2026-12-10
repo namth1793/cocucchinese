@@ -60,7 +60,7 @@ export default function OrderStatus() {
           <StatusBadge kind="order" status={order.status} />
         </div>
         <p style={{ margin: '0 0 4px' }}><b>{order.courseName}</b> · {formatVnd(order.amount)}</p>
-        <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: 13.5 }}>{order.name} · {order.email}</p>
+        <p style={{ margin: 0, color: 'var(--ink-soft)', fontSize: 13.5 }}>{[order.name, order.phone, order.email].filter(Boolean).join(' · ')}</p>
       </div>
 
       {order.status === 'pending' && (
@@ -88,10 +88,18 @@ export default function OrderStatus() {
         <div className="card" style={{ textAlign: 'center' }}>
           <CheckCircle2 size={34} color="var(--jade)" />
           <h3 style={{ margin: '8px 0 4px' }}>Thanh toán đã được xác nhận</h3>
-          <p style={{ color: 'var(--ink-soft)', margin: '0 0 14px' }}>
-            Email <b>{order.email}</b> đã được cấp quyền học. Đăng nhập bằng email này để vào khoá học.
-          </p>
-          <Link to="/login" className="btn-primary">Đăng nhập để học</Link>
+          {order.email ? (
+            <>
+              <p style={{ color: 'var(--ink-soft)', margin: '0 0 14px' }}>
+                Email <b>{order.email}</b> đã được cấp quyền học. Đăng nhập bằng email này để vào khoá học.
+              </p>
+              <Link to="/login" className="btn-primary">Đăng nhập để học</Link>
+            </>
+          ) : (
+            <p style={{ color: 'var(--ink-soft)', margin: 0 }}>
+              Trung tâm sẽ liên hệ qua số điện thoại <b>{order.phone}</b> để xếp lớp cho bạn.
+            </p>
+          )}
         </div>
       )}
 

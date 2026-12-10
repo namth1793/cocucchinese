@@ -34,13 +34,25 @@ function OrdersTab({ setNotice, onChanged }) {
   useEffect(() => { load(); }, [filter]);
 
   const confirm = async (o) => {
-    if (!window.confirm(`Xác nhận đã nhận ${formatVnd(o.amount)} từ ${o.email} và cấp quyền học "${o.courseName}"?`)) return;
+    const who = o.email || `${o.name} (${o.phone})`;
+    let email = o.email;
+    if (!email) {
+      // Đơn chỉ có SĐT: nhập email để tạo tài khoản học online, bỏ trống nếu chỉ học trực tiếp.
+      const typed = window.prompt(`Đơn của ${who} không có email.
+Xác nhận đã nhận ${formatVnd(o.amount)} cho khoá "${o.courseName}".
+
+Nhập email học viên để tạo tài khoản học online (bỏ trống nếu chỉ học trực tiếp):`, '');
+      if (typed === null) return;
+      email = typed.trim();
+    } else if (!window.confirm(`Xác nhận đã nhận ${formatVnd(o.amount)} từ ${who} và cấp quyền học "${o.courseName}"?`)) return;
     setBusy(o.id);
     try {
-      const { data } = await api.post(`/orders/${o.id}/confirm`);
+      const { data } = await api.post(`/orders/${o.id}/confirm`, o.email ? {} : { email });
       setNotice({
-        message: `Đã cấp quyền "${o.courseName}" cho ${o.email}.`,
-        email: o.email, tempPassword: data.tempPassword, accountCreated: data.accountCreated
+        message: data.noAccount
+          ? `Đã xác nhận thanh toán "${o.courseName}" cho ${who} (không có email nên chưa tạo tài khoản học online; đã đưa vào danh sách điểm danh).`
+          : `Đã cấp quyền "${o.courseName}" cho ${email}.`,
+        email, tempPassword: data.tempPassword, accountCreated: data.accountCreated
       });
       onChanged();
     } catch (err) {
@@ -75,7 +87,7 @@ function OrdersTab({ setNotice, onChanged }) {
               <tr key={o.id}>
                 <td><b>{o.code}</b></td>
                 <td>{fmtDate(o.createdAt)}</td>
-                <td>{o.name}<br /><span className="cell-sub">{o.email}{o.phone ? ` · ${o.phone}` : ''}</span>{o.profile && Object.keys(o.profile).length > 0 && <><br /><span className="cell-sub">{['dob', 'parent', 'address', 'goal', 'schedule'].map((k) => o.profile[k]).filter(Boolean).join(' · ')}</span></>}{o.note && <><br /><span className="cell-sub">“{o.note}”</span></>}</td>
+                <td>{o.name}<br /><span className="cell-sub">{[o.phone, o.email || '(không có email)'].filter(Boolean).join(' · ')}</span>{o.profile && Object.keys(o.profile).length > 0 && <><br /><span className="cell-sub">{['dob', 'parent', 'address', 'goal', 'schedule'].map((k) => o.profile[k]).filter(Boolean).join(' · ')}</span></>}{o.note && <><br /><span className="cell-sub">“{o.note}”</span></>}</td>
                 <td>{o.courseName}</td>
                 <td>{formatVnd(o.amount)}</td>
                 <td>
