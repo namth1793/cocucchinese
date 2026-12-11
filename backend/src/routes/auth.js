@@ -7,6 +7,7 @@ const db = require('../db');
 const { requireAuth, JWT_SECRET } = require('../middleware/auth');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const svc = require('../services/enrollmentService');
 
 const router = express.Router();
 const MAX_DEVICES = 2;
@@ -27,12 +28,13 @@ async function issueSession(user, req) {
 }
 
 router.post('/login', asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
-  const wanted = access.normalizeEmail(email);
-  const user = (await db.findWhere('users', (u) => access.normalizeEmail(u.email) === wanted))[0];
-  const passwordless = ADMIN_PASSWORDLESS && user?.role === 'admin';
+  // Tên đăng nhập: số điện thoại hoặc email (trường cũ `email` vẫn nhận để không hỏng bản app cũ).
+  const { password } = req.body;
+  const login = req.body.login ?? req.body.email;
+  const user = await svc.findUserByLogin(login);
+  const passwordless = ADMIN_PASSWORDLESS && user?.role === 'admin' && String(login).includes('@');
   if (!user || (!passwordless && !bcrypt.compareSync(String(password || ''), user.passwordHash))) {
-    return res.status(401).json({ error: 'Sai email hoặc mật khẩu' });
+    return res.status(401).json({ error: 'Sai số điện thoại/email hoặc mật khẩu' });
   }
   if (user.status === 'locked') return res.status(403).json({ error: 'Tài khoản đã bị khóa' });
   if (user.status === 'pending') {
@@ -40,13 +42,13 @@ router.post('/login', asyncHandler(async (req, res) => {
   }
   if (!(await access.hasAnyAccess(user))) {
     return res.status(403).json({
-      error: 'Email này chưa được cấp quyền truy cập khoá học nào. Vui lòng đăng ký/thanh toán một khoá học hoặc liên hệ quản trị viên.',
+      error: 'Tài khoản này chưa được cấp quyền truy cập khoá học nào. Vui lòng đăng ký/thanh toán một khoá học hoặc liên hệ quản trị viên.',
       code: 'NO_COURSE_ACCESS'
     });
   }
   const token = await issueSession(user, req);
   await db.logActivity(user.id, 'login', { ip: req.ip, passwordless });
-  res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+  res.json({ token, user: { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: user.role } });
 }));
 
 // Tự đăng ký tài khoản học viên: tạo ở trạng thái "pending", chỉ đăng nhập được sau khi admin duyệt
@@ -55,25 +57,28 @@ const registerLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 10, message: { 
 router.post('/register', registerLimit, asyncHandler(async (req, res) => {
   const name = String(req.body.name || '').trim().slice(0, 100);
   const email = access.normalizeEmail(req.body.email);
-  const phone = String(req.body.phone || '').trim().slice(0, 30);
+  const phone = access.normalizePhone(req.body.phone);
   const password = String(req.body.password || '');
   if (!name) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  if (!access.isValidPhone(phone)) return res.status(400).json({ error: 'Vui lòng nhập số điện thoại hợp lệ (dùng để đăng nhập)' });
+  if (email && !access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ (có thể để trống)' });
   if (password.length < 6) return res.status(400).json({ error: 'Mật khẩu tối thiểu 6 ký tự' });
-  const existing = (await db.findWhere('users', (u) => access.normalizeEmail(u.email) === email))[0];
+  const [byPhone, byEmail] = await Promise.all([svc.findUserByPhone(phone), svc.findUserByEmail(email)]);
+  const existing = byPhone || byEmail;
   if (existing) {
+    const what = byPhone ? 'Số điện thoại' : 'Email';
     return res.status(409).json({
       error: existing.status === 'pending'
-        ? 'Email này đã đăng ký và đang chờ quản trị viên duyệt.'
-        : 'Email này đã có tài khoản. Vui lòng đăng nhập (quên mật khẩu thì bấm "Quên mật khẩu?" để lấy lại qua email).'
+        ? `${what} này đã đăng ký và đang chờ quản trị viên duyệt.`
+        : `${what} này đã có tài khoản. Vui lòng đăng nhập.`
     });
   }
   const user = await db.insert('users', {
     name, email, phone, passwordHash: bcrypt.hashSync(password, 10),
     role: 'student', status: 'pending', activeSessions: [], registeredAt: new Date().toISOString()
   });
-  await db.logActivity(user.id, 'register', { email });
-  res.status(201).json({ pending: true, email });
+  await db.logActivity(user.id, 'register', { email, phone });
+  res.status(201).json({ pending: true, email, phone });
 }));
 
 router.post('/logout', requireAuth, asyncHandler(async (req, res) => {
@@ -129,14 +134,16 @@ function escapeHtml(s) {
 }
 
 router.post('/forgot-password', forgotLimit, asyncHandler(async (req, res) => {
-  const email = access.normalizeEmail(req.body.email);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  // Nhận SĐT hoặc email; link luôn gửi về email của tài khoản.
+  const login = String(req.body.login ?? req.body.email ?? '').trim();
+  const byEmail = login.includes('@');
+  if (byEmail ? !access.isValidEmail(login) : !access.isValidPhone(login)) return res.status(400).json({ error: 'Vui lòng nhập số điện thoại hoặc email hợp lệ' });
   if (!mailer.isConfigured() && process.env.MAIL_DEV_LOG !== '1') {
     return res.status(503).json({ error: 'Hệ thống chưa bật gửi email. Vui lòng liên hệ quản trị viên để được cấp lại mật khẩu.' });
   }
   const done = () => res.json({ success: true });
-  const user = (await db.findWhere('users', (u) => access.normalizeEmail(u.email) === email))[0];
-  if (!user || user.status === 'locked') return done();
+  const user = await svc.findUserByLogin(login);
+  if (!user || user.status === 'locked' || !user.email) return done();
   // Chống gửi dồn: mỗi tài khoản tối đa 1 mail/phút.
   const last = user.passwordResetRequestedAt ? Date.parse(user.passwordResetRequestedAt) : 0;
   if (Date.now() - last < 60 * 1000) return done();
@@ -187,7 +194,7 @@ router.post('/reset-password', resetLimit, asyncHandler(async (req, res) => {
     passwordResetHash: null, passwordResetExpires: null, passwordResetRequestedAt: null
   });
   await db.logActivity(user.id, 'reset_password_via_email', { ip: req.ip });
-  res.json({ success: true, email: user.email });
+  res.json({ success: true, email: user.email || '', phone: user.phone || '' });
 }));
 
 module.exports = router;

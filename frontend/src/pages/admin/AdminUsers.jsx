@@ -18,7 +18,7 @@ export default function AdminUsers() {
   const [logs, setLogs] = useState([]);
   const [tab, setTab] = useState('student');
   const [query, setQuery] = useState('');
-  const emptyForm = { name: '', email: '', password: '', role: 'student' };
+  const emptyForm = { name: '', phone: '', email: '', password: '', role: 'student' };
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null); // { id, name, email, phone, role }
@@ -147,7 +147,8 @@ export default function AdminUsers() {
             {error && <div className="form-error">{error}</div>}
             <div className="admin-form-row">
               <div className="form-field"><label>Họ tên</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></div>
-              <div className="form-field"><label>Email</label><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
+              <div className="form-field"><label>Số điện thoại (tên đăng nhập)</label><input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} inputMode="tel" /></div>
+              <div className="form-field"><label>Email (không bắt buộc)</label><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
             </div>
             <div className="admin-form-row">
               <div className="form-field"><label>Mật khẩu</label><input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Mặc định: 123456" autoComplete="new-password" /></div>
@@ -175,10 +176,10 @@ export default function AdminUsers() {
               {editError && <div className="form-error">{editError}</div>}
               <div className="admin-form-row">
                 <div className="form-field"><label>Họ tên</label><input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} required /></div>
-                <div className="form-field"><label>Email</label><input type="email" value={editing.email} onChange={(e) => setEditing({ ...editing, email: e.target.value })} required /></div>
+                <div className="form-field"><label>Email</label><input type="email" value={editing.email} onChange={(e) => setEditing({ ...editing, email: e.target.value })} /></div>
               </div>
               <div className="admin-form-row">
-                <div className="form-field"><label>Điện thoại</label><input value={editing.phone} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></div>
+                <div className="form-field"><label>Số điện thoại (tên đăng nhập)</label><input value={editing.phone} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></div>
                 {isAdmin && editing.id !== me?.id && (
                   <div className="form-field">
                     <label>Vai trò</label>

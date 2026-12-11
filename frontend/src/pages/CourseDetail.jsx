@@ -12,7 +12,7 @@ function OrderForm({ course }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    name: user?.name || '', email: user?.email || '', phone: '', password: '', note: '',
+    name: user?.name || '', email: user?.email || '', phone: user?.phone || '', password: '', note: '',
     dob: '', parent: '', address: '', goal: '', schedule: ''
   });
   const [error, setError] = useState('');
@@ -47,25 +47,26 @@ function OrderForm({ course }) {
   return (
     <form className="card pub-order-card" id="dang-ky-khoa" onSubmit={submit}>
       <div className="pub-order-price">{formatVnd(course.price)}</div>
-      <p className="pub-order-hint">Đăng ký → chuyển khoản → trung tâm liên hệ qua số điện thoại. Có email thì bạn nhận thêm tài khoản học online.</p>
+      <p className="pub-order-hint">Đăng ký → chuyển khoản → trung tâm xác nhận. Sau đó bạn đăng nhập học online bằng <b>số điện thoại</b> và mật khẩu đặt ở dưới.</p>
       {error && <div className="form-error">{error}</div>}
       <div className="form-field">
         <label>Họ và tên</label>
         <input value={form.name} onChange={set('name')} required />
       </div>
       <div className="form-field">
-        <label>Số điện thoại</label>
-        <input value={form.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" required pattern="[\d\s.+()\-]{9,20}" title="Nhập số điện thoại hợp lệ" />
+        <label>Số điện thoại (dùng làm tài khoản đăng nhập)</label>
+        <input type="tel" value={form.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" required pattern="[\d\s.+()\-]{9,20}" title="Nhập số điện thoại hợp lệ" />
       </div>
       <div className="form-field">
-        <label>Email (không bắt buộc, dùng để đăng nhập học online)</label>
+        <label>Email (không bắt buộc)</label>
         <input type="email" value={form.email} onChange={set('email')} autoComplete="email" />
+        <span className="pub-field-note">Có email thì đăng nhập bằng email cũng được, và tự lấy lại mật khẩu khi quên.</span>
       </div>
-      {form.email.trim() && (
+      {!user && (
       <div className="form-field">
         <label>Mật khẩu đăng nhập (tối thiểu 6 ký tự)</label>
         <input type="password" value={form.password} onChange={set('password')} minLength={6} autoComplete="new-password" />
-        <span className="pub-field-note">Nếu email này đã có tài khoản, bạn vẫn dùng mật khẩu cũ để đăng nhập.</span>
+        <span className="pub-field-note">Bắt buộc với tài khoản mới. Số điện thoại/email này đã có tài khoản thì bỏ trống, bạn vẫn dùng mật khẩu cũ.</span>
       </div>
       )}
       <details className="pub-order-more">

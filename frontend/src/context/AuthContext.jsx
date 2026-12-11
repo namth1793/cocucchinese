@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   });
 
   const login = useCallback(async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
+    const { data } = await api.post('/auth/login', { login: email, password });
     localStorage.setItem('cocuc_token', data.token);
     localStorage.setItem('cocuc_user', JSON.stringify(data.user));
     setUser(data.user);

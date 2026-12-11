@@ -22,7 +22,7 @@ function RegisterForm({ onDone }) {
       const { data } = await api.post('/auth/register', {
         name: form.name, email: form.email, phone: form.phone, password: form.password
       });
-      onDone(data.email);
+      onDone(data.phone || form.phone);
     } catch (err) {
       setError(err?.response?.data?.error || 'Đăng ký thất bại, vui lòng thử lại');
     } finally {
@@ -38,12 +38,13 @@ function RegisterForm({ onDone }) {
         <input value={form.name} onChange={set('name')} required maxLength={100} autoComplete="name" />
       </div>
       <div className="form-field">
-        <label>Email (dùng để đăng nhập)</label>
-        <input type="email" value={form.email} onChange={set('email')} required autoComplete="email" />
+        <label>Số điện thoại (dùng để đăng nhập)</label>
+        <input type="tel" value={form.phone} onChange={set('phone')} required inputMode="tel" maxLength={30} autoComplete="tel" placeholder="VD: 0912 345 678" />
       </div>
       <div className="form-field">
-        <label>Số điện thoại (không bắt buộc)</label>
-        <input value={form.phone} onChange={set('phone')} inputMode="tel" maxLength={30} autoComplete="tel" />
+        <label>Email (không bắt buộc)</label>
+        <input type="email" value={form.email} onChange={set('email')} autoComplete="email" />
+        <small className="field-hint">Có email thì đăng nhập bằng email cũng được, và tự lấy lại mật khẩu qua email khi quên.</small>
       </div>
       <div className="form-field">
         <label>Mật khẩu (tối thiểu 6 ký tự)</label>
@@ -61,7 +62,7 @@ function RegisterForm({ onDone }) {
   );
 }
 
-/** Quên mật khẩu: nhập email -> hệ thống gửi link đặt lại mật khẩu vào email đó. */
+/** Quên mật khẩu: nhập SĐT hoặc email -> hệ thống gửi link đặt lại mật khẩu vào email của tài khoản. */
 function ForgotForm({ initialEmail, onBack }) {
   const [email, setEmail] = useState(initialEmail || '');
   const [error, setError] = useState('');
@@ -73,7 +74,7 @@ function ForgotForm({ initialEmail, onBack }) {
     setError('');
     setLoading(true);
     try {
-      await api.post('/auth/forgot-password', { email });
+      await api.post('/auth/forgot-password', { login: email });
       setSent(email.trim());
     } catch (err) {
       setError(err?.response?.data?.error || 'Không gửi được yêu cầu, vui lòng thử lại');
@@ -88,7 +89,7 @@ function ForgotForm({ initialEmail, onBack }) {
         <CheckCircle2 size={22} />
         <div>
           <b>Đã gửi yêu cầu cho {sent}</b>
-          <span>Nếu email này có tài khoản, bạn sẽ nhận được thư chứa link đặt lại mật khẩu trong vài phút (link hết hạn sau 30 phút). Không thấy thư thì kiểm tra cả mục Spam/Quảng cáo.</span>
+          <span>Nếu tài khoản này có email, bạn sẽ nhận được thư chứa link đặt lại mật khẩu trong vài phút (link hết hạn sau 30 phút). Không thấy thư thì kiểm tra cả mục Spam/Quảng cáo. Tài khoản chưa có email: vui lòng liên hệ trung tâm để được cấp lại mật khẩu.</span>
           <button type="button" className="link-btn" onClick={onBack}>Về trang đăng nhập</button>
         </div>
       </div>
@@ -99,8 +100,8 @@ function ForgotForm({ initialEmail, onBack }) {
     <form onSubmit={submit}>
       {error && <div className="form-error">{error}</div>}
       <div className="form-field">
-        <label>Email đã dùng để đăng ký</label>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" autoFocus />
+        <label>Số điện thoại hoặc email của tài khoản</label>
+        <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" autoFocus />
       </div>
       <button type="submit" className="btn-primary btn-block" disabled={loading}>
         <Mail size={17} />
@@ -153,7 +154,7 @@ export default function Login() {
               {mode === 'register'
                 ? 'Đăng ký xong, tài khoản cần quản trị viên duyệt trước khi đăng nhập được.'
                 : mode === 'forgot'
-                ? 'Nhập email của bạn, chúng tôi sẽ gửi link để tạo mật khẩu mới.'
+                ? 'Nhập số điện thoại hoặc email, chúng tôi sẽ gửi link tạo mật khẩu mới về email của tài khoản.'
                 : 'Đăng nhập để tiếp tục hành trình chinh phục HSK/YCT'}
             </p>
             {mode !== 'forgot' && (
@@ -168,7 +169,7 @@ export default function Login() {
                 <CheckCircle2 size={22} />
                 <div>
                   <b>Đã gửi đăng ký cho {registered}</b>
-                  <span>Tài khoản đang chờ quản trị viên duyệt. Sau khi được duyệt, bạn đăng nhập bằng email và mật khẩu vừa tạo.</span>
+                  <span>Tài khoản đang chờ quản trị viên duyệt. Sau khi được duyệt, bạn đăng nhập bằng số điện thoại (hoặc email nếu có) và mật khẩu vừa tạo.</span>
                   <button type="button" className="link-btn" onClick={() => setMode('login')}>Về trang đăng nhập</button>
                 </div>
               </div>
@@ -178,8 +179,8 @@ export default function Login() {
             <form onSubmit={submit}>
               {error && <div className="form-error">{error}</div>}
               <div className="form-field">
-                <label>Email</label>
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <label>Số điện thoại hoặc email</label>
+                <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" placeholder="VD: 0912345678" />
               </div>
               <div className="form-field">
                 <div className="auth-field-row">

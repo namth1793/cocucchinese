@@ -1,5 +1,6 @@
 const db = require('../db');
 const asyncHandler = require('./asyncHandler');
+const { workbookParentId } = require('./workbooks');
 
 /**
  * Quyền truy cập khoá học (mỗi "khoá học" = 1 cấp độ / level).
@@ -39,6 +40,20 @@ const isHskCourse = (level) => !!level && (level.type === 'HSK' || /(^|\s)HSK\s*
 
 const isStaff = (user) => !!user && (user.role === 'admin' || user.role === 'teacher');
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
+/**
+ * SĐT dạng chuẩn để so khớp/đăng nhập: bỏ khoảng trắng, dấu chấm, gạch, ngoặc;
+ * số Việt Nam +84xxx / 84xxxxxxxxx đổi về 0xxx (gõ kiểu nào cũng ra cùng 1 tài khoản).
+ */
+function normalizePhone(phone) {
+  let p = String(phone || '').replace(/[\s.\-()]/g, '').trim();
+  if (p.startsWith('+84')) p = '0' + p.slice(3);
+  else if (/^84\d{9}$/.test(p)) p = '0' + p.slice(2);
+  return p;
+}
+const PHONE_RE = /^\+?\d{9,15}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const isValidPhone = (p) => PHONE_RE.test(normalizePhone(p));
+const isValidEmail = (e) => EMAIL_RE.test(normalizeEmail(e));
 
 /** Khoá đang mở bán = cấp độ đã đặt học phí và không bị ẩn (cùng điều kiện với trang /courses). */
 const isForSale = (level) => !!level && typeof level.price === 'number' && level.price >= 0 && level.listed !== false;
@@ -98,10 +113,26 @@ async function hasAnyAccess(user) {
   return OPEN_ACCESS || isStaff(user) || (await activeEnrollments(user.id)).length > 0;
 }
 
+/**
+ * Các cấp độ học viên được học nhờ đã mua/được cấp quyền: khoá đã mua + sách bài tập
+ * của khoá đó (sách bài tập là cấp độ riêng nhưng nằm trong khoá chính, mua khoá là có luôn).
+ */
+async function enrolledLevelIds(user) {
+  if (!user) return new Set();
+  const ids = new Set((await activeEnrollments(user.id)).map((e) => e.levelId));
+  if (!ids.size) return ids;
+  const levels = await db.all('levels');
+  levels.forEach((l) => {
+    const parent = workbookParentId(l, levels);
+    if (parent && ids.has(parent)) ids.add(l.id);
+  });
+  return ids;
+}
+
 /** null = không giới hạn (staff); ngược lại là Set các levelId được phép xem (khách: rỗng). */
 async function allowedLevelIds(user) {
   if (isStaff(user)) return null;
-  const ids = new Set(user ? (await activeEnrollments(user.id)).map((e) => e.levelId) : []);
+  const ids = await enrolledLevelIds(user);
   (await db.all('levels')).filter(isFreeCourse).forEach((l) => ids.add(l.id));
   return ids;
 }
@@ -110,7 +141,7 @@ async function canAccessLevel(user, levelId) {
   if (isStaff(user)) return true;
   if (isFreeCourse(await db.find('levels', levelId))) return true;
   if (!user) return false;
-  return (await activeEnrollments(user.id)).some((e) => e.levelId === levelId);
+  return (await enrolledLevelIds(user)).has(levelId);
 }
 
 async function canAccessLesson(user, lessonId) {
@@ -147,7 +178,14 @@ async function canAccessItem(user, item) {
 /** Lần đầu học viên mở nội dung khoá học: "đã mua" -> "đang học". */
 async function markLearning(user, levelId) {
   if (!user || isStaff(user)) return;
-  const enr = (await db.findWhere('enrollments', (e) => e.userId === user.id && e.levelId === levelId))[0];
+  let enr = (await db.findWhere('enrollments', (e) => e.userId === user.id && e.levelId === levelId))[0];
+  if (!enr) {
+    // Học sách bài tập cũng tính là bắt đầu học khoá chính.
+    const levels = await db.all('levels');
+    const level = levels.find((l) => l.id === levelId);
+    const parent = level ? workbookParentId(level, levels) : null;
+    if (parent) enr = (await db.findWhere('enrollments', (e) => e.userId === user.id && e.levelId === parent))[0];
+  }
   if (enr && enr.status === ENROLLMENT_STATUS.PURCHASED) {
     await db.update('enrollments', enr.id, { status: ENROLLMENT_STATUS.LEARNING, startedAt: new Date().toISOString() });
   }
@@ -219,7 +257,7 @@ async function courseProgressPercent(userId, levelId) {
 }
 
 module.exports = {
-  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, isForSale, isOpenCourse, lessonSort,
+  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, allowedLevelIds, allowedLessonIds,
   canAccessLevel, canAccessLesson, canAccessItem, itemLevelId,

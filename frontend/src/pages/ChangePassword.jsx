@@ -33,7 +33,7 @@ export default function ChangePassword() {
   return (
     <div style={{ maxWidth: 480 }}>
       <h2 style={{ marginTop: 0 }}>Đổi mật khẩu</h2>
-      <p style={{ color: 'var(--ink-soft)', marginTop: -4 }}>Tài khoản: <strong>{user?.email}</strong></p>
+      <p style={{ color: 'var(--ink-soft)', marginTop: -4 }}>Tài khoản: <strong>{user?.phone || user?.email}</strong></p>
 
       <form className="admin-form" onSubmit={submit}>
         {error && <div className="form-error">{error}</div>}

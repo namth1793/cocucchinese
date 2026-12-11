@@ -3,6 +3,7 @@ const bcrypt = require('bcryptjs');
 const db = require('../db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const svc = require('../services/enrollmentService');
+const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -34,18 +35,23 @@ router.get('/', ...staff, asyncHandler(async (req, res) => {
 }));
 
 router.post('/', ...staff, asyncHandler(async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, password } = req.body;
+  const email = access.normalizeEmail(req.body.email);
+  const phone = access.normalizePhone(req.body.phone);
   // Giáo viên chỉ tạo được tài khoản học sinh.
   const role = req.user.role === 'admin' && ['admin', 'teacher'].includes(req.body.role) ? req.body.role : 'student';
-  if (!name || !email) return res.status(400).json({ error: 'Thiếu thông tin' });
-  if (await svc.findUserByEmail(email)) return res.status(409).json({ error: 'Email đã tồn tại' });
+  if (!name || (!email && !phone)) return res.status(400).json({ error: 'Nhập họ tên và số điện thoại (hoặc email)' });
+  if (phone && !access.isValidPhone(phone)) return res.status(400).json({ error: 'Số điện thoại không hợp lệ' });
+  if (email && !access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  if (phone && await svc.findUserByPhone(phone)) return res.status(409).json({ error: 'Số điện thoại đã có tài khoản' });
+  if (email && await svc.findUserByEmail(email)) return res.status(409).json({ error: 'Email đã tồn tại' });
   const user = await db.insert('users', {
-    name, email,
+    name, email, phone,
     passwordHash: bcrypt.hashSync(password || '123456', 10),
     role, status: 'active', activeSessions: []
   });
   await db.logActivity(req.user.id, 'user_create', { targetUser: user.id, email: user.email, role });
-  res.status(201).json({ id: user.id, name: user.name, email: user.email, role: user.role });
+  res.status(201).json({ id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role });
 }));
 
 // Từ chối tài khoản tự đăng ký: xoá hẳn (chỉ áp dụng tài khoản đang chờ duyệt).
@@ -93,14 +99,24 @@ router.put('/:id', ...staff, asyncHandler(async (req, res) => {
     if (!name) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
     patch.name = name;
   }
-  if (req.body.phone !== undefined) patch.phone = String(req.body.phone).trim().slice(0, 30);
+  // SĐT là tên đăng nhập: chuẩn hoá + không trùng tài khoản khác. Email không bắt buộc nhưng phải có SĐT hoặc email.
+  if (req.body.phone !== undefined) {
+    const phone = access.normalizePhone(req.body.phone);
+    if (phone && !access.isValidPhone(phone)) return res.status(400).json({ error: 'Số điện thoại không hợp lệ' });
+    const dup = phone ? await svc.findUserByPhone(phone) : null;
+    if (dup && dup.id !== target.id) return res.status(409).json({ error: 'Số điện thoại đã được tài khoản khác sử dụng' });
+    patch.phone = phone;
+  }
   if (req.body.email !== undefined) {
-    const email = String(req.body.email).trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
-    const dup = await svc.findUserByEmail(email);
+    const email = access.normalizeEmail(req.body.email);
+    if (email && !access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+    const dup = email ? await svc.findUserByEmail(email) : null;
     if (dup && dup.id !== target.id) return res.status(409).json({ error: 'Email đã được tài khoản khác sử dụng' });
     patch.email = email;
   }
+  const nextPhone = patch.phone !== undefined ? patch.phone : target.phone;
+  const nextEmail = patch.email !== undefined ? patch.email : target.email;
+  if (!nextPhone && !nextEmail) return res.status(400).json({ error: 'Tài khoản cần có số điện thoại hoặc email để đăng nhập' });
   if (req.body.role !== undefined && req.body.role !== target.role) {
     if (req.user.role !== 'admin') return res.status(403).json({ error: 'Chỉ quản trị viên được đổi vai trò' });
     if (!['admin', 'teacher', 'student'].includes(req.body.role)) return res.status(400).json({ error: 'Vai trò không hợp lệ' });

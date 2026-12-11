@@ -88,18 +88,11 @@ export default function OrderStatus() {
         <div className="card" style={{ textAlign: 'center' }}>
           <CheckCircle2 size={34} color="var(--jade)" />
           <h3 style={{ margin: '8px 0 4px' }}>Thanh toán đã được xác nhận</h3>
-          {order.email ? (
-            <>
-              <p style={{ color: 'var(--ink-soft)', margin: '0 0 14px' }}>
-                Email <b>{order.email}</b> đã được cấp quyền học. Đăng nhập bằng email này để vào khoá học.
-              </p>
-              <Link to="/login" className="btn-primary">Đăng nhập để học</Link>
-            </>
-          ) : (
-            <p style={{ color: 'var(--ink-soft)', margin: 0 }}>
-              Trung tâm sẽ liên hệ qua số điện thoại <b>{order.phone}</b> để xếp lớp cho bạn.
-            </p>
-          )}
+          <p style={{ color: 'var(--ink-soft)', margin: '0 0 14px' }}>
+            Tài khoản đã được cấp quyền học. Đăng nhập bằng số điện thoại <b>{order.phone}</b>
+            {order.email && <> hoặc email <b>{order.email}</b></>} cùng mật khẩu bạn đã đặt lúc đăng ký.
+          </p>
+          <Link to="/login" className="btn-primary">Đăng nhập để học</Link>
         </div>
       )}
 

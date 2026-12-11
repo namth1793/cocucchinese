@@ -13,7 +13,7 @@ function CredentialsNotice({ notice, onClose }) {
       <b>{notice.message}</b>
       {notice.tempPassword && (
         <p style={{ margin: '8px 0 0' }}>
-          Tài khoản mới: <code>{notice.email}</code> · mật khẩu tạm: <code className="temp-pass">{notice.tempPassword}</code><br />
+          Tài khoản mới: <code>{notice.login}</code> · mật khẩu tạm: <code className="temp-pass">{notice.tempPassword}</code><br />
           <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>Mật khẩu chỉ hiển thị một lần này - hãy gửi cho học viên (họ chưa tự đặt mật khẩu).</span>
         </p>
       )}
@@ -34,25 +34,17 @@ function OrdersTab({ setNotice, onChanged }) {
   useEffect(() => { load(); }, [filter]);
 
   const confirm = async (o) => {
-    const who = o.email || `${o.name} (${o.phone})`;
-    let email = o.email;
-    if (!email) {
-      // Đơn chỉ có SĐT: nhập email để tạo tài khoản học online, bỏ trống nếu chỉ học trực tiếp.
-      const typed = window.prompt(`Đơn của ${who} không có email.
-Xác nhận đã nhận ${formatVnd(o.amount)} cho khoá "${o.courseName}".
+    const who = `${o.name} (${[o.phone, o.email].filter(Boolean).join(' · ')})`;
+    if (!window.confirm(`Xác nhận đã nhận ${formatVnd(o.amount)} từ ${who} và cấp quyền học "${o.courseName}"?
 
-Nhập email học viên để tạo tài khoản học online (bỏ trống nếu chỉ học trực tiếp):`, '');
-      if (typed === null) return;
-      email = typed.trim();
-    } else if (!window.confirm(`Xác nhận đã nhận ${formatVnd(o.amount)} từ ${who} và cấp quyền học "${o.courseName}"?`)) return;
+Học viên đăng nhập bằng số điện thoại ${o.phone || ''}${o.email ? ` hoặc email ${o.email}` : ''}.`)) return;
     setBusy(o.id);
     try {
-      const { data } = await api.post(`/orders/${o.id}/confirm`, o.email ? {} : { email });
+      const { data } = await api.post(`/orders/${o.id}/confirm`, {});
+      const login = [data.loginPhone, data.loginEmail].filter(Boolean).join(' / ');
       setNotice({
-        message: data.noAccount
-          ? `Đã xác nhận thanh toán "${o.courseName}" cho ${who} (không có email nên chưa tạo tài khoản học online; đã đưa vào danh sách điểm danh).`
-          : `Đã cấp quyền "${o.courseName}" cho ${email}.`,
-        email, tempPassword: data.tempPassword, accountCreated: data.accountCreated
+        message: `Đã cấp quyền "${o.courseName}" cho ${o.name}. Đăng nhập bằng: ${login}.`,
+        login: data.loginPhone || data.loginEmail, tempPassword: data.tempPassword, accountCreated: data.accountCreated
       });
       onChanged();
     } catch (err) {
@@ -116,7 +108,7 @@ function EnrollmentsTab({ levels, setNotice, refreshKey, onChanged }) {
   const [items, setItems] = useState([]);
   const [levelFilter, setLevelFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
-  const [form, setForm] = useState({ email: '', name: '', levelId: '' });
+  const [form, setForm] = useState({ phone: '', email: '', name: '', levelId: '' });
   const [error, setError] = useState('');
 
   const load = () => api.get('/enrollments', { params: { ...(levelFilter ? { levelId: levelFilter } : {}), ...(statusFilter ? { status: statusFilter } : {}) } })
@@ -130,10 +122,10 @@ function EnrollmentsTab({ levels, setNotice, refreshKey, onChanged }) {
       const { data } = await api.post('/enrollments', form);
       const lv = levels.find((l) => l.id === form.levelId);
       setNotice({
-        message: `Đã cấp quyền "${lv ? lv.name : ''}" cho ${form.email}.`,
-        email: form.email.trim().toLowerCase(), tempPassword: data.tempPassword, accountCreated: data.accountCreated
+        message: `Đã cấp quyền "${lv ? lv.name : ''}" cho ${form.phone || form.email}.`,
+        login: data.loginPhone || data.loginEmail, tempPassword: data.tempPassword, accountCreated: data.accountCreated
       });
-      setForm({ email: '', name: '', levelId: form.levelId });
+      setForm({ phone: '', email: '', name: '', levelId: form.levelId });
       onChanged();
     } catch (err) {
       setError(err?.response?.data?.error || 'Có lỗi xảy ra');
@@ -141,7 +133,7 @@ function EnrollmentsTab({ levels, setNotice, refreshKey, onChanged }) {
   };
 
   const changeStatus = async (en, status) => {
-    if (status === 'revoked' && !window.confirm(`Thu hồi quyền học "${en.courseName}" của ${en.email}? Họ sẽ không xem được khoá này nữa.`)) return;
+    if (status === 'revoked' && !window.confirm(`Thu hồi quyền học "${en.courseName}" của ${en.name || en.phone || en.email}? Họ sẽ không xem được khoá này nữa.`)) return;
     await api.put(`/enrollments/${en.id}/status`, { status });
     load();
   };
@@ -149,10 +141,11 @@ function EnrollmentsTab({ levels, setNotice, refreshKey, onChanged }) {
   return (
     <>
       <form className="admin-form" onSubmit={grant}>
-        <h3 style={{ margin: 0 }}>Cấp quyền thủ công cho một email</h3>
+        <h3 style={{ margin: 0 }}>Cấp quyền thủ công cho một học viên</h3>
         {error && <div className="form-error">{error}</div>}
         <div className="admin-form-row">
-          <div className="form-field"><label>Email học viên</label><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
+          <div className="form-field"><label>Số điện thoại (tài khoản đăng nhập)</label><input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} inputMode="tel" /></div>
+          <div className="form-field"><label>Email (không bắt buộc)</label><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
           <div className="form-field"><label>Họ tên (nếu tạo tài khoản mới)</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
           <div className="form-field">
             <label>Khoá học</label>
@@ -188,7 +181,7 @@ function EnrollmentsTab({ levels, setNotice, refreshKey, onChanged }) {
           <tbody>
             {items.map((en) => (
               <tr key={en.id}>
-                <td>{en.name}<br /><span className="cell-sub">{en.email}</span></td>
+                <td>{en.name}<br /><span className="cell-sub">{[en.phone, en.email].filter(Boolean).join(' · ')}</span></td>
                 <td>{en.courseName}</td>
                 <td><StatusBadge status={en.status} /></td>
                 <td>{en.progressPercent}%</td>
@@ -221,7 +214,7 @@ export default function AdminStudents() {
   return (
     <div>
       <h2 style={{ marginTop: 0 }}>Học viên & thanh toán</h2>
-      <p className="page-sub">Xác nhận thanh toán → cấp quyền cho email → học viên đăng nhập và chỉ thấy khoá đã được cấp.</p>
+      <p className="page-sub">Xác nhận thanh toán → cấp quyền → học viên đăng nhập bằng số điện thoại (hoặc email) và chỉ thấy khoá đã được cấp.</p>
 
       <CredentialsNotice notice={notice} onClose={() => setNotice(null)} />
 
