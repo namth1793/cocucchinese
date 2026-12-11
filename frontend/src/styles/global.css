@@ -2002,3 +2002,33 @@ td.sort-cell button + button { margin-left: 4px; }
 .admin-mobile-nav .admin-tabs-levels { padding-top: 0; }
 .admin-mobile-nav .admin-tabs-levels .tab-btn { padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; }
 @media (max-width: 1023px) { .admin-mobile-nav { display: block; } }
+
+/* ==========================================================================
+   Học viên trên điện thoại
+   ========================================================================== */
+/* Tiêu đề trang chức năng: chừa tối thiểu 160px cho tên, phần bên phải (đồng hồ, điểm...)
+   xuống hàng dưới thay vì ép tên "Chọn nhanh" gãy 2 dòng. */
+.page-header-text { flex: 1 1 160px; }
+
+@media (max-width: 599px) {
+  /* Lộ trình khoá học: nhãn "Học thử miễn phí"/"Khoá học" nằm dưới tên bài, tên bài dùng hết bề ngang. */
+  .pub-roadmap li:not(.is-open), .pub-roadmap-link {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: center;
+  }
+  .pub-roadmap-num { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .pub-roadmap-body { grid-column: 2; grid-row: 1; min-width: 0; }
+  .pub-roadmap-tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .pub-roadmap-go { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+/* Mã VietQR ở trang đơn đăng ký */
+.pay-qr { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--bg-alt); }
+.pay-qr img { width: 180px; height: 180px; flex-shrink: 0; border-radius: 10px; background: #fff; box-shadow: var(--shadow-sm); }
+.pay-qr-text { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-soft); }
+.pay-qr-text > b { color: var(--ink); font-size: 15px; }
+.pay-qr-save { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13.5px; text-decoration: none; }
+@media (max-width: 519px) {
+  .pay-qr { flex-direction: column; text-align: center; }
+  .pay-qr img { width: 220px; height: 220px; }
+  .pay-qr-save { justify-self: center; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CheckCircle2, Clock, Copy, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Copy, Download, XCircle } from 'lucide-react';
+import QRCode from 'qrcode';
 import api from '../api/client';
 import StatusBadge from '../components/StatusBadge';
 import { formatVnd } from '../constants/enrollment';
@@ -22,6 +23,33 @@ function CopyRow({ label, value }) {
       <button type="button" className="pay-copy" onClick={copy} aria-label={`Sao chép ${label}`}>
         {copied ? 'Đã chép' : <Copy size={14} />}
       </button>
+    </div>
+  );
+}
+
+/**
+ * Mã VietQR (do server tạo, đã có số tiền + nội dung CK = mã đơn): quét bằng app ngân hàng là
+ * tự điền đủ. Trên điện thoại không quét được màn hình của chính mình nên có nút lưu ảnh để
+ * mở trong app ngân hàng (mục quét QR -> chọn ảnh).
+ */
+function PayQr({ payload, code, amount, bankName }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    let alive = true;
+    QRCode.toDataURL(payload, { errorCorrectionLevel: 'M', margin: 2, width: 560, color: { dark: '#111111', light: '#ffffff' } })
+      .then((url) => { if (alive) setSrc(url); })
+      .catch(() => { if (alive) setSrc(''); });
+    return () => { alive = false; };
+  }, [payload]);
+  if (!src) return null;
+  return (
+    <div className="pay-qr">
+      <img src={src} alt={`Mã QR chuyển khoản ${formatVnd(amount)} cho đơn ${code}`} width={220} height={220} />
+      <div className="pay-qr-text">
+        <b>Quét mã bằng app ngân hàng</b>
+        <span>Số tiền và nội dung <b>{code}</b> đã điền sẵn{bankName ? ` (tài khoản ${bankName})` : ''}. Kiểm tra lại rồi bấm chuyển.</span>
+        <a href={src} download={`QR-${code}.png`} className="btn-secondary pay-qr-save"><Download size={15} /> Lưu ảnh QR</a>
+      </div>
     </div>
   );
 }
@@ -68,6 +96,7 @@ export default function OrderStatus() {
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}><Clock size={18} /> Chuyển khoản để hoàn tất</h3>
           {hasBankInfo ? (
             <>
+              {payment.qr && <PayQr payload={payment.qr} code={order.code} amount={order.amount} bankName={payment.bankName} />}
               <CopyRow label="Ngân hàng" value={payment.bankName} />
               <CopyRow label="Số tài khoản" value={payment.accountNumber} />
               <CopyRow label="Chủ tài khoản" value={payment.accountName} />
