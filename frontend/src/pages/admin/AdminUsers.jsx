@@ -108,25 +108,24 @@ export default function AdminUsers() {
         <section className="card pending-users">
           <h3 style={{ marginTop: 0 }}>Tài khoản chờ duyệt ({pending.length})</h3>
           <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b>.</p>
-          <div className="table-scroll">
-            <table className="admin-table">
-              <thead><tr><th>Tên</th><th>Email</th><th>Điện thoại</th><th>Đăng ký lúc</th><th /></tr></thead>
-              <tbody>
-                {pending.map((u) => (
-                  <tr key={u.id}>
-                    <td>{u.name}</td>
-                    <td>{u.email}</td>
-                    <td>{u.phone}</td>
-                    <td>{u.createdAt ? new Date(u.createdAt).toLocaleString('vi-VN') : ''}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <button type="button" className="btn-primary" onClick={() => approve(u)}>Duyệt</button>{' '}
-                      <button type="button" className="btn-danger" onClick={() => reject(u)}>Từ chối</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="user-rows">
+            {pending.map((u) => (
+              <li key={u.id} className="user-row">
+                <div className="user-row-info">
+                  <b className="user-row-name">{u.name || '(chưa có tên)'}</b>
+                  <span className="user-row-email">{u.email}</span>
+                  <span className="user-row-meta">
+                    {u.phone && <span>{u.phone}</span>}
+                    {u.createdAt && <span>Đăng ký {new Date(u.createdAt).toLocaleString('vi-VN')}</span>}
+                  </span>
+                </div>
+                <div className="user-row-actions">
+                  <button type="button" className="btn-primary btn-sm" onClick={() => approve(u)}>Duyệt</button>
+                  <button type="button" className="btn-danger btn-sm" onClick={() => reject(u)}>Từ chối</button>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -198,41 +197,37 @@ export default function AdminUsers() {
             </form>
           )}
 
-          <div className="table-scroll">
-            <table className="admin-table" style={{ marginTop: 12 }}>
-              <thead>
-                <tr><th>Tên</th><th>Email</th><th>Điện thoại</th><th>Trạng thái</th><th>Thiết bị</th><th /></tr>
-              </thead>
-              <tbody>
-                {listed.length === 0 && (
-                  <tr><td colSpan={6} style={{ textAlign: 'center', color: 'var(--ink-soft)' }}>Chưa có tài khoản nào</td></tr>
-                )}
-                {listed.map((u) => (
-                  <tr key={u.id}>
-                    <td>{u.name}{u.id === me?.id && ' (bạn)'}</td>
-                    <td>{u.email}</td>
-                    <td>{u.phone}</td>
-                    <td>{STATUS_LABEL[u.status] || STATUS_LABEL.active}</td>
-                    <td>{u.sessions}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <button type="button" className="btn-secondary" style={{ padding: '8px 12px', fontSize: 13 }}
-                        onClick={() => { setEditError(''); setEditing({ id: u.id, name: u.name || '', email: u.email || '', phone: u.phone || '', role: u.role }); }}>Sửa</button>{' '}
-                      {u.id !== me?.id && (
-                        <button type="button" className={u.status === 'locked' ? 'btn-secondary' : 'btn-danger'} onClick={() => toggleStatus(u)}>
-                          {u.status === 'locked' ? 'Mở khoá' : 'Khoá'}
-                        </button>
-                      )}{' '}
-                      <button type="button" className="btn-secondary" style={{ padding: '8px 12px', fontSize: 13 }} onClick={() => resetPassword(u)}>Cấp lại MK</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="user-rows" style={{ marginTop: 12 }}>
+            {listed.length === 0 && <li className="user-row user-row-empty">Chưa có tài khoản nào</li>}
+            {listed.map((u) => (
+              <li key={u.id} className="user-row">
+                <div className="user-row-info">
+                  <b className="user-row-name">{u.name}{u.id === me?.id && ' (bạn)'}</b>
+                  <span className="user-row-email">{u.email}</span>
+                  <span className="user-row-meta">
+                    {u.phone && <span>{u.phone}</span>}
+                    <span>{STATUS_LABEL[u.status] || STATUS_LABEL.active}</span>
+                    <span>{u.sessions ?? 0} thiết bị</span>
+                  </span>
+                </div>
+                <div className="user-row-actions">
+                  <button type="button" className="btn-secondary btn-sm"
+                    onClick={() => { setEditError(''); setEditing({ id: u.id, name: u.name || '', email: u.email || '', phone: u.phone || '', role: u.role }); }}>Sửa</button>
+                  {u.id !== me?.id && (
+                    <button type="button" className={`${u.status === 'locked' ? 'btn-secondary' : 'btn-danger'} btn-sm`} onClick={() => toggleStatus(u)}>
+                      {u.status === 'locked' ? 'Mở khoá' : 'Khoá'}
+                    </button>
+                  )}
+                  <button type="button" className="btn-secondary btn-sm" onClick={() => resetPassword(u)}>Cấp lại MK</button>
+                </div>
+              </li>
+            ))}
+          </ul>
         </>
       )}
 
       {tab === 'logs' && isAdmin && (
+        <div className="table-scroll">
         <table className="admin-table">
           <thead><tr><th>Thời gian</th><th>Loại</th><th>Chi tiết</th></tr></thead>
           <tbody>
@@ -245,6 +240,7 @@ export default function AdminUsers() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

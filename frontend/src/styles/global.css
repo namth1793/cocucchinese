@@ -1939,3 +1939,20 @@ td.sort-cell button + button { margin-left: 4px; }
 .tuition-order { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tuition-order code { word-break: break-all; }
 .tuition-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* Quản trị tài khoản: danh sách dạng hàng co giãn — nút thao tác luôn hiện,
+   không phải kéo ngang (thay cho bảng bị tràn khi email dài). */
+.user-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.user-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.user-row-empty { justify-content: center; color: var(--ink-soft); }
+.user-row-info { flex: 1 1 260px; min-width: 0; display: grid; gap: 2px; }
+.user-row-name { font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.user-row-email { font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.user-row-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--ink-soft); }
+.user-row-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; margin-left: auto; }
+.btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: var(--radius-sm); white-space: nowrap; }
+.admin-table code { overflow-wrap: anywhere; }
+@media (max-width: 479px) {
+  .user-row-actions { flex: 1 1 100%; margin-left: 0; }
+  .user-row-actions > button { flex: 1 1 0; justify-content: center; }
+}
