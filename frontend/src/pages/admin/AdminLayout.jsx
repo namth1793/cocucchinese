@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library } from 'lucide-react';
+import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library, Lock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
 import { COURSE_CATEGORIES, LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
@@ -160,6 +160,11 @@ export default function AdminLayout() {
             Kho tài liệu
           </NavLink>
           {user.role === 'admin' && (
+            <NavLink to="/admin/course-locks" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Khoá / Mở khoá
+            </NavLink>
+          )}
+          {user.role === 'admin' && (
             <NavLink to="/admin/tuition" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Học phí
             </NavLink>
@@ -243,6 +248,11 @@ export default function AdminLayout() {
           <NavLink to="/admin/library" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
             <Library size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Kho tài liệu
           </NavLink>
+          {user.role === 'admin' && (
+            <NavLink to="/admin/course-locks" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+              <Lock size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Khoá / Mở khoá
+            </NavLink>
+          )}
           {user.role === 'admin' && (
             <NavLink to="/admin/tuition" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <ReceiptText size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Học phí

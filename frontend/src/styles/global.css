@@ -1956,3 +1956,10 @@ td.sort-cell button + button { margin-left: 4px; }
   .user-row-actions { flex: 1 1 100%; margin-left: 0; }
   .user-row-actions > button { flex: 1 1 0; justify-content: center; }
 }
+
+/* Khoá / Mở khoá khoá học */
+.course-lock-group { margin-top: 18px; }
+.course-lock-group h3 { margin: 0 0 8px; font-size: 16px; }
+.lock-badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.lock-badge.is-open { color: var(--jade); }
+.lock-badge.is-locked { color: var(--wrong); }

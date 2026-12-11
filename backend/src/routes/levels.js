@@ -35,6 +35,37 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
   res.json(items);
 }));
 
+/**
+ * Trang "Khoá / Mở khoá" của admin: mọi khoá kèm số bài và trạng thái hiện tại.
+ * Mở khoá = mọi bài học miễn phí (freeLessons -1); Khoá = chỉ LOCK_FREE_LESSONS bài đầu.
+ */
+const LOCK_FREE_LESSONS = access.HSK_FREE_LESSONS;
+const lockState = (level, lessonCount) => {
+  const limit = access.freeLimit(level);
+  return {
+    id: level.id, code: level.code, name: level.name, type: level.type, category: level.category,
+    group: level.group || '', order: level.order ?? 0, listed: level.listed !== false, lessonCount,
+    unlocked: limit === null, freeLessons: limit === null ? lessonCount : Math.min(limit, lessonCount)
+  };
+};
+
+router.get('/locks', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+  const [levels, lessons] = await Promise.all([db.all('levels'), db.all('lessons')]);
+  const counts = {};
+  lessons.forEach((l) => { counts[l.levelId] = (counts[l.levelId] || 0) + 1; });
+  res.json({ lockFreeLessons: LOCK_FREE_LESSONS, items: levels.map((lv) => lockState(lv, counts[lv.id] || 0)) });
+}));
+
+router.put('/:id/lock', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+  const unlocked = req.body.unlocked === true;
+  const item = await db.update('levels', req.params.id, { freeLessons: unlocked ? -1 : LOCK_FREE_LESSONS });
+  access.invalidateFreeLessons();
+  if (!item) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
+  const lessons = await db.findWhere('lessons', (l) => l.levelId === item.id);
+  await db.logActivity(req.user.id, unlocked ? 'unlock_course' : 'lock_course', { levelId: item.id, name: item.name });
+  res.json(lockState(item, lessons.length));
+}));
+
 router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
   const item = await db.find('levels', req.params.id);
   if (!item) return res.status(404).json({ error: 'Không tìm thấy' });

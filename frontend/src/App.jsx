@@ -48,6 +48,7 @@ import AdminInstructors from './pages/admin/AdminInstructors';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminStudents from './pages/admin/AdminStudents';
 import AdminTuition from './pages/admin/AdminTuition';
+import AdminCourseLocks from './pages/admin/AdminCourseLocks';
 import TuitionPage from './pages/TuitionPage';
 import AdminGuide from './pages/admin/AdminGuide';
 import AdminTypography from './pages/admin/AdminTypography';
@@ -168,6 +169,7 @@ export default function App() {
             <Route path="users" element={<AdminUsers />} />
             <Route path="students" element={<AdminStudents />} />
             <Route path="tuition" element={<AdminTuition />} />
+            <Route path="course-locks" element={<AdminCourseLocks />} />
             <Route path="guide" element={<AdminGuide />} />
             <Route path="typography" element={<AdminTypography />} />
             <Route path="homepage" element={<AdminHomepage />} />
