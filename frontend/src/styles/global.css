@@ -1963,3 +1963,42 @@ td.sort-cell button + button { margin-left: 4px; }
 .lock-badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
 .lock-badge.is-open { color: var(--jade); }
 .lock-badge.is-locked { color: var(--wrong); }
+
+/* ==========================================================================
+   Admin trên điện thoại (< 640px)
+   - Bảng .admin-table: mỗi dòng thành 1 thẻ, mỗi ô có nhãn cột (data-label do
+     utils/tableLabels.js gắn) -> không phải kéo ngang, nút thao tác luôn thấy.
+   - Form 2-3 cột xếp thành 1 cột; ô trong grid không bị nội dung đẩy tràn.
+   ========================================================================== */
+.admin-form { grid-template-columns: minmax(0, 1fr); }
+.admin-form-row > *, .typo-layout > *, .typo-colors > * { min-width: 0; }
+.admin-form select { max-width: 100%; }
+.typo-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.typo-actions { flex-wrap: wrap; }
+
+@media (max-width: 639px) {
+  .admin-form-row { grid-template-columns: 1fr; }
+
+  .table-scroll { overflow-x: visible; }
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+  .admin-table { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; font-size: 13.5px; }
+  .admin-table thead { display: none; }
+  .admin-table tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 8px 12px; margin-bottom: 10px; }
+  .admin-table td { border: none; padding: 5px 0; white-space: normal !important; max-width: none !important; overflow-wrap: anywhere; }
+  .admin-table td[data-label]:not([data-label=""]) { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .admin-table td[data-label]:not([data-label=""])::before { content: attr(data-label); font-size: 12px; font-weight: 700; color: var(--ink-soft); padding-top: 1px; }
+  /* Ô thao tác (cột không tên): hàng nút xuống dòng được, có vạch ngăn với phần thông tin. */
+  .admin-table td[data-label=""] { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--line); }
+  .admin-table td[data-label=""]:empty { display: none; }
+  .admin-table td[colspan] { border-top: none; justify-content: center; }
+  .admin-table .sort-cell { display: flex !important; gap: 6px; }
+  .admin-table .sort-cell::before { align-self: center; }
+}
+
+/* Menu admin trên điện thoại: dải mục quản trị ở trên, dải khoá học ở dưới (trước đây
+   chung 1 dải, phải lướt qua hết các khoá mới tới Tài khoản/Học viên...). */
+.admin-mobile-nav { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+.admin-mobile-nav .admin-tabs { position: static; border-bottom: none; }
+.admin-mobile-nav .admin-tabs-levels { padding-top: 0; }
+.admin-mobile-nav .admin-tabs-levels .tab-btn { padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; }
+@media (max-width: 1023px) { .admin-mobile-nav { display: block; } }

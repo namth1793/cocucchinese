@@ -231,8 +231,8 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        <nav className="admin-tabs navbar-mobile-only">
-          <MobileLevelTabs />
+        <div className="admin-mobile-nav navbar-mobile-only">
+        <nav className="admin-tabs" aria-label="Mục quản trị">
           <NavLink to="/admin/guide" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
             <BookOpen size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Hướng dẫn
           </NavLink>
@@ -282,6 +282,10 @@ export default function AdminLayout() {
             </NavLink>
           )}
         </nav>
+        <nav className="admin-tabs admin-tabs-levels" aria-label="Khoá học">
+          <MobileLevelTabs />
+        </nav>
+        </div>
 
         <main className="app-main">
           <Outlet />

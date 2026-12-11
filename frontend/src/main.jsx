@@ -19,6 +19,7 @@ import '@fontsource/ma-shan-zheng/400.css';
 import './styles/fonts.css';
 import './styles/global.css';
 import './styles/home.css';
+import { startTableLabels } from './utils/tableLabels';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -33,3 +34,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+startTableLabels();
