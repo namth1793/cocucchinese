@@ -1,4 +1,5 @@
-import { Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mic, RotateCcw, Square, Star } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
 
 /** Ảnh / audio của đề: file trên máy chủ cần đăng nhập nên tải qua useAuthMedia. */
@@ -9,9 +10,104 @@ export function MxImage({ src, className, alt = '' }) {
 }
 
 export function MxAudio({ src }) {
-  const url = useAuthMedia(src || null);
+  // Bản ghi âm vừa thu trên máy (blob:) phát thẳng, không cần tải qua máy chủ.
+  const local = typeof src === 'string' && src.startsWith('blob:');
+  const fetched = useAuthMedia(src && !local ? src : null);
+  const url = local ? src : fetched;
   if (!src) return null;
   return url ? <audio controls preload="metadata" src={url} controlsList="nodownload" /> : <span className="mx-saving">Đang tải audio…</span>;
+}
+
+const pickMime = () => {
+  if (typeof MediaRecorder === 'undefined') return '';
+  return ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+};
+
+/**
+ * Câu nói HSKK: (chuẩn bị) -> bấm Ghi âm -> nói tối đa speakSeconds giây -> nghe lại giọng mình,
+ * thu lại nếu muốn. onRecorded(blob, ext) do trang thi tự tải lên và trả về URL lưu vào bài làm.
+ */
+export function SpeakRecorder({ value, onRecorded, seconds = 30, disabled }) {
+  const [state, setState] = useState('idle'); // idle | recording | saving
+  const [left, setLeft] = useState(seconds);
+  const [error, setError] = useState('');
+  const recRef = useRef(null);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => {
+    clearInterval(timerRef.current);
+    if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop();
+  }, []);
+
+  const stop = () => {
+    clearInterval(timerRef.current);
+    if (recRef.current && recRef.current.state !== 'inactive') recRef.current.stop();
+  };
+
+  const start = async () => {
+    setError('');
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setError('Trình duyệt này chưa hỗ trợ ghi âm. Hãy dùng Chrome, Safari hoặc Edge bản mới.');
+      return;
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setError('Chưa được phép dùng micro. Bấm vào biểu tượng ổ khoá cạnh địa chỉ web để cho phép micro rồi thử lại.');
+      return;
+    }
+    const mime = pickMime();
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      const type = rec.mimeType || mime || 'audio/webm';
+      const blob = new Blob(chunks, { type });
+      const ext = type.includes('mp4') ? '.m4a' : type.includes('ogg') ? '.ogg' : '.webm';
+      setState('saving');
+      try {
+        await onRecorded(blob, ext);
+      } catch (e) {
+        setError(e?.response?.data?.error || 'Chưa lưu được ghi âm, kiểm tra mạng rồi thu lại.');
+      }
+      setState('idle');
+    };
+    recRef.current = rec;
+    rec.start();
+    setState('recording');
+    setLeft(seconds);
+    const t0 = Date.now();
+    timerRef.current = setInterval(() => {
+      const l = seconds - Math.floor((Date.now() - t0) / 1000);
+      setLeft(l);
+      if (l <= 0) stop();
+    }, 250);
+  };
+
+  return (
+    <div className="mx-speak">
+      {state === 'recording' ? (
+        <button type="button" className="mx-rec on" onClick={stop}>
+          <Square size={18} fill="currentColor" /> Dừng ghi âm · còn {Math.max(0, left)}s
+        </button>
+      ) : (
+        <button type="button" className="mx-rec" onClick={start} disabled={disabled || state === 'saving'}>
+          {value ? <RotateCcw size={18} /> : <Mic size={18} />}
+          {state === 'saving' ? 'Đang lưu…' : value ? 'Thu âm lại' : `Bắt đầu nói (tối đa ${seconds}s)`}
+        </button>
+      )}
+      {state === 'recording' && <div className="mx-rec-wave"><span /><span /><span /><span /><span /></div>}
+      {value && state !== 'recording' && (
+        <div className="mx-speak-mine">
+          <span>Nghe lại giọng của bạn:</span>
+          <MxAudio src={value} />
+        </div>
+      )}
+      {error && <p className="mx-speak-err">{error}</p>}
+    </div>
+  );
 }
 
 export const SKILL_LABELS = { nghe: 'Nghe', doc: 'Đọc', viet: 'Viết', noi: 'Nói' };
@@ -21,7 +117,7 @@ const JUDGE = [{ key: 'true', text: '✓ Đúng' }, { key: 'false', text: '✗ S
  * 1 câu hỏi trong phòng thi. Khi review (sau khi nộp) truyền result = { given, correct } và
  * question có answer/explanation: tô xanh đáp án đúng, tô cam lựa chọn sai.
  */
-export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review }) {
+export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review, onRecorded, gradeSlot }) {
   const q = question;
   const options = q.type === 'judge' ? JUDGE
     : (q.options && q.options.length ? q.options : (section?.sharedOptions || []));
@@ -62,7 +158,16 @@ export default function MockQuestion({ number, question, section, value, onChang
         </div>
       )}
 
-      {q.type === 'text' ? (
+      {q.type === 'speak' ? (
+        review ? (
+          <div className="mx-speak-mine">
+            {review.given ? <><span>Bài nói của học viên:</span><MxAudio src={review.given} /></> : <span>Không có ghi âm.</span>}
+            {q.answer && <div className="mx-speak-ref">Câu mẫu: <b>{q.answer}</b></div>}
+          </div>
+        ) : (
+          <SpeakRecorder value={value} seconds={q.speakSeconds || 30} onRecorded={onRecorded} />
+        )
+      ) : q.type === 'text' ? (
         <textarea
           className="mx-text"
           value={given || ''}
@@ -93,13 +198,18 @@ export default function MockQuestion({ number, question, section, value, onChang
       {review && (
         <div className="mx-review-note">
           {review.correct === null
-            ? <b className="wait">Câu tự luận: chờ giáo viên chấm.</b>
-            : review.correct ? <b className="ok">Đúng</b>
-              : <b className="no">{given ? 'Sai' : 'Chưa trả lời'}</b>}
-          {review.correct === false && q.answer && (
+            ? <b className="wait">{q.type === 'speak' ? 'Bài nói: chờ giáo viên chấm.' : 'Câu tự luận: chờ giáo viên chấm.'}</b>
+            : typeof review.points === 'number'
+              ? <b className={review.correct ? 'ok' : 'no'}>{review.by === 'ai' ? 'AI chấm' : 'Giáo viên chấm'}: {review.points}/{review.max} điểm</b>
+              : review.correct ? <b className="ok">Đúng</b>
+                : <b className="no">{given ? 'Sai' : 'Chưa trả lời'}</b>}
+          {review.comment && <div style={{ marginTop: 6 }}>Nhận xét: {review.comment}</div>}
+          {review.transcript && <div style={{ marginTop: 6, fontFamily: 'var(--font-cn)' }}>AI nghe được: “{review.transcript}”</div>}
+          {review.correct === false && q.answer && typeof review.points !== 'number' && (
             <> · Đáp án đúng: <b>{q.type === 'judge' ? (q.answer === 'true' ? '✓ Đúng' : '✗ Sai') : q.answer.split('|')[0]}</b></>
           )}
           {q.explanation && <div style={{ marginTop: 6, whiteSpace: 'pre-wrap' }}>{q.explanation}</div>}
+          {gradeSlot}
         </div>
       )}
     </div>

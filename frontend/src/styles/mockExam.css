@@ -241,3 +241,29 @@
 .mx-skill-tabs { display: inline-flex; gap: 6px; background: #fff; border-radius: var(--radius-pill); padding: 5px; margin: 0 0 16px; box-shadow: var(--shadow-sm); flex-wrap: wrap; }
 .mx-skill-tabs button { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 14px; color: var(--ink-soft); }
 .mx-skill-tabs button.active { background: #22C55E; color: #fff; }
+
+/* Câu nói HSKK: ghi âm + nghe lại */
+.mx-speak { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0; }
+.mx-rec { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: var(--radius-pill); border: none; background: #16A34A; color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 8px 18px -8px rgba(22,163,74,.7); }
+.mx-rec.on { background: #DC2626; box-shadow: 0 8px 18px -8px rgba(220,38,38,.7); }
+.mx-rec:disabled { opacity: .6; }
+.mx-rec-wave { display: flex; gap: 4px; align-items: center; height: 26px; }
+.mx-rec-wave span { width: 5px; border-radius: 3px; background: #DC2626; animation: mx-wave 0.9s ease-in-out infinite; }
+.mx-rec-wave span:nth-child(2) { animation-delay: .15s } .mx-rec-wave span:nth-child(3) { animation-delay: .3s } .mx-rec-wave span:nth-child(4) { animation-delay: .45s } .mx-rec-wave span:nth-child(5) { animation-delay: .6s }
+@keyframes mx-wave { 0%,100% { height: 6px } 50% { height: 26px } }
+.mx-speak-mine { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; font-size: 13.5px; color: var(--ink-soft); }
+.mx-speak-mine audio { width: 100%; max-width: 420px; }
+.mx-speak-ref { font-family: var(--font-cn); font-size: 15px; color: var(--ink); }
+.mx-speak-err { color: var(--primary); font-size: 13.5px; text-align: center; margin: 0; }
+.mx-grade { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.mx-grade input[type=number] { width: 80px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; }
+.mx-grade input[type=text] { flex: 1; min-width: 160px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; }
+.mx-room-tabs { display: flex; gap: 10px; margin: 0 0 14px; }
+.mx-room-tabs button { flex: 1; max-width: 260px; padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--line); background: #fff; text-align: left; }
+.mx-room-tabs button b { display: block; font-size: 17px; color: var(--ink); }
+.mx-room-tabs button span { font-size: 12.5px; color: var(--ink-soft); }
+.mx-room-tabs button.active { border-color: #16A34A; background: #F0FDF4; }
+.mx-room-tabs button.active b { color: #15803D; }
+.mx-html-room { position: fixed; inset: 0; display: flex; flex-direction: column; background: #fff; z-index: 50; }
+.mx-html-room iframe { flex: 1; width: 100%; border: none; }
+.mx-html-room .result-actions button, .mx-html-room .result-actions a { border-color: var(--line-strong) !important; background: #fff !important; color: var(--ink) !important; }

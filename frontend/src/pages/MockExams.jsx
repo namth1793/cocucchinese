@@ -15,28 +15,38 @@ export default function MockExams() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('');
   const [skill, setSkill] = useState('');
+  const [room, setRoom] = useState(() => new URLSearchParams(window.location.search).get('phong') === 'hskk' ? 'hskk' : 'hsk');
 
   useEffect(() => {
     api.get('/mock-exams').then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề, vui lòng thử lại.'));
   }, []);
 
-  const labels = useMemo(() => [...new Set((items || []).map((e) => e.hskLabel).filter(Boolean))], [items]);
-  const shown = (items || []).filter((e) => (!filter || e.hskLabel === filter) && (!skill || e.sections.some((s) => s.skill === skill)));
+  const inRoom = (items || []).filter((e) => e.room === room);
+  const labels = useMemo(() => [...new Set(inRoom.map((e) => e.hskLabel).filter(Boolean))], [items, room]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shown = inRoom.filter((e) => (!filter || e.hskLabel === filter) && (!skill || e.sections.some((s) => s.skill === skill)));
 
   return (
     <div className="container mx-scope" style={{ paddingBottom: 40 }}>
       <div className="mx-hero">
-        <h1><MonitorPlay size={24} style={{ verticalAlign: -4, marginRight: 8 }} />Phòng thi ảo HSK</h1>
+        <h1><MonitorPlay size={24} style={{ verticalAlign: -4, marginRight: 8 }} />Phòng thi ảo HSK · HSKK</h1>
         <p>Thi thử trên máy như thi thật: có đồng hồ, chấm điểm ngay, lưu kết quả từng lần thi.</p>
-        <ul><li>✓ Đủ phần Nghe, Đọc, Viết</li><li>✓ Xem lại đáp án và lời giải</li><li>✓ Theo dõi điểm qua các lần thi</li></ul>
+        <ul><li>✓ Đủ phần Nghe, Nói, Đọc, Viết</li><li>✓ Ghi âm và nghe lại giọng mình</li><li>✓ Xem lại đáp án và lời giải</li><li>✓ Theo dõi điểm qua các lần thi</li></ul>
       </div>
-      <div className="mx-skill-tabs">
+      <div className="mx-room-tabs">
+        <button type="button" className={room === 'hsk' ? 'active' : ''} onClick={() => { setRoom('hsk'); setFilter(''); setSkill(''); }}>
+          <b>Phòng thi HSK</b><span>Nghe · Đọc · Viết</span>
+        </button>
+        <button type="button" className={room === 'hskk' ? 'active' : ''} onClick={() => { setRoom('hskk'); setFilter(''); setSkill(''); }}>
+          <b>Phòng thi HSKK</b><span>Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi</span>
+        </button>
+      </div>
+      {room === 'hsk' && <div className="mx-skill-tabs">
         <button type="button" className={!skill ? 'active' : ''} onClick={() => setSkill('')}>Tất cả kỹ năng</button>
         <button type="button" className={skill === 'nghe' ? 'active' : ''} onClick={() => setSkill('nghe')}><Headphones size={15} /> Nghe</button>
         <button type="button" className={skill === 'noi' ? 'active' : ''} onClick={() => setSkill('noi')}><Mic size={15} /> Nói</button>
         <button type="button" className={skill === 'doc' ? 'active' : ''} onClick={() => setSkill('doc')}><BookOpen size={15} /> Đọc</button>
         <button type="button" className={skill === 'viet' ? 'active' : ''} onClick={() => setSkill('viet')}><PenLine size={15} /> Viết</button>
-      </div>
+      </div>}
       {labels.length > 1 && (
         <div className="mx-filter">
           <button type="button" className={`tab-btn ${!filter ? 'active' : ''}`} onClick={() => setFilter('')}>Tất cả</button>
@@ -47,7 +57,7 @@ export default function MockExams() {
       )}
       {error && <p className="empty-state">{error}</p>}
       {!items && !error && <p className="empty-state">Đang tải…</p>}
-      {items && !shown.length && <p className="empty-state">Chưa có đề thi nào. Đề mới sẽ được cập nhật sớm.</p>}
+      {items && !shown.length && <p className="empty-state">Chưa có đề {room === 'hskk' ? 'HSKK' : 'HSK'} nào. Đề mới sẽ được cập nhật sớm.</p>}
       <div className="mx-grid">
         {shown.map((e) => (
           <Link key={e.id} to={user || e.free ? `/phong-thi/${e.id}` : `/login?next=${encodeURIComponent(`/phong-thi/${e.id}`)}`} className="mx-card">
@@ -59,10 +69,10 @@ export default function MockExams() {
             </div>
             <h3>{e.title}</h3>
             <div className="mx-card-meta">
-              <span><FileQuestion size={14} /> {e.questionCount} câu</span>
-              <span><Clock size={14} /> {e.durationMinutes} phút</span>
+              {e.kind === 'html' ? <span><FileQuestion size={14} /> Đề tương tác</span> : <span><FileQuestion size={14} /> {e.questionCount} câu</span>}
+              {e.kind !== 'html' && <span><Clock size={14} /> {e.durationMinutes} phút</span>}
             </div>
-            <div className="mx-card-meta">{e.sections.map((s) => SKILL_LABELS[s.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div>
+            <div className="mx-card-meta">{e.kind === 'html' ? (e.description || '').slice(0, 80) : e.sections.map((s) => SKILL_LABELS[s.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div>
             <div className="mx-card-best">
               {e.best ? (
                 <>
@@ -95,15 +105,65 @@ export function MockExamResult() {
 
   if (error) return <div className="container"><p className="empty-state">{error}</p></div>;
   if (!data) return <div className="container"><p className="empty-state">Đang tải…</p></div>;
-  return <ResultView data={data} history={history} />;
+  return <ResultView data={data} history={history} onUpdate={(patch) => setData((d) => ({ ...d, ...patch }))} />;
 }
 
 /** Nội dung trang kết quả (dùng cho cả học viên đăng nhập và khách thi thử). */
-export function ResultView({ data, history = [], guest = false, onRetry }) {
+/** Ô chấm điểm của giáo viên dưới 1 câu nói / câu viết. */
+function GradeBox({ q, r, value, onChange }) {
+  const max = q.points || 1;
+  return (
+    <div className="mx-grade">
+      <b>Chấm:</b>
+      <input type="number" min="0" max={max} step="0.5" placeholder={`0–${max}`} value={value.points} onChange={(e) => onChange({ ...value, points: e.target.value })} />
+      <span>/ {max} điểm</span>
+      <input type="text" placeholder="Nhận xét cho học viên (không bắt buộc)" value={value.comment} onChange={(e) => onChange({ ...value, comment: e.target.value })} />
+      {r.by === 'ai' && <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>(đang là điểm AI, sửa để ghi đè)</span>}
+    </div>
+  );
+}
+
+export function ResultView({ data, history = [], guest = false, onRetry, onUpdate }) {
+  const { user } = useAuth();
+  const staff = !guest && (user?.role === 'admin' || user?.role === 'teacher');
   const [filter, setFilter] = useState('all');
+  const [marks, setMarks] = useState({});
+  const [busy, setBusy] = useState('');
+  const [note, setNote] = useState('');
+  const needsGrade = (q) => q.type === 'speak' || (q.type === 'text' && !q.answer);
+
+  useEffect(() => {
+    const m = {};
+    flatten(data?.exam?.sections || []).forEach((f) => {
+      const r = data.results?.[f.q.id];
+      if (needsGrade(f.q)) m[f.q.id] = { points: typeof r?.points === 'number' ? String(r.points) : '', comment: r?.comment || '' };
+    });
+    setMarks(m);
+  }, [data]);
+
+  const saveMarks = async () => {
+    setBusy('save'); setNote('');
+    try {
+      const { data: d } = await api.put(`/mock-exams/attempts/${data.id}/grade`, { scores: marks });
+      onUpdate && onUpdate(d);
+      setNote('Đã lưu điểm.');
+    } catch (e) { setNote(e?.response?.data?.error || 'Lưu điểm thất bại.'); }
+    setBusy('');
+  };
+  const aiGrade = async () => {
+    setBusy('ai'); setNote('AI đang nghe và chấm, có thể mất 10–30 giây…');
+    try {
+      const { data: d } = await api.post(`/mock-exams/attempts/${data.id}/ai-grade`, {});
+      onUpdate && onUpdate(d);
+      setNote(`AI đã chấm ${d.graded} câu.${d.errors?.length ? ` ${d.errors.length} câu lỗi.` : ''} Giáo viên vẫn sửa được điểm.`);
+    } catch (e) { setNote(e?.response?.data?.error || 'AI chấm chưa được.'); }
+    setBusy('');
+  };
   const flat = useMemo(() => flatten(data?.exam?.sections || []), [data]);
 
   const res = (f) => data.results[f.q.id] || { given: '', correct: false };
+  const speakCount = flat.filter((f) => f.q.type === 'speak').length;
+  const gradeCount = flat.filter((f) => needsGrade(f.q)).length;
   const shown = flat.filter((f) => {
     const r = res(f);
     if (filter === 'wrong') return r.correct === false;
@@ -121,7 +181,9 @@ export function ResultView({ data, history = [], guest = false, onRetry }) {
         <div className="mx-score">
           <div style={{ color: 'var(--ink-soft)', fontSize: 13, fontWeight: 700 }}>TỔNG ĐIỂM</div>
           <div className="mx-score-num">{data.score}<small>/{data.max}</small></div>
-          <span className={`mx-verdict ${data.passed ? 'pass' : 'fail'}`}>{data.passed ? 'ĐẠT' : 'CHƯA ĐẠT'}</span>
+          {data.max === 0 || data.pendingCount > 0
+            ? <span className="mx-verdict" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>CÒN {data.pendingCount} CÂU CHỜ CHẤM</span>
+            : <span className={`mx-verdict ${data.passed ? 'pass' : 'fail'}`}>{data.passed ? 'ĐẠT' : 'CHƯA ĐẠT'}</span>}
           <div className="mx-score-sub">Làm trong {minutes} · nộp lúc {formatTime(data.submittedAt)}</div>
           <div className="mx-intro-actions" style={{ marginTop: 14 }}>
             {onRetry
@@ -141,6 +203,27 @@ export function ResultView({ data, history = [], guest = false, onRetry }) {
           ))}
         </div>
       </div>
+
+      {staff && gradeCount > 0 && (
+        <div className="mx-guest-note" style={{ background: '#F0FDF4', borderColor: '#BBF7D0' }}>
+          <div>
+            <b>Chấm bài nói / viết{data.studentName ? ` của ${data.studentName}` : ''}:</b> nghe lại ghi âm bên dưới, nhập điểm rồi bấm "Lưu điểm".
+            {speakCount > 0 && ' Không có giáo viên chấm thì bấm "AI chấm".'}
+            {note && <div style={{ marginTop: 6, fontWeight: 600 }}>{note}</div>}
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {speakCount > 0 && (
+              <button type="button" className="btn-secondary" onClick={aiGrade} disabled={!!busy || data.aiReady === false} title={data.aiReady === false ? 'Chưa đặt OPENAI_API_KEY trên máy chủ' : ''}>
+                {busy === 'ai' ? 'AI đang chấm…' : 'AI chấm'}
+              </button>
+            )}
+            <button type="button" className="btn-primary" onClick={saveMarks} disabled={!!busy}>{busy === 'save' ? 'Đang lưu…' : 'Lưu điểm'}</button>
+          </div>
+        </div>
+      )}
+      {!staff && !guest && data.pendingCount > 0 && (
+        <div className="mx-guest-note"><div><b>{data.pendingCount} câu đang chờ giáo viên chấm.</b> Điểm tổng sẽ cập nhật khi chấm xong.</div></div>
+      )}
 
       {guest && (
         <div className="mx-guest-note">
@@ -184,7 +267,15 @@ export function ResultView({ data, history = [], guest = false, onRetry }) {
                     {f.section.audioUrl && <div style={{ margin: '8px 0' }}><MxAudio src={f.section.audioUrl} /></div>}
                   </>
                 )}
-                <MockQuestion number={f.index + 1} question={f.q} section={f.section} review={res(f)} />
+                <MockQuestion
+                  number={f.index + 1}
+                  question={f.q}
+                  section={f.section}
+                  review={res(f)}
+                  gradeSlot={staff && needsGrade(f.q) && marks[f.q.id] ? (
+                    <GradeBox q={f.q} r={res(f)} value={marks[f.q.id]} onChange={(v) => setMarks((m) => ({ ...m, [f.q.id]: v }))} />
+                  ) : null}
+                />
               </div>
             ))}
           </div>

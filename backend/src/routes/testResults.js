@@ -15,7 +15,7 @@ const router = express.Router();
 const KEEP_PER_TEST = 20;
 const MAX_SNAPSHOT = 1600000;
 // html = file bài học HTML trong bài học (mục "Bài học tương tác"), test = bài kiểm tra của khoá, exam = đề thi thử.
-const SOURCES = { test: 'courseTests', exam: 'examPapers', html: 'htmlPages' };
+const SOURCES = { test: 'courseTests', exam: 'examPapers', html: 'htmlPages', mock: 'mockExams' };
 
 const present = (r, levels) => ({
   id: r.id, source: r.source, testId: r.testId, title: r.title, part: r.part || '', levelId: r.levelId || null, lessonId: r.lessonId || null, attemptId: r.attemptId || null,

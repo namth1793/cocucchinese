@@ -6,6 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
 import ZaloAdminNote from '../components/ZaloAdminNote';
 import { ResultView } from './MockExams';
+import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { API_BASE, sandboxFor } from './HtmlLesson';
 import '../styles/mockExam.css';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -76,11 +78,11 @@ function Intro({ info, onStart, busy, error, guest }) {
         </div>
         <h1>{info.title}</h1>
         {info.description && <p style={{ color: 'var(--ink-soft)', margin: 0, whiteSpace: 'pre-wrap' }}>{info.description}</p>}
-        <div className="mx-intro-stats">
+        {info.kind !== 'html' && <div className="mx-intro-stats">
           <div><b>{info.questionCount}</b><span>câu hỏi</span></div>
           <div><b>{info.durationMinutes}'</b><span>thời gian</span></div>
           <div><b>{info.passPercent}%</b><span>điểm đạt</span></div>
-        </div>
+        </div>}
         <ul className="mx-intro-sections">
           {info.sections.map((s) => (
             <li key={s.id}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.count} câu</b></li>
@@ -105,6 +107,7 @@ function Intro({ info, onStart, busy, error, guest }) {
                 ? <li>Bạn đang thi thử không cần tài khoản: chấm điểm ngay nhưng điểm không được lưu.</li>
                 : <li>Bài làm tự lưu. Hết giờ hệ thống tự nộp bài.</li>}
               <li>Phần nghe: bật loa hoặc đeo tai nghe trước khi bắt đầu.</li>
+              {info.room === 'hskk' && <li>Phần nói: cho phép trình duyệt dùng micro, nói rõ ràng. Bạn nghe lại được giọng mình và thu lại trước khi nộp.</li>}
             </ul>
           </div>
         )}
@@ -117,11 +120,36 @@ function Intro({ info, onStart, busy, error, guest }) {
                 <button type="button" className="btn-secondary" onClick={() => onStart(true)} disabled={busy}>Làm lại từ đầu</button>
               </>
             ) : (
-              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : 'Bắt đầu làm bài'}</button>
+              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : (info.kind === 'html' ? 'Vào thi' : 'Bắt đầu làm bài')}</button>
             )}
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Đề dạng file HTML: mở toàn màn hình trong khung, điểm do file tự chấm gửi về "Kết quả bài làm". */
+function HtmlExam({ info, onExit }) {
+  const iframeRef = useRef(null);
+  const saver = useResultSaver({ source: 'mock', testId: info.id, iframeRef });
+  const [src, setSrc] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => {
+    api.get(`/mock-exams/${info.id}/html-token`)
+      .then(({ data }) => setSrc(`${API_BASE}/mock-exams/${info.id}/view?token=${encodeURIComponent(data.token)}&v=${data.version}`))
+      .catch((e) => setError(e?.response?.data?.error || 'Không mở được đề, vui lòng thử lại.'));
+  }, [info.id]);
+  return (
+    <div className="mx-html-room">
+      <div className="mx-bar">
+        <button type="button" className="mx-bar-exit" onClick={onExit}><LogOut size={15} /> <span>Thoát</span></button>
+        <div className="mx-bar-title" style={{ display: 'block' }}>{info.title}</div>
+        {src && <ResultActions saver={saver} />}
+      </div>
+      <ResultNotice saver={saver} />
+      {error && <p className="empty-state">{error}</p>}
+      {src && <iframe ref={iframeRef} title={info.title} src={src} sandbox={sandboxFor(src)} allow="microphone; autoplay" />}
     </div>
   );
 }
@@ -143,6 +171,7 @@ export default function MockExamRoom() {
   const [navOpen, setNavOpen] = useState(false);
   const [saveState, setSaveState] = useState('');
   const [guestResult, setGuestResult] = useState(null);
+  const [htmlOpen, setHtmlOpen] = useState(false);
   const guest = !user;
   const dirty = useRef(false);
   const submitting = useRef(false);
@@ -155,6 +184,7 @@ export default function MockExamRoom() {
   }, [examId]);
 
   const start = async (restart) => {
+    if (info?.kind === 'html') { setHtmlOpen(true); return; }
     if (restart && !window.confirm('Bỏ bài đang làm dở và làm lại từ đầu?')) return;
     setBusy(true);
     setStartError('');
@@ -263,6 +293,7 @@ export default function MockExamRoom() {
       </div>
     );
   }
+  if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
   if (!session) return <Intro info={info} onStart={start} busy={busy} error={startError} guest={guest} />;
 
   const item = flat[current];
@@ -274,6 +305,15 @@ export default function MockExamRoom() {
   const toggleFlag = (qid) => {
     dirty.current = true;
     setFlags((f) => (f.includes(qid) ? f.filter((x) => x !== qid) : [...f, qid]));
+  };
+  // Câu nói: khách giữ bản ghi trên máy (không lưu), học viên đăng nhập tải lên máy chủ.
+  const recordFor = (qid) => async (blob, ext) => {
+    if (session.guest) { setAnswer(qid, URL.createObjectURL(blob)); return; }
+    const fd = new FormData();
+    fd.append('file', blob, `ghi-am${ext}`);
+    const { data } = await api.post(`/mock-exams/attempts/${session.attemptId}/recording`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+    setAnswer(qid, data.url);
+    setTimeout(save, 50);
   };
   const go = (i) => { setCurrent(Math.max(0, Math.min(flat.length - 1, i))); setNavOpen(false); };
   const exit = async () => { await save(); navigate('/phong-thi'); };
@@ -321,6 +361,7 @@ export default function MockExamRoom() {
               onChange={(v) => setAnswer(item.q.id, v)}
               flagged={flags.includes(item.q.id)}
               onFlag={() => toggleFlag(item.q.id)}
+              onRecorded={recordFor(item.q.id)}
             />
           </div>
           <div className="mx-footer">
