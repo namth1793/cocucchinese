@@ -1,0 +1,376 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, Star, X } from 'lucide-react';
+import api from '../api/client';
+import { useAuth } from '../context/AuthContext';
+import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
+import ZaloAdminNote from '../components/ZaloAdminNote';
+import { ResultView } from './MockExams';
+import '../styles/mockExam.css';
+
+const pad = (n) => String(n).padStart(2, '0');
+export const clock = (sec) => {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  return h ? `${h}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}` : `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+};
+
+/** Danh sách câu bên trái (dùng cả khi làm bài lẫn khi xem lại). */
+export function QuestionNav({ sections, flat, current, onPick, stateOf, open, onClose }) {
+  const [collapsed, setCollapsed] = useState({});
+  return (
+    <aside className={`mx-panel mx-nav ${open ? 'open' : ''}`}>
+      <div className="mx-nav-head">
+        <ListChecks size={16} /> Danh sách câu hỏi
+        <button type="button" className="mx-nav-close" onClick={onClose} aria-label="Đóng"><X size={18} /></button>
+      </div>
+      <div className="mx-nav-scroll">
+        {sections.map((s, si) => {
+          const items = flat.filter((f) => f.sectionIndex === si);
+          const isOpen = !collapsed[s.id];
+          return (
+            <div key={s.id} className="mx-nav-sec">
+              <button type="button" onClick={() => setCollapsed((c) => ({ ...c, [s.id]: isOpen }))}>
+                <span>{s.title}<small>{SKILL_LABELS[s.skill] || ''}</small></span>
+                {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              </button>
+              {isOpen && (
+                <div className="mx-nav-items">
+                  {items.map((f) => {
+                    const st = stateOf(f);
+                    return (
+                      <button key={f.q.id} type="button" className={`mx-nav-item ${st.cls} ${f.index === current ? 'active' : ''}`} onClick={() => onPick(f.index)}>
+                        <span className="dot" /> Câu {f.index + 1}
+                        {st.flag !== undefined && <Star size={13} className={`flag ${st.flag ? 'on' : ''}`} fill={st.flag ? 'currentColor' : 'none'} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </aside>
+  );
+}
+
+export const flatten = (sections) => {
+  const flat = [];
+  sections.forEach((s, si) => (s.questions || []).forEach((q) => flat.push({ q, section: s, sectionIndex: si, index: flat.length })));
+  return flat;
+};
+
+/** Màn hình trước khi bắt đầu: thông tin đề, luật thi, nút Bắt đầu / Làm tiếp. */
+function Intro({ info, onStart, busy, error, guest }) {
+  const navigate = useNavigate();
+  return (
+    <div className="mx-intro">
+      <button type="button" className="btn-secondary" onClick={() => navigate('/phong-thi')} style={{ marginBottom: 14 }}>
+        <ArrowLeft size={15} /> Danh sách đề
+      </button>
+      <div className="mx-intro-card">
+        <div className="mx-card-top" style={{ justifyContent: 'center' }}>
+          {info.hskLabel && <span className="mx-tag">{info.hskLabel}</span>}
+          {info.free ? <span className="mx-tag free">Miễn phí</span> : info.courseName && <span className="mx-tag lock">{info.courseName}</span>}
+        </div>
+        <h1>{info.title}</h1>
+        {info.description && <p style={{ color: 'var(--ink-soft)', margin: 0, whiteSpace: 'pre-wrap' }}>{info.description}</p>}
+        <div className="mx-intro-stats">
+          <div><b>{info.questionCount}</b><span>câu hỏi</span></div>
+          <div><b>{info.durationMinutes}'</b><span>thời gian</span></div>
+          <div><b>{info.passPercent}%</b><span>điểm đạt</span></div>
+        </div>
+        <ul className="mx-intro-sections">
+          {info.sections.map((s) => (
+            <li key={s.id}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.count} câu</b></li>
+          ))}
+        </ul>
+        {info.locked && guest ? (
+          <div className="mx-intro-rules" style={{ background: 'var(--bg-alt)' }}>
+            <b><Lock size={14} style={{ verticalAlign: -2 }} /> Đăng nhập để làm đề này.</b>
+            <div style={{ marginTop: 10 }}><Link className="btn-primary" to={`/login?next=${encodeURIComponent(`/phong-thi/${info.id}`)}`}>Đăng nhập</Link></div>
+          </div>
+        ) : info.locked ? (
+          <div className="mx-intro-rules" style={{ background: 'var(--bg-alt)' }}>
+            <b><Lock size={14} style={{ verticalAlign: -2 }} /> Đề thi này dành cho học viên khoá {info.courseName || 'học'}.</b>
+            <ZaloAdminNote>Muốn làm đề này, bạn nhắn</ZaloAdminNote>
+          </div>
+        ) : (
+          <div className="mx-intro-rules">
+            <b>Lưu ý khi thi</b>
+            <ul>
+              <li>Đồng hồ bắt đầu chạy khi bấm "Bắt đầu" và không dừng khi thoát ra.</li>
+              {guest
+                ? <li>Bạn đang thi thử không cần tài khoản: chấm điểm ngay nhưng điểm không được lưu.</li>
+                : <li>Bài làm tự lưu. Hết giờ hệ thống tự nộp bài.</li>}
+              <li>Phần nghe: bật loa hoặc đeo tai nghe trước khi bắt đầu.</li>
+            </ul>
+          </div>
+        )}
+        {error && <p style={{ color: 'var(--primary)', fontWeight: 600 }}>{error}</p>}
+        {!info.locked && (
+          <div className="mx-intro-actions">
+            {info.inProgress ? (
+              <>
+                <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>Làm tiếp bài đang dở</button>
+                <button type="button" className="btn-secondary" onClick={() => onStart(true)} disabled={busy}>Làm lại từ đầu</button>
+              </>
+            ) : (
+              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : 'Bắt đầu làm bài'}</button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function MockExamRoom() {
+  const { examId } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const [info, setInfo] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  const [session, setSession] = useState(null); // { attemptId, endsAt, offset, exam }
+  const [answers, setAnswers] = useState({});
+  const [flags, setFlags] = useState([]);
+  const [current, setCurrent] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [startError, setStartError] = useState('');
+  const [now, setNow] = useState(Date.now());
+  const [confirm, setConfirm] = useState(null); // 'submit' | 'exit'
+  const [navOpen, setNavOpen] = useState(false);
+  const [saveState, setSaveState] = useState('');
+  const [guestResult, setGuestResult] = useState(null);
+  const guest = !user;
+  const dirty = useRef(false);
+  const submitting = useRef(false);
+  const latest = useRef({ answers, flags });
+  latest.current = { answers, flags };
+
+  useEffect(() => {
+    api.get(`/mock-exams/${examId}`).then((r) => setInfo(r.data))
+      .catch((e) => setLoadError(e?.response?.status === 404 ? 'Không tìm thấy đề thi.' : 'Không tải được đề thi, vui lòng thử lại.'));
+  }, [examId]);
+
+  const start = async (restart) => {
+    if (restart && !window.confirm('Bỏ bài đang làm dở và làm lại từ đầu?')) return;
+    setBusy(true);
+    setStartError('');
+    try {
+      if (guest) {
+        const { data } = await api.post(`/mock-exams/${examId}/guest-start`);
+        const offset = new Date(data.serverNow).getTime() - Date.now();
+        const startedAt = Date.now() + offset;
+        setSession({ attemptId: null, guest: true, startedAt, endsAt: startedAt + data.exam.durationMinutes * 60 * 1000, offset, exam: data.exam });
+        setAnswers({});
+        setFlags([]);
+        setGuestResult(null);
+      } else {
+        const { data } = await api.post(`/mock-exams/${examId}/start`, { restart });
+        setSession({ attemptId: data.attemptId, endsAt: new Date(data.endsAt).getTime(), offset: new Date(data.serverNow).getTime() - Date.now(), exam: data.exam });
+        setAnswers(data.answers || {});
+        setFlags(data.flags || []);
+      }
+      submitting.current = false;
+      setCurrent(0);
+    } catch (e) {
+      setStartError(e?.response?.data?.error || 'Không mở được đề, vui lòng thử lại.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const save = useCallback(async () => {
+    if (!session || session.guest || !dirty.current) return;
+    dirty.current = false;
+    setSaveState('Đang lưu…');
+    try {
+      await api.put(`/mock-exams/attempts/${session.attemptId}/answers`, latest.current);
+      setSaveState('Đã lưu');
+    } catch {
+      dirty.current = true;
+      setSaveState('Chưa lưu được, đang thử lại…');
+    }
+  }, [session]);
+
+  // Tự lưu 1,5 giây sau lần chọn cuối và mỗi 20 giây.
+  useEffect(() => {
+    if (!session) return undefined;
+    const t = setTimeout(save, 1500);
+    return () => clearTimeout(t);
+  }, [answers, flags, session, save]);
+  useEffect(() => {
+    if (!session) return undefined;
+    const t = setInterval(save, 20000);
+    return () => clearInterval(t);
+  }, [session, save]);
+
+  const submit = useCallback(async () => {
+    if (!session || submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    try {
+      if (session.guest) {
+        const timeSpent = (Math.min(Date.now() + session.offset, session.endsAt) - session.startedAt) / 1000;
+        const { data } = await api.post(`/mock-exams/${examId}/guest-submit`, { answers: latest.current.answers, timeSpent });
+        setGuestResult(data);
+        setSession(null);
+        setBusy(false);
+        setConfirm(null);
+        window.scrollTo(0, 0);
+        return;
+      }
+      await api.post(`/mock-exams/attempts/${session.attemptId}/submit`, { answers: latest.current.answers });
+      navigate(`/phong-thi/ket-qua/${session.attemptId}`, { replace: true });
+    } catch (e) {
+      submitting.current = false;
+      setBusy(false);
+      setConfirm(null);
+      window.alert(e?.response?.data?.error || 'Nộp bài chưa được, kiểm tra mạng rồi bấm Nộp bài lại.');
+    }
+  }, [session, navigate, examId]);
+
+  // Đồng hồ: theo giờ máy chủ; hết giờ tự nộp.
+  useEffect(() => {
+    if (!session) return undefined;
+    const t = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(t);
+  }, [session]);
+  const remaining = session ? (session.endsAt - (now + session.offset)) / 1000 : 0;
+  useEffect(() => {
+    if (session && remaining <= 0) submit();
+  }, [session, remaining, submit]);
+
+  // Cảnh báo khi đóng tab lúc đang thi.
+  useEffect(() => {
+    if (!session) return undefined;
+    const h = (e) => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', h);
+    return () => window.removeEventListener('beforeunload', h);
+  }, [session]);
+
+  const sections = session?.exam.sections || [];
+  const flat = useMemo(() => flatten(sections), [sections]);
+
+  if (loadError) return <div className="mx-intro"><p className="empty-state">{loadError}</p><Link to="/phong-thi">Về danh sách đề</Link></div>;
+  if (!info) return <div className="page-loading">Đang tải…</div>;
+  if (guestResult) {
+    return (
+      <div className="mx-guest-page mx-scope">
+        <ResultView data={guestResult} guest onRetry={() => setGuestResult(null)} />
+      </div>
+    );
+  }
+  if (!session) return <Intro info={info} onStart={start} busy={busy} error={startError} guest={guest} />;
+
+  const item = flat[current];
+  const answeredCount = flat.filter((f) => answers[f.q.id]).length;
+  const setAnswer = (qid, v) => {
+    dirty.current = true;
+    setAnswers((a) => { const n = { ...a }; if (v) n[qid] = v; else delete n[qid]; return n; });
+  };
+  const toggleFlag = (qid) => {
+    dirty.current = true;
+    setFlags((f) => (f.includes(qid) ? f.filter((x) => x !== qid) : [...f, qid]));
+  };
+  const go = (i) => { setCurrent(Math.max(0, Math.min(flat.length - 1, i))); setNavOpen(false); };
+  const exit = async () => { await save(); navigate('/phong-thi'); };
+  const left = flat.length - answeredCount;
+  const initial = (user?.name || '?').trim()[0]?.toUpperCase() || '?';
+
+  return (
+    <div className="mx-room">
+      <div className="mx-bar">
+        <button type="button" className="mx-bar-exit" onClick={() => setConfirm('exit')}><LogOut size={15} /> <span>Thoát</span></button>
+        <button type="button" className="mx-bar-list" onClick={() => setNavOpen(true)}><ListChecks size={15} /> {current + 1}/{flat.length}</button>
+        <div className="mx-bar-title">{session.exam.title}</div>
+        <span className={`mx-timer ${remaining < 300 ? 'low' : ''}`}><Clock size={15} /> {clock(remaining)}</span>
+        <button type="button" className="mx-bar-submit" onClick={() => setConfirm('submit')} disabled={busy}>Nộp bài</button>
+      </div>
+
+      <div className="mx-body">
+        <QuestionNav
+          sections={sections}
+          flat={flat}
+          current={current}
+          onPick={go}
+          open={navOpen}
+          onClose={() => setNavOpen(false)}
+          stateOf={(f) => ({ cls: answers[f.q.id] ? 'answered' : '', flag: flags.includes(f.q.id) })}
+        />
+
+        <main className="mx-panel mx-main">
+          <div className="mx-instr">
+            <div className="mx-instr-text">
+              <Headphones size={17} />
+              <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
+            </div>
+            {/* Mỗi phần 1 audio chung: giữ nguyên khi chuyển câu trong cùng phần. */}
+            <div key={item.section.id}><MxAudio src={item.section.audioUrl} /></div>
+          </div>
+          <div className="mx-progress"><div style={{ width: `${(answeredCount / flat.length) * 100}%` }} /></div>
+          <div className="mx-q-scroll">
+            <MockQuestion
+              key={item.q.id}
+              number={current + 1}
+              question={item.q}
+              section={item.section}
+              value={answers[item.q.id] || ''}
+              onChange={(v) => setAnswer(item.q.id, v)}
+              flagged={flags.includes(item.q.id)}
+              onFlag={() => toggleFlag(item.q.id)}
+            />
+          </div>
+          <div className="mx-footer">
+            <button type="button" onClick={() => go(current - 1)} disabled={current === 0}><ChevronLeft size={15} /> Câu trước</button>
+            {current < flat.length - 1
+              ? <button type="button" className="next" onClick={() => go(current + 1)}>Tiếp theo <ChevronRight size={15} /></button>
+              : <button type="button" className="next" onClick={() => setConfirm('submit')}>Nộp bài</button>}
+          </div>
+        </main>
+
+        <aside className="mx-panel mx-info">
+          <div className="mx-info-title">Thông tin</div>
+          <div className="mx-avatar">{initial}</div>
+          <dl>
+            <dt>Đề</dt><dd>{session.exam.title}</dd>
+            {session.exam.hskLabel && <><dt>Trình độ</dt><dd>{session.exam.hskLabel}</dd></>}
+            <dt>Thí sinh</dt><dd>{user?.name || 'Khách (thi thử)'}</dd>
+            {(user?.email || user?.phone) && <><dt>Liên hệ</dt><dd>{user.email || user.phone}</dd></>}
+          </dl>
+          <div className="mx-info-count">Đã làm <b>{answeredCount}</b>/{flat.length} câu</div>
+          <button type="button" className="mx-submit" onClick={() => setConfirm('submit')} disabled={busy}>Nộp bài</button>
+          <div className="mx-saving">{guest ? 'Thi thử không cần tài khoản · điểm không lưu' : saveState}</div>
+        </aside>
+      </div>
+
+      {confirm && (
+        <div className="mx-modal-bg" onClick={() => !busy && setConfirm(null)}>
+          <div className="mx-modal" onClick={(e) => e.stopPropagation()}>
+            {confirm === 'submit' ? (
+              <>
+                <h3>Nộp bài?</h3>
+                <p>{left > 0 ? `Bạn còn ${left} câu chưa làm. ` : 'Bạn đã làm hết các câu. '}Sau khi nộp sẽ không sửa được nữa.</p>
+                <div className="mx-modal-actions">
+                  <button type="button" className="btn-secondary" onClick={() => setConfirm(null)} disabled={busy}>Làm tiếp</button>
+                  <button type="button" className="btn-primary" onClick={submit} disabled={busy}>{busy ? 'Đang chấm…' : 'Nộp bài'}</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h3>Thoát phòng thi?</h3>
+                <p>{guest ? 'Bạn đang thi thử không cần tài khoản, thoát ra bài làm sẽ mất.' : 'Bài làm đã được lưu, bạn có thể vào làm tiếp. Đồng hồ vẫn tiếp tục chạy.'}</p>
+                <div className="mx-modal-actions">
+                  <button type="button" className="btn-secondary" onClick={() => setConfirm(null)}>Ở lại</button>
+                  <button type="button" className="btn-primary" onClick={exit}>Thoát</button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

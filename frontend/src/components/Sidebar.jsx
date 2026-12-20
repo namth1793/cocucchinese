@@ -119,6 +119,9 @@ export default function Sidebar() {
         <NavLink to="/review" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
           Ôn tập
         </NavLink>
+        <NavLink to="/phong-thi" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+          Phòng thi ảo
+        </NavLink>
         <NavLink to="/results" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
           Kết quả bài làm
         </NavLink>

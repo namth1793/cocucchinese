@@ -50,6 +50,10 @@ const LessonResult = lazy(() => import('./pages/LessonResult'));
 const Review = lazy(() => import('./pages/Review'));
 const Instructors = lazy(() => import('./pages/Instructors'));
 const ExamViewer = lazy(() => import('./pages/ExamViewer'));
+const MockExams = lazy(() => import('./pages/MockExams'));
+const MockExamResult = lazy(() => import('./pages/MockExams').then((m) => ({ default: m.MockExamResult })));
+const MockExamRoom = lazy(() => import('./pages/MockExamRoom'));
+const AdminMockExams = lazy(() => import('./pages/admin/AdminMockExams'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminHome = lazy(() => import('./pages/admin/AdminHome'));
 const AdminLevels = lazy(() => import('./pages/admin/AdminLevels'));
@@ -144,6 +148,11 @@ export default function App() {
         {/* Bài học HTML xem toàn màn hình (ngoài khung Layout) */}
         <Route path="/lessons/:lessonId/html/:pageId" element={<HtmlLessonViewer />} />
       </Route>
+      {/* Phòng thi ảo: danh sách đề mở cho cả khách xem; vào thi cần đăng nhập */}
+      <Route element={<LessonShell />}>
+        <Route path="/phong-thi" element={<MockExams />} />
+      </Route>
+      <Route path="/phong-thi/:examId" element={<MockExamRoom />} />
       <Route element={<LessonShell />}>
         <Route element={<LessonGate />}>
           <Route path="/lessons/:lessonId" element={<LessonHome />} />
@@ -180,6 +189,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/review" element={<Review />} />
           <Route path="/results" element={<TestResults />} />
+          <Route path="/phong-thi/ket-qua/:attemptId" element={<MockExamResult />} />
           <Route path="/instructors" element={<Instructors />} />
           <Route path="/account/password" element={<ChangePassword />} />
           <Route element={<LevelGate />}>
@@ -195,6 +205,9 @@ export default function App() {
             <Route path="levels/:levelId" element={<AdminLevelDetail />} />
             <Route path="levels/:levelId/lessons/:lessonId" element={<AdminLessonEditor />} />
             <Route path="tests" element={<AdminTests />} />
+            <Route path="mock-exams" element={<AdminMockExams />} />
+            <Route path="mock-exams/:examId" element={<AdminMockExams />} />
+            <Route path="mock-exams/:examId/:view" element={<AdminMockExams />} />
             <Route path="instructors" element={<AdminInstructors />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="students" element={<AdminStudents />} />

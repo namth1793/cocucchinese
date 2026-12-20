@@ -1,0 +1,430 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowDown, ArrowLeft, ArrowUp, Copy, Eye, EyeOff, FileJson, ImagePlus, Music, Pencil, Plus, Trash2, Users, X } from 'lucide-react';
+import api from '../../api/client';
+import { uploadAudio } from '../../components/AudioField';
+import { MxAudio, MxImage, SKILL_LABELS } from '../../components/MockQuestion';
+import { formatTime } from '../../utils/score';
+import '../../styles/mockExam.css';
+
+const rid = () => Math.random().toString(36).slice(2, 10);
+const letters = (n) => Array.from({ length: n }, (_, i) => ({ key: String.fromCharCode(65 + i), text: '', imageUrl: '' }));
+const newQuestion = (type = 'choice') => ({ id: rid(), type, prompt: '', imageUrl: '', audioUrl: '', options: type === 'choice' ? letters(3) : [], answer: '', explanation: '', points: 1 });
+const newSection = (n) => ({ id: rid(), title: `Phần ${n}`, skill: 'nghe', instruction: '', audioUrl: '', sharedOptions: [], questions: [newQuestion()] });
+const move = (list, i, d) => {
+  const j = i + d;
+  if (j < 0 || j >= list.length) return list;
+  const next = [...list];
+  [next[i], next[j]] = [next[j], next[i]];
+  return next;
+};
+
+async function uploadImage(file) {
+  const fd = new FormData();
+  fd.append('kind', 'document');
+  fd.append('file', file);
+  const res = await api.post('/media', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+  return res.data.url;
+}
+
+/** Nút tải ảnh / audio lên, hiện bản xem trước và nút bỏ. */
+function MediaPick({ kind, value, onChange }) {
+  const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const pick = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    setBusy(true);
+    try {
+      onChange(kind === 'audio' ? await uploadAudio(file) : await uploadImage(file));
+    } catch (err) {
+      window.alert(err?.response?.data?.error || 'Tải file lên thất bại.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <span className="mx-media">
+      {value && (kind === 'audio' ? <MxAudio src={value} /> : <MxImage src={value} />)}
+      <button type="button" className="mx-icon-btn" onClick={() => ref.current.click()} disabled={busy}>
+        {kind === 'audio' ? <Music size={13} /> : <ImagePlus size={13} />}
+        {busy ? 'Đang tải…' : value ? 'Đổi' : (kind === 'audio' ? 'Audio' : 'Ảnh')}
+      </button>
+      {value && <button type="button" className="mx-icon-btn danger" onClick={() => onChange('')} title="Bỏ"><X size={13} /></button>}
+      <input ref={ref} type="file" hidden accept={kind === 'audio' ? '.mp3,.m4a,.wav,.ogg,.aac,audio/*' : '.jpg,.jpeg,.png,.webp,.gif,image/*'} onChange={pick} />
+    </span>
+  );
+}
+
+function OptionsEditor({ options, onChange, label = 'Đáp án' }) {
+  const set = (i, patch) => onChange(options.map((o, j) => (j === i ? { ...o, ...patch } : o)));
+  return (
+    <div>
+      <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-soft)', marginTop: 8 }}>{label}</div>
+      {options.map((o, i) => (
+        <div key={i} className="mx-ed-opt">
+          <input type="text" value={o.key} onChange={(e) => set(i, { key: e.target.value.toUpperCase().slice(0, 4) })} />
+          <input type="text" value={o.text} placeholder="Nội dung (có thể để trống nếu dùng ảnh)" onChange={(e) => set(i, { text: e.target.value })} />
+          <MediaPick kind="image" value={o.imageUrl} onChange={(url) => set(i, { imageUrl: url })} />
+          <button type="button" className="mx-icon-btn danger" onClick={() => onChange(options.filter((_, j) => j !== i))} title="Xoá đáp án"><Trash2 size={13} /></button>
+        </div>
+      ))}
+      <button type="button" className="mx-icon-btn" style={{ marginTop: 6 }} onClick={() => onChange([...options, { key: String.fromCharCode(65 + options.length), text: '', imageUrl: '' }])}>
+        <Plus size={13} /> Thêm đáp án
+      </button>
+    </div>
+  );
+}
+
+function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy }) {
+  const set = (patch) => onChange({ ...q, ...patch });
+  const choices = q.type === 'judge' ? [{ key: 'true', text: 'Đúng' }, { key: 'false', text: 'Sai' }]
+    : (q.options.length ? q.options : section.sharedOptions);
+  return (
+    <div className="mx-ed-q">
+      <div className="mx-ed-q-head">
+        <b>Câu {number}</b>
+        <select value={q.type} onChange={(e) => set({ type: e.target.value, answer: '', options: e.target.value === 'choice' && !q.options.length && !section.sharedOptions.length ? letters(3) : (e.target.value === 'choice' ? q.options : []) })}>
+          <option value="choice">Trắc nghiệm A/B/C</option>
+          <option value="judge">Đúng / Sai</option>
+          <option value="text">Điền / viết câu trả lời</option>
+        </select>
+        <button type="button" className="mx-icon-btn" onClick={() => onMove(-1)} title="Lên"><ArrowUp size={13} /></button>
+        <button type="button" className="mx-icon-btn" onClick={() => onMove(1)} title="Xuống"><ArrowDown size={13} /></button>
+        <button type="button" className="mx-icon-btn" onClick={onCopy} title="Nhân bản"><Copy size={13} /></button>
+        <button type="button" className="mx-icon-btn danger" onClick={onRemove} title="Xoá câu"><Trash2 size={13} /></button>
+      </div>
+      <label>Đề bài / câu hỏi (có thể để trống nếu chỉ nghe và nhìn ảnh)
+        <textarea value={q.prompt} onChange={(e) => set({ prompt: e.target.value })} />
+      </label>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 8 }}>
+        <span>Ảnh câu hỏi: <MediaPick kind="image" value={q.imageUrl} onChange={(url) => set({ imageUrl: url })} /></span>
+        <span>Audio riêng: <MediaPick kind="audio" value={q.audioUrl} onChange={(url) => set({ audioUrl: url })} /></span>
+      </div>
+      {q.type === 'choice' && (
+        <>
+          {section.sharedOptions.length > 0 && !q.options.length
+            ? <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '8px 0 0' }}>Dùng bộ đáp án chung của phần ({section.sharedOptions.map((o) => o.key).join(', ')}). <button type="button" className="mx-icon-btn" onClick={() => set({ options: letters(3) })}>Dùng đáp án riêng</button></p>
+            : <OptionsEditor options={q.options} onChange={(options) => set({ options })} />}
+        </>
+      )}
+      <div className="mx-ed-grid" style={{ marginTop: 10 }}>
+        {q.type === 'text' ? (
+          <label>Đáp án đúng (nhiều cách viết ngăn bằng dấu | ; để trống = giáo viên tự chấm)
+            <input type="text" value={q.answer} onChange={(e) => set({ answer: e.target.value })} />
+          </label>
+        ) : (
+          <label>Đáp án đúng
+            <select value={q.answer} onChange={(e) => set({ answer: e.target.value })} style={!q.answer ? { borderColor: 'var(--primary)' } : undefined}>
+              <option value="">-- Chọn --</option>
+              {choices.map((o) => <option key={o.key} value={o.key}>{o.key === 'true' || o.key === 'false' ? o.text : o.key}</option>)}
+            </select>
+          </label>
+        )}
+        <label>Điểm
+          <input type="number" min="0.5" step="0.5" value={q.points} onChange={(e) => set({ points: e.target.value })} />
+        </label>
+      </div>
+      <label style={{ marginTop: 8 }}>Giải thích (hiện sau khi nộp bài)
+        <textarea value={q.explanation} onChange={(e) => set({ explanation: e.target.value })} style={{ minHeight: 44 }} />
+      </label>
+    </div>
+  );
+}
+
+function SectionEditor({ s, index, total, onChange, onRemove, onMove }) {
+  const set = (patch) => onChange({ ...s, ...patch });
+  const setQ = (i, q) => set({ questions: s.questions.map((x, j) => (j === i ? q : x)) });
+  return (
+    <div className="mx-ed-sec">
+      <div className="mx-ed-sec-head">
+        <h3>{s.title || `Phần ${index + 1}`} <small style={{ color: 'var(--ink-faint)' }}>({s.questions.length} câu)</small></h3>
+        <button type="button" className="mx-icon-btn" onClick={() => onMove(-1)} disabled={index === 0}><ArrowUp size={13} /></button>
+        <button type="button" className="mx-icon-btn" onClick={() => onMove(1)} disabled={index === total - 1}><ArrowDown size={13} /></button>
+        <button type="button" className="mx-icon-btn danger" onClick={onRemove}><Trash2 size={13} /> Xoá phần</button>
+      </div>
+      <div className="mx-ed-grid">
+        <label>Tên phần<input type="text" value={s.title} onChange={(e) => set({ title: e.target.value })} /></label>
+        <label>Kỹ năng
+          <select value={s.skill} onChange={(e) => set({ skill: e.target.value })}>
+            {Object.entries(SKILL_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+      </div>
+      <label style={{ marginTop: 8 }}>Yêu cầu của phần (VD: 听短语，选出正确的图片)
+        <input type="text" value={s.instruction} onChange={(e) => set({ instruction: e.target.value })} />
+      </label>
+      <div style={{ marginTop: 8 }}>Audio chung của phần: <MediaPick kind="audio" value={s.audioUrl} onChange={(url) => set({ audioUrl: url })} /></div>
+      {s.sharedOptions.length ? (
+        <OptionsEditor label="Bộ đáp án chung (ảnh A–F dùng cho nhiều câu, dạng nối tranh)" options={s.sharedOptions} onChange={(sharedOptions) => set({ sharedOptions })} />
+      ) : (
+        <button type="button" className="mx-icon-btn" style={{ marginTop: 8 }} onClick={() => set({ sharedOptions: letters(6) })}>
+          <Plus size={13} /> Thêm bộ đáp án chung (dạng nối tranh)
+        </button>
+      )}
+      {s.questions.map((q, i) => (
+        <QuestionEditor
+          key={q.id}
+          q={q}
+          number={i + 1}
+          section={s}
+          onChange={(nq) => setQ(i, nq)}
+          onRemove={() => window.confirm(`Xoá câu ${i + 1}?`) && set({ questions: s.questions.filter((_, j) => j !== i) })}
+          onMove={(d) => set({ questions: move(s.questions, i, d) })}
+          onCopy={() => set({ questions: [...s.questions.slice(0, i + 1), { ...q, id: rid(), options: q.options.map((o) => ({ ...o })) }, ...s.questions.slice(i + 1)] })}
+        />
+      ))}
+      <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+        <button type="button" className="mx-icon-btn" onClick={() => set({ questions: [...s.questions, newQuestion(s.questions.at(-1)?.type || 'choice')] })}>
+          <Plus size={13} /> Thêm câu
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const toForm = (exam) => ({
+  ...exam,
+  sections: (exam.sections || []).map((s) => ({
+    ...s, sharedOptions: s.sharedOptions || [],
+    questions: (s.questions || []).map((q) => ({ ...newQuestion(q.type), ...q, options: q.options || [] }))
+  }))
+});
+
+/** Soạn 1 đề: thông tin chung, các phần, các câu; nhập / xuất JSON để soạn nhanh. */
+function ExamEditor({ examId }) {
+  const navigate = useNavigate();
+  const [form, setForm] = useState(null);
+  const [levels, setLevels] = useState([]);
+  const [msg, setMsg] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [json, setJson] = useState(null);
+  const [changed, setChanged] = useState(false);
+
+  useEffect(() => {
+    api.get(`/mock-exams/${examId}/full`).then((r) => setForm(toForm(r.data))).catch(() => setMsg('Không tải được đề.'));
+    api.get('/levels').then((r) => setLevels(r.data)).catch(() => {});
+  }, [examId]);
+
+  const set = (patch) => { setChanged(true); setForm((f) => ({ ...f, ...patch })); };
+  const setSection = (i, s) => set({ sections: form.sections.map((x, j) => (j === i ? s : x)) });
+
+  const save = async () => {
+    setSaving(true);
+    setMsg('');
+    try {
+      const sections = form.sections.map((s) => ({ ...s, questions: s.questions.map((q) => ({ ...q, points: Number(q.points) || 1 })) }));
+      const { data } = await api.put(`/mock-exams/${examId}`, { ...form, sections });
+      setForm(toForm(data));
+      setChanged(false);
+      const missing = data.sections.reduce((n, s) => n + s.questions.filter((q) => !q.answer && q.type !== 'text').length, 0);
+      setMsg(missing ? `Đã lưu. Còn ${missing} câu chưa chọn đáp án đúng.` : 'Đã lưu.');
+    } catch (e) {
+      setMsg(e?.response?.data?.error || 'Lưu thất bại.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const applyJson = () => {
+    try {
+      const parsed = JSON.parse(json);
+      const sections = Array.isArray(parsed) ? parsed : parsed.sections;
+      if (!Array.isArray(sections)) throw new Error('thiếu "sections"');
+      set({ ...(Array.isArray(parsed) ? {} : parsed), sections: toForm({ sections }).sections });
+      setJson(null);
+      setMsg('Đã nhập JSON. Bấm "Lưu đề" để lưu lại.');
+    } catch (e) {
+      window.alert(`JSON không hợp lệ: ${e.message}`);
+    }
+  };
+
+  if (!form) return <p className="empty-state">{msg || 'Đang tải…'}</p>;
+  const total = form.sections.reduce((n, s) => n + s.questions.length, 0);
+
+  return (
+    <div className="mx-ed">
+      <button type="button" className="btn-secondary" onClick={() => (!changed || window.confirm('Có thay đổi chưa lưu. Vẫn thoát?')) && navigate('/admin/mock-exams')} style={{ marginBottom: 12 }}>
+        <ArrowLeft size={14} /> Danh sách đề
+      </button>
+      <div className="card" style={{ padding: 16 }}>
+        <div className="mx-ed-grid">
+          <label>Tên đề<input type="text" value={form.title} onChange={(e) => set({ title: e.target.value })} /></label>
+          <label>Cấp độ hiển thị (VD: HSK 1)<input type="text" value={form.hskLabel} onChange={(e) => set({ hskLabel: e.target.value })} /></label>
+          <label>Thời gian (phút)<input type="number" min="1" value={form.durationMinutes} onChange={(e) => set({ durationMinutes: e.target.value })} /></label>
+          <label>Điểm đạt (%)<input type="number" min="0" max="100" value={form.passPercent} onChange={(e) => set({ passPercent: e.target.value })} /></label>
+          <label>Thuộc khoá học (học viên khoá này mới làm được)
+            <select value={form.levelId || ''} onChange={(e) => set({ levelId: e.target.value || null })}>
+              <option value="">-- Không gắn khoá --</option>
+              {levels.map((l) => <option key={l.id} value={l.id}>{l.code ? `${l.code} — ` : ''}{l.name}</option>)}
+            </select>
+          </label>
+        </div>
+        <label style={{ marginTop: 10 }}>Mô tả ngắn<textarea value={form.description} onChange={(e) => set({ description: e.target.value })} /></label>
+        <div style={{ display: 'flex', gap: 20, marginTop: 10, flexWrap: 'wrap' }}>
+          <label className="mx-check"><input type="checkbox" checked={form.free} onChange={(e) => set({ free: e.target.checked })} /> Miễn phí (ai đăng nhập cũng làm được)</label>
+          <label className="mx-check"><input type="checkbox" checked={form.published} onChange={(e) => set({ published: e.target.checked })} /> Hiện cho học viên</label>
+        </div>
+        {!form.free && !form.levelId && <p style={{ fontSize: 12.5, color: 'var(--gold)', margin: '8px 0 0' }}>Đề không gắn khoá nào thì ai đăng nhập cũng làm được.</p>}
+      </div>
+
+      {form.sections.map((s, i) => (
+        <SectionEditor
+          key={s.id}
+          s={s}
+          index={i}
+          total={form.sections.length}
+          onChange={(ns) => setSection(i, ns)}
+          onRemove={() => window.confirm(`Xoá "${s.title}" và ${s.questions.length} câu trong phần này?`) && set({ sections: form.sections.filter((_, j) => j !== i) })}
+          onMove={(d) => set({ sections: move(form.sections, i, d) })}
+        />
+      ))}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
+        <button type="button" className="btn-secondary" onClick={() => set({ sections: [...form.sections, newSection(form.sections.length + 1)] })}><Plus size={14} /> Thêm phần</button>
+        <button type="button" className="btn-secondary" onClick={() => setJson(JSON.stringify({ sections: form.sections }, null, 2))}><FileJson size={14} /> Nhập / xuất JSON</button>
+      </div>
+
+      {json !== null && (
+        <div className="card" style={{ padding: 14, marginBottom: 12 }}>
+          <p style={{ fontSize: 13, marginTop: 0 }}>Sao chép để lưu lại, hoặc dán JSON đề khác vào rồi bấm "Dùng JSON này" (thay toàn bộ các phần hiện tại).</p>
+          <textarea className="mx-json" value={json} onChange={(e) => setJson(e.target.value)} />
+          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+            <button type="button" className="btn-primary" onClick={applyJson}>Dùng JSON này</button>
+            <button type="button" className="btn-secondary" onClick={() => setJson(null)}>Đóng</button>
+          </div>
+        </div>
+      )}
+
+      <div className="mx-ed-save">
+        <button type="button" className="btn-primary" onClick={save} disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu đề'}</button>
+        <a className="btn-secondary" href={`/phong-thi/${examId}`} target="_blank" rel="noreferrer"><Eye size={14} /> Thi thử</a>
+        <span>{total} câu · {changed ? 'Có thay đổi chưa lưu' : msg}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Kết quả học viên của 1 đề. */
+function ExamAttempts({ examId }) {
+  const [items, setItems] = useState(null);
+  const [exam, setExam] = useState(null);
+  useEffect(() => {
+    api.get(`/mock-exams/${examId}/attempts`).then((r) => setItems(r.data)).catch(() => setItems([]));
+    api.get(`/mock-exams/${examId}/full`).then((r) => setExam(r.data)).catch(() => {});
+  }, [examId]);
+  return (
+    <div>
+      <Link to="/admin/mock-exams" className="btn-secondary" style={{ marginBottom: 12, display: 'inline-flex' }}><ArrowLeft size={14} /> Danh sách đề</Link>
+      <h2 style={{ fontSize: 18 }}>Kết quả: {exam?.title}</h2>
+      {!items ? <p className="empty-state">Đang tải…</p> : !items.length ? <p className="empty-state">Chưa có học viên nào nộp bài.</p> : (
+        <div className="card" style={{ padding: 0, overflowX: 'auto' }}>
+          <table className="mx-table">
+            <thead><tr><th>Học viên</th><th>Nộp lúc</th><th>Điểm</th><th>Từng phần</th><th /></tr></thead>
+            <tbody>
+              {items.map((a) => (
+                <tr key={a.id}>
+                  <td><b>{a.studentName}</b><div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{a.studentContact}</div></td>
+                  <td>{formatTime(a.submittedAt)}</td>
+                  <td><b className={a.passed ? 'mx-pass' : 'mx-fail'}>{a.score}/{a.max}</b></td>
+                  <td style={{ fontSize: 12.5 }}>{a.sections.map((s) => `${s.title}: ${s.rawMax ? s.scaled : 'chờ chấm'}`).join(' · ')}</td>
+                  <td><a href={`/phong-thi/ket-qua/${a.id}`} target="_blank" rel="noreferrer">Xem bài</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Trang quản trị Phòng thi ảo: danh sách đề, tạo đề, soạn đề, xem kết quả học viên. */
+export default function AdminMockExams() {
+  const { examId, view } = useParams();
+  const navigate = useNavigate();
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState('');
+
+  const load = () => api.get('/mock-exams', { params: { all: 1 } }).then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề.'));
+  useEffect(() => { if (!examId) load(); }, [examId]);
+
+  if (examId && view === 'ket-qua') return <ExamAttempts examId={examId} />;
+  if (examId) return <ExamEditor examId={examId} />;
+
+  const create = async () => {
+    const { data } = await api.post('/mock-exams', { title: 'Đề thi thử mới', hskLabel: 'HSK 1', durationMinutes: 40, passPercent: 60, free: true, sections: [newSection(1)] });
+    navigate(`/admin/mock-exams/${data.id}`);
+  };
+  const update = async (e, patch) => { await api.put(`/mock-exams/${e.id}`, patch); load(); };
+  const remove = async (e) => {
+    if (!window.confirm(`Xoá đề "${e.title}"? Điểm học viên đã thi vẫn được giữ trong lịch sử.`)) return;
+    await api.delete(`/mock-exams/${e.id}`);
+    load();
+  };
+  const duplicate = async (e) => {
+    const { data: full } = await api.get(`/mock-exams/${e.id}/full`);
+    const { id, ...rest } = full;
+    await api.post('/mock-exams', { ...rest, title: `${full.title} (bản sao)`, published: false });
+    load();
+  };
+  const setAllFree = async (free) => {
+    const msg = free
+      ? 'Mở miễn phí TẤT CẢ đề? Ai cũng vào thi được (khách chưa đăng nhập cũng thi thử được, chỉ không lưu điểm).'
+      : 'Thu phí TẤT CẢ đề? Chỉ học viên đã được cấp quyền khoá học gắn với đề mới làm được. Nhớ chọn "Thuộc khoá học" cho từng đề.';
+    if (!window.confirm(msg)) return;
+    await Promise.all(items.map((e) => api.put(`/mock-exams/${e.id}`, { free })));
+    load();
+  };
+  const reorder = async (i, d) => {
+    const list = move(items, i, d);
+    setItems(list);
+    await Promise.all(list.map((e, k) => api.put(`/mock-exams/${e.id}`, { order: k + 1 })));
+  };
+
+  return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
+        <h1 style={{ fontSize: 22, margin: 0, flex: 1 }}>Phòng thi ảo</h1>
+        <button type="button" className="btn-primary" onClick={create}><Plus size={15} /> Tạo đề mới</button>
+      </div>
+      <p style={{ color: 'var(--ink-soft)', fontSize: 13.5, marginTop: 0 }}>
+        Đề thi làm trực tiếp trên web: có giờ, tự chấm điểm, lưu kết quả theo tài khoản. Học viên vào ở trang <a href="/phong-thi" target="_blank" rel="noreferrer">/phong-thi</a>.
+      </p>
+      {items && items.length > 0 && (
+        <div className="card" style={{ padding: '12px 14px', margin: '0 0 14px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ flex: 1, minWidth: 220, fontSize: 13.5 }}>
+            <b>Thu phí:</b> {items.filter((e) => e.free).length}/{items.length} đề đang miễn phí.
+            Khi bắt đầu thu phí, bấm "Thu phí tất cả" (hoặc bỏ tick "Miễn phí" từng đề).
+          </span>
+          <button type="button" className="btn-secondary" onClick={() => setAllFree(true)}>Mở miễn phí tất cả</button>
+          <button type="button" className="btn-secondary" onClick={() => setAllFree(false)}>Thu phí tất cả</button>
+        </div>
+      )}
+      {error && <p className="empty-state">{error}</p>}
+      {items && !items.length && <p className="empty-state">Chưa có đề nào. Bấm "Tạo đề mới" để bắt đầu.</p>}
+      {(items || []).map((e, i) => (
+        <div key={e.id} className="mx-admin-row" style={e.published ? undefined : { opacity: 0.75 }}>
+          <span className="sort-cell" style={{ display: 'flex', flexDirection: 'column' }}>
+            <button type="button" className="mx-icon-btn" onClick={() => reorder(i, -1)} disabled={i === 0}><ArrowUp size={12} /></button>
+            <button type="button" className="mx-icon-btn" onClick={() => reorder(i, 1)} disabled={i === items.length - 1}><ArrowDown size={12} /></button>
+          </span>
+          <div className="mx-admin-row-main">
+            <b>{e.title}</b>
+            <span>
+              {[e.hskLabel, `${e.questionCount} câu`, `${e.durationMinutes} phút`, e.free ? 'Miễn phí' : (e.courseName || 'Không gắn khoá'), e.published ? 'Đang hiện' : 'Đang ẩn'].filter(Boolean).join(' · ')}
+            </span>
+          </div>
+          <div className="mx-admin-actions">
+            <Link to={`/admin/mock-exams/${e.id}`}><Pencil size={13} /> Soạn đề</Link>
+            <Link to={`/admin/mock-exams/${e.id}/ket-qua`}><Users size={13} /> Kết quả</Link>
+            <button type="button" onClick={() => update(e, { free: !e.free })} title="Bấm để đổi">{e.free ? 'Đang miễn phí' : 'Đang thu phí'}</button>
+            <button type="button" onClick={() => update(e, { published: !e.published })}>{e.published ? <><EyeOff size={13} /> Ẩn</> : <><Eye size={13} /> Hiện</>}</button>
+            <button type="button" onClick={() => duplicate(e)}><Copy size={13} /> Nhân bản</button>
+            <button type="button" className="danger" onClick={() => remove(e)}><Trash2 size={13} /> Xoá</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
