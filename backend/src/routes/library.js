@@ -60,13 +60,20 @@ router.get('/public', asyncHandler(async (req, res) => {
 router.get('/:id/download', asyncHandler(async (req, res) => {
   const book = await db.find('libraryBooks', req.params.id);
   if (!book || !isPublic(book)) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
-  db.update('libraryBooks', book.id, { downloads: (book.downloads || 0) + 1 }).catch(() => {});
+  if (!req.query.xem) db.update('libraryBooks', book.id, { downloads: (book.downloads || 0) + 1 }).catch(() => {});
   if (!book.fileUrl) return res.redirect(book.downloadUrl);
   if (/^https?:/i.test(book.fileUrl)) return res.redirect(book.fileUrl);
   // Chế độ lưu cục bộ: /uploads/media cần đăng nhập nên phát file trực tiếp ở đây.
   const uploadRoot = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'uploads');
   const file = path.join(uploadRoot, 'media', path.basename(book.fileUrl));
   if (!fs.existsSync(file)) return res.status(404).json({ error: 'File sách không còn trên máy chủ' });
+  // ?xem=1: mở đọc ngay trên trình duyệt (PDF) thay vì tải về - giống các trang tài liệu miễn phí khác.
+  if (req.query.xem && /\.pdf$/i.test(file)) {
+    // CSP chung (object-src 'none') có thể chặn trình xem PDF có sẵn của trình duyệt: bỏ cho riêng file PDF này.
+    res.removeHeader('Content-Security-Policy');
+    res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(book.originalName || path.basename(file))}`);
+    return res.type('pdf').sendFile(file);
+  }
   res.download(file, book.originalName || path.basename(file));
 }));
 

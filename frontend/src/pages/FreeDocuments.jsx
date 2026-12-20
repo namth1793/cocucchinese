@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gift, MessageCircle, Search } from 'lucide-react';
-import { usePublicSite } from '../utils/publicSite';
+import { usePublicSite, useReveal } from '../utils/publicSite';
 import { LibraryCard } from './Home';
 import { contactHref } from '../components/SiteBlocks';
 
@@ -17,6 +17,8 @@ export default function FreeDocuments() {
   const list = (library || []).filter((b) => (!cat || b.category === cat)
     && (!q || [b.title, b.author, b.description].some((v) => String(v || '').toLowerCase().includes(q.toLowerCase()))));
   const href = contactHref(content?.contact);
+  // Thẻ tài liệu có hiệu ứng hiện dần (data-reveal): phải bật ở trang này, nếu không thẻ bị ẩn mãi.
+  useReveal([library, cat, q]);
 
   return (
     <div className="site-wrap free-docs">

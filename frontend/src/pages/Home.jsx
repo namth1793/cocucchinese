@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Clock, Download, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import { COURSE_CATEGORIES } from '../constants/courseCategories';
@@ -9,10 +9,10 @@ import SocialIcon from '../components/SocialIcon';
 import { Cloud, CountUp, Lantern, Petals, Seal, useParallax } from '../components/ChineseDecor';
 import { ScheduleBlock, upcomingClasses } from '../components/SiteBlocks';
 import { PostCard } from './Posts';
+import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
+import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
 
-const CATEGORY_LABEL = Object.fromEntries(COURSE_CATEGORIES.map((c) => [c.key, c.label]));
-const pad2 = (n) => String(n).padStart(2, '0');
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
 /** Ảnh mặc định (CC0, xem public/images/home/CREDITS.txt) - admin upload ảnh riêng sẽ thay thế. */
@@ -52,54 +52,6 @@ function Eyebrow({ children, hanzi, align = 'left', light = false }) {
   );
 }
 
-/** Khung cửa trăng (月洞门) chứa bìa các khoá học thật. */
-function MoonGate({ courses }) {
-  const covers = courses.filter((c) => c.coverUrl).slice(0, 3);
-  return (
-    <div className="hp-moon-wrap" data-reveal="zoom-in" style={{ '--d': '200ms' }}>
-      <div className="hp-moon">
-        <span className="hp-moon-hanzi" aria-hidden="true">学</span>
-        {covers.length > 0 && (
-          <div className="hp-hero-books">
-            {covers.map((c, i) => (
-              <span key={c.id} className={`hp-hero-book hp-hero-book-${i}`}><CourseCover course={c} colorIndex={i} /></span>
-            ))}
-          </div>
-        )}
-      </div>
-      <Seal text="汉语" className="hp-moon-seal" size={74} />
-      <Cloud className="hp-moon-cloud" />
-    </div>
-  );
-}
-
-
-function CourseTile({ course, index }) {
-  const subtitle = [course.group || CATEGORY_LABEL[course.category], `${course.lessonCount} bài học`].filter(Boolean).join(' · ');
-  const inner = (
-    <>
-      <span className="hp-course-media">
-        {course.coverUrl
-          ? <img src={assetUrl(course.coverUrl)} alt="" loading="lazy" className="hp-course-bg" />
-          : <span className="hp-course-bg hp-course-bg-empty" aria-hidden="true">{course.code}</span>}
-        <span className={`hp-course-badge ${course.forSale ? '' : 'soon'}`}>
-          {!course.forSale ? 'Sắp mở' : course.openAccess ? 'Học miễn phí' : course.freeLessons > 0 ? `Học thử ${course.freeLessons} bài miễn phí` : 'Đang mở đăng ký'}
-        </span>
-        <span className="hp-course-shine" aria-hidden="true" />
-      </span>
-      <span className="hp-course-text">
-        <span className="hp-course-index">{CN_NUM[index] || pad2(index + 1)}</span>
-        <span className="hp-course-name">{course.name}</span>
-        <span className="hp-course-sub">{subtitle}</span>
-      </span>
-    </>
-  );
-  const props = { className: `hp-course ${course.forSale ? '' : 'is-soon'}`, 'data-reveal': 'fade-up', style: { '--d': `${(index % 4) * 90}ms` } };
-  return course.forSale
-    ? <Link to={`/courses/${course.id}`} {...props}>{inner}</Link>
-    : <div {...props}>{inner}</div>;
-}
-
 function fileSizeLabel(bytes) {
   if (!bytes) return '';
   return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -131,6 +83,11 @@ export function LibraryCard({ book, index }) {
           <a className="hp-btn hp-btn-solid hp-book-dl" href={`${api.defaults.baseURL}/library/${book.id}/download`} target="_blank" rel="noopener noreferrer">
             <Download size={17} /> Tải sách về
           </a>
+          {book.fileType === 'PDF' && (
+            <a className="hp-btn hp-book-read" href={`${api.defaults.baseURL}/library/${book.id}/download?xem=1`} target="_blank" rel="noopener noreferrer">
+              <BookOpen size={17} /> Đọc online
+            </a>
+          )}
           {fileInfo && <span className="hp-book-file">{fileInfo}</span>}
         </div>
       </div>
@@ -241,6 +198,14 @@ export default function Home() {
     return [...list.filter((c) => c.forSale), ...list.filter((c) => !c.forSale)];
   }, [catalog]);
 
+  // Nút "Học thử miễn phí" trên banner: vào thẳng bài học thử đầu tiên của khoá đang bán đầu tiên.
+  const { tryCourse, busyId } = useTryLesson();
+  const tryFirst = () => {
+    const first = courses.find((c) => c.forSale && (c.openAccess || c.freeLessons > 0));
+    if (first) tryCourse(first);
+    else scrollToId('khoa-hoc');
+  };
+
   useReveal([content, catalog]);
   useParallax([content, catalog]);
 
@@ -257,6 +222,12 @@ export default function Home() {
 
   const { hero, activity, quickLinks, why, contact, consult } = content;
   const sc = (t) => softCase(t, [why.brandName]);
+  // Máy chủ cũ chưa có các trường này thì dùng nội dung mặc định.
+  const sales = {
+    fitFor: content.fitFor || HOME_SALES_DEFAULTS.fitFor,
+    features: content.features || HOME_SALES_DEFAULTS.features,
+    faq: content.faq || HOME_SALES_DEFAULTS.faq
+  };
   const stats = catalog?.stats || {};
   const heroStats = [
     [stats.courses, 'khoá học'], [stats.lessons, 'bài học'], [stats.words, 'từ vựng có phát âm']
@@ -265,16 +236,19 @@ export default function Home() {
   const bands = [content.news.length && 'news', content.videos.length && 'videos',
     content.teachers.length && 'teachers', content.testimonials.length && 'testimonials'].filter(Boolean);
   const bandClass = (key) => (bands.indexOf(key) % 2 === 0 ? 'hp-band' : 'hp-band hp-band-paper');
-  const heroImg = hero.imageUrl ? assetUrl(hero.imageUrl) : IMG('hero');
+  // Banner nền xanh trơn kiểu trang bán khoá; admin tải ảnh nền riêng thì dùng ảnh đó.
+  const heroImg = hero.imageUrl ? assetUrl(hero.imageUrl) : '';
   const consultImg = consult.imageUrl ? assetUrl(consult.imageUrl) : IMG('roofs');
 
   return (
     <div className="hp">
       {/* ---------- Banner ---------- */}
-      <section className="hp-hero">
-        <span className="hp-hero-bg" data-parallax="-0.18" aria-hidden="true">
-          <span style={{ backgroundImage: `url("${heroImg}")` }} />
-        </span>
+      <section className={`hp-hero ${heroImg ? 'has-photo' : 'is-flat'}`}>
+        {heroImg && (
+          <span className="hp-hero-bg" data-parallax="-0.18" aria-hidden="true">
+            <span style={{ backgroundImage: `url("${heroImg}")` }} />
+          </span>
+        )}
         <span className="hp-hero-shade" aria-hidden="true" />
         <Petals count={18} />
         <span className="hp-hero-lanterns" aria-hidden="true">
@@ -294,8 +268,8 @@ export default function Home() {
             </h1>
             {hero.promo && <p className="hp-hero-lead" data-reveal="fade-up" style={{ '--d': '480ms' }}>{sc(hero.promo)}</p>}
             <div className="hp-hero-actions" data-reveal="fade-up" style={{ '--d': '600ms' }}>
-              <SmartLink to="#dang-ky" className="hp-btn hp-btn-gold">Đăng ký tư vấn <ArrowRight size={18} /></SmartLink>
-              <SmartLink to="#khoa-hoc" className="hp-btn hp-btn-glass">Xem khoá học</SmartLink>
+              <SmartLink to="#khoa-hoc" className="hp-btn hs-hero-btn hs-hero-btn-dark"><Compass size={19} /> Tìm khoá học phù hợp</SmartLink>
+              <button type="button" className="hp-btn hs-hero-btn hs-hero-btn-cream" onClick={tryFirst} disabled={!!busyId}><Gift size={19} /> {busyId ? 'Đang mở bài học…' : 'Học thử miễn phí ngay'}</button>
             </div>
             {heroStats.length > 0 && (
               <dl className="hp-hero-stats" data-reveal="fade-up" style={{ '--d': '720ms' }}>
@@ -306,7 +280,7 @@ export default function Home() {
             )}
           </div>
           <div className="hp-hero-visual">
-            <MoonGate courses={courses} />
+            <HeroPhone courses={courses} />
           </div>
         </div>
 
@@ -353,6 +327,9 @@ export default function Home() {
         </nav>
       </section>
 
+      {/* ---------- Khoá học dành cho bạn nếu… ---------- */}
+      <FitFor data={sales.fitFor} />
+
       {/* ---------- Vì sao chọn ---------- */}
       <section className="hp-why-band" id="gioi-thieu">
         <Cloud className="hp-why-cloud" />
@@ -384,27 +361,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Khoá học ---------- */}
-      <section className="hp-courses-band" id="khoa-hoc">
-        <span className="cn-fret" aria-hidden="true" />
-        <span className="hp-courses-hanzi" aria-hidden="true" data-parallax="0.12">课程</span>
-        <Lantern hanzi="课" size={54} className="hp-courses-lantern" />
-        <div className="site-wrap">
-          <div className="hp-head">
-            <Eyebrow hanzi="课程" light>Khoá học</Eyebrow>
-            <h2 className="hp-title" data-reveal="fade-up">{sc(content.courses.title)}</h2>
-            {content.courses.desc && <p className="hp-head-desc" data-reveal="fade-up" style={{ '--d': '120ms' }}>{content.courses.desc}</p>}
-          </div>
-          <div className="hp-course-grid">
-            {courses.slice(0, 8).map((c, i) => <CourseTile key={c.id} course={c} index={i} />)}
-          </div>
-          {catalog && courses.length === 0 && <p className="empty-state">Chưa có khoá học nào.</p>}
-          <div className="hp-center" data-reveal="fade-up">
-            <SmartLink to="#dang-ky" className="hp-btn hp-btn-gold">Nhận tư vấn lộ trình miễn phí <ArrowRight size={18} /></SmartLink>
-          </div>
-        </div>
-        <span className="cn-fret cn-fret-bottom" aria-hidden="true" />
-      </section>
+      {/* ---------- Gói khoá học (kiểu trang bán khoá) + bảng chi tiết ---------- */}
+      <CoursePackages courses={courses} title={sc(content.courses.title)} desc={content.courses.desc} />
+
+      {/* ---------- Học online có gì ---------- */}
+      <Features items={sales.features} brand={why.brandName} />
 
       {/* ---------- Lịch khai giảng (admin nhập ở "Trang web & liên hệ"; lớp đã qua ngày tự ẩn) ---------- */}
       {upcomingClasses(content.schedule).length > 0 && (
@@ -577,6 +538,9 @@ export default function Home() {
         </section>
       )}
 
+      {/* ---------- Con số tin cậy (admin nhập; trống thì ẩn) ---------- */}
+      <TrustStats items={content.trust} />
+
       {/* ---------- Cảm nhận học viên ---------- */}
       {content.testimonials.length > 0 && (
         <section className={bandClass('testimonials')} id="cam-nhan">
@@ -610,6 +574,9 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* ---------- Câu hỏi thường gặp ---------- */}
+      <Faq items={sales.faq} />
 
       {/* ---------- Đăng ký tư vấn ---------- */}
       <section className="hp-consult" id="dang-ky">

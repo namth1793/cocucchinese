@@ -26,7 +26,7 @@ const FREE_LESSON_COUNT = 2;
 /**
  * Mở toàn bộ: mọi bài của mọi khoá (không bị ẩn) học được miễn phí, kể cả khách chưa đăng
  * nhập, không cần mua/cấp quyền. Mặc định bật; đặt env OPEN_ACCESS=0 để quay lại mô hình
- * bán khoá học (học thử FREE_LESSON_COUNT bài đầu + cấp quyền theo email).
+ * bán khoá học (học thử 6 bài đầu khoá HSK, 5 bài đầu khoá khác + cấp quyền theo email).
  */
 const OPEN_ACCESS = process.env.OPEN_ACCESS !== '0';
 
@@ -80,7 +80,8 @@ function freeLimit(level) {
   if (n === -1) return null;
   if (Number.isInteger(n) && n >= 0) return n;
   if (OPEN_ACCESS) return isHskCourse(level) ? HSK_FREE_LESSONS : OTHER_FREE_LESSONS;
-  return isForSale(level) ? FREE_LESSON_COUNT : 0;
+  // Bán khoá: khách vẫn học thử không cần đăng ký - 6 bài đầu khoá HSK, 5 bài đầu các khoá khác.
+  return isForSale(level) ? (isHskCourse(level) ? HSK_FREE_LESSONS : OTHER_FREE_LESSONS) : 0;
 }
 
 /** Khoá miễn phí toàn bộ: ai cũng học được mọi bài, kể cả khách chưa đăng nhập. */

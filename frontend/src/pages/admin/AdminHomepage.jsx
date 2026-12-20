@@ -6,6 +6,7 @@ import { assetUrl } from '../../utils/assetUrl';
 import { refreshPublicSite, setHomepageContent } from '../../utils/publicSite';
 import CoverEditor from '../../components/CoverEditor';
 import { SeoFields } from '../../components/GooglePreview';
+import { HOME_SALES_DEFAULTS } from '../../constants/homeSales';
 
 function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
   let input;
@@ -103,8 +104,8 @@ function ListEditor({ items, onChange, fields, blank, itemTitle, addLabel, max }
 }
 
 /**
- * Ảnh bìa sách của các khoá học hiện trên trang chủ: 3 cuốn đầu có bìa nằm trong khung cửa trăng ở banner,
- * 8 khoá đầu thành thẻ khoá học. Thứ tự giống hệt Home.jsx (khoá đang bán xếp trước). Đổi ảnh lưu ngay.
+ * Ảnh bìa sách của các khoá học hiện trên trang chủ: 4 khoá đầu (ưu tiên khoá đang bán) hiện trong điện thoại
+ * minh hoạ ở banner, 8 khoá đầu thành thẻ khoá học. Thứ tự giống hệt Home.jsx. Đổi ảnh lưu ngay.
  */
 function CoverManager() {
   const [list, setList] = useState(null);
@@ -114,7 +115,7 @@ function CoverManager() {
   }, []);
 
   const courses = useMemo(() => (list ? [...list.filter((c) => c.forSale), ...list.filter((c) => !c.forSale)] : []), [list]);
-  const bannerIds = useMemo(() => courses.filter((c) => c.coverUrl).slice(0, 3).map((c) => c.id), [courses]);
+  const bannerIds = useMemo(() => { const sale = courses.filter((c) => c.forSale); return (sale.length ? sale : courses).slice(0, 4).map((c) => c.id); }, [courses]);
 
   if (!list) return <p className="hpa-hint" style={{ marginTop: 14 }}>Đang tải danh sách khoá học...</p>;
   if (!courses.length) return <p className="hpa-hint" style={{ marginTop: 14 }}>Chưa có khoá học nào hiện trên trang chủ.</p>;
@@ -128,7 +129,7 @@ function CoverManager() {
     <div className="hpa-covers">
       {courses.map((c, i) => {
         const tags = [];
-        if (bannerIds.includes(c.id)) tags.push('Khung banner');
+        if (bannerIds.includes(c.id)) tags.push('Điện thoại ở banner');
         if (i < 8) tags.push(`Thẻ khoá học #${i + 1}`);
         return (
           <div key={c.id} className={`hpa-cover ${tags.length ? '' : 'is-hidden'}`}>
@@ -170,7 +171,11 @@ export default function AdminHomepage() {
   const [levels, setLevels] = useState([]);
 
   useEffect(() => {
-    api.get('/homepage').then((r) => { setData(r.data); setSaved(JSON.stringify(r.data)); });
+    api.get('/homepage').then((r) => {
+      // Máy chủ cũ chưa có các khối bán khoá -> điền sẵn nội dung mặc định để admin sửa.
+      const value = { ...r.data, fitFor: r.data.fitFor || HOME_SALES_DEFAULTS.fitFor, features: r.data.features || HOME_SALES_DEFAULTS.features, faq: r.data.faq || HOME_SALES_DEFAULTS.faq, trust: r.data.trust || [] };
+      setData(value); setSaved(JSON.stringify(value));
+    });
     api.get('/levels').then((r) => setLevels(r.data)).catch(() => {});
   }, []);
 
@@ -292,14 +297,46 @@ export default function AdminHomepage() {
         </div>
       </Section>
 
-      <Section title="Khoá học" desc="Thẻ khoá học lấy tự động từ các cấp độ (khoá đang bán xếp trước, tối đa 8)">
+      <Section title="Khoá học" desc="Thẻ khoá học lấy tự động từ các cấp độ (khoá đang bán xếp trước, mỗi nhóm tối đa 8). Giá, số bài, mục tiêu khoá sửa ở trang từng khoá học">
         <Field label="Tiêu đề" value={courses.title} onChange={set('courses', 'title')} />
         <Field label="Mô tả (chữ đỏ nghiêng)" textarea value={courses.desc} onChange={set('courses', 'desc')} />
       </Section>
 
+      <Section title="Khoá học dành cho bạn nếu…" desc="4 ô ngay dưới banner: những vấn đề người học hay gặp">
+        <Field label="Tiêu đề" value={data.fitFor.title} onChange={set('fitFor', 'title')} />
+        <Field
+          label="Các ô (mỗi dòng 1 ô, tối đa 6)" textarea value={data.fitFor.items.join('\n')}
+          onChange={(v) => set('fitFor', 'items')(v.split('\n'))}
+        />
+      </Section>
+
+      <Section title={`Học online có gì (${data.features.length})`} desc="Các ô tính năng dưới phần khoá học. Chỉ ghi tính năng web đang có thật">
+        <ListEditor
+          items={data.features} onChange={setList('features')} max={8}
+          fields={[{ key: 'title', label: 'Tên tính năng' }, { key: 'desc', label: 'Mô tả ngắn', textarea: true }]}
+          blank={{ title: '', desc: '' }} itemTitle={(x) => x.title} addLabel="Thêm tính năng"
+        />
+      </Section>
+
+      <Section title={`Con số tin cậy (${data.trust.length})`} desc="Dải đỏ có số lớn (VD: 1.200+ học viên). Chỉ nhập số thật. Để trống thì trang chủ không hiện dải này">
+        <ListEditor
+          items={data.trust} onChange={setList('trust')} max={4}
+          fields={[{ key: 'value', label: 'Con số', placeholder: 'VD: 1.200+' }, { key: 'label', label: 'Ý nghĩa', placeholder: 'VD: học viên đã học' }]}
+          blank={{ value: '', label: '' }} itemTitle={(x) => [x.value, x.label].filter(Boolean).join(' ')} addLabel="Thêm con số"
+        />
+      </Section>
+
+      <Section title={`Câu hỏi thường gặp (${data.faq.length})`} desc="Hiện ở cuối trang chủ, trên form đăng ký tư vấn. Google cũng đọc được phần này">
+        <ListEditor
+          items={data.faq} onChange={setList('faq')} max={15}
+          fields={[{ key: 'q', label: 'Câu hỏi' }, { key: 'a', label: 'Trả lời', textarea: true }]}
+          blank={{ q: '', a: '' }} itemTitle={(x) => x.q} addLabel="Thêm câu hỏi"
+        />
+      </Section>
+
       <Section
         title="Ảnh bìa sách"
-        desc="Bìa các khoá học ở khung cửa trăng (banner, 3 cuốn đầu có ảnh) và thẻ khoá học. Đổi/xoá ảnh lưu ngay, không cần bấm Lưu thay đổi"
+        desc="Bìa các khoá học ở điện thoại minh hoạ trên banner và thẻ khoá học. Đổi/xoá ảnh lưu ngay, không cần bấm Lưu thay đổi"
       >
         <CoverManager />
       </Section>
