@@ -1,67 +1,84 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
+import TitleSync from './components/TitleSync';
+import Analytics from './components/Analytics';
 import { RequireAuth, RequireStaff } from './components/RequireAuth';
 import { useAuth } from './context/AuthContext';
 
 import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
+import FreeDocuments from './pages/FreeDocuments';
+import { CategoryPage, PostDetail, PostsList } from './pages/Posts';
 import Home from './pages/Home';
 import Courses from './pages/Courses';
 import CourseDetail from './pages/CourseDetail';
-import OrderStatus from './pages/OrderStatus';
 import PublicLayout from './components/PublicLayout';
 import { LessonGate, LevelGate } from './components/CourseGate';
-import Dashboard from './pages/Dashboard';
-import LevelLessons from './pages/LevelLessons';
-import LessonHome from './pages/LessonHome';
-import SlideViewer from './pages/SlideViewer';
-import Vocabulary from './pages/Vocabulary';
-import Dialogues from './pages/Dialogues';
-import Characters from './pages/Characters';
-import Flashcards from './pages/Flashcards';
-import Grammar from './pages/Grammar';
-import Games from './pages/Games';
-import MatchGame from './pages/games/MatchGame';
-import ArrangeGame from './pages/games/ArrangeGame';
-import QuizGame from './pages/games/QuizGame';
-import ListenGame from './pages/games/ListenGame';
-import MemoryGame from './pages/games/MemoryGame';
-import BuildSentenceGame from './pages/games/BuildSentenceGame';
-import Reading from './pages/Reading';
-import Listening from './pages/Listening';
-import Shadowing from './pages/Shadowing';
-import Speaking from './pages/Speaking';
-import Translate from './pages/Translate';
-import Writing from './pages/Writing';
-import VideoLearning from './pages/VideoLearning';
-import LessonResult from './pages/LessonResult';
-import Review from './pages/Review';
-import Instructors from './pages/Instructors';
-import ExamViewer from './pages/ExamViewer';
 
-import AdminLayout from './pages/admin/AdminLayout';
-import AdminHome from './pages/admin/AdminHome';
-import AdminLevels from './pages/admin/AdminLevels';
-import AdminLevelDetail from './pages/admin/AdminLevelDetail';
-import AdminLessonEditor from './pages/admin/AdminLessonEditor';
-import AdminInstructors from './pages/admin/AdminInstructors';
-import AdminUsers from './pages/admin/AdminUsers';
-import AdminStudents from './pages/admin/AdminStudents';
-import AdminTuition from './pages/admin/AdminTuition';
-import AdminCourseLocks from './pages/admin/AdminCourseLocks';
-import TuitionPage from './pages/TuitionPage';
-import AdminGuide from './pages/admin/AdminGuide';
-import AdminTypography from './pages/admin/AdminTypography';
-import AdminHomepage from './pages/admin/AdminHomepage';
-import AdminConsultations from './pages/admin/AdminConsultations';
-import AdminLibrary from './pages/admin/AdminLibrary';
-import AdminTests from './pages/admin/AdminTests';
-import AdminClassroom from './pages/admin/AdminClassroom';
-import TestViewer from './pages/TestViewer';
-import TestResults, { TestResultView } from './pages/TestResults';
-import HtmlLessonViewer, { HtmlLessonList } from './pages/HtmlLesson';
-import LessonDocuments from './pages/LessonDocuments';
-import ChangePassword from './pages/ChangePassword';
+// Trang học / quản trị chỉ tải khi mở tới -> trang công khai (khách từ Google, quảng cáo) nhẹ và nhanh hơn.
+const EmailPrefs = lazy(() => import('./pages/EmailPrefs'));
+const OnlineRoomPage = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomPage })));
+const OnlineRoomsList = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomsList })));
+const AdminOnlineRooms = lazy(() => import('./pages/admin/AdminOnlineRooms'));
+const AdminPosts = lazy(() => import('./pages/admin/AdminPosts'));
+const OrderStatus = lazy(() => import('./pages/OrderStatus'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const LevelLessons = lazy(() => import('./pages/LevelLessons'));
+const LessonHome = lazy(() => import('./pages/LessonHome'));
+const SlideViewer = lazy(() => import('./pages/SlideViewer'));
+const Vocabulary = lazy(() => import('./pages/Vocabulary'));
+const Dialogues = lazy(() => import('./pages/Dialogues'));
+const Characters = lazy(() => import('./pages/Characters'));
+const Flashcards = lazy(() => import('./pages/Flashcards'));
+const Grammar = lazy(() => import('./pages/Grammar'));
+const Games = lazy(() => import('./pages/Games'));
+const MatchGame = lazy(() => import('./pages/games/MatchGame'));
+const ArrangeGame = lazy(() => import('./pages/games/ArrangeGame'));
+const QuizGame = lazy(() => import('./pages/games/QuizGame'));
+const ListenGame = lazy(() => import('./pages/games/ListenGame'));
+const MemoryGame = lazy(() => import('./pages/games/MemoryGame'));
+const BuildSentenceGame = lazy(() => import('./pages/games/BuildSentenceGame'));
+const Reading = lazy(() => import('./pages/Reading'));
+const Listening = lazy(() => import('./pages/Listening'));
+const Shadowing = lazy(() => import('./pages/Shadowing'));
+const Speaking = lazy(() => import('./pages/Speaking'));
+const Translate = lazy(() => import('./pages/Translate'));
+const Writing = lazy(() => import('./pages/Writing'));
+const VideoLearning = lazy(() => import('./pages/VideoLearning'));
+const LessonResult = lazy(() => import('./pages/LessonResult'));
+const Review = lazy(() => import('./pages/Review'));
+const Instructors = lazy(() => import('./pages/Instructors'));
+const ExamViewer = lazy(() => import('./pages/ExamViewer'));
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const AdminHome = lazy(() => import('./pages/admin/AdminHome'));
+const AdminLevels = lazy(() => import('./pages/admin/AdminLevels'));
+const AdminLevelDetail = lazy(() => import('./pages/admin/AdminLevelDetail'));
+const AdminLessonEditor = lazy(() => import('./pages/admin/AdminLessonEditor'));
+const AdminInstructors = lazy(() => import('./pages/admin/AdminInstructors'));
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
+const AdminStudents = lazy(() => import('./pages/admin/AdminStudents'));
+const AdminTuition = lazy(() => import('./pages/admin/AdminTuition'));
+const AdminCourseLocks = lazy(() => import('./pages/admin/AdminCourseLocks'));
+const TuitionPage = lazy(() => import('./pages/TuitionPage'));
+const AdminGuide = lazy(() => import('./pages/admin/AdminGuide'));
+const AdminTypography = lazy(() => import('./pages/admin/AdminTypography'));
+const AdminHomepage = lazy(() => import('./pages/admin/AdminHomepage'));
+const AdminConsultations = lazy(() => import('./pages/admin/AdminConsultations'));
+const AdminLibrary = lazy(() => import('./pages/admin/AdminLibrary'));
+const AdminTests = lazy(() => import('./pages/admin/AdminTests'));
+const AdminClassroom = lazy(() => import('./pages/admin/AdminClassroom'));
+const TestViewer = lazy(() => import('./pages/TestViewer'));
+const TestResults = lazy(() => import('./pages/TestResults'));
+const TestResultView = lazy(() => import('./pages/TestResults').then((m) => ({ default: m.TestResultView })));
+const HtmlLessonViewer = lazy(() => import('./pages/HtmlLesson'));
+const HtmlLessonList = lazy(() => import('./pages/HtmlLesson').then((m) => ({ default: m.HtmlLessonList })));
+const LessonDocuments = lazy(() => import('./pages/LessonDocuments'));
+const ChangePassword = lazy(() => import('./pages/ChangePassword'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const SitePage = lazy(() => import('./pages/SitePage'));
+const AdminPolicies = lazy(() => import('./pages/admin/AdminPolicies'));
+
 
 /** Admin/giáo viên đăng nhập vào thẳng trang quản trị, không thấy dashboard học sinh. */
 function RoleHome() {
@@ -89,13 +106,26 @@ function RootIndex() {
 
 export default function App() {
   return (
+    <>
+    <Suspense fallback={<div className="page-loading" aria-busy="true">Đang tải…</div>}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/dat-lai-mat-khau" element={<ResetPassword />} />
+      <Route path="/huy-nhan-email" element={<EmailPrefs />} />
       <Route path="/register" element={<Navigate to="/courses" replace />} />
 
       <Route element={<PublicLayout />}>
         <Route path="/courses" element={<Courses />} />
+        <Route path="/tai-lieu" element={<FreeDocuments />} />
+        <Route path="/bai-viet" element={<PostsList />} />
+        <Route path="/bai-viet/chuyen-muc/:slug" element={<CategoryPage />} />
+        <Route path="/lop-hoc-online" element={<OnlineRoomsList />} />
+        <Route path="/lop-hoc-online/:id" element={<OnlineRoomPage />} />
+        {/* Trang không tồn tại: báo 404 + noindex (trước đây chuyển về trang chủ - Google coi là trang trùng lặp). */}
+        <Route path="/chinh-sach-bao-mat" element={<SitePage />} />
+        <Route path="/dieu-khoan-su-dung" element={<SitePage />} />
+        <Route path="*" element={<NotFound />} />
+        <Route path="/bai-viet/:slug" element={<PostDetail />} />
         <Route path="/courses/:courseId" element={<CourseDetail />} />
         <Route path="/order/:code" element={<OrderStatus />} />
       </Route>
@@ -175,12 +205,18 @@ export default function App() {
             <Route path="homepage" element={<AdminHomepage />} />
             <Route path="consultations" element={<AdminConsultations />} />
             <Route path="library" element={<AdminLibrary />} />
+            <Route path="posts" element={<AdminPosts />} />
+            <Route path="online-rooms" element={<AdminOnlineRooms />} />
+            <Route path="policies" element={<AdminPolicies />} />
             <Route path="password" element={<ChangePassword />} />
           </Route>
         </Route>
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
+    <TitleSync />
+    <Analytics />
+    </>
   );
 }

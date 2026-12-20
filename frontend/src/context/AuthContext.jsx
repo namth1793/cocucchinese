@@ -17,6 +17,15 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  // Đăng nhập bằng Google: gửi ID token Google lên server, nhận phiên đăng nhập như bình thường.
+  const loginWithGoogle = useCallback(async (credential) => {
+    const { data } = await api.post('/auth/google', { credential });
+    localStorage.setItem('cocuc_token', data.token);
+    localStorage.setItem('cocuc_user', JSON.stringify(data.user));
+    setUser(data.user);
+    return data.user;
+  }, []);
+
   const logout = useCallback(async () => {
     try { await api.post('/auth/logout'); } catch (e) { /* ignore */ }
     localStorage.removeItem('cocuc_token');
@@ -25,7 +34,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );

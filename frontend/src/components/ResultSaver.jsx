@@ -36,7 +36,7 @@ export function useResultSaver({ source, testId, iframeRef }) {
       const d = e.data;
       if (!d || (d.hsk360 !== 'result' && d.hsk360 !== 'manual')) return;
       if (!user) { setState({ status: 'guest' }); return; }
-      pending.current = { score: d.score, max: d.max, snapshot: d.snapshot };
+      pending.current = { score: d.score, max: d.max, snapshot: d.snapshot, part: typeof d.part === 'string' ? d.part : '' };
       save();
     };
     window.addEventListener('message', onMessage);
@@ -68,7 +68,7 @@ export function ResultNotice({ saver }) {
     <div className={`result-notice is-${state.status}`} role="status">
       {state.status === 'saving' && <span>Đang lưu kết quả...</span>}
       {state.status === 'saved' && (
-        <span>Đã lưu kết quả{state.result.score !== null ? `: ${scoreText(state.result)}` : ''}. <Link to={`/results/${state.result.id}`} target="_blank">Xem lại</Link></span>
+        <span>Đã lưu kết quả{state.result.part ? ` ${state.result.part}` : ''}{state.result.score !== null ? `: ${scoreText(state.result)}` : ''}. <Link to={`/results/${state.result.id}`} target="_blank">Xem lại</Link></span>
       )}
       {state.status === 'error' && <span>{state.message}. <button type="button" className="link-btn" onClick={save}>Thử lại</button></span>}
       {state.status === 'guest' && <span>Kết quả chưa được lưu vì bạn chưa đăng nhập. Hãy đăng nhập trước khi làm bài lần sau.</span>}

@@ -4,6 +4,7 @@ const db = require('../db');
 const { requireAuth } = require('../middleware/auth');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const notifier = require('../services/notifier');
 
 /**
  * Lịch sử kết quả bài thi HTML của từng tài khoản. Điểm do file HTML tự chấm trên máy học sinh
@@ -13,10 +14,11 @@ const asyncHandler = require('../utils/asyncHandler');
 const router = express.Router();
 const KEEP_PER_TEST = 20;
 const MAX_SNAPSHOT = 1600000;
-const SOURCES = { test: 'courseTests', exam: 'examPapers' };
+// html = file bài học HTML trong bài học (mục "Bài học tương tác"), test = bài kiểm tra của khoá, exam = đề thi thử.
+const SOURCES = { test: 'courseTests', exam: 'examPapers', html: 'htmlPages' };
 
 const present = (r, levels) => ({
-  id: r.id, source: r.source, testId: r.testId, title: r.title, levelId: r.levelId || null,
+  id: r.id, source: r.source, testId: r.testId, title: r.title, part: r.part || '', levelId: r.levelId || null, lessonId: r.lessonId || null,
   courseName: levels.get(r.levelId) || '', score: r.score, max: r.max, hasSnapshot: !!r.hasSnapshot, createdAt: r.createdAt
 });
 const levelNames = async () => new Map((await db.all('levels')).map((l) => [l.id, l.name]));
@@ -42,9 +44,18 @@ router.post('/', asyncHandler(async (req, res) => {
   const html = typeof snapshot === 'string' && snapshot.length <= MAX_SNAPSHOT ? snapshot : '';
   if (score === null && !html) return res.status(400).json({ error: 'Chưa có kết quả để lưu' });
 
+  // Bài học HTML không tự ghi khoá học: lấy từ bài học chứa nó, tiêu đề ghép "tên bài · tên phần".
+  const lesson = test.lessonId ? await db.find('lessons', test.lessonId) : null;
+  // part: phần trong file đang làm (VD "Luyện tập · 1 · Nghe – chọn"), do script nhận điểm gửi kèm.
+  const part = typeof req.body.part === 'string' ? req.body.part.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+  const title = source === 'html'
+    ? [lesson && lesson.title, test.title].filter(Boolean).join(' · ')
+    : [test.group, test.title].filter(Boolean).join(' · ');
   const item = await db.insert('testResults', {
-    userId: req.user.id, source, testId: test.id, levelId: test.levelId || null,
-    title: [test.group, test.title].filter(Boolean).join(' · '), score, max, hasSnapshot: !!html
+    userId: req.user.id, source, testId: test.id, levelId: test.levelId || (lesson && lesson.levelId) || null,
+    lessonId: test.lessonId || null, title, part, score, max, hasSnapshot: !!html,
+    // Mail báo điểm (gom các bài làm liền nhau, xem services/notifier.js).
+    ...notifier.markResultForEmail(await db.find('users', req.user.id), { score })
   });
   if (html) await db.insert('testResultFiles', { id: item.id, data: zlib.gzipSync(html).toString('base64') });
 

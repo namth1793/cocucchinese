@@ -1,0 +1,19 @@
+# HSK 360 - cho Google đọc các trang công khai, chặn trang quản trị / tài khoản riêng.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /account
+Disallow: /results
+Disallow: /review
+Disallow: /order/
+Disallow: /dat-lai-mat-khau
+Disallow: /huy-nhan-email
+Disallow: /diem-danh
+Disallow: /hoc-phi/
+Disallow: /lop-hoc-online/
+Disallow: /tests/
+Disallow: /exam/
+Disallow: /*/html/
+
+Sitemap: https://hsk360.com.vn/sitemap.xml

@@ -17,9 +17,11 @@ function fetchSite() {
     pending = Promise.all([
       api.get('/homepage').then((r) => r.data).catch(() => null),
       api.get('/courses/catalog').then((r) => r.data).catch(() => ({ courses: [], stats: {} })),
-      api.get('/library/public').then((r) => r.data).catch(() => [])
-    ]).then(([content, catalog, library]) => {
-      cache = { content, catalog, library };
+      api.get('/library/public').then((r) => r.data).catch(() => []),
+      api.get('/posts', { params: { limit: 6 } }).then((r) => r.data.items || []).catch(() => []),
+      api.get('/rooms').then((r) => r.data || []).catch(() => [])
+    ]).then(([content, catalog, library, posts, rooms]) => {
+      cache = { content, catalog, library, posts, rooms };
       fetchedAt = Date.now();
       listeners.forEach((fn) => fn(cache));
       return cache;
@@ -45,7 +47,7 @@ export function refreshPublicSite() {
 api.interceptors.response.use((res) => {
   const method = (res.config?.method || 'get').toLowerCase();
   const url = res.config?.url || '';
-  if (method !== 'get' && /^\/?(levels|lessons|library)(\/|$|\?)/.test(url)) refreshPublicSite();
+  if (method !== 'get' && /^\/?(levels|lessons|library|posts|rooms)(\/|$|\?)/.test(url) && !/\/(board|join)/.test(url)) refreshPublicSite();
   return res;
 });
 
@@ -63,7 +65,7 @@ export function usePublicSite() {
     if (!cache) fetchSite();
     return () => listeners.delete(setSite);
   }, []);
-  return site || { content: null, catalog: null, library: [] };
+  return site || { content: null, catalog: null, library: [], posts: [], rooms: [] };
 }
 
 export function scrollToId(id) {

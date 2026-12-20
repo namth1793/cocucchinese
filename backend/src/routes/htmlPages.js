@@ -8,7 +8,11 @@ const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
-const { streamHtml } = require('../utils/resultCapture');
+const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+
+/** Dữ liệu file tự lưu của 1 học viên cho 1 file (thay localStorage, xem utils/storageBridge.client.js). */
+const stateId = (userId, pageId) => `${userId}_${pageId}`;
+const STATE_MAX = 500000;
 
 const router = express.Router();
 const staffOnly = requireRole('admin', 'teacher');
@@ -18,7 +22,7 @@ const isHtmlFile = (file) => ['.html', '.htm'].includes(path.extname(file.origin
 /** Học viên chỉ thấy metadata; tên file gốc/key lưu trữ chỉ dành cho staff. */
 function present(page, user) {
   const base = {
-    id: page.id, lessonId: page.lessonId, title: page.title, order: page.order ?? 0,
+    id: page.id, lessonId: page.lessonId || null, roomId: page.roomId || null, title: page.title, order: page.order ?? 0,
     published: page.published !== false, hasFile: !!page.fileKey, version: page.version || 0,
     updatedAt: page.fileUpdatedAt || page.updatedAt || page.createdAt
   };
@@ -26,6 +30,23 @@ function present(page, user) {
   return { ...base, originalName: page.originalName || null, size: page.size || 0 };
 }
 
+/**
+ * File HTML thuộc 1 bài học (lessonId) hoặc 1 phòng học online (roomId - tài liệu cô mở trong giờ học).
+ * Quyền xem đi theo bài học / phòng học đó.
+ */
+async function canAccessPage(user, page) {
+  if (page.roomId) return access.canEnterRoom(user, await db.find('onlineRooms', page.roomId));
+  return access.canAccessLesson(user, page.lessonId);
+}
+/** Sửa/xoá/tải lên file của phòng học: admin hoặc giáo viên phụ trách phòng đó. */
+async function canManageRoom(user, roomId) {
+  if (user.role === 'admin') return true;
+  const room = await db.find('onlineRooms', roomId);
+  return !!room && (room.teacherIds || []).includes(user.id);
+}
+async function canManagePage(user, page) {
+  return page.roomId ? canManageRoom(user, page.roomId) : true;
+}
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.createdAt).localeCompare(String(b.createdAt));
 
 /** Ghi file HTML mới cho trang, xoá phiên bản cũ sau khi lưu thành công. */
@@ -41,10 +62,11 @@ async function storeFile(page, file) {
 
 // Danh sách trang HTML của 1 bài học. Học viên: chỉ bài thuộc khoá đã được cấp quyền, chỉ trang đã xuất bản.
 router.get('/', optionalAuth, asyncHandler(async (req, res) => {
-  const { lessonId } = req.query;
-  if (!lessonId) return res.status(400).json({ error: 'Thiếu lessonId' });
-  if (!(await access.canAccessLesson(req.user, String(lessonId)))) return access.deny(res);
-  let items = await db.findWhere('htmlPages', (p) => p.lessonId === lessonId);
+  const lessonId = req.query.lessonId ? String(req.query.lessonId) : '';
+  const roomId = req.query.roomId ? String(req.query.roomId) : '';
+  if (!lessonId && !roomId) return res.status(400).json({ error: 'Thiếu lessonId' });
+  if (!(await canAccessPage(req.user, roomId ? { roomId } : { lessonId }))) return access.deny(res);
+  let items = await db.findWhere('htmlPages', (p) => (roomId ? p.roomId === roomId : p.lessonId === lessonId));
   if (!access.isStaff(req.user)) items = items.filter((p) => p.published !== false && p.fileKey);
   res.json(items.sort(byOrder).map((p) => present(p, req.user)));
 }));
@@ -52,22 +74,25 @@ router.get('/', optionalAuth, asyncHandler(async (req, res) => {
 router.get('/:id', optionalAuth, asyncHandler(async (req, res) => {
   const page = await db.find('htmlPages', req.params.id);
   if (!page || (!access.isStaff(req.user) && page.published === false)) return res.status(404).json({ error: 'Không tìm thấy bài học HTML' });
-  if (!(await access.canAccessLesson(req.user, page.lessonId))) return access.deny(res);
+  if (!(await canAccessPage(req.user, page))) return access.deny(res);
   res.json(present(page, req.user));
 }));
 
 // Tạo mới: multipart gồm lessonId, title, order và file .html (bắt buộc).
 router.post('/', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncHandler(async (req, res) => {
   const cleanup = () => req.file && fs.unlink(req.file.path, () => {});
-  const { lessonId, title } = req.body;
-  if (!lessonId || !(await db.find('lessons', lessonId))) { cleanup(); return res.status(400).json({ error: 'Bài học không hợp lệ' }); }
+  const { lessonId, roomId, title } = req.body;
+  if (roomId) {
+    if (!(await db.find('onlineRooms', roomId))) { cleanup(); return res.status(400).json({ error: 'Phòng học không hợp lệ' }); }
+    if (!(await canManageRoom(req.user, roomId))) { cleanup(); return res.status(403).json({ error: 'Bạn chỉ thêm file vào phòng mình phụ trách' }); }
+  } else if (!lessonId || !(await db.find('lessons', lessonId))) { cleanup(); return res.status(400).json({ error: 'Bài học không hợp lệ' }); }
   if (!req.file) return res.status(400).json({ error: 'Vui lòng chọn file HTML' });
   if (!isHtmlFile(req.file)) { cleanup(); return res.status(400).json({ error: 'Chỉ nhận file .html hoặc .htm' }); }
   try {
-    const siblings = await db.findWhere('htmlPages', (p) => p.lessonId === lessonId);
+    const siblings = await db.findWhere('htmlPages', (p) => (roomId ? p.roomId === roomId : p.lessonId === lessonId));
     const order = req.body.order !== undefined && req.body.order !== '' ? Number(req.body.order) : siblings.length + 1;
     const page = await db.insert('htmlPages', {
-      lessonId,
+      ...(roomId ? { roomId } : { lessonId }),
       title: (title || '').trim() || path.basename(req.file.originalname, path.extname(req.file.originalname)),
       order, published: req.body.published !== 'false', version: 0
     });
@@ -87,6 +112,7 @@ router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file')
   const cleanup = () => req.file && fs.unlink(req.file.path, () => {});
   const page = await db.find('htmlPages', req.params.id);
   if (!page) { cleanup(); return res.status(404).json({ error: 'Không tìm thấy bài học HTML' }); }
+  if (!(await canManagePage(req.user, page))) { cleanup(); return res.status(403).json({ error: 'Bạn chỉ sửa file của phòng mình phụ trách' }); }
   if (!req.file) return res.status(400).json({ error: 'Vui lòng chọn file HTML' });
   if (!isHtmlFile(req.file)) { cleanup(); return res.status(400).json({ error: 'Chỉ nhận file .html hoặc .htm' }); }
   try {
@@ -105,6 +131,7 @@ router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file')
 router.put('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const page = await db.find('htmlPages', req.params.id);
   if (!page) return res.status(404).json({ error: 'Không tìm thấy bài học HTML' });
+  if (!(await canManagePage(req.user, page))) return res.status(403).json({ error: 'Bạn chỉ sửa file của phòng mình phụ trách' });
   const patch = {};
   if (typeof req.body.title === 'string' && req.body.title.trim()) patch.title = req.body.title.trim();
   if (req.body.order !== undefined && req.body.order !== null && req.body.order !== '') patch.order = Number(req.body.order) || 0;
@@ -115,8 +142,10 @@ router.put('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
 router.delete('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const page = await db.find('htmlPages', req.params.id);
   if (!page) return res.status(404).json({ error: 'Không tìm thấy bài học HTML' });
+  if (!(await canManagePage(req.user, page))) return res.status(403).json({ error: 'Bạn chỉ xoá file của phòng mình phụ trách' });
   await storage.deleteHtmlPage(page.id).catch((e) => console.error('Xoá thư mục HTML lỗi:', e.message));
   await db.remove('htmlPages', page.id);
+  for (const st of await db.findWhere('htmlPageStates', (x) => x.htmlPageId === page.id)) await db.remove('htmlPageStates', st.id);
   await db.logActivity(req.user.id, 'delete_html_page', { htmlPageId: page.id, title: page.title });
   res.json({ success: true });
 }));
@@ -128,8 +157,8 @@ router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
   if (!page || !page.fileKey || (!access.isStaff(req.user) && page.published === false)) {
     return res.status(404).json({ error: 'Bài học chưa có nội dung' });
   }
-  if (!(await access.canAccessLesson(req.user, page.lessonId))) return access.deny(res);
-  await access.markLessonLearning(req.user, page.lessonId);
+  if (!(await canAccessPage(req.user, page))) return access.deny(res);
+  if (page.lessonId) await access.markLessonLearning(req.user, page.lessonId);
   const claims = req.user ? { sub: req.user.id, jti: req.jti } : { guest: true };
   const token = jwt.sign({ ...claims, htmlPageId: page.id }, JWT_SECRET, { expiresIn: '5m' });
   res.json({ token, version: page.version });
@@ -150,7 +179,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const page = await db.find('htmlPages', req.params.id);
   if (!page || !page.fileKey) return res.status(404).send('Không tìm thấy bài học.');
   // Kiểm tra lại quyền tại thời điểm xem (token có thể còn hạn sau khi quyền bị thu hồi).
-  if (!(await access.canAccessLesson(user, page.lessonId))) return res.status(403).send('Bạn chưa được cấp quyền truy cập khoá học này.');
+  if (!(await canAccessPage(user, page))) return res.status(403).send('Bạn chưa được cấp quyền truy cập khoá học này.');
 
   if (user) await db.logActivity(user.id, 'view_html_page', { htmlPageId: page.id });
   // File HTML tự chứa cần chạy script/style nội tuyến của chính nó: bỏ CSP mặc định của helmet,
@@ -161,7 +190,29 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   // Nối script nhận điểm (như bài kiểm tra) để điểm bài làm trong file được ghi vào "Kết quả cuối bài".
   const file = await storage.openHtmlPage(page.id, page.fileKey);
   if (!file) return res.status(404).send('File không tồn tại.');
-  return streamHtml(res, file);
+  // Học viên đã đăng nhập: chèn kho lưu dữ liệu của chính họ vào đầu file để tiến độ/điểm file tự ghi không mất.
+  let head = '';
+  if (user) {
+    const st = await db.find('htmlPageStates', stateId(user.id, page.id));
+    head = bridgeScript(st ? st.data : null);
+  }
+  return streamHtml(res, file, head);
+}));
+
+// Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).
+router.put('/:id/state', requireAuth, asyncHandler(async (req, res) => {
+  const page = await db.find('htmlPages', req.params.id);
+  if (!page) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  if (!(await canAccessPage(req.user, page))) return access.deny(res);
+  const data = req.body && req.body.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return res.status(400).json({ error: 'Dữ liệu không hợp lệ' });
+  const clean = {};
+  for (const [k, v] of Object.entries(data)) if (typeof v === 'string') clean[String(k).slice(0, 200)] = v;
+  if (JSON.stringify(clean).length > STATE_MAX) return res.status(413).json({ error: 'Dữ liệu bài học quá lớn' });
+  const id = stateId(req.user.id, page.id);
+  if (await db.find('htmlPageStates', id)) await db.update('htmlPageStates', id, { data: clean });
+  else await db.insert('htmlPageStates', { id, userId: req.user.id, htmlPageId: page.id, data: clean });
+  res.json({ success: true });
 }));
 
 module.exports = router;

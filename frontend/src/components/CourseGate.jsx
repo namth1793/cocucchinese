@@ -18,7 +18,9 @@ function AccessDenied({ courseId }) {
       </h2>
       <p style={{ color: 'var(--ink-soft)', margin: '0 0 16px' }}>
         {courseId
-          ? 'Bài 1 và bài 2 của mỗi khoá được học thử miễn phí. Từ bài 3 trở đi, bạn cần đăng ký khoá học để được cấp quyền học bằng email của mình.'
+          ? (user
+            ? 'Bạn đã học hết các bài học thử của khoá này. Liên hệ trung tâm để mua khoá, giáo viên sẽ mở khoá cho tài khoản của bạn.'
+            : 'Mỗi khoá được học thử miễn phí vài bài đầu (khoá HSK 6 bài, khoá khác 5 bài). Để học tiếp, hãy đăng ký tài khoản và chờ giáo viên duyệt mở khoá học.')
           : 'Nội dung chỉ dành cho học viên đã đăng ký và thanh toán khoá học. Hãy xem thông tin khoá học hoặc liên hệ quản trị viên nếu bạn cho rằng đây là nhầm lẫn.'}
       </p>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -27,13 +29,13 @@ function AccessDenied({ courseId }) {
           : <Link to="/courses" className="btn-primary">Xem các khoá học</Link>}
         {user
           ? <Link to="/" className="btn-secondary">Khoá học của tôi</Link>
-          : <Link to="/login" className="btn-secondary">Đăng nhập</Link>}
+          : <><Link to="/login?dang-ky" className="btn-secondary">Đăng ký tài khoản</Link><Link to="/login" className="btn-secondary">Đăng nhập</Link></>}
       </div>
     </div>
   );
 }
 
-/** Băng nhắc ở đầu mọi trang của bài học thử: nội dung mở miễn phí, khoá chính bắt đầu từ bài 3. */
+/** Băng nhắc ở đầu mọi trang của bài học thử: vài bài đầu mở miễn phí (HSK 6 bài, khoá khác 5 bài). */
 function TrialBanner({ info }) {
   const { user } = useAuth();
   return (
@@ -41,8 +43,8 @@ function TrialBanner({ info }) {
       <span className="trial-banner-icon"><Gift size={18} /></span>
       <span className="trial-banner-text">
         <b>Bạn đang học thử miễn phí</b>
-        {' '}— {info.freeLessonCount || ''} bài đầu {info.courseName ? <>của khoá <b>{info.courseName}</b> </> : ''}mở cho mọi người. Đăng ký khoá học để học tiếp từ bài {(info.freeLessonCount || 0) + 1}
-        {user ? '.' : ' và lưu tiến độ học.'}
+        {' '}— {info.freeLessonCount || ''} bài đầu {info.courseName ? <>của khoá <b>{info.courseName}</b> </> : ''}mở cho mọi người. Từ bài {(info.freeLessonCount || 0) + 1}
+        {user ? ' cần mua khoá để giáo viên mở khoá cho tài khoản của bạn.' : ' cần đăng ký tài khoản và được giáo viên duyệt.'}
       </span>
       <Link to={`/courses/${info.courseId}`} className="btn-primary trial-banner-btn">Đăng ký khoá học</Link>
     </div>

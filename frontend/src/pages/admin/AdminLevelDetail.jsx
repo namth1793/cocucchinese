@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ClipboardList, FileCheck2, NotebookPen, Pencil, Trophy } from 'lucide-react';
 import api from '../../api/client';
+import { SeoBox, SeoFields } from '../../components/GooglePreview';
 import AdminLessons from './AdminLessons';
 import AdminExamPapers from './AdminExamPapers';
+import LevelHtmlUploader from './LevelHtmlUploader';
 import { LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
 import CoverEditor from '../../components/CoverEditor';
 
@@ -28,6 +30,7 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
     code: level.code, name: level.name, type: level.type, order: level.order ?? 1,
     price: typeof level.price === 'number' ? level.price : '',
     duration: level.duration || '', audience: level.audience || '', description: level.description || '',
+    seoTitle: level.seoTitle || '', seoDescription: level.seoDescription || '',
     outcomes: (level.outcomes || []).join('\n'),
     listed: level.listed !== false,
     examOnly: level.examOnly === true,
@@ -124,6 +127,17 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
         <label>Kết quả đạt được (mỗi dòng một ý)</label>
         <textarea rows={4} value={form.outcomes} onChange={(e) => setForm({ ...form, outcomes: e.target.value })} />
       </div>
+      <div className="form-field" style={{ gridColumn: '1 / -1' }}>
+        <SeoBox defaultOpen={!!(level.seoTitle || level.seoDescription)} summary={<><b>🔍 Hiển thị trên Google (SEO)</b> - tiêu đề và mô tả khi khoá học hiện trong kết quả tìm kiếm</>}>
+          <SeoFields
+            title={form.seoTitle} description={form.seoDescription}
+            onTitle={(v) => setForm({ ...form, seoTitle: v })} onDescription={(v) => setForm({ ...form, seoDescription: v })}
+            autoTitle={`Khoá học ${form.name || '...'} online | HSK 360`}
+            autoDescription={form.description || `Khoá học ${form.name || '...'} online: từ vựng, ngữ pháp, hội thoại, luyện nghe nói và bài tập có chấm điểm. Học thử miễn phí các bài đầu.`}
+            url={`hsk360.com.vn › courses › ${form.code || ''}`}
+          />
+        </SeoBox>
+      </div>
       <div className="admin-actions">
         <button type="submit" className="btn-primary">Lưu thay đổi</button>
         <button type="button" className="btn-secondary" onClick={onCancel}>Huỷ</button>
@@ -159,6 +173,7 @@ export default function AdminLevelDetail() {
   const { levelId } = useParams();
   const [level, setLevel] = useState(null);
   const [editing, setEditing] = useState(false);
+  const [lessonsKey, setLessonsKey] = useState(0);
 
   const load = () => { api.get(`/levels/${levelId}`).then((res) => setLevel(res.data)); };
 
@@ -194,7 +209,8 @@ export default function AdminLevelDetail() {
         </p>
       )}
 
-      <AdminLessons levelId={levelId} />
+      <LevelHtmlUploader levelId={levelId} onDone={() => setLessonsKey((k) => k + 1)} />
+      <AdminLessons key={`${levelId}-${lessonsKey}`} levelId={levelId} />
 
       <hr style={{ margin: '28px 0', border: 0, borderTop: '1px solid var(--line)' }} />
       <AdminExamPapers levelId={levelId} />

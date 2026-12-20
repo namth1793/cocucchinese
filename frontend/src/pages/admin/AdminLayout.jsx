@@ -159,6 +159,17 @@ export default function AdminLayout() {
           <NavLink to="/admin/library" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
             Kho tài liệu
           </NavLink>
+          <NavLink to="/admin/posts" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+            Viết bài (SEO)
+          </NavLink>
+          <NavLink to="/admin/online-rooms" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+            Lớp học online
+          </NavLink>
+          {user.role === 'admin' && (
+            <NavLink to="/admin/policies" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Chính sách & điều khoản
+            </NavLink>
+          )}
           {user.role === 'admin' && (
             <NavLink to="/admin/course-locks" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Khoá / Mở khoá
@@ -184,7 +195,7 @@ export default function AdminLayout() {
           )}
           {user.role === 'admin' && (
             <NavLink to="/admin/homepage" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-              Nội dung trang chủ
+              Trang web & liên hệ
             </NavLink>
           )}
           {user.role === 'admin' && (
@@ -202,7 +213,8 @@ export default function AdminLayout() {
               <span className="sidebar-user-role">{user.role === 'admin' ? 'Quản trị viên' : 'Giáo viên'}</span>
             </div>
           </div>
-          <Link to="/admin/password" className="sidebar-logout">Đổi mật khẩu</Link>
+          {/* Quản trị đổi mật khẩu qua email (trang đăng nhập > Quên mật khẩu), không đổi ở đây. */}
+          {user.role !== 'admin' && <Link to="/admin/password" className="sidebar-logout">Đổi mật khẩu</Link>}
           <button type="button" className="sidebar-logout" onClick={doLogout}>
             Đăng xuất
           </button>
@@ -222,9 +234,11 @@ export default function AdminLayout() {
               <span className="navbar-avatar">{initial}</span>
               <span className="navbar-user">{user.name}</span>
             </span>
-            <Link to="/admin/password" className="navbar-logout navbar-mobile-only" aria-label="Đổi mật khẩu" title="Đổi mật khẩu">
-              <KeyRound size={15} />
-            </Link>
+            {user.role !== 'admin' && (
+              <Link to="/admin/password" className="navbar-logout navbar-mobile-only" aria-label="Đổi mật khẩu" title="Đổi mật khẩu">
+                <KeyRound size={15} />
+              </Link>
+            )}
             <button type="button" className="navbar-logout navbar-mobile-only" aria-label="Đăng xuất" onClick={doLogout}>
               <LogOut size={15} />
             </button>
@@ -273,7 +287,7 @@ export default function AdminLayout() {
           )}
           {user.role === 'admin' && (
             <NavLink to="/admin/homepage" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
-              <House size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Trang chủ
+              <House size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Trang web &amp; liên hệ
             </NavLink>
           )}
           {user.role === 'admin' && (

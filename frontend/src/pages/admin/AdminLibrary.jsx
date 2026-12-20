@@ -50,7 +50,7 @@ function BookFields({ value, onChange, categories }) {
       <div className="form-field"><label>Ghi chú nội bộ</label><input value={value.note} onChange={set('note')} maxLength={1000} placeholder="Chỉ quản trị viên/giáo viên thấy" /></div>
       <label className="lib-check">
         <input type="checkbox" checked={value.showOnHome} onChange={set('showOnHome')} />
-        Hiện ở mục <b>Kho tài liệu</b> trên trang chủ (ảnh bìa, giới thiệu và nút tải sách cho học viên)
+        <b>Hiện công khai - tải miễn phí</b>: hiện ở trang <b>Tài liệu miễn phí</b> (/tai-lieu) và mục Kho tài liệu trên trang chủ, ai cũng tải được (không cần đăng nhập)
       </label>
     </>
   );

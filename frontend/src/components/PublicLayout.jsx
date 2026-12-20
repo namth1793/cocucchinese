@@ -44,7 +44,7 @@ function courseGroups(courses) {
 }
 
 /** Danh sách mục menu - mục nào trang chủ chưa có nội dung (giảng viên, video...) thì ẩn luôn. */
-function buildNav(content, courses, library) {
+function buildNav(content, courses, library, posts, rooms) {
   return [
     { label: 'Trang chủ', to: '/' },
     { label: 'Giới thiệu', to: '#gioi-thieu' },
@@ -53,7 +53,10 @@ function buildNav(content, courses, library) {
     content?.testimonials?.length ? { label: 'Cảm nhận học viên', to: '#cam-nhan' } : null,
     content?.videos?.length ? { label: 'Video', to: '#video' } : null,
     content?.news?.length ? { label: 'Tin tức', to: '#tin-tuc' } : null,
-    library?.length ? { label: 'Kho tài liệu', to: '#kho-tai-lieu' } : null,
+    content?.schedule?.some((x) => !x.startDate || x.startDate >= new Date().toISOString().slice(0, 10)) ? { label: 'Lịch khai giảng', to: '#lich-khai-giang' } : null,
+    library?.length ? { label: 'Tài liệu miễn phí', to: '/tai-lieu' } : null,
+    posts?.length ? { label: 'Kiến thức', to: '/bai-viet' } : null,
+    rooms?.length ? { label: 'Lớp học online', to: '/lop-hoc-online' } : null,
     { label: 'Văn hoá', to: '#van-hoa' },
     { label: 'Điểm danh', to: '/diem-danh' },
     { label: 'Liên hệ', to: '#dang-ky' }
@@ -127,7 +130,7 @@ function FloatingContact({ contact, children }) {
 /** Khung cho các trang công khai (trang chủ, danh sách khoá học, chi tiết, đơn đăng ký) - không cần đăng nhập. */
 export default function PublicLayout() {
   const { user } = useAuth();
-  const { content, catalog, library } = usePublicSite();
+  const { content, catalog, library, posts, rooms } = usePublicSite();
   const location = useLocation();
   const navigate = useNavigate();
   const [q, setQ] = useState('');
@@ -136,7 +139,7 @@ export default function PublicLayout() {
   const isStaff = user && (user.role === 'admin' || user.role === 'teacher');
   const contact = content?.contact || {};
   const brand = content?.why?.brandName || 'HSK 360';
-  const nav = buildNav(content, catalog?.courses, library);
+  const nav = buildNav(content, catalog?.courses, library, posts, rooms);
   const allCourses = catalog?.courses || [];
   const footerCourses = [...allCourses.filter((c) => c.forSale), ...allCourses.filter((c) => !c.forSale)].slice(0, 6);
 
@@ -160,7 +163,7 @@ export default function PublicLayout() {
           <span className="site-topbar-right">
             <Link to="/">Trang chủ</Link>
             <Link to="/courses">Khoá học</Link>
-            {user && !isStaff && <Link to="/results">Kết quả bài thi</Link>}
+            {user && !isStaff && <Link to="/results">Kết quả bài làm</Link>}
             {user
               ? <Link to={isStaff ? '/admin' : '/'}>{isStaff ? 'Quản trị' : 'Vào học'}</Link>
               : <Link to="/login">Đăng nhập</Link>}
@@ -246,7 +249,7 @@ export default function PublicLayout() {
                 ))}
               </li>
             ))}
-            {user && !isStaff && <li><Link to="/results">Kết quả bài thi</Link></li>}
+            {user && !isStaff && <li><Link to="/results">Kết quả bài làm</Link></li>}
             <li>
               {user
                 ? <Link to={isStaff ? '/admin' : '/'}>{isStaff ? 'Quản trị' : 'Vào học'}</Link>
@@ -256,7 +259,7 @@ export default function PublicLayout() {
         </div>
       </div>
 
-      <main className={isHome ? 'pub-main-home' : 'pub-main'}>
+      <main className={isHome ? 'pub-main-home' : `pub-main${/^\/(bai-viet|lop-hoc-online)/.test(location.pathname) ? ' kb-bg' : ''}`}>
         <Outlet />
       </main>
 
@@ -305,7 +308,8 @@ export default function PublicLayout() {
         <div className="site-wrap site-footer-bottom">
           <span>© {new Date().getFullYear()} {brand}. All rights reserved.</span>
           <span className="site-footer-bottom-links">
-            <Link to="/courses">Khoá học</Link>
+            <Link to="/chinh-sach-bao-mat">Chính sách bảo mật</Link>
+            <Link to="/dieu-khoan-su-dung">Điều khoản sử dụng</Link>
             <Link to="/login">Đăng nhập</Link>
           </span>
         </div>

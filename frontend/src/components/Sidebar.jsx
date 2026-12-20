@@ -120,7 +120,7 @@ export default function Sidebar() {
           Ôn tập
         </NavLink>
         <NavLink to="/results" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-          Kết quả bài thi
+          Kết quả bài làm
         </NavLink>
 
         <NavLink to="/instructors" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
@@ -144,7 +144,7 @@ export default function Sidebar() {
             </span>
           </div>
         </div>
-        <Link to={user.role === 'student' ? '/account/password' : '/admin/password'} className="sidebar-logout">Đổi mật khẩu</Link>
+        {user.role !== 'admin' && <Link to={user.role === 'student' ? '/account/password' : '/admin/password'} className="sidebar-logout">Đổi mật khẩu</Link>}
         <button type="button" className="sidebar-logout" onClick={async () => { await logout(); navigate('/login'); }}>
           Đăng xuất
         </button>

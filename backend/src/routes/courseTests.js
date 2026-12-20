@@ -209,7 +209,9 @@ router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
     return res.status(404).json({ error: 'Bài kiểm tra chưa có nội dung' });
   }
   if (!(await access.canAccessLevel(req.user, test.levelId))) return access.deny(res, { courseId: test.levelId });
-  if (!access.isStaff(req.user) && !(await hasUnlock(req, test.levelId))) {
+  // Học viên đã mua/được cấp quyền khoá: làm bài kiểm tra luôn, không cần mã code.
+  // Mã code chỉ dành cho người chưa mua khoá (vd. học viên lớp offline được phát mã).
+  if (!access.isStaff(req.user) && !(await access.isEnrolledIn(req.user, test.levelId)) && !(await hasUnlock(req, test.levelId))) {
     return res.status(403).json({ error: 'Cần nhập mã code để làm bài kiểm tra', code: 'TEST_CODE_REQUIRED', levelId: test.levelId, title: test.title });
   }
   await access.markLearning(req.user, test.levelId);

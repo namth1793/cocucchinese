@@ -41,7 +41,7 @@ async function authenticate(token, req, res, next) {
     if (!(await access.hasAnyAccess(user))) return res.status(401).json({ error: 'Email của bạn chưa được cấp quyền truy cập khoá học nào' });
     const session = (user.activeSessions || []).find((s) => s.jti === payload.jti);
     if (!session) return res.status(401).json({ error: 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại' });
-    req.user = { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: user.role };
+    req.user = { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: access.effectiveRole(user), isMainAdmin: access.isMainAdmin(user) };
     req.jti = payload.jti;
     next();
   } catch (e) {
@@ -60,4 +60,4 @@ function requireRole(...roles) {
   };
 }
 
-module.exports = { requireAuth, optionalAuth, requireRole, JWT_SECRET };
+module.exports = { requireAuth, optionalAuth, requireRole, authenticate, JWT_SECRET };

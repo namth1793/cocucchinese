@@ -147,3 +147,26 @@ Không cần đổi `DATABASE_URL` để "tắt" Postgres quay lại JSON - ch�
 - Phát âm 🔊 dùng Web Speech API (`speechSynthesis`, giọng `zh-CN`) thay vì phải quản lý file audio riêng cho từng từ/câu — hoạt động trên hầu hết trình duyệt Chrome/Edge hiện đại.
 - Shadowing dùng `MediaRecorder` để thu âm học sinh và phát lại so sánh với giọng mẫu (TTS); chưa có chấm điểm AI (đúng như đặc tả phiên bản 1).
 - Dữ liệu lưu ở file JSON (`backend/data/db.json`) theo mặc định, hoặc PostgreSQL khi khai báo `DATABASE_URL` — xem mục "Cơ sở dữ liệu" ở trên. Toàn bộ route/logic đi qua `backend/src/db/` (không gọi thẳng file/DB), nên đổi engine không cần sửa API.
+
+## Xem trước link khi chia sẻ (Zalo, Facebook, Messenger)
+
+Trang là SPA nên `index.html` chỉ có 1 tiêu đề chung, còn bot xem trước link không chạy JavaScript. Để link mỗi bài/khoá hiện đúng tên khi chia sẻ:
+
+- **Netlify Edge Function** `frontend/netlify/edge-functions/og-meta.js` chạy cho `/lessons/*` và `/courses/*`. Function hỏi API backend rồi thay khối thẻ nằm giữa `<!--og:start-->` và `<!--og:end-->` trong `frontend/index.html` bằng `<title>`, `og:title`, `og:description`, `og:image`, `og:url` riêng của bài/khoá. Nếu API lỗi hoặc chậm quá 1,5 giây, function trả nguyên trang như cũ.
+- **API công khai** `GET /api/lessons/:id/meta` (`backend/src/routes/lessons.js`) chỉ trả tên bài, mô tả ngắn, tên khoá, ảnh bìa và số từ/ngữ pháp. Bài ẩn hoặc thuộc khoá không công khai trả 404.
+- **Ảnh chia sẻ:** dùng ảnh bìa khoá học; khoá chưa có bìa dùng `frontend/public/og-default.jpg` (1200×630).
+- **Tiêu đề tab khi chuyển trang trong app:** `frontend/src/components/TitleSync.jsx`.
+- **Biến môi trường tuỳ chọn trên Netlify:** `OG_API_ORIGIN`, mặc định là `https://cocucchinese-production.up.railway.app`.
+- **Kiểm tra sau khi deploy:** dán link bài vào https://developers.facebook.com/tools/debug/ và bấm "Scrape Again". Zalo lưu bản xem trước cũ một thời gian, nên thử với link mới hoặc thêm `?v=2` vào cuối link.
+
+## Điểm bài học HTML, quyền theo khoá, quên mật khẩu, email tự động
+
+- **Lưu điểm bài học HTML:** mỗi lần làm bài được lưu vào "Kết quả bài làm" (`/results`) với source `html`. Trang bài học có nút "Lưu kết quả" và hiện "Lần trước: x/y". Dữ liệu file bài học tự ghi vào localStorage (sao, XP, điểm cao nhất...) được lưu trên máy chủ theo từng học viên × từng file (collection `htmlPageStates`). Máy chủ chèn `utils/storageBridge.client.js` vào đầu file lúc phục vụ, nên file gốc không bị sửa.
+- **Quyền theo khoá:** được cấp quyền vào khoá chính (VD `HSK3`) hoặc sách bài tập (`HSK3-SBT`) đều mở trọn khoá: giáo trình, sách bài tập và bài kiểm tra. Học viên đã mua khoá làm bài kiểm tra không cần mã code; mã code chỉ dành cho người chưa mua.
+- **Quên mật khẩu:** email gửi mã 6 số (kèm link dự phòng). Học viên nhập mã ngay trên trang (`POST /api/auth/reset-password-code`). Mã hết hạn sau 30 phút; nhập sai 5 lần thì mã bị huỷ.
+- **Email tự động** (`services/notifier.js`, cần cấu hình gửi email):
+  - **Báo điểm:** gửi sau khi làm bài; các bài làm liền nhau được gom vào 1 mail sau 3 phút yên lặng.
+  - **Nhắc học cuối tuần kiểu Duolingo:** mặc định Chủ nhật 19h giờ Việt Nam. Mail có tiêu đề vui, kèm số ngày học, số bài đã làm, số từ cần ôn và nút học tiếp.
+  - **Tắt nhận mail:** mỗi mail có link tắt nhận, mở trang `/huy-nhan-email`.
+  - **Gửi thử:** admin gửi thử mail nhắc học về email của mình bằng `POST /api/auth/weekly-preview`, body `{ studentLogin }` không bắt buộc.
+  - **Biến môi trường:** xem `backend/.env.example`.

@@ -4,6 +4,9 @@ import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucid
 import api from '../api/client';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
+import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { scoreText } from '../utils/score';
+import { NextLessonBar } from '../components/SiteBlocks';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -19,14 +22,59 @@ export function sandboxFor(src) {
   return origin === window.location.origin ? base : `${base} allow-same-origin`;
 }
 
+/**
+ * Dữ liệu file bài học tự lưu (tiến độ, sao, điểm cao nhất...) được máy chủ thay localStorage
+ * bằng kho riêng của học viên (backend/src/utils/storageBridge.client.js). File gửi kho lên đây
+ * qua postMessage, trang web lưu lên máy chủ. Bộ lắng nghe dùng chung, không gỡ khi rời trang,
+ * để lần ghi cuối lúc học viên thoát ra vẫn được lưu.
+ */
+const bridges = new WeakMap(); // cửa sổ khung bài học -> id file
+const saving = {}; // id file -> lượt lưu đang chạy (lưu lần lượt, bản mới nhất ghi sau cùng)
+let bridgeReady = false;
+function listenBridge() {
+  if (bridgeReady) return;
+  bridgeReady = true;
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.hsk360 !== 'storage' || !d.data || typeof d.data !== 'object') return;
+    const pageId = e.source && bridges.get(e.source);
+    if (!pageId) return;
+    saving[pageId] = (saving[pageId] || Promise.resolve())
+      .then(() => api.put(`/html-pages/${pageId}/state`, { data: d.data }))
+      .catch(() => {});
+  });
+}
+
+/** Dùng ở nơi khác (phòng học online): ghi nhận khung để lưu dữ liệu file tự ghi của học viên. */
+export function registerHtmlFrame(win, pageId) {
+  if (!win) return;
+  listenBridge();
+  bridges.set(win, pageId);
+}
+
 /** Danh sách bài học HTML của 1 bài (khi có nhiều hơn 1). */
 export function HtmlLessonList() {
   const { lessonId } = useParams();
   const [pages, setPages] = useState(null);
+  const [latest, setLatest] = useState({}); // id phần -> { result mới nhất, số lần làm }
+  const { user } = useAuth();
 
   useEffect(() => {
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => setPages([]));
   }, [lessonId]);
+
+  // Điểm lần làm gần nhất của từng phần (lịch sử đã sắp mới nhất trước).
+  useEffect(() => {
+    if (!user) return;
+    api.get('/test-results').then((res) => {
+      const map = {};
+      res.data.filter((r) => r.source === 'html' && r.lessonId === lessonId).forEach((r) => {
+        if (!map[r.testId]) map[r.testId] = { last: r, count: 0 };
+        map[r.testId].count += 1;
+      });
+      setLatest(map);
+    }).catch(() => {});
+  }, [lessonId, user]);
 
   if (pages && pages.length === 1) return <Navigate to={`/lessons/${lessonId}/html/${pages[0].id}`} replace />;
 
@@ -38,7 +86,12 @@ export function HtmlLessonList() {
         {pages?.map((p, i) => (
           <Link key={p.id} to={`/lessons/${lessonId}/html/${p.id}`} className="module-row">
             <span className="module-row-icon" style={{ background: '#C2410C' }}>{i + 1}</span>
-            <span className="module-row-body"><span className="module-row-label">{p.title}</span></span>
+            <span className="module-row-body">
+              <span className="module-row-label">{p.title}</span>
+              {latest[p.id] && (
+                <span className="module-row-sub">Lần gần nhất: {scoreText(latest[p.id].last)} · {latest[p.id].count} lần làm</span>
+              )}
+            </span>
             <ChevronRight size={18} className="module-row-chevron" />
           </Link>
         ))}
@@ -56,21 +109,31 @@ export default function HtmlLessonViewer() {
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
-  const [saved, setSaved] = useState(null);
   const iframeRef = useRef(null);
   const { user } = useAuth();
+  // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
+  const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
+  const [last, setLast] = useState(null); // lần làm gần nhất đã lưu của phần này
 
-  // File bài học tự chấm điểm; script máy chủ nối vào file báo điểm lên đây -> ghi vào "Kết quả cuối bài".
   useEffect(() => {
-    setSaved(null);
+    setLast(null);
+    if (!user) return;
+    api.get('/test-results')
+      .then((res) => setLast(res.data.find((r) => r.source === 'html' && r.testId === pageId) || null))
+      .catch(() => {});
+  }, [pageId, user]);
+  useEffect(() => {
+    if (saver.state?.status === 'saved') setLast(saver.state.result);
+  }, [saver.state]);
+
+  // Đồng thời ghi điểm (dạng x/y) vào "Kết quả cuối bài" của bài học như trước.
+  useEffect(() => {
     if (!user) return undefined;
     const onMessage = (e) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
       const d = e.data;
       if (!d || d.hsk360 !== 'result' || typeof d.score !== 'number' || !d.max) return;
-      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max })
-        .then(() => setSaved({ score: d.score, max: d.max }))
-        .catch(() => {});
+      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max }).catch(() => {});
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
@@ -79,6 +142,13 @@ export default function HtmlLessonViewer() {
   useEffect(() => {
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => {});
   }, [lessonId]);
+
+  // Ghi nhận khung bài học vừa tạo để nhận dữ liệu file tự lưu (xem listenBridge).
+  useEffect(() => {
+    if (!src || !user || !iframeRef.current) return;
+    listenBridge();
+    bridges.set(iframeRef.current.contentWindow, pageId);
+  }, [src, user, pageId]);
 
   useEffect(() => {
     setSrc('');
@@ -100,6 +170,11 @@ export default function HtmlLessonViewer() {
           <ArrowLeft size={16} /> <span>Về bài học</span>
         </button>
         <div className="html-viewer-title">{current?.title || ''}</div>
+        {last && last.score !== null && (
+          <Link to={`/results/${last.id}`} target="_blank" className="result-bar-score" title="Xem lại lần làm gần nhất">
+            {last.part ? `${last.part.split(' · ').pop()}: ` : 'Lần trước: '}{scoreText(last)}
+          </Link>
+        )}
         <div className="html-viewer-nav">
           {pages.length > 1 && (
             <>
@@ -110,6 +185,7 @@ export default function HtmlLessonViewer() {
           )}
           <button type="button" onClick={() => setReloadKey((k) => k + 1)} title="Tải lại"><RotateCw size={16} /></button>
         </div>
+        <ResultActions saver={saver} />
       </div>
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài học...</p>}
@@ -124,12 +200,8 @@ export default function HtmlLessonViewer() {
           className="html-viewer-frame"
         />
       )}
-      {saved && (
-        <div className="result-notice is-saved" role="status">
-          <span>Đã ghi điểm {saved.score}/{saved.max} vào kết quả bài học. <Link to={`/lessons/${lessonId}/result`}>Xem kết quả</Link></span>
-          <button type="button" className="result-notice-close" aria-label="Đóng thông báo" onClick={() => setSaved(null)}>×</button>
-        </div>
-      )}
+      <ResultNotice saver={saver} />
+      <NextLessonBar lessonId={lessonId} variant="footer" />
     </div>
   );
 }

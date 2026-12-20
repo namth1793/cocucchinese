@@ -37,7 +37,8 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
 
 /**
  * Trang "Khoá / Mở khoá" của admin: mọi khoá kèm số bài và trạng thái hiện tại.
- * Mở khoá = mọi bài học miễn phí (freeLessons -1); Khoá = chỉ LOCK_FREE_LESSONS bài đầu.
+ * Mở khoá = mọi bài học miễn phí (freeLessons -1); Khoá = học thử theo mặc định của loại khoá
+ * (HSK 6 bài đầu, khoá khác 5 bài đầu - xem utils/access.js), freeLessons để trống.
  */
 const LOCK_FREE_LESSONS = access.HSK_FREE_LESSONS;
 const lockState = (level, lessonCount) => {
@@ -56,9 +57,20 @@ router.get('/locks', requireAuth, requireRole('admin'), asyncHandler(async (req,
   res.json({ lockFreeLessons: LOCK_FREE_LESSONS, items: levels.map((lv) => lockState(lv, counts[lv.id] || 0)) });
 }));
 
+// Khoá / mở hàng loạt: { unlocked: true|false, category?: 'hsk_hskk'|'kids'|'conversation'|... } - bỏ trống category = mọi khoá.
+router.put('/locks/all', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+  const unlocked = req.body.unlocked === true;
+  const category = req.body.category ? String(req.body.category) : null;
+  const levels = (await db.all('levels')).filter((lv) => !category || lv.category === category || (category === 'other' && !lv.category));
+  for (const lv of levels) await db.update('levels', lv.id, { freeLessons: unlocked ? -1 : null });
+  access.invalidateFreeLessons();
+  await db.logActivity(req.user.id, unlocked ? 'unlock_all_courses' : 'lock_all_courses', { category, count: levels.length });
+  res.json({ changed: levels.length });
+}));
+
 router.put('/:id/lock', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
   const unlocked = req.body.unlocked === true;
-  const item = await db.update('levels', req.params.id, { freeLessons: unlocked ? -1 : LOCK_FREE_LESSONS });
+  const item = await db.update('levels', req.params.id, { freeLessons: unlocked ? -1 : null });
   access.invalidateFreeLessons();
   if (!item) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
   const lessons = await db.findWhere('lessons', (l) => l.levelId === item.id);

@@ -54,6 +54,8 @@ const DEFAULTS = {
   videos: [],
   teachers: [],
   testimonials: [],
+  // Lịch khai giảng: lớp nào đã qua ngày khai giảng thì tự ẩn khỏi trang công khai.
+  schedule: [],
   consult: {
     eyebrow: 'Đăng ký nhận tư vấn miễn phí',
     title: 'Học tiếng Trung',
@@ -61,6 +63,10 @@ const DEFAULTS = {
     desc: 'Để lại thông tin, HSK 360 sẽ liên hệ tư vấn lộ trình và khoá học phù hợp với mục tiêu của bạn.',
     imageUrl: ''
   },
+  // SEO trang chủ: tiêu đề + mô tả hiện trên Google (trống thì tự tạo từ banner).
+  seo: { title: '', description: '' },
+  // Mã Google: đo lượt xem (Google Analytics 4, dạng G-XXXXXXX) + xác minh chủ web với Google Search Console.
+  tracking: { gaId: '', googleVerification: '' },
   footer: {
     about: 'HSK 360 – nền tảng học tiếng Trung trực tuyến theo chuẩn HSK / YCT, đồng hành cùng bạn từ cơ bản đến nâng cao.'
   }
@@ -94,7 +100,12 @@ const SCHEMA = obj({
   testimonials: list(24, obj({
     name: T(80), avatarUrl: U, content: T(800), achievement: T(200), course: T(120), link: U
   })),
+  schedule: list(30, obj({
+    course: T(120), courseId: T(60), startDate: T(10), time: T(120), mode: T(40), seats: T(60), note: T(200)
+  })),
   consult: obj({ eyebrow: T(100), title: T(60), highlight: T(80), desc: T(400), imageUrl: U }),
+  seo: obj({ title: T(80), description: T(200) }),
+  tracking: obj({ gaId: T(40), googleVerification: T(400) }),
   footer: obj({ about: T(400) })
 });
 
@@ -142,8 +153,21 @@ router.get('/', asyncHandler(async (req, res) => {
   res.json(await load());
 }));
 
+/**
+ * Chuẩn hoá mã Google người quản trị dán vào: nhận cả nguyên thẻ/đoạn mã Google đưa, chỉ giữ phần mã.
+ * Sai định dạng -> để trống (không chèn gì lạ vào trang).
+ */
+function normalizeTracking(t) {
+  const ga = (String(t.gaId || '').toUpperCase().match(/G-[A-Z0-9]{4,15}/) || [''])[0];
+  const raw = String(t.googleVerification || '');
+  const fromTag = raw.match(/content\s*=\s*["']([^"']+)["']/i);
+  const v = (fromTag ? fromTag[1] : raw).trim();
+  return { gaId: ga, googleVerification: /^[A-Za-z0-9_-]{10,100}$/.test(v) ? v : '' };
+}
+
 router.put('/', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
   const value = clean(SCHEMA, req.body || {}, await load());
+  value.tracking = normalizeTracking(value.tracking || {});
   const existing = await db.find('settings', 'homepage');
   if (existing) await db.update('settings', 'homepage', { value });
   else await db.insert('settings', { id: 'homepage', value });
