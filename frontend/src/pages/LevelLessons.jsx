@@ -74,7 +74,7 @@ export default function LevelLessons() {
       )}
 
       {!level?.examOnly && lessons.map((lesson) => (
-        <Link to={`/lessons/${lesson.id}`} key={lesson.id} className="lesson-row">
+        <Link to={lesson.htmlOnly ? `/lessons/${lesson.id}/html` : `/lessons/${lesson.id}`} key={lesson.id} className="lesson-row">
           <span className="lesson-row-num">{String(lesson.order).padStart(2, '0')}</span>
           <div className="lesson-row-main">
             <div className="lesson-row-title">{lesson.title}</div>

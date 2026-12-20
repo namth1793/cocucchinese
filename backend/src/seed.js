@@ -25,7 +25,7 @@ async function seedIfEmpty() {
   if ((await db.all('users')).length > 0) return;
   console.log('Đang khởi tạo dữ liệu mẫu...');
 
-  await db.insert('users', { name: 'Quản trị viên', email: 'admin@hsk360.vn', passwordHash: bcrypt.hashSync('admin123', 10), role: 'admin', status: 'active', activeSessions: [] });
+  // Tài khoản quản trị duy nhất (email ADMIN_EMAIL) do migrate.js tạo - đặt mật khẩu qua email.
   await db.insert('users', { name: 'Cô Lan', email: 'teacher@hsk360.vn', passwordHash: bcrypt.hashSync('teacher123', 10), role: 'teacher', status: 'active', activeSessions: [] });
   await db.insert('users', { name: 'Học sinh Demo', email: 'student@hsk360.vn', passwordHash: bcrypt.hashSync('student123', 10), role: 'student', status: 'active', activeSessions: [] });
 
@@ -481,7 +481,7 @@ async function seedIfEmpty() {
   });
 
   console.log('Đã tạo dữ liệu mẫu. Đăng nhập demo:');
-  console.log('  Admin:   admin@hsk360.vn   / admin123');
+  console.log('  Quản trị: email ADMIN_EMAIL (mặc định cuc@tiengtrungonline.com) - bấm "Quên mật khẩu?" để đặt mật khẩu qua email');
   console.log('  Giáo viên: teacher@hsk360.vn / teacher123');
   console.log('  Học sinh:  student@hsk360.vn / student123');
   if (storage.mode !== 'local') {

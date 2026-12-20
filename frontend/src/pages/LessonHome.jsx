@@ -3,9 +3,10 @@ import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
 import ProgressBar from '../components/ProgressBar';
-import { resolveSections } from '../constants/lessonModules';
+import { LESSON_MODULES } from '../constants/lessonModules';
 import { useLessonAccess } from '../components/CourseGate';
 import { useAuth } from '../context/AuthContext';
+import { NextLessonBar } from '../components/SiteBlocks';
 
 export default function LessonHome() {
   const { lessonId } = useParams();
@@ -23,11 +24,9 @@ export default function LessonHome() {
   }, [lessonId]);
 
   const lesson = data?.lesson;
-  // "html"/"docs" chỉ hiện khi bài thực sự có nội dung tương ứng; thứ tự + ẩn/hiện theo cấu hình admin.
-  const counts = { html: data?.htmlPages?.length || 0, docs: data?.documents?.length || 0 };
-  const modules = data
-    ? resolveSections(lesson.sections).filter((m) => m.visible && (!m.onlyWhenContent || counts[m.key] > 0))
-    : [];
+  // Trang bài học chỉ còn "Bài học tương tác" (bài HTML), hiện khi bài có ít nhất 1 bài HTML.
+  const counts = { html: data?.htmlPages?.length || 0 };
+  const modules = data ? LESSON_MODULES.filter((m) => counts[m.key] > 0) : [];
   const htmlTarget = counts.html === 1 ? `html/${data.htmlPages[0].id}` : 'html';
 
   return (
@@ -55,12 +54,15 @@ export default function LessonHome() {
             </Link>
           );
         })}
+        {data && modules.length === 0 && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
       </div>
 
       <Link to={`/lessons/${lessonId}/result`} className="btn-primary btn-block" style={{ display: 'flex', textAlign: 'center', marginTop: 18 }}>
         <Trophy size={17} />
         Xem kết quả cuối bài
       </Link>
+
+      <NextLessonBar lessonId={lessonId} />
     </div>
   );
 }

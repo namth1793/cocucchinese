@@ -5,6 +5,8 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const svc = require('../services/enrollmentService');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const mailer = require('../services/mailer');
+const { workbookParentId } = require('../utils/workbooks');
 
 const router = express.Router();
 const staff = [requireAuth, requireRole('admin', 'teacher')];
@@ -14,6 +16,11 @@ const staff = [requireAuth, requireRole('admin', 'teacher')];
 //  - Giáo viên: chỉ quản lý tài khoản học sinh (duyệt đăng ký, khoá/mở, cấp lại MK, sửa thông tin).
 function canManage(actor, target) {
   if (!actor || !target) return false;
+  // Tài khoản quản trị (email ADMIN_EMAIL) không ai sửa/khoá/cấp lại MK được - kể cả chính nó qua trang này
+  // (mật khẩu admin chỉ đổi qua mã gửi về email).
+  if (access.isAdminEmail(target.email) && target.role === 'admin') return false;
+  // Quản trị phụ: chỉ quản trị chính quản lý được (khoá, bỏ quyền...).
+  if (access.effectiveRole(target) === 'admin') return !!actor.isMainAdmin;
   if (actor.role === 'admin') return true;
   return actor.role === 'teacher' && target.role === 'student';
 }
@@ -28,8 +35,9 @@ async function loadManageable(req, res) {
 
 router.get('/', ...staff, asyncHandler(async (req, res) => {
   const users = (await db.all('users')).filter((u) => canManage(req.user, u)).map((u) => ({
-    id: u.id, name: u.name, email: u.email, phone: u.phone || '', role: u.role,
-    status: u.status, sessions: (u.activeSessions || []).length, createdAt: u.createdAt
+    id: u.id, name: u.name, email: u.email, phone: u.phone || '', role: access.effectiveRole(u),
+    status: u.status, sessions: (u.activeSessions || []).length, createdAt: u.createdAt,
+    wantedLevelId: u.wantedLevelId || null
   }));
   res.json(users);
 }));
@@ -38,8 +46,9 @@ router.post('/', ...staff, asyncHandler(async (req, res) => {
   const { name, password } = req.body;
   const email = access.normalizeEmail(req.body.email);
   const phone = access.normalizePhone(req.body.phone);
-  // Giáo viên chỉ tạo được tài khoản học sinh.
-  const role = req.user.role === 'admin' && ['admin', 'teacher'].includes(req.body.role) ? req.body.role : 'student';
+  // Giáo viên chỉ tạo được tài khoản học sinh; admin tạo được giáo viên. Không tạo thêm quản trị
+  // (chỉ email ADMIN_EMAIL là quản trị).
+  const role = req.user.role === 'admin' && req.body.role === 'teacher' ? 'teacher' : 'student';
   if (!name || (!email && !phone)) return res.status(400).json({ error: 'Nhập họ tên và số điện thoại (hoặc email)' });
   if (phone && !access.isValidPhone(phone)) return res.status(400).json({ error: 'Số điện thoại không hợp lệ' });
   if (email && !access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
@@ -64,6 +73,106 @@ router.delete('/:id/pending', ...staff, asyncHandler(async (req, res) => {
   res.json({ success: true });
 }));
 
+/** Khoá chính học sinh được mở (sách bài tập đi kèm khoá chính, không chọn riêng). */
+async function mainCourses() {
+  const levels = await db.all('levels');
+  return levels.filter((l) => !workbookParentId(l, levels));
+}
+
+/** Mở khoá học cho học sinh (giáo viên hoặc admin). Trả về danh sách khoá vừa mở. */
+async function grantCourses(actor, student, levelIds) {
+  const valid = new Set((await mainCourses()).map((l) => l.id));
+  const ids = [...new Set((Array.isArray(levelIds) ? levelIds : []).map(String))].filter((id) => valid.has(id));
+  for (const levelId of ids) {
+    await svc.grantEnrollment({ user: student, levelId, grantedBy: actor.id, note: `Mở khoá bởi ${actor.role === 'admin' ? 'quản trị' : 'giáo viên'} ${actor.name || ''}`.trim() });
+  }
+  if (ids.length) await db.logActivity(actor.id, 'enrollment_grant', { targetUser: student.id, levelIds: ids });
+  return ids;
+}
+
+// ---------- Quản trị viên phụ (chỉ quản trị chính cấp / bỏ) ----------
+const mainOnly = (req, res, next) => (req.user && req.user.isMainAdmin
+  ? next()
+  : res.status(403).json({ error: 'Chỉ tài khoản quản trị chính mới cấp / bỏ quyền quản trị.' }));
+
+async function notifyAdminChange(actor, target, on, req) {
+  const when = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+  const who = `${target.name || ''} <${target.email}>`.trim();
+  const text = on
+    ? `Tài khoản ${who} vừa được CẤP quyền quản trị HSK 360 lúc ${when} (bởi ${actor.email}).\nNgười này đăng nhập bằng email của mình; chưa có mật khẩu thì bấm "Quên mật khẩu?" ở trang đăng nhập để nhận mã về email.\nNếu không phải bạn làm, hãy vào trang Tài khoản > Quản trị viên để bỏ quyền ngay.`
+    : `Tài khoản ${who} vừa bị BỎ quyền quản trị HSK 360 lúc ${when} (bởi ${actor.email}). Tài khoản này giờ là giáo viên.`;
+  try {
+    await mailer.sendMail({ to: [access.ADMIN_EMAIL, target.email], subject: `HSK 360 - ${on ? 'Thêm' : 'Bỏ'} quản trị viên: ${target.email}`, text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6">${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</div>` });
+  } catch (e) {
+    console.error('[users] gửi mail báo thay đổi quản trị viên lỗi:', e?.response?.data || e.message);
+  }
+}
+
+async function setAdmin(req, target, on) {
+  await db.update('users', target.id, on
+    ? { role: 'admin', extraAdmin: true, status: 'active', activeSessions: [], adminGrantedAt: new Date().toISOString(), adminGrantedBy: req.user.id }
+    : { role: 'teacher', extraAdmin: false, activeSessions: [] });
+  await db.logActivity(req.user.id, on ? 'admin_grant' : 'admin_revoke', { targetUser: target.id, email: target.email });
+  await notifyAdminChange(req.user, target, on, req);
+}
+
+// Thêm quản trị viên theo email: có tài khoản rồi thì nâng quyền, chưa có thì tạo mới
+// (người đó tự đặt mật khẩu bằng "Quên mật khẩu?" - mã gửi về chính email đó).
+router.post('/admins', ...staff, mainOnly, asyncHandler(async (req, res) => {
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const name = String(req.body.name || '').trim();
+  if (!access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  if (access.isAdminEmail(email)) return res.status(400).json({ error: 'Đây là tài khoản quản trị chính.' });
+  let target = (await db.findWhere('users', (u) => String(u.email || '').trim().toLowerCase() === email))[0];
+  let created = false;
+  if (!target) {
+    target = await db.insert('users', {
+      name: name || email.split('@')[0], email, phone: '', role: 'teacher', status: 'active', activeSessions: [],
+      passwordHash: bcrypt.hashSync(require('crypto').randomBytes(24).toString('hex'), 10)
+    });
+    created = true;
+  }
+  if (access.effectiveRole(target) === 'admin') return res.status(400).json({ error: 'Tài khoản này đã là quản trị viên.' });
+  await setAdmin(req, target, true);
+  res.json({ success: true, created, email });
+}));
+
+// Cấp / bỏ quyền quản trị cho 1 tài khoản có sẵn: { on: true|false }.
+router.put('/:id/admin', ...staff, mainOnly, asyncHandler(async (req, res) => {
+  const target = await db.find('users', req.params.id);
+  if (!target) return res.status(404).json({ error: 'Không tìm thấy tài khoản' });
+  if (access.isAdminEmail(target.email)) return res.status(400).json({ error: 'Không đổi được quyền của tài khoản quản trị chính.' });
+  const on = req.body.on === true;
+  if (on && !access.isValidEmail(target.email || '')) return res.status(400).json({ error: 'Tài khoản cần có email (để nhận mã đặt mật khẩu và thông báo) mới cấp quyền quản trị được.' });
+  if (on === (access.effectiveRole(target) === 'admin')) return res.json({ success: true });
+  await setAdmin(req, target, on);
+  res.json({ success: true });
+}));
+
+// Khoá học của 1 học sinh: khoá đang mở + danh sách khoá có thể mở (cho hộp chọn khoá).
+router.get('/:id/courses', ...staff, asyncHandler(async (req, res) => {
+  const target = await loadManageable(req, res);
+  if (!target) return;
+  const active = new Set((await access.activeEnrollments(target.id)).map((e) => e.levelId));
+  const courses = (await mainCourses()).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+    .map((l) => ({ id: l.id, code: l.code, name: l.name, category: l.category || '', open: active.has(l.id) }));
+  res.json({ courses, wantedLevelId: target.wantedLevelId || null });
+}));
+
+// Mở / đóng khoá cho học sinh: { open: [levelId...], close: [levelId...] }.
+router.put('/:id/courses', ...staff, asyncHandler(async (req, res) => {
+  const target = await loadManageable(req, res);
+  if (!target) return;
+  if (target.role !== 'student') return res.status(400).json({ error: 'Chỉ mở khoá cho tài khoản học sinh' });
+  const opened = await grantCourses(req.user, target, req.body.open);
+  const close = new Set((Array.isArray(req.body.close) ? req.body.close : []).map(String));
+  for (const e of await access.activeEnrollments(target.id)) {
+    if (close.has(e.levelId)) await db.update('enrollments', e.id, { status: access.ENROLLMENT_STATUS.REVOKED, revokedAt: new Date().toISOString() });
+  }
+  if (close.size) await db.logActivity(req.user.id, 'enrollment_revoke', { targetUser: target.id, levelIds: [...close] });
+  res.json({ opened: opened.length, closed: close.size });
+}));
+
 router.put('/:id/status', ...staff, asyncHandler(async (req, res) => {
   const { status } = req.body;
   // pending -> active = duyệt tài khoản tự đăng ký.
@@ -76,6 +185,8 @@ router.put('/:id/status', ...staff, asyncHandler(async (req, res) => {
   if (!user) return res.status(404).json({ error: 'Không tìm thấy' });
   await db.logActivity(req.user.id, 'user_status_change', { targetUser: req.params.id, status });
   if (status === 'active') await db.update('users', user.id, { approvedAt: user.approvedAt || new Date().toISOString() });
+  // Duyệt kèm mở khoá học sinh đã mua (levelIds), chỉ mở đúng các khoá được chọn.
+  if (status === 'active' && user.role === 'student' && Array.isArray(req.body.levelIds)) await grantCourses(req.user, user, req.body.levelIds);
   res.json({ id: user.id, name: user.name, email: user.email, role: user.role, status: user.status });
 }));
 
@@ -119,7 +230,7 @@ router.put('/:id', ...staff, asyncHandler(async (req, res) => {
   if (!nextPhone && !nextEmail) return res.status(400).json({ error: 'Tài khoản cần có số điện thoại hoặc email để đăng nhập' });
   if (req.body.role !== undefined && req.body.role !== target.role) {
     if (req.user.role !== 'admin') return res.status(403).json({ error: 'Chỉ quản trị viên được đổi vai trò' });
-    if (!['admin', 'teacher', 'student'].includes(req.body.role)) return res.status(400).json({ error: 'Vai trò không hợp lệ' });
+    if (!['teacher', 'student'].includes(req.body.role)) return res.status(400).json({ error: 'Chỉ đổi được thành giáo viên hoặc học sinh. Quyền quản trị chỉ dành cho email quản trị.' });
     if (target.id === req.user.id) return res.status(400).json({ error: 'Không thể tự đổi vai trò của mình' });
     patch.role = req.body.role;
     patch.activeSessions = []; // đăng xuất để nhận quyền mới

@@ -43,4 +43,42 @@ router.get('/:id/access', optionalAuth, asyncHandler(async (req, res) => {
   });
 }));
 
+// Thông tin ngắn để chia sẻ link (thẻ og:title/og:description/og:image) - dùng bởi Netlify Edge
+// Function frontend/netlify/edge-functions/og-meta.js. Công khai, không cần đăng nhập: chỉ gồm tên
+// bài, mô tả ngắn, tên khoá và ảnh bìa - cùng mức với lộ trình đã công khai ở GET /api/courses/:id.
+// Bài ẩn (published=false) hoặc thuộc khoá không công khai trả 404 như không tồn tại.
+router.get('/:id/meta', asyncHandler(async (req, res) => {
+  const lesson = await db.find('lessons', req.params.id);
+  const level = lesson ? await db.find('levels', lesson.levelId) : null;
+  if (!lesson || lesson.published === false || !level || !access.isOpenCourse(level)) {
+    return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  }
+  const [words, grammarPoints, siblings] = await Promise.all([
+    db.findWhere('words', (w) => w.lessonId === lesson.id),
+    db.findWhere('grammarPoints', (g) => g.lessonId === lesson.id),
+    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false)
+  ]);
+  // Bài trước / bài tiếp trong cùng khoá (cùng thứ tự với lộ trình công khai) - để trang bài học
+  // và thẻ <link rel="prev/next"> + liên kết thật cho Google (og-meta.js) nối các bài với nhau.
+  siblings.sort(access.lessonSort);
+  const pos = siblings.findIndex((l) => l.id === lesson.id);
+  const brief = (l) => (l ? { id: l.id, title: l.title || '', htmlOnly: l.htmlOnly === true } : null);
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json({
+    id: lesson.id,
+    title: lesson.title || '',
+    description: lesson.description || '',
+    courseId: level.id,
+    courseName: level.name || level.code || '',
+    coverUrl: level.coverUrl || null,
+    wordCount: words.length,
+    grammarCount: grammarPoints.length,
+    htmlOnly: lesson.htmlOnly === true,
+    position: pos + 1,
+    total: siblings.length,
+    prev: brief(pos > 0 ? siblings[pos - 1] : null),
+    next: brief(pos >= 0 ? siblings[pos + 1] : null)
+  });
+}));
+
 module.exports = router;

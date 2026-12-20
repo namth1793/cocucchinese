@@ -1,0 +1,154 @@
+/* Chạy BÊN TRONG file HTML bài học (máy chủ nối vào cuối file, sau script của file - xem resultCapture.js).
+ * "Làm tiếp bài đang dở": học sinh lỡ thoát ra (bấm nhầm, mất mạng, đóng app) thì mở lại vẫn làm tiếp
+ * đúng chỗ đang làm. Cứ vài giây ghi lại tiến độ vào localStorage của file - với học sinh đã đăng nhập,
+ * localStorage này được lưu trên máy chủ theo tài khoản (storageBridge.client.js), nên đổi máy vẫn tiếp được.
+ *
+ * - File theo khuôn HSK360 (có biến S, qz, tp, tr, LVL và hàm render/applyLevel): ghi đúng câu đang làm,
+ *   các đáp án đã chọn, bài đang ở, tab đang mở, chữ đã gõ.
+ * - File khác: ghi chữ đã gõ, lựa chọn đã tích trong các ô có id/name (trang tĩnh).
+ * Khi bài đã nộp xong thì xoá bản ghi, lần sau vào làm bài mới. */
+(function () {
+  if (window.__hskResume) return;
+  window.__hskResume = true;
+
+  var KEY = '__hsk360_resume';
+  var MAX_AGE = 14 * 24 * 3600 * 1000;
+  var ls = null;
+  try { ls = window.localStorage; ls.getItem(KEY); } catch (e) { return; }
+
+  var has = function (name) { try { return typeof eval(name) !== 'undefined'; } catch (e) { return false; } }; // eslint-disable-line no-eval
+  var get = function (name) { try { return eval(name); } catch (e) { return undefined; } }; // eslint-disable-line no-eval
+  var template = has('S') && has('qz') && typeof get('render') === 'function';
+
+  function fieldKey(el) { return el.id ? '#' + el.id : el.name ? '@' + el.name + (el.type === 'radio' || el.type === 'checkbox' ? '=' + el.value : '') : ''; }
+
+  function fields() {
+    var out = {};
+    var list = document.querySelectorAll('input,textarea,select');
+    for (var i = 0; i < list.length; i += 1) {
+      var el = list[i];
+      var k = fieldKey(el);
+      if (!k || el.type === 'password' || el.type === 'file' || el.type === 'hidden') continue;
+      if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) out[k] = true; } else if (el.value) out[k] = el.value;
+    }
+    return out;
+  }
+
+  function quizFinished(qz) { return !!qz && qz.pool && qz.i >= qz.pool.length && qz.typed; }
+
+  /** Ảnh chụp tiến độ hiện tại; null = không có gì đang làm dở. */
+  function snapshot() {
+    var snap = { t: Date.now(), f: fields() };
+    var busy = Object.keys(snap.f).length > 0;
+    if (template) {
+      var qz = get('qz');
+      var tp = has('tp') ? get('tp') : null;
+      var tr = has('tr') ? get('tr') : null;
+      snap.S = get('S');
+      snap.lvl = has('LVL') ? get('LVL') : null;
+      if (qz && !quizFinished(qz) && (qz.i > 0 || qz.ans.length)) { snap.qz = qz; busy = true; }
+      if (tp && !tp.done && snap.qz) snap.tp = tp;
+      if (tr && !tr.done && busy) snap.tr = tr;
+      // Chỉ còn chữ gõ ở tab khác bài kiểm tra/đánh máy: không đáng hỏi lại.
+      if (!snap.qz && !snap.tr) busy = false;
+    }
+    return busy ? snap : null;
+  }
+
+  var last = '';
+  function save() {
+    var snap;
+    try { snap = snapshot(); } catch (e) { return; }
+    var text = snap ? JSON.stringify(snap) : '';
+    var body = text.replace(/"t":\d+,/, '');
+    if (body === last) return;
+    last = body;
+    try { if (text) ls.setItem(KEY, text); else ls.removeItem(KEY); } catch (e) { /* đầy bộ nhớ: bỏ qua */ }
+  }
+  function flush() { save(); if (typeof window.__hskStoreFlush === 'function') window.__hskStoreFlush(); }
+
+  function fillFields(f) {
+    Object.keys(f || {}).forEach(function (k) {
+      var el = null;
+      if (k.charAt(0) === '#') el = document.getElementById(k.slice(1));
+      else {
+        var m = /^@([^=]+)(?:=(.*))?$/.exec(k);
+        if (m) {
+          var list = document.getElementsByName(m[1]);
+          for (var i = 0; i < list.length; i += 1) if (m[2] === undefined || list[i].value === m[2]) { el = list[i]; break; }
+        }
+      }
+      if (!el) return;
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = true; else el.value = f[k];
+      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { /* bỏ qua */ }
+    });
+  }
+
+  function restore(snap) {
+    if (template) {
+      /* eslint-disable no-eval */
+      if (snap.lvl !== null && snap.lvl !== undefined && get('LVL') !== snap.lvl && typeof get('applyLevel') === 'function') get('applyLevel')(snap.lvl);
+      window.__hskSnap = snap;
+      eval('if (__hskSnap.qz) qz = __hskSnap.qz; if (__hskSnap.tp && typeof tp !== "undefined") tp = __hskSnap.tp; if (__hskSnap.tr && typeof tr !== "undefined") tr = __hskSnap.tr; if (__hskSnap.S) S = __hskSnap.S;');
+      delete window.__hskSnap;
+      /* eslint-enable no-eval */
+      try { get('render')(); } catch (e) { /* bỏ qua */ }
+      setTimeout(function () { fillFields(snap.f); window.scrollTo(0, 0); }, 50);
+    } else {
+      fillFields(snap.f);
+    }
+  }
+
+  function describe(snap) {
+    var qz = snap.qz;
+    if (qz && qz.pool) {
+      if (qz.i < qz.pool.length) return 'Bài kiểm tra - đang ở câu ' + (qz.i + 1) + '/' + qz.pool.length;
+      return 'Bài kiểm tra - phần Nghe gõ & Dịch';
+    }
+    if (snap.tr) return 'Bài luyện đánh máy';
+    return 'Bài đang làm dở';
+  }
+
+  function ask(snap) {
+    var box = document.createElement('div');
+    box.setAttribute('style', 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483647;background:#fff;border:2px solid #dc2626;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px 16px;font:15px/1.45 Arial,sans-serif;color:#111;width:min(440px,calc(100% - 24px))');
+    box.innerHTML = '<div style="font-weight:bold;font-size:16px;margin-bottom:4px">📝 Bạn có bài đang làm dở</div>'
+      + '<div style="color:#444;margin-bottom:10px"></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-k="go" style="flex:1;background:#dc2626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:bold;font-size:15px;cursor:pointer">Làm tiếp</button>'
+      + '<button type="button" data-k="new" style="flex:1;background:#f3f4f6;color:#111;border:0;border-radius:999px;padding:10px 14px;font-weight:bold;font-size:15px;cursor:pointer">Bỏ, làm từ đầu</button></div>';
+    box.children[1].textContent = describe(snap) + ' (lúc ' + new Date(snap.t).toLocaleString('vi-VN') + ').';
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+      if (!b) return;
+      e.stopPropagation();
+      box.remove();
+      if (b.getAttribute('data-k') === 'go') restore(snap);
+      else { try { ls.removeItem(KEY); } catch (err) { /* bỏ qua */ } }
+      last = '';
+      start();
+    }, true);
+    document.body.appendChild(box);
+  }
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    setInterval(save, 3000);
+    var soon = null;
+    var later = function () { clearTimeout(soon); soon = setTimeout(save, 600); };
+    document.addEventListener('click', later, true);
+    document.addEventListener('input', later, true);
+    document.addEventListener('change', later, true);
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+  }
+
+  function boot() {
+    var snap = null;
+    try { snap = JSON.parse(ls.getItem(KEY) || 'null'); } catch (e) { snap = null; }
+    if (snap && snap.t && Date.now() - snap.t < MAX_AGE) setTimeout(function () { ask(snap); }, 400);
+    else { try { ls.removeItem(KEY); } catch (e) { /* bỏ qua */ } start(); }
+  }
+  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+}());

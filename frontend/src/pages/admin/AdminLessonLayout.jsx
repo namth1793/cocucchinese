@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Check, Eye, EyeOff } from 'lucide-react';
+import { Check } from 'lucide-react';
 import api from '../../api/client';
-import { resolveSections } from '../../constants/lessonModules';
 
 /**
- * Thông tin chung + bố cục 1 bài học: tên, mô tả, nội dung giới thiệu (hiện đầu trang bài học),
- * thứ tự và ẩn/hiện từng phần (Từ vựng, Ngữ pháp, Luyện nghe...). Lưu vào bản ghi lesson.
+ * Thông tin chung 1 bài học: tên, mô tả, nội dung giới thiệu (hiện đầu trang bài học).
+ * Trang bài học chỉ còn phần bài HTML tương tác nên không còn mục sắp xếp các phần.
  */
 export default function AdminLessonLayout({ lessonId, onSaved }) {
   const [form, setForm] = useState(null);
-  const [sections, setSections] = useState([]);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -18,18 +16,8 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
     api.get(`/lessons/${lessonId}`).then((res) => {
       const l = res.data;
       setForm({ title: l.title || '', description: l.description || '', content: l.content || '', order: l.order ?? 1, published: l.published !== false });
-      setSections(resolveSections(l.sections));
     });
   }, [lessonId]);
-
-  const move = (i, dir) => {
-    const j = i + dir;
-    if (j < 0 || j >= sections.length) return;
-    const next = [...sections];
-    [next[i], next[j]] = [next[j], next[i]];
-    setSections(next);
-  };
-  const toggle = (i) => setSections((s) => s.map((x, idx) => (idx === i ? { ...x, visible: !x.visible } : x)));
 
   const save = async (e) => {
     e.preventDefault();
@@ -40,8 +28,7 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
       const { data } = await api.put(`/lessons/${lessonId}`, {
         ...form,
         title: form.title.trim(),
-        order: Number(form.order) || 1,
-        sections: sections.map((s) => ({ key: s.key, visible: s.visible }))
+        order: Number(form.order) || 1
       });
       setMessage('Đã lưu - trang bài học của học viên đã được cập nhật.');
       if (onSaved) onSaved(data);
@@ -77,29 +64,6 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
         <label className="check-label">
           <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} /> Xuất bản bài học
         </label>
-      </div>
-
-      <div className="admin-form" style={{ maxWidth: 'none' }}>
-        <h3 style={{ marginTop: 0 }}>Thứ tự các phần trong bài</h3>
-        <p className="page-sub" style={{ marginTop: -4 }}>Dùng mũi tên để sắp xếp, con mắt để ẩn/hiện phần đó với học viên. "Bài học tương tác" và "Tài liệu" chỉ hiện khi bài có nội dung tương ứng.</p>
-        <ol className="section-order-list">
-          {sections.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <li key={s.key} className={s.visible ? '' : 'is-hidden'}>
-                <span className="section-order-icon" style={{ background: s.color }}><Icon size={15} /></span>
-                <span className="section-order-label">{s.label}</span>
-                <span className="q-editor-tools">
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Lên"><ArrowUp size={14} /></button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === sections.length - 1} title="Xuống"><ArrowDown size={14} /></button>
-                  <button type="button" onClick={() => toggle(i)} title={s.visible ? 'Ẩn phần này' : 'Hiện phần này'}>
-                    {s.visible ? <Eye size={14} /> : <EyeOff size={14} />}
-                  </button>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
       </div>
 
       <div className="lesson-layout-actions">

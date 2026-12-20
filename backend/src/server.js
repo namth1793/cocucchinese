@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { runMigrations, applyDefaultCovers } = require('./migrate');
+const { runMigrations, applyDefaultCovers, seedStarterPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -23,10 +23,14 @@ app.use(cors({ origin: process.env.FRONTEND_URL || '*' }));
 // Báo cáo vi phạm CSP gửi với Content-Type riêng, phải đặt trước express.json chung.
 app.use('/api/csp-report', require('./routes/cspReport'));
 app.use(express.json({ limit: '5mb' }));
-app.use(morgan('dev'));
+// Bảng trắng gửi nét vẽ liên tục -> không ghi log từng lần, tránh đầy log.
+const isBoardTraffic = (req) => /^\/api\/rooms\/[^/]+\/board(\/stream)?$/.test(req.originalUrl.split('?')[0]);
+app.use(morgan('dev', { skip: (req) => isBoardTraffic(req) && req.method !== 'GET' }));
 
 // Trả header RateLimit chuẩn (draft-7) để client/scanner thấy API có giới hạn tần suất.
-app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: 'draft-7', legacyHeaders: false, skip: isBoardTraffic }));
+// Bảng trắng: nét vẽ gửi theo lô ~8 lần/giây khi đang viết; cả lớp có thể chung 1 IP (wifi trường) nên giới hạn rộng hơn.
+app.use('/api/rooms', rateLimit({ windowMs: 60 * 1000, max: 3000, standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => !isBoardTraffic(req) }));
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 // Chế độ lưu trữ cục bộ (dev/demo): phục vụ ảnh minh hoạ qua route riêng, yêu
@@ -82,6 +86,10 @@ app.use('/api/media', require('./routes/media'));
 app.use('/api/library', require('./routes/library'));
 app.use('/api/settings', require('./routes/settings'));
 app.use('/api/homepage', require('./routes/homepage'));
+app.use('/api/seo', require('./routes/seo'));
+app.use('/api/posts', require('./routes/posts'));
+app.use('/api/rooms', require('./routes/onlineRooms'));
+app.use('/api/site-pages', require('./routes/sitePages'));
 app.use('/api/consultations', require('./routes/consultations'));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, db: db.mode, storage: storage.mode }));
@@ -111,11 +119,14 @@ async function start() {
     await seedIfEmpty();
     await runMigrations();
     await applyDefaultCovers();
+    await seedStarterPosts().catch((e) => console.error('[migrate] nạp bài viết mở đầu lỗi:', e.message));
   } catch (e) {
     console.error('Khởi động thất bại (không thể chuẩn bị dữ liệu):', e);
     process.exit(1);
   }
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
+  // Mail báo điểm + nhắc học cuối tuần.
+  require('./services/notifier').start();
 }
 
 start();

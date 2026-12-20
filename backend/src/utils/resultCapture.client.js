@@ -14,6 +14,15 @@
   var NOT_SCORE = /đã làm|đã trả lời|còn lại|câu (số )?\d+ ?\/|câu hỏi \d+|第 ?\d+ ?题|trang \d|题号|系统初评|chấm sơ bộ/i;
   var FRACTION = /(\d+(?:[.,]\d+)?)\s*(?:điểm|分|câu)?\s*[\/／]\s*(\d+(?:[.,]\d+)?)/i;
   var POINTS = /(\d+(?:[.,]\d+)?)\s*(?:điểm|分(?!钟)|points?)/i;
+  // Ô kết quả hiện ra sau khi làm xong 1 phần (không cần bấm "Nộp bài"): class kiểu res / result / score.
+  var RESULT_CLASS = /(^|\s)(res|result|results|score|final|ketqua|ket-qua|summary)(\s|$)/i;
+  // Kết quả trung gian còn bước sau (VD "Xem kết quả tổng"): chờ kết quả cuối, không lưu bước này.
+  var NEXT_STEP = /kết quả tổng|kết quả cuối|bước tiếp|bước \d|tiếp tục|làm tiếp|phần tiếp|câu tiếp|下一步|继续|next step|continue/i;
+  // Điểm tổng nằm cạnh điểm phần (VD "Nghe gõ & Dịch: 0/15 · Tổng: 5/25"): ưu tiên điểm tổng.
+  var TOTAL = /(?:tổng(?:\s*(?:điểm|cộng))?|总分|合计|total)\s*[:：]?\s*(\d+(?:[.,]\d+)?)\s*[\/／]\s*(\d+(?:[.,]\d+)?)/i;
+  var seenResults = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var ids = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var nextId = 1;
   var PERCENT = /(\d+(?:[.,]\d+)?)\s*%/;
 
   var num = function (s) { return parseFloat(String(s).replace(',', '.')); };
@@ -124,8 +133,65 @@
     return html.length > MAX_SNAPSHOT ? '' : html;
   }
 
+  function resultBoxes() {
+    var out = [];
+    var list = document.body.querySelectorAll('[class*="res"],[class*="score"],[class*="final"],[class*="ket"],[class*="summary"]');
+    for (var i = 0; i < list.length; i += 1) {
+      var el = list[i];
+      if (!RESULT_CLASS.test(el.getAttribute('class') || '')) continue;
+      var t = el.textContent || '';
+      if (t.length > 3000 || !/\d\s*[\/／]\s*\d|\d\s*%/.test(t)) continue;
+      out.push(el);
+    }
+    return out;
+  }
+  /** Có ô kết quả mới hiện ra kể từ lần xét trước. */
+  function freshResult() {
+    if (!seenResults) return false;
+    return resultBoxes().some(function (el) { return !seenResults.has(el) && visible(el); });
+  }
+  function markSeen() {
+    if (seenResults) resultBoxes().forEach(function (el) { if (visible(el)) seenResults.add(el); });
+  }
+  /** Khung chứa điểm: ô kết quả gần nhất, hoặc khối cha nhỏ gần nhất. */
+  function boxOf(el) {
+    var p = el;
+    for (var d = 0; p && p !== document.body && d < 5; d += 1, p = p.parentElement) {
+      if (RESULT_CLASS.test(p.getAttribute('class') || '')) return p;
+    }
+    p = el;
+    for (d = 0; p.parentElement && p.parentElement !== document.body && d < 3; d += 1) {
+      if ((p.parentElement.textContent || '').length > 3000) break;
+      p = p.parentElement;
+    }
+    return p;
+  }
+  var clean = function (t) {
+    var out = String(t || '').replace(/[\u{1F000}-\u{1FFFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
+    // Chữ IN HOA (VD "LUYỆN TẬP") -> "Luyện tập" cho dễ đọc trong lịch sử.
+    if (/\p{Lu}/u.test(out) && out === out.toUpperCase()) out = out.charAt(0) + out.slice(1).toLowerCase();
+    return out;
+  };
+  /** Tên phần đang làm (tab đang chọn, VD "Luyện tập · 1 · Nghe – chọn"), để lịch sử phân biệt các phần. */
+  function partName(el) {
+    var names = [];
+    var tabs = document.querySelectorAll('[class*="tab"] .on,[class*="tab"] .active,[class*="tab"] [aria-selected="true"],[role="tab"][aria-selected="true"]');
+    for (var i = 0; i < tabs.length; i += 1) {
+      var t = clean(textOf(tabs[i])).slice(0, 50);
+      if (t && names.indexOf(t) < 0 && visible(tabs[i])) names.push(t);
+    }
+    if (!names.length && el) {
+      var card = el.closest('section,article,.card,[class*="card"]');
+      var h = card && card.querySelector('h2,h3');
+      var ht = h ? clean(textOf(h)) : '';
+      if (ht && !HEADING.test(ht)) names.push(ht.slice(0, 60));
+    }
+    return names.join(' · ').slice(0, 120);
+  }
+
   function send(type, best) {
-    var data = { hsk360: type, score: best ? best.score : null, max: best ? best.max : null, snapshot: '' };
+    var data = { hsk360: type, score: best ? best.score : null, max: best ? best.max : null, snapshot: '', part: '' };
+    try { data.part = partName(best && best.el); } catch (e) { /* bỏ qua */ }
     try { data.snapshot = snapshot(best && best.el); } catch (e) { /* vẫn lưu điểm dù không chụp được trang */ }
     window.parent.postMessage(data, '*');
   }
@@ -135,9 +201,13 @@
   var firstHeadings = {};
 
   function report(best) {
-    // Kèm tiêu đề trang: file có nhiều bài bên trong, 2 bài trùng điểm vẫn là 2 kết quả.
+    // Mỗi ô kết quả chỉ lưu 1 lần; làm lại tạo ô mới nên được lưu tiếp. Kèm tiêu đề trang + tên phần:
+    // file có nhiều bài bên trong, 2 phần trùng điểm vẫn là 2 kết quả.
     var h1 = [].filter.call(document.querySelectorAll('h1'), visible)[0];
-    var key = best.score + '/' + best.max + '|' + (h1 ? textOf(h1) : '');
+    var box = best.el ? boxOf(best.el) : null;
+    var boxId = '';
+    if (box && ids) { if (!ids.has(box)) ids.set(box, nextId++); boxId = ids.get(box); }
+    var key = best.score + '/' + best.max + '|' + (h1 ? textOf(h1) : '') + '|' + partName(best.el) + '|' + boxId;
     if (key === lastSent) return;
     lastSent = key;
     armedUntil = 0;
@@ -148,13 +218,25 @@
     var armed = Date.now() < armedUntil;
     var seen = headings();
     var fresh = Object.keys(seen).some(function (h) { return !firstHeadings[h]; });
-    // Dò điểm khá tốn nên chỉ làm khi vừa bấm nộp bài hoặc có tiêu đề kết quả mới hiện ra.
-    if (!armed && !fresh) return;
+    var freshRes = freshResult();
+    // Dò điểm khá tốn nên chỉ làm khi vừa bấm nộp bài, có tiêu đề kết quả hoặc ô kết quả mới hiện ra.
+    if (!armed && !fresh && !freshRes) return;
     var best = findScore();
-    if (!best || best.rank < (armed ? 5 : 8)) return;
+    if (!best || best.rank < (armed || freshRes ? 5 : 8)) return;
     for (var p = best.el, d = 0; p && p !== document.body && d < 4; d += 1, p = p.parentElement) {
       if ((p.textContent || '').length < 3000 && PENDING.test(p.textContent)) return;
     }
+    var box = boxOf(best.el);
+    // Còn bước sau (nút "Xem kết quả tổng"...): đợi kết quả cuối.
+    var btns = box.querySelectorAll('button,a,[role=button],input[type=button]');
+    for (var i = 0; i < btns.length; i += 1) {
+      if (NEXT_STEP.test(textOf(btns[i]) || btns[i].value || '')) { markSeen(); return; }
+    }
+    var tot = (textOf(box) || '').match(TOTAL);
+    if (tot && num(tot[2]) > 0 && num(tot[1]) <= num(tot[2]) && (!best.max || num(tot[2]) >= best.max)) {
+      best = { el: best.el, score: num(tot[1]), max: num(tot[2]), rank: best.rank };
+    }
+    markSeen();
     report(best);
   }
 
@@ -181,6 +263,7 @@
 
   function start() {
     firstHeadings = headings();
+    markSeen();
     new MutationObserver(schedule).observe(document.body, {
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden']
     });

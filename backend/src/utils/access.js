@@ -31,14 +31,26 @@ const FREE_LESSON_COUNT = 2;
 const OPEN_ACCESS = process.env.OPEN_ACCESS !== '0';
 
 /**
- * Khi OPEN_ACCESS: khoá HSK (HSK 1–6, HSK1 2.0, sách bài tập HSK - KHÔNG gồm HSKK) chỉ miễn phí
- * HSK_FREE_LESSONS bài đầu, bài sau phải mua/được cấp quyền; các khoá khác vẫn miễn phí toàn bộ.
+ * Khi OPEN_ACCESS: khách và học sinh học thử miễn phí vài bài đầu của MỌI khoá:
+ *  - khoá HSK (HSK 1–6, HSK1 2.0, HSK 4 2.0, sách bài tập HSK - KHÔNG gồm HSKK): HSK_FREE_LESSONS bài đầu;
+ *  - các khoá khác (YCT, HSKK, giao tiếp, đề thi...): OTHER_FREE_LESSONS bài đầu.
+ * Từ bài tiếp theo phải đăng ký tài khoản, được giáo viên/admin duyệt và mở đúng khoá đã mua.
  * Admin đặt riêng từng khoá bằng level.freeLessons: số bài học thử, hoặc -1 = miễn phí toàn bộ.
  */
-const HSK_FREE_LESSONS = 5;
+const HSK_FREE_LESSONS = 6;
+const OTHER_FREE_LESSONS = 5;
 const isHskCourse = (level) => !!level && (level.type === 'HSK' || /(^|\s)HSK\s*\d/i.test(level.name || ''));
 
 const isStaff = (user) => !!user && (user.role === 'admin' || user.role === 'teacher');
+/**
+ * Quản trị CHÍNH: email ADMIN_EMAIL (mặc định cuc@tiengtrungonline.com) - luôn là quản trị.
+ * Quản trị PHỤ: chỉ quản trị chính cấp / bỏ được (user.extraAdmin = true, nút ở trang Tài khoản).
+ * Tài khoản khác dù trong DB ghi role 'admin' cũng chỉ được quyền giáo viên (xem effectiveRole).
+ */
+const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || 'cuc@tiengtrungonline.com').trim().toLowerCase();
+const isAdminEmail = (email) => String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
+const isMainAdmin = (user) => !!user && user.role === 'admin' && isAdminEmail(user.email);
+const effectiveRole = (user) => (user && user.role === 'admin' && !isAdminEmail(user.email) && user.extraAdmin !== true ? 'teacher' : user && user.role);
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
 /**
  * SĐT dạng chuẩn để so khớp/đăng nhập: bỏ khoảng trắng, dấu chấm, gạch, ngoặc;
@@ -67,7 +79,7 @@ function freeLimit(level) {
   const n = level.freeLessons;
   if (n === -1) return null;
   if (Number.isInteger(n) && n >= 0) return n;
-  if (OPEN_ACCESS) return isHskCourse(level) ? HSK_FREE_LESSONS : null;
+  if (OPEN_ACCESS) return isHskCourse(level) ? HSK_FREE_LESSONS : OTHER_FREE_LESSONS;
   return isForSale(level) ? FREE_LESSON_COUNT : 0;
 }
 
@@ -110,23 +122,42 @@ async function activeEnrollments(userId) {
 }
 
 async function hasAnyAccess(user) {
+  // Tài khoản đăng nhập bằng Google được vào web ngay (chỉ học bài/khoá miễn phí); nội dung từng khoá
+  // vẫn kiểm tra riêng bằng canAccessLevel/canAccessLesson nên chưa được cấp quyền thì vẫn bị khoá.
+  if (user && user.googleId && user.role === 'student') return true;
   return OPEN_ACCESS || isStaff(user) || (await activeEnrollments(user.id)).length > 0;
 }
 
 /**
- * Các cấp độ học viên được học nhờ đã mua/được cấp quyền: khoá đã mua + sách bài tập
- * của khoá đó (sách bài tập là cấp độ riêng nhưng nằm trong khoá chính, mua khoá là có luôn).
+ * Các cấp độ học viên được học nhờ đã mua/được cấp quyền. Một khoá gồm giáo trình (khoá chính)
+ * + sách bài tập (cấp độ riêng, mã <MÃ>-SBT hoặc workbookOf) + bài kiểm tra: được cấp quyền vào
+ * BẤT KỲ phần nào (khoá chính hay sách bài tập) là mở trọn cả khoá.
  */
 async function enrolledLevelIds(user) {
   if (!user) return new Set();
-  const ids = new Set((await activeEnrollments(user.id)).map((e) => e.levelId));
-  if (!ids.size) return ids;
+  const enrolled = new Set((await activeEnrollments(user.id)).map((e) => e.levelId));
+  if (!enrolled.size) return enrolled;
   const levels = await db.all('levels');
+  const byId = new Map(levels.map((l) => [l.id, l]));
+  // Quy mọi quyền về khoá chính.
+  const mains = new Set();
+  enrolled.forEach((id) => {
+    const level = byId.get(id);
+    const parent = level ? workbookParentId(level, levels) : null;
+    mains.add(parent || id);
+  });
+  const ids = new Set([...enrolled, ...mains]);
   levels.forEach((l) => {
     const parent = workbookParentId(l, levels);
-    if (parent && ids.has(parent)) ids.add(l.id);
+    if (parent && mains.has(parent)) ids.add(l.id);
   });
   return ids;
+}
+
+/** Học viên đã mua/được cấp quyền khoá này (không tính khoá miễn phí, không tính học thử). */
+async function isEnrolledIn(user, levelId) {
+  if (!user) return false;
+  return (await enrolledLevelIds(user)).has(levelId);
 }
 
 /** null = không giới hạn (staff); ngược lại là Set các levelId được phép xem (khách: rỗng). */
@@ -169,7 +200,22 @@ async function itemLevelId(item) {
   return undefined;
 }
 
+/**
+ * Vào phòng học online: staff luôn được; học viên đã đăng nhập được vào phòng đang hiện,
+ * nếu phòng giới hạn khoá học thì phải có quyền ở 1 trong các khoá đó.
+ */
+async function canEnterRoom(user, room) {
+  if (!user || !room) return false;
+  if (isStaff(user)) return true;
+  if (room.active === false) return false;
+  const limit = room.levelIds || [];
+  if (!limit.length) return true;
+  const mine = await enrolledLevelIds(user);
+  return limit.some((id) => mine.has(id));
+}
+
 async function canAccessItem(user, item) {
+  if (item.roomId) return canEnterRoom(user, await db.find('onlineRooms', item.roomId));
   if (item.lessonId) return canAccessLesson(user, item.lessonId);
   if (item.levelId) return canAccessLevel(user, item.levelId);
   return true;
@@ -257,10 +303,11 @@ async function courseProgressPercent(userId, levelId) {
 }
 
 module.exports = {
-  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
+  ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole,
+  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OTHER_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
-  activeEnrollments, hasAnyAccess, allowedLevelIds, allowedLessonIds,
-  canAccessLevel, canAccessLesson, canAccessItem, itemLevelId,
+  activeEnrollments, hasAnyAccess, enrolledLevelIds, isEnrolledIn, allowedLevelIds, allowedLessonIds,
+  canAccessLevel, canAccessLesson, canAccessItem, canEnterRoom, itemLevelId,
   markLearning, markLessonLearning, deny, requireLessonAccess, requireLevelAccess, courseProgressPercent, moduleScore,
   filterAsync
 };

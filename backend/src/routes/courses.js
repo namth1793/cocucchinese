@@ -17,6 +17,10 @@ async function publicCourse(level) {
     coverUrl: level.coverUrl || null,
     price: level.price ?? null,
     description: level.description || '',
+    // SEO: tiêu đề / mô tả hiện trên Google (admin nhập ở trang khoá học; trống thì tự tạo).
+    seoTitle: String(level.seoTitle || '').trim().slice(0, 80),
+    seoDescription: String(level.seoDescription || '').trim().slice(0, 200),
+    updatedAt: level.updatedAt || level.createdAt || null,
     duration: level.duration || '',
     audience: level.audience || '',
     outcomes: Array.isArray(level.outcomes) ? level.outcomes : [],
@@ -58,9 +62,15 @@ router.get('/catalog', asyncHandler(async (req, res) => {
 // Học viên: các khoá của tôi + trạng thái + tiến độ. Phải khai báo trước '/:id'.
 router.get('/mine/list', requireAuth, asyncHandler(async (req, res) => {
   const enrollments = await db.findWhere('enrollments', (e) => e.userId === req.user.id && access.ACTIVE_STATUSES.includes(e.status));
+  // Quyền vào sách bài tập (VD HSK3-SBT) hiện thành khoá chính (HSK3) - mỗi khoá chỉ 1 lần.
+  const allLevels = await db.all('levels');
+  const seen = new Set();
   const items = (await Promise.all(enrollments.map(async (e) => {
-    const level = await db.find('levels', e.levelId);
-    if (!level) return null;
+    let level = await db.find('levels', e.levelId);
+    const parent = level ? workbookParentId(level, allLevels) : null;
+    if (parent) level = allLevels.find((l) => l.id === parent) || level;
+    if (!level || seen.has(level.id)) return null;
+    seen.add(level.id);
     return {
       enrollmentId: e.id, status: e.status, grantedAt: e.grantedAt,
       startedAt: e.startedAt || null, completedAt: e.completedAt || null,
@@ -80,7 +90,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
     const limit = access.freeLimit(lv);
     return (await db.findWhere('lessons', (l) => l.levelId === lv.id))
       .sort(access.lessonSort)
-      .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', free: limit === null || i < limit }));
+      .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', htmlOnly: l.htmlOnly === true, free: limit === null || i < limit }));
   };
   const lessons = await roadmapOf(level);
   const allLevels = await db.all('levels');

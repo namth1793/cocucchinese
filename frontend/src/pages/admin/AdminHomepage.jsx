@@ -5,14 +5,25 @@ import api from '../../api/client';
 import { assetUrl } from '../../utils/assetUrl';
 import { refreshPublicSite, setHomepageContent } from '../../utils/publicSite';
 import CoverEditor from '../../components/CoverEditor';
+import { SeoFields } from '../../components/GooglePreview';
 
-function Field({ label, hint, value, onChange, textarea = false, placeholder }) {
+function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
+  let input;
+  if (options) {
+    input = (
+      <select value={value || ''} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+    );
+  } else if (textarea) {
+    input = <textarea rows={3} value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
+  } else {
+    input = <input type={type || 'text'} value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
+  }
   return (
     <div className="form-field">
       <label>{label}</label>
-      {textarea
-        ? <textarea rows={3} value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
-        : <input value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />}
+      {input}
       {hint && <small className="hpa-hint">{hint}</small>}
     </div>
   );
@@ -58,7 +69,8 @@ function ImageField({ label, value, onChange }) {
 
 /** Danh sách mục (tin tức, video...) - thêm, xoá, đổi thứ tự. `fields` mô tả các ô của 1 mục. */
 function ListEditor({ items, onChange, fields, blank, itemTitle, addLabel, max }) {
-  const update = (i, key, v) => onChange(items.map((it, j) => (j === i ? { ...it, [key]: v } : it)));
+  // f.fill(v): ô chọn kéo theo các ô khác (VD chọn khoá học -> tự điền tên khoá).
+  const update = (i, key, v, fill) => onChange(items.map((it, j) => (j === i ? { ...it, [key]: v, ...(fill ? fill(v, it) : {}) } : it)));
   const move = (i, d) => {
     const next = [...items];
     [next[i], next[i + d]] = [next[i + d], next[i]];
@@ -79,7 +91,7 @@ function ListEditor({ items, onChange, fields, blank, itemTitle, addLabel, max }
           <div className="hpa-grid">
             {fields.map((f) => (f.image
               ? <ImageField key={f.key} label={f.label} value={it[f.key]} onChange={(v) => update(i, f.key, v)} />
-              : <Field key={f.key} label={f.label} textarea={f.textarea} placeholder={f.placeholder} value={it[f.key]} onChange={(v) => update(i, f.key, v)} />))}
+              : <Field key={f.key} label={f.label} textarea={f.textarea} placeholder={f.placeholder} type={f.type} options={f.options} hint={f.hint} value={it[f.key]} onChange={(v) => update(i, f.key, v, f.fill)} />))}
           </div>
         </div>
       ))}
@@ -137,8 +149,10 @@ function CoverManager() {
 }
 
 function Section({ title, desc, children, open = false }) {
+  // Chỉ quyết định mở sẵn lúc vào trang; sau đó người dùng tự đóng/mở (không tự đóng khi thêm mục).
+  const [initiallyOpen] = useState(open);
   return (
-    <details className="hpa-section" open={open}>
+    <details className="hpa-section" open={initiallyOpen}>
       <summary>{title}{desc && <small>{desc}</small>}</summary>
       <div className="hpa-section-body">{children}</div>
     </details>
@@ -153,8 +167,11 @@ export default function AdminHomepage() {
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
 
+  const [levels, setLevels] = useState([]);
+
   useEffect(() => {
     api.get('/homepage').then((r) => { setData(r.data); setSaved(JSON.stringify(r.data)); });
+    api.get('/levels').then((r) => setLevels(r.data)).catch(() => {});
   }, []);
 
   if (!data) return <p className="empty-state">Đang tải...</p>;
@@ -180,15 +197,25 @@ export default function AdminHomepage() {
   };
 
   const { contact, topbar, hero, activity, why, courses, consult, footer } = data;
+  const courseOptions = [{ value: '', label: '-- Chọn khoá học --' }, ...levels
+    .filter((l) => !/-SBT$/i.test(l.code || ''))
+    .map((l) => ({ value: l.id, label: l.name }))];
+  const today = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="hpa">
-      <h2 style={{ marginTop: 0 }}>Nội dung trang chủ</h2>
-      <p className="page-sub">
-        Sửa chữ, ảnh và thông tin hiển thị trên trang chủ công khai. Mục <b>Tin tức, Video, Giảng viên, Cảm nhận học viên</b> chỉ hiện
-        khi có ít nhất 1 mục. Link có thể là trang nội bộ (<code>/courses</code>), mục trên trang chủ (<code>#dang-ky</code>) hoặc
-        địa chỉ web đầy đủ (<code>https://...</code>).
-      </p>
+      <h2 style={{ marginTop: 0 }}>Trang web & liên hệ</h2>
+      <div className="card hpa-quickstart">
+        <b>Bắt đầu nhanh - làm theo thứ tự:</b>
+        <ol>
+          <li><b>Thông tin liên hệ:</b> nhập Hotline và link Zalo → nút <b>Gọi / Zalo</b> nổi ở góc màn hình sẽ tự hiện. Ô nào để trống thì trang web tự ẩn.</li>
+          <li><b>Lịch khai giảng:</b> bấm "Thêm lớp", chọn khoá, chọn ngày → hiện ở trang chủ và trang khoá học. Lớp đã qua ngày tự ẩn.</li>
+          <li><b>Cảm nhận học viên:</b> thêm cảm nhận thật kèm ảnh → hiện ở trang chủ và trang khoá học đúng khoá đó.</li>
+          <li><b>Tài liệu miễn phí:</b> vào mục <Link to="/admin/library">Kho tài liệu</Link>, tải file lên và tích "Hiện công khai" → hiện ở trang <a href="/tai-lieu" target="_blank" rel="noopener noreferrer">/tai-lieu</a>.</li>
+          <li>Sửa xong bấm nút đỏ <b>"Lưu thay đổi"</b> ở cuối trang.</li>
+        </ol>
+        <small className="hpa-hint">Bấm vào tiêu đề từng mục bên dưới để mở ra sửa. Link có thể là trang trong web (<code>/courses</code>) hoặc địa chỉ đầy đủ (<code>https://...</code>).</small>
+      </div>
       <a href="/" target="_blank" rel="noopener noreferrer" className="hpa-preview-link"><ExternalLink size={14} /> Xem trang chủ</a>
 
       <Section title="Thông tin liên hệ & mạng xã hội" desc="Hiện ở thanh trên cùng, nút gọi, form đăng ký và chân trang" open>
@@ -223,6 +250,31 @@ export default function AdminHomepage() {
           items={data.quickLinks} onChange={setList('quickLinks')} max={3}
           fields={[{ key: 'label', label: 'Chữ trên ô' }, { key: 'url', label: 'Link' }]}
           blank={{ label: '', url: '' }} itemTitle={(x) => x.label} addLabel="Thêm ô"
+        />
+      </Section>
+
+      <Section
+        title={`Lịch khai giảng (${data.schedule.filter((x) => !x.startDate || x.startDate >= today).length} lớp sắp mở)`}
+        desc="Hiện ở trang chủ và trang khoá học. Lớp đã qua ngày khai giảng tự ẩn, không cần xoá"
+        open={!data.schedule.length}
+      >
+        <ListEditor
+          items={data.schedule} onChange={setList('schedule')} max={30}
+          fields={[
+            {
+              key: 'courseId', label: 'Khoá học', options: courseOptions,
+              fill: (v, it) => ({ course: (levels.find((l) => l.id === v) || {}).name || it.course })
+            },
+            { key: 'course', label: 'Tên lớp hiển thị', placeholder: 'VD: HSK 3 - lớp tối', hint: 'Tự điền theo khoá đã chọn, sửa lại được.' },
+            { key: 'startDate', label: 'Ngày khai giảng', type: 'date' },
+            { key: 'time', label: 'Lịch học', placeholder: 'VD: Tối thứ 2-4-6, 19h30 - 21h' },
+            { key: 'mode', label: 'Hình thức', options: [{ value: '', label: '-- Chọn --' }, { value: 'Online', label: 'Online' }, { value: 'Offline', label: 'Offline (tại trung tâm)' }, { value: 'Online + Offline', label: 'Online + Offline' }] },
+            { key: 'seats', label: 'Số chỗ (không bắt buộc)', placeholder: 'VD: Còn 5 chỗ' },
+            { key: 'note', label: 'Ghi chú (không bắt buộc)', placeholder: 'VD: Giảm 10% khi đăng ký trước 1 tuần' }
+          ]}
+          blank={{ courseId: '', course: '', startDate: '', time: '', mode: '', seats: '', note: '' }}
+          itemTitle={(x) => [x.course, x.startDate && new Date(x.startDate).toLocaleDateString('vi-VN'), x.startDate && x.startDate < today ? '(đã qua - đang ẩn)' : ''].filter(Boolean).join(' · ')}
+          addLabel="Thêm lớp"
         />
       </Section>
 
@@ -290,7 +342,7 @@ export default function AdminHomepage() {
         />
       </Section>
 
-      <Section title={`Cảm nhận học viên (${data.testimonials.length})`} desc="Chỉ nhập cảm nhận thật của học viên">
+      <Section title={`Cảm nhận học viên (${data.testimonials.length})`} desc="Chỉ nhập cảm nhận thật. Ghi đúng tên khoá (VD: HSK 3) ở ô 'Khoá đã học' để cảm nhận hiện cả ở trang khoá học đó">
         <ListEditor
           items={data.testimonials} onChange={setList('testimonials')} max={24}
           fields={[
@@ -311,6 +363,30 @@ export default function AdminHomepage() {
         </div>
         <Field label="Mô tả" textarea value={consult.desc} onChange={set('consult', 'desc')} />
         <ImageField label="Ảnh nền khung đỏ (để trống dùng ảnh mái ngói mặc định)" value={consult.imageUrl} onChange={set('consult', 'imageUrl')} />
+      </Section>
+
+      <Section title="🔍 Hiển thị trên Google (SEO trang chủ)" desc="Tiêu đề và mô tả khi trang chủ hiện trong kết quả tìm kiếm Google">
+        <SeoFields
+          title={data.seo.title} description={data.seo.description}
+          onTitle={set('seo', 'title')} onDescription={set('seo', 'description')}
+          autoTitle="HSK 360 - Học tiếng Trung HSK, YCT online từ cơ bản đến nâng cao"
+          autoDescription={hero.promo || 'Học tiếng Trung online theo giáo trình chuẩn HSK, YCT...'}
+          url="hsk360.com.vn"
+        />
+        <small className="hpa-hint">Trang khoá học: sửa ở Quản trị → bấm vào khoá → "Sửa thông tin" → mục "Hiển thị trên Google". Bài viết: có sẵn trong trang soạn bài.</small>
+      </Section>
+
+      <Section title="📊 Google Analytics & Search Console" desc="Đo số người xem web và báo cho Google biết anh là chủ web (để gửi sitemap)">
+        <ol className="hpa-steps">
+          <li><b>Google Analytics</b>: vào <a href="https://analytics.google.com" target="_blank" rel="noopener noreferrer">analytics.google.com</a> → tạo tài khoản → "Luồng dữ liệu" → <b>Web</b> → nhập hsk360.com.vn → sao chép <b>Mã đo lường</b> (dạng <code>G-XXXXXXXXXX</code>) dán vào ô dưới.</li>
+          <li><b>Search Console</b>: vào <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">search.google.com/search-console</a> → "Thêm sản phẩm" → chọn <b>Tiền tố URL</b>, nhập https://hsk360.com.vn → chọn cách xác minh <b>Thẻ HTML</b> → sao chép cả thẻ, dán vào ô dưới → bấm <b>Lưu</b> ở đây → quay lại Google bấm <b>Xác minh</b>.</li>
+          <li>Xác minh xong: trong Search Console chọn <b>Sơ đồ trang web</b> → nhập <code>sitemap.xml</code> → <b>Gửi</b>.</li>
+        </ol>
+        <div className="hpa-grid">
+          <Field label="Mã Google Analytics (G-...)" value={(data.tracking || {}).gaId} onChange={set('tracking', 'gaId')} placeholder="G-XXXXXXXXXX" />
+          <Field label="Thẻ xác minh Google Search Console" value={(data.tracking || {}).googleVerification} onChange={set('tracking', 'googleVerification')} placeholder='<meta name="google-site-verification" content="..." />' />
+        </div>
+        <small className="hpa-hint">Dán nguyên thẻ Google đưa cũng được, web tự lấy phần mã. Để trống = không đo / không xác minh.</small>
       </Section>
 
       <Section title="Chân trang">

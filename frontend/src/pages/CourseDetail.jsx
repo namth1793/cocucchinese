@@ -7,6 +7,8 @@ import { formatVnd } from '../constants/enrollment';
 import CourseCover from '../components/CourseCover';
 import TestCodeForm from '../components/TestCodeForm';
 import { forgetTestUnlock, getTestUnlock } from '../utils/testUnlock';
+import { usePublicSite } from '../utils/publicSite';
+import { ScheduleBlock, TestimonialCards, reviewsForCourse, upcomingClasses } from '../components/SiteBlocks';
 
 function OrderForm({ course }) {
   const { user } = useAuth();
@@ -122,6 +124,9 @@ function tabsFor(course) {
   return COURSE_TABS.filter((t) => !t.testKind || t.testKind === 'test' || kinds.has(t.testKind));
 }
 
+/** Bài tạo từ ô "Up file HTML" của cấp độ (htmlOnly): mở thẳng file HTML. */
+const lessonHref = (l) => (l.htmlOnly ? `/lessons/${l.id}/html` : `/lessons/${l.id}`);
+
 /** Danh sách bài (giáo trình hoặc sách bài tập): bài mở được thì bấm vào học ngay. */
 function Roadmap({ lessons, fullAccess }) {
   return (
@@ -143,7 +148,7 @@ function Roadmap({ lessons, fullAccess }) {
         );
         return (
           <li key={l.id} className={open ? 'is-open' : ''}>
-            {open ? <Link to={`/lessons/${l.id}`} className="pub-roadmap-link">{body}</Link> : body}
+            {open ? <Link to={lessonHref(l)} className="pub-roadmap-link">{body}</Link> : body}
           </li>
         );
       })}
@@ -184,7 +189,8 @@ export default function CourseDetail() {
   const firstFree = course.roadmap.find((l) => l.free);
   // Đã có quyền cả khoá (học viên đã mua / staff / khoá mở toàn bộ) thì mọi bài đều mở, không cần nhãn học thử.
   const fullAccess = isStaff || owned || course.openAccess;
-  const testsOpen = isStaff || unlocked;
+  // Đã mua khoá thì làm bài kiểm tra luôn; chưa mua thì cần mã code.
+  const testsOpen = isStaff || owned || unlocked;
   const workbookLessons = (course.workbooks || []).reduce((n, wb) => n + wb.lessons.length, 0);
   const activeTab = tabs.find((t) => t.key === tab);
   const testsOf = (kind) => (course.tests || []).filter((t) => (t.kind || 'test') === kind);
@@ -214,7 +220,7 @@ export default function CourseDetail() {
                 <b>Miễn phí toàn bộ {course.lessonCount} bài học</b>
                 <span>Không cần đăng ký hay đăng nhập, vào học ngay.</span>
               </span>
-              <Link to={`/lessons/${firstFree.id}`} className="btn-primary">Học ngay</Link>
+              <Link to={lessonHref(firstFree)} className="btn-primary">Học ngay</Link>
             </div>
           )}
 
@@ -223,9 +229,9 @@ export default function CourseDetail() {
               <span className="trial-callout-icon"><Gift size={20} /></span>
               <span className="trial-callout-text">
                 <b>Học thử miễn phí {course.freeLessons} bài đầu tiên</b>
-                <span>Không cần đăng ký hay đăng nhập. Từ bài {course.freeLessons + 1} cần đăng ký khoá học.</span>
+                <span>Không cần đăng ký hay đăng nhập. Từ bài {course.freeLessons + 1} cần đăng ký tài khoản và được giáo viên duyệt.</span>
               </span>
-              <Link to={`/lessons/${firstFree.id}`} className="btn-primary">Học thử ngay</Link>
+              <Link to={lessonHref(firstFree)} className="btn-primary">Học thử ngay</Link>
             </div>
           )}
 
@@ -313,7 +319,7 @@ export default function CourseDetail() {
               </ol>
               {!tabTests.length && <p className="empty-state" style={{ textAlign: 'left' }}>Khoá này chưa có {activeTab.label.toLowerCase()}.</p>}
               {user && !isStaff && tabTests.length > 0 && <p className="pub-field-note"><Link to="/results">Xem lịch sử kết quả bài thi</Link></p>}
-              {testsOpen && !isStaff && (
+              {testsOpen && !isStaff && !owned && (
                 <p className="pub-field-note">
                   Đã mở bằng mã code trên trình duyệt này.{' '}
                   <button type="button" className="link-btn" onClick={() => { forgetTestUnlock(course.id); setUnlocked(false); }}>Nhập mã khác</button>
@@ -324,7 +330,7 @@ export default function CourseDetail() {
           {!fullAccess && !examOnly && (
             <p className="pub-field-note">
               {firstFree
-                ? 'Bài 1 và bài 2 mở miễn phí cho mọi người. Từ bài 3, nội dung chi tiết (từ vựng, bài tập, bài giảng...) chỉ hiển thị sau khi bạn đăng ký và được cấp quyền học.'
+                ? `${course.freeLessons} bài đầu mở miễn phí cho mọi người. Từ bài ${course.freeLessons + 1}, bạn cần đăng ký tài khoản và được giáo viên duyệt mở khoá học này.`
                 : 'Nội dung chi tiết từng bài (từ vựng, bài tập, bài giảng...) chỉ hiển thị sau khi bạn được cấp quyền học.'}
             </p>
           )}
@@ -340,7 +346,7 @@ export default function CourseDetail() {
           ) : course.openAccess ? (
             <div className="card pub-order-card">
               <div className="pub-order-price" style={{ fontSize: 18 }}>Khoá học miễn phí</div>
-              {!examOnly && firstFree && <Link to={`/lessons/${firstFree.id}`} className="btn-primary btn-block">Vào học ngay</Link>}
+              {!examOnly && firstFree && <Link to={lessonHref(firstFree)} className="btn-primary btn-block">Vào học ngay</Link>}
             </div>
           ) : owned ? (
             <div className="card pub-order-card">
@@ -352,6 +358,32 @@ export default function CourseDetail() {
           )}
         </aside>
       </div>
+      <CourseExtras course={course} />
+    </div>
+  );
+}
+
+/** Lịch khai giảng + cảm nhận học viên của đúng khoá này (admin nhập ở "Trang web & liên hệ"). */
+function CourseExtras({ course }) {
+  const { content } = usePublicSite();
+  if (!content) return null;
+  const classes = upcomingClasses(content.schedule, course.id);
+  const reviews = reviewsForCourse(content.testimonials, course).slice(0, 6);
+  if (!classes.length && !reviews.length) return null;
+  return (
+    <div className="pub-extras">
+      {classes.length > 0 && (
+        <section>
+          <h2 className="pub-section-title">Lịch khai giảng lớp {course.name}</h2>
+          <ScheduleBlock items={classes} contact={content.contact} />
+        </section>
+      )}
+      {reviews.length > 0 && (
+        <section>
+          <h2 className="pub-section-title">Học viên khoá {course.name} nói gì</h2>
+          <TestimonialCards items={reviews} />
+        </section>
+      )}
     </div>
   );
 }

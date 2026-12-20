@@ -21,7 +21,11 @@ const COLLECTIONS = [
   'progress', 'flashcardStatus', 'activityLogs', 'instructors',
   'enrollments', 'orders', 'migrations',
   'htmlPages', 'lessonDocuments', 'settings', 'consultations', 'libraryBooks', 'courseTests', 'testCodes', 'classroomFiles',
-  'testResults', 'testResultFiles', 'attendanceQueue', 'tuitionPages', 'tuitionPageFiles'
+  'testResults', 'testResultFiles', 'attendanceQueue', 'tuitionPages', 'tuitionPageFiles',
+  // Dữ liệu file bài học HTML tự lưu (thay localStorage), mỗi học viên x mỗi file 1 bản ghi.
+  'htmlPageStates', 'onlineRooms', 'roomAttendance', 'boardStates',
+  // Bài viết Kho kiến thức (chuẩn SEO).
+  'posts'
 ];
 
 function emptyDb() {

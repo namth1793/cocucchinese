@@ -16,25 +16,31 @@ export default function TestResults() {
 
   const groups = [];
   (items || []).forEach((r) => {
-    let g = groups.find((x) => x.testId === r.testId);
-    if (!g) { g = { testId: r.testId, title: r.title, courseName: r.courseName, items: [] }; groups.push(g); }
+    // Mỗi phần trong file (Luyện tập 1, Kiểm tra...) là 1 nhóm riêng.
+    const key = `${r.testId}|${r.part || ''}`;
+    let g = groups.find((x) => x.key === key);
+    if (!g) { g = { key, testId: r.testId, title: r.title, part: r.part, courseName: r.courseName, source: r.source, lessonId: r.lessonId, items: [] }; groups.push(g); }
     g.items.push(r);
   });
 
   return (
     <div>
-      <PageHeader icon={History} color="#DC2626" title="Kết quả bài thi" subtitle="Xem lại điểm và bài làm của những lần thi trước" />
+      <PageHeader icon={History} color="#DC2626" title="Kết quả bài làm" subtitle="Xem lại điểm và bài làm của bài học, bài kiểm tra, đề thi" />
       {error && <p className="empty-state">{error}</p>}
       {!items && !error && <p className="empty-state">Đang tải...</p>}
-      {items?.length === 0 && <p className="empty-state">Chưa có kết quả nào. Làm và nộp một bài thi, kết quả sẽ tự lưu tại đây.</p>}
+      {items?.length === 0 && <p className="empty-state">Chưa có kết quả nào. Làm xong một bài học, bài kiểm tra hay đề thi, kết quả sẽ tự lưu tại đây (hoặc bấm "Lưu kết quả").</p>}
       {groups.map((g) => {
         const scored = g.items.filter((r) => r.score !== null);
         const best = scored.reduce((b, r) => (!b || r.score / (r.max || 1) > b.score / (b.max || 1) ? r : b), null);
         return (
-          <section key={g.testId} className="result-group">
+          <section key={g.key} className="result-group">
             <h2>{g.title}</h2>
+            {g.part && <p className="result-group-part">{g.part}</p>}
             <p className="result-group-meta">
               {[g.courseName, `${g.items.length} lần làm`, best && `cao nhất ${scoreText(best)}`].filter(Boolean).join(' · ')}
+              {g.source === 'html' && g.lessonId && (
+                <> · <Link to={`/lessons/${g.lessonId}/html/${g.testId}`}>Làm lại</Link></>
+              )}
             </p>
             {g.items.map((r, i) => (
               <Link key={r.id} to={`/results/${r.id}`} className="lesson-row">
@@ -95,7 +101,7 @@ export function TestResultView() {
         <button type="button" className="html-viewer-back" onClick={() => navigate('/results')}>
           <ArrowLeft size={16} /> <span>Lịch sử</span>
         </button>
-        <div className="html-viewer-title">{item?.title || ''}</div>
+        <div className="html-viewer-title">{[item?.title, item?.part].filter(Boolean).join(' · ')}</div>
         {item && <b className="result-bar-score">{scoreText(item)}</b>}
       </div>
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}

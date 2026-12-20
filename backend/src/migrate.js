@@ -17,7 +17,68 @@ const access = require('./utils/access');
 const MIN_LESSONS_TO_SELL = 5;
 const SAMPLE_PRICES = { HSK1: 499000, HSK2: 599000, HSK3: 699000, HSK4: 899000, HSK5: 1099000, HSK6: 1299000 };
 
+/**
+ * free-lessons-v2: số bài học thử mới (HSK 6 bài, khoá khác 5 bài). Khoá HSK trước đây bị đặt cứng
+ * 5 bài bởi nút "Khoá" ở trang Khoá/Mở khoá -> trả về mặc định theo loại khoá (6 bài).
+ * Khoá được đặt "Miễn phí toàn bộ" (-1) hoặc số bài khác do admin tự nhập thì giữ nguyên.
+ */
+async function migrateFreeLessonsV2() {
+  const key = 'free-lessons-v2';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  let changed = 0;
+  for (const lv of await db.all('levels')) {
+    if (lv.freeLessons === 5 && access.isHskCourse(lv)) { await db.update('levels', lv.id, { freeLessons: null }); changed += 1; }
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, at: new Date().toISOString() });
+  if (changed) console.log(`[migrate] ${key}: ${changed} khoá HSK chuyển về học thử 6 bài đầu`);
+}
+
+/**
+ * Chạy MỖI lần khởi động: chỉ email ADMIN_EMAIL là quản trị.
+ *  - Tài khoản khác đang là "admin" -> chuyển thành giáo viên (đăng xuất để nhận quyền mới).
+ *  - Chưa có tài khoản với email quản trị -> tạo sẵn với MẬT KHẨU BAN ĐẦU do chủ site đặt. Mã nguồn chỉ
+ *    giữ bản mã hoá một chiều (bcrypt) của mật khẩu này, KHÔNG có mật khẩu thật. Đổi mật khẩu: trang
+ *    đăng nhập > "Quên mật khẩu?" > nhận mã về email quản trị.
+ *  - ADMIN_INITIAL_PASSWORD (tuỳ chọn, dùng khi chưa cấu hình gửi email): đặt mật khẩu admin 1 lần
+ *    cho mỗi giá trị mới của biến này.
+ */
+// bcrypt (cost 12) của mật khẩu quản trị ban đầu - không giải ngược được ra mật khẩu.
+const INITIAL_ADMIN_PASSWORD_HASH = '$2a$12$QFGE4S.fpnfiVPYjJB6iDe2xyDrJGazYm8qE5/AeKu61SyhDbBg3.';
+
+async function ensureSingleAdmin() {
+  const bcrypt = require('bcryptjs');
+  const crypto = require('crypto');
+  const users = await db.all('users');
+  for (const u of users) {
+    if (u.role === 'admin' && !access.isAdminEmail(u.email) && u.extraAdmin !== true) {
+      await db.update('users', u.id, { role: 'teacher', activeSessions: [] });
+      console.log(`[admin] ${u.email || u.phone}: chuyển từ quản trị thành giáo viên (chỉ ${access.ADMIN_EMAIL} là quản trị)`);
+    }
+  }
+  let admin = users.find((u) => access.isAdminEmail(u.email));
+  if (!admin) {
+    admin = await db.insert('users', {
+      name: 'Quản trị viên', email: access.ADMIN_EMAIL, phone: '', role: 'admin', status: 'active', activeSessions: [],
+      passwordHash: INITIAL_ADMIN_PASSWORD_HASH
+    });
+    console.log(`[admin] đã tạo tài khoản quản trị ${access.ADMIN_EMAIL} với mật khẩu ban đầu (nên đổi qua email sau lần đăng nhập đầu)`);
+  } else if (admin.role !== 'admin' || admin.status !== 'active') {
+    await db.update('users', admin.id, { role: 'admin', status: 'active' });
+  }
+  const initial = process.env.ADMIN_INITIAL_PASSWORD;
+  if (initial && initial.length >= 8) {
+    const mark = crypto.createHash('sha256').update(initial).digest('hex');
+    if (admin.initialPasswordMark !== mark) {
+      await db.update('users', admin.id, { passwordHash: bcrypt.hashSync(initial, 10), initialPasswordMark: mark, activeSessions: [] });
+      console.log('[admin] đã đặt mật khẩu quản trị từ ADMIN_INITIAL_PASSWORD - nên đổi lại qua email rồi xoá biến này');
+    }
+  }
+}
+
 async function runMigrations() {
+  await ensureSingleAdmin();
+  await migrateFreeLessonsV2();
   const key = 'course-access-v1';
   if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
 
@@ -77,4 +138,40 @@ async function applyDefaultCovers() {
   console.log(`[migrate] ${key}: nạp ${applied} ảnh bìa mặc định`);
 }
 
-module.exports = { runMigrations, applyDefaultCovers };
+/**
+ * Nạp 3 bài viết mở đầu cho Kho kiến thức (data/starterPosts.js) + ảnh đại diện + 2 chuyên mục.
+ * Chạy 1 lần; bài đã có (trùng đường dẫn) thì bỏ qua; quản trị xoá bài sau đó thì không nạp lại.
+ */
+async function seedStarterPosts() {
+  const key = 'starter-posts-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { posts, categories } = require('./data/starterPosts');
+  const postsRoute = require('./routes/posts');
+  const dir = path.join(__dirname, '..', 'seed-assets', 'posts');
+  const existing = await db.all('posts');
+  const now = new Date();
+  let added = 0;
+  const bannerOf = {}; // chuyên mục -> ảnh bài đầu tiên (làm ảnh ô chuyên mục)
+  for (let i = 0; i < posts.length; i += 1) {
+    const p = posts[i];
+    if (existing.some((x) => x.slug === p.slug)) continue;
+    let coverUrl = '';
+    const file = path.join(dir, p.cover);
+    if (fs.existsSync(file)) coverUrl = (await storage.saveCover(fs.readFileSync(file), p.cover, 'image/jpeg')).url;
+    if (coverUrl && !bannerOf[p.category]) bannerOf[p.category] = coverUrl;
+    const f = postsRoute.fields({ ...p, coverUrl, author: 'HSK 360', status: 'published' });
+    // Lệch vài phút để thứ tự "mới nhất" giữ đúng như danh sách.
+    const at = new Date(now.getTime() - i * 60000).toISOString();
+    await db.insert('posts', { ...f, slug: await postsRoute.uniqueSlug(p.slug), seoScore: null, publishedAt: at, createdBy: null, views: 0 });
+    added += 1;
+  }
+  const doc = await db.find('settings', 'postCategories');
+  const cats = Array.isArray(doc && doc.value) ? doc.value : [];
+  const merged = postsRoute.cleanCategories([...cats, ...categories.filter((c) => !cats.some((x) => x.name === c.name)).map((c) => ({ ...c, imageUrl: bannerOf[c.name] || '' }))]);
+  if (doc) await db.update('settings', 'postCategories', { value: merged });
+  else await db.insert('settings', { id: 'postCategories', value: merged });
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: thêm ${added} bài viết mở đầu`);
+}
+
+module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts };

@@ -7,6 +7,8 @@ import { COURSE_CATEGORIES } from '../constants/courseCategories';
 import CourseCover from '../components/CourseCover';
 import SocialIcon from '../components/SocialIcon';
 import { Cloud, CountUp, Lantern, Petals, Seal, useParallax } from '../components/ChineseDecor';
+import { ScheduleBlock, upcomingClasses } from '../components/SiteBlocks';
+import { PostCard } from './Posts';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
 
 const CATEGORY_LABEL = Object.fromEntries(COURSE_CATEGORIES.map((c) => [c.key, c.label]));
@@ -104,7 +106,7 @@ function fileSizeLabel(bytes) {
 }
 
 /** Thẻ sách ở mục Kho tài liệu: bìa + tên + giới thiệu (mở rộng được) + nút tải qua API (đếm lượt tải). */
-function LibraryCard({ book, index }) {
+export function LibraryCard({ book, index }) {
   const [open, setOpen] = useState(false);
   const long = (book.description || '').length > 220;
   const meta = [book.author, book.category].filter(Boolean).join(' · ');
@@ -230,7 +232,7 @@ function ConsultForm() {
 
 /** Trang chủ công khai cho khách - học viên đăng nhập sẽ vào thẳng Dashboard thay vì trang này. */
 export default function Home() {
-  const { content, catalog, library } = usePublicSite();
+  const { content, catalog, library, posts } = usePublicSite();
   const location = useLocation();
   const [video, setVideo] = useState('');
 
@@ -404,6 +406,26 @@ export default function Home() {
         <span className="cn-fret cn-fret-bottom" aria-hidden="true" />
       </section>
 
+      {/* ---------- Lịch khai giảng (admin nhập ở "Trang web & liên hệ"; lớp đã qua ngày tự ẩn) ---------- */}
+      {upcomingClasses(content.schedule).length > 0 && (
+        <section className="hp-schedule" id="lich-khai-giang">
+          <div className="site-wrap">
+            <div className="hp-head">
+              <Eyebrow hanzi="开课">Lịch khai giảng</Eyebrow>
+              <h2 className="hp-title" data-reveal="fade-up">Lớp sắp khai giảng</h2>
+              <p className="hp-head-desc" data-reveal="fade-up" style={{ '--d': '120ms' }}>
+                Chọn lớp phù hợp lịch của bạn và đăng ký sớm để giữ chỗ.
+              </p>
+            </div>
+            <ScheduleBlock
+              items={upcomingClasses(content.schedule)}
+              contact={content.contact}
+              onRegister={() => { if (!scrollToId('dang-ky')) window.location.hash = 'dang-ky'; }}
+            />
+          </div>
+        </section>
+      )}
+
       {/* ---------- Kho tài liệu (sách admin cho hiện công khai) ---------- */}
       {library?.length > 0 && (
         <section className="hp-library" id="kho-tai-lieu">
@@ -416,8 +438,27 @@ export default function Home() {
               </p>
             </div>
             <div className="hp-library-grid">
-              {library.map((b, i) => <LibraryCard key={b.id} book={b} index={i} />)}
+              {library.slice(0, 4).map((b, i) => <LibraryCard key={b.id} book={b} index={i} />)}
             </div>
+            <p style={{ textAlign: 'center', marginTop: 18 }}>
+              <Link to="/tai-lieu" className="hp-btn hp-btn-solid">Xem tất cả {library.length} tài liệu miễn phí <ArrowRight size={16} /></Link>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Bài viết mới (Kho kiến thức) ---------- */}
+      {posts?.length > 0 && (
+        <section className="hp-schedule" id="kien-thuc">
+          <div className="site-wrap">
+            <div className="hp-head">
+              <Eyebrow hanzi="知识">Kho kiến thức</Eyebrow>
+              <h2 className="hp-title" data-reveal="fade-up">Bài viết mới</h2>
+            </div>
+            <div className="post-grid">{posts.slice(0, 3).map((p) => <PostCard key={p.id} p={p} />)}</div>
+            <p style={{ textAlign: 'center', marginTop: 18 }}>
+              <Link to="/bai-viet" className="hp-btn hp-btn-solid">Xem tất cả bài viết <ArrowRight size={16} /></Link>
+            </p>
           </div>
         </section>
       )}
