@@ -102,6 +102,7 @@ export function LibraryCard({ book, index }) {
             )}
           </>
         )}
+        {book.introSlug && <Link className="hp-book-intro" to={`/bai-viet/${book.introSlug}`}>Đọc bài giới thiệu sách →</Link>}
         {needForm ? (
           <form className="hp-book-gate" onSubmit={submitContact}>
             <p><b>Tài liệu đặc biệt:</b> để lại tên và số Zalo để nhận miễn phí. Trung tâm có thể nhắn Zalo hỗ trợ bạn học.</p>

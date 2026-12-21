@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, CheckCircle2, CircleAlert, CircleX, ExternalLink, ImagePlus, Pencil, Plus, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import api from '../../api/client';
 import { assetUrl } from '../../utils/assetUrl';
 import RichEditor from '../../components/RichEditor';
@@ -27,6 +28,14 @@ export default function AdminPosts() {
     const { data } = await api.get(`/posts/admin/${id}`);
     setEditing({ ...EMPTY, ...data });
   };
+  // ?sua=<id>: mở thẳng bài cần sửa (VD: bài giới thiệu sách vừa tự viết ở Kho tài liệu).
+  const [params, setParams] = useSearchParams();
+  useEffect(() => {
+    const id = params.get('sua');
+    if (!id) return;
+    setParams({}, { replace: true });
+    open(id).catch(() => window.alert('Không tìm thấy bài viết'));
+  }, [params]); // eslint-disable-line react-hooks/exhaustive-deps
   const remove = async (p) => {
     if (!window.confirm(`Xoá hẳn bài "${p.title}"? Không khôi phục được.`)) return;
     await api.delete(`/posts/${p.id}`);

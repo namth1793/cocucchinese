@@ -4,6 +4,7 @@ import { Gift, MessageCircle, Search } from 'lucide-react';
 import { usePublicSite, useReveal } from '../utils/publicSite';
 import { LibraryCard } from './Home';
 import { contactHref } from '../components/SiteBlocks';
+import { BOOK_CATEGORIES } from '../utils/bookCategory';
 
 /**
  * Trang "Tài liệu miễn phí" (/tai-lieu): mọi tài liệu admin tích "Hiện công khai" ở Kho tài liệu.
@@ -13,7 +14,11 @@ export default function FreeDocuments() {
   const { content, library } = usePublicSite();
   const [cat, setCat] = useState('');
   const [q, setQ] = useState('');
-  const cats = useMemo(() => [...new Set((library || []).map((b) => b.category).filter(Boolean))], [library]);
+  // Danh mục xếp theo thứ tự khoá học (HSK 1-6, HSKK, YCT, Sách giao tiếp), danh mục khác xếp sau.
+  const cats = useMemo(() => {
+    const rank = (c) => { const i = BOOK_CATEGORIES.indexOf(c); return i < 0 ? 999 : i; };
+    return [...new Set((library || []).map((b) => b.category).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'vi'));
+  }, [library]);
   const list = (library || []).filter((b) => (!cat || b.category === cat)
     && (!q || [b.title, b.author, b.description].some((v) => String(v || '').toLowerCase().includes(q.toLowerCase()))));
   const href = contactHref(content?.contact);

@@ -8,6 +8,8 @@ const { sourceFileUpload, mediaUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const db = require('../db');
 const asyncHandler = require('../utils/asyncHandler');
+const bookIntro = require('../services/bookIntroWriter');
+const posts = require('./posts');
 
 const router = express.Router();
 
@@ -16,7 +18,8 @@ const router = express.Router();
 // trên trang chủ (ảnh bìa + giới thiệu + link tải); sách còn lại chỉ nhân sự xem được.
 // Sách tải lên trước khi có tính năng này không có showOnHome -> mặc định vẫn nội bộ.
 const MAX_MB = 500;
-const EXTS = ['.pdf', '.epub', '.mobi', '.azw3', '.djvu', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.txt', '.zip', '.rar', '.7z', '.mp3', '.m4a', '.wav', '.mp4'];
+const IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
+const EXTS = [...IMAGE_EXTS, '.pdf', '.epub', '.mobi', '.azw3', '.djvu', '.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.txt', '.zip', '.rar', '.7z', '.mp3', '.m4a', '.wav', '.mp4'];
 const staff = [requireAuth, requireRole('admin', 'teacher')];
 
 const COVER_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
@@ -45,20 +48,23 @@ function fields(body) {
 const isPublic = (book) => book.showOnHome === true && (book.fileUrl || book.downloadUrl);
 
 /** Thông tin công khai - không lộ fileUrl gốc / người tải lên; tải qua /:id/download. */
-const publicBook = (b) => ({
+const publicBook = (b, introSlug) => ({
   id: b.id, title: b.title, author: b.author || '', category: b.category || '',
   description: b.description || '', coverUrl: b.coverUrl || null,
   fileType: b.fileUrl ? path.extname(b.originalName || '').slice(1).toUpperCase() : '',
   size: b.fileUrl ? b.size || 0 : 0,
   external: !b.fileUrl && !!b.downloadUrl,
-  needContact: b.needContact === true
+  needContact: b.needContact === true,
+  // Bài giới thiệu sách (Kho kiến thức) - chỉ khi bài đã đăng.
+  introSlug: introSlug || null
 });
 
 // Trang chủ: sách admin cho hiện công khai. Không cần đăng nhập. Khai báo trước '/:id...'.
 router.get('/public', asyncHandler(async (req, res) => {
   const items = (await db.all('libraryBooks')).filter(isPublic);
   items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(b.createdAt).localeCompare(String(a.createdAt)));
-  res.json(items.map(publicBook));
+  const slugs = new Map((await db.findWhere('posts', (p) => p.status === 'published')).map((p) => [p.id, p.slug]));
+  res.json(items.map((b) => publicBook(b, b.introPostId && slugs.get(b.introPostId))));
 }));
 
 // Link tải sách cho học viên/khách: chỉ sách đang công khai. Ưu tiên file đã tải lên, không có thì link ngoài.
@@ -106,6 +112,23 @@ router.get('/:id/download', asyncHandler(async (req, res) => {
   res.download(file, book.originalName || path.basename(file));
 }));
 
+// File gốc cho nhân sự (trình duyệt admin đọc lại sách cũ để lấy ảnh bìa / cho AI đọc).
+// Đi qua máy chủ để không vướng CORS/CSP khi file nằm trên R2.
+router.get('/:id/file', ...staff, asyncHandler(async (req, res) => {
+  const book = await db.find('libraryBooks', req.params.id);
+  if (!book || !book.fileUrl) return res.status(404).json({ error: 'Sách không có file' });
+  if (/^https?:/i.test(book.fileUrl)) {
+    const r = await fetch(book.fileUrl);
+    if (!r.ok || !r.body) return res.status(502).json({ error: 'Không đọc được file trên kho lưu trữ' });
+    res.type(r.headers.get('content-type') || 'application/octet-stream');
+    return require('stream').Readable.fromWeb(r.body).pipe(res);
+  }
+  const uploadRoot = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'uploads');
+  const file = path.join(uploadRoot, 'media', path.basename(book.fileUrl));
+  if (!fs.existsSync(file)) return res.status(404).json({ error: 'File sách không còn trên máy chủ' });
+  res.sendFile(file);
+}));
+
 router.get('/', ...staff, asyncHandler(async (req, res) => {
   const items = await db.all('libraryBooks');
   items.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
@@ -126,7 +149,7 @@ router.post('/', ...staff, sourceFileUpload.single('file'), asyncHandler(async (
   // multer đọc tên file theo latin1 -> đổi lại UTF-8 để giữ dấu tiếng Việt / chữ Hán.
   const originalName = Buffer.from(req.file.originalname, 'latin1').toString('utf8');
   const ext = path.extname(originalName).toLowerCase();
-  if (!EXTS.includes(ext)) { cleanup(); return res.status(400).json({ error: 'Chỉ nhận file sách: PDF, EPUB, MOBI, Word, PowerPoint, Excel, TXT, ZIP/RAR, audio' }); }
+  if (!EXTS.includes(ext)) { cleanup(); return res.status(400).json({ error: 'Chỉ nhận file sách: PDF, ảnh chụp sách, EPUB, MOBI, Word, PowerPoint, Excel, TXT, ZIP/RAR, audio' }); }
   if (req.file.size > MAX_MB * 1024 * 1024) { cleanup(); return res.status(413).json({ error: `File quá lớn (tối đa ${MAX_MB}MB)` }); }
   try {
     const { url } = await storage.saveFile(req.file.path, originalName, req.file.mimetype);
@@ -174,6 +197,40 @@ router.delete('/:id/cover', ...staff, asyncHandler(async (req, res) => {
   const updated = await db.update('libraryBooks', req.params.id, { coverUrl: null });
   if (!updated) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
   res.json(updated);
+}));
+
+// Viết bài giới thiệu sách -> bài viết ở "Viết bài" (Kho kiến thức), ảnh bìa sách làm ảnh đại diện.
+// AI viết trọn bài -> ĐĂNG LUÔN (yêu cầu của chủ web 21/12). Chỉ có bài khung (chưa có khoá AI / AI lỗi) -> để NHÁP,
+// tránh khách đọc thấy chỗ "[cần bổ sung]".
+// Trình duyệt admin gửi kèm chữ + ảnh vài trang đầu đã trích từ file (PDF/PPTX/ảnh) để AI đọc.
+// Đã có bài: chỉ viết lại khi gửi replace=true và bài vẫn là nháp (bài đã đăng thì sửa tay, không ghi đè).
+router.post('/:id/intro', ...staff, asyncHandler(async (req, res) => {
+  const book = await db.find('libraryBooks', req.params.id);
+  if (!book) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
+  const old = book.introPostId ? await db.find('posts', book.introPostId) : null;
+  if (old && old.status === 'published') return res.status(409).json({ error: 'Bài giới thiệu đã đăng - vào mục Viết bài để sửa trực tiếp.', postId: old.id });
+  if (old && !req.body?.replace) return res.status(409).json({ error: 'Sách này đã có bài giới thiệu (bản nháp).', postId: old.id });
+  const draft = await bookIntro.writeIntro({ book, body: req.body });
+  const f = posts.fields({
+    title: draft.title, seoTitle: draft.seoTitle, description: draft.description, focusKeyword: draft.focusKeyword,
+    category: (old && old.category) || 'Giới thiệu sách', coverUrl: book.coverUrl || '', coverAlt: `Bìa sách ${book.title}`,
+    author: req.user.name || '', content: draft.html, status: draft.ai ? 'published' : 'draft'
+  });
+  const publishedAt = draft.ai ? new Date().toISOString() : null;
+  let post;
+  if (old) post = await db.update('posts', old.id, { ...f, publishedAt, fromBookId: book.id });
+  else {
+    post = await db.insert('posts', {
+      ...f, slug: await posts.uniqueSlug(f.focusKeyword || book.title), seoScore: null, publishedAt,
+      createdBy: req.user.id, views: 0, fromBookId: book.id
+    });
+  }
+  const patch = { introPostId: post.id };
+  if (!book.description && draft.summary) patch.description = draft.summary.slice(0, 4000);
+  if (!book.category && draft.category) patch.category = draft.category; // AI đoán danh mục khi admin để trống
+  const updated = await db.update('libraryBooks', book.id, patch);
+  await db.logActivity(req.user.id, 'library_book_intro', { bookId: book.id, postId: post.id, ai: draft.ai });
+  res.json({ book: updated, postId: post.id, published: post.status === 'published', slug: post.slug, ai: draft.ai, aiError: draft.aiError || null, aiConfigured: bookIntro.isConfigured() });
 }));
 
 router.delete('/:id', ...staff, asyncHandler(async (req, res) => {
