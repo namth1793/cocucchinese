@@ -199,7 +199,9 @@ router.delete('/:id/cover', ...staff, asyncHandler(async (req, res) => {
   res.json(updated);
 }));
 
-// Viết bản nháp bài giới thiệu sách -> lưu thành bài viết NHÁP ở "Viết bài" (Kho kiến thức), ảnh bìa sách làm ảnh đại diện.
+// Viết bài giới thiệu sách -> bài viết ở "Viết bài" (Kho kiến thức), ảnh bìa sách làm ảnh đại diện.
+// AI viết trọn bài -> ĐĂNG LUÔN (yêu cầu của chủ web 21/12). Chỉ có bài khung (chưa có khoá AI / AI lỗi) -> để NHÁP,
+// tránh khách đọc thấy chỗ "[cần bổ sung]".
 // Trình duyệt admin gửi kèm chữ + ảnh vài trang đầu đã trích từ file (PDF/PPTX/ảnh) để AI đọc.
 // Đã có bài: chỉ viết lại khi gửi replace=true và bài vẫn là nháp (bài đã đăng thì sửa tay, không ghi đè).
 router.post('/:id/intro', ...staff, asyncHandler(async (req, res) => {
@@ -212,13 +214,14 @@ router.post('/:id/intro', ...staff, asyncHandler(async (req, res) => {
   const f = posts.fields({
     title: draft.title, seoTitle: draft.seoTitle, description: draft.description, focusKeyword: draft.focusKeyword,
     category: (old && old.category) || 'Giới thiệu sách', coverUrl: book.coverUrl || '', coverAlt: `Bìa sách ${book.title}`,
-    author: req.user.name || '', content: draft.html, status: 'draft'
+    author: req.user.name || '', content: draft.html, status: draft.ai ? 'published' : 'draft'
   });
+  const publishedAt = draft.ai ? new Date().toISOString() : null;
   let post;
-  if (old) post = await db.update('posts', old.id, { ...f, fromBookId: book.id });
+  if (old) post = await db.update('posts', old.id, { ...f, publishedAt, fromBookId: book.id });
   else {
     post = await db.insert('posts', {
-      ...f, slug: await posts.uniqueSlug(f.focusKeyword || book.title), seoScore: null, publishedAt: null,
+      ...f, slug: await posts.uniqueSlug(f.focusKeyword || book.title), seoScore: null, publishedAt,
       createdBy: req.user.id, views: 0, fromBookId: book.id
     });
   }
@@ -227,7 +230,7 @@ router.post('/:id/intro', ...staff, asyncHandler(async (req, res) => {
   if (!book.category && draft.category) patch.category = draft.category; // AI đoán danh mục khi admin để trống
   const updated = await db.update('libraryBooks', book.id, patch);
   await db.logActivity(req.user.id, 'library_book_intro', { bookId: book.id, postId: post.id, ai: draft.ai });
-  res.json({ book: updated, postId: post.id, ai: draft.ai, aiError: draft.aiError || null, aiConfigured: bookIntro.isConfigured() });
+  res.json({ book: updated, postId: post.id, published: post.status === 'published', slug: post.slug, ai: draft.ai, aiError: draft.aiError || null, aiConfigured: bookIntro.isConfigured() });
 }));
 
 router.delete('/:id', ...staff, asyncHandler(async (req, res) => {

@@ -180,9 +180,10 @@ export default function AdminLibrary() {
   };
   const introNotice = (r) => ({
     postId: r.postId,
+    slug: r.published ? r.slug : '',
     warn: !r.ai,
     text: r.ai
-      ? 'AI đã viết xong bài giới thiệu (bản nháp). Bạn mở ra đọc, sửa lại rồi bấm Đăng bài.'
+      ? 'AI đã viết và ĐĂNG bài giới thiệu sách. Muốn sửa thì bấm "Sửa bài" - sửa xong bấm Lưu là trang web cập nhật ngay.'
       : r.aiError
         ? `AI đang lỗi (${r.aiError}) nên đã tạo bài khung có sẵn - chỗ [cần bổ sung] bạn điền thêm.`
         : 'Đã tạo bài giới thiệu khung (bản nháp) - chỗ [cần bổ sung] bạn điền thêm. Muốn AI tự viết: đặt OPENAI_API_KEY trên Railway.'
@@ -335,7 +336,8 @@ export default function AdminLibrary() {
         <div ref={noticeRef} className={`lib-notice ${notice.warn ? 'is-warn' : ''}`} role="status">
           <Sparkles size={18} />
           <span>{notice.text}</span>
-          {notice.postId && <Link className="btn-primary" to={postLink(notice.postId)}>Mở bài để sửa</Link>}
+          {notice.slug && <a className="btn-secondary" href={`/bai-viet/${notice.slug}`} target="_blank" rel="noopener noreferrer">Xem bài trên web</a>}
+          {notice.postId && <Link className="btn-primary" to={postLink(notice.postId)}>{notice.slug ? 'Sửa bài' : 'Mở bài để sửa'}</Link>}
           <button type="button" className="lib-notice-x" onClick={() => setNotice(null)} aria-label="Đóng">×</button>
         </div>
       )}
@@ -370,8 +372,8 @@ export default function AdminLibrary() {
         )}
         <label className="lib-check lib-check-ai">
           <input type="checkbox" checked={writeIntro} onChange={(e) => setWriteIntro(e.target.checked)} />
-          <span><Sparkles size={14} /> <b>Tự viết bài giới thiệu sách</b> (giống các bài giới thiệu sách trên trang tiếng Trung): tổng quan, nội dung, dành cho ai, cách học, link tải.
-            Bài lưu <b>bản nháp</b> ở mục <b>Viết bài</b>, ảnh bìa sách làm ảnh đại diện - bạn sửa lại rồi mới đăng.</span>
+          <span><Sparkles size={14} /> <b>Tự viết và đăng bài giới thiệu sách</b> (giống các bài giới thiệu sách trên trang tiếng Trung): tổng quan, nội dung, dành cho ai, cách học, link tải.
+            AI viết xong là <b>đăng luôn</b> ở mục <b>Viết bài</b> (ảnh bìa sách làm ảnh đại diện), bạn sửa lại bất cứ lúc nào. Chưa có AI thì chỉ tạo bài khung để <b>nháp</b>.</span>
         </label>
         {error && <div className="form-error">{error}</div>}
         {uploading && (

@@ -314,7 +314,7 @@ export const ADMIN_GUIDES = {
       { target: field('Link tải sách (không bắt buộc)'), title: 'Link tải sách', body: 'Chỉ cần khi **không** tải file lên. Nếu đã có file, học viên tải đúng file đó.' },
       { target: field('Danh mục'), title: 'Xếp danh mục', body: 'Gõ **Danh mục** (VD: HSK, YCT, Giao tiếp). Danh mục đã dùng sẽ hiện gợi ý để gõ thống nhất.' },
       { target: '.lib-check', title: 'Hiện trên trang chủ', body: 'Tick ô này để sách hiện ở mục **Kho tài liệu** trên trang chủ kèm nút **Tải sách về**. Bỏ tick = chỉ đội ngũ thấy.' },
-      { target: '.lib-check-ai', title: 'Tự viết bài giới thiệu', body: 'Để tick ô này thì sau khi lưu sách, web tự viết **bài giới thiệu sách** (tổng quan, nội dung, dành cho ai, cách học, link tải) và lưu **bản nháp** ở mục **Viết bài**. Bấm **Mở bài để sửa**, sửa xong mới bấm **Đăng bài**.' },
+      { target: '.lib-check-ai', title: 'Tự viết bài giới thiệu', body: 'Để tick ô này thì sau khi lưu sách, web tự viết **bài giới thiệu sách** (tổng quan, nội dung, dành cho ai, cách học, link tải). AI viết xong là **đăng luôn** ở mục **Viết bài**; bấm **Sửa bài** để chỉnh. Chưa cài AI thì chỉ tạo bài khung để **nháp**, điền chỗ [cần bổ sung] rồi mới đăng.' },
       { target: 'button::+ Thêm vào kho', title: 'Lưu sách', body: 'Bấm **+ Thêm vào kho** và chờ thanh tiến độ chạy hết. Sách mới hiện ở đầu bảng.' },
       { target: '.lib-filter', title: 'Tìm sách', body: 'Gõ tên sách/tác giả vào ô tìm, hoặc chọn **danh mục** để lọc.' },
       { target: '.lib-actions', title: 'Mở, sửa, xoá', needs: 'Bảng chỉ hiện khi kho đã có tài liệu.', body: 'Bấm **Mở** để xem/tải file, nút **bút chì** để đổi ảnh bìa, sửa giới thiệu, link tải hoặc bật/tắt hiện trên trang chủ; **thùng rác** để xoá khỏi kho.' }
