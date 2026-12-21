@@ -25,7 +25,7 @@ export default function FreeDocuments() {
     <div className="site-wrap free-docs">
       <nav className="free-docs-crumb"><Link to="/">Trang chủ</Link> / <span>Tài liệu miễn phí</span></nav>
       <h1 className="pub-detail-title">Tài liệu học tiếng Trung miễn phí</h1>
-      <p className="pub-detail-desc">Sách HSK, sách giao tiếp và sách cho trẻ em do trung tâm chọn lọc - đọc online hoặc tải về miễn phí.</p>
+      <p className="pub-detail-desc">Sách HSK, sách giao tiếp và sách cho trẻ em do trung tâm chọn lọc - đọc thử ngay trên web hoặc tải về miễn phí.</p>
 
       {(library || []).length > 0 && (
         <div className="free-docs-tools">

@@ -24,7 +24,7 @@ Bố cục bài (HTML, chỉ dùng thẻ h2, h3, p, ul, ol, li, strong, em, tabl
 5. <h2>Sách dành cho ai?</h2> (danh sách)
 6. <h2>Điểm nổi bật</h2> (danh sách)
 7. <h2>Cách học hiệu quả với sách</h2> (danh sách đánh số, mẹo cụ thể)
-8. <h2>Tải sách miễn phí</h2>: mời tải tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.
+8. Nếu thông tin có dòng "Chỉ đọc thử": <h2>Đọc thử sách</h2> mời đọc thử các trang đầu tại <a href="/tai-lieu">trang Tài liệu của HSK360</a> (KHÔNG nói tải miễn phí cả cuốn). Nếu không: <h2>Tải sách miễn phí</h2> mời tải tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.
 9. Kết bài 1 đoạn ngắn khuyến khích người đọc học đều với sách (KHÔNG quảng cáo khoá học).
 QUAN TRỌNG: Không bịa thông tin không có trong tài liệu (tác giả, nhà xuất bản, năm, số trang, số bài...). Chỗ nào chưa biết thì ghi "[cần bổ sung]" để admin điền. Giữ nguyên chữ Hán khi trích, có thể kèm pinyin / nghĩa.
 Trả về JSON: {"category": "một trong: Sách HSK (giáo trình / ôn thi HSK, HSKK), Sách giao tiếp, Sách cho trẻ em (YCT, thiếu nhi) - hoặc rỗng nếu không chắc", "title": "tiêu đề bài hấp dẫn, có tên sách (≤ 90 ký tự)", "seoTitle": "≤ 60 ký tự", "description": "mô tả SEO ≤ 155 ký tự", "focusKeyword": "từ khoá chính, thường là tên sách viết thường", "summary": "2–3 câu giới thiệu ngắn để hiện ở thẻ sách", "html": "nội dung bài"}`;
@@ -61,14 +61,15 @@ function templateDraft({ book, info }) {
     `<ul><li>${todo('điểm nổi bật 1')}</li><li>${todo('điểm nổi bật 2')}</li><li>${todo('điểm nổi bật 3')}</li></ul>`,
     '<h2>Cách học hiệu quả với sách</h2>',
     '<ol><li>Học đều mỗi ngày 1 bài, đọc to từ mới và câu mẫu.</li><li>Làm hết bài tập cuối bài rồi mới tra đáp án.</li><li>Ghi chép từ vựng, ôn lại sau 1 ngày, 3 ngày và 7 ngày.</li><li>Kết hợp nghe audio và luyện nói theo để nhớ lâu hơn.</li></ol>',
-    `<h2>Tải sách ${esc(name)} miễn phí</h2>`,
-    '<p>Bạn có thể đọc online hoặc tải sách miễn phí tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.</p>',
+    ...(book.previewOnly
+      ? [`<h2>Đọc thử sách ${esc(name)}</h2>`, `<p>Bạn có thể đọc thử ${book.previewCount || 10} trang đầu của sách tại <a href="/tai-lieu">trang Tài liệu của HSK360</a>.</p>`]
+      : [`<h2>Tải sách ${esc(name)} miễn phí</h2>`, '<p>Bạn có thể đọc online hoặc tải sách miễn phí tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.</p>']),
     '<p>Chúc bạn học tốt với cuốn sách này! Xem thêm các sách khác tại <a href="/tai-lieu">Tài liệu miễn phí</a>.</p>'
   ].join('\n');
   return {
-    title: `Giới thiệu sách ${name} – Tải PDF miễn phí`.slice(0, 200),
-    seoTitle: `${name} – Tải miễn phí`.slice(0, 60),
-    description: `Giới thiệu sách ${name}: nội dung, dành cho ai, cách học hiệu quả và link tải miễn phí tại HSK360.`.slice(0, 155),
+    title: (book.previewOnly ? `Giới thiệu sách ${name} – Đọc thử online` : `Giới thiệu sách ${name} – Tải PDF miễn phí`).slice(0, 200),
+    seoTitle: `${name} – ${book.previewOnly ? 'Đọc thử' : 'Tải miễn phí'}`.slice(0, 60),
+    description: `Giới thiệu sách ${name}: nội dung, dành cho ai, cách học hiệu quả và ${book.previewOnly ? 'đọc thử các trang đầu' : 'link tải miễn phí'} tại HSK360.`.slice(0, 155),
     focusKeyword: name.toLowerCase().slice(0, 80),
     summary: '',
     html,
@@ -84,6 +85,7 @@ async function aiDraft({ book, info }) {
     book.description ? `Admin ghi giới thiệu: ${book.description}` : '',
     info.pages ? `Số ${info.kind === 'pptx' ? 'slide' : 'trang'}: ${info.pages}` : '',
     book.originalName ? `File: ${book.originalName}` : '',
+    book.previewOnly ? `Chỉ đọc thử ${book.previewCount || 10} trang đầu trên web (sách có bản quyền, không cho tải).` : '',
     info.text ? `Chữ trích từ các trang đầu:\n"""${info.text}"""` : 'Không trích được chữ (sách scan) - hãy đọc từ ảnh.'
   ].filter(Boolean).join('\n');
   const content = [{ type: 'text', text: lines }];

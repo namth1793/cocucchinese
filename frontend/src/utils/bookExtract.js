@@ -131,3 +131,56 @@ export async function extractBook(file) {
   const r = kind === 'pdf' ? await readPdf(file) : kind === 'pptx' ? await readPptx(file) : await readImage(file);
   return { kind, ...r, text: r.text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX_TEXT) };
 }
+
+/**
+ * Ảnh N trang đầu để khách đọc thử (sách có bản quyền): PDF dựng từng trang, PPTX lấy ảnh lớn nhất
+ * của từng slide, ảnh chụp sách dùng chính ảnh đó. Trả [Blob JPEG] (rỗng nếu không đọc được).
+ */
+export async function extractPreview(file, count = 10) {
+  const kind = extractKind(file.name);
+  const n = Math.max(1, Math.min(30, count));
+  if (!kind || file.size > MAX_BYTES) return [];
+  if (kind === 'image') return [(await shrink(file, 1400, 0.85)).blob];
+  if (kind === 'pdf') {
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    if (!pdfjs.GlobalWorkerOptions.workerSrc) {
+      pdfjs.GlobalWorkerOptions.workerSrc = (await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')).default;
+    }
+    const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+    const doc = await task.promise;
+    const out = [];
+    for (let p = 1; p <= Math.min(doc.numPages, n); p += 1) {
+      const page = await doc.getPage(p);
+      const viewport = page.getViewport({ scale: 1200 / page.getViewport({ scale: 1 }).width });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+      out.push(await toBlob(canvas, 0.82));
+    }
+    task.destroy();
+    return out;
+  }
+  const JSZip = (await import('jszip')).default;
+  const zip = await JSZip.loadAsync(file);
+  const slideNo = (p) => Number(p.match(/slide(\d+)\.xml$/)[1]);
+  const slides = Object.keys(zip.files).filter((p) => /^ppt\/slides\/slide\d+\.xml$/.test(p)).sort((a, b) => slideNo(a) - slideNo(b));
+  const out = [];
+  for (const sp of slides.slice(0, n)) {
+    const rels = zip.file(sp.replace('slides/', 'slides/_rels/') + '.rels');
+    if (!rels) continue;
+    const targets = [...(await rels.async('string')).matchAll(/Target="([^"]+\.(?:png|jpe?g|gif|webp))"/gi)].map((m) => `ppt/${m[1].replace(/^\.\.\//, '')}`);
+    let best = null;
+    for (const t of new Set(targets)) {
+      const f = zip.file(t);
+      if (!f) continue;
+      const data = await f.async('uint8array');
+      if (!best || data.length > best.length) best = data;
+    }
+    if (best) out.push((await shrink(new Blob([best]), 1400, 0.85)).blob);
+  }
+  return out;
+}

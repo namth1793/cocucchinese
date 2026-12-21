@@ -3,14 +3,15 @@ import { Download, ExternalLink, FileText, Pencil, Sparkles, Trash2, Upload } fr
 import { Link } from 'react-router-dom';
 import api from '../../api/client';
 import { fetchAuthFile, openAuthFile } from '../../utils/openAuthFile';
-import { extractBook, extractKind } from '../../utils/bookExtract';
+import { extractBook, extractKind, extractPreview } from '../../utils/bookExtract';
 import { BOOK_CATEGORIES, guessCategory } from '../../utils/bookCategory';
 import { refreshPublicSite } from '../../utils/publicSite';
 import CourseCover from '../../components/CourseCover';
 import CoverEditor from '../../components/CoverEditor';
 
 const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.epub,.mobi,.azw3,.djvu,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.7z,.mp3,.m4a,.wav,.mp4';
-const EMPTY = { title: '', author: '', category: '', note: '', description: '', downloadUrl: '', showOnHome: true, needContact: false };
+// Mặc định coi là sách có bản quyền: chỉ cho đọc thử 10 trang (tài liệu tự soạn thì bỏ tick để cho tải).
+const EMPTY = { title: '', author: '', category: '', note: '', description: '', downloadUrl: '', showOnHome: true, needContact: false, previewOnly: true, previewCount: 10 };
 
 function fileSize(bytes) {
   if (!bytes) return '—';
@@ -29,8 +30,15 @@ const sortCats = (list) => [...list].sort((a, b) => catRank(a) - catRank(b) || a
 const coverOf = (b) => ({ id: b.id, name: b.title, code: 'SÁCH', coverUrl: b.coverUrl || null });
 const toForm = (b) => ({
   title: b.title || '', author: b.author || '', category: b.category || '', note: b.note || '',
-  description: b.description || '', downloadUrl: b.downloadUrl || '', showOnHome: b.showOnHome === true, needContact: b.needContact === true
+  description: b.description || '', downloadUrl: b.downloadUrl || '', showOnHome: b.showOnHome === true, needContact: b.needContact === true,
+  previewOnly: b.previewOnly === true, previewCount: b.previewCount || 10
 });
+/** Gửi ảnh các trang đọc thử lên máy chủ -> sách đã cập nhật. */
+async function uploadPreview(bookId, blobs) {
+  const body = new FormData();
+  blobs.forEach((b, i) => body.append('files', new File([b], `trang-${i + 1}.jpg`, { type: 'image/jpeg' })));
+  return (await api.post(`/library/${bookId}/preview`, body)).data;
+}
 
 /** Các ô thông tin sách - dùng chung cho form tải lên và form sửa. */
 function BookFields({ value, onChange, categories }) {
@@ -62,6 +70,12 @@ function BookFields({ value, onChange, categories }) {
         <input type="checkbox" checked={value.showOnHome} onChange={set('showOnHome')} />
         <span><b>Hiện công khai - tải miễn phí</b>: hiện ở trang <b>Tài liệu miễn phí</b> (/tai-lieu) và mục Kho tài liệu trên trang chủ, ai cũng tải được (không cần đăng nhập)</span>
       </label>
+      <div className="lib-check lib-check-preview">
+        <input type="checkbox" id="lib-preview-only" checked={value.previewOnly} onChange={set('previewOnly')} />
+        <label htmlFor="lib-preview-only"><b>Sách có bản quyền - chỉ cho đọc thử</b> (giáo trình, sách của nhà xuất bản): khách chỉ đọc
+          {' '}<input type="number" min={1} max={30} value={value.previewCount} onChange={set('previewCount')} aria-label="Số trang đọc thử" disabled={!value.previewOnly} />{' '}
+          trang đầu ngay trên web, <b>không tải về</b>. Bỏ tick với tài liệu trung tâm tự soạn để khách tải được.</label>
+      </div>
       <label className="lib-check">
         <input type="checkbox" checked={value.needContact} onChange={set('needContact')} />
         <span><b>Tài liệu "xịn" - cần để lại Zalo</b>: khách nhập tên + số Zalo/điện thoại mới tải hoặc đọc được. Thông tin của khách vào mục <b>Đăng ký tư vấn</b> để trung tâm gọi lại</span>
@@ -208,6 +222,19 @@ export default function AdminLibrary() {
       setBookBusy('');
     }
   };
+  const previewFromFile = async (b, count) => {
+    setBookBusy('preview');
+    try {
+      const file = await fetchAuthFile(`/api/library/${b.id}/file`, b.originalName);
+      const pages = await extractPreview(file, Number(count) || 10);
+      if (!pages.length) { window.alert('Không lấy được trang nào từ file này.'); return; }
+      replaceItem(await uploadPreview(b.id, pages));
+    } catch (err) {
+      window.alert(err?.response?.data?.error || err.message || 'Tạo trang đọc thử thất bại');
+    } finally {
+      setBookBusy('');
+    }
+  };
   const writeIntroFor = async (b) => {
     setBookBusy('intro');
     try {
@@ -247,6 +274,15 @@ export default function AdminLibrary() {
           data = (await api.post(`/library/${data.id}/cover`, body)).data;
         } catch (err) {
           window.alert(`Đã lưu sách nhưng tải ảnh bìa thất bại: ${err?.response?.data?.error || 'lỗi không xác định'}. Bấm sửa sách để thử lại.`);
+        }
+      }
+      if (form.previewOnly && file && extractKind(file.name)) {
+        try {
+          const pages = await extractPreview(file, Number(form.previewCount) || 10);
+          if (pages.length) data = await uploadPreview(data.id, pages);
+        } catch (err) {
+          console.warn('[doc-thu]', err);
+          window.alert('Đã lưu sách nhưng chưa tạo được trang đọc thử. Bấm sửa sách -> "Tạo trang đọc thử" để thử lại.');
         }
       }
       if (writeIntro) {
@@ -317,6 +353,11 @@ export default function AdminLibrary() {
             {editingBook.fileUrl && extractKind(editingBook.originalName || '') && (
               <button type="button" className="btn-secondary" disabled={!!bookBusy} onClick={() => coverFromFile(editingBook)}>
                 {bookBusy === 'cover' ? 'Đang đọc file...' : 'Lấy ảnh bìa từ trang đầu của file'}
+              </button>
+            )}
+            {editingBook.fileUrl && extractKind(editingBook.originalName || '') && (
+              <button type="button" className="btn-secondary" disabled={!!bookBusy} onClick={() => previewFromFile(editingBook, editing.form.previewCount)}>
+                {bookBusy === 'preview' ? 'Đang tạo trang đọc thử...' : `Tạo ${Number(editing.form.previewCount) || 10} trang đọc thử${editingBook.previewUrls?.length ? ` (đang có ${editingBook.previewUrls.length})` : ''}`}
               </button>
             )}
             {editingBook.introPostId && <Link className="btn-secondary" to={postLink(editingBook.introPostId)}><FileText size={14} /> Mở bài giới thiệu</Link>}
@@ -413,7 +454,10 @@ export default function AdminLibrary() {
                     {b.note && <><br /><small className="lib-muted">Ghi chú: {b.note}</small></>}
                     {b.introPostId && <><br /><Link className="lib-intro-link" to={postLink(b.introPostId)}><FileText size={13} /> Bài giới thiệu</Link></>}
                   </td>
-                  <td>{b.showOnHome ? <span className="lib-badge is-on">Đang hiện</span> : <span className="lib-badge">Nội bộ</span>}</td>
+                  <td>
+                    {b.showOnHome ? <span className="lib-badge is-on">Đang hiện</span> : <span className="lib-badge">Nội bộ</span>}
+                    {b.previewOnly && <><br /><span className="lib-badge" title="Sách có bản quyền: khách chỉ đọc thử">{b.previewUrls?.length ? `Đọc thử ${b.previewUrls.length} trang` : 'Đọc thử: chưa có trang'}</span></>}
+                  </td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     {b.fileUrl
                       ? <><span className="lib-ext">{fileExt(b.originalName)}</span> {fileSize(b.size)}</>
