@@ -1,0 +1,145 @@
+{
+  "contact": {
+    "hotline": "",
+    "email": "",
+    "address": "",
+    "hours": "",
+    "facebook": "",
+    "youtube": "",
+    "tiktok": "",
+    "zalo": ""
+  },
+  "theme": "red",
+  "topbar": {
+    "slogan": "HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT"
+  },
+  "hero": {
+    "title1": "Học là nhớ,",
+    "title2": "nói là hay.",
+    "subtitle": "Tiếng Trung cơ bản đến nâng cao",
+    "promo": "Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.",
+    "tagline": "Bám sát giáo trình chuẩn HSK / YCT",
+    "imageUrl": ""
+  },
+  "activity": {
+    "caption": "Học tiếng Trung mỗi ngày cùng HSK 360",
+    "imageUrl": ""
+  },
+  "quickLinks": [
+    {
+      "label": "Khoá học đang mở",
+      "url": "/courses"
+    },
+    {
+      "label": "Đăng ký tư vấn",
+      "url": "#dang-ky"
+    },
+    {
+      "label": "Đăng nhập vào học",
+      "url": "/login"
+    }
+  ],
+  "why": {
+    "title": "Tại sao nên chọn HSK 360",
+    "items": [
+      "Bám sát giáo trình chuẩn HSK / YCT, chia bài rõ ràng theo cấp độ",
+      "Đủ kỹ năng trong một bài: từ vựng, ngữ pháp, hội thoại, nghe, đọc, viết",
+      "Ôn tập bằng flashcard và trò chơi tạo tự động từ chính bài học",
+      "Tự động đưa phần làm sai vào hàng đợi ôn tập riêng",
+      "Theo dõi tiến độ, học trên điện thoại và máy tính"
+    ],
+    "brandName": "HSK 360",
+    "brandTagline": "Học tiếng Trung HSK / YCT trực tuyến",
+    "buttonLabel": "Xem khoá học",
+    "buttonUrl": "/courses"
+  },
+  "courses": {
+    "title": "Khoá học và lộ trình học tập",
+    "desc": "Từ chưa biết gì đến tự tin giao tiếp và thi đỗ HSK – mỗi cấp độ là một khoá học riêng, học đúng lộ trình."
+  },
+  "fitFor": {
+    "title": "Khoá học dành cho bạn nếu…",
+    "items": [
+      "Bạn mới bắt đầu, chưa biết gì hoặc đã học nhưng bị mất gốc",
+      "Bạn cần chứng chỉ HSK / HSKK để du học, xin học bổng hoặc đi làm",
+      "Bạn bận rộn, muốn tự học online theo lộ trình rõ ràng trên điện thoại",
+      "Bạn muốn có giáo viên đồng hành, được giải đáp khi gặp khó"
+    ]
+  },
+  "features": [
+    {
+      "title": "Bài học tương tác",
+      "desc": "Mỗi bài là một trang học sinh động: nghe phát âm, xem ví dụ, làm bài ngay trên điện thoại hoặc máy tính."
+    },
+    {
+      "title": "Học thử miễn phí",
+      "desc": "6 bài đầu khoá HSK, 5 bài đầu các khoá khác mở sẵn. Bấm là học, không cần đăng ký hay đăng nhập."
+    },
+    {
+      "title": "Đề thi thử HSK",
+      "desc": "Làm đề thi thử ngay trên web để biết mình đang ở đâu trước kỳ thi thật."
+    },
+    {
+      "title": "Lớp học online",
+      "desc": "Học trực tuyến cùng giáo viên theo lịch khai giảng của trung tâm."
+    },
+    {
+      "title": "Lộ trình theo cấp HSK",
+      "desc": "Mỗi cấp độ là một khoá riêng, các bài nối tiếp nhau từ dễ đến khó, có nút sang bài trước và bài tiếp."
+    },
+    {
+      "title": "Thanh toán VietQR",
+      "desc": "Quét mã chuyển khoản có sẵn số tiền và nội dung, trung tâm xác nhận và mở khoá cho bạn."
+    }
+  ],
+  "trust": [],
+  "faq": [
+    {
+      "q": "Tôi chưa biết gì về tiếng Trung thì nên học khoá nào?",
+      "a": "Bạn nên bắt đầu từ HSK 1. Nếu chưa chắc trình độ của mình, hãy để lại thông tin ở form đăng ký tư vấn, trung tâm sẽ gọi lại để tư vấn lộ trình phù hợp."
+    },
+    {
+      "q": "Tôi có được học thử trước khi đăng ký không?",
+      "a": "Có, và không cần đăng ký hay đăng nhập. Khoá HSK cho học thử 6 bài đầu, các khoá khác 5 bài đầu. Bạn bấm \"Học thử\" ở thẻ khoá học là vào học ngay."
+    },
+    {
+      "q": "Đăng ký và thanh toán như thế nào?",
+      "a": "Bạn bấm \"Đăng ký\" ở khoá muốn học, điền thông tin rồi quét mã VietQR để chuyển khoản. Trung tâm xác nhận xong sẽ mở khoá học cho tài khoản của bạn."
+    },
+    {
+      "q": "Tôi không có email thì có học được không?",
+      "a": "Được. Bạn đăng ký bằng số điện thoại, sau đó nhắn Zalo cho trung tâm để được mở tài liệu và khoá học."
+    },
+    {
+      "q": "Tôi học trên điện thoại được không?",
+      "a": "Được. Web chạy trên điện thoại, máy tính bảng và máy tính, bạn chỉ cần đăng nhập là học tiếp được bài đang dở."
+    },
+    {
+      "q": "Học xong có được làm đề thi thử không?",
+      "a": "Có. Trên web có đề thi thử HSK để bạn luyện trước kỳ thi thật và xem lại kết quả."
+    }
+  ],
+  "news": [],
+  "videos": [],
+  "teachers": [],
+  "testimonials": [],
+  "schedule": [],
+  "consult": {
+    "eyebrow": "Đăng ký nhận tư vấn miễn phí",
+    "title": "Học tiếng Trung",
+    "highlight": "Online mọi lúc, mọi nơi",
+    "desc": "Để lại thông tin, HSK 360 sẽ liên hệ tư vấn lộ trình và khoá học phù hợp với mục tiêu của bạn.",
+    "imageUrl": ""
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "tracking": {
+    "gaId": "",
+    "googleVerification": ""
+  },
+  "footer": {
+    "about": "HSK 360 – nền tảng học tiếng Trung trực tuyến theo chuẩn HSK / YCT, đồng hành cùng bạn từ cơ bản đến nâng cao."
+  }
+}

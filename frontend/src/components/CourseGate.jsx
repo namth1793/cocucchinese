@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Gift, Lock } from 'lucide-react';
+import { Gift, Lock, Save, X } from 'lucide-react';
+import GoogleSignIn, { googleEnabled } from './GoogleSignIn';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -52,6 +53,60 @@ function TrialBanner({ info }) {
 }
 
 /**
+ * Khách đang học thử (chưa đăng nhập) đã mở từ bài học thử thứ 3: mời "Lưu tiến độ bằng Google".
+ * KHÔNG bắt buộc - bấm "Để sau" là ẩn 3 ngày, vẫn học thử tiếp bình thường.
+ */
+const SEEN_KEY = 'hsk360_trial_seen';
+const SNOOZE_KEY = 'hsk360_save_prompt_snooze';
+const SNOOZE_MS = 3 * 24 * 3600 * 1000;
+
+function SaveProgressPrompt({ lessonId }) {
+  const { user, loginWithGoogle } = useAuth();
+  const { pathname } = useLocation();
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (user || !lessonId) return;
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { seen = []; }
+    if (!seen.includes(lessonId)) seen = [...seen, lessonId].slice(-50);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+    const snoozed = Date.now() - Number(localStorage.getItem(SNOOZE_KEY) || 0) < SNOOZE_MS;
+    setShow(seen.length >= 3 && !snoozed);
+  }, [user, lessonId]);
+
+  if (user || !show) return null;
+  const later = () => { localStorage.setItem(SNOOZE_KEY, String(Date.now())); setShow(false); };
+  const onGoogle = async (credential) => {
+    setError('');
+    try {
+      await loginWithGoogle(credential);
+    } catch (err) {
+      setError(err?.response?.data?.error || 'Chưa đăng nhập được bằng Google, bạn thử lại nhé.');
+    }
+  };
+
+  return (
+    <div className="save-prompt" role="region" aria-label="Lưu tiến độ học">
+      <button type="button" className="save-prompt-close" onClick={later} aria-label="Để sau"><X size={18} /></button>
+      <span className="save-prompt-icon"><Save size={20} /></span>
+      <div className="save-prompt-text">
+        <b>Lưu tiến độ học thử của bạn</b>
+        <span>Đăng nhập bằng Google chỉ 1 chạm, miễn phí. Lần sau mở trên máy khác vẫn học tiếp được. Không bắt buộc, bạn vẫn học thử bình thường.</span>
+        {error && <span className="form-error">{error}</span>}
+      </div>
+      <div className="save-prompt-actions">
+        {googleEnabled
+          ? <GoogleSignIn onCredential={onGoogle} text="continue_with" />
+          : <Link to={`/login?next=${encodeURIComponent(pathname)}`} className="btn-primary">Đăng nhập để lưu</Link>}
+        <button type="button" className="link-btn" onClick={later}>Để sau</button>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Chặn cả cụm route con nếu không có quyền. Đây chỉ là lớp giao diện - việc chặn thật sự nằm
  * ở backend (mọi API nội dung đều kiểm tra quyền); gate này giúp hiển thị thông báo rõ ràng
  * thay vì các trang trống/lỗi khi ai đó gõ thẳng đường dẫn.
@@ -89,6 +144,7 @@ export function LessonGate({ banner = true }) {
     <LessonAccessContext.Provider value={info}>
       <GateView state={state}>
         {banner && info?.freeTrial && <TrialBanner info={info} />}
+        {info?.freeTrial && <SaveProgressPrompt lessonId={lessonId} />}
         <Outlet />
       </GateView>
     </LessonAccessContext.Provider>

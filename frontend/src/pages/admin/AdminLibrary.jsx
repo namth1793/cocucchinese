@@ -7,7 +7,7 @@ import CourseCover from '../../components/CourseCover';
 import CoverEditor from '../../components/CoverEditor';
 
 const ACCEPT = '.pdf,.epub,.mobi,.azw3,.djvu,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.7z,.mp3,.m4a,.wav,.mp4';
-const EMPTY = { title: '', author: '', category: '', note: '', description: '', downloadUrl: '', showOnHome: true };
+const EMPTY = { title: '', author: '', category: '', note: '', description: '', downloadUrl: '', showOnHome: true, needContact: false };
 
 function fileSize(bytes) {
   if (!bytes) return '—';
@@ -19,7 +19,7 @@ const fileExt = (name) => (name || '').split('.').pop().toUpperCase();
 const coverOf = (b) => ({ id: b.id, name: b.title, code: 'SÁCH', coverUrl: b.coverUrl || null });
 const toForm = (b) => ({
   title: b.title || '', author: b.author || '', category: b.category || '', note: b.note || '',
-  description: b.description || '', downloadUrl: b.downloadUrl || '', showOnHome: b.showOnHome === true
+  description: b.description || '', downloadUrl: b.downloadUrl || '', showOnHome: b.showOnHome === true, needContact: b.needContact === true
 });
 
 /** Các ô thông tin sách - dùng chung cho form tải lên và form sửa. */
@@ -51,6 +51,10 @@ function BookFields({ value, onChange, categories }) {
       <label className="lib-check">
         <input type="checkbox" checked={value.showOnHome} onChange={set('showOnHome')} />
         <b>Hiện công khai - tải miễn phí</b>: hiện ở trang <b>Tài liệu miễn phí</b> (/tai-lieu) và mục Kho tài liệu trên trang chủ, ai cũng tải được (không cần đăng nhập)
+      </label>
+      <label className="lib-check">
+        <input type="checkbox" checked={value.needContact} onChange={set('needContact')} />
+        <b>Tài liệu "xịn" - cần để lại Zalo</b>: khách nhập tên + số Zalo/điện thoại mới tải hoặc đọc được. Thông tin của khách vào mục <b>Đăng ký tư vấn</b> để trung tâm gọi lại
       </label>
     </>
   );

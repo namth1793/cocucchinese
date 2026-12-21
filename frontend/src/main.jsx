@@ -19,6 +19,7 @@ import '@fontsource/ma-shan-zheng/400.css';
 import './styles/fonts.css';
 import './styles/global.css';
 import './styles/home.css';
+import './styles/home-sales.css';
 import { startTableLabels } from './utils/tableLabels';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

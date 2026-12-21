@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BookOpen, CheckCircle2, ChevronRight, ClipboardList, Clock, FileCheck2, Gift, Layers3, ListChecks, Lock, NotebookPen, ShoppingCart, Trophy, Users } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -174,6 +174,14 @@ export default function CourseDetail() {
     setNotFound(false);
     api.get(`/courses/${courseId}`).then((res) => setCourse(res.data)).catch(() => setNotFound(true));
   }, [courseId]);
+
+  // Đến từ nút "Đăng ký" ở trang chủ (link .../#dang-ky-khoa): cuộn tới form đăng ký khi trang đã tải xong.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!course || hash !== '#dang-ky-khoa') return undefined;
+    const t = setTimeout(() => document.getElementById('dang-ky-khoa')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    return () => clearTimeout(t);
+  }, [course, hash]);
 
   useEffect(() => {
     if (!user) { setOwned(false); return; }

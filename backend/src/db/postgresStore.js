@@ -31,7 +31,9 @@ const COLLECTIONS = [
   // Dữ liệu file bài học HTML tự lưu (thay localStorage), mỗi học viên x mỗi file 1 bản ghi.
   'htmlPageStates', 'onlineRooms', 'roomAttendance', 'boardStates',
   // Bài viết Kho kiến thức (chuẩn SEO).
-  'posts'
+  'posts',
+  // Thời gian học thật: mỗi học viên x mỗi ngày 1 bản ghi (hồ sơ học tập).
+  'studyTime'
 ];
 const COLLECTION_SET = new Set(COLLECTIONS);
 

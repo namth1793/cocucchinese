@@ -17,6 +17,8 @@ const DEFAULTS = {
     hotline: '', email: '', address: '', hours: '',
     facebook: '', youtube: '', tiktok: '', zalo: ''
   },
+  // Màu giao diện trang công khai: 'red' (theo logo, mặc định), 'blue' (xanh dương + đỏ) hoặc 'green'.
+  theme: 'red',
   topbar: { slogan: 'HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT' },
   hero: {
     title1: 'Học là nhớ,',
@@ -50,6 +52,35 @@ const DEFAULTS = {
     title: 'Khoá học và lộ trình học tập',
     desc: 'Từ chưa biết gì đến tự tin giao tiếp và thi đỗ HSK – mỗi cấp độ là một khoá học riêng, học đúng lộ trình.'
   },
+  // Khối "Khoá học dành cho bạn nếu…" (kiểu trang bán khoá): mỗi dòng 1 vấn đề người học hay gặp.
+  fitFor: {
+    title: 'Khoá học dành cho bạn nếu…',
+    items: [
+      'Bạn mới bắt đầu, chưa biết gì hoặc đã học nhưng bị mất gốc',
+      'Bạn cần chứng chỉ HSK / HSKK để du học, xin học bổng hoặc đi làm',
+      'Bạn bận rộn, muốn tự học online theo lộ trình rõ ràng trên điện thoại',
+      'Bạn muốn có giáo viên đồng hành, được giải đáp khi gặp khó'
+    ]
+  },
+  // Khối "Học online ở HSK 360 có gì" - chỉ ghi tính năng web đang có thật.
+  features: [
+    { title: 'Bài học tương tác', desc: 'Mỗi bài là một trang học sinh động: nghe phát âm, xem ví dụ, làm bài ngay trên điện thoại hoặc máy tính.' },
+    { title: 'Học thử miễn phí', desc: '6 bài đầu khoá HSK, 5 bài đầu các khoá khác mở sẵn. Bấm là học, không cần đăng ký hay đăng nhập.' },
+    { title: 'Đề thi thử HSK', desc: 'Làm đề thi thử ngay trên web để biết mình đang ở đâu trước kỳ thi thật.' },
+    { title: 'Lớp học online', desc: 'Học trực tuyến cùng giáo viên theo lịch khai giảng của trung tâm.' },
+    { title: 'Lộ trình theo cấp HSK', desc: 'Mỗi cấp độ là một khoá riêng, các bài nối tiếp nhau từ dễ đến khó, có nút sang bài trước và bài tiếp.' },
+    { title: 'Thanh toán VietQR', desc: 'Quét mã chuyển khoản có sẵn số tiền và nội dung, trung tâm xác nhận và mở khoá cho bạn.' }
+  ],
+  // Con số tin cậy: để trống thì trang chủ ẩn khối này (không hiện số giả).
+  trust: [],
+  faq: [
+    { q: 'Tôi chưa biết gì về tiếng Trung thì nên học khoá nào?', a: 'Bạn nên bắt đầu từ HSK 1. Nếu chưa chắc trình độ của mình, hãy để lại thông tin ở form đăng ký tư vấn, trung tâm sẽ gọi lại để tư vấn lộ trình phù hợp.' },
+    { q: 'Tôi có được học thử trước khi đăng ký không?', a: 'Có, và không cần đăng ký hay đăng nhập. Khoá HSK cho học thử 6 bài đầu, các khoá khác 5 bài đầu. Bạn bấm "Học thử" ở thẻ khoá học là vào học ngay.' },
+    { q: 'Đăng ký và thanh toán như thế nào?', a: 'Bạn bấm "Đăng ký" ở khoá muốn học, điền thông tin rồi quét mã VietQR để chuyển khoản. Trung tâm xác nhận xong sẽ mở khoá học cho tài khoản của bạn.' },
+    { q: 'Tôi không có email thì có học được không?', a: 'Được. Bạn đăng ký bằng số điện thoại, sau đó nhắn Zalo cho trung tâm để được mở tài liệu và khoá học.' },
+    { q: 'Tôi học trên điện thoại được không?', a: 'Được. Web chạy trên điện thoại, máy tính bảng và máy tính, bạn chỉ cần đăng nhập là học tiếp được bài đang dở.' },
+    { q: 'Học xong có được làm đề thi thử không?', a: 'Có. Trên web có đề thi thử HSK để bạn luyện trước kỳ thi thật và xem lại kết quả.' }
+  ],
   news: [],
   videos: [],
   teachers: [],
@@ -82,6 +113,7 @@ const SCHEMA = obj({
     hotline: T(30), email: T(120), address: T(250), hours: T(120),
     facebook: U, youtube: U, tiktok: U, zalo: U
   }),
+  theme: T(10),
   topbar: obj({ slogan: T(150) }),
   hero: obj({ title1: T(40), title2: T(40), subtitle: T(80), promo: T(220), tagline: T(100), imageUrl: U }),
   activity: obj({ caption: T(120), imageUrl: U }),
@@ -91,6 +123,10 @@ const SCHEMA = obj({
     brandName: T(40), brandTagline: T(100), buttonLabel: T(40), buttonUrl: U
   }),
   courses: obj({ title: T(100), desc: T(300) }),
+  fitFor: obj({ title: T(100), items: { t: 'strings', max: 6, len: 200 } }),
+  features: list(8, obj({ title: T(80), desc: T(250) })),
+  trust: list(4, obj({ value: T(20), label: T(80) })),
+  faq: list(15, obj({ q: T(200), a: T(1000) })),
   news: list(12, obj({ title: T(200), date: T(20), excerpt: T(400), imageUrl: U, link: U })),
   videos: list(12, obj({ youtubeUrl: U, title: T(200), desc: T(300) })),
   teachers: list(12, obj({
@@ -189,3 +225,4 @@ router.post('/image', requireAuth, requireRole('admin'), mediaUpload.single('fil
 }));
 
 module.exports = router;
+module.exports.DEFAULTS = DEFAULTS;

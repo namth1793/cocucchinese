@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucide-react';
+import useStudyTimer from '../hooks/useStudyTimer';
 import api from '../api/client';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
@@ -114,6 +115,8 @@ export default function HtmlLessonViewer() {
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
   const [last, setLast] = useState(null); // lần làm gần nhất đã lưu của phần này
+  // Thời gian học thật cho "Hồ sơ học tập".
+  useStudyTimer(lessonId, user);
 
   useEffect(() => {
     setLast(null);

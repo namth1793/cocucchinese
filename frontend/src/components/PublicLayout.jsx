@@ -154,8 +154,15 @@ export default function PublicLayout() {
   const isActive = (item) => (item.to === '/' ? isHome && !location.hash : location.pathname.startsWith(item.to) && item.to !== '/');
   const { progress, scrolled } = useScrollState();
 
+  // Màu giao diện: admin chọn (đỏ / xanh dương / xanh lá). Thêm ?mau=do, ?mau=xanhduong hoặc ?mau=xanh vào link để xem thử.
+  const THEME_CLASS = { do: '', xanhduong: 'theme-blue', xanh: 'theme-green' };
+  const FROM_ADMIN = { red: 'do', blue: 'xanhduong', green: 'xanh' };
+  const previewTheme = new URLSearchParams(location.search).get('mau');
+  if (previewTheme in THEME_CLASS) sessionStorage.setItem('hsk360_mau', previewTheme);
+  const themeChoice = sessionStorage.getItem('hsk360_mau') || FROM_ADMIN[content?.theme] || 'do';
+
   return (
-    <div className="pub-shell site">
+    <div className={`pub-shell site ${THEME_CLASS[themeChoice] || ''}`}>
       <span className="site-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="site-topbar">
         <div className="site-wrap site-topbar-inner">

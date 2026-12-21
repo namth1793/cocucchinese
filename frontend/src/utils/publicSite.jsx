@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import api from '../api/client';
+// Nội dung mặc định (sinh từ DEFAULTS ở backend/src/routes/homepage.js): máy chủ lỗi/chậm thì trang chủ
+// vẫn hiện đủ bố cục thay vì xoay tròn mãi.
+import HOME_DEFAULTS from '../constants/homeDefaults.json';
 
 /**
  * Dữ liệu dùng chung cho các trang công khai: nội dung trang chủ (admin sửa ở /admin/homepage)
@@ -15,7 +18,7 @@ const STALE_MS = 30000;
 function fetchSite() {
   if (!pending) {
     pending = Promise.all([
-      api.get('/homepage').then((r) => r.data).catch(() => null),
+      api.get('/homepage').then((r) => r.data).catch(() => HOME_DEFAULTS),
       api.get('/courses/catalog').then((r) => r.data).catch(() => ({ courses: [], stats: {} })),
       api.get('/library/public').then((r) => r.data).catch(() => []),
       api.get('/posts', { params: { limit: 6 } }).then((r) => r.data.items || []).catch(() => []),
