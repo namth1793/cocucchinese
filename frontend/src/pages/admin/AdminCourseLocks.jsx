@@ -18,7 +18,10 @@ export default function AdminCourseLocks() {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  // Số bài học thử khi bấm "Khoá" (theo từng khoá; chưa sửa = mặc định 2 bài).
+  const [counts, setCounts] = useState({});
 
+  const limit = data?.lockFreeLessons ?? 2;
   const load = () => api.get('/levels/locks').then((res) => setData(res.data)).catch(() => setError('Không tải được danh sách khoá học.'));
   useEffect(() => { load(); }, []);
 
@@ -26,7 +29,7 @@ export default function AdminCourseLocks() {
     setBusy(course.id);
     setError('');
     try {
-      const res = await api.put(`/levels/${course.id}/lock`, { unlocked });
+      const res = await api.put(`/levels/${course.id}/lock`, { unlocked, freeLessons: counts[course.id] ?? limit });
       setData((d) => ({ ...d, items: d.items.map((it) => (it.id === course.id ? res.data : it)) }));
     } catch (e) {
       setError(e?.response?.data?.error || `Không cập nhật được khoá "${course.name}".`);
@@ -38,7 +41,7 @@ export default function AdminCourseLocks() {
   // Khoá / mở hàng loạt (cả trang hoặc 1 nhóm).
   const setAll = async (unlocked, group) => {
     const scope = group ? `mọi khoá trong nhóm "${group.label}"` : 'TẤT CẢ khoá học';
-    const what = unlocked ? 'MỞ miễn phí toàn bộ' : 'KHOÁ (chỉ học thử vài bài đầu)';
+    const what = unlocked ? 'MỞ miễn phí toàn bộ' : `KHOÁ (chỉ học thử ${limit} bài đầu)`;
     if (!window.confirm(`${what} cho ${scope}?`)) return;
     setBusy(group ? group.key : 'all');
     setError('');
@@ -52,7 +55,6 @@ export default function AdminCourseLocks() {
     }
   };
 
-  const limit = data?.lockFreeLessons ?? 6;
   const items = data?.items || [];
   const openCount = items.filter((it) => it.unlocked).length;
 
@@ -61,11 +63,11 @@ export default function AdminCourseLocks() {
       <h2 style={{ marginTop: 0 }}>Khoá / Mở khoá khoá học</h2>
       <div className="card" style={{ margin: '0 0 14px', fontSize: 14, lineHeight: 1.6 }}>
         <div><LockOpen size={14} style={{ verticalAlign: -2, color: '#059669' }} /> <b>Miễn phí toàn bộ</b>: ai cũng học được mọi bài, không cần tài khoản.</div>
-        <div><Lock size={14} style={{ verticalAlign: -2, color: '#dc2626' }} /> <b>Đang bán</b>: học thử miễn phí <b>{limit} bài đầu</b> (khoá HSK) hoặc <b>5 bài đầu</b> (khoá khác).
-          Từ bài sau, học sinh phải đăng ký tài khoản và được giáo viên/admin <b>duyệt + mở đúng khoá đã mua</b>.</div>
+        <div><Lock size={14} style={{ verticalAlign: -2, color: '#dc2626' }} /> <b>Đã khoá</b>: chỉ học thử miễn phí <b>{limit} bài đầu</b> (đổi được số bài ở từng khoá).
+          Từ bài sau, học sinh phải đăng ký tài khoản và được admin mở khoá (Tài khoản &gt; học sinh &gt; tích khoá đã mua).</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
           <button type="button" className="btn-danger btn-sm" disabled={!!busy} onClick={() => setAll(false)}>
-            <Lock size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Chuyển tất cả sang "Đang bán"
+            <Lock size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Khoá tất cả (học thử {limit} bài)
           </button>
           <button type="button" className="btn-secondary btn-sm" disabled={!!busy} onClick={() => setAll(true)}>
             <LockOpen size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Mở miễn phí tất cả
@@ -76,7 +78,7 @@ export default function AdminCourseLocks() {
       {!data && !error && <p className="page-sub">Đang tải...</p>}
       {data && items.length === 0 && <p className="page-sub">Chưa có khoá học nào.</p>}
       {data && items.length > 0 && (
-        <p className="page-sub">Miễn phí toàn bộ: <b>{openCount}</b> khoá · Đang bán: <b>{items.length - openCount}</b> khoá.</p>
+        <p className="page-sub">Miễn phí toàn bộ: <b>{openCount}</b> khoá · Đã khoá: <b>{items.length - openCount}</b> khoá.</p>
       )}
 
       {groupCourses(items).map((g) => (
@@ -84,9 +86,9 @@ export default function AdminCourseLocks() {
           <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             {g.label}
             <span style={{ display: 'inline-flex', gap: 6, fontSize: 13, fontWeight: 400 }}>
-              <button type="button" className="link-btn" disabled={!!busy} onClick={() => setAll(false, g)}>Cả nhóm: Đang bán</button>
+              <button type="button" className="link-btn" disabled={!!busy} onClick={() => setAll(false, g)}>Khoá cả nhóm</button>
               ·
-              <button type="button" className="link-btn" disabled={!!busy} onClick={() => setAll(true, g)}>Cả nhóm: Miễn phí</button>
+              <button type="button" className="link-btn" disabled={!!busy} onClick={() => setAll(true, g)}>Mở cả nhóm</button>
             </span>
           </h3>
           <ul className="user-rows">
@@ -97,20 +99,28 @@ export default function AdminCourseLocks() {
                   <span className="user-row-meta">
                     <span className={`lock-badge ${c.unlocked ? 'is-open' : 'is-locked'}`}>
                       {c.unlocked ? <LockOpen size={13} /> : <Lock size={13} />}
-                      {c.unlocked ? 'Miễn phí toàn bộ' : `Đang bán · học thử ${c.freeLessons}/${c.lessonCount} bài đầu`}
+                      {c.unlocked ? 'Miễn phí toàn bộ' : `Đã khoá · học thử ${c.freeLessons}/${c.lessonCount} bài đầu`}
                     </span>
                     <span>{c.lessonCount} bài học</span>
                     {!c.listed && <span>Đang ẩn khỏi trang khoá học</span>}
                   </span>
                 </div>
                 <div className="user-row-actions">
-                  {c.unlocked ? (
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13 }}>
+                    Học thử
+                    <input type="number" min="0" max="50" style={{ width: 56 }} aria-label="Số bài học thử"
+                      value={counts[c.id] ?? (c.unlocked ? limit : c.freeLessons)}
+                      onChange={(e) => setCounts({ ...counts, [c.id]: Math.max(0, Math.min(50, parseInt(e.target.value, 10) || 0)) })} />
+                    bài
+                  </label>
+                  {(c.unlocked || (counts[c.id] !== undefined && counts[c.id] !== c.freeLessons)) && (
                     <button type="button" className="btn-danger btn-sm" disabled={busy === c.id} onClick={() => setLock(c, false)}>
-                      <Lock size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Chuyển sang đang bán
+                      <Lock size={14} style={{ verticalAlign: -2, marginRight: 4 }} />{c.unlocked ? 'Khoá' : 'Lưu số bài'}
                     </button>
-                  ) : (
+                  )}
+                  {c.unlocked ? null : (
                     <button type="button" className="btn-primary btn-sm" disabled={busy === c.id} onClick={() => setLock(c, true)}>
-                      <LockOpen size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Mở miễn phí
+                      <LockOpen size={14} style={{ verticalAlign: -2, marginRight: 4 }} />Mở khoá
                     </button>
                   )}
                 </div>

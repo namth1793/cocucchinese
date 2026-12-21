@@ -21,7 +21,7 @@ function AccessDenied({ courseId }) {
         {courseId
           ? (user
             ? 'Bạn đã học hết các bài học thử của khoá này. Liên hệ trung tâm để mua khoá, giáo viên sẽ mở khoá cho tài khoản của bạn.'
-            : 'Mỗi khoá được học thử miễn phí vài bài đầu (khoá HSK 6 bài, khoá khác 5 bài). Để học tiếp, hãy đăng ký tài khoản và chờ giáo viên duyệt mở khoá học.')
+            : 'Khoá này đang cho học thử miễn phí vài bài đầu. Để học tiếp, hãy đăng ký tài khoản, trung tâm sẽ mở khoá học cho bạn.')
           : 'Nội dung chỉ dành cho học viên đã đăng ký và thanh toán khoá học. Hãy xem thông tin khoá học hoặc liên hệ quản trị viên nếu bạn cho rằng đây là nhầm lẫn.'}
       </p>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -36,7 +36,7 @@ function AccessDenied({ courseId }) {
   );
 }
 
-/** Băng nhắc ở đầu mọi trang của bài học thử: vài bài đầu mở miễn phí (HSK 6 bài, khoá khác 5 bài). */
+/** Băng nhắc ở đầu mọi trang của bài học thử: vài bài đầu mở miễn phí (số bài admin đặt khi khoá khoá học). */
 function TrialBanner({ info }) {
   const { user } = useAuth();
   return (

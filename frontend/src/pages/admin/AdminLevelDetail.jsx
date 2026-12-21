@@ -34,7 +34,7 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
     outcomes: (level.outcomes || []).join('\n'),
     listed: level.listed !== false,
     examOnly: level.examOnly === true,
-    // '' = mặc định (khoá HSK học thử 5 bài, khoá khác miễn phí toàn bộ); 'all' = miễn phí toàn bộ; số = số bài học thử.
+    // '' = mặc định (miễn phí toàn bộ); 'all' = miễn phí toàn bộ; số = số bài học thử.
     freeLessons: level.freeLessons === -1 ? 'all' : Number.isInteger(level.freeLessons) ? String(level.freeLessons) : ''
   });
   const [error, setError] = useState('');
@@ -98,10 +98,9 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
       </div>
       <div className="form-field">
         <label>Học thử miễn phí</label>
-        <select value={form.freeLessons === '' || form.freeLessons === 'all' ? form.freeLessons : 'n'} onChange={(e) => setForm({ ...form, freeLessons: e.target.value === 'n' ? '5' : e.target.value })}>
-          <option value="">Mặc định (khoá HSK: 5 bài đầu · khoá khác: miễn phí toàn bộ)</option>
-          <option value="all">Miễn phí toàn bộ</option>
-          <option value="n">Chỉ miễn phí vài bài đầu</option>
+        <select value={form.freeLessons === '' || form.freeLessons === 'all' ? '' : 'n'} onChange={(e) => setForm({ ...form, freeLessons: e.target.value === 'n' ? '2' : e.target.value })}>
+          <option value="">Miễn phí toàn bộ (chưa khoá)</option>
+          <option value="n">Khoá: chỉ miễn phí vài bài đầu</option>
         </select>
         {form.freeLessons !== '' && form.freeLessons !== 'all' && (
           <input type="number" min="0" value={form.freeLessons} onChange={(e) => setForm({ ...form, freeLessons: e.target.value })} style={{ marginTop: 6 }} aria-label="Số bài học thử miễn phí" />

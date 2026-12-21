@@ -140,7 +140,7 @@ export default function App() {
         <Route index element={<RootIndex />} />
       </Route>
 
-      {/* Trang học: bài học thử (6 bài đầu khoá HSK, 5 bài đầu khoá khác) mở cho cả khách - quyền thật do backend kiểm tra */}
+      {/* Trang học: khoá chưa khoá + bài học thử của khoá đã khoá mở cho cả khách - quyền thật do backend kiểm tra */}
       <Route path="/tests/:testId" element={<TestViewer />} />
       {/* Điểm danh công khai ở menu trang chủ: file HTML tự có mật khẩu riêng */}
       <Route path="/diem-danh" element={<AdminClassroom isPublic />} />
