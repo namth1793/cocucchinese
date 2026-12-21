@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('../db');
 const storage = require('../storage');
-const { requireAuth, requireRole } = require('../middleware/auth');
+const { requireAuth, requireRole, requirePerm } = require('../middleware/auth');
 const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
 
@@ -240,6 +240,21 @@ router.put('/', requireAuth, requireRole('admin'), asyncHandler(async (req, res)
   if (existing) await db.update('settings', 'homepage', { value });
   else await db.insert('settings', { id: 'homepage', value });
   await db.logActivity(req.user.id, 'update_homepage', {});
+  res.json(value);
+}));
+
+// Chỉ sửa lịch khai giảng (quản trị phụ được tích "Sửa lịch khai giảng"): mọi phần khác của trang chủ giữ nguyên.
+const SCHEDULE_KEYS = ['schedule', 'classPlans', 'classChanges'];
+router.put('/schedule', requireAuth, requirePerm('schedule'), asyncHandler(async (req, res) => {
+  const current = await load();
+  const body = req.body || {};
+  const patch = {};
+  for (const k of SCHEDULE_KEYS) if (k in body && k in current) patch[k] = body[k];
+  const value = clean(SCHEMA, { ...current, ...patch }, current);
+  const existing = await db.find('settings', 'homepage');
+  if (existing) await db.update('settings', 'homepage', { value });
+  else await db.insert('settings', { id: 'homepage', value });
+  await db.logActivity(req.user.id, 'update_schedule', { fields: Object.keys(patch) });
   res.json(value);
 }));
 

@@ -218,6 +218,7 @@ export default function App() {
             <Route path="guide" element={<AdminGuide />} />
             <Route path="typography" element={<AdminTypography />} />
             <Route path="homepage" element={<AdminHomepage />} />
+            <Route path="schedule" element={<AdminHomepage scheduleOnly />} />
             <Route path="consultations" element={<AdminConsultations />} />
             <Route path="library" element={<AdminLibrary />} />
             <Route path="posts" element={<AdminPosts />} />

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUp, Check, ExternalLink, ImagePlus, Plus, Trash2 } from 'lucide-react';
 import api from '../../api/client';
@@ -191,9 +191,15 @@ function ClassRunsEditor({ data, setList }) {
   );
 }
 
+// Trang "Lịch khai giảng" của quản trị phụ: dùng lại trang này nhưng chỉ hiện các mục lịch khai giảng.
+const ScheduleOnly = createContext(false);
+const isScheduleSection = (title) => /khai giảng/i.test(String(title || ''));
+
 function Section({ title, desc, children, open = false }) {
+  const scheduleOnly = useContext(ScheduleOnly);
   // Chỉ quyết định mở sẵn lúc vào trang; sau đó người dùng tự đóng/mở (không tự đóng khi thêm mục).
-  const [initiallyOpen] = useState(open);
+  const [initiallyOpen] = useState(open || scheduleOnly);
+  if (scheduleOnly && !isScheduleSection(title)) return null;
   return (
     <details className="hpa-section" open={initiallyOpen}>
       <summary>{title}{desc && <small>{desc}</small>}</summary>
@@ -203,7 +209,7 @@ function Section({ title, desc, children, open = false }) {
 }
 
 /** Admin tự sửa nội dung trang chủ công khai: liên hệ, banner, lý do chọn, tin tức, video, giảng viên, cảm nhận. */
-export default function AdminHomepage() {
+export default function AdminHomepage({ scheduleOnly = false }) {
   const [data, setData] = useState(null);
   const [saved, setSaved] = useState('');
   const [saving, setSaving] = useState(false);
@@ -232,11 +238,11 @@ export default function AdminHomepage() {
     setSaving(true);
     setError('');
     try {
-      const { data: value } = await api.put('/homepage', data);
+      const { data: value } = await api.put(scheduleOnly ? '/homepage/schedule' : '/homepage', data);
       setData(value);
       setSaved(JSON.stringify(value));
       setHomepageContent(value);
-      setMsg('Đã lưu - trang chủ đã cập nhật.');
+      setMsg(scheduleOnly ? 'Đã lưu - lịch khai giảng đã cập nhật.' : 'Đã lưu - trang chủ đã cập nhật.');
     } catch (err) {
       setError(err.response?.data?.error || 'Lưu thất bại, vui lòng thử lại.');
     } finally {
@@ -251,9 +257,11 @@ export default function AdminHomepage() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
+    <ScheduleOnly.Provider value={scheduleOnly}>
     <div className="hpa">
-      <h2 style={{ marginTop: 0 }}>Trang web & liên hệ</h2>
-      <div className="card hpa-quickstart">
+      <h2 style={{ marginTop: 0 }}>{scheduleOnly ? 'Lịch khai giảng' : 'Trang web & liên hệ'}</h2>
+      {scheduleOnly && <p className="page-sub" style={{ marginTop: 0 }}>Thêm, sửa, xoá lớp khai giảng. Sửa xong bấm <b>"Lưu thay đổi"</b> ở cuối trang. Các phần khác của trang chủ chỉ quản trị chính sửa được.</p>}
+      {!scheduleOnly && <div className="card hpa-quickstart">
         <b>Bắt đầu nhanh - làm theo thứ tự:</b>
         <ol>
           <li><b>Thông tin liên hệ:</b> nhập Hotline và link Zalo → nút <b>Gọi / Zalo</b> nổi ở góc màn hình sẽ tự hiện. Ô nào để trống thì trang web tự ẩn.</li>
@@ -263,7 +271,7 @@ export default function AdminHomepage() {
           <li>Sửa xong bấm nút đỏ <b>"Lưu thay đổi"</b> ở cuối trang.</li>
         </ol>
         <small className="hpa-hint">Bấm vào tiêu đề từng mục bên dưới để mở ra sửa. Link có thể là trang trong web (<code>/courses</code>) hoặc địa chỉ đầy đủ (<code>https://...</code>).</small>
-      </div>
+      </div>}
       <a href="/" target="_blank" rel="noopener noreferrer" className="hpa-preview-link"><ExternalLink size={14} /> Xem trang chủ</a>
 
       <Section title="Thông tin liên hệ & mạng xã hội" desc="Hiện ở thanh trên cùng, nút gọi, form đăng ký và chân trang" open>
@@ -538,5 +546,6 @@ export default function AdminHomepage() {
         <button type="button" className="btn-primary" onClick={save} disabled={saving || !dirty}>{saving ? 'Đang lưu...' : 'Lưu thay đổi'}</button>
       </div>
     </div>
+    </ScheduleOnly.Provider>
   );
 }
