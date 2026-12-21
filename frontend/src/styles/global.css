@@ -2495,3 +2495,8 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .perm-admin-row { align-items: flex-start; }
 .perm-admin-row .user-row-info { flex: 1; min-width: 0; }
 .perm-admin-row .perm-boxes { margin-bottom: 0; }
+/* Trang Tài liệu miễn phí: banner khoá học nhỏ cuối trang */
+.free-docs-course-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 32px 0 8px; padding: 12px 16px; border-radius: 12px; background: #FFF7ED; border: 1px solid #FED7AA; color: #7C2D12; text-decoration: none; font-size: 14.5px; line-height: 1.45; }
+.free-docs-course-banner > span { flex: 1 1 260px; }
+.free-docs-course-banner em { font-style: normal; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; color: var(--primary); white-space: nowrap; }
+.free-docs-course-banner:hover em { text-decoration: underline; }

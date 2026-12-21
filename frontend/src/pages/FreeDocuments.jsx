@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { ArrowRight, GraduationCap, Search } from 'lucide-react';
 import { usePublicSite, useReveal } from '../utils/publicSite';
 import { LibraryCard } from './Home';
 import { BOOK_CATEGORIES, bookGroup } from '../utils/bookCategory';
 
 /**
  * Trang "Tài liệu miễn phí" (/tai-lieu): mọi tài liệu admin tích "Hiện công khai" ở Kho tài liệu.
- * Chỉ có sách (không quảng cáo khoá học): lọc theo 3 loại sách, tìm theo tên.
+ * Chỉ có sách: lọc theo 3 loại sách, tìm theo tên. Cuối trang có 1 banner nhỏ dẫn sang trang khoá học.
  */
 export default function FreeDocuments() {
   const { library } = usePublicSite();
@@ -48,6 +48,13 @@ export default function FreeDocuments() {
       <div className="hp-library-grid free-docs-grid">
         {list.map((b, i) => <LibraryCard key={b.id} book={b} index={i} />)}
       </div>
+
+      {/* Banner khoá học nhỏ, tách riêng cuối trang (kho tài liệu chỉ có sách). */}
+      <Link to="/courses" className="free-docs-course-banner">
+        <GraduationCap size={22} />
+        <span><b>Muốn học bài bản theo lộ trình?</b> Xem các khoá học HSK, giao tiếp và tiếng Trung trẻ em tại HSK360</span>
+        <em>Xem khoá học <ArrowRight size={15} /></em>
+      </Link>
 
     </div>
   );
