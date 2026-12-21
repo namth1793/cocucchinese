@@ -27,7 +27,9 @@ const COLLECTIONS = [
   // Bài viết Kho kiến thức (chuẩn SEO).
   'posts',
   // Thời gian học thật: mỗi học viên x mỗi ngày 1 bản ghi (hồ sơ học tập).
-  'studyTime'
+  'studyTime',
+  // Phòng thi ảo: đề thi dạng câu hỏi (mockExams) và lượt thi của học viên (mockExamAttempts).
+  'mockExams', 'mockExamAttempts'
 ];
 
 function emptyDb() {

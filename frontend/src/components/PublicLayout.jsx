@@ -57,6 +57,7 @@ function buildNav(content, courses, library, posts, rooms) {
     library?.length ? { label: 'Tài liệu miễn phí', to: '/tai-lieu' } : null,
     posts?.length ? { label: 'Kiến thức', to: '/bai-viet' } : null,
     rooms?.length ? { label: 'Lớp học online', to: '/lop-hoc-online' } : null,
+    { label: 'Phòng thi ảo', to: '/phong-thi' },
     { label: 'Văn hoá', to: '#van-hoa' },
     { label: 'Điểm danh', to: '/diem-danh' },
     { label: 'Liên hệ', to: '#dang-ky' }

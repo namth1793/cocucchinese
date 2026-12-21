@@ -80,6 +80,7 @@ app.use('/api/html-pages', require('./routes/htmlPages'));
 app.use('/api/classroom', require('./routes/classroom'));
 app.use('/api/tuition', require('./routes/tuition'));
 app.use('/api/course-tests', require('./routes/courseTests'));
+app.use('/api/mock-exams', require('./routes/mockExams'));
 app.use('/api/test-results', require('./routes/testResults'));
 app.use('/api/lesson-documents', require('./routes/lessonDocuments'));
 app.use('/api/media', require('./routes/media'));

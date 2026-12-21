@@ -38,12 +38,15 @@ export default function TestResults() {
             {g.part && <p className="result-group-part">{g.part}</p>}
             <p className="result-group-meta">
               {[g.courseName, `${g.items.length} lần làm`, best && `cao nhất ${scoreText(best)}`].filter(Boolean).join(' · ')}
+              {g.source === 'mock' && (
+                <> · <Link to={`/phong-thi/${g.testId}`}>Thi lại</Link></>
+              )}
               {g.source === 'html' && g.lessonId && (
                 <> · <Link to={`/lessons/${g.lessonId}/html/${g.testId}`}>Làm lại</Link></>
               )}
             </p>
             {g.items.map((r, i) => (
-              <Link key={r.id} to={`/results/${r.id}`} className="lesson-row">
+              <Link key={r.id} to={r.source === 'mock' && r.attemptId ? `/phong-thi/ket-qua/${r.attemptId}` : `/results/${r.id}`} className="lesson-row">
                 <div className="lesson-row-main">
                   <div className="lesson-row-title">Lần {g.items.length - i}</div>
                   <div className="lesson-row-desc">{formatTime(r.createdAt)}</div>
