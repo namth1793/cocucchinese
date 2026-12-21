@@ -114,6 +114,31 @@ async function buildMeta(pathname, site, api) {
     };
   }
 
+  // ---------- Phòng thi ảo: tổng + từng phòng HSK 1–6, HSKK 1–6 ----------
+  if (path === '/phong-thi' || /^\/phong-thi\/cap\/hskk?-[1-6]$/.test(path)) {
+    const m = path.match(/(hskk?)-([1-6])$/);
+    if (!m) {
+      return {
+        title: `Phòng thi ảo HSK, HSKK online – Thi thử như thi thật | ${SITE_NAME}`,
+        ogTitle: `Phòng thi ảo HSK 1–6, HSKK 1–6 - ${SITE_NAME}`,
+        description: 'Thi thử HSK 1–6 và HSKK 1–6 online như phòng thi thật: kiểm tra tai nghe, micro, có đồng hồ, chấm điểm ngay, xem đáp án. Miễn phí.',
+        image: `${site}/og-default.jpg`, url: `${site}/phong-thi`, type: 'website',
+        jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi']])]
+      };
+    }
+    const label = `${m[1].toUpperCase()} ${m[2]}`;
+    const speak = m[1] === 'hskk';
+    return {
+      title: `Đề thi thử ${label} online có đáp án – Phòng thi ảo | ${SITE_NAME}`,
+      ogTitle: `Phòng thi ${label} - ${SITE_NAME}`,
+      description: speak
+        ? `Luyện thi nói ${label} online: nghe và nhắc lại, nhìn tranh nói, trả lời câu hỏi; ghi âm, nghe lại, giáo viên / AI chấm điểm.`
+        : `Đề thi thử ${label} online như thi thật: có đồng hồ, chấm điểm từng kỹ năng nghe, đọc, viết và xem đáp án chi tiết. Miễn phí.`,
+      image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
+      jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], [`Phòng thi ${label}`, path]])]
+    };
+  }
+
   // ---------- Tài liệu miễn phí ----------
   if (path === '/tai-lieu') {
     return {
@@ -351,7 +376,7 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
+  path: ['/', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
   excludedPath: ['/lessons/*/html/*'],
   onError: 'bypass'
 };

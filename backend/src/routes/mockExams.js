@@ -13,6 +13,9 @@ const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { streamHtml } = require('../utils/resultCapture');
 const aiGrader = require('../services/aiSpeakGrader');
+const examIntro = require('../services/examIntroWriter');
+const posts = require('./posts');
+const { levelById, levelOf } = require('../utils/examLevels');
 
 /**
  * Phòng thi ảo (giống phòng thi thật trên máy): đề gồm nhiều phần (Nghe / Đọc / Viết), mỗi phần
@@ -107,6 +110,12 @@ function cleanExam(body, partial = false) {
   if (has('room')) out.room = ROOMS.includes(body.room) ? body.room : 'hsk';
   if (has('kind')) out.kind = KINDS.includes(body.kind) ? body.kind : 'questions';
   if (has('levelId')) out.levelId = str(body.levelId, 60) || null;
+  // Phòng thi theo cấp (HSK 1–6, HSKK Sơ/Trung/Cao cấp): chọn cấp thì tự đặt phòng + nhãn cấp độ.
+  if (has('examLevel')) {
+    const lv = levelById(body.examLevel);
+    out.examLevel = lv ? lv.id : null;
+    if (lv) { out.room = lv.room; out.hskLabel = lv.label; }
+  }
   if (has('durationMinutes')) {
     const n = Number(body.durationMinutes);
     out.durationMinutes = Number.isFinite(n) && n > 0 ? Math.min(Math.round(n), 600) : 40;
@@ -130,7 +139,9 @@ const hasContent = (exam) => (isHtml(exam) ? !!exam.fileKey : questionCount(exam
 
 /** Thông tin đề cho danh sách (không có câu hỏi). */
 function summary(exam, extra = {}) {
+  const lv = levelOf(exam);
   return {
+    examLevel: lv ? lv.id : null, introPostId: exam.introPostId || null,
     id: exam.id, title: exam.title, description: exam.description || '', hskLabel: exam.hskLabel || '',
     room: exam.room === 'hskk' ? 'hskk' : 'hsk', kind: isHtml(exam) ? 'html' : 'questions',
     hasFile: !!exam.fileKey, originalName: exam.originalName || '', version: exam.version || 0,
@@ -334,8 +345,10 @@ router.get('/:id', optionalAuth, asyncHandler(async (req, res) => {
   if (!exam || (exam.published !== true && !access.isStaff(req.user))) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
   const level = exam.levelId ? await db.find('levels', exam.levelId) : null;
   const doing = req.user ? (await db.findWhere('mockExamAttempts', (a) => a.userId === req.user.id && a.examId === exam.id && a.status === 'doing'))[0] : null;
+  const intro = exam.introPostId ? await db.find('posts', exam.introPostId) : null;
   res.json(summary(exam, {
     courseName: level ? level.name : '',
+    introSlug: intro && intro.status === 'published' ? intro.slug : null,
     locked: !(await canTake(req.user, exam)),
     inProgress: doing && Date.now() <= new Date(doing.endsAt).getTime() + GRACE_MS ? { endsAt: doing.endsAt } : null
   }));
@@ -433,6 +446,7 @@ router.post('/import', requireAuth, staffOnly, sourceFileUpload.array('files', 2
       ...cleanExam({
         title: str(req.body.title, 200) || str(out.title, 200) || 'Đề nhập từ file',
         hskLabel: str(req.body.hskLabel, 60), room, kind: 'questions', free: true, published: false,
+        ...(levelById(req.body.examLevel) ? { examLevel: req.body.examLevel, room: levelById(req.body.examLevel).room, hskLabel: levelById(req.body.examLevel).label } : {}),
         durationMinutes: out.durationMinutes || (room === 'hskk' ? 20 : 60), passPercent: 60, sections
       }),
       order: (await db.all('mockExams')).length + 1,
@@ -519,6 +533,13 @@ router.put('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const patch = cleanExam(req.body || {}, true);
   if (patch.levelId && !(await db.find('levels', patch.levelId))) return res.status(400).json({ error: 'Khoá học không hợp lệ' });
   const updated = await db.update('mockExams', exam.id, patch);
+  // Đề vừa được hiện cho học viên: bài viết SEO tự viết đang nháp (vì đề còn ẩn) thì đăng luôn.
+  if (patch.published === true && updated.introPostId) {
+    const post = await db.find('posts', updated.introPostId);
+    if (post && post.status === 'draft' && post.autoPublishWithExam) {
+      await db.update('posts', post.id, { status: 'published', publishedAt: new Date().toISOString(), autoPublishWithExam: false });
+    }
+  }
   res.json({ ...summary(updated), sections: updated.sections || [] });
 }));
 
@@ -532,6 +553,38 @@ router.delete('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   for (const a of doing) await db.remove('mockExamAttempts', a.id);
   await db.logActivity(req.user.id, 'delete_mock_exam', { examId: exam.id, title: exam.title });
   res.json({ success: true });
+}));
+
+// ---------- Bài viết SEO cho đề (giống bài giới thiệu sách) ----------
+// Viết bài "Đề thi thử ... online có đáp án" vào mục Viết bài, có link vào đề và phòng thi cùng cấp.
+// Đề đang hiện -> đăng luôn; đề còn ẩn -> để nháp, tự đăng khi admin bấm hiện đề.
+// Đã có bài: chỉ viết lại khi gửi replace=true và bài vẫn là nháp (bài đã đăng thì sửa tay ở Viết bài).
+router.post('/:id/intro', requireAuth, staffOnly, asyncHandler(async (req, res) => {
+  const exam = await db.find('mockExams', req.params.id);
+  if (!exam) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
+  const old = exam.introPostId ? await db.find('posts', exam.introPostId) : null;
+  if (old && old.status === 'published') return res.status(409).json({ error: 'Bài viết của đề đã đăng - vào mục Viết bài để sửa trực tiếp.', postId: old.id, slug: old.slug });
+  if (old && !(req.body && req.body.replace)) return res.status(409).json({ error: 'Đề này đã có bài viết (bản nháp).', postId: old.id });
+  const lv = levelOf(exam);
+  const draft = await examIntro.writeIntro({ exam: summary(exam), full: exam, level: lv });
+  const publish = exam.published === true;
+  const f = posts.fields({
+    title: draft.title, seoTitle: draft.seoTitle, description: draft.description, focusKeyword: draft.focusKeyword,
+    category: (old && old.category) || (lv && lv.room === 'hskk' ? 'Đề thi thử HSKK' : 'Đề thi thử HSK'),
+    coverUrl: (old && old.coverUrl) || '', coverAlt: draft.title,
+    author: req.user.name || '', content: draft.html, status: publish ? 'published' : 'draft'
+  });
+  const extra = { publishedAt: publish ? new Date().toISOString() : null, fromExamId: exam.id, autoPublishWithExam: !publish };
+  let post;
+  if (old) post = await db.update('posts', old.id, { ...f, ...extra });
+  else {
+    post = await db.insert('posts', {
+      ...f, ...extra, slug: await posts.uniqueSlug(lv && !posts.slugify(exam.title).includes(posts.slugify(lv.label)) ? `${lv.label} ${exam.title}` : exam.title), seoScore: null, createdBy: req.user.id, views: 0
+    });
+  }
+  await db.update('mockExams', exam.id, { introPostId: post.id });
+  await db.logActivity(req.user.id, 'mock_exam_intro', { examId: exam.id, postId: post.id, ai: draft.ai });
+  res.json({ postId: post.id, slug: post.slug, published: post.status === 'published', ai: draft.ai, aiError: draft.aiError || null, aiConfigured: examIntro.isConfigured() });
 }));
 
 // ---------- Ghi âm câu nói (HSKK) ----------

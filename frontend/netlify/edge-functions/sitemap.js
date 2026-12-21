@@ -25,6 +25,8 @@ export default async (request) => {
     { loc: '/courses', priority: '0.9', changefreq: 'weekly' },
     { loc: '/tai-lieu', priority: '0.7', changefreq: 'weekly', lastmod: data.docsUpdated },
     { loc: '/bai-viet', priority: '0.7', changefreq: 'weekly' },
+    { loc: '/phong-thi', priority: '0.8', changefreq: 'weekly' },
+    ...['hsk', 'hskk'].flatMap((r) => [1, 2, 3, 4, 5, 6].map((n) => ({ loc: `/phong-thi/cap/${r}-${n}`, priority: '0.7', changefreq: 'weekly' }))),
     { loc: '/lop-hoc-online', priority: '0.6', changefreq: 'weekly' },
     { loc: '/chinh-sach-bao-mat', priority: '0.2', changefreq: 'yearly' },
     { loc: '/dieu-khoan-su-dung', priority: '0.2', changefreq: 'yearly' },
