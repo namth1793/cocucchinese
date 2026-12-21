@@ -41,11 +41,14 @@ function fields(body) {
     downloadUrl: cleanUrl(body.downloadUrl),
     showOnHome: bool(body.showOnHome),
     // Tài liệu "xịn": khách phải để lại tên + số Zalo/điện thoại mới tải hoặc đọc được (thành 1 yêu cầu tư vấn).
-    needContact: bool(body.needContact)
+    needContact: bool(body.needContact),
+    // Sách có bản quyền (giáo trình NXB...): chỉ cho đọc thử vài trang đầu trên web, không cho tải / đọc cả cuốn.
+    previewOnly: bool(body.previewOnly),
+    previewCount: Math.min(30, Math.max(1, Math.round(Number(body.previewCount)) || 10))
   };
 }
 
-const isPublic = (book) => book.showOnHome === true && (book.fileUrl || book.downloadUrl);
+const isPublic = (book) => book.showOnHome === true && (book.fileUrl || book.downloadUrl || (book.previewUrls || []).length > 0);
 
 /** Thông tin công khai - không lộ fileUrl gốc / người tải lên; tải qua /:id/download. */
 const publicBook = (b, introSlug) => ({
@@ -55,6 +58,8 @@ const publicBook = (b, introSlug) => ({
   size: b.fileUrl ? b.size || 0 : 0,
   external: !b.fileUrl && !!b.downloadUrl,
   needContact: b.needContact === true,
+  previewOnly: b.previewOnly === true,
+  previewUrls: b.previewOnly === true ? (b.previewUrls || []) : [],
   // Bài giới thiệu sách (Kho kiến thức) - chỉ khi bài đã đăng.
   introSlug: introSlug || null
 });
@@ -90,6 +95,7 @@ router.post('/:id/request', contactLimit, asyncHandler(async (req, res) => {
 router.get('/:id/download', asyncHandler(async (req, res) => {
   const book = await db.find('libraryBooks', req.params.id);
   if (!book || !isPublic(book)) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
+  if (book.previewOnly) return res.status(403).json({ error: 'Sách này chỉ cho đọc thử trên web, không tải về được' });
   if (book.needContact) {
     let ok = false;
     try { const p = jwt.verify(String(req.query.ma || ''), JWT_SECRET); ok = p.kind === 'lib' && p.book === book.id; } catch { ok = false; }
@@ -191,6 +197,17 @@ router.post('/:id/cover', ...staff, mediaUpload.single('file'), asyncHandler(asy
     console.error(e);
     res.status(500).json({ error: 'Tải ảnh bìa lên thất bại' });
   }
+}));
+
+// Trang đọc thử (ảnh các trang đầu do trình duyệt admin dựng từ file sách) - thay toàn bộ bộ ảnh cũ.
+router.post('/:id/preview', ...staff, mediaUpload.array('files', 30), asyncHandler(async (req, res) => {
+  const book = await db.find('libraryBooks', req.params.id);
+  if (!book) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
+  const files = (req.files || []).filter((f) => COVER_TYPES.includes(f.mimetype));
+  if (!files.length) return res.status(400).json({ error: 'Thiếu ảnh trang đọc thử' });
+  const urls = [];
+  for (const f of files) urls.push((await storage.saveCover(f.buffer, f.originalname || 'trang.jpg', f.mimetype)).url);
+  res.json(await db.update('libraryBooks', book.id, { previewUrls: urls }));
 }));
 
 router.delete('/:id/cover', ...staff, asyncHandler(async (req, res) => {
