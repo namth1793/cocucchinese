@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, RotateCcw, Square, Star } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
+import { WritingBox, countHan } from './MockTools';
 
 /** Ảnh / audio của đề: file trên máy chủ cần đăng nhập nên tải qua useAuthMedia. */
 export function MxImage({ src, className, alt = '' }) {
@@ -167,6 +168,14 @@ export default function MockQuestion({ number, question, section, value, onChang
         ) : (
           <SpeakRecorder value={value} seconds={q.speakSeconds || 30} onRecorded={onRecorded} />
         )
+      ) : q.type === 'text' && (!q.answer || q.minChars) ? (
+        <WritingBox
+          value={given}
+          readOnly={!!review}
+          minChars={q.minChars}
+          sampleCount={review && q.sampleAnswer ? countHan(q.sampleAnswer) : 0}
+          onChange={(v) => onChange && onChange(v)}
+        />
       ) : q.type === 'text' ? (
         <textarea
           className="mx-text"
@@ -198,7 +207,7 @@ export default function MockQuestion({ number, question, section, value, onChang
       {review && (
         <div className="mx-review-note">
           {review.correct === null
-            ? <b className="wait">{q.type === 'speak' ? 'Bài nói: chờ giáo viên chấm.' : 'Câu tự luận: chờ giáo viên chấm.'}</b>
+            ? <b className="wait">{review.practice ? 'Tự luận — em tự đối chiếu với bài mẫu và tiêu chí chấm bên dưới.' : q.type === 'speak' ? 'Bài nói: chờ giáo viên chấm.' : 'Câu tự luận: chờ giáo viên chấm.'}</b>
             : typeof review.points === 'number'
               ? <b className={review.correct ? 'ok' : 'no'}>{review.by === 'ai' ? 'AI chấm' : 'Giáo viên chấm'}: {review.points}/{review.max} điểm</b>
               : review.correct ? <b className="ok">Đúng</b>
@@ -209,6 +218,9 @@ export default function MockQuestion({ number, question, section, value, onChang
             <> · Đáp án đúng: <b>{q.type === 'judge' ? (q.answer === 'true' ? '✓ Đúng' : '✗ Sai') : q.answer.split('|')[0]}</b></>
           )}
           {q.explanation && <div style={{ marginTop: 6, whiteSpace: 'pre-wrap' }}>{q.explanation}</div>}
+          {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div>{q.hints}</div>}
+          {q.criteria && <div className="mx-note-block"><div className="mx-note-title">📋 Tiêu chí chấm điểm</div>{q.criteria}</div>}
+          {q.sampleAnswer && <div className="mx-note-block sample"><div className="mx-note-title">📝 Bài mẫu tham khảo ({countHan(q.sampleAnswer)} chữ Hán)</div>{q.sampleAnswer}</div>}
           {gradeSlot}
         </div>
       )}

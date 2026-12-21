@@ -12,6 +12,7 @@ const { JWT_SECRET } = require('../middleware/auth');
 const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { streamHtml } = require('../utils/resultCapture');
+const aiGrader = require('../services/aiSpeakGrader');
 
 /**
  * Phòng thi ảo (giống phòng thi thật trên máy): đề gồm nhiều phần (Nghe / Đọc / Viết), mỗi phần
@@ -70,7 +71,14 @@ function cleanQuestion(q) {
     answer: str(q && q.answer, 500),
     explanation: str(q && q.explanation, 4000),
     points: Number.isFinite(points) && points > 0 ? Math.min(points, 100) : 1,
-    ...(type === 'speak' ? { speakSeconds: clampInt(q && q.speakSeconds, 5, 300, 30), prepSeconds: clampInt(q && q.prepSeconds, 0, 600, 0) } : {})
+    ...(type === 'speak' ? { speakSeconds: clampInt(q && q.speakSeconds, 5, 300, 30), prepSeconds: clampInt(q && q.prepSeconds, 0, 600, 0) } : {}),
+    // Bài viết / bài nói: số chữ tối thiểu, bài mẫu, gợi ý làm bài, tiêu chí chấm (hiện khi chữa bài).
+    ...(type === 'text' || type === 'speak' ? {
+      minChars: clampInt(q && q.minChars, 0, 2000, 0),
+      sampleAnswer: str(q && q.sampleAnswer, 8000),
+      hints: str(q && q.hints, 8000),
+      criteria: str(q && q.criteria, 8000)
+    } : {})
   };
 }
 
@@ -81,6 +89,10 @@ function cleanSections(list) {
     skill: SKILLS.includes(s && s.skill) ? s.skill : 'nghe',
     instruction: str(s && s.instruction, 2000),
     audioUrl: url(s && s.audioUrl),
+    // Bài đọc dùng chung cho các câu của phần (ghim đầu trang) và lời nghe (hiện khi chữa bài).
+    passage: str(s && s.passage, 20000),
+    passageImageUrl: url(s && s.passageImageUrl),
+    transcript: str(s && s.transcript, 30000),
     sharedOptions: cleanOptions(s && s.sharedOptions),
     questions: (Array.isArray(s && s.questions) ? s.questions : []).slice(0, 200).map(cleanQuestion)
   }));
@@ -104,6 +116,7 @@ function cleanExam(body, partial = false) {
     out.passPercent = Number.isFinite(n) && n >= 0 && n <= 100 ? n : 60;
   }
   if (has('free')) out.free = body.free === true;
+  if (has('allowPractice')) out.allowPractice = body.allowPractice !== false;
   if (has('published')) out.published = body.published === true;
   if (has('order') && body.order !== undefined && body.order !== '') out.order = Number(body.order) || 0;
   if (has('sections')) out.sections = cleanSections(body.sections);
@@ -123,6 +136,7 @@ function summary(exam, extra = {}) {
     hasFile: !!exam.fileKey, originalName: exam.originalName || '', version: exam.version || 0,
     levelId: exam.levelId || null, durationMinutes: exam.durationMinutes || 40, passPercent: exam.passPercent ?? 60,
     free: exam.free === true, published: exam.published === true, order: exam.order ?? 0,
+    allowPractice: exam.allowPractice !== false,
     questionCount: questionCount(exam),
     sections: (exam.sections || []).map((s) => ({ id: s.id, title: s.title, skill: s.skill, count: (s.questions || []).length })),
     updatedAt: exam.updatedAt || exam.createdAt,
@@ -136,8 +150,10 @@ function forStudent(exam) {
     ...summary(exam),
     sections: (exam.sections || []).map((s) => ({
       id: s.id, title: s.title, skill: s.skill, instruction: s.instruction, audioUrl: s.audioUrl,
+      passage: s.passage || '', passageImageUrl: s.passageImageUrl || '',
       sharedOptions: s.sharedOptions || [],
-      questions: (s.questions || []).map(({ answer, explanation, ...q }) => q)
+      // Lúc thi: bỏ đáp án, lời giải, bài mẫu, gợi ý, tiêu chí chấm (chỉ hiện khi chữa bài / sau khi nộp).
+      questions: (s.questions || []).map(({ answer, explanation, sampleAnswer, hints, criteria, ...q }) => q)
     }))
   };
 }
@@ -187,18 +203,26 @@ function grade(exam, answers, manual = {}) {
     });
     return { id: s.id, title: s.title, skill: s.skill, correct, total, pending, raw, rawMax, scaled: rawMax ? Math.round((raw / rawMax) * 100) : 0 };
   });
-  const graded = sections.filter((s) => s.rawMax > 0);
-  const score = graded.reduce((n, s) => n + s.scaled, 0);
+  // Điểm như HSK thật: mỗi KỸ NĂNG (Nghe / Đọc / Viết / Nói) quy về thang 100, dù chia thành nhiều phần.
+  const skills = [];
+  sections.forEach((s) => {
+    let k = skills.find((x) => x.skill === s.skill);
+    if (!k) { k = { skill: s.skill, raw: 0, rawMax: 0, correct: 0, total: 0, pending: 0 }; skills.push(k); }
+    k.raw += s.raw; k.rawMax += s.rawMax; k.correct += s.correct; k.total += s.total; k.pending += s.pending;
+  });
+  skills.forEach((k) => { k.scaled = k.rawMax ? Math.round((k.raw / k.rawMax) * 100) : 0; });
+  const graded = skills.filter((k) => k.rawMax > 0);
+  const score = graded.reduce((n, k) => n + k.scaled, 0);
   const max = graded.length * 100;
   const passed = max > 0 && (score / max) * 100 >= (exam.passPercent ?? 60);
-  return { results, sections, score, max, passed };
+  return { results, sections, skills, score, max, passed };
 }
 
 function presentAttempt(a, exam) {
   return {
     id: a.id, examId: a.examId, examTitle: exam ? exam.title : (a.examTitle || ''), status: a.status,
     startedAt: a.startedAt, endsAt: a.endsAt, submittedAt: a.submittedAt || null,
-    score: a.score ?? null, max: a.max ?? null, passed: !!a.passed, sections: a.sections || [],
+    score: a.score ?? null, max: a.max ?? null, passed: !!a.passed, sections: a.sections || [], skills: a.skills || [],
     timeSpent: a.timeSpent || 0,
     pendingCount: (a.sections || []).reduce((n, s) => n + (s.pending || 0), 0)
   };
@@ -289,7 +313,7 @@ router.post('/attempts/:attemptId/submit', requireAuth, asyncHandler(async (req,
   const submittedAt = new Date().toISOString();
   const timeSpent = Math.max(0, Math.round((Math.min(Date.now(), new Date(attempt.endsAt).getTime()) - new Date(attempt.startedAt).getTime()) / 1000));
   const updated = await db.update('mockExamAttempts', attempt.id, {
-    status: 'done', answers, results: g.results, sections: g.sections, score: g.score, max: g.max, passed: g.passed,
+    status: 'done', answers, results: g.results, sections: g.sections, skills: g.skills, score: g.score, max: g.max, passed: g.passed,
     submittedAt, timeSpent, examTitle: exam.title
   });
   // Ghi thêm vào "Kết quả bài làm" chung của học viên (và mail báo điểm nếu bật).
@@ -364,9 +388,64 @@ router.post('/:id/guest-submit', guestLimit, asyncHandler(async (req, res) => {
   res.json({
     id: null, guest: true, examId: exam.id, examTitle: exam.title, status: 'done', submittedAt: new Date().toISOString(),
     timeSpent: Number.isFinite(spent) && spent > 0 ? Math.min(Math.round(spent), 36000) : 0,
-    score: g.score, max: g.max, passed: g.passed, sections: g.sections, results: g.results,
+    score: g.score, max: g.max, passed: g.passed, sections: g.sections, skills: g.skills, results: g.results,
     exam: guestUrls(exam, { ...summary(exam), sections: exam.sections || [] })
   });
+}));
+
+// Chế độ chữa bài / luyện tập: không tính giờ, không lưu điểm, có đáp án + lời giải + lời nghe để học viên tự đối chiếu.
+router.get('/:id/practice', optionalAuth, asyncHandler(async (req, res) => {
+  const exam = await db.find('mockExams', req.params.id);
+  if (!exam || (exam.published !== true && !access.isStaff(req.user))) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
+  if (exam.allowPractice === false && !access.isStaff(req.user)) return res.status(403).json({ error: 'Đề này không mở chế độ chữa bài.' });
+  if (!(await canTake(req.user, exam))) return res.status(req.user ? 403 : 401).json({ error: req.user ? 'Đề thi này dành cho học viên của khoá học.' : 'Đăng nhập để làm đề thi này.' });
+  if (isHtml(exam) || !questionCount(exam)) return res.status(400).json({ error: 'Đề này không có chế độ chữa bài.' });
+  const full = { ...summary(exam), sections: exam.sections || [] };
+  res.json({ exam: req.user ? full : guestUrls(exam, full) });
+}));
+
+// Nhập đề giấy (PDF / ảnh chụp) bằng AI -> tạo đề NHÁP (ẩn) để admin xem lại, gắn tranh / audio rồi mới hiện.
+const IMPORT_TYPES = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+router.post('/import', requireAuth, staffOnly, sourceFileUpload.array('files', 20), asyncHandler(async (req, res) => {
+  const files = req.files || [];
+  const cleanup = () => files.forEach((f) => fs.unlink(f.path, () => {}));
+  try {
+    if (!aiGrader.isConfigured()) return res.status(400).json({ error: 'Chưa cài AI: cần đặt OPENAI_API_KEY trên máy chủ (Railway).' });
+    if (!files.length) return res.status(400).json({ error: 'Chọn file PDF hoặc ảnh chụp đề thi' });
+    const parts = [];
+    let total = 0;
+    for (const f of files) {
+      const ext = path.extname(f.originalname || '').toLowerCase();
+      if (!IMPORT_TYPES[ext]) return res.status(400).json({ error: `File "${f.originalname}" không hỗ trợ. Chỉ nhận PDF, JPG, PNG, WEBP.` });
+      total += f.size;
+      parts.push({ buffer: fs.readFileSync(f.path), mime: IMPORT_TYPES[ext], name: Buffer.from(f.originalname, 'latin1').toString('utf8') });
+    }
+    if (total > 40 * 1024 * 1024) return res.status(400).json({ error: 'Tổng dung lượng tối đa 40MB. Hãy chia đề thành nhiều lần nhập.' });
+    const out = await aiGrader.extractExam({ files: parts, note: str(req.body.note, 1000) });
+    const sections = cleanSections(out.sections);
+    if (!sections.reduce((n, s) => n + s.questions.length, 0)) return res.status(422).json({ error: 'AI chưa đọc được câu hỏi nào. Thử ảnh rõ hơn hoặc file PDF gốc.' });
+    const needImage = [];
+    (Array.isArray(out.sections) ? out.sections : []).forEach((s, si) => (s.questions || []).forEach((q, qi) => {
+      if (q && q.needsImage && sections[si] && sections[si].questions[qi]) needImage.push(sections[si].questions[qi].id);
+    }));
+    const room = ROOMS.includes(req.body.room) ? req.body.room : (sections.every((s) => s.skill === 'noi') ? 'hskk' : 'hsk');
+    const exam = await db.insert('mockExams', {
+      ...cleanExam({
+        title: str(req.body.title, 200) || str(out.title, 200) || 'Đề nhập từ file',
+        hskLabel: str(req.body.hskLabel, 60), room, kind: 'questions', free: true, published: false,
+        durationMinutes: out.durationMinutes || (room === 'hskk' ? 20 : 60), passPercent: 60, sections
+      }),
+      order: (await db.all('mockExams')).length + 1,
+      importInfo: { files: parts.map((p) => p.name), needImage, at: new Date().toISOString() }
+    });
+    await db.logActivity(req.user.id, 'import_mock_exam', { examId: exam.id, files: parts.length });
+    res.status(201).json({ id: exam.id, questionCount: questionCount(exam), needImage: needImage.length, missingAnswer: sections.reduce((n, s) => n + s.questions.filter((q) => q.type !== 'speak' && !(q.type === 'text' && !q.answer) && !q.answer).length, 0) });
+  } catch (e) {
+    console.error('[import]', e.message);
+    res.status(502).json({ error: `AI đọc đề chưa được: ${e.message}` });
+  } finally {
+    cleanup();
+  }
 }));
 
 // Bắt đầu (hoặc làm tiếp) 1 lượt thi: trả đề không có đáp án + giờ kết thúc do server quyết định.
@@ -384,7 +463,7 @@ router.post('/:id/start', requireAuth, asyncHandler(async (req, res) => {
   if (attempt && now > new Date(attempt.endsAt).getTime() + GRACE_MS) {
     const g = grade(exam, attempt.answers || {});
     await db.update('mockExamAttempts', attempt.id, {
-      status: 'done', results: g.results, sections: g.sections, score: g.score, max: g.max, passed: g.passed,
+      status: 'done', results: g.results, sections: g.sections, skills: g.skills, score: g.score, max: g.max, passed: g.passed,
       submittedAt: attempt.endsAt, timeSpent: (exam.durationMinutes || 40) * 60, examTitle: exam.title
     });
     attempt = null;
@@ -410,7 +489,7 @@ router.post('/:id/start', requireAuth, asyncHandler(async (req, res) => {
 router.get('/:id/full', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const exam = await db.find('mockExams', req.params.id);
   if (!exam) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
-  res.json({ ...summary(exam), sections: exam.sections || [] });
+  res.json({ ...summary(exam), sections: exam.sections || [], importInfo: exam.importInfo || null });
 }));
 
 router.get('/:id/attempts', requireAuth, staffOnly, asyncHandler(async (req, res) => {
@@ -491,7 +570,7 @@ router.put('/attempts/:attemptId/grade', requireAuth, staffOnly, asyncHandler(as
   });
   const g = grade(exam, attempt.answers || {}, manual);
   const updated = await db.update('mockExamAttempts', attempt.id, {
-    manual, results: g.results, sections: g.sections, score: g.score, max: g.max, passed: g.passed
+    manual, results: g.results, sections: g.sections, skills: g.skills, score: g.score, max: g.max, passed: g.passed
   });
   const rows = await db.findWhere('testResults', (r) => r.attemptId === attempt.id);
   for (const r of rows) await db.update('testResults', r.id, { score: g.score, max: g.max });
@@ -499,7 +578,6 @@ router.put('/attempts/:attemptId/grade', requireAuth, staffOnly, asyncHandler(as
 }));
 
 // AI chấm các câu nói (và câu viết chưa có điểm) còn chờ chấm của 1 lượt thi. Giáo viên vẫn sửa điểm được sau.
-const aiGrader = require('../services/aiSpeakGrader');
 router.post('/attempts/:attemptId/ai-grade', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   if (!aiGrader.isConfigured()) return res.status(400).json({ error: 'Chưa cài AI chấm: cần đặt OPENAI_API_KEY trên máy chủ (Railway).' });
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
@@ -513,10 +591,13 @@ router.post('/attempts/:attemptId/ai-grade', requireAuth, staffOnly, asyncHandle
   let done = 0;
   for (const section of exam.sections || []) {
     for (const q of section.questions || []) {
-      if (q.type !== 'speak') continue;
+      const writing = q.type === 'text' && !q.answer;
+      if (q.type !== 'speak' && !writing) continue;
       if (only ? q.id !== only : (manual[q.id] && manual[q.id].by === 'teacher')) continue;
       try {
-        const r = await aiGrader.gradeSpeak({ question: q, section, recordingUrl: answers[q.id] });
+        const r = writing
+          ? await aiGrader.gradeWriting({ question: q, section, text: answers[q.id] })
+          : await aiGrader.gradeSpeak({ question: q, section, recordingUrl: answers[q.id] });
         manual[q.id] = { points: r.points, comment: r.comment, transcript: r.transcript, by: 'ai', at: new Date().toISOString() };
         done += 1;
       } catch (e) {
@@ -529,7 +610,7 @@ router.post('/attempts/:attemptId/ai-grade', requireAuth, staffOnly, asyncHandle
   // Kèm bản chép lời của AI vào kết quả để giáo viên đối chiếu.
   Object.keys(manual).forEach((qid) => { if (g.results[qid] && manual[qid].transcript) g.results[qid].transcript = manual[qid].transcript; });
   const updated = await db.update('mockExamAttempts', attempt.id, {
-    manual, results: g.results, sections: g.sections, score: g.score, max: g.max, passed: g.passed
+    manual, results: g.results, sections: g.sections, skills: g.skills, score: g.score, max: g.max, passed: g.passed
   });
   const rows = await db.findWhere('testResults', (r) => r.attemptId === attempt.id);
   for (const r of rows) await db.update('testResults', r.id, { score: g.score, max: g.max });

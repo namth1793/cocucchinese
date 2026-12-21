@@ -3,11 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, Star, X } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
+import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
 import ZaloAdminNote from '../components/ZaloAdminNote';
 import { ResultView } from './MockExams';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { API_BASE, sandboxFor } from './HtmlLesson';
+import MockPractice from './MockPractice';
+import { AudioBar, FontButtons, PassageCard, useFontScale } from '../components/MockTools';
 import '../styles/mockExam.css';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -64,7 +66,7 @@ export const flatten = (sections) => {
 };
 
 /** Màn hình trước khi bắt đầu: thông tin đề, luật thi, nút Bắt đầu / Làm tiếp. */
-function Intro({ info, onStart, busy, error, guest }) {
+function Intro({ info, onStart, onPractice, busy, error, guest }) {
   const navigate = useNavigate();
   return (
     <div className="mx-intro">
@@ -120,9 +122,17 @@ function Intro({ info, onStart, busy, error, guest }) {
                 <button type="button" className="btn-secondary" onClick={() => onStart(true)} disabled={busy}>Làm lại từ đầu</button>
               </>
             ) : (
-              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : (info.kind === 'html' ? 'Vào thi' : 'Bắt đầu làm bài')}</button>
+              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : (info.kind === 'html' ? 'Vào thi' : 'Thi thử (tính giờ)')}</button>
+            )}
+            {info.kind !== 'html' && info.allowPractice && (
+              <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
           </div>
+        )}
+        {!info.locked && info.kind !== 'html' && info.allowPractice && (
+          <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
+            <b>Thi thử:</b> có đồng hồ, nộp bài mới xem điểm. <b>Chữa bài:</b> làm từng câu, xem đáp án và lời giải ngay, không lưu điểm.
+          </p>
         )}
       </div>
     </div>
@@ -172,6 +182,10 @@ export default function MockExamRoom() {
   const [saveState, setSaveState] = useState('');
   const [guestResult, setGuestResult] = useState(null);
   const [htmlOpen, setHtmlOpen] = useState(false);
+  const [practice, setPractice] = useState(null);
+  const [pinAudio, setPinAudio] = useState(true);
+  const [pinPassage, setPinPassage] = useState(true);
+  const [scale, changeScale] = useFontScale();
   const guest = !user;
   const dirty = useRef(false);
   const submitting = useRef(false);
@@ -210,6 +224,16 @@ export default function MockExamRoom() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const openPractice = async () => {
+    setBusy(true); setStartError('');
+    try {
+      const { data } = await api.get(`/mock-exams/${examId}/practice`);
+      setPractice(data.exam);
+    } catch (e) {
+      setStartError(e?.response?.data?.error || 'Không mở được chế độ chữa bài.');
+    } finally { setBusy(false); }
   };
 
   const save = useCallback(async () => {
@@ -293,8 +317,9 @@ export default function MockExamRoom() {
       </div>
     );
   }
+  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} />;
   if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
-  if (!session) return <Intro info={info} onStart={start} busy={busy} error={startError} guest={guest} />;
+  if (!session) return <Intro info={info} onStart={start} onPractice={openPractice} busy={busy} error={startError} guest={guest} />;
 
   const item = flat[current];
   const answeredCount = flat.filter((f) => answers[f.q.id]).length;
@@ -318,10 +343,12 @@ export default function MockExamRoom() {
   const go = (i) => { setCurrent(Math.max(0, Math.min(flat.length - 1, i))); setNavOpen(false); };
   const exit = async () => { await save(); navigate('/phong-thi'); };
   const left = flat.length - answeredCount;
+  const secItems = flat.filter((f) => f.sectionIndex === item.sectionIndex);
+  const passageRange = secItems.length > 1 ? `${secItems[0].index + 1}–${secItems.at(-1).index + 1}` : '';
   const initial = (user?.name || '?').trim()[0]?.toUpperCase() || '?';
 
   return (
-    <div className="mx-room">
+    <div className="mx-room" style={{ '--mx-scale': scale / 100 }}>
       <div className="mx-bar">
         <button type="button" className="mx-bar-exit" onClick={() => setConfirm('exit')}><LogOut size={15} /> <span>Thoát</span></button>
         <button type="button" className="mx-bar-list" onClick={() => setNavOpen(true)}><ListChecks size={15} /> {current + 1}/{flat.length}</button>
@@ -347,11 +374,12 @@ export default function MockExamRoom() {
               <Headphones size={17} />
               <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
             </div>
-            {/* Mỗi phần 1 audio chung: giữ nguyên khi chuyển câu trong cùng phần. */}
-            <div key={item.section.id}><MxAudio src={item.section.audioUrl} /></div>
           </div>
+          {/* Mỗi phần 1 audio chung: giữ nguyên khi chuyển câu trong cùng phần. */}
+          {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} pinned={pinAudio} onPin={() => setPinAudio((v) => !v)} />}
           <div className="mx-progress"><div style={{ width: `${(answeredCount / flat.length) * 100}%` }} /></div>
-          <div className="mx-q-scroll">
+          <div className="mx-q-scroll mx-scale">
+            <PassageCard section={item.section} range={passageRange} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} />
             <MockQuestion
               key={item.q.id}
               number={current + 1}
@@ -381,6 +409,7 @@ export default function MockExamRoom() {
             <dt>Thí sinh</dt><dd>{user?.name || 'Khách (thi thử)'}</dd>
             {(user?.email || user?.phone) && <><dt>Liên hệ</dt><dd>{user.email || user.phone}</dd></>}
           </dl>
+          <FontButtons scale={scale} change={changeScale} />
           <div className="mx-info-count">Đã làm <b>{answeredCount}</b>/{flat.length} câu</div>
           <button type="button" className="mx-submit" onClick={() => setConfirm('submit')} disabled={busy}>Nộp bài</button>
           <div className="mx-saving">{guest ? 'Thi thử không cần tài khoản · điểm không lưu' : saveState}</div>

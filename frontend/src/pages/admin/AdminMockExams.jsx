@@ -77,14 +77,14 @@ function OptionsEditor({ options, onChange, label = 'Đáp án' }) {
   );
 }
 
-function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy }) {
+function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy, needImage }) {
   const set = (patch) => onChange({ ...q, ...patch });
   const choices = q.type === 'judge' ? [{ key: 'true', text: 'Đúng' }, { key: 'false', text: 'Sai' }]
     : (q.options.length ? q.options : section.sharedOptions);
   return (
-    <div className="mx-ed-q">
+    <div className="mx-ed-q" style={needImage ? { borderColor: 'var(--gold-light)', background: '#FFFBEB' } : undefined}>
       <div className="mx-ed-q-head">
-        <b>Câu {number}</b>
+        <b>Câu {number}{needImage && <span style={{ color: 'var(--gold)', fontSize: 12.5, marginLeft: 8 }}>⚠ Câu này có tranh trong đề giấy: gắn ảnh vào</span>}</b>
         <select value={q.type} onChange={(e) => set({ type: e.target.value, answer: '', ...(e.target.value === 'speak' ? { speakSeconds: q.speakSeconds || 30, points: q.points > 1 ? q.points : 10 } : {}), options: e.target.value === 'choice' && !q.options.length && !section.sharedOptions.length ? letters(3) : (e.target.value === 'choice' ? q.options : []) })}>
           <option value="choice">Trắc nghiệm A/B/C</option>
           <option value="judge">Đúng / Sai</option>
@@ -136,6 +136,14 @@ function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy
           <input type="number" min="0.5" step="0.5" value={q.points} onChange={(e) => set({ points: e.target.value })} />
         </label>
       </div>
+      {(q.type === 'text' && !q.answer) || q.type === 'speak' ? (
+        <div className="mx-ed-grid" style={{ marginTop: 8 }}>
+          {q.type === 'text' && <label>Số chữ Hán tối thiểu<input type="number" min="0" value={q.minChars || 0} onChange={(e) => set({ minChars: e.target.value })} /></label>}
+          <label>Gợi ý làm bài<textarea value={q.hints || ''} onChange={(e) => set({ hints: e.target.value })} /></label>
+          <label>Tiêu chí chấm điểm<textarea value={q.criteria || ''} onChange={(e) => set({ criteria: e.target.value })} /></label>
+          <label>Bài mẫu tham khảo<textarea value={q.sampleAnswer || ''} onChange={(e) => set({ sampleAnswer: e.target.value })} style={{ fontFamily: 'var(--font-cn)' }} /></label>
+        </div>
+      ) : null}
       <label style={{ marginTop: 8 }}>{q.type === 'speak' ? 'Gợi ý chấm / bài nói mẫu (hiện sau khi nộp, AI cũng dùng để chấm)' : 'Giải thích (hiện sau khi nộp bài)'}
         <textarea value={q.explanation} onChange={(e) => set({ explanation: e.target.value })} style={{ minHeight: 44 }} />
       </label>
@@ -143,7 +151,7 @@ function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy
   );
 }
 
-function SectionEditor({ s, index, total, onChange, onRemove, onMove }) {
+function SectionEditor({ s, index, total, onChange, onRemove, onMove, needImage = [] }) {
   const set = (patch) => onChange({ ...s, ...patch });
   const setQ = (i, q) => set({ questions: s.questions.map((x, j) => (j === i ? q : x)) });
   return (
@@ -166,6 +174,15 @@ function SectionEditor({ s, index, total, onChange, onRemove, onMove }) {
         <input type="text" value={s.instruction} onChange={(e) => set({ instruction: e.target.value })} />
       </label>
       <div style={{ marginTop: 8 }}>Audio chung của phần: <MediaPick kind="audio" value={s.audioUrl} onChange={(url) => set({ audioUrl: url })} /></div>
+      {s.audioUrl && (
+        <label style={{ marginTop: 8 }}>Lời nghe (hiện ở nút "Lời nghe" khi chữa bài)
+          <textarea value={s.transcript || ''} onChange={(e) => set({ transcript: e.target.value })} />
+        </label>
+      )}
+      <label style={{ marginTop: 8 }}>Bài đọc dùng chung cho các câu của phần (ghim đầu trang, để trống nếu không có)
+        <textarea value={s.passage || ''} onChange={(e) => set({ passage: e.target.value })} style={{ minHeight: s.passage ? 120 : 50, fontFamily: 'var(--font-cn)' }} />
+      </label>
+      {(s.passage || s.passageImageUrl) && <div style={{ marginTop: 6 }}>Ảnh minh hoạ bài đọc: <MediaPick kind="image" value={s.passageImageUrl} onChange={(url) => set({ passageImageUrl: url })} /></div>}
       {s.sharedOptions.length ? (
         <OptionsEditor label="Bộ đáp án chung (ảnh A–F dùng cho nhiều câu, dạng nối tranh)" options={s.sharedOptions} onChange={(sharedOptions) => set({ sharedOptions })} />
       ) : (
@@ -179,6 +196,7 @@ function SectionEditor({ s, index, total, onChange, onRemove, onMove }) {
           q={q}
           number={i + 1}
           section={s}
+          needImage={needImage.includes(q.id)}
           onChange={(nq) => setQ(i, nq)}
           onRemove={() => window.confirm(`Xoá câu ${i + 1}?`) && set({ questions: s.questions.filter((_, j) => j !== i) })}
           onMove={(d) => set({ questions: move(s.questions, i, d) })}
@@ -320,10 +338,19 @@ function ExamEditor({ examId }) {
         <div style={{ display: 'flex', gap: 20, marginTop: 10, flexWrap: 'wrap' }}>
           <label className="mx-check"><input type="checkbox" checked={form.free} onChange={(e) => set({ free: e.target.checked })} /> Miễn phí (ai đăng nhập cũng làm được)</label>
           <label className="mx-check"><input type="checkbox" checked={form.published} onChange={(e) => set({ published: e.target.checked })} /> Hiện cho học viên</label>
+          <label className="mx-check"><input type="checkbox" checked={form.allowPractice !== false} onChange={(e) => set({ allowPractice: e.target.checked })} /> Cho chế độ chữa bài (xem đáp án ngay)</label>
         </div>
         {!form.free && !form.levelId && <p style={{ fontSize: 12.5, color: 'var(--gold)', margin: '8px 0 0' }}>Đề không gắn khoá nào thì ai đăng nhập cũng làm được.</p>}
       </div>
 
+      {form.importInfo && !form.published && (
+        <div className="mx-guest-note" style={{ background: '#FFFBEB', borderColor: '#FDE68A', marginTop: 12 }}>
+          <div>
+            <b>Đề này do AI đọc từ file {form.importInfo.files?.join(', ')}.</b> Kiểm tra lại từng câu và đáp án,
+            gắn tranh cho {form.importInfo.needImage?.length || 0} câu được tô vàng, tải audio cho phần nghe, rồi tick "Hiện cho học viên" và bấm Lưu đề.
+          </div>
+        </div>
+      )}
       {form.kind === 'html' && <HtmlUpload examId={examId} form={form} onUploaded={(d) => { setForm(toForm(d)); setMsg('Đã tải file đề lên.'); }} />}
       {form.kind !== 'html' && form.sections.map((s, i) => (
         <SectionEditor
@@ -331,6 +358,7 @@ function ExamEditor({ examId }) {
           s={s}
           index={i}
           total={form.sections.length}
+          needImage={form.importInfo?.needImage || []}
           onChange={(ns) => setSection(i, ns)}
           onRemove={() => window.confirm(`Xoá "${s.title}" và ${s.questions.length} câu trong phần này?`) && set({ sections: form.sections.filter((_, j) => j !== i) })}
           onMove={(d) => set({ sections: move(form.sections, i, d) })}
@@ -396,12 +424,60 @@ function ExamAttempts({ examId }) {
   );
 }
 
+/** Nhập đề giấy: tải PDF / ảnh chụp, AI đọc thành câu hỏi, tạo đề nháp để admin xem lại. */
+function ImportPanel({ onDone }) {
+  const ref = useRef(null);
+  const [files, setFiles] = useState([]);
+  const [room, setRoom] = useState('hsk');
+  const [hskLabel, setHskLabel] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const run = async () => {
+    if (!files.length) { setErr('Chọn file đề trước.'); return; }
+    setBusy(true); setErr('');
+    try {
+      const fd = new FormData();
+      files.forEach((f) => fd.append('files', f));
+      fd.append('room', room); fd.append('hskLabel', hskLabel); fd.append('note', note);
+      const { data } = await api.post('/mock-exams/import', fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 300000 });
+      onDone(data);
+    } catch (e) {
+      setErr(e?.response?.data?.error || 'Nhập đề thất bại, vui lòng thử lại.');
+    } finally { setBusy(false); }
+  };
+  return (
+    <div className="card mx-ed" style={{ padding: 16, marginBottom: 14, borderColor: '#BBF7D0' }}>
+      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>📄 Nhập đề giấy bằng AI</h3>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
+        Tải file PDF hoặc ảnh chụp đề (có thể kèm trang đáp án, lời nghe). AI đọc thành bài thi trên web, có chấm tự động.
+        Đề tạo ra ở dạng <b>nháp (ẩn)</b> để bạn kiểm tra, gắn tranh và audio rồi mới hiện cho học viên.
+      </p>
+      <div className="mx-ed-grid">
+        <label>Phòng thi
+          <select value={room} onChange={(e) => setRoom(e.target.value)}><option value="hsk">HSK</option><option value="hskk">HSKK</option></select>
+        </label>
+        <label>Cấp độ (VD HSK 4)<input type="text" value={hskLabel} onChange={(e) => setHskLabel(e.target.value)} /></label>
+      </div>
+      <label style={{ marginTop: 8 }}>Ghi chú cho AI (không bắt buộc, VD "trang cuối là đáp án")<input type="text" value={note} onChange={(e) => setNote(e.target.value)} /></label>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }}>
+        <button type="button" className="btn-secondary" onClick={() => ref.current.click()} disabled={busy}>Chọn file ({files.length})</button>
+        <span style={{ fontSize: 12.5, color: 'var(--ink-soft)' }}>{files.map((f) => f.name).join(', ')}</span>
+        <button type="button" className="btn-primary" onClick={run} disabled={busy || !files.length}>{busy ? 'AI đang đọc đề (1–3 phút)…' : 'Chuyển thành bài thi'}</button>
+      </div>
+      {err && <p style={{ color: 'var(--primary)', margin: '8px 0 0' }}>{err}</p>}
+      <input ref={ref} type="file" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" onChange={(e) => { setFiles([...e.target.files]); e.target.value = ''; }} />
+    </div>
+  );
+}
+
 /** Trang quản trị Phòng thi ảo: danh sách đề, tạo đề, soạn đề, xem kết quả học viên. */
 export default function AdminMockExams() {
   const { examId, view } = useParams();
   const navigate = useNavigate();
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
+  const [showImport, setShowImport] = useState(false);
 
   const load = () => api.get('/mock-exams', { params: { all: 1 } }).then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề.'));
   useEffect(() => { if (!examId) load(); }, [examId]);
@@ -451,10 +527,12 @@ export default function AdminMockExams() {
         <button type="button" className="btn-primary" onClick={() => create('hsk')}><Plus size={15} /> Đề HSK</button>
         <button type="button" className="btn-primary" onClick={() => create('hskk')}><Plus size={15} /> Đề HSKK (nói)</button>
         <button type="button" className="btn-secondary" onClick={() => create('hsk', 'html')}><Plus size={15} /> Tải đề HTML</button>
+        <button type="button" className="btn-secondary" onClick={() => setShowImport((v) => !v)}>📄 Nhập đề giấy (AI)</button>
       </div>
       <p style={{ color: 'var(--ink-soft)', fontSize: 13.5, marginTop: 0 }}>
         Đề thi làm trực tiếp trên web: có giờ, tự chấm điểm, lưu kết quả theo tài khoản. Học viên vào ở trang <a href="/phong-thi" target="_blank" rel="noreferrer">/phong-thi</a>.
       </p>
+      {showImport && <ImportPanel onDone={(d) => { window.alert(`AI đã đọc ${d.questionCount} câu.${d.needImage ? ` ${d.needImage} câu cần gắn tranh.` : ''}${d.missingAnswer ? ` ${d.missingAnswer} câu chưa có đáp án.` : ''} Kiểm tra lại trước khi hiện cho học viên.`); navigate(`/admin/mock-exams/${d.id}`); }} />}
       {items && items.length > 0 && (
         <div className="card" style={{ padding: '12px 14px', margin: '0 0 14px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ flex: 1, minWidth: 220, fontSize: 13.5 }}>
