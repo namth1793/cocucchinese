@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
+import HOME_DEFAULTS from '../constants/homeDefaults.json';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import { COURSE_CATEGORIES } from '../constants/courseCategories';
@@ -254,7 +255,12 @@ export default function Home() {
 
   if (!content) return <div className="hp-loading"><span /></div>;
 
-  const { hero, activity, quickLinks, why, contact, consult } = content;
+  const { activity, quickLinks, why, contact, consult } = content;
+  // Câu banner cũ chưa ai sửa -> hiện câu mới (máy chủ mới cũng tự đổi; dòng này để bản xem thử thấy ngay).
+  const hero = content.hero?.title1 === 'Học là nhớ,' && content.hero?.title2 === 'nói là hay.'
+    ? { ...content.hero, title1: HOME_DEFAULTS.hero.title1, title2: HOME_DEFAULTS.hero.title2, promo: content.hero.promo === 'Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.' ? HOME_DEFAULTS.hero.promo : content.hero.promo }
+    : content.hero;
+  const longTitle = `${hero.title1 || ''}${hero.title2 || ''}`.length > 26;
   const sc = (t) => softCase(t, [why.brandName]);
   // Máy chủ cũ chưa có các trường này thì dùng nội dung mặc định.
   const sales = {
@@ -296,7 +302,7 @@ export default function Home() {
         <div className="site-wrap hp-hero-grid">
           <div className="hp-hero-text">
             {hero.subtitle && <p className="hp-kicker" data-reveal="fade-up"><span className="hp-kicker-dot" />{sc(hero.subtitle)}</p>}
-            <h1>
+            <h1 className={longTitle ? 'is-long' : ''}>
               <span className="hp-rise" data-reveal="rise" style={{ '--d': '120ms' }}><span>{sc(hero.title1)}</span></span>
               {hero.title2 && <span className="hp-rise" data-reveal="rise" style={{ '--d': '300ms' }}><em>{sc(hero.title2)}</em></span>}
             </h1>

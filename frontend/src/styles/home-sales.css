@@ -747,3 +747,27 @@
 .promo-skip:hover { color: #D6331F; }
 @media (max-width: 600px) { .promo-fab { left: 12px; bottom: 18px; width: 54px; height: 54px; } .promo-x { top: -10px; right: -6px; } }
 @media (prefers-reduced-motion: reduce) { .promo-fab, .promo-fab::after, .promo-box { animation: none; } }
+
+/* ---------- Banner: bàn tay thật cầm điện thoại (ảnh nền trong suốt + màn hình HTML thật) ---------- */
+.hs-phone-wrap { padding: 10px 70px 0; }
+.hs-phone-wrap { width: 100%; }
+.hs-hold { flex: none; width: 456px; max-width: 100%; margin-bottom: 0; transform: rotate(-2deg); }
+.hs-stage { position: absolute; left: 0; top: 0; width: 456px; height: 770px; transform-origin: 0 0; }
+.hs-real-hand { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; user-select: none; filter: drop-shadow(0 30px 40px rgba(20, 2, 0, .35)); }
+.hs-real-screen { position: absolute; z-index: 1; left: 118px; top: 11px; width: 282px; height: 630px; border-radius: 42px; overflow: hidden; background: var(--s-paper); }
+.hs-real-screen .hs-phone-screen { border-radius: 0; padding-top: 50px; }
+.hs-real-screen .hs-phone-notch { top: 14px; width: 86px; height: 24px; background: #0B0807; }
+.hs-bubble-1 { left: 2%; top: 6%; }
+.hs-bubble-2 { right: 6%; top: 4%; }
+.hs-bubble-3 { left: 6%; top: 27%; }
+.hs-float-1 { left: 0; bottom: 30%; }
+.hs-float-2 { right: auto; left: -16px; top: 47%; }
+@media (max-width: 1199px) { .hs-phone-wrap { padding: 10px 30px 0; } }
+@media (max-width: 699px) {
+  .hs-phone-wrap { padding: 0 4px; }
+  .hs-hold { width: 330px; }
+  .hs-bubble-2 { right: 2%; top: 4%; }
+}
+.site .hp-hero-text h1.is-long { font-size: clamp(34px, 3.7vw, 58px); line-height: 1.1; }
+.site .hp-hero-text h1.is-long .hp-rise { display: block; }
+@media (max-width: 699px) { .site .hp-hero-text h1.is-long { font-size: clamp(30px, 8.4vw, 40px); } }
