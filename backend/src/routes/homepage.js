@@ -90,6 +90,14 @@ const DEFAULTS = {
   // Lịch khai giảng tự sinh: mỗi lớp nhập 1 lần lịch lặp hằng tháng; đợt nào lùi/huỷ thì sửa riêng ở classChanges.
   classPlans: [],
   classChanges: [],
+  // Hộp quà ưu đãi: hiện khi khách mở tài liệu / bài viết (có nút tắt) + nút hộp quà nổi để mở lại.
+  promo: {
+    enabled: 'yes',
+    badge: 'Ưu đãi',
+    images: [{ url: '/promo/combo-hsk123-uu-dai-1-trieu.jpg' }, { url: '/promo/combo-hsk123-giam-2500k.jpg' }],
+    buttonLabel: 'Đăng ký ngay',
+    link: '/#khoa-hoc'
+  },
   consult: {
     eyebrow: 'Đăng ký nhận tư vấn miễn phí',
     title: 'Học tiếng Trung',
@@ -146,6 +154,7 @@ const SCHEMA = obj({
     group: T(20), courseId: T(60), course: T(120), code: T(20), monthDays: T(40), days: T(20),
     hours: T(30), sessions: T(10), mode: T(40), seats: T(60), note: T(200), paused: T(5)
   })),
+  promo: obj({ enabled: T(5), badge: T(20), images: list(4, obj({ url: U })), buttonLabel: T(40), link: U }),
   classChanges: list(200, obj({ key: T(160), action: T(10), date: T(10), seats: T(60), note: T(200) })),
   consult: obj({ eyebrow: T(100), title: T(60), highlight: T(80), desc: T(400), imageUrl: U }),
   seo: obj({ title: T(80), description: T(200) }),

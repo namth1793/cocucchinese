@@ -124,6 +124,22 @@
   "teachers": [],
   "testimonials": [],
   "schedule": [],
+  "classPlans": [],
+  "classChanges": [],
+  "promo": {
+    "enabled": "yes",
+    "badge": "Ưu đãi",
+    "images": [
+      {
+        "url": "/promo/combo-hsk123-uu-dai-1-trieu.jpg"
+      },
+      {
+        "url": "/promo/combo-hsk123-giam-2500k.jpg"
+      }
+    ],
+    "buttonLabel": "Đăng ký ngay",
+    "link": "/#khoa-hoc"
+  },
   "consult": {
     "eyebrow": "Đăng ký nhận tư vấn miễn phí",
     "title": "Học tiếng Trung",

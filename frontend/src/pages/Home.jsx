@@ -10,6 +10,7 @@ import { Cloud, CountUp, Lantern, Petals, Seal, useParallax } from '../component
 import { ScheduleBlock } from '../components/SiteBlocks';
 import { buildClasses } from '../constants/classSchedule';
 import { PostCard } from './Posts';
+import { showPromoBefore } from '../components/PromoGift';
 import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
 import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
@@ -112,11 +113,11 @@ export function LibraryCard({ book, index }) {
           </form>
         ) : (
         <div className="hp-book-actions">
-          <a className="hp-btn hp-btn-solid hp-book-dl" href={fileHref('')} target="_blank" rel="noopener noreferrer">
+          <a className="hp-btn hp-btn-solid hp-book-dl" href={fileHref('')} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (showPromoBefore(e.currentTarget.href)) e.preventDefault(); }}>
             <Download size={17} /> Tải sách về
           </a>
           {book.fileType === 'PDF' && (
-            <a className="hp-btn hp-book-read" href={fileHref('xem=1')} target="_blank" rel="noopener noreferrer">
+            <a className="hp-btn hp-book-read" href={fileHref('xem=1')} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (showPromoBefore(e.currentTarget.href)) e.preventDefault(); }}>
               <BookOpen size={17} /> Đọc online
             </a>
           )}

@@ -1,4 +1,5 @@
 import { buildClasses } from '../constants/classSchedule';
+import PromoGift from './PromoGift';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -165,6 +166,7 @@ export default function PublicLayout() {
 
   return (
     <div className={`pub-shell site ${THEME_CLASS[themeChoice] || ''}`}>
+      <PromoGift promo={content?.promo} />
       <span className="site-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="site-topbar">
         <div className="site-wrap site-topbar-inner">

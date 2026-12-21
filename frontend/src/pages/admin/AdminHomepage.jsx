@@ -7,6 +7,9 @@ import { refreshPublicSite, setHomepageContent } from '../../utils/publicSite';
 import CoverEditor from '../../components/CoverEditor';
 import { SeoFields } from '../../components/GooglePreview';
 import { HOME_SALES_DEFAULTS } from '../../constants/homeSales';
+import HOME_DEFAULTS from '../../constants/homeDefaults.json';
+
+const HOME_DEFAULTS_PROMO = HOME_DEFAULTS.promo;
 import { CLASS_GROUPS, DAY_OPTIONS, buildClasses, fmtDate, weekdayOf } from '../../constants/classSchedule';
 
 function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
@@ -55,7 +58,7 @@ function ImageField({ label, value, onChange }) {
     <div className="form-field">
       <label>{label}</label>
       <div className="hpa-image">
-        {value ? <img src={assetUrl(value)} alt="" /> : <span className="hpa-image-empty">Chưa có ảnh</span>}
+        {value ? <img src={value && value.startsWith('/promo/') ? value : assetUrl(value)} alt="" /> : <span className="hpa-image-empty">Chưa có ảnh</span>}
         <div className="hpa-image-actions">
           <label className="btn-secondary hpa-upload">
             <ImagePlus size={15} /> {busy ? 'Đang tải...' : value ? 'Đổi ảnh' : 'Tải ảnh lên'}
@@ -212,7 +215,7 @@ export default function AdminHomepage() {
   useEffect(() => {
     api.get('/homepage').then((r) => {
       // Máy chủ cũ chưa có các khối bán khoá -> điền sẵn nội dung mặc định để admin sửa.
-      const value = { ...r.data, classPlans: r.data.classPlans || [], classChanges: r.data.classChanges || [], fitFor: r.data.fitFor || HOME_SALES_DEFAULTS.fitFor, features: r.data.features || HOME_SALES_DEFAULTS.features, faq: r.data.faq || HOME_SALES_DEFAULTS.faq, trust: r.data.trust || [] };
+      const value = { ...r.data, classPlans: r.data.classPlans || [], promo: r.data.promo || HOME_DEFAULTS_PROMO, classChanges: r.data.classChanges || [], fitFor: r.data.fitFor || HOME_SALES_DEFAULTS.fitFor, features: r.data.features || HOME_SALES_DEFAULTS.features, faq: r.data.faq || HOME_SALES_DEFAULTS.faq, trust: r.data.trust || [] };
       setData(value); setSaved(JSON.stringify(value));
     });
     api.get('/levels').then((r) => setLevels(r.data)).catch(() => {});
@@ -223,6 +226,7 @@ export default function AdminHomepage() {
   const set = (group, key) => (v) => { setData((d) => ({ ...d, [group]: { ...d[group], [key]: v } })); setMsg(''); };
   const setList = (key) => (v) => { setData((d) => ({ ...d, [key]: v })); setMsg(''); };
   const dirty = JSON.stringify(data) !== saved;
+  const promo = data.promo || {};
 
   const save = async () => {
     setSaving(true);
@@ -302,6 +306,24 @@ export default function AdminHomepage() {
           items={data.quickLinks} onChange={setList('quickLinks')} max={3}
           fields={[{ key: 'label', label: 'Chữ trên ô' }, { key: 'url', label: 'Link' }]}
           blank={{ label: '', url: '' }} itemTitle={(x) => x.label} addLabel="Thêm ô"
+        />
+      </Section>
+
+      <Section
+        title={`Hộp quà ưu đãi ${promo.enabled === 'yes' ? '(đang bật)' : '(đang tắt)'}`}
+        desc="Hiện khi khách mở tài liệu / bài viết (có nút tắt), kèm nút hộp quà nổi ở góc trái để mở lại"
+      >
+        <div className="hpa-grid">
+          <Field label="Bật / tắt" options={[{ value: 'yes', label: 'Bật - đang có khuyến mãi' }, { value: '', label: 'Tắt - hết khuyến mãi' }]} value={promo.enabled} onChange={set('promo', 'enabled')} />
+          <Field label="Chữ nhỏ trên hộp quà" placeholder="VD: -1TR" value={promo.badge} onChange={set('promo', 'badge')} />
+          <Field label="Chữ trên nút" value={promo.buttonLabel} onChange={set('promo', 'buttonLabel')} />
+          <Field label="Nút dẫn tới (link)" placeholder="VD: /courses/... hoặc /#khoa-hoc" value={promo.link} onChange={set('promo', 'link')} hint="Trang đăng ký khoá online / combo." />
+        </div>
+        <p className="hpa-hint">Ảnh banner (vuông, tối đa 4 ảnh - tự đổi mỗi 3 giây):</p>
+        <ListEditor
+          items={promo.images || []} onChange={set('promo', 'images')} max={4}
+          fields={[{ key: 'url', label: 'Ảnh banner', image: true }]}
+          blank={{ url: '' }} itemTitle={(x, i) => (x.url ? x.url.split('/').pop() : '')} addLabel="Thêm ảnh"
         />
       </Section>
 
