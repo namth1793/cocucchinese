@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookOpen, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import { COURSE_CATEGORIES } from '../constants/courseCategories';
 import CourseCover from '../components/CourseCover';
 import SocialIcon from '../components/SocialIcon';
 import { Cloud, CountUp, Lantern, Petals, Seal, useParallax } from '../components/ChineseDecor';
-import { ScheduleBlock, upcomingClasses } from '../components/SiteBlocks';
+import { ScheduleBlock } from '../components/SiteBlocks';
+import { buildClasses } from '../constants/classSchedule';
 import { PostCard } from './Posts';
 import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
 import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
@@ -300,7 +301,7 @@ export default function Home() {
             </h1>
             {hero.promo && <p className="hp-hero-lead" data-reveal="fade-up" style={{ '--d': '480ms' }}>{sc(hero.promo)}</p>}
             <div className="hp-hero-actions" data-reveal="fade-up" style={{ '--d': '600ms' }}>
-              <SmartLink to="#khoa-hoc" className="hp-btn hs-hero-btn hs-hero-btn-dark"><Compass size={19} /> Tìm khoá học phù hợp</SmartLink>
+              <Link to="/lich-khai-giang" className="hp-btn hs-hero-btn hs-hero-btn-dark"><CalendarDays size={19} /> Xem lịch khai giảng</Link>
               <button type="button" className="hp-btn hs-hero-btn hs-hero-btn-cream" onClick={tryFirst} disabled={!!busyId}><Gift size={19} /> {busyId ? 'Đang mở bài học…' : 'Học thử miễn phí ngay'}</button>
             </div>
             {heroStats.length > 0 && (
@@ -400,7 +401,7 @@ export default function Home() {
       <Features items={sales.features} brand={why.brandName} />
 
       {/* ---------- Lịch khai giảng (admin nhập ở "Trang web & liên hệ"; lớp đã qua ngày tự ẩn) ---------- */}
-      {upcomingClasses(content.schedule).length > 0 && (
+      {buildClasses(content).length > 0 && (
         <section className="hp-schedule" id="lich-khai-giang">
           <div className="site-wrap">
             <div className="hp-head">
@@ -411,10 +412,13 @@ export default function Home() {
               </p>
             </div>
             <ScheduleBlock
-              items={upcomingClasses(content.schedule)}
+              items={buildClasses(content).slice(0, 6)}
               contact={content.contact}
-              onRegister={() => { if (!scrollToId('dang-ky')) window.location.hash = 'dang-ky'; }}
+              onRegister={() => { window.location.href = '/lich-khai-giang'; }}
             />
+            <p style={{ textAlign: 'center', marginTop: 18 }}>
+              <Link to="/lich-khai-giang" className="hp-btn hp-btn-solid">Xem đầy đủ lịch khai giảng <ArrowRight size={16} /></Link>
+            </p>
           </div>
         </section>
       )}

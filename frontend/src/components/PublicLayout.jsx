@@ -1,3 +1,4 @@
+import { buildClasses } from '../constants/classSchedule';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -53,7 +54,7 @@ function buildNav(content, courses, library, posts, rooms) {
     content?.testimonials?.length ? { label: 'Cảm nhận học viên', to: '#cam-nhan' } : null,
     content?.videos?.length ? { label: 'Video', to: '#video' } : null,
     content?.news?.length ? { label: 'Tin tức', to: '#tin-tuc' } : null,
-    content?.schedule?.some((x) => !x.startDate || x.startDate >= new Date().toISOString().slice(0, 10)) ? { label: 'Lịch khai giảng', to: '#lich-khai-giang' } : null,
+    buildClasses(content).length ? { label: 'Lịch khai giảng', to: '/lich-khai-giang' } : null,
     library?.length ? { label: 'Tài liệu miễn phí', to: '/tai-lieu' } : null,
     posts?.length ? { label: 'Kiến thức', to: '/bai-viet' } : null,
     rooms?.length ? { label: 'Lớp học online', to: '/lop-hoc-online' } : null,
