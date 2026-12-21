@@ -2454,3 +2454,8 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .save-prompt-close { position: absolute; top: 10px; right: 10px; border: 0; background: none; color: #1E3A8A; cursor: pointer; padding: 4px; border-radius: 8px; }
 .save-prompt-close:hover { background: rgba(37, 99, 235, .1); }
 @media (max-width: 599px) { .save-prompt-icon { display: none; } }
+
+/* Hồ sơ học tập (trang học viên) */
+.profile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 8px 0 12px; }
+.profile-continue { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 14px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-continue:hover { background: var(--primary); color: #fff; }

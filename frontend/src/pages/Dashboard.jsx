@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, BookOpen, Layers3, ListChecks, GraduationCap, RotateCcw, ArrowRight } from 'lucide-react';
+import { Flame, BookOpen, Clock3, ListChecks, Trophy, RotateCcw, ArrowRight, PlayCircle } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import ProgressBar from '../components/ProgressBar';
 import CourseCover from '../components/CourseCover';
@@ -18,8 +18,8 @@ export default function Dashboard() {
   const { user } = useAuth();
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Hồ sơ học tập thật của học viên (thời gian học, bài đã học, bài kiểm tra, chuỗi ngày).
   const [streak, setStreak] = useState(null);
-  const [stats, setStats] = useState(null);
   const [reviewCounts, setReviewCounts] = useState(null);
 
   useEffect(() => {
@@ -27,14 +27,14 @@ export default function Dashboard() {
       const order = { learning: 0, purchased: 1, completed: 2 };
       setCourses([...res.data].sort((x, y) => (order[x.status] ?? 9) - (order[y.status] ?? 9) || (x.course.name > y.course.name ? 1 : -1)));
     }).finally(() => setLoading(false));
-    api.get('/progress/streak').then((res) => setStreak(res.data));
-    api.get('/stats/overview').then((res) => setStats(res.data));
+    api.get('/progress/profile').then((res) => setStreak(res.data)).catch(() => {});
     api.get('/progress/review/all').then((res) => setReviewCounts({ words: res.data.words.length, sentences: res.data.sentences.length }));
   }, []);
 
   const todayIndex = (new Date().getDay() + 6) % 7;
   const firstLevel = courses[0]?.course;
   const reviewTotal = reviewCounts ? reviewCounts.words + reviewCounts.sentences : 0;
+  const hours = (m) => (m >= 60 ? `${Math.floor(m / 60)} giờ ${m % 60 ? `${m % 60} phút` : ''}`.trim() : `${m} phút`);
 
   return (
     <div>
@@ -85,22 +85,30 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <div className="profile-head">
+        <h2 className="page-title" style={{ fontSize: 17, margin: 0 }}>Hồ sơ học tập</h2>
+        {streak?.current && (
+          <Link to={`/lessons/${streak.current.lessonId}`} className="profile-continue">
+            <PlayCircle size={16} /> Tiếp tục: {streak.current.levelName ? `${streak.current.levelName} · ` : ''}{streak.current.lessonTitle}
+          </Link>
+        )}
+      </div>
       <div className="stats-row">
         <div className="stat-tile">
-          <span className="stat-tile-icon" style={{ background: 'var(--primary-soft)', color: 'var(--primary-dark)' }}><GraduationCap size={17} /></span>
-          <div><div className="stat-tile-num">{stats ? stats.levels : '—'}</div><div className="stat-tile-label">Cấp độ</div></div>
+          <span className="stat-tile-icon" style={{ background: 'var(--primary-soft)', color: 'var(--primary-dark)' }}><Clock3 size={17} /></span>
+          <div><div className="stat-tile-num">{streak ? hours(streak.totalMinutes) : '—'}</div><div className="stat-tile-label">Tổng thời gian học</div></div>
         </div>
         <div className="stat-tile">
           <span className="stat-tile-icon" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}><BookOpen size={17} /></span>
-          <div><div className="stat-tile-num">{stats ? stats.lessons : '—'}</div><div className="stat-tile-label">Bài học</div></div>
+          <div><div className="stat-tile-num">{streak ? streak.lessonsStudied : '—'}</div><div className="stat-tile-label">Bài đã học</div></div>
         </div>
         <div className="stat-tile">
-          <span className="stat-tile-icon" style={{ background: 'var(--jade-soft)', color: 'var(--jade-dark)' }}><Layers3 size={17} /></span>
-          <div><div className="stat-tile-num">{stats ? stats.words : '—'}</div><div className="stat-tile-label">Từ vựng</div></div>
+          <span className="stat-tile-icon" style={{ background: 'var(--jade-soft)', color: 'var(--jade-dark)' }}><ListChecks size={17} /></span>
+          <div><div className="stat-tile-num">{streak ? streak.testsDone : '—'}</div><div className="stat-tile-label">Bài kiểm tra đã làm</div></div>
         </div>
         <div className="stat-tile">
-          <span className="stat-tile-icon" style={{ background: '#EDE9FE', color: '#7C3AED' }}><ListChecks size={17} /></span>
-          <div><div className="stat-tile-num">{stats ? stats.sentences : '—'}</div><div className="stat-tile-label">Câu ví dụ</div></div>
+          <span className="stat-tile-icon" style={{ background: '#EDE9FE', color: '#7C3AED' }}><Trophy size={17} /></span>
+          <div><div className="stat-tile-num">{streak?.avgPercent != null ? `${streak.avgPercent}%` : '—'}</div><div className="stat-tile-label">Điểm trung bình</div></div>
         </div>
       </div>
 

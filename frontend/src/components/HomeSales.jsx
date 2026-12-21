@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock, CreditCard, FileCheck2, Gift, GraduationCap,
-  Layers3, ListChecks, MonitorPlay, PlayCircle, ShoppingCart, Smartphone, Sparkles, Target, Users, X
+  ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock, Clock3, CreditCard, FileCheck2, Flame, Gift, GraduationCap,
+  Layers3, ListChecks, MonitorPlay, PlayCircle, ShoppingCart, Smartphone, Sparkles, Target, UserRound, Users, X
 } from 'lucide-react';
 import api from '../api/client';
 import { COURSE_CATEGORIES } from '../constants/courseCategories';
 import { formatVnd } from '../constants/enrollment';
 import CourseCover from './CourseCover';
+import { guestProfile } from '../hooks/useStudyTimer';
 import { SmartLink } from '../utils/publicSite';
 
 /**
@@ -94,9 +95,53 @@ function HandFront() {
   );
 }
 
+const WEEK = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+// Số minh hoạ chỉ dùng khi khách CHƯA học thử bài nào (có nhãn "Minh hoạ" trên màn hình).
+const SAMPLE_PROFILE = { currentStreak: 3, activeDays: [true, true, true, false, false, false, false], totalMinutes: 45, lessonsStudied: 4, sample: true };
+
+/** Màn hình "Hồ sơ học tập" trong điện thoại ở banner: số thật của khách trên máy này, chưa học thì là ví dụ có ghi rõ "Minh hoạ". */
+function PhoneProfile({ course }) {
+  const [p] = useState(() => {
+    const g = guestProfile();
+    return g.hasData ? g : SAMPLE_PROFILE;
+  });
+  const today = (new Date().getDay() + 6) % 7;
+  return (
+    <div className="hs-pp">
+      <div className="hs-pp-top">
+        <span className="hs-pp-course">▾ Bạn đang học {course ? course.name : 'tiếng Trung'}</span>
+        {p.sample && <span className="hs-pp-tag">Minh hoạ</span>}
+      </div>
+      <div className="hs-pp-me">
+        <span className="hs-pp-avatar"><img src="/logo.png" alt="" /></span>
+        <b>Hồ sơ của bạn</b>
+        <span className="hs-pp-streak"><Flame size={12} /> Chuỗi {p.currentStreak} ngày</span>
+      </div>
+      <div className="hs-pp-week">
+        {WEEK.map((d, i) => (
+          <span key={d} className={`${p.activeDays[i] ? 'is-on' : ''} ${i === today ? 'is-today' : ''}`}><small>{d}</small><i /></span>
+        ))}
+      </div>
+      <div className="hs-pp-title"><b>Hồ sơ học tập</b><span>Xem chi tiết</span></div>
+      <div className="hs-pp-grid">
+        <div><small><Clock3 size={11} /> Thời gian học</small><b className="c1">{p.totalMinutes} phút</b></div>
+        <div><small><BookOpen size={11} /> Bài đã học</small><b className="c2">{p.lessonsStudied}</b></div>
+        {course && <div className="is-wide"><small><Gift size={11} /> Miễn phí cho bạn</small><b className="c3">{courseBadge(course)} · {course.name}</b></div>}
+      </div>
+    </div>
+  );
+}
+
 export function HeroPhone({ courses }) {
   const list = courses.filter((c) => c.forSale).slice(0, 4);
   const shown = list.length ? list : courses.slice(0, 4);
+  // Điện thoại tự đổi qua lại 2 màn hình: danh sách khoá học <-> hồ sơ học tập.
+  const [screen, setScreen] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setScreen((s) => 1 - s), 5000);
+    return () => clearInterval(id);
+  }, []);
   return (
     <div className="hs-phone-wrap" data-reveal="zoom-in" style={{ '--d': '200ms' }}>
       <div className="hs-hold">
@@ -104,30 +149,37 @@ export function HeroPhone({ courses }) {
       <div className="hs-phone" aria-hidden="true">
         <span className="hs-phone-notch" />
         <div className="hs-phone-screen">
-          <div className="hs-phone-top">
-            <img src="/logo.png" alt="" />
-            <span>Lộ trình học của bạn</span>
+          <div className={`hs-phone-pages is-${screen}`}>
+            <div className="hs-phone-page">
+              <div className="hs-phone-top">
+                <img src="/logo.png" alt="" />
+                <span>Lộ trình học của bạn</span>
+              </div>
+              <div className="hs-phone-hello">
+                <b>你好!</b>
+                <span>Chọn một khoá để bắt đầu</span>
+              </div>
+              <ul className="hs-phone-list">
+                {shown.map((c, i) => (
+                  <li key={c.id}>
+                    <CourseCover course={c} colorIndex={i} className="hs-phone-cover" />
+                    <span className="hs-phone-info">
+                      <b>{c.name}</b>
+                      <small>{c.lessonCount} bài học</small>
+                    </span>
+                    <span className={`hs-phone-chip ${c.forSale ? '' : 'is-soon'}`}>{courseBadge(c)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="hs-phone-page">
+              <PhoneProfile course={shown[0]} />
+            </div>
           </div>
-          <div className="hs-phone-hello">
-            <b>你好!</b>
-            <span>Chọn một khoá để bắt đầu</span>
-          </div>
-          <ul className="hs-phone-list">
-            {shown.map((c, i) => (
-              <li key={c.id}>
-                <CourseCover course={c} colorIndex={i} className="hs-phone-cover" />
-                <span className="hs-phone-info">
-                  <b>{c.name}</b>
-                  <small>{c.lessonCount} bài học</small>
-                </span>
-                <span className={`hs-phone-chip ${c.forSale ? '' : 'is-soon'}`}>{courseBadge(c)}</span>
-              </li>
-            ))}
-          </ul>
           <div className="hs-phone-tabs">
-            <span className="is-on"><BookOpen size={15} />Khoá học</span>
+            <span className={screen === 0 ? 'is-on' : ''}><BookOpen size={15} />Khoá học</span>
             <span><FileCheck2 size={15} />Thi thử</span>
-            <span><MonitorPlay size={15} />Lớp online</span>
+            <span className={screen === 1 ? 'is-on' : ''}><UserRound size={15} />Hồ sơ</span>
           </div>
         </div>
       </div>
