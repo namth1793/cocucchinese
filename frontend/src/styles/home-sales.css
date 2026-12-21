@@ -628,7 +628,7 @@
 
 /* ---------- Điện thoại ở banner: 2 màn hình trượt (khoá học <-> hồ sơ học tập) ---------- */
 .hs-phone-screen { position: relative; }
-.hs-phone-pages { flex: 1; min-height: 0; display: flex; width: 200%; margin: 0 -14px; transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+.hs-phone-pages { flex: 1; min-height: 0; display: flex; width: calc(200% + 56px); margin: 0 -14px; transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
 .hs-phone-pages.is-1 { transform: translateX(-50%); }
 .hs-phone-page { width: 50%; padding: 0 14px; display: flex; flex-direction: column; min-height: 0; }
 .hs-pp { display: grid; gap: 9px; font-size: 11px; }
