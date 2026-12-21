@@ -1,7 +1,7 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
-const { requireAuth, requireRole } = require('../middleware/auth');
+const { requireAuth, requirePerm } = require('../middleware/auth');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -35,12 +35,12 @@ router.post('/', submitLimit, asyncHandler(async (req, res) => {
   res.status(201).json({ id: item.id });
 }));
 
-router.get('/', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+router.get('/', requireAuth, requirePerm('consultations'), asyncHandler(async (req, res) => {
   const items = await db.all('consultations');
   res.json([...items].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))));
 }));
 
-router.patch('/:id', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+router.patch('/:id', requireAuth, requirePerm('consultations'), asyncHandler(async (req, res) => {
   const patch = {};
   if (STATUSES.includes(req.body?.status)) patch.status = req.body.status;
   if (typeof req.body?.note === 'string') patch.note = req.body.note.slice(0, 1000);
@@ -49,7 +49,7 @@ router.patch('/:id', requireAuth, requireRole('admin'), asyncHandler(async (req,
   res.json(updated);
 }));
 
-router.delete('/:id', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
+router.delete('/:id', requireAuth, requirePerm('consultations'), asyncHandler(async (req, res) => {
   const ok = await db.remove('consultations', req.params.id);
   if (!ok) return res.status(404).json({ error: 'Không tìm thấy' });
   res.json({ ok: true });
