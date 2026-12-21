@@ -307,13 +307,14 @@ export const ADMIN_GUIDES = {
     title: 'Kho tài liệu',
     intro: 'Nơi cất file sách (giáo trình, sách bài tập, đề thi, audio kèm sách). Sách được tick "Hiện trên trang chủ" sẽ hiện ở mục Kho tài liệu của trang chủ để học viên xem giới thiệu và tải về.',
     steps: [
-      { target: '.lib-drop', title: 'Chọn file sách', body: 'Bấm **Chọn file sách** hoặc kéo thả file vào khung. Nhận PDF, EPUB, MOBI, Word, PowerPoint, Excel, ZIP/RAR, audio — tối đa **500MB**. Sách quá nặng có thể bỏ trống ô này và nhập **Link tải sách** (VD: Google Drive).' },
-      { target: '.lib-cover-pick', title: 'Ảnh bìa', body: 'Bấm **+ Ảnh bìa** để chọn ảnh bìa sách (JPG/PNG, dọc ~4:5, tối đa 15MB). Ảnh này hiện trên trang chủ.' },
+      { target: '.lib-drop', title: 'Chọn file sách', body: 'Bấm **Chọn file sách** hoặc kéo thả file vào khung. Nhận PDF, PowerPoint, **ảnh chụp sách**, EPUB, Word, Excel, ZIP/RAR, audio — tối đa **500MB**. Với PDF / PPTX / ảnh, web **tự lấy trang đầu làm ảnh bìa** và **tự xếp danh mục** (HSK 1–6, HSKK, YCT 1–6, Sách giao tiếp). Sách quá nặng có thể bỏ trống ô này và nhập **Link tải sách** (VD: Google Drive).' },
+      { target: '.lib-cover-pick', title: 'Ảnh bìa', body: 'Ảnh bìa tự lấy từ trang 1 (PDF), slide 1 (PowerPoint) hoặc chính ảnh chụp sách. Không ưng thì bấm vào ảnh để chọn ảnh khác (JPG/PNG, dọc ~4:5, tối đa 15MB).' },
       { target: field('Tên sách'), title: 'Thông tin sách', body: 'Ô **Tên sách** tự điền theo tên file, sửa lại cho dễ đọc. Thêm **Tác giả / NXB** nếu có.' },
       { target: field('Giới thiệu sách'), title: 'Giới thiệu sách', body: 'Viết tổng quan về sách: nội dung chính, dành cho ai, có gì bên trong. Phần này hiện trên trang chủ, dài thì học viên bấm **Xem thêm**.' },
       { target: field('Link tải sách (không bắt buộc)'), title: 'Link tải sách', body: 'Chỉ cần khi **không** tải file lên. Nếu đã có file, học viên tải đúng file đó.' },
       { target: field('Danh mục'), title: 'Xếp danh mục', body: 'Gõ **Danh mục** (VD: HSK, YCT, Giao tiếp). Danh mục đã dùng sẽ hiện gợi ý để gõ thống nhất.' },
       { target: '.lib-check', title: 'Hiện trên trang chủ', body: 'Tick ô này để sách hiện ở mục **Kho tài liệu** trên trang chủ kèm nút **Tải sách về**. Bỏ tick = chỉ đội ngũ thấy.' },
+      { target: '.lib-check-ai', title: 'Tự viết bài giới thiệu', body: 'Để tick ô này thì sau khi lưu sách, web tự viết **bài giới thiệu sách** (tổng quan, nội dung, dành cho ai, cách học, link tải) và lưu **bản nháp** ở mục **Viết bài**. Bấm **Mở bài để sửa**, sửa xong mới bấm **Đăng bài**.' },
       { target: 'button::+ Thêm vào kho', title: 'Lưu sách', body: 'Bấm **+ Thêm vào kho** và chờ thanh tiến độ chạy hết. Sách mới hiện ở đầu bảng.' },
       { target: '.lib-filter', title: 'Tìm sách', body: 'Gõ tên sách/tác giả vào ô tìm, hoặc chọn **danh mục** để lọc.' },
       { target: '.lib-actions', title: 'Mở, sửa, xoá', needs: 'Bảng chỉ hiện khi kho đã có tài liệu.', body: 'Bấm **Mở** để xem/tải file, nút **bút chì** để đổi ảnh bìa, sửa giới thiệu, link tải hoặc bật/tắt hiện trên trang chủ; **thùng rác** để xoá khỏi kho.' }

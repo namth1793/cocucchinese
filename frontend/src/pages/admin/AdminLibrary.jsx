@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, ExternalLink, Pencil, Trash2, Upload } from 'lucide-react';
+import { Download, ExternalLink, FileText, Pencil, Sparkles, Trash2, Upload } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import api from '../../api/client';
-import { openAuthFile } from '../../utils/openAuthFile';
+import { fetchAuthFile, openAuthFile } from '../../utils/openAuthFile';
+import { extractBook, extractKind } from '../../utils/bookExtract';
+import { BOOK_CATEGORIES, guessCategory } from '../../utils/bookCategory';
 import { refreshPublicSite } from '../../utils/publicSite';
 import CourseCover from '../../components/CourseCover';
 import CoverEditor from '../../components/CoverEditor';
 
-const ACCEPT = '.pdf,.epub,.mobi,.azw3,.djvu,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.7z,.mp3,.m4a,.wav,.mp4';
+const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.epub,.mobi,.azw3,.djvu,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.rar,.7z,.mp3,.m4a,.wav,.mp4';
 const EMPTY = { title: '', author: '', category: '', note: '', description: '', downloadUrl: '', showOnHome: true, needContact: false };
 
 function fileSize(bytes) {
@@ -15,6 +18,13 @@ function fileSize(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 const fileExt = (name) => (name || '').split('.').pop().toUpperCase();
+const SOURCE_LABEL = { pdf: 'trang 1 của file PDF', pptx: 'slide 1 của file PowerPoint', image: 'ảnh chụp sách' };
+const postLink = (id) => `/admin/posts?sua=${id}`;
+/** Dữ liệu gửi máy chủ để viết bài giới thiệu (chữ + ảnh vài trang đầu). */
+const introBody = (ex, replace) => (ex ? { kind: ex.kind, text: ex.text, images: ex.images, pages: ex.pages, replace } : { replace });
+/** Danh mục chuẩn trước (đúng thứ tự khoá học), danh mục tự gõ thêm xếp sau. */
+const catRank = (c) => { const i = BOOK_CATEGORIES.indexOf(c); return i < 0 ? 999 : i; };
+const sortCats = (list) => [...list].sort((a, b) => catRank(a) - catRank(b) || a.localeCompare(b, 'vi'));
 /** Dữ liệu cho CourseCover/CoverEditor (chưa có bìa thì khung màu ghi "SÁCH"). */
 const coverOf = (b) => ({ id: b.id, name: b.title, code: 'SÁCH', coverUrl: b.coverUrl || null });
 const toForm = (b) => ({
@@ -43,18 +53,18 @@ function BookFields({ value, onChange, categories }) {
         </div>
         <div className="form-field">
           <label>Danh mục</label>
-          <input value={value.category} onChange={set('category')} list="lib-categories" placeholder="VD: HSK, YCT, Giao tiếp..." maxLength={80} />
+          <input value={value.category} onChange={set('category')} list="lib-categories" placeholder="VD: HSK 1, HSKK Sơ cấp, YCT 2, Sách giao tiếp" maxLength={80} />
           <datalist id="lib-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
         </div>
       </div>
       <div className="form-field"><label>Ghi chú nội bộ</label><input value={value.note} onChange={set('note')} maxLength={1000} placeholder="Chỉ quản trị viên/giáo viên thấy" /></div>
       <label className="lib-check">
         <input type="checkbox" checked={value.showOnHome} onChange={set('showOnHome')} />
-        <b>Hiện công khai - tải miễn phí</b>: hiện ở trang <b>Tài liệu miễn phí</b> (/tai-lieu) và mục Kho tài liệu trên trang chủ, ai cũng tải được (không cần đăng nhập)
+        <span><b>Hiện công khai - tải miễn phí</b>: hiện ở trang <b>Tài liệu miễn phí</b> (/tai-lieu) và mục Kho tài liệu trên trang chủ, ai cũng tải được (không cần đăng nhập)</span>
       </label>
       <label className="lib-check">
         <input type="checkbox" checked={value.needContact} onChange={set('needContact')} />
-        <b>Tài liệu "xịn" - cần để lại Zalo</b>: khách nhập tên + số Zalo/điện thoại mới tải hoặc đọc được. Thông tin của khách vào mục <b>Đăng ký tư vấn</b> để trung tâm gọi lại
+        <span><b>Tài liệu "xịn" - cần để lại Zalo</b>: khách nhập tên + số Zalo/điện thoại mới tải hoặc đọc được. Thông tin của khách vào mục <b>Đăng ký tư vấn</b> để trung tâm gọi lại</span>
       </label>
     </>
   );
@@ -71,6 +81,19 @@ export default function AdminLibrary() {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('');
   const [editing, setEditing] = useState(null);
+  // Tự đọc file sách: ảnh bìa lấy từ trang/slide đầu + chữ cho AI viết bài giới thiệu.
+  const [extracted, setExtracted] = useState(null);
+  const [reading, setReading] = useState(false);
+  const [autoCover, setAutoCover] = useState(false);
+  const [writeIntro, setWriteIntro] = useState(true);
+  const [notice, setNotice] = useState(null); // { text, postId, warn }
+  const [bookBusy, setBookBusy] = useState(''); // việc đang làm ở form sửa sách
+  const pickSeq = useRef(0);
+  const [autoCat, setAutoCat] = useState(''); // danh mục tự đoán (admin sửa thì thôi)
+  const manualCover = useRef(false);
+  const noticeRef = useRef(null);
+  useEffect(() => { if (notice) noticeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [notice]);
+  const autoCatRef = useRef(''); // admin tự chọn ảnh bìa -> không ghi đè bằng ảnh tự lấy
   const fileInput = useRef(null);
   const coverInput = useRef(null);
   const coverPreview = useMemo(() => (cover ? URL.createObjectURL(cover) : ''), [cover]);
@@ -81,7 +104,7 @@ export default function AdminLibrary() {
   }, []);
 
   const categories = useMemo(
-    () => [...new Set((items || []).map((b) => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi')),
+    () => sortCats(new Set([...BOOK_CATEGORIES, ...(items || []).map((b) => b.category).filter(Boolean)])),
     [items]
   );
   const shown = (items || []).filter((b) => {
@@ -96,19 +119,109 @@ export default function AdminLibrary() {
   };
 
   const baseName = (f) => (f ? f.name.replace(/\.[^.]+$/, '') : '');
-  const pick = (f) => {
+  const pick = async (f) => {
     if (!f) return;
     // Tên sách đang trống hoặc vẫn là tên tự điền từ file trước -> thay bằng tên file mới.
     setForm((x) => (!x.title || x.title === baseName(file) ? { ...x, title: baseName(f) } : x));
+    // Tự xếp danh mục theo tên file (HSK 1-6, HSKK, YCT 1-6, Sách giao tiếp) nếu admin chưa chọn.
+    const applyCat = (guess) => guess && setForm((x) => {
+      if (x.category && x.category !== autoCatRef.current) return x;
+      autoCatRef.current = guess;
+      setAutoCat(guess);
+      return { ...x, category: guess };
+    });
+    applyCat(guessCategory(f.name));
     setFile(f);
     setError('');
+    setExtracted(null);
+    if (autoCover) { setCover(null); setAutoCover(false); }
+    if (!extractKind(f.name)) return;
+    const seq = ++pickSeq.current;
+    setReading(true);
+    try {
+      const ex = await extractBook(f);
+      if (seq !== pickSeq.current || !ex) return;
+      setExtracted(ex);
+      if (!autoCatRef.current) applyCat(guessCategory(ex.text.slice(0, 3000)));
+      // Chưa tự chọn ảnh bìa -> dùng trang/slide đầu (hoặc chính ảnh chụp sách) làm bìa.
+      if (ex.cover && !manualCover.current) {
+        setCover(new File([ex.cover], 'bia-sach.jpg', { type: 'image/jpeg' }));
+        setAutoCover(true);
+      }
+    } catch (err) {
+      console.warn('[doc-sach]', err);
+      if (seq === pickSeq.current) setError('Không tự đọc được file này (file hỏng hoặc có mật khẩu) - bạn chọn ảnh bìa bằng tay nhé.');
+    } finally {
+      if (seq === pickSeq.current) setReading(false);
+    }
   };
   const pickCover = (f) => {
     if (!f) return;
     if (!f.type.startsWith('image/')) { setError('Ảnh bìa phải là file ảnh (JPG, PNG, WEBP).'); return; }
     if (f.size > 15 * 1024 * 1024) { setError('Ảnh bìa quá lớn (tối đa 15MB).'); return; }
     setCover(f);
+    setAutoCover(false);
+    manualCover.current = true;
     setError('');
+  };
+
+  /** Gọi máy chủ viết bài giới thiệu (nháp). Trả kết quả hoặc null nếu người dùng huỷ. */
+  const requestIntro = async (bookId, ex, replace = false) => {
+    try {
+      return (await api.post(`/library/${bookId}/intro`, introBody(ex, replace))).data;
+    } catch (err) {
+      const d = err?.response?.data;
+      if (err?.response?.status === 409 && d?.postId && !replace && !/đã đăng/.test(d.error || '')) {
+        if (!window.confirm('Sách này đã có bài giới thiệu (bản nháp). Viết lại sẽ thay nội dung bản nháp cũ. Viết lại?')) return null;
+        return requestIntro(bookId, ex, true);
+      }
+      throw err;
+    }
+  };
+  const introNotice = (r) => ({
+    postId: r.postId,
+    warn: !r.ai,
+    text: r.ai
+      ? 'AI đã viết xong bài giới thiệu (bản nháp). Bạn mở ra đọc, sửa lại rồi bấm Đăng bài.'
+      : r.aiError
+        ? `AI đang lỗi (${r.aiError}) nên đã tạo bài khung có sẵn - chỗ [cần bổ sung] bạn điền thêm.`
+        : 'Đã tạo bài giới thiệu khung (bản nháp) - chỗ [cần bổ sung] bạn điền thêm. Muốn AI tự viết: đặt OPENAI_API_KEY trên Railway.'
+  });
+
+  /** Sách đã có trong kho: tải file về trình duyệt để đọc lại (lấy bìa / cho AI đọc). */
+  const readStoredBook = async (b) => {
+    if (!b.fileUrl || !extractKind(b.originalName || '')) return null;
+    return extractBook(await fetchAuthFile(`/api/library/${b.id}/file`, b.originalName));
+  };
+  const coverFromFile = async (b) => {
+    setBookBusy('cover');
+    try {
+      const ex = await readStoredBook(b);
+      if (!ex?.cover) { window.alert('Không lấy được ảnh từ file này. Bạn tải ảnh bìa lên bằng tay nhé.'); return; }
+      const body = new FormData();
+      body.append('file', new File([ex.cover], 'bia-sach.jpg', { type: 'image/jpeg' }));
+      replaceItem((await api.post(`/library/${b.id}/cover`, body)).data);
+    } catch (err) {
+      window.alert(err?.response?.data?.error || err.message || 'Lấy ảnh bìa thất bại');
+    } finally {
+      setBookBusy('');
+    }
+  };
+  const writeIntroFor = async (b) => {
+    setBookBusy('intro');
+    try {
+      const ex = await readStoredBook(b).catch(() => null);
+      const r = await requestIntro(b.id, ex);
+      if (!r) return;
+      replaceItem(r.book);
+      setNotice(introNotice(r));
+    } catch (err) {
+      const d = err?.response?.data;
+      if (d?.postId) setNotice({ text: d.error, postId: d.postId, warn: true });
+      else window.alert(d?.error || 'Viết bài thất bại');
+    } finally {
+      setBookBusy('');
+    }
   };
 
   const upload = async (e) => {
@@ -116,6 +229,7 @@ export default function AdminLibrary() {
     if (!file && !form.downloadUrl.trim()) { setError('Vui lòng chọn file sách hoặc nhập link tải sách'); return; }
     if (!file && !form.title.trim()) { setError('Vui lòng nhập tên sách'); return; }
     setError('');
+    setNotice(null);
     setProgress(0);
     const fd = new FormData();
     Object.entries(form).forEach(([k, v]) => fd.append(k, String(v)));
@@ -134,11 +248,25 @@ export default function AdminLibrary() {
           window.alert(`Đã lưu sách nhưng tải ảnh bìa thất bại: ${err?.response?.data?.error || 'lỗi không xác định'}. Bấm sửa sách để thử lại.`);
         }
       }
+      if (writeIntro) {
+        setProgress(100);
+        try {
+          const r = await requestIntro(data.id, extracted);
+          if (r) { data = r.book; setNotice(introNotice(r)); }
+        } catch (err) {
+          setNotice({ text: `Đã lưu sách nhưng chưa viết được bài giới thiệu: ${err?.response?.data?.error || 'lỗi không xác định'}. Bấm sửa sách để thử lại.`, warn: true });
+        }
+      }
       setItems((list) => [data, ...(list || [])]);
       refreshPublicSite();
       setForm(EMPTY);
       setFile(null);
       setCover(null);
+      setAutoCover(false);
+      manualCover.current = false;
+      autoCatRef.current = '';
+      setAutoCat('');
+      setExtracted(null);
       if (fileInput.current) fileInput.current.value = '';
       if (coverInput.current) coverInput.current.value = '';
     } catch (err) {
@@ -184,12 +312,32 @@ export default function AdminLibrary() {
             level={coverOf(editingBook)} label="Ảnh bìa sách" endpoint={`/library/${editingBook.id}/cover`}
             onChanged={replaceItem}
           />
+          <div className="lib-intro-tools">
+            {editingBook.fileUrl && extractKind(editingBook.originalName || '') && (
+              <button type="button" className="btn-secondary" disabled={!!bookBusy} onClick={() => coverFromFile(editingBook)}>
+                {bookBusy === 'cover' ? 'Đang đọc file...' : 'Lấy ảnh bìa từ trang đầu của file'}
+              </button>
+            )}
+            {editingBook.introPostId && <Link className="btn-secondary" to={postLink(editingBook.introPostId)}><FileText size={14} /> Mở bài giới thiệu</Link>}
+            <button type="button" className="btn-secondary" disabled={!!bookBusy} onClick={() => writeIntroFor(editingBook)}>
+              <Sparkles size={14} /> {bookBusy === 'intro' ? 'Đang viết bài...' : editingBook.introPostId ? 'Viết lại bài giới thiệu' : 'Viết bài giới thiệu'}
+            </button>
+          </div>
           <BookFields value={editing.form} onChange={(f) => setEditing({ ...editing, form: f })} categories={categories} />
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="submit" className="btn-primary">Lưu thay đổi</button>
             <button type="button" className="btn-secondary" onClick={() => setEditing(null)}>Đóng</button>
           </div>
         </form>
+      )}
+
+      {notice && (
+        <div ref={noticeRef} className={`lib-notice ${notice.warn ? 'is-warn' : ''}`} role="status">
+          <Sparkles size={18} />
+          <span>{notice.text}</span>
+          {notice.postId && <Link className="btn-primary" to={postLink(notice.postId)}>Mở bài để sửa</Link>}
+          <button type="button" className="lib-notice-x" onClick={() => setNotice(null)} aria-label="Đóng">×</button>
+        </div>
       )}
 
       <form className="admin-form lib-upload" onSubmit={upload}>
@@ -203,24 +351,35 @@ export default function AdminLibrary() {
             <Upload size={22} />
             {file
               ? <span><b>{file.name}</b> · {fileSize(file.size)}</span>
-              : <span><b>Chọn file sách</b> hoặc kéo thả vào đây<br /><small>PDF, EPUB, MOBI, Word, PowerPoint, Excel, ZIP/RAR, audio · tối đa 500MB</small></span>}
+              : <span><b>Chọn file sách</b> hoặc kéo thả vào đây<br /><small>PDF, PowerPoint, ảnh chụp sách, EPUB, Word, Excel, ZIP/RAR, audio · tối đa 500MB</small></span>}
           </label>
           <label className="lib-cover-pick" title="Chọn ảnh bìa sách">
             <input ref={coverInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => pickCover(e.target.files?.[0])} disabled={uploading} hidden />
             {coverPreview
               ? <span className="cover-frame cover-thumb"><img src={coverPreview} alt="Ảnh bìa đã chọn" /></span>
               : <span className="cover-frame cover-thumb cover-fallback lib-cover-empty">+ Ảnh bìa</span>}
-            <small>{cover ? 'Đổi ảnh bìa' : 'Ảnh bìa (JPG/PNG, dọc ~4:5)'}</small>
+            <small>{reading ? 'Đang lấy ảnh bìa...' : cover ? (autoCover ? 'Tự lấy từ file · bấm để đổi' : 'Đổi ảnh bìa') : 'Ảnh bìa (JPG/PNG, dọc ~4:5)'}</small>
           </label>
         </div>
+        {autoCover && extracted && (
+          <p className="lib-auto-note"><Sparkles size={14} /> Ảnh bìa tự lấy từ <b>{SOURCE_LABEL[extracted.kind]}</b>{extracted.pages ? ` (file có ${extracted.pages} ${extracted.kind === 'pptx' ? 'slide' : 'trang'})` : ''}. Không ưng thì bấm vào ảnh để chọn ảnh khác.</p>
+        )}
         <BookFields value={form} onChange={setForm} categories={categories} />
+        {autoCat && form.category === autoCat && (
+          <p className="lib-auto-note"><Sparkles size={14} /> Tự xếp vào danh mục <b>{autoCat}</b> theo tên / nội dung sách. Sai thì sửa ở ô <b>Danh mục</b>.</p>
+        )}
+        <label className="lib-check lib-check-ai">
+          <input type="checkbox" checked={writeIntro} onChange={(e) => setWriteIntro(e.target.checked)} />
+          <span><Sparkles size={14} /> <b>Tự viết bài giới thiệu sách</b> (giống các bài giới thiệu sách trên trang tiếng Trung): tổng quan, nội dung, dành cho ai, cách học, link tải.
+            Bài lưu <b>bản nháp</b> ở mục <b>Viết bài</b>, ảnh bìa sách làm ảnh đại diện - bạn sửa lại rồi mới đăng.</span>
+        </label>
         {error && <div className="form-error">{error}</div>}
         {uploading && (
           <div className="lib-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-            <span style={{ width: `${progress}%` }} /><em>{progress < 100 ? `Đang tải lên ${progress}%` : 'Đang lưu...'}</em>
+            <span style={{ width: `${progress}%` }} /><em>{progress < 100 ? `Đang tải lên ${progress}%` : writeIntro ? 'Đang lưu và viết bài giới thiệu...' : 'Đang lưu...'}</em>
           </div>
         )}
-        <div><button type="submit" className="btn-primary" disabled={uploading}>{uploading ? 'Đang tải lên...' : '+ Thêm vào kho'}</button></div>
+        <div><button type="submit" className="btn-primary" disabled={uploading || reading}>{uploading ? 'Đang tải lên...' : '+ Thêm vào kho'}</button></div>
       </form>
 
 
@@ -228,7 +387,7 @@ export default function AdminLibrary() {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên sách, tác giả, giới thiệu..." aria-label="Tìm tài liệu" />
         <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Lọc danh mục">
           <option value="">Mọi danh mục ({items?.length || 0})</option>
-          {categories.map((c) => <option key={c} value={c}>{c} ({items.filter((b) => b.category === c).length})</option>)}
+          {categories.map((c) => <option key={c} value={c}>{c} ({(items || []).filter((b) => b.category === c).length})</option>)}
         </select>
       </div>
 
@@ -250,6 +409,7 @@ export default function AdminLibrary() {
                     {(b.author || b.category) && <><br /><small className="lib-muted">{[b.author, b.category].filter(Boolean).join(' · ')}</small></>}
                     {b.description && <><br /><small className="lib-muted lib-desc">{b.description}</small></>}
                     {b.note && <><br /><small className="lib-muted">Ghi chú: {b.note}</small></>}
+                    {b.introPostId && <><br /><Link className="lib-intro-link" to={postLink(b.introPostId)}><FileText size={13} /> Bài giới thiệu</Link></>}
                   </td>
                   <td>{b.showOnHome ? <span className="lib-badge is-on">Đang hiện</span> : <span className="lib-badge">Nội bộ</span>}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>

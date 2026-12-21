@@ -24,3 +24,13 @@ export async function openAuthFile(url, filename) {
   }
   setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 }
+
+/** Tải file đã lưu (kèm token khi là file cục bộ) về thành File - dùng để đọc lại sách cũ trong Kho tài liệu. */
+export async function fetchAuthFile(url, filename) {
+  const full = /^https?:\/\//i.test(url) ? url : `${API_ORIGIN}${url}`;
+  const token = localStorage.getItem('cocuc_token');
+  const res = await fetch(full, { headers: !/^https?:/i.test(url) && token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) throw new Error('Không tải được file sách');
+  const blob = await res.blob();
+  return new File([blob], filename || url.split('/').pop(), { type: blob.type });
+}
