@@ -239,8 +239,8 @@ export default function AdminHomepage() {
       <Section title="Màu giao diện" desc="Màu chung của trang chủ và các trang công khai. Bài học HTML giữ màu riêng của bài">
         <Field
           label="Màu chính" value={data.theme || 'red'} onChange={(v) => { setData((d) => ({ ...d, theme: v })); setMsg(''); }}
-          options={[{ value: 'red', label: 'Đỏ (theo logo HSK 360)' }, { value: 'green', label: 'Xanh lá' }]}
-          hint="Muốn xem thử màu kia trước khi đổi: mở trang chủ với đuôi ?mau=xanh hoặc ?mau=do"
+          options={[{ value: 'red', label: 'Đỏ (theo logo HSK 360)' }, { value: 'blue', label: 'Xanh dương + điểm nhấn đỏ (2 màu logo)' }, { value: 'green', label: 'Xanh lá' }]}
+          hint="Muốn xem thử trước khi đổi: mở trang chủ với đuôi ?mau=do, ?mau=xanhduong hoặc ?mau=xanh"
         />
       </Section>
 

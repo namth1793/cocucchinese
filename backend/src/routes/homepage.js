@@ -17,7 +17,7 @@ const DEFAULTS = {
     hotline: '', email: '', address: '', hours: '',
     facebook: '', youtube: '', tiktok: '', zalo: ''
   },
-  // Màu giao diện trang công khai: 'red' (theo logo, mặc định) hoặc 'green'.
+  // Màu giao diện trang công khai: 'red' (theo logo, mặc định), 'blue' (xanh dương + đỏ) hoặc 'green'.
   theme: 'red',
   topbar: { slogan: 'HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT' },
   hero: {

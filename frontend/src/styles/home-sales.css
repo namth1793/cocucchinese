@@ -455,3 +455,157 @@
 .hp-book-gate input:focus { outline: none; border-color: var(--s-red); }
 .hp-book-gate .hp-book-dl { justify-self: start; }
 .hp-book-body { min-width: 0; } .hp-book-gate, .hp-book-gate-row { min-width: 0; } .hp-book-gate input { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* ==========================================================================
+   Giao diện XANH DƯƠNG + điểm nhấn ĐỎ (2 màu của logo HSK 360): class .theme-blue.
+   ========================================================================== */
+.site.theme-blue {
+  --primary: #2563EB; --primary-dark: #1D4ED8; --primary-darker: #1E3A8A; --primary-soft: #E8F0FF; --primary-soft-2: #C7D9FF;
+}
+.theme-blue .hp-hero.is-flat {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .18), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(160deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
+}
+.site.theme-blue .hp-hero-text h1 { text-shadow: none; }
+.site.theme-blue .hp-hero-text h1 em { color: #FFD5CF; }
+.theme-blue .hs-hero-btn-cream { background: #fff; border-color: #fff; color: #D6331F; }
+.theme-blue .hs-hero-btn-cream svg { color: #D6331F; }
+.theme-blue .hs-hero-btn-cream:hover { color: #B8231A; }
+.theme-blue .hs-btn-dark { background: #0F172A; }
+/* Điểm nhấn đỏ của logo: giá tiền, nhãn học thử, nút gọi */
+.theme-blue .hs-price { color: #D6331F; }
+.theme-blue .hs-pack-badge { background: #FFE4E0; color: #B8231A; }
+.site.theme-blue .free-docs-cta { background: var(--primary-soft); border-color: var(--primary-soft-2); color: #1E3A8A; }
+.site.theme-blue .free-docs-cta p { color: #1D4ED8; }
+/* --- xanh dương: tự tạo từ home.css --- */
+.site.theme-blue {
+  --s-red: #2563EB;
+  --s-red-bright: #3B82F6;
+  --s-red-dark: #1D4ED8;
+  --s-red-deep: #172554;
+  --s-red-tint: #E8F0FF;
+  --s-gold: #E5372B;
+  --s-gold-light: #FFD2CC;
+  --s-gold-deep: #B8231A;
+  --s-ink: #0F172A;
+  --s-text: #334155;
+  --s-muted: #64748B;
+  --s-paper: #F5F8FF;
+  --s-paper-deep: #E6EDFB;
+  --s-line: #DCE4F5;
+  --s-night: #0F172A;
+  --cn-clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140' viewBox='0 0 220 140'%3E%3Cg fill='none' stroke='%232563EB' stroke-opacity='.06' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 60h70a12 12 0 0 0 2-24a11 11 0 0 0-18-6a15 15 0 0 0-27 3a10 10 0 0 0-16 8a9 9 0 0 0-11 19'/%3E%3Cpath d='M70 48a6 6 0 1 0-6-7a3 3 0 1 0 4 3'/%3E%3Cpath d='M120 124h70a12 12 0 0 0 2-24a11 11 0 0 0-18-6a15 15 0 0 0-27 3a10 10 0 0 0-16 8a9 9 0 0 0-11 19'/%3E%3Cpath d='M170 112a6 6 0 1 0-6-7a3 3 0 1 0 4 3'/%3E%3C/g%3E%3C/svg%3E")
+}
+.theme-blue .site-topbar { color: #DCE7FF
+}
+.theme-blue .site-topbar-right > a { color: #DCE7FF
+}
+.theme-blue .site-topbar-social a { color: #DCE7FF
+}
+.theme-blue .site-pill-btn {
+  box-shadow: 0 8px 18px -10px rgba(37, 99, 235, .8)
+}
+.theme-blue .site-pill-btn:hover { box-shadow: 0 12px 22px -10px rgba(37, 99, 235, .9)
+}
+.theme-blue .site-nav {
+  box-shadow: inset 0 -2px 0 var(--s-gold), 0 10px 24px -18px rgba(23, 37, 84, .9)
+}
+.theme-blue .site-footer { background: radial-gradient(ellipse at 85% 110%, rgba(37, 99, 235, .35), transparent 55%), var(--s-night)
+}
+.theme-blue .fc-phone { --fc: #3B82F6; --fc-wave: rgba(59, 130, 246, .45)
+}
+.theme-blue .site-totop {
+  box-shadow: 0 10px 22px -10px rgba(23, 37, 84, .8)
+}
+.theme-blue .hp-btn-gold {
+  color: #172554
+}
+.theme-blue .hp-btn-solid { box-shadow: 0 12px 24px -12px rgba(37, 99, 235, .8)
+}
+.theme-blue .hp-hero-shade {
+  background:
+    radial-gradient(circle at 74% 46%, rgba(255, 186, 90, .22), transparent 42%),
+    linear-gradient(100deg, rgba(15, 30, 80, .95) 0%, rgba(29, 58, 160, .86) 36%, rgba(37, 70, 180, .5) 66%, rgba(15, 30, 80, .62) 100%)
+}
+.theme-blue .hp-hero-text h1 {
+  text-shadow: 0 6px 30px rgba(10, 20, 60, .45)
+}
+.theme-blue .hp-title em { background-image: linear-gradient(90deg, var(--s-red) 0%, #60A5FA 25%, var(--s-red-dark) 50%, #60A5FA 75%, var(--s-red) 100%)
+}
+.theme-blue .hp-moon {
+  box-shadow: 0 0 0 8px rgba(23, 37, 84, .65), 0 0 0 11px var(--s-gold), 0 0 0 12px rgba(255, 241, 198, .6),
+    0 40px 90px -20px rgba(8, 14, 40, .8), inset 0 0 80px rgba(10, 20, 60, .55)
+}
+.theme-blue .hp-activity { box-shadow: 0 30px 60px -30px rgba(23, 37, 84, .55)
+}
+.theme-blue .hp-activity-cap {
+  background: linear-gradient(180deg, transparent, rgba(15, 30, 80, .9))
+}
+.theme-blue .hp-tile-hanzi { color: rgba(37, 99, 235, .08)
+}
+.theme-blue .hp-tile:hover { box-shadow: 0 18px 34px -20px rgba(29, 78, 216, .8)
+}
+.theme-blue .hp-why-list li:hover { box-shadow: 0 16px 30px -20px rgba(29, 78, 216, .45)
+}
+.theme-blue .hp-courses-band {
+  background: radial-gradient(ellipse at 15% 0%, rgba(59, 130, 246, .55), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(10, 20, 60, .6), transparent 60%), var(--s-red-dark)
+}
+.theme-blue .hp-course {
+  box-shadow: 0 24px 40px -26px rgba(8, 14, 40, .9), inset 0 0 0 4px var(--s-paper), inset 0 0 0 5px rgba(217, 164, 65, .45)
+}
+.theme-blue a.hp-course:hover { box-shadow: 0 36px 50px -26px rgba(8, 14, 40, 1), inset 0 0 0 4px var(--s-paper), inset 0 0 0 5px var(--s-gold)
+}
+.theme-blue .hp-book { box-shadow: 0 18px 34px -26px rgba(15, 30, 80, .45)
+}
+.theme-blue .hp-book:hover { box-shadow: 0 26px 40px -24px rgba(15, 30, 80, .5)
+}
+.theme-blue .hp-culture-item::before {
+  background: linear-gradient(180deg, transparent 40%, rgba(15, 30, 80, .88))
+}
+.theme-blue .hp-culture-item:hover::before { background: linear-gradient(180deg, rgba(29, 78, 216, .15) 20%, rgba(15, 30, 80, .92))
+}
+.theme-blue .hp-card:hover { box-shadow: 0 30px 44px -28px rgba(29, 78, 216, .55)
+}
+.theme-blue .hp-img-empty { color: rgba(37, 99, 235, .25)
+}
+.theme-blue .hp-review::after { color: rgba(37, 99, 235, .06)
+}
+.theme-blue .hp-consult-panel { box-shadow: 0 30px 60px -30px rgba(23, 37, 84, .8);
+  background: linear-gradient(180deg, rgba(29, 78, 216, .45), rgba(15, 30, 80, .94) 70%), var(--hp-photo, none) center / cover, var(--s-red-dark)
+}
+.theme-blue .hp-form-submit { box-shadow: 0 14px 28px -14px rgba(37, 99, 235, .9)
+}
+.theme-blue .hp-form-submit:hover:not(:disabled) { box-shadow: 0 18px 32px -14px rgba(37, 99, 235, 1)
+}
+@media (max-width: 599px) {
+  .theme-blue .hp-course { box-shadow: 0 18px 30px -22px rgba(8, 14, 40, .9), inset 0 0 0 3px var(--s-paper), inset 0 0 0 4px rgba(217, 164, 65, .45)
+  }
+}
+/* --- xanh dương: tự tạo từ phần trên của file này --- */
+.site.theme-blue {
+  --hs-shadow: 0 18px 40px -24px rgba(23, 37, 84, .35)
+}
+.theme-blue .hs-btn-red { box-shadow: 0 10px 22px -12px rgba(37, 99, 235, .9)
+}
+.theme-blue .hs-hero-btn-dark { background: #0F172A
+}
+.theme-blue .hs-phone { box-shadow: 0 40px 80px -30px rgba(8, 14, 40, .85), inset 0 0 0 2px rgba(255, 255, 255, .08)
+}
+.theme-blue .hs-phone-list li { box-shadow: 0 4px 14px -10px rgba(23, 37, 84, .4)
+}
+.theme-blue .hs-float { box-shadow: 0 16px 32px -16px rgba(8, 14, 40, .7)
+}
+.theme-blue .hs-packs { background: linear-gradient(180deg, #F4F8FF 0%, #E8F0FF 100%)
+}
+.theme-blue .hs-pack:hover { box-shadow: 0 26px 50px -24px rgba(23, 37, 84, .45)
+}
+.theme-blue .hs-sheet-box { background: linear-gradient(180deg, #DCE8FF 0, #fff 150px)
+}
+.theme-blue .hs-feat-card:hover { background: #EEF4FF
+}
+.theme-blue .hs-feat-num { color: rgba(37, 99, 235, .12)
+}
+.site.theme-blue .fc-phone { --fc: #D6331F; --fc-wave: rgba(214, 51, 31, .45); }
