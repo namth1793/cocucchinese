@@ -14,10 +14,10 @@
     "slogan": "HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT"
   },
   "hero": {
-    "title1": "Học là nhớ,",
-    "title2": "nói là hay.",
+    "title1": "Khoá học tiếng Trung chuẩn HSK 3.0",
+    "title2": "với hệ sinh thái AI",
     "subtitle": "Tiếng Trung cơ bản đến nâng cao",
-    "promo": "Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.",
+    "promo": "Học bài bản theo từng cấp độ: bài học tương tác, phòng thi ảo, AI chấm nói & viết, hồ sơ học tập cá nhân.",
     "tagline": "Bám sát giáo trình chuẩn HSK / YCT",
     "imageUrl": ""
   },
@@ -124,6 +124,22 @@
   "teachers": [],
   "testimonials": [],
   "schedule": [],
+  "classPlans": [],
+  "classChanges": [],
+  "promo": {
+    "enabled": "yes",
+    "badge": "Ưu đãi",
+    "images": [
+      {
+        "url": "/promo/combo-hsk123-uu-dai-1-trieu.jpg"
+      },
+      {
+        "url": "/promo/combo-hsk123-giam-2500k.jpg"
+      }
+    ],
+    "buttonLabel": "Đăng ký ngay",
+    "link": "/#khoa-hoc"
+  },
   "consult": {
     "eyebrow": "Đăng ký nhận tư vấn miễn phí",
     "title": "Học tiếng Trung",

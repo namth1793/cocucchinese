@@ -21,10 +21,10 @@ const DEFAULTS = {
   theme: 'red',
   topbar: { slogan: 'HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT' },
   hero: {
-    title1: 'Học là nhớ,',
-    title2: 'nói là hay.',
+    title1: 'Khoá học tiếng Trung chuẩn HSK 3.0',
+    title2: 'với hệ sinh thái AI',
     subtitle: 'Tiếng Trung cơ bản đến nâng cao',
-    promo: 'Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.',
+    promo: 'Học bài bản theo từng cấp độ: bài học tương tác, phòng thi ảo, AI chấm nói & viết, hồ sơ học tập cá nhân.',
     tagline: 'Bám sát giáo trình chuẩn HSK / YCT',
     imageUrl: ''
   },
@@ -87,6 +87,17 @@ const DEFAULTS = {
   testimonials: [],
   // Lịch khai giảng: lớp nào đã qua ngày khai giảng thì tự ẩn khỏi trang công khai.
   schedule: [],
+  // Lịch khai giảng tự sinh: mỗi lớp nhập 1 lần lịch lặp hằng tháng; đợt nào lùi/huỷ thì sửa riêng ở classChanges.
+  classPlans: [],
+  classChanges: [],
+  // Hộp quà ưu đãi: hiện khi khách mở tài liệu / bài viết (có nút tắt) + nút hộp quà nổi để mở lại.
+  promo: {
+    enabled: 'yes',
+    badge: 'Ưu đãi',
+    images: [{ url: '/promo/combo-hsk123-uu-dai-1-trieu.jpg' }, { url: '/promo/combo-hsk123-giam-2500k.jpg' }],
+    buttonLabel: 'Đăng ký ngay',
+    link: '/#khoa-hoc'
+  },
   consult: {
     eyebrow: 'Đăng ký nhận tư vấn miễn phí',
     title: 'Học tiếng Trung',
@@ -139,6 +150,12 @@ const SCHEMA = obj({
   schedule: list(30, obj({
     course: T(120), courseId: T(60), startDate: T(10), time: T(120), mode: T(40), seats: T(60), note: T(200)
   })),
+  classPlans: list(40, obj({
+    group: T(20), courseId: T(60), course: T(120), code: T(20), monthDays: T(40), days: T(20),
+    hours: T(30), sessions: T(10), mode: T(40), seats: T(60), note: T(200), paused: T(5)
+  })),
+  promo: obj({ enabled: T(5), badge: T(20), images: list(4, obj({ url: U })), buttonLabel: T(40), link: U }),
+  classChanges: list(200, obj({ key: T(160), action: T(10), date: T(10), seats: T(60), note: T(200) })),
   consult: obj({ eyebrow: T(100), title: T(60), highlight: T(80), desc: T(400), imageUrl: U }),
   seo: obj({ title: T(80), description: T(200) }),
   tracking: obj({ gaId: T(40), googleVerification: T(400) }),
@@ -178,10 +195,25 @@ function clean(schema, input, fallback) {
   }
 }
 
+// Câu banner cũ (mặc định trước 21/12/2026) chưa ai sửa -> đổi sang câu mới. Nếu admin đã tự gõ câu khác thì giữ nguyên.
+const OLD_HERO = {
+  title1: 'Học là nhớ,',
+  title2: 'nói là hay.',
+  promo: 'Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.'
+};
+function upgradeOldHero(value) {
+  const h = value.hero || {};
+  if (h.title1 === OLD_HERO.title1 && h.title2 === OLD_HERO.title2) {
+    value.hero = { ...h, title1: DEFAULTS.hero.title1, title2: DEFAULTS.hero.title2 };
+    if (h.promo === OLD_HERO.promo) value.hero.promo = DEFAULTS.hero.promo;
+  }
+  return value;
+}
+
 async function load() {
   const doc = await db.find('settings', 'homepage');
   // Ghép với mặc định để trường mới thêm sau này vẫn có giá trị cho bản ghi cũ.
-  return clean(SCHEMA, (doc && doc.value) || {}, DEFAULTS);
+  return upgradeOldHero(clean(SCHEMA, (doc && doc.value) || {}, DEFAULTS));
 }
 
 // Công khai: trang chủ + header/footer các trang công khai.

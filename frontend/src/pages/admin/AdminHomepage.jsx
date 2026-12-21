@@ -7,6 +7,10 @@ import { refreshPublicSite, setHomepageContent } from '../../utils/publicSite';
 import CoverEditor from '../../components/CoverEditor';
 import { SeoFields } from '../../components/GooglePreview';
 import { HOME_SALES_DEFAULTS } from '../../constants/homeSales';
+import HOME_DEFAULTS from '../../constants/homeDefaults.json';
+
+const HOME_DEFAULTS_PROMO = HOME_DEFAULTS.promo;
+import { CLASS_GROUPS, DAY_OPTIONS, buildClasses, fmtDate, weekdayOf } from '../../constants/classSchedule';
 
 function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
   let input;
@@ -54,7 +58,7 @@ function ImageField({ label, value, onChange }) {
     <div className="form-field">
       <label>{label}</label>
       <div className="hpa-image">
-        {value ? <img src={assetUrl(value)} alt="" /> : <span className="hpa-image-empty">Chưa có ảnh</span>}
+        {value ? <img src={value && value.startsWith('/promo/') ? value : assetUrl(value)} alt="" /> : <span className="hpa-image-empty">Chưa có ảnh</span>}
         <div className="hpa-image-actions">
           <label className="btn-secondary hpa-upload">
             <ImagePlus size={15} /> {busy ? 'Đang tải...' : value ? 'Đổi ảnh' : 'Tải ảnh lên'}
@@ -149,6 +153,44 @@ function CoverManager() {
   );
 }
 
+/**
+ * Các đợt khai giảng web TỰ SINH từ lịch lặp (3 tháng tới). Mỗi đợt sửa riêng được:
+ * đổi ngày, huỷ / mở lại, ghi "còn 3 chỗ". Sửa lưu vào classChanges (bấm "Lưu" ở cuối trang).
+ */
+function ClassRunsEditor({ data, setList }) {
+  const runs = buildClasses({ classPlans: data.classPlans, classChanges: data.classChanges }, { includeCancelled: true });
+  const changes = data.classChanges || [];
+  const get = (key) => changes.find((c) => c.key === key) || {};
+  const put = (key, patch) => {
+    const cur = { key, action: '', date: '', seats: '', note: '', ...get(key), ...patch };
+    const empty = !cur.action && !cur.seats && !cur.note;
+    setList('classChanges')([...changes.filter((c) => c.key !== key), ...(empty ? [] : [cur])]);
+  };
+  if (!runs.length) return <p className="hpa-hint">Chưa có đợt nào. Thêm "lịch lặp" ở trên (VD khai giảng ngày 1 và 15) - web tự tạo các đợt.</p>;
+  return (
+    <div className="hpa-runs">
+      {runs.map((r) => {
+        const ch = get(r.key);
+        return (
+          <div key={r.key} className={`hpa-run ${r.cancelled ? 'is-off' : ''}`}>
+            <div className="hpa-run-main">
+              <b>{r.code}</b> · {r.course}
+              <span>{weekdayOf(r.startDate)} {fmtDate(r.startDate)} · {r.time}{r.moved ? ' · (đã đổi ngày)' : ''}{r.cancelled ? ' · ĐÃ HUỶ' : ''}</span>
+            </div>
+            <div className="hpa-run-tools">
+              <label>Đổi ngày <input type="date" value={ch.action === 'move' ? ch.date : ''} onChange={(e) => put(r.key, e.target.value ? { action: 'move', date: e.target.value } : { action: '', date: '' })} /></label>
+              <label>Chỗ <input value={ch.seats || ''} placeholder="VD: Còn 3 chỗ" onChange={(e) => put(r.key, { seats: e.target.value })} /></label>
+              <button type="button" className={r.cancelled ? 'btn-secondary' : 'btn-danger'} onClick={() => put(r.key, r.cancelled ? { action: '', date: '' } : { action: 'cancel', date: '' })}>
+                {r.cancelled ? 'Mở lại đợt này' : 'Huỷ đợt này'}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // Trang "Lịch khai giảng" của quản trị phụ: dùng lại trang này nhưng chỉ hiện các mục lịch khai giảng.
 const ScheduleOnly = createContext(false);
 const isScheduleSection = (title) => /khai giảng/i.test(String(title || ''));
@@ -179,7 +221,7 @@ export default function AdminHomepage({ scheduleOnly = false }) {
   useEffect(() => {
     api.get('/homepage').then((r) => {
       // Máy chủ cũ chưa có các khối bán khoá -> điền sẵn nội dung mặc định để admin sửa.
-      const value = { ...r.data, fitFor: r.data.fitFor || HOME_SALES_DEFAULTS.fitFor, features: r.data.features || HOME_SALES_DEFAULTS.features, faq: r.data.faq || HOME_SALES_DEFAULTS.faq, trust: r.data.trust || [] };
+      const value = { ...r.data, classPlans: r.data.classPlans || [], promo: r.data.promo || HOME_DEFAULTS_PROMO, classChanges: r.data.classChanges || [], fitFor: r.data.fitFor || HOME_SALES_DEFAULTS.fitFor, features: r.data.features || HOME_SALES_DEFAULTS.features, faq: r.data.faq || HOME_SALES_DEFAULTS.faq, trust: r.data.trust || [] };
       setData(value); setSaved(JSON.stringify(value));
     });
     api.get('/levels').then((r) => setLevels(r.data)).catch(() => {});
@@ -190,6 +232,7 @@ export default function AdminHomepage({ scheduleOnly = false }) {
   const set = (group, key) => (v) => { setData((d) => ({ ...d, [group]: { ...d[group], [key]: v } })); setMsg(''); };
   const setList = (key) => (v) => { setData((d) => ({ ...d, [key]: v })); setMsg(''); };
   const dirty = JSON.stringify(data) !== saved;
+  const promo = data.promo || {};
 
   const save = async () => {
     setSaving(true);
@@ -275,7 +318,58 @@ export default function AdminHomepage({ scheduleOnly = false }) {
       </Section>
 
       <Section
-        title={`Lịch khai giảng (${data.schedule.filter((x) => !x.startDate || x.startDate >= today).length} lớp sắp mở)`}
+        title={`Hộp quà ưu đãi ${promo.enabled === 'yes' ? '(đang bật)' : '(đang tắt)'}`}
+        desc="Hiện khi khách mở tài liệu / bài viết (có nút tắt), kèm nút hộp quà nổi ở góc trái để mở lại"
+      >
+        <div className="hpa-grid">
+          <Field label="Bật / tắt" options={[{ value: 'yes', label: 'Bật - đang có khuyến mãi' }, { value: '', label: 'Tắt - hết khuyến mãi' }]} value={promo.enabled} onChange={set('promo', 'enabled')} />
+          <Field label="Chữ nhỏ trên hộp quà" placeholder="VD: -1TR" value={promo.badge} onChange={set('promo', 'badge')} />
+          <Field label="Chữ trên nút" value={promo.buttonLabel} onChange={set('promo', 'buttonLabel')} />
+          <Field label="Nút dẫn tới (link)" placeholder="VD: /courses/... hoặc /#khoa-hoc" value={promo.link} onChange={set('promo', 'link')} hint="Trang đăng ký khoá online / combo." />
+        </div>
+        <p className="hpa-hint">Ảnh banner (vuông, tối đa 4 ảnh - tự đổi mỗi 3 giây):</p>
+        <ListEditor
+          items={promo.images || []} onChange={set('promo', 'images')} max={4}
+          fields={[{ key: 'url', label: 'Ảnh banner', image: true }]}
+          blank={{ url: '' }} itemTitle={(x, i) => (x.url ? x.url.split('/').pop() : '')} addLabel="Thêm ảnh"
+        />
+      </Section>
+
+      <Section
+        title={`Lịch khai giảng tự động (${(data.classPlans || []).length} lớp lặp hằng tháng)`}
+        desc="Nhập 1 lần cho mỗi lớp - web tự tạo lịch các tháng tới. Hiện ở trang /lich-khai-giang, trang chủ và trang khoá học"
+        open={!(data.classPlans || []).length}
+      >
+        <p className="hpa-hint">Ví dụ: lớp HSK 1 tối T2-4-6, khai giảng ngày <b>1 và 15</b> hằng tháng. Nếu ngày 1/15 không phải ngày học, lớp tự khai giảng vào buổi học gần nhất sau đó. Ca sáng/chiều/tối tự xếp theo giờ học.</p>
+        <ListEditor
+          items={data.classPlans || []} onChange={setList('classPlans')} max={40}
+          fields={[
+            { key: 'group', label: 'Nhóm lớp', options: [{ value: '', label: '-- Chọn nhóm --' }, ...CLASS_GROUPS.map((g) => ({ value: g.value, label: g.label }))] },
+            {
+              key: 'courseId', label: 'Khoá học', options: courseOptions,
+              fill: (v, it) => ({ course: (levels.find((l) => l.id === v) || {}).name || it.course })
+            },
+            { key: 'course', label: 'Tên lớp hiển thị', placeholder: 'VD: HSK 1 cấp tốc' },
+            { key: 'code', label: 'Mã lớp (tiền tố)', placeholder: 'VD: HSK1', hint: 'Web tự thêm tháng + A/B: HSK1-2601A, HSK1-2601B…' },
+            { key: 'monthDays', label: 'Khai giảng ngày (hằng tháng)', placeholder: 'VD: 1, 15', hint: 'Các ngày trong tháng, cách nhau dấu phẩy.' },
+            { key: 'days', label: 'Học vào thứ', options: [{ value: '', label: '-- Chọn --' }, ...DAY_OPTIONS] },
+            { key: 'hours', label: 'Giờ học', placeholder: 'VD: 19h30-21h' },
+            { key: 'sessions', label: 'Số buổi', placeholder: 'VD: 24' },
+            { key: 'mode', label: 'Hình thức', options: [{ value: '', label: '-- Chọn --' }, { value: 'Online', label: 'Online' }, { value: 'Offline', label: 'Offline (tại trung tâm)' }, { value: 'Online + Offline', label: 'Online + Offline' }] },
+            { key: 'seats', label: 'Số chỗ (không bắt buộc)', placeholder: 'VD: 10 học viên/lớp' },
+            { key: 'note', label: 'Ghi chú (không bắt buộc)', placeholder: 'VD: Tặng giáo trình' },
+            { key: 'paused', label: 'Tạm dừng lớp này?', options: [{ value: '', label: 'Đang mở' }, { value: 'yes', label: 'Tạm dừng (ẩn mọi đợt)' }] }
+          ]}
+          blank={{ group: 'hsk', courseId: '', course: '', code: '', monthDays: '1, 15', days: '2,4,6', hours: '19h30-21h', sessions: '', mode: 'Online', seats: '', note: '', paused: '' }}
+          itemTitle={(x) => [x.code, x.course, x.monthDays && `ngày ${x.monthDays} hằng tháng`, x.hours, x.paused === 'yes' ? '(tạm dừng)' : ''].filter(Boolean).join(' · ')}
+          addLabel="Thêm lớp lặp"
+        />
+        <h4 style={{ margin: '18px 0 8px' }}>Các đợt sắp khai giảng (tự sinh) - sửa riêng từng đợt</h4>
+        <ClassRunsEditor data={data} setList={setList} />
+      </Section>
+
+      <Section
+        title={`Lớp khai giảng nhập tay (${data.schedule.filter((x) => !x.startDate || x.startDate >= today).length} lớp sắp mở)`}
         desc="Hiện ở trang chủ và trang khoá học. Lớp đã qua ngày khai giảng tự ẩn, không cần xoá"
         open={!data.schedule.length}
       >

@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookOpen, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
+import HOME_DEFAULTS from '../constants/homeDefaults.json';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import { COURSE_CATEGORIES } from '../constants/courseCategories';
 import CourseCover from '../components/CourseCover';
 import SocialIcon from '../components/SocialIcon';
 import { Cloud, CountUp, Lantern, Petals, Seal, useParallax } from '../components/ChineseDecor';
-import { ScheduleBlock, upcomingClasses } from '../components/SiteBlocks';
+import { ScheduleBlock } from '../components/SiteBlocks';
+import { buildClasses } from '../constants/classSchedule';
 import { PostCard } from './Posts';
+import { showPromoBefore } from '../components/PromoGift';
 import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
 import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
@@ -111,11 +114,11 @@ export function LibraryCard({ book, index }) {
           </form>
         ) : (
         <div className="hp-book-actions">
-          <a className="hp-btn hp-btn-solid hp-book-dl" href={fileHref('')} target="_blank" rel="noopener noreferrer">
+          <a className="hp-btn hp-btn-solid hp-book-dl" href={fileHref('')} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (showPromoBefore(e.currentTarget.href)) e.preventDefault(); }}>
             <Download size={17} /> Tải sách về
           </a>
           {book.fileType === 'PDF' && (
-            <a className="hp-btn hp-book-read" href={fileHref('xem=1')} target="_blank" rel="noopener noreferrer">
+            <a className="hp-btn hp-book-read" href={fileHref('xem=1')} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (showPromoBefore(e.currentTarget.href)) e.preventDefault(); }}>
               <BookOpen size={17} /> Đọc online
             </a>
           )}
@@ -252,7 +255,12 @@ export default function Home() {
 
   if (!content) return <div className="hp-loading"><span /></div>;
 
-  const { hero, activity, quickLinks, why, contact, consult } = content;
+  const { activity, quickLinks, why, contact, consult } = content;
+  // Câu banner cũ chưa ai sửa -> hiện câu mới (máy chủ mới cũng tự đổi; dòng này để bản xem thử thấy ngay).
+  const hero = content.hero?.title1 === 'Học là nhớ,' && content.hero?.title2 === 'nói là hay.'
+    ? { ...content.hero, title1: HOME_DEFAULTS.hero.title1, title2: HOME_DEFAULTS.hero.title2, promo: content.hero.promo === 'Học mọi lúc, mọi nơi, trên mọi thiết bị – theo đúng lộ trình giáo trình chuẩn HSK / YCT.' ? HOME_DEFAULTS.hero.promo : content.hero.promo }
+    : content.hero;
+  const longTitle = `${hero.title1 || ''}${hero.title2 || ''}`.length > 26;
   const sc = (t) => softCase(t, [why.brandName]);
   // Máy chủ cũ chưa có các trường này thì dùng nội dung mặc định.
   const sales = {
@@ -294,13 +302,13 @@ export default function Home() {
         <div className="site-wrap hp-hero-grid">
           <div className="hp-hero-text">
             {hero.subtitle && <p className="hp-kicker" data-reveal="fade-up"><span className="hp-kicker-dot" />{sc(hero.subtitle)}</p>}
-            <h1>
+            <h1 className={longTitle ? 'is-long' : ''}>
               <span className="hp-rise" data-reveal="rise" style={{ '--d': '120ms' }}><span>{sc(hero.title1)}</span></span>
               {hero.title2 && <span className="hp-rise" data-reveal="rise" style={{ '--d': '300ms' }}><em>{sc(hero.title2)}</em></span>}
             </h1>
             {hero.promo && <p className="hp-hero-lead" data-reveal="fade-up" style={{ '--d': '480ms' }}>{sc(hero.promo)}</p>}
             <div className="hp-hero-actions" data-reveal="fade-up" style={{ '--d': '600ms' }}>
-              <SmartLink to="#khoa-hoc" className="hp-btn hs-hero-btn hs-hero-btn-dark"><Compass size={19} /> Tìm khoá học phù hợp</SmartLink>
+              <Link to="/lich-khai-giang" className="hp-btn hs-hero-btn hs-hero-btn-dark"><CalendarDays size={19} /> Xem lịch khai giảng</Link>
               <button type="button" className="hp-btn hs-hero-btn hs-hero-btn-cream" onClick={tryFirst} disabled={!!busyId}><Gift size={19} /> {busyId ? 'Đang mở bài học…' : 'Học thử miễn phí ngay'}</button>
             </div>
             {heroStats.length > 0 && (
@@ -400,7 +408,7 @@ export default function Home() {
       <Features items={sales.features} brand={why.brandName} />
 
       {/* ---------- Lịch khai giảng (admin nhập ở "Trang web & liên hệ"; lớp đã qua ngày tự ẩn) ---------- */}
-      {upcomingClasses(content.schedule).length > 0 && (
+      {buildClasses(content).length > 0 && (
         <section className="hp-schedule" id="lich-khai-giang">
           <div className="site-wrap">
             <div className="hp-head">
@@ -411,10 +419,13 @@ export default function Home() {
               </p>
             </div>
             <ScheduleBlock
-              items={upcomingClasses(content.schedule)}
+              items={buildClasses(content).slice(0, 6)}
               contact={content.contact}
-              onRegister={() => { if (!scrollToId('dang-ky')) window.location.hash = 'dang-ky'; }}
+              onRegister={() => { window.location.href = '/lich-khai-giang'; }}
             />
+            <p style={{ textAlign: 'center', marginTop: 18 }}>
+              <Link to="/lich-khai-giang" className="hp-btn hp-btn-solid">Xem đầy đủ lịch khai giảng <ArrowRight size={16} /></Link>
+            </p>
           </div>
         </section>
       )}
