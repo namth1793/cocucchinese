@@ -61,11 +61,46 @@ function PriceTag({ course, big = false }) {
 /* ---------------------------------------------------------------- Banner: điện thoại */
 
 /** Màn hình điện thoại minh hoạ app học: danh sách khoá học thật của trung tâm. */
+/* Bàn tay cầm điện thoại – hình vẽ tự làm (SVG), chia 2 lớp: lòng bàn tay nằm sau máy, ngón cái + đầu ngón nằm trước máy. */
+const HAND_VIEW = '-60 0 420 760';
+function HandBack() {
+  return (
+    <svg className="hs-hand hs-hand-back" viewBox={HAND_VIEW} aria-hidden="true">
+      <defs>
+        <linearGradient id="hsSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FAD7BC" />
+          <stop offset="1" stopColor="#E9A985" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#hsSkin)" d="M-6 430 C-34 470 -46 548 -36 612 C-28 668 -6 716 12 760 L236 760 C238 716 262 672 300 640 C330 614 344 574 340 532 L332 400 L300 396 L300 430 Z" />
+      <path fill="#D9946F" opacity=".35" d="M300 470 C324 492 334 540 322 590 C312 626 290 650 262 668 C286 628 300 560 300 470 Z" />
+    </svg>
+  );
+}
+function HandFront() {
+  return (
+    <svg className="hs-hand hs-hand-front" viewBox={HAND_VIEW} aria-hidden="true">
+      {/* ngón cái vắt qua mép trái */}
+      <path fill="url(#hsSkin)" d="M-40 610 C-44 560 -30 500 -6 462 C6 442 22 430 34 434 C48 439 50 456 42 474 C30 500 22 530 20 562 C18 596 6 626 -14 640 Z" />
+      <path fill="#FBE6D6" d="M18 440 C28 436 40 440 40 452 C40 462 30 466 22 462 C14 458 12 444 18 440 Z" />
+      {/* các đầu ngón bám mép phải */}
+      {[402, 462, 522, 580].map((y, i) => (
+        <g key={y}>
+          <rect x={286 - (i === 3 ? 4 : 0)} y={y} width="54" height="46" rx="23" fill="url(#hsSkin)" />
+          <rect x={290 - (i === 3 ? 4 : 0)} y={y + 10} width="14" height="26" rx="7" fill="#FBE6D6" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function HeroPhone({ courses }) {
   const list = courses.filter((c) => c.forSale).slice(0, 4);
   const shown = list.length ? list : courses.slice(0, 4);
   return (
     <div className="hs-phone-wrap" data-reveal="zoom-in" style={{ '--d': '200ms' }}>
+      <div className="hs-hold">
+      <HandBack />
       <div className="hs-phone" aria-hidden="true">
         <span className="hs-phone-notch" />
         <div className="hs-phone-screen">
@@ -96,6 +131,11 @@ export function HeroPhone({ courses }) {
           </div>
         </div>
       </div>
+      <HandFront />
+      </div>
+      <span className="hs-bubble hs-bubble-1" aria-hidden="true">你好</span>
+      <span className="hs-bubble hs-bubble-2" aria-hidden="true">学</span>
+      <span className="hs-bubble hs-bubble-3" aria-hidden="true">HSK</span>
       <span className="hs-float hs-float-1"><Gift size={16} /> Học thử miễn phí</span>
       <span className="hs-float hs-float-2"><Smartphone size={16} /> Học trên mọi thiết bị</span>
     </div>
