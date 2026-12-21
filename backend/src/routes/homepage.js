@@ -225,3 +225,4 @@ router.post('/image', requireAuth, requireRole('admin'), mediaUpload.single('fil
 }));
 
 module.exports = router;
+module.exports.DEFAULTS = DEFAULTS;
