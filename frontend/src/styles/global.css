@@ -2440,3 +2440,17 @@ body:has(.kb-bg) { overflow-x: hidden; }
   .kb .post-content table { font-size: 14px; }
   .kb .post-content th, .kb .post-content td { padding: 6px 8px; }
 }
+
+/* Mời khách học thử lưu tiến độ bằng Google (không bắt buộc) - xem SaveProgressPrompt trong CourseGate.jsx */
+.save-prompt {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 16px; padding: 16px 44px 16px 16px;
+  border-radius: 18px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A;
+}
+.save-prompt-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #2563EB; color: #fff; }
+.save-prompt-text { flex: 1 1 260px; display: grid; gap: 2px; font-size: 14px; line-height: 1.5; }
+.save-prompt-text b { font-size: 15.5px; }
+.save-prompt-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.save-prompt-actions .google-signin-box { min-width: 220px; }
+.save-prompt-close { position: absolute; top: 10px; right: 10px; border: 0; background: none; color: #1E3A8A; cursor: pointer; padding: 4px; border-radius: 8px; }
+.save-prompt-close:hover { background: rgba(37, 99, 235, .1); }
+@media (max-width: 599px) { .save-prompt-icon { display: none; } }

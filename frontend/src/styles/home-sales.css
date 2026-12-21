@@ -6,7 +6,7 @@
    ========================================================================== */
 .site {
   --hs-radius: 24px;
-  --hs-shadow: 0 18px 40px -24px rgba(29, 86, 38, .35);
+  --hs-shadow: 0 18px 40px -24px rgba(86, 12, 8, .35);
   --hs-sans: var(--f-body);
 }
 .hp section[id].hs-packs, .hp section[id].hs-faq, .hp section[id].hs-feat, .hp section[id].hs-fit { scroll-margin-top: 70px; }
@@ -33,7 +33,7 @@
   font-family: var(--hs-sans);
 }
 .hs-btn:hover { transform: translateY(-2px); }
-.hs-btn-red { background: var(--s-red); color: #fff; box-shadow: 0 10px 22px -12px rgba(61, 160, 70, .9); }
+.hs-btn-red { background: var(--s-red); color: #fff; box-shadow: 0 10px 22px -12px rgba(184, 35, 26, .9); }
 .hs-btn-red:hover { background: var(--s-red-bright); color: #fff; }
 .hs-btn-ghost { background: #fff; color: var(--s-red-dark); border-color: var(--s-line); }
 .hs-btn-ghost:hover { border-color: var(--s-red); color: var(--s-red); }
@@ -45,7 +45,7 @@
 }
 .site .hp-hero-text h1 em { font-style: normal; font-weight: 800; }
 .hp-hero-actions .hs-hero-btn { min-height: 60px; padding: 0 30px; font-size: 17px; border-radius: 999px; }
-.hs-hero-btn-dark { background: #1B2430; color: #fff; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .8); }
+.hs-hero-btn-dark { background: #1F1410; color: #fff; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .8); }
 .hs-hero-btn-dark:hover { background: #000; color: #fff; }
 .hs-hero-btn-cream { background: #FDF0DA; color: var(--s-red-dark); border: 1px solid #F8E2A8; box-shadow: 0 14px 28px -16px rgba(217, 164, 65, .9); }
 .hs-hero-btn-cream svg { color: var(--s-gold-deep); }
@@ -54,7 +54,7 @@
 .hs-phone-wrap { position: relative; display: flex; justify-content: center; padding: 10px 130px 20px; }
 .hs-phone {
   position: relative; width: min(300px, 74vw); aspect-ratio: 9 / 18.5; border-radius: 46px; padding: 12px;
-  background: linear-gradient(160deg, #2B2420, #0E0A08); box-shadow: 0 40px 80px -30px rgba(10, 28, 14, .85), inset 0 0 0 2px rgba(255, 255, 255, .08);
+  background: linear-gradient(160deg, #2B2420, #0E0A08); box-shadow: 0 40px 80px -30px rgba(20, 2, 0, .85), inset 0 0 0 2px rgba(255, 255, 255, .08);
   transform: rotate(-3deg); animation: hs-float 7s ease-in-out infinite;
 }
 @keyframes hs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
@@ -69,7 +69,7 @@
 .hs-phone-hello b { display: block; font-family: var(--f-hanzi); font-size: 22px; line-height: 1.2; }
 .hs-phone-hello span { font-size: 12px; opacity: .9; }
 .hs-phone-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; flex: 1; align-content: start; }
-.hs-phone-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px -10px rgba(29, 86, 38, .4); }
+.hs-phone-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px -10px rgba(86, 12, 8, .4); }
 .hs-phone-cover.cover-frame { width: 34px; height: 44px; flex: none; border-radius: 6px; font-size: 9px; }
 .hs-phone-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .hs-phone-info { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
@@ -82,7 +82,7 @@
 .hs-phone-tabs .is-on { color: var(--s-red); font-weight: 700; }
 .hs-float {
   position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
-  background: #fff; color: var(--s-ink); font-size: 14px; font-weight: 700; box-shadow: 0 16px 32px -16px rgba(10, 28, 14, .7);
+  background: #fff; color: var(--s-ink); font-size: 14px; font-weight: 700; box-shadow: 0 16px 32px -16px rgba(20, 2, 0, .7);
   animation: hs-float 6s ease-in-out infinite;
 }
 .hs-float svg { color: var(--s-red); }
@@ -111,7 +111,7 @@
 .hs-fit-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--s-red); color: #fff; }
 
 /* ---------- Gói khoá học ---------- */
-.hs-packs { padding: 72px 0; background: linear-gradient(180deg, #F3FAF4 0%, #E9F5EB 100%); position: relative; }
+.hs-packs { padding: 72px 0; background: linear-gradient(180deg, #FFF8EE 0%, #FBF0E0 100%); position: relative; }
 .hs-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: -8px 0 28px; }
 .hs-pills button {
   min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--s-line); background: #fff;
@@ -132,7 +132,7 @@
   display: flex; flex-direction: column; overflow: hidden; border-radius: var(--hs-radius); background: #fff;
   border: 1px solid var(--s-line); box-shadow: var(--hs-shadow); transition: transform .25s, box-shadow .25s;
 }
-.hs-pack:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -24px rgba(29, 86, 38, .45); }
+.hs-pack:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -24px rgba(86, 12, 8, .45); }
 .hs-pack-media {
   position: relative; display: grid; place-items: center; padding: 22px 0; border: 0; cursor: pointer;
   background: radial-gradient(circle at 50% 120%, rgba(217, 164, 65, .35), transparent 60%), linear-gradient(160deg, var(--s-red) 0%, var(--s-red-deep) 100%);
@@ -169,7 +169,7 @@
 @keyframes hs-up { from { transform: translateY(40px); opacity: 0; } }
 .hs-sheet-box {
   width: 100%; max-height: 92vh; display: flex; flex-direction: column; outline: none;
-  border-radius: 28px 28px 0 0; background: linear-gradient(180deg, #DDF2E0 0, #fff 150px); box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5);
+  border-radius: 28px 28px 0 0; background: linear-gradient(180deg, #FDF0DA 0, #fff 150px); box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5);
   animation: hs-up .28s cubic-bezier(.2, .8, .2, 1); font-family: var(--hs-sans);
 }
 @media (min-width: 760px) {
@@ -220,8 +220,8 @@
   position: relative; padding: 24px; border-radius: var(--hs-radius); background: var(--s-paper); border: 1px solid var(--s-line);
   transition: transform .25s, background .25s;
 }
-.hs-feat-card:hover { transform: translateY(-3px); background: #EEF8EF; }
-.hs-feat-num { position: absolute; top: 18px; right: 22px; font-family: var(--hs-sans); font-weight: 800; font-size: 34px; color: rgba(61, 160, 70, .12); }
+.hs-feat-card:hover { transform: translateY(-3px); background: #FFF4E2; }
+.hs-feat-num { position: absolute; top: 18px; right: 22px; font-family: var(--hs-sans); font-weight: 800; font-size: 34px; color: rgba(184, 35, 26, .12); }
 .hs-feat-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, var(--s-gold-light), var(--s-gold)); color: var(--s-red-deep); margin-bottom: 14px; }
 .site .hs-feat-card h3 { margin: 0 0 6px; font-family: var(--hs-sans); font-weight: 800; font-size: 19px; color: var(--s-ink); }
 .hs-feat-card p { margin: 0; color: var(--s-text); font-size: 15px; line-height: 1.6; }
@@ -254,42 +254,35 @@
 .hs-sheet-body { min-height: 120px; }
 
 /* ==========================================================================
-   Tông màu xanh lá + trắng (theo yêu cầu, học theo trang bán khoá Prep): banner nền xanh trơn có lưới mờ,
-   bỏ đèn lồng/cánh hoa đỏ cho đồng màu.
+   Banner phẳng kiểu trang bán khoá: nền trơn có lưới mờ, bỏ đèn lồng/cánh hoa cho gọn.
+   Màu theo giao diện đang chọn (đỏ theo logo là mặc định; xanh lá: class .theme-green ở cuối file).
    ========================================================================== */
 .hp-hero.is-flat {
   background:
-    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .22), transparent 40%),
-    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(160deg, #5CBF5F 0%, #46A94C 55%, #3B9442 100%);
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .16), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(160deg, #D6331F 0%, #B8231A 55%, #8E1810 100%);
 }
 .hp-hero.is-flat .hp-hero-shade { display: none; }
 .site .hp-hero-text h1 { text-shadow: none; }
 .site .hp-hero-text h1 em {
-  background: none; -webkit-background-clip: initial; background-clip: initial; color: #F4FFE9; animation: none;
+  background: none; -webkit-background-clip: initial; background-clip: initial; color: #FFE3A3; animation: none;
 }
 .hp-hero .cn-petals, .hp-hero-lanterns, .hp-hero-cloud, .site .cn-lantern { display: none; }
 .hp-hero .hp-kicker { color: #fff; }
 .hp-hero-mountains .m1 { fill: rgba(255, 255, 255, .16); }
-.hs-hero-btn-cream svg { color: #F7931E; }
-.hs-hero-btn-cream { color: #E07B0E; }
-.hs-hero-btn-cream:hover { color: #C76A06; }
 .hs-phone-chip { background: #E7F6EC; color: #1E7A44; }
-.site .hs-check svg { fill: #3DA046; }
-/* Trang công khai khác (danh sách khoá, chi tiết khoá, bài viết…) dùng màu --primary: đổi theo tông xanh. */
-.site {
-  --primary: #3DA046; --primary-dark: #2F8A3A; --primary-darker: #256E2E; --primary-soft: #E5F4E7; --primary-soft-2: #C8E8CC;
-}
+.site .hs-check svg { fill: #2E9958; }
 .site .hp-schedule { background: var(--s-paper); }
 .hp-book-actions { flex-wrap: wrap; }
 .hp-book-read { min-height: 44px; padding: 0 18px; font-size: 15px; background: #fff; color: var(--s-red-dark); border: 1.5px solid var(--s-line); }
 .hp-book-read:hover { border-color: var(--s-red); color: var(--s-red); }
-.hs-btn-dark { background: #1B2430; color: #fff; }
+.hs-btn-dark { background: #1F1410; color: #fff; }
 .hs-btn-dark:hover { background: #000; color: #fff; }
 .hs-pack-try { width: 100%; min-height: 48px; }
 .hs-btn:disabled { opacity: .7; cursor: wait; transform: none; }
-/* Các chữ/nền đỏ viết cứng trong global.css ở trang công khai -> tông xanh. */
+/* Chữ/nền đỏ viết cứng trong global.css ở trang công khai -> theo biến --primary để đổi màu cùng giao diện. */
 .site .sched-date { background: var(--primary-dark); }
 .site .sched-title a:hover, .site .sched-seats, .site .free-docs-crumb a, .site .post-content a, .site .post-numbered a,
 .site .post-thumbs a:hover b, .site .post-aside-title, .site .post-aside-all, .site .post-cat-h1, .site .wb-lock { color: var(--primary-dark); }
@@ -300,5 +293,165 @@
 .site .post-content blockquote { border-left-color: var(--primary); background: var(--primary-soft); }
 .site .post-cat-tile:hover { border-color: var(--primary); }
 .site .next-lesson-btn.is-next { border-color: var(--primary-soft-2); background: var(--primary-soft); }
-.site .free-docs-cta { background: var(--primary-soft); border-color: var(--primary-soft-2); color: #1D5626; }
-.site .free-docs-cta p { color: #2B7A33; }
+
+/* ==========================================================================
+   Giao diện XANH LÁ (admin chọn ở Trang web & liên hệ -> "Màu giao diện"): thêm class .theme-green vào khung trang.
+   Phần dưới được tạo bằng cách so bản đỏ và bản xanh - chỉ ghi các dòng khác màu.
+   ========================================================================== */
+.site.theme-green {
+  --primary: #3DA046; --primary-dark: #2F8A3A; --primary-darker: #256E2E; --primary-soft: #E5F4E7; --primary-soft-2: #C8E8CC;
+}
+.theme-green .hp-hero.is-flat {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .22), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(160deg, #5CBF5F 0%, #46A94C 55%, #3B9442 100%);
+}
+.site.theme-green .hp-hero-text h1 em { color: #F4FFE9; }
+.theme-green .hs-hero-btn-cream svg { color: #F7931E; }
+.theme-green .hs-hero-btn-cream { color: #E07B0E; }
+.theme-green .hs-hero-btn-cream:hover { color: #C76A06; }
+.site.theme-green .hs-check svg { fill: #3DA046; }
+.theme-green .hs-btn-dark { background: #1B2430; }
+.site.theme-green .free-docs-cta { background: var(--primary-soft); border-color: var(--primary-soft-2); color: #1D5626; }
+.site.theme-green .free-docs-cta p { color: #2B7A33; }
+
+/* --- tự tạo từ home.css --- */
+.site.theme-green {
+  --s-red: #3DA046;
+  --s-red-bright: #4DB857;
+  --s-red-dark: #2B7A33;
+  --s-red-deep: #1D5626;
+  --s-red-tint: #E5F4E7;
+  --s-gold: #F59E0B;
+  --s-gold-light: #FDE3B0;
+  --s-gold-deep: #C2770A;
+  --s-ink: #1B2430;
+  --s-text: #364152;
+  --s-muted: #667085;
+  --s-paper: #F5FAF5;
+  --s-paper-deep: #E8F3E9;
+  --s-line: #DCEADD;
+  --s-night: #1B2430;
+  --cn-clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140' viewBox='0 0 220 140'%3E%3Cg fill='none' stroke='%233DA046' stroke-opacity='.06' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 60h70a12 12 0 0 0 2-24a11 11 0 0 0-18-6a15 15 0 0 0-27 3a10 10 0 0 0-16 8a9 9 0 0 0-11 19'/%3E%3Cpath d='M70 48a6 6 0 1 0-6-7a3 3 0 1 0 4 3'/%3E%3Cpath d='M120 124h70a12 12 0 0 0 2-24a11 11 0 0 0-18-6a15 15 0 0 0-27 3a10 10 0 0 0-16 8a9 9 0 0 0-11 19'/%3E%3Cpath d='M170 112a6 6 0 1 0-6-7a3 3 0 1 0 4 3'/%3E%3C/g%3E%3C/svg%3E")
+}
+.theme-green .site-topbar { color: #DFF3E2
+}
+.theme-green .site-topbar-right > a { color: #DFF3E2
+}
+.theme-green .site-topbar-social a { color: #DFF3E2
+}
+.theme-green .site-pill-btn {
+  box-shadow: 0 8px 18px -10px rgba(61, 160, 70, .8)
+}
+.theme-green .site-pill-btn:hover { box-shadow: 0 12px 22px -10px rgba(61, 160, 70, .9)
+}
+.theme-green .site-nav {
+  box-shadow: inset 0 -2px 0 var(--s-gold), 0 10px 24px -18px rgba(29, 86, 38, .9)
+}
+.theme-green .site-footer { background: radial-gradient(ellipse at 85% 110%, rgba(61, 160, 70, .35), transparent 55%), var(--s-night)
+}
+.theme-green .fc-phone { --fc: #4DB857; --fc-wave: rgba(77, 184, 87, .45)
+}
+.theme-green .site-totop {
+  box-shadow: 0 10px 22px -10px rgba(29, 86, 38, .8)
+}
+.theme-green .hp-btn-gold {
+  color: #1D5626
+}
+.theme-green .hp-btn-solid { box-shadow: 0 12px 24px -12px rgba(61, 160, 70, .8)
+}
+.theme-green .hp-hero-shade {
+  background:
+    radial-gradient(circle at 74% 46%, rgba(255, 186, 90, .22), transparent 42%),
+    linear-gradient(100deg, rgba(18, 52, 24, .95) 0%, rgba(36, 104, 44, .86) 36%, rgba(44, 120, 52, .5) 66%, rgba(18, 52, 24, .62) 100%)
+}
+.theme-green .hp-hero-text h1 {
+  text-shadow: 0 6px 30px rgba(14, 40, 18, .45)
+}
+.theme-green .hp-title em { background-image: linear-gradient(90deg, var(--s-red) 0%, #5CBF5F 25%, var(--s-red-dark) 50%, #5CBF5F 75%, var(--s-red) 100%)
+}
+.theme-green .hp-moon {
+  box-shadow: 0 0 0 8px rgba(29, 86, 38, .65), 0 0 0 11px var(--s-gold), 0 0 0 12px rgba(255, 241, 198, .6),
+    0 40px 90px -20px rgba(10, 28, 14, .8), inset 0 0 80px rgba(14, 40, 18, .55)
+}
+.theme-green .hp-activity { box-shadow: 0 30px 60px -30px rgba(29, 86, 38, .55)
+}
+.theme-green .hp-activity-cap {
+  background: linear-gradient(180deg, transparent, rgba(18, 52, 24, .9))
+}
+.theme-green .hp-tile-hanzi { color: rgba(61, 160, 70, .08)
+}
+.theme-green .hp-tile:hover { box-shadow: 0 18px 34px -20px rgba(43, 122, 51, .8)
+}
+.theme-green .hp-why-list li:hover { box-shadow: 0 16px 30px -20px rgba(43, 122, 51, .45)
+}
+.theme-green .hp-courses-band {
+  background: radial-gradient(ellipse at 15% 0%, rgba(77, 184, 87, .55), transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(14, 40, 18, .6), transparent 60%), var(--s-red-dark)
+}
+.theme-green .hp-course {
+  box-shadow: 0 24px 40px -26px rgba(10, 28, 14, .9), inset 0 0 0 4px var(--s-paper), inset 0 0 0 5px rgba(217, 164, 65, .45)
+}
+.theme-green a.hp-course:hover { box-shadow: 0 36px 50px -26px rgba(10, 28, 14, 1), inset 0 0 0 4px var(--s-paper), inset 0 0 0 5px var(--s-gold)
+}
+.theme-green .hp-book { box-shadow: 0 18px 34px -26px rgba(18, 52, 24, .45)
+}
+.theme-green .hp-book:hover { box-shadow: 0 26px 40px -24px rgba(18, 52, 24, .5)
+}
+.theme-green .hp-culture-item::before {
+  background: linear-gradient(180deg, transparent 40%, rgba(18, 52, 24, .88))
+}
+.theme-green .hp-culture-item:hover::before { background: linear-gradient(180deg, rgba(43, 122, 51, .15) 20%, rgba(18, 52, 24, .92))
+}
+.theme-green .hp-card:hover { box-shadow: 0 30px 44px -28px rgba(43, 122, 51, .55)
+}
+.theme-green .hp-img-empty { color: rgba(61, 160, 70, .25)
+}
+.theme-green .hp-review::after { color: rgba(61, 160, 70, .06)
+}
+.theme-green .hp-consult-panel { box-shadow: 0 30px 60px -30px rgba(29, 86, 38, .8);
+  background: linear-gradient(180deg, rgba(43, 122, 51, .45), rgba(20, 70, 30, .94) 70%), var(--hp-photo, none) center / cover, var(--s-red-dark)
+}
+.theme-green .hp-form-submit { box-shadow: 0 14px 28px -14px rgba(61, 160, 70, .9)
+}
+.theme-green .hp-form-submit:hover:not(:disabled) { box-shadow: 0 18px 32px -14px rgba(61, 160, 70, 1)
+}
+@media (max-width: 599px) {
+  .theme-green .hp-course { box-shadow: 0 18px 30px -22px rgba(10, 28, 14, .9), inset 0 0 0 3px var(--s-paper), inset 0 0 0 4px rgba(217, 164, 65, .45)
+  }
+}
+/* --- tự tạo từ phần trên của file này --- */
+.site.theme-green {
+  --hs-shadow: 0 18px 40px -24px rgba(29, 86, 38, .35)
+}
+.theme-green .hs-btn-red { box-shadow: 0 10px 22px -12px rgba(61, 160, 70, .9)
+}
+.theme-green .hs-hero-btn-dark { background: #1B2430
+}
+.theme-green .hs-phone { box-shadow: 0 40px 80px -30px rgba(10, 28, 14, .85), inset 0 0 0 2px rgba(255, 255, 255, .08)
+}
+.theme-green .hs-phone-list li { box-shadow: 0 4px 14px -10px rgba(29, 86, 38, .4)
+}
+.theme-green .hs-float { box-shadow: 0 16px 32px -16px rgba(10, 28, 14, .7)
+}
+.theme-green .hs-packs { background: linear-gradient(180deg, #F3FAF4 0%, #E9F5EB 100%)
+}
+.theme-green .hs-pack:hover { box-shadow: 0 26px 50px -24px rgba(29, 86, 38, .45)
+}
+.theme-green .hs-sheet-box { background: linear-gradient(180deg, #DDF2E0 0, #fff 150px)
+}
+.theme-green .hs-feat-card:hover { background: #EEF8EF
+}
+.theme-green .hs-feat-num { color: rgba(61, 160, 70, .12)
+}
+.site.theme-green .hp-hero-text h1 { text-shadow: none; }
+/* Tài liệu cần để lại Zalo */
+.hp-book-gate { display: grid; gap: 10px; margin-top: auto; padding-top: 12px; }
+.hp-book-gate p { margin: 0; font-size: 14px; color: var(--s-text); }
+.hp-book-gate-row { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .hp-book-gate-row { grid-template-columns: 1fr; } }
+.hp-book-gate input { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--s-line); font: inherit; background: #fff; }
+.hp-book-gate input:focus { outline: none; border-color: var(--s-red); }
+.hp-book-gate .hp-book-dl { justify-self: start; }
+.hp-book-body { min-width: 0; } .hp-book-gate, .hp-book-gate-row { min-width: 0; } .hp-book-gate input { width: 100%; min-width: 0; box-sizing: border-box; }

@@ -17,6 +17,8 @@ const DEFAULTS = {
     hotline: '', email: '', address: '', hours: '',
     facebook: '', youtube: '', tiktok: '', zalo: ''
   },
+  // Màu giao diện trang công khai: 'red' (theo logo, mặc định) hoặc 'green'.
+  theme: 'red',
   topbar: { slogan: 'HSK 360 – học tiếng Trung bài bản theo chuẩn HSK / YCT' },
   hero: {
     title1: 'Học là nhớ,',
@@ -111,6 +113,7 @@ const SCHEMA = obj({
     hotline: T(30), email: T(120), address: T(250), hours: T(120),
     facebook: U, youtube: U, tiktok: U, zalo: U
   }),
+  theme: T(10),
   topbar: obj({ slogan: T(150) }),
   hero: obj({ title1: T(40), title2: T(40), subtitle: T(80), promo: T(220), tagline: T(100), imageUrl: U }),
   activity: obj({ caption: T(120), imageUrl: U }),

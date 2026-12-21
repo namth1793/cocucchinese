@@ -1,7 +1,9 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const { requireAuth, requireRole } = require('../middleware/auth');
+const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
+const { requireAuth, requireRole, JWT_SECRET } = require('../middleware/auth');
 const { sourceFileUpload, mediaUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const db = require('../db');
@@ -34,7 +36,9 @@ function fields(body) {
     note: clean(body.note, 1000),
     description: clean(body.description, 4000),
     downloadUrl: cleanUrl(body.downloadUrl),
-    showOnHome: bool(body.showOnHome)
+    showOnHome: bool(body.showOnHome),
+    // Tài liệu "xịn": khách phải để lại tên + số Zalo/điện thoại mới tải hoặc đọc được (thành 1 yêu cầu tư vấn).
+    needContact: bool(body.needContact)
   };
 }
 
@@ -46,7 +50,8 @@ const publicBook = (b) => ({
   description: b.description || '', coverUrl: b.coverUrl || null,
   fileType: b.fileUrl ? path.extname(b.originalName || '').slice(1).toUpperCase() : '',
   size: b.fileUrl ? b.size || 0 : 0,
-  external: !b.fileUrl && !!b.downloadUrl
+  external: !b.fileUrl && !!b.downloadUrl,
+  needContact: b.needContact === true
 });
 
 // Trang chủ: sách admin cho hiện công khai. Không cần đăng nhập. Khai báo trước '/:id...'.
@@ -57,9 +62,33 @@ router.get('/public', asyncHandler(async (req, res) => {
 }));
 
 // Link tải sách cho học viên/khách: chỉ sách đang công khai. Ưu tiên file đã tải lên, không có thì link ngoài.
+// Tài liệu cần để lại liên hệ: nhận tên + SĐT -> lưu thành yêu cầu tư vấn (admin thấy ở mục Tư vấn)
+// -> trả mã tải dùng 2 giờ. Giới hạn số lần gửi theo IP như form tư vấn.
+const contactLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: { error: 'Bạn gửi quá nhiều lần, vui lòng thử lại sau ít phút.' } });
+const PHONE_RE = /^\+?[0-9 .-]{8,20}$/;
+router.post('/:id/request', contactLimit, asyncHandler(async (req, res) => {
+  const book = await db.find('libraryBooks', req.params.id);
+  if (!book || !isPublic(book)) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
+  const name = clean(req.body?.name, 100);
+  const phone = clean(req.body?.phone, 20);
+  if (!name) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
+  if (!PHONE_RE.test(phone)) return res.status(400).json({ error: 'Số điện thoại / Zalo không hợp lệ' });
+  await db.insert('consultations', {
+    name, phone, email: '', contactVia: 'zalo', interest: 'Tài liệu miễn phí',
+    message: `Tải tài liệu: ${book.title}`.slice(0, 1000), status: 'new', note: ''
+  });
+  const token = jwt.sign({ book: book.id, kind: 'lib' }, JWT_SECRET, { expiresIn: '2h' });
+  res.status(201).json({ token });
+}));
+
 router.get('/:id/download', asyncHandler(async (req, res) => {
   const book = await db.find('libraryBooks', req.params.id);
   if (!book || !isPublic(book)) return res.status(404).json({ error: 'Không tìm thấy tài liệu' });
+  if (book.needContact) {
+    let ok = false;
+    try { const p = jwt.verify(String(req.query.ma || ''), JWT_SECRET); ok = p.kind === 'lib' && p.book === book.id; } catch { ok = false; }
+    if (!ok) return res.status(403).json({ error: 'Vui lòng để lại tên và số Zalo để nhận tài liệu này' });
+  }
   if (!req.query.xem) db.update('libraryBooks', book.id, { downloads: (book.downloads || 0) + 1 }).catch(() => {});
   if (!book.fileUrl) return res.redirect(book.downloadUrl);
   if (/^https?:/i.test(book.fileUrl)) return res.redirect(book.fileUrl);

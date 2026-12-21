@@ -236,6 +236,14 @@ export default function AdminHomepage() {
         </div>
       </Section>
 
+      <Section title="Màu giao diện" desc="Màu chung của trang chủ và các trang công khai. Bài học HTML giữ màu riêng của bài">
+        <Field
+          label="Màu chính" value={data.theme || 'red'} onChange={(v) => { setData((d) => ({ ...d, theme: v })); setMsg(''); }}
+          options={[{ value: 'red', label: 'Đỏ (theo logo HSK 360)' }, { value: 'green', label: 'Xanh lá' }]}
+          hint="Muốn xem thử màu kia trước khi đổi: mở trang chủ với đuôi ?mau=xanh hoặc ?mau=do"
+        />
+      </Section>
+
       <Section title="Banner đầu trang">
         <Field label="Dòng chữ thanh đỏ trên cùng" value={topbar.slogan} onChange={set('topbar', 'slogan')} />
         <div className="hpa-grid">

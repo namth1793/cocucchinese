@@ -63,6 +63,26 @@ export function LibraryCard({ book, index }) {
   const long = (book.description || '').length > 220;
   const meta = [book.author, book.category].filter(Boolean).join(' · ');
   const fileInfo = book.external ? '' : [book.fileType, fileSizeLabel(book.size)].filter(Boolean).join(' · ');
+  // Tài liệu "xịn" (admin tích "cần để lại Zalo"): gửi tên + SĐT trước, nhận mã tải dùng trong 2 giờ.
+  const tokenKey = `hsk360_lib_${book.id}`;
+  const [token, setToken] = useState(() => sessionStorage.getItem(tokenKey) || '');
+  const [gate, setGate] = useState({ name: '', phone: '', sending: false, error: '' });
+  const needForm = book.needContact && !token;
+  const fileHref = (q) => {
+    const params = [q, token && `ma=${encodeURIComponent(token)}`].filter(Boolean).join('&');
+    return `${api.defaults.baseURL}/library/${book.id}/download${params ? `?${params}` : ''}`;
+  };
+  const submitContact = async (e) => {
+    e.preventDefault();
+    setGate((g) => ({ ...g, sending: true, error: '' }));
+    try {
+      const { data } = await api.post(`/library/${book.id}/request`, { name: gate.name, phone: gate.phone });
+      sessionStorage.setItem(tokenKey, data.token);
+      setToken(data.token);
+    } catch (err) {
+      setGate((g) => ({ ...g, sending: false, error: err.response?.data?.error || 'Gửi không thành công, bạn thử lại nhé.' }));
+    }
+  };
   return (
     <article className="hp-book" data-reveal="fade-up" style={{ '--d': `${(index % 2) * 110}ms` }}>
       <CourseCover course={{ name: book.title, code: '书', coverUrl: book.coverUrl }} colorIndex={index} className="hp-book-cover" />
@@ -79,17 +99,29 @@ export function LibraryCard({ book, index }) {
             )}
           </>
         )}
+        {needForm ? (
+          <form className="hp-book-gate" onSubmit={submitContact}>
+            <p><b>Tài liệu đặc biệt:</b> để lại tên và số Zalo để nhận miễn phí. Trung tâm có thể nhắn Zalo hỗ trợ bạn học.</p>
+            <div className="hp-book-gate-row">
+              <input required value={gate.name} onChange={(e) => setGate((g) => ({ ...g, name: e.target.value }))} placeholder="Họ và tên" maxLength={100} aria-label="Họ và tên" />
+              <input required type="tel" value={gate.phone} onChange={(e) => setGate((g) => ({ ...g, phone: e.target.value }))} placeholder="Số Zalo / điện thoại" maxLength={20} aria-label="Số Zalo hoặc điện thoại" />
+            </div>
+            {gate.error && <p className="form-error">{gate.error}</p>}
+            <button type="submit" className="hp-btn hp-btn-solid hp-book-dl" disabled={gate.sending}>{gate.sending ? 'Đang gửi…' : 'Nhận tài liệu'}</button>
+          </form>
+        ) : (
         <div className="hp-book-actions">
-          <a className="hp-btn hp-btn-solid hp-book-dl" href={`${api.defaults.baseURL}/library/${book.id}/download`} target="_blank" rel="noopener noreferrer">
+          <a className="hp-btn hp-btn-solid hp-book-dl" href={fileHref('')} target="_blank" rel="noopener noreferrer">
             <Download size={17} /> Tải sách về
           </a>
           {book.fileType === 'PDF' && (
-            <a className="hp-btn hp-book-read" href={`${api.defaults.baseURL}/library/${book.id}/download?xem=1`} target="_blank" rel="noopener noreferrer">
+            <a className="hp-btn hp-book-read" href={fileHref('xem=1')} target="_blank" rel="noopener noreferrer">
               <BookOpen size={17} /> Đọc online
             </a>
           )}
           {fileInfo && <span className="hp-book-file">{fileInfo}</span>}
         </div>
+        )}
       </div>
     </article>
   );
