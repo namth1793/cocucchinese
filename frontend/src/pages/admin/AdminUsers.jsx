@@ -18,6 +18,8 @@ export default function AdminUsers() {
   const isAdmin = me?.role === 'admin';
   // Quản trị phụ được tích "Quản lý giáo viên": tạo / sửa / khoá tài khoản giáo viên như quản trị.
   const canTeachers = isAdmin || (me?.perms || []).includes('teachers');
+  // Mở / đóng khoá học cho học sinh: chỉ quản trị chính + quản trị phụ (giáo viên không mở được).
+  const canGrant = isAdmin || !!me?.isSubAdmin;
   const [users, setUsers] = useState([]);
   const [logs, setLogs] = useState([]);
   const [tab, setTab] = useState('student');
@@ -63,7 +65,12 @@ export default function AdminUsers() {
   };
 
   // Duyệt = chọn khoá học sinh đã mua rồi mới kích hoạt tài khoản (CoursePicker).
-  const approve = (u) => setPicker({ student: u, mode: 'approve' });
+  const approve = (u) => {
+    if (canGrant) { setPicker({ student: u, mode: 'approve' }); return; }
+    // Giáo viên: chỉ kích hoạt tài khoản (học thử), khoá học do quản trị viên mở.
+    if (!window.confirm(`Duyệt tài khoản ${u.name || u.phone || u.email}? Học sinh đăng nhập được và học thử; khoá đã mua do quản trị viên mở.`)) return;
+    run(() => api.put(`/users/${u.id}/status`, { status: 'active' }));
+  };
   const reject = (u) => {
     if (!window.confirm(`Từ chối và xoá đăng ký của ${u.email}?`)) return;
     run(() => api.delete(`/users/${u.id}/pending`));
@@ -117,13 +124,13 @@ export default function AdminUsers() {
       <p className="page-sub" style={{ marginTop: 0 }}>
         {isAdmin
           ? `Quản trị viên quản lý tài khoản giáo viên và học sinh.${me?.isMainAdmin ? ' Thêm / bỏ quản trị viên phụ và tích quyền cho từng người ở tab "Quản trị viên phụ".' : ''} Mật khẩu quản trị đổi qua email (trang đăng nhập > Quên mật khẩu).`
-          : canTeachers ? 'Bạn được quản trị chính giao quản lý tài khoản giáo viên và học sinh.' : 'Giáo viên duyệt đăng ký và quản lý tài khoản học sinh.'}
+          : canTeachers ? 'Bạn được quản trị chính giao quản lý tài khoản giáo viên và học sinh.' : 'Giáo viên duyệt đăng ký và quản lý tài khoản học sinh. Mở khoá học cho học sinh do quản trị viên làm.'}
       </p>
 
       {pending.length > 0 && (
         <section className="card pending-users">
           <h3 style={{ marginTop: 0 }}>Tài khoản chờ duyệt ({pending.length})</h3>
-          <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b> - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.</p>
+          <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b>{canGrant ? ' - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.' : ' (học thử). Khoá đã mua do quản trị viên mở.'}</p>
           <ul className="user-rows">
             {pending.map((u) => (
               <li key={u.id} className="user-row">
@@ -238,7 +245,7 @@ export default function AdminUsers() {
                       {u.status === 'locked' ? 'Mở khoá' : 'Khoá'}
                     </button>
                   )}
-                  {u.role === 'student' && (
+                  {u.role === 'student' && canGrant && (
                     <button type="button" className="btn-secondary btn-sm" onClick={() => setPicker({ student: u, mode: 'manage' })}>Khoá học</button>
                   )}
                   {u.role === 'teacher' && me?.isMainAdmin && (

@@ -11,6 +11,8 @@ const { workbookParentId } = require('../utils/workbooks');
 const router = express.Router();
 const staff = [requireAuth, requireRole('admin', 'teacher')];
 
+// Mở / đóng khoá học cho học sinh: quản trị chính + quản trị phụ. Giáo viên KHÔNG mở khoá được (chủ web quyết định 21/12).
+const canGrantCourses = (actor) => !!actor && (actor.role === 'admin' || !!actor.isSubAdmin);
 const canManageTeachers = (actor) => !!actor && (actor.role === 'admin' || (actor.perms || []).includes('teachers'));
 
 // Phân quyền quản lý tài khoản:
@@ -84,7 +86,7 @@ async function mainCourses() {
   return levels.filter((l) => !workbookParentId(l, levels));
 }
 
-/** Mở khoá học cho học sinh (giáo viên hoặc admin). Trả về danh sách khoá vừa mở. */
+/** Mở khoá học cho học sinh (quản trị chính hoặc quản trị phụ). Trả về danh sách khoá vừa mở. */
 async function grantCourses(actor, student, levelIds) {
   const valid = new Set((await mainCourses()).map((l) => l.id));
   const ids = [...new Set((Array.isArray(levelIds) ? levelIds : []).map(String))].filter((id) => valid.has(id));
@@ -182,6 +184,7 @@ router.put('/:id/courses', ...staff, asyncHandler(async (req, res) => {
   const target = await loadManageable(req, res);
   if (!target) return;
   if (target.role !== 'student') return res.status(400).json({ error: 'Chỉ mở khoá cho tài khoản học sinh' });
+  if (!canGrantCourses(req.user)) return res.status(403).json({ error: 'Giáo viên không mở / đóng khoá học được. Nhờ quản trị viên mở khoá cho học sinh.' });
   const opened = await grantCourses(req.user, target, req.body.open);
   const close = new Set((Array.isArray(req.body.close) ? req.body.close : []).map(String));
   for (const e of await access.activeEnrollments(target.id)) {
@@ -204,7 +207,7 @@ router.put('/:id/status', ...staff, asyncHandler(async (req, res) => {
   await db.logActivity(req.user.id, 'user_status_change', { targetUser: req.params.id, status });
   if (status === 'active') await db.update('users', user.id, { approvedAt: user.approvedAt || new Date().toISOString() });
   // Duyệt kèm mở khoá học sinh đã mua (levelIds), chỉ mở đúng các khoá được chọn.
-  if (status === 'active' && user.role === 'student' && Array.isArray(req.body.levelIds)) await grantCourses(req.user, user, req.body.levelIds);
+  if (status === 'active' && user.role === 'student' && Array.isArray(req.body.levelIds) && canGrantCourses(req.user)) await grantCourses(req.user, user, req.body.levelIds);
   res.json({ id: user.id, name: user.name, email: user.email, role: user.role, status: user.status });
 }));
 
