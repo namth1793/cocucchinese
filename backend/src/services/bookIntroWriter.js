@@ -10,8 +10,7 @@
  */
 const API = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
 const isConfigured = () => !!process.env.OPENAI_API_KEY;
-const CATEGORIES = ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'HSKK Sơ cấp', 'HSKK Trung cấp', 'HSKK Cao cấp',
-  'YCT 1', 'YCT 2', 'YCT 3', 'YCT 4', 'YCT 5', 'YCT 6', 'Sách giao tiếp'];
+const CATEGORIES = ['Sách HSK', 'Sách giao tiếp', 'Sách cho trẻ em'];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -19,16 +18,16 @@ const SYSTEM = `Bạn là biên tập viên của trung tâm tiếng Trung HSK36
 Dựa vào thông tin, chữ trích từ các trang đầu và ảnh các trang đầu được gửi kèm.
 Bố cục bài (HTML, chỉ dùng thẻ h2, h3, p, ul, ol, li, strong, em, table, tr, th, td, a; KHÔNG dùng h1, KHÔNG markdown):
 1. Mở bài 1–2 đoạn: sách là gì, giúp người học điều gì (có từ khoá chính trong câu đầu).
-2. <h2>Thông tin sách</h2>: bảng 2 cột (Tên sách, Tác giả / Nhà xuất bản, Trình độ phù hợp, Số trang / số bài, Định dạng).
+2. <h2>Thông tin sách</h2>: bảng 2 cột (Tên sách, Tác giả / Nhà xuất bản, Loại sách, Trình độ phù hợp, Số trang / số bài, Định dạng).
 3. <h2>Tổng quan về sách</h2>
 4. <h2>Nội dung sách gồm những gì?</h2>: liệt kê các phần / bài / chủ đề chính đọc được từ mục lục.
 5. <h2>Sách dành cho ai?</h2> (danh sách)
 6. <h2>Điểm nổi bật</h2> (danh sách)
 7. <h2>Cách học hiệu quả với sách</h2> (danh sách đánh số, mẹo cụ thể)
 8. <h2>Tải sách miễn phí</h2>: mời tải tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.
-9. Kết bài 1 đoạn, mời học thử miễn phí tại <a href="/courses">khoá học HSK360</a>.
+9. Kết bài 1 đoạn ngắn khuyến khích người đọc học đều với sách (KHÔNG quảng cáo khoá học).
 QUAN TRỌNG: Không bịa thông tin không có trong tài liệu (tác giả, nhà xuất bản, năm, số trang, số bài...). Chỗ nào chưa biết thì ghi "[cần bổ sung]" để admin điền. Giữ nguyên chữ Hán khi trích, có thể kèm pinyin / nghĩa.
-Trả về JSON: {"category": "một trong: HSK 1, HSK 2, HSK 3, HSK 4, HSK 5, HSK 6, HSKK Sơ cấp, HSKK Trung cấp, HSKK Cao cấp, YCT 1, YCT 2, YCT 3, YCT 4, YCT 5, YCT 6, Sách giao tiếp - hoặc rỗng nếu không chắc", "title": "tiêu đề bài hấp dẫn, có tên sách (≤ 90 ký tự)", "seoTitle": "≤ 60 ký tự", "description": "mô tả SEO ≤ 155 ký tự", "focusKeyword": "từ khoá chính, thường là tên sách viết thường", "summary": "2–3 câu giới thiệu ngắn để hiện ở thẻ sách", "html": "nội dung bài"}`;
+Trả về JSON: {"category": "một trong: Sách HSK (giáo trình / ôn thi HSK, HSKK), Sách giao tiếp, Sách cho trẻ em (YCT, thiếu nhi) - hoặc rỗng nếu không chắc", "title": "tiêu đề bài hấp dẫn, có tên sách (≤ 90 ký tự)", "seoTitle": "≤ 60 ký tự", "description": "mô tả SEO ≤ 155 ký tự", "focusKeyword": "từ khoá chính, thường là tên sách viết thường", "summary": "2–3 câu giới thiệu ngắn để hiện ở thẻ sách", "html": "nội dung bài"}`;
 
 /** Dò các dòng giống mục lục (第一课, Bài 1, Unit 2, Chương 3...) trong chữ trích được. */
 function tocLines(text) {
@@ -51,7 +50,7 @@ function templateDraft({ book, info }) {
     `<p>Bạn đang tìm <strong>${esc(name)}</strong> để học tiếng Trung? Trong bài này, HSK360 giới thiệu chi tiết nội dung sách, sách phù hợp với ai, cách học hiệu quả và link tải miễn phí.</p>`,
     `<p>${book.description ? esc(book.description) : todo('1–2 câu sách giúp người học điều gì')}</p>`,
     '<h2>Thông tin sách</h2>',
-    `<table><tbody>${row('Tên sách', esc(name))}${row('Tác giả / Nhà xuất bản', book.author ? esc(book.author) : todo('tác giả, NXB'))}${row('Trình độ phù hợp', book.category ? esc(book.category) : todo('VD: HSK 1–2'))}${row('Số trang / số bài', pages || todo('số trang'))}${row('Định dạng', fmt ? esc(fmt) : todo('PDF / PPT'))}</tbody></table>`,
+    `<table><tbody>${row('Tên sách', esc(name))}${row('Tác giả / Nhà xuất bản', book.author ? esc(book.author) : todo('tác giả, NXB'))}${row('Loại sách', book.category ? esc(book.category) : todo('Sách HSK / Sách giao tiếp / Sách cho trẻ em'))}${row('Trình độ phù hợp', todo('VD: HSK 1–2'))}${row('Số trang / số bài', pages || todo('số trang'))}${row('Định dạng', fmt ? esc(fmt) : todo('PDF / PPT'))}</tbody></table>`,
     `<h2>Tổng quan về sách ${esc(name)}</h2>`,
     `<p>${todo('sách gồm mấy phần, cách trình bày, điểm khác so với sách khác')}</p>`,
     '<h2>Nội dung sách gồm những gì?</h2>',
@@ -64,7 +63,7 @@ function templateDraft({ book, info }) {
     '<ol><li>Học đều mỗi ngày 1 bài, đọc to từ mới và câu mẫu.</li><li>Làm hết bài tập cuối bài rồi mới tra đáp án.</li><li>Ghi chép từ vựng, ôn lại sau 1 ngày, 3 ngày và 7 ngày.</li><li>Kết hợp nghe audio và luyện nói theo để nhớ lâu hơn.</li></ol>',
     `<h2>Tải sách ${esc(name)} miễn phí</h2>`,
     '<p>Bạn có thể đọc online hoặc tải sách miễn phí tại <a href="/tai-lieu">trang Tài liệu miễn phí của HSK360</a>.</p>',
-    '<p>Muốn học có giáo viên hướng dẫn và chấm bài? <a href="/courses">Học thử miễn phí các khoá học của HSK360</a> ngay hôm nay.</p>'
+    '<p>Chúc bạn học tốt với cuốn sách này! Xem thêm các sách khác tại <a href="/tai-lieu">Tài liệu miễn phí</a>.</p>'
   ].join('\n');
   return {
     title: `Giới thiệu sách ${name} – Tải PDF miễn phí`.slice(0, 200),

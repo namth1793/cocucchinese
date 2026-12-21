@@ -15,6 +15,7 @@ import { showPromoBefore } from '../components/PromoGift';
 import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
 import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
+import { bookGroup } from '../utils/bookCategory';
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
@@ -64,7 +65,7 @@ function fileSizeLabel(bytes) {
 export function LibraryCard({ book, index }) {
   const [open, setOpen] = useState(false);
   const long = (book.description || '').length > 220;
-  const meta = [book.author, book.category].filter(Boolean).join(' · ');
+  const meta = [book.author, bookGroup(book.category)].filter(Boolean).join(' · ');
   const fileInfo = book.external ? '' : [book.fileType, fileSizeLabel(book.size)].filter(Boolean).join(' · ');
   // Tài liệu "xịn" (admin tích "cần để lại Zalo"): gửi tên + SĐT trước, nhận mã tải dùng trong 2 giờ.
   const tokenKey = `hsk360_lib_${book.id}`;

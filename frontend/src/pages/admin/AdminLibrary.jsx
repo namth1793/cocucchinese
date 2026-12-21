@@ -53,7 +53,7 @@ function BookFields({ value, onChange, categories }) {
         </div>
         <div className="form-field">
           <label>Danh mục</label>
-          <input value={value.category} onChange={set('category')} list="lib-categories" placeholder="VD: HSK 1, HSKK Sơ cấp, YCT 2, Sách giao tiếp" maxLength={80} />
+          <input value={value.category} onChange={set('category')} list="lib-categories" placeholder="Sách HSK, Sách giao tiếp hoặc Sách cho trẻ em" maxLength={80} />
           <datalist id="lib-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
         </div>
       </div>
@@ -368,7 +368,7 @@ export default function AdminLibrary() {
         )}
         <BookFields value={form} onChange={setForm} categories={categories} />
         {autoCat && form.category === autoCat && (
-          <p className="lib-auto-note"><Sparkles size={14} /> Tự xếp vào danh mục <b>{autoCat}</b> theo tên / nội dung sách. Sai thì sửa ở ô <b>Danh mục</b>.</p>
+          <p className="lib-auto-note"><Sparkles size={14} /> Tự xếp vào loại <b>{autoCat}</b> theo tên / nội dung sách. Sai thì sửa ở ô <b>Danh mục</b>.</p>
         )}
         <label className="lib-check lib-check-ai">
           <input type="checkbox" checked={writeIntro} onChange={(e) => setWriteIntro(e.target.checked)} />

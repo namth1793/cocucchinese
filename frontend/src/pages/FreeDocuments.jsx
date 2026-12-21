@@ -1,27 +1,23 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Gift, MessageCircle, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { usePublicSite, useReveal } from '../utils/publicSite';
 import { LibraryCard } from './Home';
-import { contactHref } from '../components/SiteBlocks';
-import { BOOK_CATEGORIES } from '../utils/bookCategory';
+import { BOOK_CATEGORIES, bookGroup } from '../utils/bookCategory';
 
 /**
  * Trang "Tài liệu miễn phí" (/tai-lieu): mọi tài liệu admin tích "Hiện công khai" ở Kho tài liệu.
- * Lọc theo nhóm (ô "Phân loại" khi tải tài liệu lên), tìm theo tên. Cuối trang mời học thử / đăng ký.
+ * Chỉ có sách (không quảng cáo khoá học): lọc theo 3 loại sách, tìm theo tên.
  */
 export default function FreeDocuments() {
-  const { content, library } = usePublicSite();
+  const { library } = usePublicSite();
   const [cat, setCat] = useState('');
   const [q, setQ] = useState('');
-  // Danh mục xếp theo thứ tự khoá học (HSK 1-6, HSKK, YCT, Sách giao tiếp), danh mục khác xếp sau.
-  const cats = useMemo(() => {
-    const rank = (c) => { const i = BOOK_CATEGORIES.indexOf(c); return i < 0 ? 999 : i; };
-    return [...new Set((library || []).map((b) => b.category).filter(Boolean))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'vi'));
-  }, [library]);
-  const list = (library || []).filter((b) => (!cat || b.category === cat)
+  // 3 loại sách cố định (Sách HSK, Sách giao tiếp, Sách cho trẻ em) + loại admin tự gõ thêm (nếu có).
+  const books = useMemo(() => (library || []).map((b) => ({ ...b, category: bookGroup(b.category) })), [library]);
+  const cats = useMemo(() => [...BOOK_CATEGORIES, ...new Set(books.map((b) => b.category).filter((c) => c && !BOOK_CATEGORIES.includes(c)))], [books]);
+  const list = books.filter((b) => (!cat || b.category === cat)
     && (!q || [b.title, b.author, b.description].some((v) => String(v || '').toLowerCase().includes(q.toLowerCase()))));
-  const href = contactHref(content?.contact);
   // Thẻ tài liệu có hiệu ứng hiện dần (data-reveal): phải bật ở trang này, nếu không thẻ bị ẩn mãi.
   useReveal([library, cat, q]);
 
@@ -29,17 +25,17 @@ export default function FreeDocuments() {
     <div className="site-wrap free-docs">
       <nav className="free-docs-crumb"><Link to="/">Trang chủ</Link> / <span>Tài liệu miễn phí</span></nav>
       <h1 className="pub-detail-title">Tài liệu học tiếng Trung miễn phí</h1>
-      <p className="pub-detail-desc">Giáo trình, sách bài tập, đề ôn thi HSK / YCT do trung tâm chọn lọc - tải về miễn phí, không cần đăng ký.</p>
+      <p className="pub-detail-desc">Sách HSK, sách giao tiếp và sách cho trẻ em do trung tâm chọn lọc - đọc online hoặc tải về miễn phí.</p>
 
       {(library || []).length > 0 && (
         <div className="free-docs-tools">
           <label className="free-docs-search"><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tài liệu..." /></label>
           {cats.length > 0 && (
             <div className="free-docs-cats">
-              <button type="button" className={`tab-btn ${!cat ? 'active' : ''}`} onClick={() => setCat('')}>Tất cả ({library.length})</button>
+              <button type="button" className={`tab-btn ${!cat ? 'active' : ''}`} onClick={() => setCat('')}>Tất cả ({books.length})</button>
               {cats.map((c) => (
                 <button key={c} type="button" className={`tab-btn ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>
-                  {c} ({library.filter((b) => b.category === c).length})
+                  {c} ({books.filter((b) => b.category === c).length})
                 </button>
               ))}
             </div>
@@ -53,17 +49,6 @@ export default function FreeDocuments() {
         {list.map((b, i) => <LibraryCard key={b.id} book={b} index={i} />)}
       </div>
 
-      <section className="free-docs-cta card">
-        <Gift size={28} />
-        <div>
-          <b>Muốn học có người hướng dẫn, có chấm điểm?</b>
-          <p>Học thử miễn phí các khoá HSK, YCT, giao tiếp - không cần đăng ký.</p>
-        </div>
-        <div className="free-docs-cta-btns">
-          <Link to="/courses" className="btn-primary">Học thử miễn phí</Link>
-          <a href={href} className="btn-secondary" target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"><MessageCircle size={15} /> Nhận tư vấn</a>
-        </div>
-      </section>
     </div>
   );
 }
