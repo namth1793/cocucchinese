@@ -200,7 +200,7 @@ export function PostDetail() {
         <Gift size={28} />
         <div>
           <b>Học tiếng Trung bài bản cùng HSK 360</b>
-          <p>Học thử miễn phí 6 bài đầu các khoá HSK - có bài tập chấm điểm, học trên điện thoại.</p>
+          <p>Học thử miễn phí các khoá HSK - có bài tập chấm điểm, học trên điện thoại.</p>
         </div>
         <div className="free-docs-cta-btns">
           <Link to="/courses" className="btn-primary">Học thử miễn phí</Link>

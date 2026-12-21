@@ -35,6 +35,23 @@ async function migrateFreeLessonsV2() {
 }
 
 /**
+ * free-lessons-v3 (21/12/2026): khoá chưa khoá = miễn phí toàn bộ; nút "Khoá" = học thử 2 bài đầu.
+ * Khoá đang để học thử theo mặc định cũ (5 hoặc 6 bài, do nút "Khoá" cũ đặt) -> mở lại miễn phí toàn bộ,
+ * chủ site tự khoá lại khoá nào cần bán. Số bài do admin tự nhập khác 5/6 thì giữ nguyên.
+ */
+async function migrateFreeLessonsV3() {
+  const key = 'free-lessons-v3';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  let changed = 0;
+  for (const lv of await db.all('levels')) {
+    if (lv.freeLessons === 5 || lv.freeLessons === 6) { await db.update('levels', lv.id, { freeLessons: null }); changed += 1; }
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, at: new Date().toISOString() });
+  if (changed) console.log(`[migrate] ${key}: ${changed} khoá mở lại miễn phí toàn bộ`);
+}
+
+/**
  * Chạy MỖI lần khởi động: chỉ email ADMIN_EMAIL là quản trị.
  *  - Tài khoản khác đang là "admin" -> chuyển thành giáo viên (đăng xuất để nhận quyền mới).
  *  - Chưa có tài khoản với email quản trị -> tạo sẵn với MẬT KHẨU BAN ĐẦU do chủ site đặt. Mã nguồn chỉ
@@ -79,6 +96,7 @@ async function ensureSingleAdmin() {
 async function runMigrations() {
   await ensureSingleAdmin();
   await migrateFreeLessonsV2();
+  await migrateFreeLessonsV3();
   const key = 'course-access-v1';
   if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
 

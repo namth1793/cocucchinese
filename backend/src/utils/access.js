@@ -31,12 +31,12 @@ const FREE_LESSON_COUNT = 2;
 const OPEN_ACCESS = process.env.OPEN_ACCESS !== '0';
 
 /**
- * Khi OPEN_ACCESS: khách và học sinh học thử miễn phí vài bài đầu của MỌI khoá:
- *  - khoá HSK (HSK 1–6, HSK1 2.0, HSK 4 2.0, sách bài tập HSK - KHÔNG gồm HSKK): HSK_FREE_LESSONS bài đầu;
- *  - các khoá khác (YCT, HSKK, giao tiếp, đề thi...): OTHER_FREE_LESSONS bài đầu.
- * Từ bài tiếp theo phải đăng ký tài khoản, được giáo viên/admin duyệt và mở đúng khoá đã mua.
- * Admin đặt riêng từng khoá bằng level.freeLessons: số bài học thử, hoặc -1 = miễn phí toàn bộ.
+ * Khi OPEN_ACCESS (mặc định): khoá chưa bị admin khoá (freeLessons để trống hoặc -1) = MIỄN PHÍ TOÀN BỘ.
+ * Admin bấm "Khoá" ở trang Khoá / Mở khoá -> level.freeLessons = số bài học thử (mặc định LOCK_FREE_LESSONS = 2),
+ * từ bài tiếp theo phải đăng ký tài khoản, được admin duyệt và mở đúng khoá đã mua.
+ * HSK_FREE_LESSONS / OTHER_FREE_LESSONS chỉ dùng khi tắt OPEN_ACCESS (mô hình bán khoá cũ).
  */
+const LOCK_FREE_LESSONS = FREE_LESSON_COUNT;
 const HSK_FREE_LESSONS = 6;
 const OTHER_FREE_LESSONS = 5;
 const isHskCourse = (level) => !!level && (level.type === 'HSK' || /(^|\s)HSK\s*\d/i.test(level.name || ''));
@@ -95,7 +95,7 @@ function freeLimit(level) {
   const n = level.freeLessons;
   if (n === -1) return null;
   if (Number.isInteger(n) && n >= 0) return n;
-  if (OPEN_ACCESS) return isHskCourse(level) ? HSK_FREE_LESSONS : OTHER_FREE_LESSONS;
+  if (OPEN_ACCESS) return null; // chưa khoá -> học miễn phí mọi bài
   // Bán khoá: khách vẫn học thử không cần đăng ký - 6 bài đầu khoá HSK, 5 bài đầu các khoá khác.
   return isForSale(level) ? (isHskCourse(level) ? HSK_FREE_LESSONS : OTHER_FREE_LESSONS) : 0;
 }
@@ -321,7 +321,7 @@ async function courseProgressPercent(userId, levelId) {
 
 module.exports = {
   ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole, ADMIN_PERMS, isSubAdmin, adminPerms, cleanPerms,
-  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OTHER_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
+  ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, LOCK_FREE_LESSONS, HSK_FREE_LESSONS, OTHER_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, enrolledLevelIds, isEnrolledIn, allowedLevelIds, allowedLessonIds,
   canAccessLevel, canAccessLesson, canAccessItem, canEnterRoom, itemLevelId,

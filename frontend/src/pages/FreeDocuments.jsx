@@ -57,7 +57,7 @@ export default function FreeDocuments() {
         <Gift size={28} />
         <div>
           <b>Muốn học có người hướng dẫn, có chấm điểm?</b>
-          <p>Học thử miễn phí 6 bài đầu các khoá HSK (5 bài đầu các khoá khác) - không cần đăng ký.</p>
+          <p>Học thử miễn phí các khoá HSK, YCT, giao tiếp - không cần đăng ký.</p>
         </div>
         <div className="free-docs-cta-btns">
           <Link to="/courses" className="btn-primary">Học thử miễn phí</Link>

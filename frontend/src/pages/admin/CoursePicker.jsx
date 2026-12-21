@@ -57,7 +57,7 @@ export default function CoursePicker({ student, mode, onClose, onDone }) {
         </p>
         <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 0 }}>
           Tích <b>khoá học sinh đã mua</b>. Khoá được tích học được toàn bộ (giáo trình, sách bài tập, bài kiểm tra);
-          khoá khác vẫn chỉ học thử vài bài đầu (HSK 6 bài, khoá khác 5 bài).
+          khoá khác đang bị khoá thì chỉ học thử vài bài đầu.
           {mode === 'approve' && ' Không tích khoá nào: học sinh đăng nhập được nhưng chỉ học thử.'}
         </p>
         {error && <div className="form-error">{error}</div>}

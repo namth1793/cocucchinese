@@ -49,7 +49,7 @@ export const ADMIN_GUIDES = {
     steps: [
       { target: 'button::Sửa thông tin cấp độ', title: 'Mở form sửa khoá học', body: 'Bấm **Sửa thông tin cấp độ**. Các bước tiếp theo khoanh vào từng ô trong form vừa mở.' },
       { target: '.cover-editor', title: 'Đổi ảnh bìa', body: 'Chọn file JPG/PNG/WEBP (tối đa 15MB). Ảnh **lưu ngay** khi chọn xong. **Xoá ảnh** để quay về khung màu mặc định.' },
-      { target: field('Học phí'), title: 'Đặt học phí', body: 'Nhập **Học phí (VNĐ)**. Để trống = không bán, khoá hiện "Sắp mở".', tip: 'Khoá đang bán tự mở 6 bài đầu (khoá HSK) hoặc 5 bài đầu (khoá khác) cho khách học thử miễn phí, không cần đăng ký.' },
+      { target: field('Học phí'), title: 'Đặt học phí', body: 'Nhập **Học phí (VNĐ)**. Để trống = không bán, khoá hiện "Sắp mở".', tip: 'Khoá chưa bị khoá thì ai cũng học miễn phí. Muốn bán: vào Khoá / Mở khoá khoá học, bấm Khoá (mặc định cho học thử 2 bài đầu).' },
       { target: field('Là sách bài tập của khoá'), title: 'Sách bài tập', body: 'Nếu cấp độ này là sách bài tập, chọn **khoá chính** của nó: các bài sẽ hiện ở mục **Sách bài tập** trong trang khoá chính. Cấp độ có mã dạng **HSK1-SBT** tự nhận là sách bài tập của **HSK1**.' },
       { target: field('Hiển thị công khai'), title: 'Ẩn / hiện khoá', body: 'Bỏ chọn ô này để tạm ẩn khoá khỏi trang đăng ký mà không cần xoá học phí.' },
       { target: field('Kết quả đạt được'), title: 'Giới thiệu khoá học', body: 'Điền **Thời lượng**, **Đối tượng phù hợp**, **Giới thiệu khoá học** và **Kết quả đạt được** (mỗi dòng một ý) — hiện ở trang chi tiết khoá học.' },
