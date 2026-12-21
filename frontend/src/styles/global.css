@@ -2459,3 +2459,14 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .profile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 8px 0 12px; }
 .profile-continue { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 14px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .profile-continue:hover { background: var(--primary); color: #fff; }
+
+/* Ô tích quyền của quản trị viên phụ (tab "Quản trị viên phụ") */
+.perm-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0 12px; }
+.perm-box { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; font-weight: 400; }
+.perm-box input { margin-top: 3px; width: 17px; height: 17px; flex: none; accent-color: var(--primary, #d32f2f); }
+.perm-box b { display: block; font-size: 14px; }
+.perm-box small { display: block; color: #6b7280; font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+.perm-box.on { border-color: var(--primary, #d32f2f); background: #fff7f7; }
+.perm-admin-row { align-items: flex-start; }
+.perm-admin-row .user-row-info { flex: 1; min-width: 0; }
+.perm-admin-row .perm-boxes { margin-bottom: 0; }

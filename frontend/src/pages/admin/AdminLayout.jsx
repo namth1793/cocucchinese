@@ -122,6 +122,10 @@ export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const initial = user.name?.trim()?.[0]?.toUpperCase() || '?';
+  // Quản trị phụ: vai trò 'teacher' + các quyền được quản trị chính tích (perms).
+  const can = (perm) => user.role === 'admin' || (user.perms || []).includes(perm);
+  const roleLabel = user.role === 'admin' ? 'Quản trị viên' : user.isSubAdmin ? 'Quản trị viên phụ' : 'Giáo viên';
+  const canChangePassword = user.role !== 'admin' && !user.isSubAdmin;
 
   const doLogout = async () => { await logout(); navigate('/login'); };
 
@@ -189,11 +193,16 @@ export default function AdminLayout() {
             </NavLink>
           )}
           <NavLink to="/admin/users" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-            {user.role === 'admin' ? 'Tài khoản' : 'Tài khoản học sinh'}
+            {can('teachers') ? 'Tài khoản' : 'Tài khoản học sinh'}
           </NavLink>
-          {user.role === 'admin' && (
+          {can('consultations') && (
             <NavLink to="/admin/consultations" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Đăng ký tư vấn
+            </NavLink>
+          )}
+          {user.role !== 'admin' && can('schedule') && (
+            <NavLink to="/admin/schedule" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Lịch khai giảng
             </NavLink>
           )}
           {user.role === 'admin' && (
@@ -213,11 +222,11 @@ export default function AdminLayout() {
             <span className="sidebar-avatar">{initial}</span>
             <div className="sidebar-user-info">
               <span className="sidebar-user-name">{user.name}</span>
-              <span className="sidebar-user-role">{user.role === 'admin' ? 'Quản trị viên' : 'Giáo viên'}</span>
+              <span className="sidebar-user-role">{roleLabel}</span>
             </div>
           </div>
           {/* Quản trị đổi mật khẩu qua email (trang đăng nhập > Quên mật khẩu), không đổi ở đây. */}
-          {user.role !== 'admin' && <Link to="/admin/password" className="sidebar-logout">Đổi mật khẩu</Link>}
+          {canChangePassword && <Link to="/admin/password" className="sidebar-logout">Đổi mật khẩu</Link>}
           <button type="button" className="sidebar-logout" onClick={doLogout}>
             Đăng xuất
           </button>
@@ -237,7 +246,7 @@ export default function AdminLayout() {
               <span className="navbar-avatar">{initial}</span>
               <span className="navbar-user">{user.name}</span>
             </span>
-            {user.role !== 'admin' && (
+            {canChangePassword && (
               <Link to="/admin/password" className="navbar-logout navbar-mobile-only" aria-label="Đổi mật khẩu" title="Đổi mật khẩu">
                 <KeyRound size={15} />
               </Link>
@@ -284,11 +293,16 @@ export default function AdminLayout() {
             </NavLink>
           )}
           <NavLink to="/admin/users" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
-            <ShieldCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />{user.role === 'admin' ? 'Tài khoản' : 'Học sinh'}
+            <ShieldCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />{can('teachers') ? 'Tài khoản' : 'Học sinh'}
           </NavLink>
-          {user.role === 'admin' && (
+          {can('consultations') && (
             <NavLink to="/admin/consultations" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <Inbox size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Tư vấn
+            </NavLink>
+          )}
+          {user.role !== 'admin' && can('schedule') && (
+            <NavLink to="/admin/schedule" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+              <CalendarCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Lịch khai giảng
             </NavLink>
           )}
           {user.role === 'admin' && (

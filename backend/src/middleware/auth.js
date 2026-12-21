@@ -41,7 +41,7 @@ async function authenticate(token, req, res, next) {
     if (!(await access.hasAnyAccess(user))) return res.status(401).json({ error: 'Email của bạn chưa được cấp quyền truy cập khoá học nào' });
     const session = (user.activeSessions || []).find((s) => s.jti === payload.jti);
     if (!session) return res.status(401).json({ error: 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại' });
-    req.user = { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: access.effectiveRole(user), isMainAdmin: access.isMainAdmin(user) };
+    req.user = { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: access.effectiveRole(user), isMainAdmin: access.isMainAdmin(user), isSubAdmin: access.isSubAdmin(user), perms: access.adminPerms(user) };
     req.jti = payload.jti;
     next();
   } catch (e) {
@@ -60,4 +60,15 @@ function requireRole(...roles) {
   };
 }
 
-module.exports = { requireAuth, optionalAuth, requireRole, authenticate, JWT_SECRET };
+/**
+ * Quản trị chính, hoặc quản trị phụ được tích quyền `perm` (xem access.ADMIN_PERMS).
+ * Dùng thay requireRole('admin') cho các việc quản trị chính giao được cho quản trị phụ.
+ */
+function requirePerm(perm) {
+  return (req, res, next) => {
+    if (req.user && (req.user.role === 'admin' || (req.user.perms || []).includes(perm))) return next();
+    return res.status(403).json({ error: 'Không đủ quyền truy cập' });
+  };
+}
+
+module.exports = { requireAuth, optionalAuth, requireRole, requirePerm, authenticate, JWT_SECRET };

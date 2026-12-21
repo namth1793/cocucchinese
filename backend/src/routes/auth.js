@@ -52,7 +52,7 @@ router.post('/login', asyncHandler(async (req, res) => {
 }));
 
 function publicUser(user) {
-  return { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: access.effectiveRole(user), isMainAdmin: access.isMainAdmin(user) };
+  return { id: user.id, name: user.name, email: user.email || '', phone: user.phone || '', role: access.effectiveRole(user), isMainAdmin: access.isMainAdmin(user), isSubAdmin: access.isSubAdmin(user), perms: access.adminPerms(user) };
 }
 
 // ---------- Đăng nhập / đăng ký bằng Google ("Tiếp tục với Google") ----------
@@ -165,7 +165,7 @@ router.post('/change-password', requireAuth, asyncHandler(async (req, res) => {
   const newPassword = String(req.body.newPassword || '');
   const user = await db.find('users', req.user.id);
   // Mật khẩu admin chỉ đổi qua mã gửi về email admin (trang đăng nhập > Quên mật khẩu).
-  if (req.user.role === 'admin') return res.status(403).json({ error: 'Mật khẩu quản trị chỉ đổi qua email: đăng xuất, bấm "Quên mật khẩu?" ở trang đăng nhập để nhận mã về email quản trị.' });
+  if (req.user.role === 'admin' || req.user.isSubAdmin) return res.status(403).json({ error: 'Mật khẩu quản trị chỉ đổi qua email: đăng xuất, bấm "Quên mật khẩu?" ở trang đăng nhập để nhận mã về email quản trị.' });
   if (!user || !bcrypt.compareSync(currentPassword, user.passwordHash)) {
     return res.status(400).json({ error: 'Mật khẩu hiện tại không đúng' });
   }
@@ -190,7 +190,7 @@ const mailer = require('../services/mailer');
 
 /** Báo về email quản trị mỗi khi mật khẩu admin vừa được đổi. */
 async function notifyAdminPasswordChanged(user, req) {
-  if (access.effectiveRole(user) !== 'admin') return;
+  if (access.effectiveRole(user) !== 'admin' && !access.isSubAdmin(user)) return;
   const when = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const device = String(req.headers['user-agent'] || 'không rõ').slice(0, 160);
   try {
