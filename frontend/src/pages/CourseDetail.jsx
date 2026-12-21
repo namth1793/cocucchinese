@@ -8,7 +8,8 @@ import CourseCover from '../components/CourseCover';
 import TestCodeForm from '../components/TestCodeForm';
 import { forgetTestUnlock, getTestUnlock } from '../utils/testUnlock';
 import { usePublicSite } from '../utils/publicSite';
-import { ScheduleBlock, TestimonialCards, reviewsForCourse, upcomingClasses } from '../components/SiteBlocks';
+import { ScheduleBlock, TestimonialCards, reviewsForCourse } from '../components/SiteBlocks';
+import { buildClasses } from '../constants/classSchedule';
 
 function OrderForm({ course }) {
   const { user } = useAuth();
@@ -375,7 +376,7 @@ export default function CourseDetail() {
 function CourseExtras({ course }) {
   const { content } = usePublicSite();
   if (!content) return null;
-  const classes = upcomingClasses(content.schedule, course.id);
+  const classes = buildClasses(content).filter((c) => c.courseId === course.id);
   const reviews = reviewsForCourse(content.testimonials, course).slice(0, 6);
   if (!classes.length && !reviews.length) return null;
   return (

@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import CoursePicker from './CoursePicker';
 import ExtraAdmins from './ExtraAdmins';
 
-const ROLE_LABEL = { student: 'Học sinh', teacher: 'Giáo viên', admin: 'Quản trị viên' };
+const ROLE_LABEL = { student: 'Học sinh', teacher: 'Giáo viên', admin: 'Quản trị viên phụ' };
 const STATUS_LABEL = { active: '✅ Hoạt động', locked: '🔒 Đã khoá', pending: '⏳ Chờ duyệt' };
 
 /**
@@ -16,6 +16,10 @@ const STATUS_LABEL = { active: '✅ Hoạt động', locked: '🔒 Đã khoá', 
 export default function AdminUsers() {
   const { user: me } = useAuth();
   const isAdmin = me?.role === 'admin';
+  // Quản trị phụ được tích "Quản lý giáo viên": tạo / sửa / khoá tài khoản giáo viên như quản trị.
+  const canTeachers = isAdmin || (me?.perms || []).includes('teachers');
+  // Mở / đóng khoá học cho học sinh: chỉ quản trị chính + quản trị phụ (giáo viên không mở được).
+  const canGrant = isAdmin || !!me?.isSubAdmin;
   const [users, setUsers] = useState([]);
   const [logs, setLogs] = useState([]);
   const [tab, setTab] = useState('student');
@@ -44,7 +48,7 @@ export default function AdminUsers() {
     e.preventDefault();
     setError('');
     try {
-      await api.post('/users', { ...form, role: isAdmin ? form.role : 'student' });
+      await api.post('/users', { ...form, role: canTeachers ? form.role : 'student' });
       setForm({ ...emptyForm, role: form.role });
       loadUsers();
     } catch (err) {
@@ -61,7 +65,12 @@ export default function AdminUsers() {
   };
 
   // Duyệt = chọn khoá học sinh đã mua rồi mới kích hoạt tài khoản (CoursePicker).
-  const approve = (u) => setPicker({ student: u, mode: 'approve' });
+  const approve = (u) => {
+    if (canGrant) { setPicker({ student: u, mode: 'approve' }); return; }
+    // Giáo viên: chỉ kích hoạt tài khoản (học thử), khoá học do quản trị viên mở.
+    if (!window.confirm(`Duyệt tài khoản ${u.name || u.phone || u.email}? Học sinh đăng nhập được và học thử; khoá đã mua do quản trị viên mở.`)) return;
+    run(() => api.put(`/users/${u.id}/status`, { status: 'active' }));
+  };
   const reject = (u) => {
     if (!window.confirm(`Từ chối và xoá đăng ký của ${u.email}?`)) return;
     run(() => api.delete(`/users/${u.id}/pending`));
@@ -77,10 +86,10 @@ export default function AdminUsers() {
     setEditError('');
     const { id, name, email, phone, role } = editing;
     const original = users.find((u) => u.id === id);
-    if (isAdmin && original && role !== original.role
+    if (canTeachers && original && role !== original.role
       && !window.confirm(`Đổi vai trò ${original.email} từ "${ROLE_LABEL[original.role]}" sang "${ROLE_LABEL[role]}"? Người này sẽ bị đăng xuất.`)) return;
     try {
-      await api.put(`/users/${id}`, isAdmin ? { name, email, phone, role } : { name, email, phone });
+      await api.put(`/users/${id}`, canTeachers ? { name, email, phone, role } : { name, email, phone });
       setEditing(null);
       loadUsers();
     } catch (err) {
@@ -100,26 +109,28 @@ export default function AdminUsers() {
 
   const count = (role) => users.filter((u) => u.status !== 'pending' && u.role === role).length;
   // Tab "Quản trị viên" chỉ quản trị chính (email quản trị) thấy: thêm / bỏ quản trị viên phụ.
-  const roleTabs = !isAdmin ? ['student'] : me?.isMainAdmin ? ['student', 'teacher', 'admin'] : ['student', 'teacher'];
-  const grantAdmin = async (u) => {
+  const roleTabs = !canTeachers ? ['student'] : me?.isMainAdmin ? ['student', 'teacher', 'admin'] : ['student', 'teacher'];
+  // Nâng giáo viên lên quản trị phụ: chuyển sang tab "Quản trị viên phụ", điền sẵn email để tích quyền rồi bấm cấp.
+  const [grantPrefill, setGrantPrefill] = useState(null);
+  const grantAdmin = (u) => {
     if (!u.email) { window.alert('Tài khoản cần có email mới cấp quyền quản trị được. Hãy sửa, thêm email trước.'); return; }
-    if (!window.confirm(`Cấp quyền QUẢN TRỊ cho ${u.name || ''} (${u.email})?\nNgười này sẽ có mọi quyền như bạn (trừ thêm / bỏ quản trị viên).`)) return;
-    try { await api.put(`/users/${u.id}/admin`, { on: true }); loadUsers(); } catch (err) { window.alert(err?.response?.data?.error || 'Không cấp được quyền'); }
+    setGrantPrefill({ email: u.email, name: u.name || '', at: Date.now() });
+    setTab('admin');
   };
 
   return (
     <div>
-      <h2 style={{ marginTop: 0 }}>{isAdmin ? 'Quản lý tài khoản & nhật ký' : 'Quản lý tài khoản học sinh'}</h2>
+      <h2 style={{ marginTop: 0 }}>{isAdmin ? 'Quản lý tài khoản & nhật ký' : canTeachers ? 'Quản lý tài khoản giáo viên & học sinh' : 'Quản lý tài khoản học sinh'}</h2>
       <p className="page-sub" style={{ marginTop: 0 }}>
         {isAdmin
-          ? `Quản trị viên quản lý tài khoản giáo viên và học sinh.${me?.isMainAdmin ? ' Thêm / bỏ quản trị viên ở tab "Quản trị viên".' : ''} Mật khẩu quản trị đổi qua email (trang đăng nhập > Quên mật khẩu).`
-          : 'Giáo viên duyệt đăng ký và quản lý tài khoản học sinh.'}
+          ? `Quản trị viên quản lý tài khoản giáo viên và học sinh.${me?.isMainAdmin ? ' Thêm / bỏ quản trị viên phụ và tích quyền cho từng người ở tab "Quản trị viên phụ".' : ''} Mật khẩu quản trị đổi qua email (trang đăng nhập > Quên mật khẩu).`
+          : canTeachers ? 'Bạn được quản trị chính giao quản lý tài khoản giáo viên và học sinh.' : 'Giáo viên duyệt đăng ký và quản lý tài khoản học sinh. Mở khoá học cho học sinh do quản trị viên làm.'}
       </p>
 
       {pending.length > 0 && (
         <section className="card pending-users">
           <h3 style={{ marginTop: 0 }}>Tài khoản chờ duyệt ({pending.length})</h3>
-          <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b> - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.</p>
+          <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b>{canGrant ? ' - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.' : ' (học thử). Khoá đã mua do quản trị viên mở.'}</p>
           <ul className="user-rows">
             {pending.map((u) => (
               <li key={u.id} className="user-row">
@@ -154,13 +165,13 @@ export default function AdminUsers() {
       </div>
 
       {tab === 'admin' && me?.isMainAdmin && (
-        <ExtraAdmins admins={users.filter((u) => u.role === 'admin')} onChange={loadUsers} />
+        <ExtraAdmins admins={users.filter((u) => u.role === 'admin')} onChange={loadUsers} prefill={grantPrefill} />
       )}
 
       {tab !== 'logs' && tab !== 'admin' && (
         <>
           <form className="admin-form" onSubmit={createUser}>
-            <h3 style={{ margin: 0 }}>Tạo tài khoản {isAdmin ? '' : 'học sinh'}</h3>
+            <h3 style={{ margin: 0 }}>Tạo tài khoản {canTeachers ? '' : 'học sinh'}</h3>
             {error && <div className="form-error">{error}</div>}
             <div className="admin-form-row">
               <div className="form-field"><label>Họ tên</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></div>
@@ -169,7 +180,7 @@ export default function AdminUsers() {
             </div>
             <div className="admin-form-row">
               <div className="form-field"><label>Mật khẩu</label><input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Mặc định: 123456" autoComplete="new-password" /></div>
-              {isAdmin && (
+              {canTeachers && (
                 <div className="form-field">
                   <label>Vai trò</label>
                   <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
@@ -196,7 +207,7 @@ export default function AdminUsers() {
               </div>
               <div className="admin-form-row">
                 <div className="form-field"><label>Số điện thoại (tên đăng nhập)</label><input value={editing.phone} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></div>
-                {isAdmin && editing.id !== me?.id && (
+                {canTeachers && editing.id !== me?.id && (
                   <div className="form-field">
                     <label>Vai trò</label>
                     <select value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value })}>
@@ -234,11 +245,11 @@ export default function AdminUsers() {
                       {u.status === 'locked' ? 'Mở khoá' : 'Khoá'}
                     </button>
                   )}
-                  {u.role === 'student' && (
+                  {u.role === 'student' && canGrant && (
                     <button type="button" className="btn-secondary btn-sm" onClick={() => setPicker({ student: u, mode: 'manage' })}>Khoá học</button>
                   )}
                   {u.role === 'teacher' && me?.isMainAdmin && (
-                    <button type="button" className="btn-secondary btn-sm" onClick={() => grantAdmin(u)}>Cấp quyền quản trị</button>
+                    <button type="button" className="btn-secondary btn-sm" onClick={() => grantAdmin(u)}>Cho làm quản trị phụ</button>
                   )}
                   <button type="button" className="btn-secondary btn-sm" onClick={() => resetPassword(u)}>Cấp lại MK</button>
                 </div>

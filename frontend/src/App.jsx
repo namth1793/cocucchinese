@@ -9,6 +9,7 @@ import { useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
 import FreeDocuments from './pages/FreeDocuments';
+import OpeningSchedule from './pages/OpeningSchedule';
 import { CategoryPage, PostDetail, PostsList } from './pages/Posts';
 import Home from './pages/Home';
 import Courses from './pages/Courses';
@@ -121,6 +122,7 @@ export default function App() {
       <Route element={<PublicLayout />}>
         <Route path="/courses" element={<Courses />} />
         <Route path="/tai-lieu" element={<FreeDocuments />} />
+        <Route path="/lich-khai-giang" element={<OpeningSchedule />} />
         <Route path="/bai-viet" element={<PostsList />} />
         <Route path="/bai-viet/chuyen-muc/:slug" element={<CategoryPage />} />
         <Route path="/lop-hoc-online" element={<OnlineRoomsList />} />
@@ -216,6 +218,7 @@ export default function App() {
             <Route path="guide" element={<AdminGuide />} />
             <Route path="typography" element={<AdminTypography />} />
             <Route path="homepage" element={<AdminHomepage />} />
+            <Route path="schedule" element={<AdminHomepage scheduleOnly />} />
             <Route path="consultations" element={<AdminConsultations />} />
             <Route path="library" element={<AdminLibrary />} />
             <Route path="posts" element={<AdminPosts />} />

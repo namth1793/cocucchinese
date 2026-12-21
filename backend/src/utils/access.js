@@ -44,13 +44,29 @@ const isHskCourse = (level) => !!level && (level.type === 'HSK' || /(^|\s)HSK\s*
 const isStaff = (user) => !!user && (user.role === 'admin' || user.role === 'teacher');
 /**
  * Quản trị CHÍNH: email ADMIN_EMAIL (mặc định cuc@tiengtrungonline.com) - luôn là quản trị.
- * Quản trị PHỤ: chỉ quản trị chính cấp / bỏ được (user.extraAdmin = true, nút ở trang Tài khoản).
+ * Quản trị PHỤ: chỉ quản trị chính cấp / bỏ được (user.extraAdmin = true, nút ở trang Tài khoản) - xem isSubAdmin.
  * Tài khoản khác dù trong DB ghi role 'admin' cũng chỉ được quyền giáo viên (xem effectiveRole).
  */
 const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || 'cuc@tiengtrungonline.com').trim().toLowerCase();
 const isAdminEmail = (email) => String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
 const isMainAdmin = (user) => !!user && user.role === 'admin' && isAdminEmail(user.email);
-const effectiveRole = (user) => (user && user.role === 'admin' && !isAdminEmail(user.email) && user.extraAdmin !== true ? 'teacher' : user && user.role);
+/**
+ * Quản trị PHỤ (admin 1, 2, 3...): quản trị chính tạo, tích từng quyền (ADMIN_PERMS). Ngoài các quyền được tích,
+ * quản trị phụ làm được mọi việc của giáo viên (xem toàn bộ bài, soạn bài, tải tài liệu, quản lý học sinh...).
+ * Thanh toán, học phí, cài đặt web, thêm / bỏ quản trị viên: CHỈ quản trị chính.
+ * Vì vậy vai trò hiệu lực của quản trị phụ là 'teacher' + danh sách quyền (adminPerms).
+ */
+const ADMIN_PERMS = ['teachers', 'schedule', 'consultations'];
+const isSubAdmin = (user) => !!user && user.role === 'admin' && !isAdminEmail(user.email) && user.extraAdmin === true;
+/** Quyền thêm của 1 tài khoản. Quản trị phụ cũ (trước khi có ô tích) chưa có adminPerms -> được đủ các quyền thêm. */
+function adminPerms(user) {
+  if (isMainAdmin(user)) return [...ADMIN_PERMS];
+  if (!isSubAdmin(user)) return [];
+  if (!Array.isArray(user.adminPerms)) return [...ADMIN_PERMS];
+  return ADMIN_PERMS.filter((p) => user.adminPerms.includes(p));
+}
+const cleanPerms = (list) => ADMIN_PERMS.filter((p) => (Array.isArray(list) ? list : []).includes(p));
+const effectiveRole = (user) => (user && user.role === 'admin' && !isAdminEmail(user.email) ? 'teacher' : user && user.role);
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
 /**
  * SĐT dạng chuẩn để so khớp/đăng nhập: bỏ khoảng trắng, dấu chấm, gạch, ngoặc;
@@ -304,7 +320,7 @@ async function courseProgressPercent(userId, levelId) {
 }
 
 module.exports = {
-  ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole,
+  ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole, ADMIN_PERMS, isSubAdmin, adminPerms, cleanPerms,
   ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, HSK_FREE_LESSONS, OTHER_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, enrolledLevelIds, isEnrolledIn, allowedLevelIds, allowedLessonIds,
