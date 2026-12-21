@@ -109,7 +109,7 @@ function PhoneProfile({ course }) {
   return (
     <div className="hs-pp">
       <div className="hs-pp-top">
-        <span className="hs-pp-course">▾ Bạn đang học {course ? course.name : 'tiếng Trung'}</span>
+        <span className="hs-pp-course">▾ Đang học {course ? course.name : 'tiếng Trung'}</span>
         {p.sample && <span className="hs-pp-tag">Minh hoạ</span>}
       </div>
       <div className="hs-pp-me">
