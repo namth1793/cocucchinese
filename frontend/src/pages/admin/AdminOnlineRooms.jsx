@@ -191,7 +191,7 @@ function RoomEditor({ initial, isAdmin, staff, courses, onStaffAdded, onClose })
             </div>
             <div className="form-field">
               <label>Ai được vào phòng?</label>
-              <small className="hpa-hint">Không tích khoá nào = mọi học viên đã được duyệt đều vào được. Tích khoá = chỉ học viên của khoá đó.</small>
+              <small className="hpa-hint">Không tích khoá nào = mọi học viên của trung tâm đều vào được (người tự đăng ký phải được mở ít nhất 1 khoá). Tích khoá = chỉ học viên của khoá đó.</small>
               <div className="room-checks">
                 {courses.map((c) => (
                   <label key={c.id} className="check-label"><input type="checkbox" checked={f.levelIds.includes(c.id)} onChange={() => toggle('levelIds', c.id)} /> {c.name}</label>

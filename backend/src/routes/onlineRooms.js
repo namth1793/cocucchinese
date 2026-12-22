@@ -18,7 +18,8 @@ const mailer = require('../services/mailer');
  * Quyền:
  *  - Admin: tạo/xoá phòng, gán giáo viên, sửa mọi thứ.
  *  - Giáo viên được gán vào phòng: sửa link Meet, lịch, mô tả, ảnh; điều khiển bảng; xem điểm danh.
- *  - Học viên đã được duyệt: vào phòng (nếu phòng giới hạn khoá học thì phải có quyền ở 1 khoá đó).
+ *  - Học viên của trung tâm: vào phòng (nếu phòng giới hạn khoá học thì phải có quyền ở 1 khoá đó).
+ *    Người tự đăng ký tài khoản phải được mở ít nhất 1 khoá mới vào được phòng.
  *  - Khách chưa đăng nhập: chỉ xem danh sách phòng.
  */
 const router = express.Router();

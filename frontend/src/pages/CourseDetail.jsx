@@ -238,7 +238,7 @@ export default function CourseDetail() {
               <span className="trial-callout-icon"><Gift size={20} /></span>
               <span className="trial-callout-text">
                 <b>Học thử miễn phí {course.freeLessons} bài đầu tiên</b>
-                <span>Không cần đăng ký hay đăng nhập. Từ bài {course.freeLessons + 1} cần đăng ký tài khoản và được giáo viên duyệt.</span>
+                <span>Không cần đăng ký hay đăng nhập. Từ bài {course.freeLessons + 1} cần mua khoá để trung tâm mở khoá cho tài khoản của bạn.</span>
               </span>
               <Link to={lessonHref(firstFree)} className="btn-primary">Học thử ngay</Link>
             </div>
@@ -339,7 +339,7 @@ export default function CourseDetail() {
           {!fullAccess && !examOnly && (
             <p className="pub-field-note">
               {firstFree
-                ? `${course.freeLessons} bài đầu mở miễn phí cho mọi người. Từ bài ${course.freeLessons + 1}, bạn cần đăng ký tài khoản và được giáo viên duyệt mở khoá học này.`
+                ? `${course.freeLessons} bài đầu mở miễn phí cho mọi người. Từ bài ${course.freeLessons + 1}, bạn cần mua khoá để trung tâm mở khoá học này cho tài khoản của bạn.`
                 : 'Nội dung chi tiết từng bài (từ vựng, bài tập, bài giảng...) chỉ hiển thị sau khi bạn được cấp quyền học.'}
             </p>
           )}

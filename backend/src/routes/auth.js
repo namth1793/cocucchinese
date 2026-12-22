@@ -15,8 +15,8 @@ const MAX_DEVICES = 2;
 // Chỉ khi cần cứu hộ mới tạm bật đăng nhập không mật khẩu: ADMIN_PASSWORDLESS=1 (không nên để lâu).
 const ADMIN_PASSWORDLESS = process.env.ADMIN_PASSWORDLESS === '1';
 
-// Không có đăng ký tự do: tài khoản học viên chỉ được tạo khi admin xác nhận thanh toán
-// (routes/orders.js) hoặc cấp quyền thủ công (routes/enrollments.js).
+// Học viên tự đăng ký (POST /register) là vào học được ngay các khoá đang mở; khoá admin đã khoá chỉ mở
+// khi xác nhận thanh toán (routes/orders.js) hoặc cấp quyền thủ công (routes/enrollments.js, users.js).
 
 async function issueSession(user, req) {
   const jti = crypto.randomUUID();
@@ -101,7 +101,15 @@ router.post('/google', googleLimit, asyncHandler(async (req, res) => {
       approvedAt: new Date().toISOString(), googleId: g.sub, registeredVia: 'google', wantedLevelId: null
     });
     await db.logActivity(user.id, 'register', { email: g.email, via: 'google' });
-  } else if (!user.googleId) user = await db.update('users', user.id, { googleId: g.sub }) || { ...user, googleId: g.sub };
+  } else if (!user.googleId) {
+    const patch = { googleId: g.sub };
+    // Tài khoản tự đăng ký chưa xác minh email: Google vừa chứng minh ai là chủ thật của email này, nên bỏ mật khẩu
+    // và phiên cũ (phòng khi người khác đã đăng ký trước bằng email của họ).
+    if (user.emailVerified === false) {
+      Object.assign(patch, { emailVerified: true, activeSessions: [], passwordHash: bcrypt.hashSync(crypto.randomBytes(24).toString('hex'), 10) });
+    }
+    user = await db.update('users', user.id, patch) || { ...user, ...patch };
+  }
   if (user.status === 'locked') return res.status(403).json({ error: 'Tài khoản đã bị khóa' });
   if (user.status === 'pending') {
     return res.status(403).json({ error: 'Tài khoản của bạn đang chờ giáo viên duyệt. Bạn sẽ đăng nhập được sau khi được duyệt.', code: 'ACCOUNT_PENDING', email: user.email });
@@ -117,8 +125,8 @@ router.post('/google', googleLimit, asyncHandler(async (req, res) => {
   res.json({ token, user: publicUser(user) });
 }));
 
-// Tự đăng ký tài khoản học viên: tạo ở trạng thái "pending", chỉ đăng nhập được sau khi admin duyệt
-// (trang Quản lý người dùng). Không tự đăng nhập, không cấp quyền khoá học.
+// Tự đăng ký tài khoản học viên: bắt buộc email (tên đăng nhập, xem lại điểm), SĐT không bắt buộc.
+// Tài khoản dùng được ngay và đăng nhập luôn, không chờ duyệt. Không cấp quyền khoá nào: khoá admin đã khoá vẫn khoá.
 const registerLimit = rateLimit({ windowMs: 60 * 60 * 1000, max: 10, message: { error: 'Bạn đăng ký quá nhiều lần, vui lòng thử lại sau.' } });
 router.post('/register', registerLimit, asyncHandler(async (req, res) => {
   const name = String(req.body.name || '').trim().slice(0, 100);
@@ -126,8 +134,9 @@ router.post('/register', registerLimit, asyncHandler(async (req, res) => {
   const phone = access.normalizePhone(req.body.phone);
   const password = String(req.body.password || '');
   if (!name) return res.status(400).json({ error: 'Vui lòng nhập họ tên' });
-  if (!access.isValidPhone(phone)) return res.status(400).json({ error: 'Vui lòng nhập số điện thoại hợp lệ (dùng để đăng nhập)' });
-  if (email && !access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ (có thể để trống)' });
+  if (!email) return res.status(400).json({ error: 'Vui lòng nhập email (dùng để đăng nhập và xem lại điểm)' });
+  if (!access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
+  if (phone && !access.isValidPhone(phone)) return res.status(400).json({ error: 'Số điện thoại không hợp lệ (có thể để trống)' });
   if (password.length < 6) return res.status(400).json({ error: 'Mật khẩu tối thiểu 6 ký tự' });
   const [byPhone, byEmail] = await Promise.all([svc.findUserByPhone(phone), svc.findUserByEmail(email)]);
   const existing = byPhone || byEmail;
@@ -139,15 +148,17 @@ router.post('/register', registerLimit, asyncHandler(async (req, res) => {
         : `${what} này đã có tài khoản. Vui lòng đăng nhập.`
     });
   }
-  // Khoá học sinh muốn học (không bắt buộc) - gợi ý sẵn cho giáo viên khi duyệt.
+  // Khoá học sinh muốn học (không bắt buộc) - để trung tâm biết khi mở khoá.
   const wanted = req.body.wantedLevelId ? await db.find('levels', String(req.body.wantedLevelId)) : null;
   const user = await db.insert('users', {
     name, email, phone, passwordHash: bcrypt.hashSync(password, 10),
-    role: 'student', status: 'pending', activeSessions: [], registeredAt: new Date().toISOString(),
+    role: 'student', status: 'active', activeSessions: [], registeredAt: new Date().toISOString(),
+    registeredVia: 'email', emailVerified: false,
     wantedLevelId: wanted ? wanted.id : null
   });
   await db.logActivity(user.id, 'register', { email, phone });
-  res.status(201).json({ pending: true, email, phone });
+  const token = await issueSession(user, req);
+  res.status(201).json({ token, user: publicUser(user) });
 }));
 
 router.post('/logout', requireAuth, asyncHandler(async (req, res) => {
@@ -236,7 +247,7 @@ router.post('/forgot-password', forgotLimit, asyncHandler(async (req, res) => {
   const byEmail = login.includes('@');
   if (byEmail ? !access.isValidEmail(login) : !access.isValidPhone(login)) return res.status(400).json({ error: 'Vui lòng nhập số điện thoại hoặc email hợp lệ' });
   if (!mailer.isConfigured() && process.env.MAIL_DEV_LOG !== '1') {
-    return res.status(503).json({ error: 'Hệ thống chưa bật gửi email. Vui lòng liên hệ quản trị viên để được cấp lại mật khẩu.' });
+    return res.status(503).json({ error: 'Hệ thống chưa bật gửi email. Vui lòng nhắn Zalo 0971782882 để được cấp lại mật khẩu.' });
   }
   const done = () => res.json({ success: true });
   const user = await svc.findUserByLogin(login);
@@ -294,7 +305,8 @@ router.post('/reset-password', resetLimit, asyncHandler(async (req, res) => {
     passwordHash: bcrypt.hashSync(password, 10),
     activeSessions: [],
     passwordResetHash: null, passwordResetExpires: null, passwordResetRequestedAt: null,
-    passwordResetCodeHash: null, passwordResetCodeTries: 0
+    passwordResetCodeHash: null, passwordResetCodeTries: 0,
+    emailVerified: true // mã / link gửi về đúng email này
   });
   await db.logActivity(user.id, 'reset_password_via_email', { ip: req.ip });
   await notifyAdminPasswordChanged(user, req);
@@ -344,7 +356,8 @@ router.post('/reset-password-code', resetLimit, asyncHandler(async (req, res) =>
     passwordHash: bcrypt.hashSync(password, 10),
     activeSessions: [],
     passwordResetHash: null, passwordResetExpires: null, passwordResetRequestedAt: null,
-    passwordResetCodeHash: null, passwordResetCodeTries: 0
+    passwordResetCodeHash: null, passwordResetCodeTries: 0,
+    emailVerified: true // mã / link gửi về đúng email này
   });
   await db.logActivity(user.id, 'reset_password_via_code', { ip: req.ip });
   await notifyAdminPasswordChanged(user, req);

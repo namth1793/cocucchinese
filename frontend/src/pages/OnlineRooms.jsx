@@ -134,7 +134,7 @@ function Guide({ title, steps }) {
 }
 
 const STUDENT_STEPS = [
-  'Đăng nhập bằng tài khoản HSK 360 đã được trung tâm duyệt.',
+  'Đăng nhập bằng tài khoản HSK 360 đã được trung tâm mở khoá học.',
   'Vào mục "Lớp học online", chọn phòng của giáo viên dạy mình, bấm "Vào phòng".',
   'Bấm nút xanh "Vào Google Meet" để nghe và nhìn cô (trên điện thoại sẽ mở ứng dụng Google Meet).',
   'Quay lại trang phòng học để xem bảng trắng. Khi cô cho phép, bạn viết thẳng lên bảng của cô bằng ngón tay, bút hoặc chuột.',

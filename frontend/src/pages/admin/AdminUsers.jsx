@@ -57,10 +57,11 @@ export default function AdminUsers() {
   };
 
   const resetPassword = (u) => {
-    if (!window.confirm(`Cấp lại mật khẩu tạm cho ${u.email}? Mật khẩu cũ sẽ không dùng được nữa và mọi thiết bị sẽ bị đăng xuất.`)) return;
+    const who = [u.name, u.email || u.phone].filter(Boolean).join(' - ');
+    if (!window.confirm(`Cấp lại mật khẩu tạm cho ${who}? Mật khẩu cũ sẽ không dùng được nữa và mọi thiết bị sẽ bị đăng xuất.`)) return;
     run(async () => {
       const { data } = await api.post(`/users/${u.id}/reset-password`);
-      window.prompt(`Mật khẩu tạm cho ${data.email} (sao chép và gửi cho người dùng):`, data.tempPassword);
+      window.prompt(`Mật khẩu tạm cho ${who} (sao chép và gửi cho người dùng):`, data.tempPassword);
     });
   };
 
@@ -130,7 +131,7 @@ export default function AdminUsers() {
       {pending.length > 0 && (
         <section className="card pending-users">
           <h3 style={{ marginTop: 0 }}>Tài khoản chờ duyệt ({pending.length})</h3>
-          <p className="page-sub" style={{ marginTop: 0 }}>Học sinh tự đăng ký ở trang đăng nhập. Chỉ đăng nhập được sau khi bấm <b>Duyệt</b>{canGrant ? ' - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.' : ' (học thử). Khoá đã mua do quản trị viên mở.'}</p>
+          <p className="page-sub" style={{ marginTop: 0 }}>Các tài khoản đăng ký trước đây còn chờ duyệt (đăng ký mới vào học được ngay). Chỉ đăng nhập được sau khi bấm <b>Duyệt</b>{canGrant ? ' - lúc duyệt tích chọn khoá học sinh đã mua để mở khoá đó.' : ' (học thử). Khoá đã mua do quản trị viên mở.'}</p>
           <ul className="user-rows">
             {pending.map((u) => (
               <li key={u.id} className="user-row">

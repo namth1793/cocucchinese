@@ -45,7 +45,7 @@ function TrialBanner({ info }) {
       <span className="trial-banner-text">
         <b>Bạn đang học thử miễn phí</b>
         {' '}— {info.freeLessonCount || ''} bài đầu {info.courseName ? <>của khoá <b>{info.courseName}</b> </> : ''}mở cho mọi người. Từ bài {(info.freeLessonCount || 0) + 1}
-        {user ? ' cần mua khoá để giáo viên mở khoá cho tài khoản của bạn.' : ' cần đăng ký tài khoản và được giáo viên duyệt.'}
+        {user ? ' cần mua khoá để giáo viên mở khoá cho tài khoản của bạn.' : ' cần mua khoá để trung tâm mở khoá cho tài khoản của bạn.'}
       </span>
       <Link to={`/courses/${info.courseId}`} className="btn-primary trial-banner-btn">Đăng ký khoá học</Link>
     </div>

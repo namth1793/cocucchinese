@@ -17,6 +17,15 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  // Tự đăng ký: server tạo tài khoản và trả luôn phiên đăng nhập, không phải đăng nhập lại.
+  const register = useCallback(async (form) => {
+    const { data } = await api.post('/auth/register', form);
+    localStorage.setItem('cocuc_token', data.token);
+    localStorage.setItem('cocuc_user', JSON.stringify(data.user));
+    setUser(data.user);
+    return data.user;
+  }, []);
+
   // Đăng nhập bằng Google: gửi ID token Google lên server, nhận phiên đăng nhập như bình thường.
   const loginWithGoogle = useCallback(async (credential) => {
     const { data } = await api.post('/auth/google', { credential });
@@ -34,7 +43,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, login, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, login, register, loginWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );
