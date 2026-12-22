@@ -2,19 +2,19 @@
   "hero": {
     "title": "Gia sư tiếng Trung 1 kèm 1",
     "highlight": "tại Hà Nội và online",
-    "desc": "Bạn cho biết mục tiêu, lịch rảnh và khu vực. HSK 360 tìm gia sư phù hợp và liên hệ lại để sắp xếp buổi học.",
-    "perks": ["Có học thử", "Đổi gia sư miễn phí"]
+    "desc": "Để lại số điện thoại, HSK 360 tìm gia sư phù hợp cho bạn.",
+    "perks": ["Học thử 1 buổi", "Đổi gia sư miễn phí"]
   },
   "promo": { "enabled": "no", "title": "", "items": [], "deadline": "", "buttonLabel": "Nhận ưu đãi" },
   "programs": [
-    { "title": "Tiếng Trung HSK", "desc": "Học theo từng cấp, dành cho người cần chứng chỉ để du học, xin học bổng hoặc đi làm.", "items": ["Củng cố phát âm và ngữ pháp", "Luyện đủ nghe, nói, đọc, viết", "Làm quen dạng đề của từng cấp"], "buttonLabel": "Đăng ký học thử" },
-    { "title": "Tiếng Trung giao tiếp", "desc": "Dành cho sinh viên và người đi làm muốn nói được trong công việc, mua bán, du lịch.", "items": ["Luyện nói theo tình huống thật", "Sửa phát âm ngay trong buổi học", "Chủ đề chọn theo nhu cầu của bạn"], "buttonLabel": "Đăng ký học thử" },
-    { "title": "Tiếng Trung trẻ em", "desc": "Buổi học nhẹ nhàng theo độ tuổi của bé, có thể học theo chương trình YCT.", "items": ["Học qua tranh, bài hát, trò chơi", "Tập phát âm từ những bài đầu", "Phụ huynh dễ theo dõi việc học"], "buttonLabel": "Đăng ký học thử" }
+    { "title": "Tiếng Trung HSK", "desc": "Cần chứng chỉ để du học, học bổng, đi làm.", "items": ["Củng cố phát âm và ngữ pháp", "Luyện đủ nghe, nói, đọc, viết", "Làm quen dạng đề của từng cấp"], "buttonLabel": "Đăng ký học thử" },
+    { "title": "Tiếng Trung giao tiếp", "desc": "Muốn nói được khi đi làm, mua bán, du lịch.", "items": ["Luyện nói theo tình huống thật", "Sửa phát âm ngay trong buổi học", "Chủ đề chọn theo nhu cầu của bạn"], "buttonLabel": "Đăng ký học thử" },
+    { "title": "Tiếng Trung trẻ em", "desc": "Học nhẹ nhàng theo tuổi của bé, có chương trình YCT.", "items": ["Học qua tranh, bài hát, trò chơi", "Tập phát âm từ những bài đầu", "Phụ huynh dễ theo dõi việc học"], "buttonLabel": "Đăng ký học thử" }
   ],
   "pricing": {
     "title": "Học phí gia sư tiếng Trung",
     "unit": "VNĐ/buổi",
-    "note": "Mức học phí tham khảo. Học phí cụ thể tuỳ trình độ, thời lượng buổi học và khu vực, được thống nhất trước khi bắt đầu.",
+    "note": "Giá tham khảo, được thống nhất với bạn trước khi học. Buổi học thử tính học phí như buổi thường.",
     "rows": [
       { "label": "Tiếng Trung trẻ em", "student": "120.000 – 150.000", "teacher": "250.000" },
       { "label": "Tiếng Trung cơ bản", "student": "150.000 – 180.000", "teacher": "250.000 – 300.000" },
@@ -27,37 +27,36 @@
   },
   "roadmap": {
     "title": "Lộ trình học theo cấp HSK",
-    "note": "Bạn không nhất thiết phải bắt đầu từ HSK 1. Gia sư xem trình độ hiện tại rồi chọn điểm bắt đầu phù hợp.",
+    "note": "Gia sư xem trình độ của bạn rồi chọn cấp bắt đầu phù hợp.",
     "steps": [
-      { "level": "HSK 1", "name": "Nhập môn", "desc": "Pinyin, thanh điệu, nét chữ cơ bản, chào hỏi và giới thiệu bản thân.", "sessions": "" },
-      { "level": "HSK 2", "name": "Sơ cấp", "desc": "Hội thoại hằng ngày: mua sắm, ăn uống, hỏi đường, hẹn giờ.", "sessions": "" },
-      { "level": "HSK 3", "name": "Tiền trung cấp", "desc": "Nói thành đoạn, đọc đoạn văn ngắn, bắt đầu viết câu chữ Hán.", "sessions": "" },
-      { "level": "HSK 4", "name": "Trung cấp", "desc": "Trao đổi về học tập, công việc, xã hội; viết đoạn văn mạch lạc.", "sessions": "" },
+      { "level": "HSK 1", "name": "Nhập môn", "desc": "Pinyin, nét chữ, chào hỏi, giới thiệu bản thân.", "sessions": "" },
+      { "level": "HSK 2", "name": "Sơ cấp", "desc": "Mua sắm, ăn uống, hỏi đường, hẹn giờ.", "sessions": "" },
+      { "level": "HSK 3", "name": "Tiền trung cấp", "desc": "Nói thành đoạn, đọc đoạn ngắn, viết câu.", "sessions": "" },
+      { "level": "HSK 4", "name": "Trung cấp", "desc": "Trao đổi về học tập, công việc, viết đoạn văn.", "sessions": "" },
       { "level": "HSK 5", "name": "Trung cao cấp", "desc": "Đọc báo, nghe hiểu bài dài, viết bài có lập luận.", "sessions": "" }
     ]
   },
   "standards": {
     "title": "HSK 360 chọn gia sư như thế nào",
     "items": [
-      "Gia sư khai rõ trình độ tiếng Trung, trường học và kinh nghiệm dạy",
-      "Trung tâm xem và duyệt từng hồ sơ trước khi đưa lên web",
-      "Hồ sơ ghi rõ là sinh viên hay giáo viên để bạn chọn theo nhu cầu và học phí",
-      "Bạn được học thử trước khi quyết định học tiếp",
+      "Hồ sơ ghi rõ trình độ, trường học, kinh nghiệm",
+      "Trung tâm duyệt từng hồ sơ trước khi đưa lên web",
+      "Bạn học thử 1 buổi rồi mới quyết định",
       "Được đổi gia sư miễn phí nếu không hợp"
     ]
   },
   "steps": {
     "title": "Tìm gia sư gồm 3 bước",
     "items": [
-      { "title": "Gửi yêu cầu", "desc": "Điền mục tiêu, hình thức học, khu vực và lịch rảnh." },
-      { "title": "Nhận gợi ý gia sư", "desc": "Trung tâm liên hệ, giới thiệu gia sư phù hợp và thống nhất học phí." },
-      { "title": "Học thử", "desc": "Bạn học thử với gia sư. Thấy hợp thì học tiếp, chưa hợp thì được đổi gia sư miễn phí." }
+      { "title": "Gửi yêu cầu", "desc": "Để lại tên, số điện thoại và lớp muốn học." },
+      { "title": "Nhận gợi ý gia sư", "desc": "Trung tâm liên hệ, giới thiệu gia sư và báo học phí." },
+      { "title": "Học thử 1 buổi", "desc": "Hợp thì học tiếp, chưa hợp thì đổi gia sư miễn phí. Buổi học thử vẫn tính học phí." }
     ]
   },
   "faq": [
     { "q": "Tôi có thể học ở đâu?", "a": "Gia sư đến nhà tại Hà Nội, hoặc bạn học online ở bất cứ đâu. Khi đăng ký, bạn chọn hình thức mình muốn." },
     { "q": "Nên chọn gia sư sinh viên hay giáo viên?", "a": "Gia sư sinh viên có học phí thấp hơn, hợp với người mới bắt đầu hoặc cần người kèm bài. Giáo viên hợp với người luyện thi cấp cao hoặc cần sửa lỗi kỹ." },
-    { "q": "Có được học thử không?", "a": "Có. Bạn học thử với gia sư trước rồi mới quyết định học tiếp. Trung tâm sẽ báo cụ thể về buổi học thử khi liên hệ với bạn." },
+    { "q": "Có được học thử không?", "a": "Có, bạn học thử 1 buổi rồi mới quyết định học tiếp. Buổi học thử vẫn tính học phí như buổi thường." },
     { "q": "Học một thời gian thấy không hợp thì sao?", "a": "Bạn báo cho trung tâm để được đổi gia sư khác, không mất phí đổi." },
     { "q": "Đăng ký tìm gia sư có mất phí không?", "a": "Gửi đăng ký trên web không mất phí. Học phí được trao đổi và thống nhất với bạn trước khi bắt đầu học." },
     { "q": "Số điện thoại của tôi có hiện trên web không?", "a": "Không. Số điện thoại của phụ huynh, học viên và gia sư chỉ trung tâm xem được để liên hệ xếp lớp." }

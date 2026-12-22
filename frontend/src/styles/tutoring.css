@@ -19,7 +19,6 @@
 .tt-door-gold { background: #FDF0DA; }
 .tt-door small { font-size: 13.5px; line-height: 1.4; }
 .tt-door h2 { margin: 0; font-size: 26px; font-weight: 800; color: var(--s-ink); }
-.tt-door a { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--s-red-dark); }
 .tt-door .hs-btn { margin-top: auto; padding: 0 12px; }
 
 .tt-promo-wrap { padding-top: 28px; }
@@ -120,9 +119,34 @@
 @media (max-width: 480px) {
   .tt-door { padding: 16px 13px; }
   .tt-door h2 { font-size: 21px; }
-  .tt-door a, .tt-door .hs-btn { font-size: 14px; }
+  .tt-door .hs-btn { font-size: 14.5px; }
   .tt-price th, .tt-price td { padding: 12px 9px; font-size: 14.5px; }
   .tt-panel { padding: 22px 18px; }
+}
+
+.tt-more summary { display: flex; align-items: center; gap: 6px; padding: 6px 0; font-weight: 700; font-size: 15px; color: var(--s-red-dark); cursor: pointer; list-style: none; }
+.tt-more summary::-webkit-details-marker { display: none; }
+.tt-more summary svg { transition: transform .2s; }
+.tt-more[open] summary svg { transform: rotate(180deg); }
+.tt-more > div { display: grid; gap: 12px; padding-top: 8px; }
+.tt-bar { display: none; }
+@media (min-width: 640px) { .tt-more > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .tt-sec { padding-top: 44px; }
+  .tt-hero-in { gap: 22px; padding-top: 30px; padding-bottom: 32px; }
+  .tt-band { margin-top: 44px; padding-bottom: 40px; }
+  .tt-band .tt-sec { padding-top: 36px; }
+  /* Lộ trình: mỗi cấp 1 dòng gọn thay vì 5 thẻ cao */
+  .tt-road { gap: 8px; }
+  .tt-road li { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; padding: 13px 14px; border-top: 0; border-left: 5px solid var(--s-red); }
+  .tt-road b { grid-row: span 3; font-size: 18px; }
+  .tt-road strong { margin: 0 0 2px; }
+  .tt-road span { justify-self: start; margin-top: 6px; }
+  .tt-bar { display: block; position: sticky; bottom: 0; z-index: 40; margin-top: 32px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--s-line); }
+  .tt-bar .hs-btn { width: 100%; min-height: 52px; font-size: 17px; }
+  .tt { padding-bottom: 0; }
+  /* Nhường chỗ cho thanh đăng ký: đẩy nút Zalo, gọi điện, hộp quà lên trên */
+  .site:has(.tt-bar) .fc, .site:has(.tt-bar) .promo-fab { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Quản trị > Gia sư ---------- */

@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   BadgeCheck, BriefcaseBusiness, Check, ChevronDown, CircleCheck, Gift, GraduationCap, Headphones, MapPin, MessageCircle,
-  Mic, MonitorPlay, Phone, Rabbit, Search, UserRound, Video, X
+  Mic, MonitorPlay, Rabbit, Search, UserRound, Video, X
 } from 'lucide-react';
 import api from '../api/client';
 import { ADMIN_ZALO } from '../components/ZaloAdminNote';
 import DEFAULTS from '../constants/tutoringDefaults.json';
 import { KIND_LABEL, MODE_LABEL, SUBJECTS, shrinkPhoto } from '../constants/tutoring';
 import { assetUrl } from '../utils/assetUrl';
-import { telHref, usePublicSite } from '../utils/publicSite';
+import { usePublicSite } from '../utils/publicSite';
 
 const PROGRAM_ICONS = [GraduationCap, MessageCircle, Rabbit];
 
@@ -65,7 +65,7 @@ function FindForm({ subjects, initial, onClose }) {
   return (
     <Modal label="Đăng ký tìm gia sư" onClose={onClose}>
       <h3>Đăng ký tìm gia sư</h3>
-      <p className="os-modal-sub">{initial.tutor ? `Bạn đang chọn gia sư ${initial.tutor.name}.` : 'Gửi đăng ký không mất phí. Trung tâm sẽ liên hệ lại với bạn.'}</p>
+      <p className="os-modal-sub">{initial.tutor ? `Bạn đang chọn gia sư ${initial.tutor.name}.` : 'Trung tâm sẽ liên hệ lại, giới thiệu gia sư và báo học phí cho bạn.'}</p>
       {state.done ? (
         <p className="os-modal-ok">Đã nhận đăng ký! Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn để sắp xếp gia sư.</p>
       ) : (
@@ -75,16 +75,21 @@ function FindForm({ subjects, initial, onClose }) {
           <label>Muốn học
             <select value={f.subject} onChange={set('subject')}>{[...new Set([f.subject, ...subjects])].filter(Boolean).map((s) => <option key={s}>{s}</option>)}</select>
           </label>
-          <label>Người học (lớp, độ tuổi)<input value={f.learner} onChange={set('learner')} maxLength={100} placeholder="VD: bé lớp 3, hoặc người đi làm" /></label>
           <label>Hình thức
             <select value={f.mode} onChange={set('mode')}><option value="hanoi">Tại nhà ở Hà Nội</option><option value="online">Online</option></select>
           </label>
-          <label>Gia sư mong muốn
-            <select value={f.tutorKind} onChange={set('tutorKind')}><option value="any">Để trung tâm tư vấn</option><option value="student">Sinh viên</option><option value="teacher">Giáo viên</option></select>
-          </label>
           {f.mode === 'hanoi' && <label className="tt-wide">Khu vực<input value={f.area} onChange={set('area')} required maxLength={150} placeholder="VD: phường Cầu Giấy, gần công viên" /></label>}
-          <label className="tt-wide">Lịch rảnh<input value={f.schedule} onChange={set('schedule')} maxLength={200} placeholder="VD: tối thứ 2, 4 hoặc sáng chủ nhật" /></label>
-          <label className="tt-wide">Trình độ hiện tại và yêu cầu thêm<textarea rows={3} value={f.message} onChange={set('message')} maxLength={1000} /></label>
+          <details className="tt-more tt-wide">
+            <summary>Thêm thông tin (không bắt buộc) <ChevronDown size={18} /></summary>
+            <div>
+              <label>Người học (lớp, độ tuổi)<input value={f.learner} onChange={set('learner')} maxLength={100} placeholder="VD: bé lớp 3, hoặc người đi làm" /></label>
+              <label>Gia sư mong muốn
+                <select value={f.tutorKind} onChange={set('tutorKind')}><option value="any">Để trung tâm tư vấn</option><option value="student">Sinh viên</option><option value="teacher">Giáo viên</option></select>
+              </label>
+              <label className="tt-wide">Lịch rảnh<input value={f.schedule} onChange={set('schedule')} maxLength={200} placeholder="VD: tối thứ 2, 4 hoặc sáng chủ nhật" /></label>
+              <label className="tt-wide">Trình độ hiện tại và yêu cầu thêm<textarea rows={3} value={f.message} onChange={set('message')} maxLength={1000} /></label>
+            </div>
+          </details>
           {state.error && <p className="form-error tt-wide" role="alert">{state.error}</p>}
           <button type="submit" className="hs-btn hs-btn-red tt-wide" disabled={state.busy}>{state.busy ? 'Đang gửi…' : 'Gửi đăng ký'}</button>
           <small className="tt-wide">Thông tin chỉ dùng để liên hệ xếp lớp. Xem <Link to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.</small>
@@ -220,15 +225,13 @@ export default function Tutoring() {
           </div>
           <div className="tt-doors">
             <div className="tt-door">
-              <small>Dành cho phụ huynh, học viên</small>
+              <small>Phụ huynh, học viên</small>
               <h2>Tìm gia sư</h2>
-              <a href={telHref(hotline)}><Phone size={16} />{hotline}</a>
               <button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim')}><Search size={17} />Đăng ký học</button>
             </div>
             <div className="tt-door tt-door-gold">
-              <small>Dành cho giáo viên, sinh viên</small>
+              <small>Giáo viên, sinh viên</small>
               <h2>Làm gia sư</h2>
-              <a href={zalo} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Nhắn Zalo</a>
               <button type="button" className="hs-btn hs-btn-dark" onClick={() => open('lam')}><UserRound size={17} />Đăng ký dạy</button>
             </div>
           </div>
@@ -248,6 +251,13 @@ export default function Tutoring() {
           </div>
         </section>
       )}
+
+      <section className="site-wrap tt-sec">
+        <h2 className="hs-title">{steps.title}</h2>
+        <ol className="tt-steps">
+          {steps.items.map((x, i) => <li key={i}><b>{i + 1}</b><h3>{x.title}</h3><p>{x.desc}</p></li>)}
+        </ol>
+      </section>
 
       {programs.length > 0 && (
         <section className="site-wrap tt-sec">
@@ -281,6 +291,19 @@ export default function Tutoring() {
         </section>
       )}
 
+      {tutors.length > 0 && (
+        <section className="site-wrap tt-sec" id="gia-su">
+          <h2 className="hs-title">Gia sư đang nhận lớp</h2>
+          <div className="hs-pills tt-pills">
+            {[['all', 'Tất cả'], ['student', 'Sinh viên'], ['teacher', 'Giáo viên'], ['hanoi', 'Dạy tại Hà Nội'], ['online', 'Dạy online']].map(([k, l]) => (
+              <button key={k} type="button" className={filter === k ? 'is-on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
+            ))}
+          </div>
+          <div className="tt-tutors">{shown.map((t) => <TutorCard key={t.id} t={t} onChoose={(tutor) => open('tim', { tutor })} />)}</div>
+          {!shown.length && <p className="tt-lead">Chưa có gia sư ở mục này. Bạn cứ gửi đăng ký, trung tâm sẽ tìm giúp.</p>}
+        </section>
+      )}
+
       {roadmap.steps.length > 0 && (
         <section className="tt-band">
           <div className="site-wrap tt-sec">
@@ -295,19 +318,6 @@ export default function Tutoring() {
               ))}
             </ol>
           </div>
-        </section>
-      )}
-
-      {tutors.length > 0 && (
-        <section className="site-wrap tt-sec" id="gia-su">
-          <h2 className="hs-title">Gia sư đang nhận lớp</h2>
-          <div className="hs-pills tt-pills">
-            {[['all', 'Tất cả'], ['student', 'Sinh viên'], ['teacher', 'Giáo viên'], ['hanoi', 'Dạy tại Hà Nội'], ['online', 'Dạy online']].map(([k, l]) => (
-              <button key={k} type="button" className={filter === k ? 'is-on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
-            ))}
-          </div>
-          <div className="tt-tutors">{shown.map((t) => <TutorCard key={t.id} t={t} onChoose={(tutor) => open('tim', { tutor })} />)}</div>
-          {!shown.length && <p className="tt-lead">Chưa có gia sư ở mục này. Bạn cứ gửi đăng ký, trung tâm sẽ tìm giúp.</p>}
         </section>
       )}
 
@@ -329,14 +339,6 @@ export default function Tutoring() {
         </div>
       </section>
 
-      <section className="site-wrap tt-sec">
-        <h2 className="hs-title">{steps.title}</h2>
-        <ol className="tt-steps">
-          {steps.items.map((x, i) => <li key={i}><b>{i + 1}</b><h3>{x.title}</h3><p>{x.desc}</p></li>)}
-        </ol>
-        <div className="hs-center"><button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim')}>Đăng ký tìm gia sư</button></div>
-      </section>
-
       {faq.length > 0 && (
         <section className="site-wrap tt-sec tt-faq">
           <h2 className="hs-title">Câu hỏi thường gặp</h2>
@@ -351,6 +353,9 @@ export default function Tutoring() {
           <p className="tt-after">Đọc thêm: <Link to="/bai-viet/gia-su-tieng-trung-tai-ha-noi">Gia sư tiếng Trung tại Hà Nội</Link> và <Link to="/bai-viet/gia-su-tieng-trung-online">Gia sư tiếng Trung online</Link></p>
         </section>
       )}
+
+      {/* Điện thoại: nút đăng ký luôn nằm cuối màn hình */}
+      <div className="tt-bar"><button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim')}>Đăng ký tìm gia sư</button></div>
 
       {form === 'tim' && <FindForm subjects={subjects} initial={picked} onClose={close} />}
       {form === 'lam' && <ApplyForm onClose={close} />}
