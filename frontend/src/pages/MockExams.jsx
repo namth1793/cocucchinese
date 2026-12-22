@@ -322,6 +322,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                   question={f.q}
                   section={f.section}
                   review={res(f)}
+                  showClip
                   gradeSlot={staff && needsGrade(f.q) && marks[f.q.id] ? (
                     <GradeBox q={f.q} r={res(f)} value={marks[f.q.id]} onChange={(v) => setMarks((m) => ({ ...m, [f.q.id]: v }))} />
                   ) : null}

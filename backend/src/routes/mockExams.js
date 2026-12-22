@@ -14,6 +14,7 @@ const storage = require('../storage');
 const { streamHtml } = require('../utils/resultCapture');
 const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
+const { alignListening } = require('../services/listeningAligner');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -74,6 +75,10 @@ function cleanQuestion(q) {
     answer: str(q && q.answer, 500),
     explanation: str(q && q.explanation, 4000),
     points: Number.isFinite(points) && points > 0 ? Math.min(points, 100) : 1,
+    // Nghe từng câu: đoạn [audioStart, audioEnd] (giây) trong file nghe của phần + lời nghe riêng của câu.
+    ...(Number.isFinite(Number(q && q.audioStart)) && Number(q && q.audioEnd) > Number(q && q.audioStart) && q.audioStart !== '' && q.audioStart !== null
+      ? { audioStart: Math.max(0, Number(q.audioStart)), audioEnd: Number(q.audioEnd) } : {}),
+    transcript: str(q && q.transcript, 6000),
     ...(type === 'speak' ? { speakSeconds: clampInt(q && q.speakSeconds, 5, 300, 30), prepSeconds: clampInt(q && q.prepSeconds, 0, 600, 0) } : {}),
     // Bài viết / bài nói: số chữ tối thiểu, bài mẫu, gợi ý làm bài, tiêu chí chấm (hiện khi chữa bài).
     ...(type === 'text' || type === 'speak' ? {
@@ -164,7 +169,7 @@ function forStudent(exam) {
       passage: s.passage || '', passageImageUrl: s.passageImageUrl || '',
       sharedOptions: s.sharedOptions || [],
       // Lúc thi: bỏ đáp án, lời giải, bài mẫu, gợi ý, tiêu chí chấm (chỉ hiện khi chữa bài / sau khi nộp).
-      questions: (s.questions || []).map(({ answer, explanation, sampleAnswer, hints, criteria, ...q }) => q)
+      questions: (s.questions || []).map(({ answer, explanation, sampleAnswer, hints, criteria, transcript, ...q }) => q)
     }))
   };
 }
@@ -441,19 +446,33 @@ router.post('/import', requireAuth, staffOnly, sourceFileUpload.array('files', 2
     (Array.isArray(out.sections) ? out.sections : []).forEach((s, si) => (s.questions || []).forEach((q, qi) => {
       if (q && q.needsImage && sections[si] && sections[si].questions[qi]) needImage.push(sections[si].questions[qi].id);
     }));
+    // Có file nghe: AI tự tách lời nghe + mốc từng câu + phân tích đáp án. Lỗi thì vẫn gắn file nghe cả bài.
+    const audioUrl = url(req.body.audioUrl);
+    let audioNote = '';
+    let finalSections = sections;
+    if (audioUrl) {
+      try {
+        const r = await alignListening({ sections, audioUrl });
+        finalSections = r.sections;
+        audioNote = `Đã tách file nghe: ${r.aligned} câu có đoạn nghe riêng.`;
+      } catch (e) {
+        audioNote = e.message;
+        finalSections = sections.map((sec) => (sec.skill === 'nghe' && !sec.audioUrl ? { ...sec, audioUrl } : sec));
+      }
+    }
     const room = ROOMS.includes(req.body.room) ? req.body.room : (sections.every((s) => s.skill === 'noi') ? 'hskk' : 'hsk');
     const exam = await db.insert('mockExams', {
       ...cleanExam({
         title: str(req.body.title, 200) || str(out.title, 200) || 'Đề nhập từ file',
         hskLabel: str(req.body.hskLabel, 60), room, kind: 'questions', free: true, published: false,
         ...(levelById(req.body.examLevel) ? { examLevel: req.body.examLevel, room: levelById(req.body.examLevel).room, hskLabel: levelById(req.body.examLevel).label } : {}),
-        durationMinutes: out.durationMinutes || (room === 'hskk' ? 20 : 60), passPercent: 60, sections
+        durationMinutes: out.durationMinutes || (room === 'hskk' ? 20 : 60), passPercent: 60, sections: finalSections
       }),
       order: (await db.all('mockExams')).length + 1,
-      importInfo: { files: parts.map((p) => p.name), needImage, at: new Date().toISOString() }
+      importInfo: { files: parts.map((p) => p.name), needImage, audioNote, at: new Date().toISOString() }
     });
     await db.logActivity(req.user.id, 'import_mock_exam', { examId: exam.id, files: parts.length });
-    res.status(201).json({ id: exam.id, questionCount: questionCount(exam), needImage: needImage.length, missingAnswer: sections.reduce((n, s) => n + s.questions.filter((q) => q.type !== 'speak' && !(q.type === 'text' && !q.answer) && !q.answer).length, 0) });
+    res.status(201).json({ id: exam.id, questionCount: questionCount(exam), needImage: needImage.length, audioNote, missingAnswer: sections.reduce((n, s) => n + s.questions.filter((q) => q.type !== 'speak' && !(q.type === 'text' && !q.answer) && !q.answer).length, 0) });
   } catch (e) {
     console.error('[import]', e.message);
     res.status(502).json({ error: `AI đọc đề chưa được: ${e.message}` });
@@ -553,6 +572,25 @@ router.delete('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   for (const a of doing) await db.remove('mockExamAttempts', a.id);
   await db.logActivity(req.user.id, 'delete_mock_exam', { examId: exam.id, title: exam.title });
   res.json({ success: true });
+}));
+
+// Tự tách file nghe cho đề đã có: lời nghe từng câu, mốc nghe từng câu, đáp án + phân tích (AI).
+// audioUrl: file nghe cả bài (bỏ trống = dùng file nghe đang gắn ở phần Nghe đầu tiên).
+router.post('/:id/align-audio', requireAuth, staffOnly, asyncHandler(async (req, res) => {
+  const exam = await db.find('mockExams', req.params.id);
+  if (!exam) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
+  const sections = exam.sections || [];
+  const audioUrl = url(req.body && req.body.audioUrl) || (sections.find((x) => x.skill === 'nghe' && x.audioUrl) || {}).audioUrl;
+  if (!audioUrl) return res.status(400).json({ error: 'Chưa có file nghe. Tải file nghe cả bài lên trước.' });
+  try {
+    const r = await alignListening({ sections, audioUrl });
+    const updated = await db.update('mockExams', exam.id, { sections: cleanSections(r.sections) });
+    await db.logActivity(req.user.id, 'mock_exam_align_audio', { examId: exam.id, aligned: r.aligned });
+    res.json({ aligned: r.aligned, exam: { ...summary(updated), sections: updated.sections || [], importInfo: updated.importInfo || null } });
+  } catch (e) {
+    console.error('[align-audio]', e.message);
+    res.status(502).json({ error: e.message });
+  }
 }));
 
 // ---------- Bài viết SEO cho đề (giống bài giới thiệu sách) ----------

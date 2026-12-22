@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, RotateCcw, Square, Star } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
-import { WritingBox, countHan } from './MockTools';
+import { ClipButton, QuestionTranscript, WritingBox, countHan } from './MockTools';
 
 /** Ảnh / audio của đề: file trên máy chủ cần đăng nhập nên tải qua useAuthMedia. */
 export function MxImage({ src, className, alt = '' }) {
@@ -118,7 +118,7 @@ const JUDGE = [{ key: 'true', text: '✓ Đúng' }, { key: 'false', text: '✗ S
  * 1 câu hỏi trong phòng thi. Khi review (sau khi nộp) truyền result = { given, correct } và
  * question có answer/explanation: tô xanh đáp án đúng, tô cam lựa chọn sai.
  */
-export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review, onRecorded, gradeSlot }) {
+export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review, onRecorded, gradeSlot, showClip }) {
   const q = question;
   const options = q.type === 'judge' ? JUDGE
     : (q.options && q.options.length ? q.options : (section?.sharedOptions || []));
@@ -144,6 +144,7 @@ export default function MockQuestion({ number, question, section, value, onChang
         </button>
       )}
       <MxAudio src={q.audioUrl} />
+      {showClip && !q.audioUrl && q.audioStart !== undefined && <ClipButton src={section?.audioUrl} start={q.audioStart} end={q.audioEnd} />}
       <MxImage src={q.imageUrl} className="mx-q-img" />
       {q.prompt && <p className="mx-q-prompt">{q.prompt}</p>}
 
@@ -217,7 +218,8 @@ export default function MockQuestion({ number, question, section, value, onChang
           {review.correct === false && q.answer && typeof review.points !== 'number' && (
             <> · Đáp án đúng: <b>{q.type === 'judge' ? (q.answer === 'true' ? '✓ Đúng' : '✗ Sai') : q.answer.split('|')[0]}</b></>
           )}
-          {q.explanation && <div style={{ marginTop: 6, whiteSpace: 'pre-wrap' }}>{q.explanation}</div>}
+          {q.transcript && <QuestionTranscript text={q.transcript} />}
+          {q.explanation && <div className="mx-analysis"><div className="mx-note-title">🔎 Phân tích đáp án</div>{q.explanation}</div>}
           {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div>{q.hints}</div>}
           {q.criteria && <div className="mx-note-block"><div className="mx-note-title">📋 Tiêu chí chấm điểm</div>{q.criteria}</div>}
           {q.sampleAnswer && <div className="mx-note-block sample"><div className="mx-note-title">📝 Bài mẫu tham khảo ({countHan(q.sampleAnswer)} chữ Hán)</div>{q.sampleAnswer}</div>}

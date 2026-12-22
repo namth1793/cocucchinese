@@ -149,7 +149,7 @@ Mỗi section (một phần thi; với phần Đọc có bài đọc dài dùng 
    "prompt": "nội dung câu hỏi nguyên văn (để trống nếu câu chỉ có tranh / chỉ nghe)",
    "options": [{"key": "A", "text": "..."}],   // chỉ với choice; đáp án là tranh thì để text rỗng
    "answer": "A" | "true" | "false" | "đáp án điền",   // để rỗng nếu không biết
-   "explanation": "giải thích ngắn bằng tiếng Việt vì sao đáp án đúng (nếu biết đáp án)",
+   "explanation": "phân tích bằng tiếng Việt (nếu biết đáp án): trích câu then chốt (chữ Hán + nghĩa), vì sao đáp án đúng, vì sao từng đáp án còn lại sai - mỗi ý 1 dòng",
    "needsImage": true nếu câu / đáp án là tranh (admin sẽ tự gắn ảnh),
    "minChars": số chữ tối thiểu (bài viết), "sampleAnswer": "bài mẫu (nếu có)", "hints": "gợi ý làm bài (tiếng Việt)", "criteria": "tiêu chí chấm (tiếng Việt)",
    "points": 1
@@ -169,4 +169,4 @@ async function extractExam({ files, note }) {
   return chatJson({ model: process.env.OPENAI_IMPORT_MODEL || 'gpt-4o', system: IMPORT_SYSTEM, content, maxTokens: 16000 });
 }
 
-module.exports = { isConfigured, gradeSpeak, gradeWriting, extractExam };
+module.exports = { isConfigured, gradeSpeak, gradeWriting, extractExam, readStored, chatJson };

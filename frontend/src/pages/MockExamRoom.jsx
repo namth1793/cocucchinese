@@ -11,6 +11,7 @@ import { ResultView } from './MockExams';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { API_BASE, sandboxFor } from './HtmlLesson';
 import MockPractice from './MockPractice';
+import MockPresent from './MockPresent';
 import { AudioBar, FontButtons, PassageCard, useFontScale } from '../components/MockTools';
 import '../styles/mockExam.css';
 
@@ -68,7 +69,7 @@ export const flatten = (sections) => {
 };
 
 /** Màn hình trước khi bắt đầu: thông tin đề, luật thi, nút Bắt đầu / Làm tiếp. */
-function Intro({ info, onStart, onPractice, busy, error, guest }) {
+function Intro({ info, onStart, onPractice, onPresent, busy, error, guest }) {
   const navigate = useNavigate();
   const level = levelById(info.examLevel);
   // Như phòng thi thật: thử tai nghe (đề có nghe / nói), thử micro (đề có phần nói) rồi mới cho vào thi.
@@ -136,6 +137,9 @@ function Intro({ info, onStart, onPractice, busy, error, guest }) {
             {info.kind !== 'html' && info.allowPractice && (
               <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
+            {info.kind !== 'html' && info.allowPractice && (
+              <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>Trình chiếu (dạy trên lớp)</button>
+            )}
           </div>
         )}
         {!info.locked && !devReady && <p style={{ fontSize: 13, color: 'var(--gold)', margin: '10px 0 0', fontWeight: 600 }}>Kiểm tra thiết bị xong thì nút vào thi sẽ sáng.</p>}
@@ -194,6 +198,7 @@ export default function MockExamRoom() {
   const [guestResult, setGuestResult] = useState(null);
   const [htmlOpen, setHtmlOpen] = useState(false);
   const [practice, setPractice] = useState(null);
+  const [present, setPresent] = useState(false);
   const [pinAudio, setPinAudio] = useState(true);
   const [pinPassage, setPinPassage] = useState(true);
   const [scale, changeScale] = useFontScale();
@@ -237,10 +242,11 @@ export default function MockExamRoom() {
     }
   };
 
-  const openPractice = async () => {
+  const openPractice = async (asPresent = false) => {
     setBusy(true); setStartError('');
     try {
       const { data } = await api.get(`/mock-exams/${examId}/practice`);
+      setPresent(asPresent === true);
       setPractice(data.exam);
     } catch (e) {
       setStartError(e?.response?.data?.error || 'Không mở được chế độ chữa bài.');
@@ -328,9 +334,10 @@ export default function MockExamRoom() {
       </div>
     );
   }
-  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} />;
+  if (practice && present) return <MockPresent exam={practice} onExit={() => { setPresent(false); setPractice(null); }} />;
+  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} />;
   if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
-  if (!session) return <Intro info={info} onStart={start} onPractice={openPractice} busy={busy} error={startError} guest={guest} />;
+  if (!session) return <Intro info={info} onStart={start} onPractice={() => openPractice(false)} onPresent={() => openPractice(true)} busy={busy} error={startError} guest={guest} />;
 
   const item = flat[current];
   const answeredCount = flat.filter((f) => answers[f.q.id]).length;
