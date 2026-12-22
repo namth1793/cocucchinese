@@ -18,13 +18,22 @@ const ADMIN_PASSWORDLESS = process.env.ADMIN_PASSWORDLESS === '1';
 // Học viên tự đăng ký (POST /register) là vào học được ngay các khoá đang mở; khoá admin đã khoá chỉ mở
 // khi xác nhận thanh toán (routes/orders.js) hoặc cấp quyền thủ công (routes/enrollments.js, users.js).
 
+// Học viên đăng nhập 1 lần là thiết bị đó được nhớ 60 ngày, mỗi lần vào web lại tính lại từ đầu (POST /refresh).
+// Quản trị / giáo viên sửa được dữ liệu nên vẫn hết hạn sau 12 giờ.
+const STUDENT_SESSION_TTL = '60d';
+const STAFF_SESSION_TTL = '12h';
+function signSession(user, jti) {
+  const role = access.effectiveRole(user);
+  return jwt.sign({ sub: user.id, jti, role }, JWT_SECRET, { expiresIn: role === 'student' ? STUDENT_SESSION_TTL : STAFF_SESSION_TTL });
+}
+
 async function issueSession(user, req) {
   const jti = crypto.randomUUID();
   const sessions = [...(user.activeSessions || [])];
   sessions.push({ jti, device: (req.headers['user-agent'] || 'unknown').slice(0, 120), ip: req.ip, createdAt: new Date().toISOString() });
   while (sessions.length > MAX_DEVICES) sessions.shift();
   await db.update('users', user.id, { activeSessions: sessions });
-  return jwt.sign({ sub: user.id, jti, role: access.effectiveRole(user) }, JWT_SECRET, { expiresIn: '12h' });
+  return signSession(user, jti);
 }
 
 router.post('/login', asyncHandler(async (req, res) => {
@@ -167,6 +176,12 @@ router.post('/logout', requireAuth, asyncHandler(async (req, res) => {
   await db.update('users', user.id, { activeSessions: sessions });
   res.json({ success: true });
 }));
+
+// Gia hạn phiên của học viên đang dùng web (giữ nguyên phiên / thiết bị). Quản trị, giáo viên: không gia hạn.
+router.post('/refresh', requireAuth, (req, res) => {
+  if (req.user.role !== 'student') return res.json({ token: null });
+  res.json({ token: signSession(req.user, req.jti) });
+});
 
 router.get('/me', requireAuth, (req, res) => res.json(req.user));
 
