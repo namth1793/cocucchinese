@@ -21,7 +21,7 @@ const privacy = `
 <ul>
 <li>Tạo và quản lý tài khoản, mở khoá học bạn đã đăng ký, cho phép giáo viên duyệt tài khoản.</li>
 <li>Lưu tiến độ và kết quả để bạn và giáo viên xem lại.</li>
-<li>Gửi email cần thiết: mã đặt lại mật khẩu, thông báo kết quả bài làm, nhắc lịch ôn tập hằng tuần. Bạn có thể tắt email báo điểm và email nhắc học bất cứ lúc nào bằng đường link ở cuối mỗi email.</li>
+<li>Gửi email cần thiết: mã đặt lại mật khẩu, thông báo kết quả bài làm, nhắc học khi bạn vắng vài ngày. Bạn có thể tắt email báo điểm và email nhắc học bất cứ lúc nào bằng đường link ở cuối mỗi email.</li>
 <li>Liên hệ tư vấn khi bạn để lại thông tin.</li>
 <li>Bảo vệ website: phát hiện đăng nhập bất thường, chặn truy cập trái phép.</li>
 </ul>
