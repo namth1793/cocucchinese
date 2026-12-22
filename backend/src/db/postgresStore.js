@@ -35,7 +35,9 @@ const COLLECTIONS = [
   // Thời gian học thật: mỗi học viên x mỗi ngày 1 bản ghi (hồ sơ học tập).
   'studyTime',
   // Phòng thi ảo: đề thi dạng câu hỏi (mockExams) và lượt thi của học viên (mockExamAttempts).
-  'mockExams', 'mockExamAttempts'
+  'mockExams', 'mockExamAttempts',
+  // Gia sư tiếng Trung: đơn tìm gia sư (tutorRequests) và hồ sơ gia sư (tutors).
+  'tutorRequests', 'tutors'
 ];
 const COLLECTION_SET = new Set(COLLECTIONS);
 

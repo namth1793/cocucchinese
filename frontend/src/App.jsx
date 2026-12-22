@@ -18,6 +18,7 @@ import PublicLayout from './components/PublicLayout';
 import { LessonGate, LevelGate } from './components/CourseGate';
 
 // Trang học / quản trị chỉ tải khi mở tới -> trang công khai (khách từ Google, quảng cáo) nhẹ và nhanh hơn.
+const Tutoring = lazy(() => import('./pages/Tutoring'));
 const EmailPrefs = lazy(() => import('./pages/EmailPrefs'));
 const OnlineRoomPage = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomPage })));
 const OnlineRoomsList = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomsList })));
@@ -70,6 +71,7 @@ const AdminGuide = lazy(() => import('./pages/admin/AdminGuide'));
 const AdminTypography = lazy(() => import('./pages/admin/AdminTypography'));
 const AdminHomepage = lazy(() => import('./pages/admin/AdminHomepage'));
 const AdminConsultations = lazy(() => import('./pages/admin/AdminConsultations'));
+const AdminTutoring = lazy(() => import('./pages/admin/AdminTutoring'));
 const AdminLibrary = lazy(() => import('./pages/admin/AdminLibrary'));
 const AdminTests = lazy(() => import('./pages/admin/AdminTests'));
 const AdminClassroom = lazy(() => import('./pages/admin/AdminClassroom'));
@@ -123,6 +125,7 @@ export default function App() {
         <Route path="/courses" element={<Courses />} />
         <Route path="/tai-lieu" element={<FreeDocuments />} />
         <Route path="/lich-khai-giang" element={<OpeningSchedule />} />
+        <Route path="/gia-su-tieng-trung" element={<Tutoring />} />
         <Route path="/bai-viet" element={<PostsList />} />
         <Route path="/bai-viet/chuyen-muc/:slug" element={<CategoryPage />} />
         <Route path="/lop-hoc-online" element={<OnlineRoomsList />} />
@@ -221,6 +224,7 @@ export default function App() {
             <Route path="homepage" element={<AdminHomepage />} />
             <Route path="schedule" element={<AdminHomepage scheduleOnly />} />
             <Route path="consultations" element={<AdminConsultations />} />
+            <Route path="tutoring" element={<AdminTutoring />} />
             <Route path="library" element={<AdminLibrary />} />
             <Route path="posts" element={<AdminPosts />} />
             <Route path="online-rooms" element={<AdminOnlineRooms />} />

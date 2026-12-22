@@ -12,7 +12,7 @@ import HOME_DEFAULTS from '../../constants/homeDefaults.json';
 const HOME_DEFAULTS_PROMO = HOME_DEFAULTS.promo;
 import { CLASS_GROUPS, DAY_OPTIONS, buildClasses, fmtDate, weekdayOf } from '../../constants/classSchedule';
 
-function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
+export function Field({ label, hint, value, onChange, textarea = false, placeholder, type, options }) {
   let input;
   if (options) {
     input = (
@@ -73,7 +73,7 @@ function ImageField({ label, value, onChange }) {
 }
 
 /** Danh sách mục (tin tức, video...) - thêm, xoá, đổi thứ tự. `fields` mô tả các ô của 1 mục. */
-function ListEditor({ items, onChange, fields, blank, itemTitle, addLabel, max }) {
+export function ListEditor({ items, onChange, fields, blank, itemTitle, addLabel, max }) {
   // f.fill(v): ô chọn kéo theo các ô khác (VD chọn khoá học -> tự điền tên khoá).
   const update = (i, key, v, fill) => onChange(items.map((it, j) => (j === i ? { ...it, [key]: v, ...(fill ? fill(v, it) : {}) } : it)));
   const move = (i, d) => {
@@ -195,7 +195,7 @@ function ClassRunsEditor({ data, setList }) {
 const ScheduleOnly = createContext(false);
 const isScheduleSection = (title) => /khai giảng/i.test(String(title || ''));
 
-function Section({ title, desc, children, open = false }) {
+export function Section({ title, desc, children, open = false }) {
   const scheduleOnly = useContext(ScheduleOnly);
   // Chỉ quyết định mở sẵn lúc vào trang; sau đó người dùng tự đóng/mở (không tự đóng khi thêm mục).
   const [initiallyOpen] = useState(open || scheduleOnly);

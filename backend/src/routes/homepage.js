@@ -281,3 +281,5 @@ router.post('/image', requireAuth, requireRole('admin'), mediaUpload.single('fil
 
 module.exports = router;
 module.exports.DEFAULTS = DEFAULTS;
+// Bộ làm sạch nội dung admin nhập, dùng chung với routes/tutoring.js.
+module.exports.content = { clean, T, obj, list };
