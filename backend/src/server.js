@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { runMigrations, applyDefaultCovers, seedStarterPosts } = require('./migrate');
+const { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -95,6 +95,7 @@ app.use('/api/posts', require('./routes/posts'));
 app.use('/api/rooms', require('./routes/onlineRooms'));
 app.use('/api/site-pages', require('./routes/sitePages'));
 app.use('/api/consultations', require('./routes/consultations'));
+app.use('/api/tutoring', require('./routes/tutoring'));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, db: db.mode, storage: storage.mode }));
 
@@ -124,6 +125,7 @@ async function start() {
     await runMigrations();
     await applyDefaultCovers();
     await seedStarterPosts().catch((e) => console.error('[migrate] nạp bài viết mở đầu lỗi:', e.message));
+    await seedTutoringPosts().catch((e) => console.error('[migrate] nạp bài viết gia sư lỗi:', e.message));
   } catch (e) {
     console.error('Khởi động thất bại (không thể chuẩn bị dữ liệu):', e);
     process.exit(1);

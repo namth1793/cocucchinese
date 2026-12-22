@@ -51,6 +51,7 @@ function buildNav(content, courses, library, posts, rooms) {
     { label: 'Trang chủ', to: '/' },
     { label: 'Giới thiệu', to: '#gioi-thieu' },
     { label: 'Khoá học', to: '/courses', groups: courseGroups(courses) },
+    { label: 'Gia sư', to: '/gia-su-tieng-trung' },
     content?.teachers?.length ? { label: 'Giảng viên', to: '#giang-vien' } : null,
     content?.testimonials?.length ? { label: 'Cảm nhận học viên', to: '#cam-nhan' } : null,
     content?.videos?.length ? { label: 'Video', to: '#video' } : null,
@@ -139,6 +140,8 @@ export default function PublicLayout() {
   const [q, setQ] = useState('');
   const [drawer, setDrawer] = useState(false);
   const isHome = location.pathname === '/';
+  // Trang có dải màu kéo hết chiều ngang (không bó trong khung .pub-main).
+  const isWide = isHome || /^\/gia-su-tieng-trung\/?$/.test(location.pathname);
   const isStaff = user && (user.role === 'admin' || user.role === 'teacher');
   const contact = content?.contact || {};
   const brand = content?.why?.brandName || 'HSK 360';
@@ -270,7 +273,7 @@ export default function PublicLayout() {
         </div>
       </div>
 
-      <main className={isHome ? 'pub-main-home' : `pub-main${/^\/(bai-viet|lop-hoc-online)/.test(location.pathname) ? ' kb-bg' : ''}`}>
+      <main className={isWide ? 'pub-main-home' : `pub-main${/^\/(bai-viet|lop-hoc-online)/.test(location.pathname) ? ' kb-bg' : ''}`}>
         <Outlet />
       </main>
 
@@ -298,6 +301,7 @@ export default function PublicLayout() {
               <li><Link to="/"><ChevronRight size={13} />Trang chủ</Link></li>
               <li><SmartLink to="#gioi-thieu"><ChevronRight size={13} />Giới thiệu</SmartLink></li>
               <li><Link to="/courses"><ChevronRight size={13} />Khoá học</Link></li>
+              <li><Link to="/gia-su-tieng-trung"><ChevronRight size={13} />Gia sư tiếng Trung</Link></li>
               {content?.teachers?.length > 0 && <li><SmartLink to="#giang-vien"><ChevronRight size={13} />Đội ngũ giảng viên</SmartLink></li>}
               {content?.news?.length > 0 && <li><SmartLink to="#tin-tuc"><ChevronRight size={13} />Tin tức</SmartLink></li>}
               <li><SmartLink to="#dang-ky"><ChevronRight size={13} />Đăng ký tư vấn</SmartLink></li>

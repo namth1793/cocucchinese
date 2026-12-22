@@ -5,7 +5,7 @@
  * Vì sao cần: trang là React SPA, index.html chỉ có 1 tiêu đề chung. Bot xem trước link (Zalo, Facebook...)
  * không chạy JavaScript; Google có chạy nhưng chậm và không chắc - thẻ nằm sẵn trong HTML là chắc nhất.
  *
- * Trang được xử lý: / · /courses · /courses/:id · /lessons/:id... · /tai-lieu · /bai-viet · /bai-viet/:slug · /bai-viet/chuyen-muc/:slug
+ * Trang được xử lý: / · /gia-su-tieng-trung · /courses · /courses/:id · /lessons/:id... · /tai-lieu · /bai-viet · /bai-viet/:slug · /bai-viet/chuyen-muc/:slug
  * Cách làm: lấy index.html (context.next()), hỏi API backend, thay khối giữa <!--og:start--> và <!--og:end-->.
  * API lỗi / chậm quá 1,5 giây -> trả nguyên index.html, trang vẫn chạy bình thường.
  *
@@ -136,6 +136,42 @@ async function buildMeta(pathname, site, api) {
         : `Đề thi thử ${label} online như thi thật: có đồng hồ, chấm điểm từng kỹ năng nghe, đọc, viết và xem đáp án chi tiết. Miễn phí.`,
       image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
       jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], [`Phòng thi ${label}`, path]])]
+    };
+  }
+
+  // ---------- Gia sư tiếng Trung (bảng học phí + câu hỏi dựng sẵn cho Google) ----------
+  if (path === '/gia-su-tieng-trung') {
+    const data = await getJson(`${api}/api/tutoring`);
+    const c = (data && data.content) || {};
+    const rows = c.pricing?.rows || [];
+    const faq = c.faq || [];
+    const url = `${site}${path}`;
+    const e = escapeHtml;
+    const description = 'Tìm gia sư tiếng Trung 1 kèm 1 tại nhà ở Hà Nội hoặc online: luyện thi HSK, giao tiếp, trẻ em. Xem bảng học phí sinh viên, giáo viên và đăng ký miễn phí.';
+    const jsonld = [
+      {
+        '@context': 'https://schema.org', '@type': 'Service', name: 'Gia sư tiếng Trung', serviceType: 'Gia sư tiếng Trung 1 kèm 1', url, description,
+        provider: { '@type': 'EducationalOrganization', name: SITE_NAME, url: `${site}/` },
+        areaServed: [{ '@type': 'City', name: 'Hà Nội' }, { '@type': 'Country', name: 'Việt Nam' }]
+      },
+      crumbs(site, [['Trang chủ', '/'], ['Gia sư tiếng Trung', path]])
+    ];
+    if (faq.length) {
+      jsonld.push({
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))
+      });
+    }
+    return {
+      title: `Gia sư tiếng Trung tại Hà Nội và online 1 kèm 1 | ${SITE_NAME}`,
+      ogTitle: `Gia sư tiếng Trung tại Hà Nội và online - ${SITE_NAME}`,
+      description, image: `${site}/og-default.jpg`, url, type: 'website', jsonld,
+      body: c.hero ? [
+        `<main class="ssr-lesson"><h1>${e(c.hero.title)} ${e(c.hero.highlight)}</h1><p>${e(c.hero.desc)}</p>`,
+        rows.length ? `<h2>${e(c.pricing.title)}</h2><table><tr><th>Lớp học</th><th>Sinh viên</th><th>Giáo viên</th></tr>${rows.map((r) => `<tr><td>${e(r.label)}</td><td>${e(r.student || 'Liên hệ')}</td><td>${e(r.teacher || 'Liên hệ')}</td></tr>`).join('')}</table>` : '',
+        faq.map((x) => `<h3>${e(x.q)}</h3><p>${e(x.a)}</p>`).join(''),
+        '</main>'
+      ].join('') : ''
     };
   }
 
@@ -376,7 +412,7 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
+  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
   excludedPath: ['/lessons/*/html/*'],
   onError: 'bypass'
 };

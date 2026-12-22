@@ -334,6 +334,18 @@ export const ADMIN_GUIDES = {
     done: 'Không bỏ sót khách nào khi tab "Mới" về 0.'
   },
 
+  tutoring: {
+    title: 'Gia sư tiếng Trung',
+    intro: 'Xem đơn tìm gia sư, duyệt hồ sơ gia sư và sửa bảng học phí của trang Gia sư.',
+    steps: [
+      { target: '.hpa-preview-link + .admin-tabs .tab-btn::Đơn', title: 'Đơn tìm gia sư', body: 'Khách gửi đơn sẽ nằm ở đây. Bấm số điện thoại để gọi hoặc bấm **Zalo** để nhắn.' },
+      { target: '.att-card footer select', title: 'Ghép lớp', needs: 'Chỉ hiện khi có đơn ở tab đang chọn.', body: 'Chọn gia sư ở ô **Ghép với gia sư**, đơn tự chuyển sang **Đã ghép lớp**.' },
+      { target: '.hpa-preview-link + .admin-tabs .tab-btn::Gia sư', title: 'Duyệt gia sư', body: 'Hồ sơ mới ở mục **Chờ duyệt**. Bấm **Duyệt và hiện lên web** thì khách mới thấy. Số điện thoại gia sư không hiện công khai.' },
+      { target: '.hpa-preview-link + .admin-tabs .tab-btn::Học phí', title: 'Sửa giá', needs: 'Chỉ quản trị chính thấy tab này.', body: 'Mở **Học phí & nội dung**, sửa giá rồi bấm **Lưu thay đổi**. Khối ưu đãi và số buổi HSK cũng sửa ở đây.' }
+    ],
+    done: 'Không bỏ sót đơn nào khi mục "Mới" về 0.'
+  },
+
   homepage: {
     title: 'Nội dung trang chủ',
     intro: 'Sửa chữ, ảnh, liên hệ và các mục trên trang chủ công khai mà không cần sửa code.',

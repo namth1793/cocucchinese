@@ -160,10 +160,8 @@ async function applyDefaultCovers() {
  * Nạp 3 bài viết mở đầu cho Kho kiến thức (data/starterPosts.js) + ảnh đại diện + 2 chuyên mục.
  * Chạy 1 lần; bài đã có (trùng đường dẫn) thì bỏ qua; quản trị xoá bài sau đó thì không nạp lại.
  */
-async function seedStarterPosts() {
-  const key = 'starter-posts-v1';
+async function seedPosts(key, { posts, categories }, label) {
   if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
-  const { posts, categories } = require('./data/starterPosts');
   const postsRoute = require('./routes/posts');
   const dir = path.join(__dirname, '..', 'seed-assets', 'posts');
   const existing = await db.all('posts');
@@ -189,7 +187,10 @@ async function seedStarterPosts() {
   if (doc) await db.update('settings', 'postCategories', { value: merged });
   else await db.insert('settings', { id: 'postCategories', value: merged });
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
-  console.log(`[migrate] ${key}: thêm ${added} bài viết mở đầu`);
+  console.log(`[migrate] ${key}: thêm ${added} ${label}`);
 }
 
-module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts };
+const seedStarterPosts = () => seedPosts('starter-posts-v1', require('./data/starterPosts'), 'bài viết mở đầu');
+const seedTutoringPosts = () => seedPosts('tutoring-posts-v1', require('./data/tutoringPosts'), 'bài viết gia sư');
+
+module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts };

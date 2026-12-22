@@ -200,6 +200,11 @@ export default function AdminLayout() {
               Đăng ký tư vấn
             </NavLink>
           )}
+          {can('consultations') && (
+            <NavLink to="/admin/tutoring" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Gia sư tiếng Trung
+            </NavLink>
+          )}
           {user.role !== 'admin' && can('schedule') && (
             <NavLink to="/admin/schedule" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
               Lịch khai giảng
@@ -298,6 +303,11 @@ export default function AdminLayout() {
           {can('consultations') && (
             <NavLink to="/admin/consultations" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <Inbox size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Tư vấn
+            </NavLink>
+          )}
+          {can('consultations') && (
+            <NavLink to="/admin/tutoring" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+              <GraduationCap size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Gia sư
             </NavLink>
           )}
           {user.role !== 'admin' && can('schedule') && (

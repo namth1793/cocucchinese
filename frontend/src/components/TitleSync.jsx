@@ -13,6 +13,7 @@ const SELF_TITLED = [/^\/(chinh-sach-bao-mat|dieu-khoan-su-dung)$/, /^\/hoc-phi\
 const FIXED = {
   '/courses': 'Khoá học tiếng Trung HSK, YCT, giao tiếp online | HSK 360',
   '/tai-lieu': 'Tài liệu học tiếng Trung miễn phí: giáo trình, đề thi HSK | HSK 360',
+  '/gia-su-tieng-trung': 'Gia sư tiếng Trung tại Hà Nội và online 1 kèm 1 | HSK 360',
   '/bai-viet': 'Kiến thức học tiếng Trung, kinh nghiệm thi HSK | HSK 360',
   '/lop-hoc-online': 'Phòng học tiếng Trung online qua Google Meet | HSK 360'
 };
