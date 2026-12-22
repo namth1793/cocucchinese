@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LogOut, Pin, Repeat, Star, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LogOut, MonitorPlay, Pause, Pin, Play, Repeat, Star, Timer, Trash2 } from 'lucide-react';
 import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
-import { AudioBar, FontButtons, PassageCard, useFontScale } from '../components/MockTools';
+import { AudioBar, FontButtons, PassageCard, useFontScale, useStopwatch } from '../components/MockTools';
 import { flatten } from './MockExamRoom';
 
 const SKILL_CN = { nghe: '听力', doc: '阅读', viet: '书写', noi: '口语' };
 const norm = (s) => String(s || '').toLowerCase().replace(/[\s。，、,.!?！？;；:："'“”‘’()（）]/g, '');
 
 /** Kết quả 1 câu khi học viên bấm "Đáp án" (chấm ngay trên máy, không lưu). */
-function checkOne(q, given) {
+export function checkOne(q, given) {
   if (q.type === 'speak' || (q.type === 'text' && !q.answer)) return { given, correct: null, practice: true };
   const ok = q.type === 'text'
     ? !!given && q.answer.split('|').map(norm).filter(Boolean).includes(norm(given))
@@ -20,7 +20,7 @@ function checkOne(q, given) {
  * Chế độ chữa bài: không tính giờ, không lưu điểm. Học viên làm từng câu, bấm "Đáp án" để xem đáp án
  * và lời giải của câu đó, hoặc "Hiện tất cả đáp án". Lưới số câu bên phải: đã làm / chưa làm / đánh dấu.
  */
-export default function MockPractice({ exam, onExit, onSwitchMode }) {
+export default function MockPractice({ exam, onExit, onSwitchMode, onPresent }) {
   const flat = useMemo(() => flatten(exam.sections || []), [exam]);
   const storeKey = `mx_practice_${exam.id}`;
   const saved = useMemo(() => { try { return JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch { return {}; } }, [storeKey]);
@@ -33,6 +33,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode }) {
   const [pinPassage, setPinPassage] = useState(true);
   const [scale, changeScale] = useFontScale();
   const [help, setHelp] = useState(false);
+  const watch = useStopwatch(true);
 
   useEffect(() => { localStorage.setItem(storeKey, JSON.stringify({ answers, flags })); }, [answers, flags, storeKey]);
 
@@ -72,7 +73,10 @@ export default function MockPractice({ exam, onExit, onSwitchMode }) {
       <div className="mx-bar">
         <button type="button" className="mx-bar-exit" onClick={onExit}><LogOut size={15} /> <span>Thoát</span></button>
         <div className="mx-bar-title">{exam.title}</div>
-        <span className="mx-timer" style={{ background: '#DCFCE7', color: '#15803D' }}>Chữa bài · không tính giờ</span>
+        <button type="button" className="mx-timer" style={{ background: '#DCFCE7', color: '#15803D', border: 'none' }} onClick={watch.toggle} title={watch.running ? 'Dừng đồng hồ' : 'Chạy tiếp'}>
+          <Timer size={15} /> {watch.text} {watch.running ? <Pause size={13} /> : <Play size={13} />}
+        </button>
+        {onPresent && <button type="button" className="mx-bar-exit" onClick={onPresent}><MonitorPlay size={15} /> <span>Trình chiếu</span></button>}
       </div>
 
       <div className="mx-body mx-body-practice">
@@ -107,6 +111,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode }) {
                 onFlag={() => setFlags((f) => (f.includes(q.id) ? f.filter((x) => x !== q.id) : [...f, q.id]))}
                 review={isOpen ? checkOne(q, answers[q.id]) : null}
                 onRecorded={async (blob) => setAnswer(URL.createObjectURL(blob))}
+                showClip
               />
             </div>
             <div className="mx-footer">
@@ -118,7 +123,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode }) {
 
         <aside className="mx-panel mx-grid-panel">
           <div className="mx-grid-title">🧑‍🏫 Chữa bài</div>
-          <div className="mx-grid-sub">Đã chọn {done}/{flat.length} câu · không tính giờ</div>
+          <div className="mx-grid-sub">Đã chọn {done}/{flat.length} câu · đồng hồ {watch.text}</div>
           {objective > 0 && <div className="mx-grid-sub"><b style={{ color: '#15803D' }}>Đúng {right}/{objective}</b> câu đã xem đáp án</div>}
           <div className="mx-grid-scroll">
             {skills.map((g) => (

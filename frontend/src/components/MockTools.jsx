@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, Headphones, Pause, Pin, Play, RotateCcw, RotateCw, ScrollText } from 'lucide-react';
+import { BookOpen, Headphones, Pause, Pin, Play, RotateCcw, RotateCw, ScrollText, Square } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
 import { MxImage } from './MockQuestion';
 
@@ -122,4 +122,68 @@ export function WritingBox({ value, onChange, minChars, readOnly, sampleCount })
       />
     </div>
   );
+}
+
+/**
+ * Nút "Nghe câu này": phát đoạn [start, end] của file nghe cả phần (mốc do AI tách khi nhập đề).
+ */
+export function ClipButton({ src, start, end, label = 'Nghe câu này' }) {
+  const local = typeof src === 'string' && src.startsWith('blob:');
+  const fetched = useAuthMedia(src && !local ? src : null);
+  const url = local ? src : fetched;
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  const [left, setLeft] = useState(0);
+  useEffect(() => () => { if (ref.current) ref.current.pause(); }, []);
+  if (!src || !(end > start)) return null;
+  const toggle = () => {
+    const a = ref.current;
+    if (!a) return;
+    if (on) { a.pause(); setOn(false); return; }
+    a.currentTime = start;
+    a.play().then(() => setOn(true)).catch(() => {});
+  };
+  return (
+    <span className="mx-clip">
+      <button type="button" className={`mx-clip-btn ${on ? 'on' : ''}`} onClick={toggle} disabled={!url}>
+        {on ? <Square size={13} fill="currentColor" /> : <Headphones size={14} />}
+        {on ? `Dừng · ${Math.max(0, Math.ceil(left))}s` : `${label} (${fmt(start)}–${fmt(end)})`}
+      </button>
+      {url && (
+        <audio
+          ref={ref} src={url} preload="metadata"
+          onTimeUpdate={(e) => {
+            const t = e.currentTarget.currentTime;
+            setLeft(end - t);
+            if (t >= end) { e.currentTarget.pause(); setOn(false); }
+          }}
+          onPause={() => setOn(false)}
+        />
+      )}
+    </span>
+  );
+}
+
+/** Lời nghe riêng của 1 câu (bấm để mở). */
+export function QuestionTranscript({ text, open: startOpen = false }) {
+  const [open, setOpen] = useState(startOpen);
+  if (!text) return null;
+  return (
+    <div className="mx-qtext">
+      <button type="button" className={`mx-abar-pill ${open ? 'on' : ''}`} onClick={() => setOpen((v) => !v)}><ScrollText size={14} /> Lời nghe câu này</button>
+      {open && <div className="mx-qtext-body">{text}</div>}
+    </div>
+  );
+}
+
+/** Đồng hồ bấm giờ (đếm lên), có dừng / chạy tiếp / về 0. */
+export function useStopwatch(autoStart = true) {
+  const [sec, setSec] = useState(0);
+  const [running, setRunning] = useState(autoStart);
+  useEffect(() => {
+    if (!running) return undefined;
+    const t = setInterval(() => setSec((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+  return { sec, running, toggle: () => setRunning((r) => !r), reset: () => setSec(0), text: fmt(sec) };
 }

@@ -1,89 +1,139 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Clock, FileQuestion, Headphones, Lock, Mic, MonitorPlay, PenLine, RotateCcw } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, BookOpen, Clock, FileQuestion, Headphones, Lock, MonitorPlay, PenLine, RotateCcw } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
+import { EXAM_LEVELS, levelById } from '../constants/examLevels';
 import '../styles/mockExam.css';
 
-/** Danh sách đề trong phòng thi ảo, lọc theo cấp độ HSK. */
+/** Thẻ 1 đề trong danh sách. */
+function ExamCard({ e, user }) {
+  return (
+    <Link to={user || e.free ? `/phong-thi/${e.id}` : `/login?next=${encodeURIComponent(`/phong-thi/${e.id}`)}`} className="mx-card">
+      <div className="mx-card-top">
+        {e.hskLabel && <span className="mx-tag">{e.hskLabel}</span>}
+        {e.free ? <span className="mx-tag free">Miễn phí</span>
+          : e.locked ? <span className="mx-tag lock"><Lock size={11} /> {e.courseName || 'Học viên khoá học'}</span>
+            : e.courseName && <span className="mx-tag lock">{e.courseName}</span>}
+      </div>
+      <h3>{e.title}</h3>
+      <div className="mx-card-meta">
+        {e.kind === 'html' ? <span><FileQuestion size={14} /> Đề tương tác</span> : <span><FileQuestion size={14} /> {e.questionCount} câu</span>}
+        {e.kind !== 'html' && <span><Clock size={14} /> {e.durationMinutes} phút</span>}
+      </div>
+      <div className="mx-card-meta">{e.kind === 'html' ? (e.description || '').slice(0, 80) : e.sections.map((s) => SKILL_LABELS[s.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div>
+      <div className="mx-card-best">
+        {e.best ? (
+          <>
+            <span>{e.attempts} lần thi · cao nhất</span>
+            <b className={e.best.passed ? 'mx-pass' : 'mx-fail'}>{e.best.score}/{e.best.max}</b>
+          </>
+        ) : <span>{e.locked ? (user ? 'Cần mở khoá để làm' : 'Đăng nhập để làm') : (user ? 'Chưa thi lần nào' : 'Thi thử ngay, không cần tài khoản')}</span>}
+      </div>
+    </Link>
+  );
+}
+
+const ROOM_INFO = {
+  hsk: { title: 'Phòng thi HSK', sub: 'Nghe · Đọc · Viết' },
+  hskk: { title: 'Phòng thi HSKK', sub: 'Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi' }
+};
+
+/**
+ * Phòng thi ảo: /phong-thi = chọn phòng HSK 1–6 hoặc HSKK 1–6; /phong-thi/cap/:levelId = các đề của 1 phòng.
+ */
 export default function MockExams() {
   const { user } = useAuth();
+  const { levelId } = useParams();
+  const navigate = useNavigate();
+  const level = levelById(levelId);
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
-  const [filter, setFilter] = useState('');
   const [skill, setSkill] = useState('');
-  const [room, setRoom] = useState(() => new URLSearchParams(window.location.search).get('phong') === 'hskk' ? 'hskk' : 'hsk');
+  const [room, setRoom] = useState(() => (level ? level.room : new URLSearchParams(window.location.search).get('phong') === 'hskk' ? 'hskk' : 'hsk'));
 
   useEffect(() => {
     api.get('/mock-exams').then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề, vui lòng thử lại.'));
   }, []);
+  useEffect(() => { if (level) setRoom(level.room); setSkill(''); }, [levelId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    document.title = level ? `Phòng thi ảo ${level.label} – Đề thi thử ${level.label} online | HSK360` : 'Phòng thi ảo HSK, HSKK – Thi thử online như thi thật | HSK360';
+  }, [level]);
 
-  const inRoom = (items || []).filter((e) => e.room === room);
-  const labels = useMemo(() => [...new Set(inRoom.map((e) => e.hskLabel).filter(Boolean))], [items, room]); // eslint-disable-line react-hooks/exhaustive-deps
-  const shown = inRoom.filter((e) => (!filter || e.hskLabel === filter) && (!skill || e.sections.some((s) => s.skill === skill)));
+  const all = items || [];
+  const levelsInRoom = EXAM_LEVELS.filter((l) => l.room === room);
+  const others = all.filter((e) => e.room === room && !levelById(e.examLevel));
+  const inLevel = level ? all.filter((e) => e.examLevel === level.id) : [];
+  const shown = inLevel.filter((e) => !skill || e.sections.some((s) => s.skill === skill));
+  const pickRoom = (r) => { setRoom(r); if (level) navigate(`/phong-thi?phong=${r}`); };
 
   return (
     <div className="container mx-scope" style={{ paddingBottom: 40 }}>
       <div className="mx-hero">
-        <h1><MonitorPlay size={24} style={{ verticalAlign: -4, marginRight: 8 }} />Phòng thi ảo HSK · HSKK</h1>
-        <p>Thi thử trên máy như thi thật: có đồng hồ, chấm điểm ngay, lưu kết quả từng lần thi.</p>
+        <h1><MonitorPlay size={24} style={{ verticalAlign: -4, marginRight: 8 }} />{level ? `Phòng thi ${level.label}` : 'Phòng thi ảo HSK · HSKK'}</h1>
+        <p>{level ? `Đề thi thử ${level.label} online: có đồng hồ, kiểm tra ${level.room === 'hskk' ? 'tai nghe và micro' : 'tai nghe'} trước khi thi, chấm điểm ngay.` : 'Thi thử trên máy như thi thật: kiểm tra tai nghe và micro, có đồng hồ, chấm điểm ngay, lưu kết quả từng lần thi.'}</p>
         <ul><li>✓ Đủ phần Nghe, Nói, Đọc, Viết</li><li>✓ Ghi âm và nghe lại giọng mình</li><li>✓ Xem lại đáp án và lời giải</li><li>✓ Theo dõi điểm qua các lần thi</li></ul>
       </div>
-      <div className="mx-room-tabs">
-        <button type="button" className={room === 'hsk' ? 'active' : ''} onClick={() => { setRoom('hsk'); setFilter(''); setSkill(''); }}>
-          <b>Phòng thi HSK</b><span>Nghe · Đọc · Viết</span>
-        </button>
-        <button type="button" className={room === 'hskk' ? 'active' : ''} onClick={() => { setRoom('hskk'); setFilter(''); setSkill(''); }}>
-          <b>Phòng thi HSKK</b><span>Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi</span>
-        </button>
-      </div>
-      {room === 'hsk' && <div className="mx-skill-tabs">
-        <button type="button" className={!skill ? 'active' : ''} onClick={() => setSkill('')}>Tất cả kỹ năng</button>
-        <button type="button" className={skill === 'nghe' ? 'active' : ''} onClick={() => setSkill('nghe')}><Headphones size={15} /> Nghe</button>
-        <button type="button" className={skill === 'noi' ? 'active' : ''} onClick={() => setSkill('noi')}><Mic size={15} /> Nói</button>
-        <button type="button" className={skill === 'doc' ? 'active' : ''} onClick={() => setSkill('doc')}><BookOpen size={15} /> Đọc</button>
-        <button type="button" className={skill === 'viet' ? 'active' : ''} onClick={() => setSkill('viet')}><PenLine size={15} /> Viết</button>
-      </div>}
-      {labels.length > 1 && (
-        <div className="mx-filter">
-          <button type="button" className={`tab-btn ${!filter ? 'active' : ''}`} onClick={() => setFilter('')}>Tất cả</button>
-          {labels.map((l) => (
-            <button key={l} type="button" className={`tab-btn ${filter === l ? 'active' : ''}`} onClick={() => setFilter(l)}>{l}</button>
+      {level && <Link to={`/phong-thi?phong=${level.room}`} className="top-back-link" style={{ marginBottom: 10, display: 'inline-flex' }}><ArrowLeft size={14} /> Tất cả phòng {level.room === 'hskk' ? 'HSKK' : 'HSK'}</Link>}
+      {!level && (
+        <div className="mx-room-tabs">
+          {['hsk', 'hskk'].map((r) => (
+            <button key={r} type="button" className={room === r ? 'active' : ''} onClick={() => pickRoom(r)}>
+              <b>{ROOM_INFO[r].title}</b><span>{ROOM_INFO[r].sub}</span>
+            </button>
           ))}
         </div>
       )}
       {error && <p className="empty-state">{error}</p>}
       {!items && !error && <p className="empty-state">Đang tải…</p>}
-      {items && !shown.length && <p className="empty-state">Chưa có đề {room === 'hskk' ? 'HSKK' : 'HSK'} nào. Đề mới sẽ được cập nhật sớm.</p>}
-      <div className="mx-grid">
-        {shown.map((e) => (
-          <Link key={e.id} to={user || e.free ? `/phong-thi/${e.id}` : `/login?next=${encodeURIComponent(`/phong-thi/${e.id}`)}`} className="mx-card">
-            <div className="mx-card-top">
-              {e.hskLabel && <span className="mx-tag">{e.hskLabel}</span>}
-              {e.free ? <span className="mx-tag free">Miễn phí</span>
-                : e.locked ? <span className="mx-tag lock"><Lock size={11} /> {e.courseName || 'Học viên khoá học'}</span>
-                  : e.courseName && <span className="mx-tag lock">{e.courseName}</span>}
-            </div>
-            <h3>{e.title}</h3>
-            <div className="mx-card-meta">
-              {e.kind === 'html' ? <span><FileQuestion size={14} /> Đề tương tác</span> : <span><FileQuestion size={14} /> {e.questionCount} câu</span>}
-              {e.kind !== 'html' && <span><Clock size={14} /> {e.durationMinutes} phút</span>}
-            </div>
-            <div className="mx-card-meta">{e.kind === 'html' ? (e.description || '').slice(0, 80) : e.sections.map((s) => SKILL_LABELS[s.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div>
-            <div className="mx-card-best">
-              {e.best ? (
-                <>
-                  <span>{e.attempts} lần thi · cao nhất</span>
-                  <b className={e.best.passed ? 'mx-pass' : 'mx-fail'}>{e.best.score}/{e.best.max}</b>
-                </>
-              ) : <span>{e.locked ? (user ? 'Cần mở khoá để làm' : 'Đăng nhập để làm') : (user ? 'Chưa thi lần nào' : 'Thi thử ngay, không cần tài khoản')}</span>}
-            </div>
-          </Link>
-        ))}
-      </div>
+
+      {items && !level && (
+        <>
+          <div className="mx-level-grid">
+            {levelsInRoom.map((l) => {
+              const list = all.filter((e) => e.examLevel === l.id);
+              const done = list.filter((e) => e.best).length;
+              return (
+                <Link key={l.id} to={`/phong-thi/cap/${l.id}`} className={`mx-level-card ${list.length ? '' : 'empty'}`}>
+                  <span className="mx-level-badge">{l.label.replace(/^HSKK? /, '')}</span>
+                  <div>
+                    <b>Phòng {l.label}</b>
+                    <span>{l.hint}</span>
+                    <em>{list.length ? `${list.length} đề${done ? ` · đã làm ${done}` : ''}` : 'Sắp có đề'}</em>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          {others.length > 0 && (
+            <>
+              <h2 style={{ fontSize: 17, margin: '22px 0 10px' }}>Đề khác</h2>
+              <div className="mx-grid">{others.map((e) => <ExamCard key={e.id} e={e} user={user} />)}</div>
+            </>
+          )}
+        </>
+      )}
+
+      {items && level && (
+        <>
+          {level.room === 'hsk' && <div className="mx-skill-tabs">
+            <button type="button" className={!skill ? 'active' : ''} onClick={() => setSkill('')}>Tất cả kỹ năng</button>
+            <button type="button" className={skill === 'nghe' ? 'active' : ''} onClick={() => setSkill('nghe')}><Headphones size={15} /> Nghe</button>
+            <button type="button" className={skill === 'doc' ? 'active' : ''} onClick={() => setSkill('doc')}><BookOpen size={15} /> Đọc</button>
+            <button type="button" className={skill === 'viet' ? 'active' : ''} onClick={() => setSkill('viet')}><PenLine size={15} /> Viết</button>
+          </div>}
+          {!shown.length && <p className="empty-state">Phòng {level.label} chưa có đề{skill ? ' cho kỹ năng này' : ''}. Đề mới sẽ được cập nhật sớm.</p>}
+          <div className="mx-grid">{shown.map((e) => <ExamCard key={e.id} e={e} user={user} />)}</div>
+          <div className="mx-level-strip">
+            {EXAM_LEVELS.filter((l) => l.room === level.room).map((l) => (
+              <Link key={l.id} to={`/phong-thi/cap/${l.id}`} className={l.id === level.id ? 'active' : ''}>{l.label}</Link>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -272,6 +322,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                   question={f.q}
                   section={f.section}
                   review={res(f)}
+                  showClip
                   gradeSlot={staff && needsGrade(f.q) && marks[f.q.id] ? (
                     <GradeBox q={f.q} r={res(f)} value={marks[f.q.id]} onChange={(v) => setMarks((m) => ({ ...m, [f.q.id]: v }))} />
                   ) : null}

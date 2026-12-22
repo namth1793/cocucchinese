@@ -5,10 +5,13 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
 import ZaloAdminNote from '../components/ZaloAdminNote';
+import DeviceCheck from '../components/DeviceCheck';
+import { levelById } from '../constants/examLevels';
 import { ResultView } from './MockExams';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { API_BASE, sandboxFor } from './HtmlLesson';
 import MockPractice from './MockPractice';
+import MockPresent from './MockPresent';
 import { AudioBar, FontButtons, PassageCard, useFontScale } from '../components/MockTools';
 import '../styles/mockExam.css';
 
@@ -66,12 +69,18 @@ export const flatten = (sections) => {
 };
 
 /** Màn hình trước khi bắt đầu: thông tin đề, luật thi, nút Bắt đầu / Làm tiếp. */
-function Intro({ info, onStart, onPractice, busy, error, guest }) {
+function Intro({ info, onStart, onPractice, onPresent, busy, error, guest }) {
   const navigate = useNavigate();
+  const level = levelById(info.examLevel);
+  // Như phòng thi thật: thử tai nghe (đề có nghe / nói), thử micro (đề có phần nói) rồi mới cho vào thi.
+  const skills = info.sections.map((s) => s.skill);
+  const needMic = info.room === 'hskk' || skills.includes('noi');
+  const needHeadphone = needMic || info.kind === 'html' || skills.includes('nghe');
+  const [devReady, setDevReady] = useState(!needHeadphone && !needMic);
   return (
     <div className="mx-intro">
-      <button type="button" className="btn-secondary" onClick={() => navigate('/phong-thi')} style={{ marginBottom: 14 }}>
-        <ArrowLeft size={15} /> Danh sách đề
+      <button type="button" className="btn-secondary" onClick={() => navigate(level ? `/phong-thi/cap/${level.id}` : '/phong-thi')} style={{ marginBottom: 14 }}>
+        <ArrowLeft size={15} /> {level ? `Phòng thi ${level.label}` : 'Danh sách đề'}
       </button>
       <div className="mx-intro-card">
         <div className="mx-card-top" style={{ justifyContent: 'center' }}>
@@ -113,22 +122,28 @@ function Intro({ info, onStart, onPractice, busy, error, guest }) {
             </ul>
           </div>
         )}
+        {!info.locked && <DeviceCheck needHeadphone={needHeadphone} needMic={needMic} onChange={setDevReady} />}
         {error && <p style={{ color: 'var(--primary)', fontWeight: 600 }}>{error}</p>}
         {!info.locked && (
           <div className="mx-intro-actions">
             {info.inProgress ? (
               <>
-                <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>Làm tiếp bài đang dở</button>
-                <button type="button" className="btn-secondary" onClick={() => onStart(true)} disabled={busy}>Làm lại từ đầu</button>
+                <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy || !devReady}>Làm tiếp bài đang dở</button>
+                <button type="button" className="btn-secondary" onClick={() => onStart(true)} disabled={busy || !devReady}>Làm lại từ đầu</button>
               </>
             ) : (
-              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy}>{busy ? 'Đang mở đề…' : (info.kind === 'html' ? 'Vào thi' : 'Thi thử (tính giờ)')}</button>
+              <button type="button" className="btn-primary" onClick={() => onStart(false)} disabled={busy || !devReady} title={devReady ? '' : 'Kiểm tra tai nghe / micro ở trên trước'}>{busy ? 'Đang mở đề…' : (info.kind === 'html' ? 'Vào thi' : 'Thi thử (tính giờ)')}</button>
             )}
             {info.kind !== 'html' && info.allowPractice && (
               <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
+            {info.kind !== 'html' && info.allowPractice && (
+              <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>Trình chiếu (dạy trên lớp)</button>
+            )}
           </div>
         )}
+        {!info.locked && !devReady && <p style={{ fontSize: 13, color: 'var(--gold)', margin: '10px 0 0', fontWeight: 600 }}>Kiểm tra thiết bị xong thì nút vào thi sẽ sáng.</p>}
+        {info.introSlug && <p style={{ fontSize: 13, margin: '10px 0 0' }}><Link to={`/bai-viet/${info.introSlug}`}>Đọc hướng dẫn làm đề này</Link></p>}
         {!info.locked && info.kind !== 'html' && info.allowPractice && (
           <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
             <b>Thi thử:</b> có đồng hồ, nộp bài mới xem điểm. <b>Chữa bài:</b> làm từng câu, xem đáp án và lời giải ngay, không lưu điểm.
@@ -183,6 +198,7 @@ export default function MockExamRoom() {
   const [guestResult, setGuestResult] = useState(null);
   const [htmlOpen, setHtmlOpen] = useState(false);
   const [practice, setPractice] = useState(null);
+  const [present, setPresent] = useState(false);
   const [pinAudio, setPinAudio] = useState(true);
   const [pinPassage, setPinPassage] = useState(true);
   const [scale, changeScale] = useFontScale();
@@ -226,10 +242,11 @@ export default function MockExamRoom() {
     }
   };
 
-  const openPractice = async () => {
+  const openPractice = async (asPresent = false) => {
     setBusy(true); setStartError('');
     try {
       const { data } = await api.get(`/mock-exams/${examId}/practice`);
+      setPresent(asPresent === true);
       setPractice(data.exam);
     } catch (e) {
       setStartError(e?.response?.data?.error || 'Không mở được chế độ chữa bài.');
@@ -317,9 +334,10 @@ export default function MockExamRoom() {
       </div>
     );
   }
-  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} />;
+  if (practice && present) return <MockPresent exam={practice} onExit={() => { setPresent(false); setPractice(null); }} />;
+  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} />;
   if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
-  if (!session) return <Intro info={info} onStart={start} onPractice={openPractice} busy={busy} error={startError} guest={guest} />;
+  if (!session) return <Intro info={info} onStart={start} onPractice={() => openPractice(false)} onPresent={() => openPractice(true)} busy={busy} error={startError} guest={guest} />;
 
   const item = flat[current];
   const answeredCount = flat.filter((f) => answers[f.q.id]).length;

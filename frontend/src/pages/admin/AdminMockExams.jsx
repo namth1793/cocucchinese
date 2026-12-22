@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowUp, Copy, Eye, EyeOff, FileJson, ImagePlus, Music, Pencil, Plus, Trash2, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, Copy, Eye, EyeOff, FileJson, FileText, ImagePlus, Music, Pencil, Plus, Sparkles, Trash2, Users, X } from 'lucide-react';
 import api from '../../api/client';
 import { uploadAudio } from '../../components/AudioField';
-import { MxAudio, MxImage, SKILL_LABELS } from '../../components/MockQuestion';
+import MockQuestion, { MxAudio, MxImage, SKILL_LABELS } from '../../components/MockQuestion';
+import { ClipButton } from '../../components/MockTools';
+import { EXAM_LEVELS, levelById } from '../../constants/examLevels';
+import { API_BASE, sandboxFor } from '../HtmlLesson';
 import { formatTime } from '../../utils/score';
 import '../../styles/mockExam.css';
 
@@ -144,7 +147,17 @@ function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy
           <label>Bài mẫu tham khảo<textarea value={q.sampleAnswer || ''} onChange={(e) => set({ sampleAnswer: e.target.value })} style={{ fontFamily: 'var(--font-cn)' }} /></label>
         </div>
       ) : null}
-      <label style={{ marginTop: 8 }}>{q.type === 'speak' ? 'Gợi ý chấm / bài nói mẫu (hiện sau khi nộp, AI cũng dùng để chấm)' : 'Giải thích (hiện sau khi nộp bài)'}
+      {section.skill === 'nghe' && (
+        <div className="mx-ed-grid" style={{ marginTop: 8 }}>
+          <label>Nghe từng câu: từ giây<input type="number" min="0" step="0.1" value={q.audioStart ?? ''} onChange={(e) => set({ audioStart: e.target.value === '' ? undefined : Number(e.target.value) })} /></label>
+          <label>đến giây<input type="number" min="0" step="0.1" value={q.audioEnd ?? ''} onChange={(e) => set({ audioEnd: e.target.value === '' ? undefined : Number(e.target.value) })} /></label>
+          {section.audioUrl && q.audioEnd > q.audioStart && <span style={{ alignSelf: 'end' }}><ClipButton src={section.audioUrl} start={Number(q.audioStart)} end={Number(q.audioEnd)} label="Nghe thử" /></span>}
+          <label style={{ gridColumn: '1 / -1' }}>Lời nghe của câu (hiện khi chữa bài)
+            <textarea value={q.transcript || ''} onChange={(e) => set({ transcript: e.target.value })} style={{ fontFamily: 'var(--font-cn)', minHeight: 44 }} />
+          </label>
+        </div>
+      )}
+      <label style={{ marginTop: 8 }}>{q.type === 'speak' ? 'Gợi ý chấm / bài nói mẫu (hiện sau khi nộp, AI cũng dùng để chấm)' : 'Phân tích đáp án: vì sao đúng, vì sao các đáp án khác sai (hiện khi chữa bài)'}
         <textarea value={q.explanation} onChange={(e) => set({ explanation: e.target.value })} style={{ minHeight: 44 }} />
       </label>
     </div>
@@ -253,6 +266,172 @@ function HtmlUpload({ examId, form, onUploaded }) {
   );
 }
 
+/** Chọn phòng thi theo cấp: HSK 1–6, HSKK 1–6, hoặc "Khác" (tự ghi nhãn). */
+function LevelSelect({ value, onChange }) {
+  return (
+    <select value={value || ''} onChange={(e) => onChange(e.target.value || null)}>
+      <optgroup label="Phòng thi HSK">
+        {EXAM_LEVELS.filter((l) => l.room === 'hsk').map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+      </optgroup>
+      <optgroup label="Phòng thi HSKK (thi nói)">
+        {EXAM_LEVELS.filter((l) => l.room === 'hskk').map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+      </optgroup>
+      <option value="">Khác (tự ghi cấp độ)</option>
+    </select>
+  );
+}
+
+/** Xem trước đề đúng như học viên thấy (dùng bản đang soạn, chưa cần lưu), kèm đáp án đúng dưới mỗi câu. */
+function ExamPreview({ form, examId, onClose }) {
+  const [answers, setAnswers] = useState({});
+  const [showAns, setShowAns] = useState(true);
+  const [src, setSrc] = useState('');
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    if (form.kind !== 'html') return;
+    if (!form.hasFile) { setErr('Chưa tải file HTML lên.'); return; }
+    api.get(`/mock-exams/${examId}/html-token`)
+      .then(({ data }) => setSrc(`${API_BASE}/mock-exams/${examId}/view?token=${encodeURIComponent(data.token)}&v=${data.version}`))
+      .catch((e) => setErr(e?.response?.data?.error || 'Không mở được file đề.'));
+  }, [form.kind, form.hasFile, form.version, examId]);
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  let n = 0;
+  const ansText = (q, sec) => {
+    if (q.type === 'judge') return q.answer === 'true' ? 'Đúng' : q.answer === 'false' ? 'Sai' : '';
+    if (q.type === 'choice') {
+      const o = (q.options.length ? q.options : sec.sharedOptions).find((x) => x.key === q.answer);
+      return q.answer ? `${q.answer}${o && o.text ? ` (${o.text})` : ''}` : '';
+    }
+    return q.answer;
+  };
+  return (
+    <div className="mx-preview" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="mx-preview-box mx-scope">
+        <div className="mx-preview-bar">
+          <b><Eye size={15} style={{ verticalAlign: -2 }} /> Xem trước: {form.title} {form.hskLabel ? `· ${form.hskLabel}` : ''}</b>
+          {form.kind !== 'html' && <label className="mx-check"><input type="checkbox" checked={showAns} onChange={(e) => setShowAns(e.target.checked)} /> Hiện đáp án</label>}
+          <button type="button" className="btn-secondary" onClick={onClose}><X size={14} /> Đóng</button>
+        </div>
+        <div className="mx-preview-body">
+          {form.kind === 'html' ? (
+            err ? <p className="empty-state">{err}</p> : src ? <iframe title="Xem trước đề" src={src} sandbox={sandboxFor(src)} allow="microphone; autoplay" /> : <p className="empty-state">Đang mở…</p>
+          ) : !form.sections.length ? <p className="empty-state">Đề chưa có phần nào.</p> : form.sections.map((sec) => (
+            <div key={sec.id} style={{ marginBottom: 18 }}>
+              <h3 className="mx-review-sec">{sec.title} · {SKILL_LABELS[sec.skill]}{sec.instruction ? ` · ${sec.instruction}` : ''}</h3>
+              {sec.audioUrl && <div style={{ margin: '8px 0' }}><MxAudio src={sec.audioUrl} /></div>}
+              {(sec.passage || sec.passageImageUrl) && (
+                <div className="card" style={{ padding: 12, margin: '8px 0', whiteSpace: 'pre-wrap', fontFamily: 'var(--font-cn)' }}>
+                  {sec.passageImageUrl && <MxImage src={sec.passageImageUrl} />}{sec.passage}
+                </div>
+              )}
+              {sec.questions.map((q) => {
+                n += 1;
+                const a = ansText(q, sec);
+                return (
+                  <div key={q.id}>
+                    <MockQuestion
+                      number={n}
+                      question={q}
+                      section={sec}
+                      value={answers[q.id] || ''}
+                      onChange={(v) => setAnswers((m) => ({ ...m, [q.id]: v }))}
+                      onRecorded={async (blob) => { const url = URL.createObjectURL(blob); setAnswers((m) => ({ ...m, [q.id]: url })); return url; }}
+                    />
+                    {showAns && (q.type === 'speak' || (q.type === 'text' && !q.answer)
+                      ? <div className="mx-preview-ans">{q.type === 'speak' ? `Câu nói · ${q.speakSeconds || 30}s · ${q.points} điểm (giáo viên / AI chấm)` : 'Giáo viên chấm'}{q.answer ? ` · Mẫu: ${q.answer}` : ''}</div>
+                      : <div className={`mx-preview-ans ${a ? '' : 'miss'}`}>{a ? `Đáp án: ${a}` : '⚠ Chưa chọn đáp án đúng'}</div>)}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Bài viết SEO của đề (giống bài giới thiệu sách): viết tự động, mở để sửa trong mục Viết bài. */
+function ExamSeoCard({ examId, form, onPost }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState(null);
+  const write = async (replace = false) => {
+    setBusy(true); setNote(null);
+    try {
+      const { data } = await api.post(`/mock-exams/${examId}/intro`, { replace });
+      onPost(data.postId);
+      setNote({ ok: true, text: `${data.ai ? 'AI đã viết xong bài.' : 'Đã viết bài theo khung có sẵn (chưa có khoá AI).'} ${data.published ? 'Bài đã đăng.' : 'Bài đang là nháp, sẽ tự đăng khi bạn tick "Hiện cho học viên".'}${data.aiError ? ` (AI lỗi: ${data.aiError})` : ''}`, postId: data.postId, slug: data.published ? data.slug : '' });
+    } catch (e) {
+      const d = e?.response?.data || {};
+      if (e?.response?.status === 409 && !d.slug && d.postId && window.confirm('Đề này đã có bài nháp. Viết lại bài mới thay bài nháp cũ?')) { setBusy(false); write(true); return; }
+      setNote({ ok: false, text: d.error || 'Viết bài thất bại.', postId: d.postId, slug: d.slug });
+    }
+    setBusy(false);
+  };
+  return (
+    <div className="mx-ed-sec">
+      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}><FileText size={16} style={{ verticalAlign: -3 }} /> Bài viết SEO cho đề</h3>
+      <p style={{ fontSize: 13.5, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
+        Tự viết bài "Đề thi thử {form.hskLabel || 'HSK'} online có đáp án" (thông tin đề, cấu trúc, mẹo làm bài, link vào thi) để Google tìm thấy đề.
+        Sửa tiêu đề SEO, mô tả, từ khoá trong mục Viết bài như các bài khác.
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" className="btn-secondary" onClick={() => write(false)} disabled={busy}>
+          <Sparkles size={14} /> {busy ? 'Đang viết bài…' : form.introPostId ? 'Viết lại bài SEO' : 'Viết bài SEO'}
+        </button>
+        {form.introPostId && <Link className="btn-secondary" to={`/admin/posts?sua=${form.introPostId}`}><FileText size={14} /> Mở bài để sửa SEO</Link>}
+      </div>
+      {note && <p style={{ fontSize: 13.5, margin: '8px 0 0', color: note.ok ? '#15803D' : 'var(--primary)' }}>
+        {note.text} {note.slug && <a href={`/bai-viet/${note.slug}`} target="_blank" rel="noreferrer">Xem bài</a>}
+      </p>}
+    </div>
+  );
+}
+
+/** Tự tách file nghe cả bài thành từng câu (AI): mốc nghe từng câu, lời nghe, đáp án + phân tích. */
+function AlignAudioCard({ examId, form, onDone, changed }) {
+  const ref = useRef(null);
+  const [busy, setBusy] = useState('');
+  const [note, setNote] = useState(null);
+  const hasListen = form.sections.some((x) => x.skill === 'nghe');
+  const current = (form.sections.find((x) => x.skill === 'nghe' && x.audioUrl) || {}).audioUrl;
+  const run = async (file) => {
+    setNote(null);
+    if (changed) { setNote({ ok: false, text: 'Bấm "Lưu đề" trước, rồi mới tách file nghe (để không mất phần vừa sửa).' }); return; }
+    try {
+      let audioUrl = '';
+      if (file) { setBusy('Đang tải file nghe lên…'); audioUrl = await uploadAudio(file); }
+      setBusy('AI đang nghe và tách từng câu (1–3 phút)…');
+      const { data } = await api.post(`/mock-exams/${examId}/align-audio`, { audioUrl }, { timeout: 600000 });
+      onDone(data.exam);
+      setNote({ ok: true, text: `Xong: ${data.aligned} câu có đoạn nghe riêng, lời nghe và phân tích đáp án. Kiểm tra lại rồi bấm "Lưu đề" nếu sửa gì thêm.` });
+    } catch (e) {
+      setNote({ ok: false, text: e?.response?.data?.error || 'Tách file nghe chưa được.' });
+    }
+    setBusy('');
+  };
+  if (!hasListen) return null;
+  return (
+    <div className="mx-ed-sec">
+      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}><Music size={16} style={{ verticalAlign: -3 }} /> File nghe cả bài → nghe từng câu</h3>
+      <p style={{ fontSize: 13.5, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
+        Tải 1 file nghe cả bài (mp3, dưới 25MB). AI chép lời, cắt mốc từng câu để học viên bấm "Nghe câu này", điền lời nghe từng câu và viết phân tích vì sao đáp án đúng / sai. Cần khoá OpenAI trên máy chủ.
+      </p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <button type="button" className="btn-secondary" onClick={() => ref.current.click()} disabled={!!busy}><Music size={14} /> Chọn file nghe và tách</button>
+        {current && <button type="button" className="btn-secondary" onClick={() => run(null)} disabled={!!busy}><Sparkles size={14} /> Tách lại file đang gắn</button>}
+        {busy && <span style={{ fontSize: 13.5, fontWeight: 600 }}>{busy}</span>}
+      </div>
+      {note && <p style={{ fontSize: 13.5, margin: '8px 0 0', color: note.ok ? '#15803D' : 'var(--primary)' }}>{note.text}</p>}
+      <input ref={ref} type="file" hidden accept=".mp3,.m4a,.wav,.ogg,.aac,audio/*" onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) run(f); }} />
+    </div>
+  );
+}
+
 /** Soạn 1 đề: thông tin chung, các phần, các câu; nhập / xuất JSON để soạn nhanh. */
 function ExamEditor({ examId }) {
   const navigate = useNavigate();
@@ -262,6 +441,7 @@ function ExamEditor({ examId }) {
   const [saving, setSaving] = useState(false);
   const [json, setJson] = useState(null);
   const [changed, setChanged] = useState(false);
+  const [preview, setPreview] = useState(() => new URLSearchParams(window.location.search).get('xemtruoc') === '1');
 
   useEffect(() => {
     api.get(`/mock-exams/${examId}/full`).then((r) => setForm(toForm(r.data))).catch(() => setMsg('Không tải được đề.'));
@@ -312,19 +492,22 @@ function ExamEditor({ examId }) {
       <div className="card" style={{ padding: 16 }}>
         <div className="mx-ed-grid">
           <label>Tên đề<input type="text" value={form.title} onChange={(e) => set({ title: e.target.value })} /></label>
-          <label>Phòng thi
+          <label>Phòng thi (cấp độ)
+            <LevelSelect value={form.examLevel} onChange={(id) => { const l = levelById(id); set(l ? { examLevel: id, room: l.room, hskLabel: l.label } : { examLevel: null }); }} />
+          </label>
+          {!levelById(form.examLevel) && <label>Thuộc phòng
             <select value={form.room} onChange={(e) => set({ room: e.target.value })}>
               <option value="hsk">Phòng thi HSK</option>
               <option value="hskk">Phòng thi HSKK (thi nói)</option>
             </select>
-          </label>
+          </label>}
           <label>Kiểu đề
             <select value={form.kind} onChange={(e) => set({ kind: e.target.value })}>
               <option value="questions">Soạn câu hỏi trên web</option>
               <option value="html">Tải file HTML lên</option>
             </select>
           </label>
-          <label>Cấp độ hiển thị (VD: HSK 1, HSKK Sơ cấp)<input type="text" value={form.hskLabel} onChange={(e) => set({ hskLabel: e.target.value })} /></label>
+          {!levelById(form.examLevel) && <label>Cấp độ hiển thị (tự ghi)<input type="text" value={form.hskLabel} onChange={(e) => set({ hskLabel: e.target.value })} /></label>}
           <label>Thời gian (phút)<input type="number" min="1" value={form.durationMinutes} onChange={(e) => set({ durationMinutes: e.target.value })} /></label>
           <label>Điểm đạt (%)<input type="number" min="0" max="100" value={form.passPercent} onChange={(e) => set({ passPercent: e.target.value })} /></label>
           <label>Thuộc khoá học (học viên khoá này mới làm được)
@@ -348,10 +531,11 @@ function ExamEditor({ examId }) {
           <div>
             <b>Đề này do AI đọc từ file {form.importInfo.files?.join(', ')}.</b> Kiểm tra lại từng câu và đáp án,
             gắn tranh cho {form.importInfo.needImage?.length || 0} câu được tô vàng, tải audio cho phần nghe, rồi tick "Hiện cho học viên" và bấm Lưu đề.
+            {form.importInfo.audioNote && <div style={{ marginTop: 6 }}>File nghe: {form.importInfo.audioNote}</div>}
           </div>
         </div>
       )}
-      {form.kind === 'html' && <HtmlUpload examId={examId} form={form} onUploaded={(d) => { setForm(toForm(d)); setMsg('Đã tải file đề lên.'); }} />}
+      {form.kind === 'html' && <HtmlUpload examId={examId} form={form} onUploaded={(d) => { setForm(toForm(d)); setMsg('Đã tải file đề lên. Đang mở xem trước…'); setPreview(true); }} />}
       {form.kind !== 'html' && form.sections.map((s, i) => (
         <SectionEditor
           key={s.id}
@@ -380,9 +564,14 @@ function ExamEditor({ examId }) {
         </div>
       )}
 
+      {form.kind !== 'html' && <AlignAudioCard examId={examId} form={form} changed={changed} onDone={(d) => { setForm(toForm(d)); setChanged(false); }} />}
+      <ExamSeoCard examId={examId} form={form} onPost={(postId) => setForm((f) => ({ ...f, introPostId: postId }))} />
+      {preview && <ExamPreview form={form} examId={examId} onClose={() => setPreview(false)} />}
+
       <div className="mx-ed-save">
         <button type="button" className="btn-primary" onClick={save} disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu đề'}</button>
-        <a className="btn-secondary" href={`/phong-thi/${examId}`} target="_blank" rel="noreferrer"><Eye size={14} /> Thi thử</a>
+        <button type="button" className="btn-secondary" onClick={() => setPreview(true)}><Eye size={14} /> Xem trước</button>
+        <a className="btn-secondary" href={`/phong-thi/${examId}`} target="_blank" rel="noreferrer">Thi thử</a>
         <span>{total} câu · {changed ? 'Có thay đổi chưa lưu' : msg}</span>
       </div>
     </div>
@@ -424,12 +613,56 @@ function ExamAttempts({ examId }) {
   );
 }
 
+/** Tải bài tương tác (file HTML) lên 1 bước: chọn phòng + file -> tạo đề, tải file, mở xem trước. */
+function HtmlQuickUpload({ onDone }) {
+  const ref = useRef(null);
+  const [examLevel, setExamLevel] = useState('hsk-1');
+  const [title, setTitle] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const pick = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/\.html?$/i.test(file.name)) { setErr('Chỉ nhận file .html hoặc .htm'); return; }
+    setBusy(true); setErr('');
+    try {
+      const lv = levelById(examLevel);
+      const { data } = await api.post('/mock-exams', {
+        title: title.trim() || file.name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '),
+        kind: 'html', examLevel, room: lv?.room || 'hsk', durationMinutes: lv?.room === 'hskk' ? 20 : 60, passPercent: 60, free: true, sections: []
+      });
+      const fd = new FormData();
+      fd.append('file', file);
+      await api.post(`/mock-exams/${data.id}/file`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+      onDone(data.id);
+    } catch (e2) {
+      setErr(e2?.response?.data?.error || 'Tải bài lên thất bại.');
+    } finally { setBusy(false); }
+  };
+  return (
+    <div className="card mx-ed" style={{ padding: 16, marginBottom: 14, borderColor: '#BFDBFE' }}>
+      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>⬆ Tải bài tương tác (file HTML) lên</h3>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>Chọn phòng thi rồi chọn file .html. Đề được tạo ở dạng ẩn và mở xem trước ngay; xem xong tick "Hiện cho học viên".</p>
+      <div className="mx-ed-grid">
+        <label>Đưa vào phòng thi<LevelSelect value={examLevel} onChange={setExamLevel} /></label>
+        <label>Tên đề (bỏ trống = lấy tên file)<input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      </div>
+      <button type="button" className="btn-primary" style={{ marginTop: 10 }} onClick={() => ref.current.click()} disabled={busy}>{busy ? 'Đang tải lên…' : 'Chọn file HTML và tải lên'}</button>
+      {err && <p style={{ color: 'var(--primary)', margin: '8px 0 0' }}>{err}</p>}
+      <input ref={ref} type="file" hidden accept=".html,.htm,text/html" onChange={pick} />
+    </div>
+  );
+}
+
 /** Nhập đề giấy: tải PDF / ảnh chụp, AI đọc thành câu hỏi, tạo đề nháp để admin xem lại. */
 function ImportPanel({ onDone }) {
   const ref = useRef(null);
   const [files, setFiles] = useState([]);
-  const [room, setRoom] = useState('hsk');
-  const [hskLabel, setHskLabel] = useState('');
+  const [examLevel, setExamLevel] = useState('hsk-1');
+  const [audio, setAudio] = useState(null);
+  const [step, setStep] = useState('');
+  const audioRef = useRef(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -437,10 +670,14 @@ function ImportPanel({ onDone }) {
     if (!files.length) { setErr('Chọn file đề trước.'); return; }
     setBusy(true); setErr('');
     try {
+      let audioUrl = '';
+      if (audio) { setStep('Đang tải file nghe lên…'); audioUrl = await uploadAudio(audio); }
+      setStep(audio ? 'AI đang đọc đề và tách file nghe (2–5 phút)…' : 'AI đang đọc đề (1–3 phút)…');
       const fd = new FormData();
       files.forEach((f) => fd.append('files', f));
-      fd.append('room', room); fd.append('hskLabel', hskLabel); fd.append('note', note);
-      const { data } = await api.post('/mock-exams/import', fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 300000 });
+      if (audioUrl) fd.append('audioUrl', audioUrl);
+      fd.append('examLevel', examLevel || ''); fd.append('room', levelById(examLevel)?.room || 'hsk'); fd.append('note', note);
+      const { data } = await api.post('/mock-exams/import', fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 600000 });
       onDone(data);
     } catch (e) {
       setErr(e?.response?.data?.error || 'Nhập đề thất bại, vui lòng thử lại.');
@@ -450,23 +687,25 @@ function ImportPanel({ onDone }) {
     <div className="card mx-ed" style={{ padding: 16, marginBottom: 14, borderColor: '#BBF7D0' }}>
       <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>📄 Nhập đề giấy bằng AI</h3>
       <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
-        Tải file PDF hoặc ảnh chụp đề (có thể kèm trang đáp án, lời nghe). AI đọc thành bài thi trên web, có chấm tự động.
+        Tải file PDF hoặc ảnh chụp đề (có thể kèm trang đáp án, lời nghe) và file nghe cả bài. AI đọc thành bài thi trên web: chấm tự động, nghe cả bài và nghe từng câu, lời nghe, phân tích đúng sai.
         Đề tạo ra ở dạng <b>nháp (ẩn)</b> để bạn kiểm tra, gắn tranh và audio rồi mới hiện cho học viên.
       </p>
       <div className="mx-ed-grid">
-        <label>Phòng thi
-          <select value={room} onChange={(e) => setRoom(e.target.value)}><option value="hsk">HSK</option><option value="hskk">HSKK</option></select>
+        <label>Đưa vào phòng thi
+          <LevelSelect value={examLevel} onChange={setExamLevel} />
         </label>
-        <label>Cấp độ (VD HSK 4)<input type="text" value={hskLabel} onChange={(e) => setHskLabel(e.target.value)} /></label>
       </div>
       <label style={{ marginTop: 8 }}>Ghi chú cho AI (không bắt buộc, VD "trang cuối là đáp án")<input type="text" value={note} onChange={(e) => setNote(e.target.value)} /></label>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginTop: 10 }}>
-        <button type="button" className="btn-secondary" onClick={() => ref.current.click()} disabled={busy}>Chọn file ({files.length})</button>
+        <button type="button" className="btn-secondary" onClick={() => ref.current.click()} disabled={busy}>1. Chọn đề giấy ({files.length})</button>
         <span style={{ fontSize: 12.5, color: 'var(--ink-soft)' }}>{files.map((f) => f.name).join(', ')}</span>
-        <button type="button" className="btn-primary" onClick={run} disabled={busy || !files.length}>{busy ? 'AI đang đọc đề (1–3 phút)…' : 'Chuyển thành bài thi'}</button>
+        <button type="button" className="btn-secondary" onClick={() => audioRef.current.click()} disabled={busy}><Music size={14} /> 2. File nghe {audio ? '✓' : '(nếu có)'}</button>
+        {audio && <span style={{ fontSize: 12.5, color: 'var(--ink-soft)' }}>{audio.name} <button type="button" className="mx-icon-btn danger" onClick={() => setAudio(null)}><X size={12} /></button></span>}
+        <button type="button" className="btn-primary" onClick={run} disabled={busy || !files.length}>{busy ? step : '3. Chuyển thành bài thi'}</button>
       </div>
       {err && <p style={{ color: 'var(--primary)', margin: '8px 0 0' }}>{err}</p>}
       <input ref={ref} type="file" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*" onChange={(e) => { setFiles([...e.target.files]); e.target.value = ''; }} />
+      <input ref={audioRef} type="file" hidden accept=".mp3,.m4a,.wav,.ogg,.aac,audio/*" onChange={(e) => { setAudio(e.target.files[0] || null); e.target.value = ''; }} />
     </div>
   );
 }
@@ -478,6 +717,8 @@ export default function AdminMockExams() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
   const [showImport, setShowImport] = useState(false);
+  const [showHtml, setShowHtml] = useState(false);
+  const [lv, setLv] = useState('');
 
   const load = () => api.get('/mock-exams', { params: { all: 1 } }).then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề.'));
   useEffect(() => { if (!examId) load(); }, [examId]);
@@ -489,7 +730,7 @@ export default function AdminMockExams() {
     const hskk = room === 'hskk';
     const { data } = await api.post('/mock-exams', {
       title: kind === 'html' ? 'Đề HTML mới' : (hskk ? 'Đề thi nói HSKK mới' : 'Đề thi thử mới'), room, kind,
-      hskLabel: hskk ? 'HSKK Sơ cấp' : 'HSK 1', durationMinutes: hskk ? 20 : 40, passPercent: 60, free: true,
+      examLevel: hskk ? 'hskk-1' : 'hsk-1', durationMinutes: hskk ? 20 : 40, passPercent: 60, free: true,
       sections: kind === 'html' ? [] : [newSection(1, hskk ? 'speak' : 'choice')]
     });
     navigate(`/admin/mock-exams/${data.id}`);
@@ -526,13 +767,14 @@ export default function AdminMockExams() {
         <h1 style={{ fontSize: 22, margin: 0, flex: 1 }}>Phòng thi ảo</h1>
         <button type="button" className="btn-primary" onClick={() => create('hsk')}><Plus size={15} /> Đề HSK</button>
         <button type="button" className="btn-primary" onClick={() => create('hskk')}><Plus size={15} /> Đề HSKK (nói)</button>
-        <button type="button" className="btn-secondary" onClick={() => create('hsk', 'html')}><Plus size={15} /> Tải đề HTML</button>
-        <button type="button" className="btn-secondary" onClick={() => setShowImport((v) => !v)}>📄 Nhập đề giấy (AI)</button>
+        <button type="button" className="btn-secondary" onClick={() => { setShowHtml((v) => !v); setShowImport(false); }}>⬆ Tải bài tương tác (HTML)</button>
+        <button type="button" className="btn-secondary" onClick={() => { setShowImport((v) => !v); setShowHtml(false); }}>📄 Đề giấy + file nghe (AI)</button>
       </div>
       <p style={{ color: 'var(--ink-soft)', fontSize: 13.5, marginTop: 0 }}>
         Đề thi làm trực tiếp trên web: có giờ, tự chấm điểm, lưu kết quả theo tài khoản. Học viên vào ở trang <a href="/phong-thi" target="_blank" rel="noreferrer">/phong-thi</a>.
       </p>
-      {showImport && <ImportPanel onDone={(d) => { window.alert(`AI đã đọc ${d.questionCount} câu.${d.needImage ? ` ${d.needImage} câu cần gắn tranh.` : ''}${d.missingAnswer ? ` ${d.missingAnswer} câu chưa có đáp án.` : ''} Kiểm tra lại trước khi hiện cho học viên.`); navigate(`/admin/mock-exams/${d.id}`); }} />}
+      {showHtml && <HtmlQuickUpload onDone={(id) => navigate(`/admin/mock-exams/${id}?xemtruoc=1`)} />}
+      {showImport && <ImportPanel onDone={(d) => { window.alert(`AI đã đọc ${d.questionCount} câu.${d.audioNote ? ` ${d.audioNote}` : ''}${d.needImage ? ` ${d.needImage} câu cần gắn tranh.` : ''}${d.missingAnswer ? ` ${d.missingAnswer} câu chưa có đáp án.` : ''} Kiểm tra lại trước khi hiện cho học viên.`); navigate(`/admin/mock-exams/${d.id}`); }} />}
       {items && items.length > 0 && (
         <div className="card" style={{ padding: '12px 14px', margin: '0 0 14px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ flex: 1, minWidth: 220, fontSize: 13.5 }}>
@@ -545,16 +787,26 @@ export default function AdminMockExams() {
       )}
       {error && <p className="empty-state">{error}</p>}
       {items && !items.length && <p className="empty-state">Chưa có đề nào. Bấm "Tạo đề mới" để bắt đầu.</p>}
-      {(items || []).map((e, i) => (
+      {items && items.length > 0 && (
+        <div className="mx-filter" style={{ marginBottom: 10 }}>
+          <button type="button" className={`tab-btn ${!lv ? 'active' : ''}`} onClick={() => setLv('')}>Tất cả ({items.length})</button>
+          {EXAM_LEVELS.map((l) => {
+            const c = items.filter((e) => e.examLevel === l.id).length;
+            return <button key={l.id} type="button" className={`tab-btn ${lv === l.id ? 'active' : ''}`} onClick={() => setLv(l.id)}>{l.label} ({c})</button>;
+          })}
+          {items.some((e) => !e.examLevel) && <button type="button" className={`tab-btn ${lv === 'khac' ? 'active' : ''}`} onClick={() => setLv('khac')}>Khác</button>}
+        </div>
+      )}
+      {(items || []).map((e, i) => (lv && (lv === 'khac' ? e.examLevel : e.examLevel !== lv)) ? null : (
         <div key={e.id} className="mx-admin-row" style={e.published ? undefined : { opacity: 0.75 }}>
-          <span className="sort-cell" style={{ display: 'flex', flexDirection: 'column' }}>
+          <span className="sort-cell" style={{ display: 'flex', flexDirection: 'column', visibility: lv ? 'hidden' : undefined }}>
             <button type="button" className="mx-icon-btn" onClick={() => reorder(i, -1)} disabled={i === 0}><ArrowUp size={12} /></button>
             <button type="button" className="mx-icon-btn" onClick={() => reorder(i, 1)} disabled={i === items.length - 1}><ArrowDown size={12} /></button>
           </span>
           <div className="mx-admin-row-main">
             <b>{e.title}</b>
             <span>
-              {[e.room === 'hskk' ? 'Phòng HSKK' : 'Phòng HSK', e.hskLabel, e.kind === 'html' ? (e.hasFile ? 'File HTML' : 'Chưa có file HTML') : `${e.questionCount} câu`, `${e.durationMinutes} phút`, e.free ? 'Miễn phí' : (e.courseName || 'Không gắn khoá'), e.published ? 'Đang hiện' : 'Đang ẩn'].filter(Boolean).join(' · ')}
+              {[levelById(e.examLevel) ? `Phòng ${levelById(e.examLevel).label}` : `${e.room === 'hskk' ? 'Phòng HSKK' : 'Phòng HSK'} · ${e.hskLabel || 'chưa xếp cấp'}`, e.introPostId ? 'Có bài SEO' : '', e.kind === 'html' ? (e.hasFile ? 'File HTML' : 'Chưa có file HTML') : `${e.questionCount} câu`, `${e.durationMinutes} phút`, e.free ? 'Miễn phí' : (e.courseName || 'Không gắn khoá'), e.published ? 'Đang hiện' : 'Đang ẩn'].filter(Boolean).join(' · ')}
             </span>
           </div>
           <div className="mx-admin-actions">

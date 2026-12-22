@@ -153,6 +153,7 @@ export default function App() {
       {/* Phòng thi ảo: danh sách đề mở cho cả khách xem; vào thi cần đăng nhập */}
       <Route element={<LessonShell />}>
         <Route path="/phong-thi" element={<MockExams />} />
+        <Route path="/phong-thi/cap/:levelId" element={<MockExams />} />
       </Route>
       <Route path="/phong-thi/:examId" element={<MockExamRoom />} />
       <Route element={<LessonShell />}>
