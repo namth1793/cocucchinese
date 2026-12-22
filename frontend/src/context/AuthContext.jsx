@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import api from '../api/client';
+import { canRestore, forgetSession, rememberSession, restoreSession } from '../utils/rememberSession';
 
 const AuthContext = createContext(null);
 
@@ -8,6 +9,15 @@ export function AuthProvider({ children }) {
     const raw = localStorage.getItem('cocuc_user');
     return raw ? JSON.parse(raw) : null;
   });
+
+  // Trình duyệt đã xoá phiên nhưng cookie còn nhớ học viên này: khôi phục trước khi hiện web.
+  const [restoring, setRestoring] = useState(canRestore);
+  useEffect(() => {
+    if (!restoring) return;
+    restoreSession().then((u) => { if (u) setUser(u); setRestoring(false); });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => { if (user) rememberSession(); }, [user]);
 
   const login = useCallback(async (email, password) => {
     const { data } = await api.post('/auth/login', { login: email, password });
@@ -36,7 +46,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
-    try { await api.post('/auth/logout'); } catch (e) { /* ignore */ }
+    await Promise.all([api.post('/auth/logout').catch(() => {}), forgetSession()]);
     localStorage.removeItem('cocuc_token');
     localStorage.removeItem('cocuc_user');
     setUser(null);
@@ -44,7 +54,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ user, login, register, loginWithGoogle, logout }}>
-      {children}
+      {restoring ? null : children}
     </AuthContext.Provider>
   );
 }

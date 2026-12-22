@@ -3,6 +3,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Nhớ đăng nhập của học viên: gọi qua đúng tên miền web để cookie không bị Safari chặn / xoá (backend/src/routes/auth.js).
+[[redirects]]
+  from = "/_session/*"
+  to = "https://cocucchinese-production.up.railway.app/api/auth/session/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
