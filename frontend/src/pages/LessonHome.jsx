@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
+import LessonVideo from '../components/LessonVideo';
 import ProgressBar from '../components/ProgressBar';
 import { LESSON_MODULES } from '../constants/lessonModules';
 import { useLessonAccess } from '../components/CourseGate';
@@ -39,6 +40,8 @@ export default function LessonHome() {
 
       {lesson?.content && <div className="card lesson-intro">{lesson.content}</div>}
 
+      <LessonVideo url={lesson?.videoUrl} title={lesson?.title} />
+
       <div className="module-list" style={{ marginTop: 18 }}>
         {modules.map((m) => {
           const Icon = m.icon;
@@ -54,7 +57,7 @@ export default function LessonHome() {
             </Link>
           );
         })}
-        {data && modules.length === 0 && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
+        {data && modules.length === 0 && !lesson?.videoUrl && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
       </div>
 
       <Link to={`/lessons/${lessonId}/result`} className="btn-primary btn-block" style={{ display: 'flex', textAlign: 'center', marginTop: 18 }}>

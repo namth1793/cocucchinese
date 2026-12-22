@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucide-react';
 import useStudyTimer from '../hooks/useStudyTimer';
 import api from '../api/client';
+import LessonVideo from '../components/LessonVideo';
 import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
@@ -53,15 +54,19 @@ export function registerHtmlFrame(win, pageId) {
   bridges.set(win, pageId);
 }
 
-/** Danh sách bài học HTML của 1 bài (khi có nhiều hơn 1). */
+/** Danh sách bài học HTML của 1 bài. Bài chỉ có 1 file và không có video thì mở thẳng file đó. */
 export function HtmlLessonList() {
   const { lessonId } = useParams();
   const [pages, setPages] = useState(null);
+  const [lesson, setLesson] = useState(null); // null = đang tải
   const [latest, setLatest] = useState({}); // id phần -> { result mới nhất, số lần làm }
   const { user } = useAuth();
 
   useEffect(() => {
+    setPages(null);
+    setLesson(null);
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => setPages([]));
+    api.get(`/lessons/${lessonId}`).then((res) => setLesson(res.data)).catch(() => setLesson({}));
   }, [lessonId]);
 
   // Điểm lần làm gần nhất của từng phần (lịch sử đã sắp mới nhất trước).
@@ -77,14 +82,15 @@ export function HtmlLessonList() {
     }).catch(() => {});
   }, [lessonId, user]);
 
-  if (pages && pages.length === 1) return <Navigate to={`/lessons/${lessonId}/html/${pages[0].id}`} replace />;
+  if (pages?.length === 1 && lesson && !lesson.videoUrl) return <Navigate to={`/lessons/${lessonId}/html/${pages[0].id}`} replace />;
 
   return (
     <div>
       <PageHeader icon={FileCode2} color="#C2410C" title="Bài học tương tác" subtitle="Chọn phần muốn học" backTo={`/lessons/${lessonId}`} />
-      {pages === null && <p className="empty-state">Đang tải...</p>}
+      <LessonVideo url={lesson?.videoUrl} title={lesson?.title} />
+      {(pages === null || lesson === null) && <p className="empty-state">Đang tải...</p>}
       <div className="module-list">
-        {pages?.map((p, i) => (
+        {lesson && pages?.map((p, i) => (
           <Link key={p.id} to={`/lessons/${lessonId}/html/${p.id}`} className="module-row">
             <span className="module-row-icon" style={{ background: '#C2410C' }}>{i + 1}</span>
             <span className="module-row-body">
