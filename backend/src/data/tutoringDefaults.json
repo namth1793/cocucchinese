@@ -59,6 +59,6 @@
     { "q": "Có được học thử không?", "a": "Có, bạn học thử 1 buổi rồi mới quyết định học tiếp. Buổi học thử vẫn tính học phí như buổi thường." },
     { "q": "Học một thời gian thấy không hợp thì sao?", "a": "Bạn báo cho trung tâm để được đổi gia sư khác, không mất phí đổi." },
     { "q": "Đăng ký tìm gia sư có mất phí không?", "a": "Gửi đăng ký trên web không mất phí. Học phí được trao đổi và thống nhất với bạn trước khi bắt đầu học." },
-    { "q": "Số điện thoại của tôi có hiện trên web không?", "a": "Không. Số điện thoại của phụ huynh, học viên và gia sư chỉ trung tâm xem được để liên hệ xếp lớp." }
+    { "q": "Số điện thoại của tôi có hiện trên web không?", "a": "Không. Số điện thoại của bạn chỉ có trung tâm và gia sư nhận lớp của bạn xem được." }
   ]
 }

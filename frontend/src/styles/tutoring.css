@@ -173,3 +173,66 @@
 .att-modes { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .att-actions { display: flex; gap: 10px; }
 .att-save { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; background: var(--bg); }
+
+/* ---------- Tự động chốt đơn ---------- */
+.tt-tag { display: inline-block; }
+.tt-tag-ok { margin-left: 6px; background: #E7F6EC; color: #1E7A44; }
+.tt-tutor-price b { font-size: 19px; color: var(--s-red); }
+.tt-tutor .tt-tutor-price { margin-top: auto; }
+.tt-tutor .tt-tutor-price + .hs-btn { margin-top: 0; }
+.tt-note { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #FFF4E2; color: #6B3A06; line-height: 1.55; }
+.tt-label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
+.tt-progress { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 0 36px 16px 0; padding: 0; list-style: none; font-size: 14px; font-weight: 700; color: var(--s-muted); }
+.tt-progress li { display: inline-flex; align-items: center; gap: 6px; }
+.tt-progress b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--s-line); font-size: 13px; }
+.tt-progress .is-on { color: var(--s-red-dark); }
+.tt-progress .is-on b { background: var(--s-red); color: #fff; }
+.tt-back { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--s-red-dark); cursor: pointer; }
+.tt-days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
+.tt-days button { flex: none; display: grid; justify-items: center; min-width: 58px; min-height: 52px; padding: 7px 8px; border: 1px solid #E5D3B8; border-radius: 12px; background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: var(--s-ink); cursor: pointer; }
+.tt-days small { font-weight: 500; }
+.tt-days button:disabled { opacity: .4; cursor: not-allowed; }
+.tt-days button.is-on { background: var(--s-red); border-color: var(--s-red); color: #fff; }
+.tt-days button.is-on small { color: #fff; }
+.tt-per-week button { flex: 1; min-width: 0; place-items: center; font-size: 18px; }
+.tt-suggest { display: grid; gap: 12px; }
+.tt-suggest .tt-tutor { padding: 16px; gap: 10px; border-radius: 18px; }
+.tt-slots { width: 100%; border-collapse: separate; border-spacing: 5px; table-layout: fixed; }
+.tt-slots td:first-child { width: 46px; }
+.tt-slots th { font-size: 13.5px; font-weight: 700; text-align: center; padding: 0; }
+.tt-slots button { width: 100%; height: 38px; border: 1px solid #E5D3B8; border-radius: 9px; background: #fff; font-weight: 800; cursor: pointer; }
+.tt-slots button.is-on { background: #2E9958; border-color: #2E9958; color: #fff; }
+.tt-order { padding: 28px 16px 60px; }
+.tt-order > * { margin-bottom: 14px; }
+.tt-order h1, .tt-order h2 { font-family: var(--hs-sans); color: var(--s-ink); }
+.tt-order .card h2 { margin: 0 0 12px; font-size: 19px; }
+.tt-order .hs-btn { width: 100%; }
+.tt-order-head { display: flex; gap: 14px; align-items: flex-start; }
+.tt-order-head > svg { flex: none; margin-top: 2px; color: var(--s-red); }
+.tt-order-head.is-confirmed > svg, .tt-order-head.is-studying > svg { color: #2E9958; }
+.tt-order-head h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; text-wrap: balance; }
+.tt-order-head p { margin: 0 0 4px; }
+.tt-order-help { text-align: center; line-height: 1.7; color: var(--s-muted); }
+.tt-order-help a, .tt-class a { font-weight: 700; color: var(--s-red); white-space: nowrap; }
+.tt-order-help svg, .tt-class a svg { vertical-align: -3px; }
+.tt-change form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.tt-change label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+.tt-change select { padding: 11px 12px; border: 1px solid #E5D3B8; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
+.tt-portal-title { font-size: 26px; }
+.tt-class.is-awaiting_tutor { border: 2px solid var(--s-red); }
+.tt-class h2 { margin-top: 10px !important; }
+.tt-class p { margin: 0 0 8px; }
+.tt-class-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.tt-order .tt-check { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.tt-order .tt-check input { width: 20px; height: 20px; }
+.att-auto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.att-auto button { margin-left: auto; }
+.att-auto .is-missing { color: #8A4B08; }
+.att-card.has-alert { border: 2px solid #D97706; }
+.att-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; padding: 10px 12px; border-radius: 10px; background: #FFF1DC; color: #6B3A06; font-weight: 700; }
+.att-history { font-size: 14px; }
+.att-history li { margin: 4px 0; }
+@media (max-width: 480px) {
+  .tt-progress { flex-wrap: nowrap; justify-content: space-between; gap: 4px; margin-right: 32px; font-size: 12.5px; white-space: nowrap; }
+  .tt-progress b { width: 20px; height: 20px; font-size: 12px; }
+}

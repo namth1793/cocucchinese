@@ -22,6 +22,8 @@ app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(cors({ origin: process.env.FRONTEND_URL || '*' }));
 // Báo cáo vi phạm CSP gửi với Content-Type riêng, phải đặt trước express.json chung.
 app.use('/api/csp-report', require('./routes/cspReport'));
+// SePay ký trên nội dung gốc nên cũng đặt trước express.json.
+app.use('/api/sepay-webhook', require('./routes/sepay'));
 app.use(express.json({ limit: '5mb' }));
 // Bảng trắng gửi nét vẽ liên tục -> không ghi log từng lần, tránh đầy log.
 const isBoardTraffic = (req) => /^\/api\/rooms\/[^/]+\/board(\/stream)?$/.test(req.originalUrl.split('?')[0]);
@@ -133,6 +135,8 @@ async function start() {
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
   // Mail báo điểm + nhắc học khi nghỉ 3 ngày.
   require('./services/notifier').start();
+  // Đơn gia sư tự động: quá hạn thanh toán, quá giờ nhận lớp, hỏi thăm sau buổi thử.
+  require('./services/tutorBooking').start();
 }
 
 start();

@@ -7,6 +7,8 @@ Disallow: /account
 Disallow: /results
 Disallow: /review
 Disallow: /order/
+Disallow: /gia-su-tieng-trung/don/
+Disallow: /gia-su-tieng-trung/nhan-lop/
 Disallow: /dat-lai-mat-khau
 Disallow: /huy-nhan-email
 Disallow: /diem-danh

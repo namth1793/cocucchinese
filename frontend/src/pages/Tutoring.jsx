@@ -1,54 +1,47 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
-  BadgeCheck, BriefcaseBusiness, Check, ChevronDown, CircleCheck, Gift, GraduationCap, Headphones, MapPin, MessageCircle,
-  Mic, MonitorPlay, Rabbit, Search, UserRound, Video, X
+  Check, ChevronDown, CircleCheck, Gift, GraduationCap, Headphones, MapPin, MessageCircle, Mic, MonitorPlay, Rabbit, Search,
+  UserRound, Video
 } from 'lucide-react';
 import api from '../api/client';
 import { ADMIN_ZALO } from '../components/ZaloAdminNote';
+import BookingForm from '../components/tutoring/BookingForm';
+import SlotPicker from '../components/tutoring/SlotPicker';
+import TutorCard from '../components/tutoring/TutorCard';
+import Modal, { errorText } from '../components/tutoring/TutoringModal';
 import DEFAULTS from '../constants/tutoringDefaults.json';
-import { KIND_LABEL, MODE_LABEL, SUBJECTS, shrinkPhoto } from '../constants/tutoring';
-import { assetUrl } from '../utils/assetUrl';
+import { MODE_LABEL, SUBJECTS, shrinkPhoto } from '../constants/tutoring';
 import { usePublicSite } from '../utils/publicSite';
+
+// Khi web tự chốt đơn, 3 bước này thay cho các bước soạn trong Quản trị (viết cho cách ghép tay).
+const AUTO_STEPS = {
+  title: 'Có gia sư chỉ với 3 bước',
+  items: [
+    { title: 'Chọn lớp và giờ học', desc: 'Web gợi ý ngay 3 gia sư hợp nhất, kèm học phí từng người.' },
+    { title: 'Quét mã QR', desc: 'Đóng học phí 1 buổi học thử. Tiền về là web tự báo gia sư nhận lớp.' },
+    { title: 'Học thử 1 buổi', desc: 'Hợp thì học tiếp, chưa hợp thì đổi gia sư, không mất phí đổi.' }
+  ]
+};
 
 const PROGRAM_ICONS = [GraduationCap, MessageCircle, Rabbit];
 
 function useTutoring() {
-  const [data, setData] = useState({ content: null, tutors: [] });
+  const [data, setData] = useState({ content: null, tutors: [], auto: false });
   useEffect(() => {
     let alive = true;
     api.get('/tutoring').then((r) => { if (alive) setData(r.data); })
-      .catch(() => { if (alive) setData({ content: DEFAULTS, tutors: [] }); });
+      .catch(() => { if (alive) setData({ content: DEFAULTS, tutors: [], auto: false }); });
     return () => { alive = false; };
   }, []);
   return data;
 }
 
-function Modal({ label, onClose, children }) {
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    const before = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = before; };
-  }, [onClose]);
-  return (
-    <div className="os-modal tt-modal" role="dialog" aria-modal="true" aria-label={label}>
-      <div className="os-modal-box">
-        <button type="button" className="os-modal-x" onClick={onClose} aria-label="Đóng"><X size={20} /></button>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-const errorText = (err) => err.response?.data?.error || 'Gửi chưa được, bạn thử lại hoặc nhắn Zalo cho trung tâm nhé.';
-
 /** Form phụ huynh / học viên tìm gia sư -> Quản trị > Gia sư > Đơn tìm gia sư. */
 function FindForm({ subjects, initial, onClose }) {
   const [f, setF] = useState({
-    name: '', phone: '', learner: '', subject: initial.subject || subjects[0] || '', mode: 'hanoi', area: '',
-    tutorKind: 'any', schedule: '', message: ''
+    name: '', phone: '', learner: '', subject: subjects[0] || '', mode: 'hanoi', area: '',
+    tutorKind: 'any', schedule: '', message: '', ...initial.fields
   });
   const [state, setState] = useState({ busy: false, error: '', done: false });
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -65,7 +58,7 @@ function FindForm({ subjects, initial, onClose }) {
   return (
     <Modal label="Đăng ký tìm gia sư" onClose={onClose}>
       <h3>Đăng ký tìm gia sư</h3>
-      <p className="os-modal-sub">{initial.tutor ? `Bạn đang chọn gia sư ${initial.tutor.name}.` : 'Trung tâm sẽ liên hệ lại, giới thiệu gia sư và báo học phí cho bạn.'}</p>
+      <p className="os-modal-sub">{initial.notice || (initial.tutor ? `Bạn đang chọn gia sư ${initial.tutor.name}.` : 'Trung tâm sẽ liên hệ lại, giới thiệu gia sư và báo học phí cho bạn.')}</p>
       {state.done ? (
         <p className="os-modal-ok">Đã nhận đăng ký! Trung tâm sẽ gọi hoặc nhắn Zalo cho bạn để sắp xếp gia sư.</p>
       ) : (
@@ -100,9 +93,9 @@ function FindForm({ subjects, initial, onClose }) {
 }
 
 /** Form giáo viên / sinh viên đăng ký làm gia sư -> chờ quản trị duyệt mới hiện lên web. */
-function ApplyForm({ onClose }) {
+function ApplyForm({ auto, onClose }) {
   const [f, setF] = useState({
-    name: '', phone: '', email: '', kind: 'student', level: '', school: '', experience: '', subjects: [], modes: [], area: '', bio: '', consent: false
+    name: '', phone: '', email: '', kind: 'student', level: '', school: '', experience: '', subjects: [], modes: [], area: '', availability: [], bio: '', consent: false
   });
   const [photo, setPhoto] = useState(null);
   const [state, setState] = useState({ busy: false, error: '', done: false });
@@ -136,7 +129,7 @@ function ApplyForm({ onClose }) {
           <label>Bạn là
             <select value={f.kind} onChange={set('kind')}><option value="student">Sinh viên</option><option value="teacher">Giáo viên</option></select>
           </label>
-          <label>Email (không bắt buộc)<input type="email" value={f.email} onChange={set('email')} maxLength={120} autoComplete="email" /></label>
+          <label>{auto ? 'Email (để nhận tin có lớp)' : 'Email (không bắt buộc)'}<input type="email" required={auto} value={f.email} onChange={set('email')} maxLength={120} autoComplete="email" /></label>
           <label>Trình độ tiếng Trung<input value={f.level} onChange={set('level')} required maxLength={120} placeholder="VD: HSK 5, HSKK trung cấp" /></label>
           <label>Trường / chuyên ngành<input value={f.school} onChange={set('school')} maxLength={150} /></label>
           <label className="tt-wide">Kinh nghiệm dạy<input value={f.experience} onChange={set('experience')} maxLength={150} placeholder="VD: 2 năm dạy kèm trẻ em. Chưa có thì ghi chưa có" /></label>
@@ -147,6 +140,9 @@ function ApplyForm({ onClose }) {
             {Object.entries(MODE_LABEL).map(([k, l]) => <label key={k} className="tt-check"><input type="checkbox" checked={f.modes.includes(k)} onChange={toggle('modes', k)} />{l}</label>)}
           </fieldset>
           {f.modes.includes('hanoi') && <label className="tt-wide">Khu vực dạy được<input value={f.area} onChange={set('area')} maxLength={150} /></label>}
+          <fieldset className="tt-wide"><legend>Lịch rảnh trong tuần</legend>
+            <SlotPicker value={f.availability} onChange={(availability) => setF((x) => ({ ...x, availability }))} />
+          </fieldset>
           <label className="tt-wide">Giới thiệu ngắn<textarea rows={3} value={f.bio} onChange={set('bio')} maxLength={800} /></label>
           <label className="tt-wide">Ảnh chân dung (không bắt buộc)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files[0] || null)} /></label>
           <label className="tt-check tt-wide"><input type="checkbox" checked={f.consent} onChange={(e) => setF((x) => ({ ...x, consent: e.target.checked }))} required />
@@ -159,35 +155,10 @@ function ApplyForm({ onClose }) {
   );
 }
 
-function TutorCard({ t, onChoose }) {
-  return (
-    <article className="tt-tutor">
-      <div className="tt-tutor-top">
-        {t.photoUrl
-          ? <img src={assetUrl(t.photoUrl)} alt={`Gia sư ${t.name}`} loading="lazy" />
-          : <span className="tt-avatar" aria-hidden="true"><UserRound size={34} /></span>}
-        <div>
-          <h3>{t.name}</h3>
-          <span className="tt-tag">{KIND_LABEL[t.kind]}</span>
-        </div>
-      </div>
-      <ul>
-        {t.level && <li><BadgeCheck size={16} />{t.level}</li>}
-        {t.school && <li><GraduationCap size={16} />{t.school}</li>}
-        {t.experience && <li><BriefcaseBusiness size={16} />{t.experience}</li>}
-        {t.modes.length > 0 && <li><MapPin size={16} />{t.modes.map((m) => MODE_LABEL[m]).join(', ')}{t.area && t.modes.includes('hanoi') ? ` (${t.area})` : ''}</li>}
-      </ul>
-      {t.subjects && <p className="tt-tutor-sub">Dạy: {t.subjects}</p>}
-      {t.bio && <p className="tt-tutor-bio">{t.bio}</p>}
-      <button type="button" className="hs-btn hs-btn-ghost" onClick={() => onChoose(t)}>Chọn gia sư này</button>
-    </article>
-  );
-}
-
 /** Trang "Gia sư tiếng Trung" (/gia-su-tieng-trung). Nội dung sửa ở Quản trị > Gia sư tiếng Trung. */
 export default function Tutoring() {
   const { content: site } = usePublicSite();
-  const { content, tutors } = useTutoring();
+  const { content, tutors, auto } = useTutoring();
   const { hash } = useLocation();
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState({});
@@ -200,7 +171,8 @@ export default function Tutoring() {
 
   if (!content) return <div className="page-loading" aria-busy="true">Đang tải…</div>;
 
-  const { hero, promo, programs, pricing, roadmap, standards, steps, faq } = content;
+  const { hero, promo, programs, pricing, roadmap, standards, faq } = content;
+  const steps = auto ? AUTO_STEPS : content.steps;
   const open = (which, info = {}) => { setPicked(info); setParams({ 'dang-ky': which }, { replace: true, preventScrollReset: true }); };
   const close = () => { setPicked({}); setParams({}, { replace: true, preventScrollReset: true }); };
   const hotline = site?.contact?.hotline || ADMIN_ZALO;
@@ -271,7 +243,7 @@ export default function Tutoring() {
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                   <ul>{p.items.map((x) => <li key={x}><CircleCheck size={17} />{x}</li>)}</ul>
-                  <button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim', { subject: p.title })}>{p.buttonLabel || 'Đăng ký'}</button>
+                  <button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim', { fields: { subject: p.title } })}>{p.buttonLabel || 'Đăng ký'}</button>
                 </article>
               );
             })}
@@ -357,8 +329,11 @@ export default function Tutoring() {
       {/* Điện thoại: nút đăng ký luôn nằm cuối màn hình */}
       <div className="tt-bar"><button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim')}>Đăng ký tìm gia sư</button></div>
 
-      {form === 'tim' && <FindForm subjects={subjects} initial={picked} onClose={close} />}
-      {form === 'lam' && <ApplyForm onClose={close} />}
+      {/* Web không gợi ý được ai thì chuyển sang form gửi đơn cho trung tâm, giữ nguyên phần đã điền */}
+      {form === 'tim' && (auto && !picked.manual
+        ? <BookingForm subjects={subjects} initial={picked} onClose={close} onManual={(fields, notice) => setPicked({ ...picked, fields, notice, manual: true })} />
+        : <FindForm subjects={subjects} initial={picked} onClose={close} />)}
+      {form === 'lam' && <ApplyForm auto={auto} onClose={close} />}
     </div>
   );
 }

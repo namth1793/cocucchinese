@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { ExternalLink, ImagePlus, Phone, Plus, Trash2 } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
-import { KIND_LABEL, MODE_LABEL, shrinkPhoto } from '../../constants/tutoring';
+import SlotPicker from '../../components/tutoring/SlotPicker';
+import { formatVnd } from '../../constants/enrollment';
+import { KIND_LABEL, MODE_LABEL, formatWhen, shrinkPhoto } from '../../constants/tutoring';
 import { assetUrl } from '../../utils/assetUrl';
 import { telHref } from '../../utils/publicSite';
 import { Field, ListEditor, Section } from './AdminHomepage';
@@ -41,20 +43,72 @@ function Note({ value, onSave }) {
   );
 }
 
-function Requests({ items, tutors, onPatch, onRemove }) {
-  const [filter, setFilter] = useState('new');
+const STAGE = {
+  awaiting_payment: 'Chờ khách chuyển tiền', awaiting_tutor: 'Chờ gia sư nhận lớp', confirmed: 'Đã chốt, chờ học thử',
+  trial_done: 'Đã học thử, chờ khách quyết định', studying: 'Đang học', expired: 'Quá hạn thanh toán', cancelled: 'Đã đóng'
+};
+
+/** Trạng thái tự động chốt đơn + nút bật tắt. */
+function AutoBar({ auto, canEdit, onToggle }) {
+  const missing = [!auto.sepay && 'mã SePay', !auto.mail && 'gửi email (Brevo)'].filter(Boolean);
+  return (
+    <div className="att-auto">
+      <b>Tự động chốt đơn: {auto.on ? 'đang chạy' : 'chưa chạy'}</b>
+      {missing.length > 0 && <span className="is-missing">Còn thiếu {missing.join(' và ')}. Trong lúc này khách vẫn gửi đơn để bạn ghép tay.</span>}
+      {canEdit && <button type="button" className="btn-secondary" onClick={() => onToggle(!auto.enabled)}>{auto.enabled ? 'Tắt' : 'Bật lại'}</button>}
+    </div>
+  );
+}
+
+/** Phần dưới của đơn tự động: web tự làm, trung tâm chỉ can thiệp khi cần. */
+function AutoPanel({ x, tutors, canPay, onAction }) {
+  const [pick, setPick] = useState('');
+  const received = (x.payments || []).reduce((sum, p) => sum + p.amount, 0);
+  const open = !['expired', 'cancelled'].includes(x.stage);
+  const left = x.due ? x.due.amount - x.due.paid : 0;
+  const act = (action, body = {}, ask = '') => () => { if (!ask || window.confirm(ask)) onAction(x, action, body); };
+  return (
+    <>
+      {x.alert && <div className="att-alert" role="alert"><span>{x.alert}</span><button type="button" className="btn-secondary" onClick={act('resolve')}>Đã xử lý</button></div>}
+      <details className="att-history">
+        <summary>Lịch sử đơn {x.code}, đã nhận {formatVnd(received)}</summary>
+        <ul>{(x.history || []).map((h, i) => <li key={i}>{new Date(h.at).toLocaleString('vi-VN')}: {h.text}</li>)}</ul>
+        <a href={`/gia-su-tieng-trung/don/${x.token}`} target="_blank" rel="noreferrer">Mở trang đơn của khách</a>
+      </details>
+      <footer>
+        {canPay && open && x.due && <button type="button" className="btn-secondary" onClick={act('paid', {}, `Xác nhận đã nhận đủ ${formatVnd(left)} của đơn ${x.code}?`)}>Đã nhận {formatVnd(left)}</button>}
+        {['awaiting_tutor', 'confirmed', 'trial_done', 'studying'].includes(x.stage) && (
+          <>
+            <label>Ghép tay gia sư khác
+              <select value={pick} onChange={(e) => setPick(e.target.value)}>
+                <option value="">Chọn gia sư</option>
+                {tutors.filter((t) => t.status === 'approved' && t.id !== x.tutorId).map((t) => <option key={t.id} value={t.id}>{t.name} ({KIND_LABEL[t.kind]}, {t.phone})</option>)}
+              </select>
+            </label>
+            <button type="button" className="btn-secondary" disabled={!pick} onClick={act('assign', { tutorId: pick }, 'Ghép lớp với gia sư này? Bạn nhớ gọi báo gia sư nhé.')}>Ghép</button>
+          </>
+        )}
+        {open && <button type="button" className="btn-secondary" onClick={act('cancel', {}, `Đóng đơn ${x.code}?${received ? ` Khách đã trả ${formatVnd(received)}, bạn tự hoàn tiền nếu cần.` : ''}`)}>Đóng đơn</button>}
+      </footer>
+    </>
+  );
+}
+
+function Requests({ items, tutors, canPay, onPatch, onAction, onRemove }) {
+  const alerts = items.filter((x) => x.alert).length;
+  const [filter, setFilter] = useState(alerts ? 'alert' : 'new');
   const count = (s) => items.filter((x) => x.status === s).length;
-  const shown = items.filter((x) => filter === 'all' || x.status === filter);
+  const shown = items.filter((x) => filter === 'all' || (filter === 'alert' ? x.alert : x.status === filter));
   const nameOf = (id) => tutors.find((t) => t.id === id)?.name || 'gia sư đã xoá';
   return (
     <>
-      <Tabs value={filter} onChange={setFilter} items={[...Object.entries(REQUEST_STATUS).map(([k, l]) => [k, `${l} (${count(k)})`]), ['all', `Tất cả (${items.length})`]]} />
+      <Tabs value={filter} onChange={setFilter} items={[...(alerts || filter === 'alert' ? [['alert', `Cần xử lý (${alerts})`]] : []), ...Object.entries(REQUEST_STATUS).map(([k, l]) => [k, `${l} (${count(k)})`]), ['all', `Tất cả (${items.length})`]]} />
       {!shown.length && <p className="empty-state">Không có đơn nào.</p>}
       <div className="att-list">
         {shown.map((x) => (
-          <article key={x.id} className="att-card">
+          <article key={x.id} className={`att-card ${x.alert ? 'has-alert' : ''}`}>
             <header>
-              <div><h3>{x.name}</h3><Contact phone={x.phone} /></div>
+              <div><h3>{x.name} {x.auto && <small>{STAGE[x.stage]}</small>}</h3><Contact phone={x.phone} /></div>
               <time dateTime={x.createdAt}>{new Date(x.createdAt).toLocaleString('vi-VN')}</time>
             </header>
             <dl>
@@ -62,25 +116,35 @@ function Requests({ items, tutors, onPatch, onRemove }) {
               <div><dt>Người học</dt><dd>{x.learner || '—'}</dd></div>
               <div><dt>Hình thức</dt><dd>{MODE_LABEL[x.mode]}{x.area && x.mode === 'hanoi' ? `: ${x.area}` : ''}</dd></div>
               <div><dt>Gia sư muốn</dt><dd>{x.wantedTutorId ? nameOf(x.wantedTutorId) : WANT[x.tutorKind]}</dd></div>
-              <div><dt>Lịch rảnh</dt><dd>{x.schedule || '—'}</dd></div>
+              {x.auto
+                ? (
+                  <>
+                    <div><dt>Học thử</dt><dd>{formatWhen(x.trialAt)}</dd></div>
+                    <div><dt>Học phí 1 buổi</dt><dd>{formatVnd(x.price)}</dd></div>
+                    <div><dt>{x.offer ? 'Đang mời' : 'Gia sư nhận lớp'}</dt><dd>{x.offer ? nameOf(x.offer.tutorId) : x.tutorId ? nameOf(x.tutorId) : '—'}</dd></div>
+                  </>
+                )
+                : <div><dt>Lịch rảnh</dt><dd>{x.schedule || '—'}</dd></div>}
             </dl>
             {x.message && <p className="att-msg">{x.message}</p>}
             <Note value={x.note} onSave={(note) => onPatch(x.id, { note })} />
-            <footer>
-              <label>Ghép với gia sư
-                <select value={x.tutorId || ''} onChange={(e) => onPatch(x.id, { tutorId: e.target.value, ...(e.target.value ? { status: 'matched' } : {}) })}>
-                  <option value="">Chưa ghép</option>
-                  {x.tutorId && !tutors.some((t) => t.id === x.tutorId) && <option value={x.tutorId}>Gia sư đã xoá</option>}
-                  {tutors.filter((t) => t.status !== 'pending' || t.id === x.tutorId).map((t) => <option key={t.id} value={t.id}>{t.name} ({KIND_LABEL[t.kind]}, {t.phone})</option>)}
-                </select>
-              </label>
-              <label>Trạng thái
-                <select value={x.status} onChange={(e) => onPatch(x.id, { status: e.target.value })}>
-                  {Object.entries(REQUEST_STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-                </select>
-              </label>
-              <button type="button" className="btn-danger" onClick={() => onRemove(x)}><Trash2 size={14} /> Xoá</button>
-            </footer>
+            {x.auto ? <AutoPanel x={x} tutors={tutors} canPay={canPay} onAction={onAction} /> : (
+              <footer>
+                <label>Ghép với gia sư
+                  <select value={x.tutorId || ''} onChange={(e) => onPatch(x.id, { tutorId: e.target.value, ...(e.target.value ? { status: 'matched' } : {}) })}>
+                    <option value="">Chưa ghép</option>
+                    {x.tutorId && !tutors.some((t) => t.id === x.tutorId) && <option value={x.tutorId}>Gia sư đã xoá</option>}
+                    {tutors.filter((t) => t.status !== 'pending' || t.id === x.tutorId).map((t) => <option key={t.id} value={t.id}>{t.name} ({KIND_LABEL[t.kind]}, {t.phone})</option>)}
+                  </select>
+                </label>
+                <label>Trạng thái
+                  <select value={x.status} onChange={(e) => onPatch(x.id, { status: e.target.value })}>
+                    {Object.entries(REQUEST_STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                  </select>
+                </label>
+                <button type="button" className="btn-danger" onClick={() => onRemove(x)}><Trash2 size={14} /> Xoá</button>
+              </footer>
+            )}
           </article>
         ))}
       </div>
@@ -88,7 +152,7 @@ function Requests({ items, tutors, onPatch, onRemove }) {
   );
 }
 
-const BLANK = { name: '', phone: '', email: '', kind: 'student', level: '', school: '', experience: '', subjects: '', modes: ['online'], area: '', bio: '', status: 'approved' };
+const BLANK = { name: '', phone: '', email: '', kind: 'student', level: '', school: '', experience: '', subjects: '', modes: ['online'], area: '', availability: [], price: '', bio: '', status: 'approved' };
 
 function TutorForm({ tutor, onSaved, onCancel }) {
   const [f, setF] = useState(tutor || BLANK);
@@ -128,9 +192,11 @@ function TutorForm({ tutor, onSaved, onCancel }) {
         <Field label="Kinh nghiệm dạy" value={f.experience} onChange={set('experience')} />
         <Field label="Có thể dạy" placeholder="VD: Trẻ em, Giao tiếp" value={f.subjects} onChange={set('subjects')} />
         <Field label="Khu vực ở Hà Nội" value={f.area} onChange={set('area')} />
+        <Field label="Học phí 1 buổi (đồng)" type="number" hint="Để trống thì lấy mức thấp nhất trong bảng học phí. Giá luôn nằm trong khung của bảng" value={f.price} onChange={set('price')} />
         <Field label="Trạng thái" value={f.status} onChange={set('status')} options={Object.entries(TUTOR_STATUS).map(([value, label]) => ({ value, label }))} />
       </div>
       <div className="att-modes">Hình thức dạy: {Object.entries(MODE_LABEL).map(([k, l]) => <label key={k}><input type="checkbox" checked={f.modes.includes(k)} onChange={toggle(k)} /> {l}</label>)}</div>
+      <div className="form-field"><label>Lịch rảnh trong tuần</label><SlotPicker value={f.availability || []} onChange={set('availability')} /></div>
       <Field label="Giới thiệu" textarea value={f.bio} onChange={set('bio')} />
       <label className="btn-secondary hpa-upload" style={{ justifySelf: 'start' }}><ImagePlus size={15} /> {photo ? photo.name : f.photoUrl ? 'Đổi ảnh' : 'Chọn ảnh'}
         <input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files[0] || null)} />
@@ -142,6 +208,18 @@ function TutorForm({ tutor, onSaved, onCancel }) {
       </div>
     </form>
   );
+}
+
+/** Đưa link nhận lớp cho gia sư khi họ mất mail. */
+function PortalLink({ id }) {
+  const [text, setText] = useState('');
+  const copy = async () => {
+    try {
+      const { data } = await api.post(`/tutoring/tutors/${id}/portal-link`);
+      try { await navigator.clipboard.writeText(data.url); setText('Đã chép link'); } catch (e) { setText(data.url); }
+    } catch (e) { setText(errorText(e)); }
+  };
+  return <><button type="button" className="btn-secondary" onClick={copy}>Chép link nhận lớp</button>{text && <small style={{ overflowWrap: 'anywhere' }}>{text}</small>}</>;
 }
 
 function Tutors({ items, canEdit, onPatch, onSaved, onRemove }) {
@@ -173,6 +251,8 @@ function Tutors({ items, canEdit, onPatch, onSaved, onRemove }) {
               <div><dt>Hình thức</dt><dd>{t.modes.map((m) => MODE_LABEL[m]).join(', ') || '—'}{t.area ? ` (${t.area})` : ''}</dd></div>
             </dl>
             {t.bio && <p className="att-msg">{t.bio}</p>}
+            {t.status === 'approved' && !t.email && <p className="att-alert">Thiếu email nên web chưa tự gửi lớp cho gia sư này được.</p>}
+            {t.paused && <p className="att-alert">Gia sư đang tạm nghỉ nhận lớp mới.</p>}
             {canEdit && (
               <>
                 <Note value={t.note} onSave={(note) => onPatch(t.id, { note })} />
@@ -181,6 +261,7 @@ function Tutors({ items, canEdit, onPatch, onSaved, onRemove }) {
                     ? <button type="button" className="btn-secondary" onClick={() => onPatch(t.id, { status: 'hidden' })}>Ẩn khỏi web</button>
                     : <button type="button" className="btn-primary" onClick={() => onPatch(t.id, { status: 'approved' })}>{t.status === 'pending' ? 'Duyệt và hiện lên web' : 'Hiện lại'}</button>}
                   <button type="button" className="btn-secondary" onClick={() => setEditing(t)}>Sửa</button>
+                  {t.status === 'approved' && <PortalLink id={t.id} />}
                   <button type="button" className="btn-danger" onClick={() => onRemove(t)}><Trash2 size={14} /> Xoá</button>
                 </footer>
               </>
@@ -316,8 +397,8 @@ export default function AdminTutoring() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    Promise.all([api.get('/tutoring/requests'), api.get('/tutoring/tutors'), api.get('/tutoring')])
-      .then(([r, t, c]) => setData({ requests: r.data, tutors: t.data, content: c.data.content }))
+    Promise.all([api.get('/tutoring/requests'), api.get('/tutoring/tutors'), api.get('/tutoring'), api.get('/tutoring/auto').catch(() => ({ data: null }))])
+      .then(([r, t, c, a]) => setData({ requests: r.data, tutors: t.data, content: c.data.content, auto: a.data }))
       .catch((e) => setError(errorText(e)));
   }, []);
 
@@ -330,6 +411,8 @@ export default function AdminTutoring() {
     if (!window.confirm(`Xoá ${what} của ${item.name}? Không khôi phục lại được.`)) return;
     run(async () => { await api.delete(`/tutoring/${path}/${item.id}`); setData((d) => ({ ...d, [key]: d[key].filter((x) => x.id !== item.id) })); });
   };
+  const act = (x, action, body) => run(async () => replace('requests', (await api.post(`/tutoring/requests/${x.id}/${action === 'paid' ? 'paid' : 'action'}`, { action, ...body })).data));
+  const toggleAuto = (enabled) => run(async () => { const auto = (await api.put('/tutoring/auto', { enabled })).data; setData((d) => ({ ...d, auto })); });
   const fresh = data.requests.filter((x) => x.status === 'new').length;
   const pending = data.tutors.filter((x) => x.status === 'pending').length;
 
@@ -338,9 +421,10 @@ export default function AdminTutoring() {
       <h2 style={{ marginTop: 0 }}>Gia sư tiếng Trung</h2>
       <p className="page-sub">Xem đơn đăng ký, ghép lớp với gia sư{canEdit ? ', duyệt hồ sơ và sửa học phí' : ''}.</p>
       <a href="/gia-su-tieng-trung" target="_blank" rel="noreferrer" className="hpa-preview-link"><ExternalLink size={15} /> Xem trang Gia sư</a>
+      {data.auto && <AutoBar auto={data.auto} canEdit={canEdit} onToggle={toggleAuto} />}
       <Tabs value={tab} onChange={setTab} items={[['requests', `Đơn tìm gia sư (${fresh} mới)`], ['tutors', `Gia sư (${pending} chờ duyệt)`], ...(canEdit ? [['content', 'Học phí & nội dung']] : [])]} />
       {error && <p className="form-error" role="alert">{error}</p>}
-      {tab === 'requests' && <Requests items={data.requests} tutors={data.tutors} onPatch={patch('requests', 'requests')} onRemove={remove('requests', 'requests', 'đơn')} />}
+      {tab === 'requests' && <Requests items={data.requests} tutors={data.tutors} canPay={canEdit} onPatch={patch('requests', 'requests')} onAction={act} onRemove={remove('requests', 'requests', 'đơn')} />}
       {tab === 'tutors' && <Tutors items={data.tutors} canEdit={canEdit} onPatch={patch('tutors', 'tutors')} onSaved={(t) => replace('tutors', t)} onRemove={remove('tutors', 'tutors', 'hồ sơ')} />}
       {/* Giữ nguyên form khi chuyển tab để không mất phần đang sửa. */}
       {canEdit && <div hidden={tab !== 'content'}><Content initial={data.content} onSaved={(content) => setData((d) => ({ ...d, content }))} /></div>}

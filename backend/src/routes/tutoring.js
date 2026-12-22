@@ -8,6 +8,8 @@ const asyncHandler = require('../utils/asyncHandler');
 const { clean, T, obj, list } = require('./homepage').content;
 // Bản sao ở frontend/src/constants/tutoringDefaults.json (trang vẫn hiện khi máy chủ lỗi) - sửa thì sửa cả hai.
 const DEFAULTS = require('../data/tutoringDefaults.json');
+const booking = require('../services/tutorBooking');
+const { SLOTS } = require('../utils/tutorMatch');
 
 const router = express.Router();
 
@@ -15,6 +17,7 @@ const router = express.Router();
  * Mục Gia sư tiếng Trung (/gia-su-tieng-trung):
  *  - Khách gửi đơn tìm gia sư (tutorRequests) hoặc đăng ký làm gia sư (tutors, chờ duyệt).
  *  - Người có quyền "consultations" xem đơn và ghép lớp; duyệt / sửa hồ sơ gia sư và sửa học phí chỉ quản trị chính.
+ *  - Đặt lịch, thanh toán, nhận lớp tự động: services/tutorBooking.js (chỉ chạy khi đã cài SePay và gửi mail).
  *  - Số điện thoại, email, ghi chú của gia sư không bao giờ có trong API công khai.
  */
 const PHONE_RE = /^\+?[0-9 .-]{8,20}$/;
@@ -43,6 +46,10 @@ const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const pick = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
 const modesOf = (v) => MODES.filter((m) => Array.isArray(v) && v.includes(m));
 
+const slotsOf = (v) => SLOTS.filter((x) => Array.isArray(v) && v.includes(x));
+/** Học phí 1 buổi riêng của gia sư, 0 = theo mức thấp nhất trong bảng học phí. */
+const priceOf = (v) => { const n = Math.round(Number(v)); return n >= 20000 && n <= 5000000 ? n : 0; };
+
 async function loadContent() {
   const doc = await db.find('settings', 'tutoring');
   return clean(SCHEMA, (doc && doc.value) || {}, DEFAULTS);
@@ -61,6 +68,7 @@ function tutorFields(b) {
     subjects: str(b.subjects, 200),
     modes: modesOf(b.modes),
     area: str(b.area, 150),
+    availability: slotsOf(b.availability),
     bio: str(b.bio, 800)
   };
 }
@@ -103,6 +111,7 @@ router.get('/', asyncHandler(async (req, res) => {
   const tutors = await db.findWhere('tutors', (t) => t.status === 'approved');
   res.json({
     content: await loadContent(),
+    auto: await booking.isOn(),
     tutors: [...tutors].sort((a, b) => String(b.approvedAt || '').localeCompare(String(a.approvedAt || ''))).map(publicTutor)
   });
 }));
@@ -110,21 +119,37 @@ router.get('/', asyncHandler(async (req, res) => {
 const tooMany = { error: 'Bạn gửi quá nhiều lần, vui lòng thử lại sau ít phút.' };
 const submitLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 8, message: tooMany });
 
-router.post('/requests', submitLimit, asyncHandler(async (req, res) => {
-  const b = req.body || {};
-  const f = { name: str(b.name, 100), phone: str(b.phone, 20) };
-  const error = contactError(f);
-  if (error) return res.status(400).json({ error });
-  const wanted = typeof b.tutorId === 'string' ? await db.find('tutors', b.tutorId) : null;
-  const item = await db.insert('tutorRequests', {
-    ...f,
+/** Lỗi nghiệp vụ của tutorBooking trả đúng mã + lời nhắn, lỗi khác để server.js xử lý. */
+const bookingRoute = (fn) => asyncHandler(async (req, res) => {
+  try { await fn(req, res); } catch (e) {
+    if (!(e instanceof booking.BookingError)) throw e;
+    res.status(e.status).json({ error: e.message });
+  }
+});
+
+function requestFields(b) {
+  return {
+    name: str(b.name, 100),
+    phone: str(b.phone, 20),
+    email: str(b.email, 120).toLowerCase(),
     learner: str(b.learner, 100),
     subject: str(b.subject, 80),
     mode: pick(b.mode, MODES, 'online'),
     area: str(b.area, 150),
     tutorKind: pick(b.tutorKind, KINDS, 'any'),
     schedule: str(b.schedule, 200),
-    message: str(b.message, 1000),
+    message: str(b.message, 1000)
+  };
+}
+
+router.post('/requests', submitLimit, asyncHandler(async (req, res) => {
+  const b = req.body || {};
+  const f = requestFields(b);
+  const error = contactError(f);
+  if (error) return res.status(400).json({ error });
+  const wanted = typeof b.tutorId === 'string' ? await db.find('tutors', b.tutorId) : null;
+  const item = await db.insert('tutorRequests', {
+    ...f,
     wantedTutorId: wanted && wanted.status === 'approved' ? wanted.id : '',
     tutorId: '',
     status: 'new',
@@ -133,12 +158,60 @@ router.post('/requests', submitLimit, asyncHandler(async (req, res) => {
   res.status(201).json({ id: item.id });
 }));
 
+// ---------- Tự động chốt đơn: khách ----------
+const lookupLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, message: tooMany });
+
+/** Gợi ý tối đa 3 gia sư hợp nhất. order = mã xem đơn khi khách đang đổi gia sư. */
+router.post('/match', lookupLimit, bookingRoute(async (req, res) => {
+  if (!(await booking.isOn())) return res.json({ tutors: [] });
+  const b = req.body || {};
+  const old = b.order ? await booking.byToken(b.order) : null;
+  const f = old ? { ...old, tutorKind: 'any' } : requestFields(b);
+  const trialAt = booking.checkTrialAt(b.trialAt);
+  const skip = old ? [...(old.tried || []), old.tutorId] : [];
+  const found = (await booking.match({ ...f, kind: f.tutorKind, trialAt, tutorId: str(b.tutorId, 60) }, old ? old.id : ''))
+    .filter((x) => !skip.includes(x.tutor.id));
+  res.json({ tutors: found.slice(0, 3).map((x) => ({ ...publicTutor(x.tutor), price: x.price, near: x.near, free: x.free })) });
+}));
+
+router.post('/bookings', submitLimit, bookingRoute(async (req, res) => {
+  if (!(await booking.isOn())) return res.status(409).json({ error: 'Đặt lịch tự động đang tạm tắt, bạn tải lại trang rồi gửi đăng ký nhé' });
+  const b = req.body || {};
+  const f = requestFields(b);
+  const error = contactError(f) || (f.mode === 'hanoi' && !f.area && 'Vui lòng nhập khu vực học');
+  if (error) return res.status(400).json({ error });
+  const item = await booking.book(f, str(b.tutorId, 60), b.trialAt);
+  res.status(201).json({ token: item.token });
+}));
+
+const sendOrder = async (res, item) => res.json(await booking.customerView(item, publicTutor));
+router.get('/bookings/:token', bookingRoute(async (req, res) => sendOrder(res, await booking.byToken(req.params.token))));
+router.post('/bookings/:token/continue', lookupLimit, bookingRoute(async (req, res) => sendOrder(res, await booking.continueLessons(req.params.token, req.body?.perWeek))));
+router.post('/bookings/:token/change', lookupLimit, bookingRoute(async (req, res) => sendOrder(res, await booking.changeTutor(req.params.token, str(req.body?.tutorId, 60), req.body?.trialAt))));
+
+// ---------- Tự động chốt đơn: trang riêng của gia sư (đường dẫn bí mật gửi qua mail) ----------
+const sendPortal = async (res, token) => res.json(await booking.tutorView(await booking.tutorByToken(token)));
+router.get('/portal/:token', bookingRoute(async (req, res) => sendPortal(res, req.params.token)));
+router.patch('/portal/:token', lookupLimit, bookingRoute(async (req, res) => {
+  const tutor = await booking.tutorByToken(req.params.token);
+  const patch = {};
+  if (Array.isArray(req.body?.availability)) patch.availability = slotsOf(req.body.availability);
+  if (typeof req.body?.paused === 'boolean') patch.paused = req.body.paused;
+  await db.update('tutors', tutor.id, patch);
+  await sendPortal(res, req.params.token);
+}));
+router.post('/portal/:token/classes/:id', lookupLimit, bookingRoute(async (req, res) => {
+  await booking.answer(req.params.token, req.params.id, req.body?.accept === true);
+  await sendPortal(res, req.params.token);
+}));
+
 // Form làm gia sư gửi multipart: "data" (JSON) + "photo" (không bắt buộc).
 router.post('/applications', submitLimit, mediaUpload.single('photo'), asyncHandler(async (req, res) => {
   let b;
   try { b = JSON.parse(req.body?.data || '{}') || {}; } catch (e) { return res.status(400).json({ error: 'Dữ liệu không hợp lệ' }); }
   const f = tutorFields(b);
   const error = contactError(f)
+    || (!f.email && (await booking.isOn()) && 'Vui lòng nhập email để nhận thông báo có lớp')
     || (!f.level && 'Vui lòng nhập trình độ tiếng Trung')
     || (!f.modes.length && 'Vui lòng chọn hình thức dạy')
     || (b.consent !== true && 'Bạn cần đồng ý để trung tâm lưu và hiển thị hồ sơ')
@@ -150,6 +223,8 @@ router.post('/applications', submitLimit, mediaUpload.single('photo'), asyncHand
 }));
 
 // ---------- Quản trị ----------
+// Mã trang nhận lớp là chìa khoá riêng của gia sư, chỉ lấy qua nút "Chép link nhận lớp".
+const adminTutor = ({ portalToken, ...t }) => t;
 const newest = (items) => [...items].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const leads = [requireAuth, requirePerm('consultations')];
 const mainAdmin = [requireAuth, requireRole('admin')];
@@ -161,6 +236,10 @@ router.get('/requests', leads, asyncHandler(async (req, res) => {
 router.patch('/requests/:id', leads, asyncHandler(async (req, res) => {
   const b = req.body || {};
   const patch = {};
+  const current = await db.find('tutorRequests', req.params.id);
+  if (current && current.auto && (b.status !== undefined || b.tutorId !== undefined)) {
+    return res.status(400).json({ error: 'Đơn tự động: dùng các nút riêng trên đơn để ghép gia sư hoặc đóng đơn' });
+  }
   if (REQUEST_STATUSES.includes(b.status)) patch.status = b.status;
   if (typeof b.note === 'string') patch.note = b.note.slice(0, 1000);
   if (typeof b.tutorId === 'string') {
@@ -172,13 +251,25 @@ router.patch('/requests/:id', leads, asyncHandler(async (req, res) => {
   res.json(updated);
 }));
 
+// Đơn tự động: xác nhận tiền chỉ quản trị chính, giống đơn mua khoá học.
+router.post('/requests/:id/paid', mainAdmin, bookingRoute(async (req, res) => {
+  const item = await booking.adminAction(req.params.id, 'paid');
+  await db.logActivity(req.user.id, 'tutoring_paid', { requestId: item.id });
+  res.json(item);
+}));
+router.post('/requests/:id/action', leads, bookingRoute(async (req, res) => {
+  const { action, tutorId } = req.body || {};
+  if (!['resolve', 'cancel', 'assign'].includes(action)) return res.status(400).json({ error: 'Thao tác không hợp lệ' });
+  res.json(await booking.adminAction(req.params.id, action, tutorId));
+}));
+
 router.delete('/requests/:id', leads, asyncHandler(async (req, res) => {
   if (!(await db.remove('tutorRequests', req.params.id))) return res.status(404).json({ error: 'Không tìm thấy' });
   res.json({ ok: true });
 }));
 
 router.get('/tutors', leads, asyncHandler(async (req, res) => {
-  res.json(newest(await db.all('tutors')));
+  res.json(newest(await db.all('tutors')).map(adminTutor));
 }));
 
 router.post('/tutors', mainAdmin, asyncHandler(async (req, res) => {
@@ -187,7 +278,7 @@ router.post('/tutors', mainAdmin, asyncHandler(async (req, res) => {
   if (error) return res.status(400).json({ error });
   const status = pick(req.body.status, TUTOR_STATUSES, 'pending');
   res.status(201).json(await db.insert('tutors', {
-    ...f, photoUrl: '', status, note: str(req.body.note, 1000), source: 'admin',
+    ...f, price: priceOf(req.body.price), photoUrl: '', status, note: str(req.body.note, 1000), source: 'admin',
     ...(status === 'approved' ? { approvedAt: new Date().toISOString() } : {})
   }));
 }));
@@ -200,10 +291,11 @@ router.patch('/tutors/:id', mainAdmin, asyncHandler(async (req, res) => {
   const error = contactError(f);
   if (error) return res.status(400).json({ error });
   const status = pick(b.status, TUTOR_STATUSES, current.status);
-  const patch = { ...f, status, note: str(b.note ?? current.note, 1000) };
+  const patch = { ...f, price: priceOf(b.price ?? current.price), status, note: str(b.note ?? current.note, 1000) };
+  if (typeof b.paused === 'boolean') patch.paused = b.paused;
   if (b.photoUrl === '') patch.photoUrl = '';
   if (status === 'approved' && !current.approvedAt) patch.approvedAt = new Date().toISOString();
-  res.json(await db.update('tutors', current.id, patch));
+  res.json(adminTutor(await db.update('tutors', current.id, patch)));
 }));
 
 router.post('/tutors/:id/photo', mainAdmin, mediaUpload.single('file'), asyncHandler(async (req, res) => {
@@ -211,7 +303,22 @@ router.post('/tutors/:id/photo', mainAdmin, mediaUpload.single('file'), asyncHan
   const error = photoError(req.file);
   if (error) return res.status(400).json({ error });
   if (!(await db.find('tutors', req.params.id))) return res.status(404).json({ error: 'Không tìm thấy' });
-  res.json(await db.update('tutors', req.params.id, { photoUrl: await savePhoto(req.file) }));
+  res.json(adminTutor(await db.update('tutors', req.params.id, { photoUrl: await savePhoto(req.file) })));
+}));
+
+router.post('/tutors/:id/portal-link', mainAdmin, asyncHandler(async (req, res) => {
+  const tutor = await db.find('tutors', req.params.id);
+  if (!tutor || tutor.status !== 'approved') return res.status(404).json({ error: 'Chỉ gia sư đang hiện mới có link nhận lớp' });
+  res.json({ url: booking.portalUrl(await booking.ensurePortal(tutor)) });
+}));
+
+router.get('/auto', leads, asyncHandler(async (req, res) => res.json(await booking.status())));
+router.put('/auto', mainAdmin, asyncHandler(async (req, res) => {
+  const value = { enabled: req.body?.enabled === true };
+  if (await db.find('settings', 'tutoringAuto')) await db.update('settings', 'tutoringAuto', { value });
+  else await db.insert('settings', { id: 'tutoringAuto', value });
+  await db.logActivity(req.user.id, 'tutoring_auto', value);
+  res.json(await booking.status());
 }));
 
 router.delete('/tutors/:id', mainAdmin, asyncHandler(async (req, res) => {
@@ -228,3 +335,4 @@ router.put('/content', mainAdmin, asyncHandler(async (req, res) => {
 }));
 
 module.exports = router;
+module.exports.loadContent = loadContent;

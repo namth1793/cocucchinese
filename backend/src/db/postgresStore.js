@@ -37,7 +37,9 @@ const COLLECTIONS = [
   // Phòng thi ảo: đề thi dạng câu hỏi (mockExams) và lượt thi của học viên (mockExamAttempts).
   'mockExams', 'mockExamAttempts',
   // Gia sư tiếng Trung: đơn tìm gia sư (tutorRequests) và hồ sơ gia sư (tutors).
-  'tutorRequests', 'tutors'
+  'tutorRequests', 'tutors',
+  // Tiền về báo qua SePay (chỉ lưu giao dịch có mã đơn gia sư), id = mã giao dịch để không ghi 2 lần.
+  'bankTransactions'
 ];
 const COLLECTION_SET = new Set(COLLECTIONS);
 

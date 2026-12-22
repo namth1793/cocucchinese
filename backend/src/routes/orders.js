@@ -8,44 +8,13 @@ const access = require('../utils/access');
 const svc = require('../services/enrollmentService');
 const attendance = require('../services/attendanceQueue');
 const asyncHandler = require('../utils/asyncHandler');
-const { vietQrPayload } = require('../utils/vietqr');
+const { transferInfo } = require('../utils/bank');
 
 const router = express.Router();
 
 const { normalizePhone } = access;
 
-// Tài khoản nhận học phí. Biến môi trường BANK_* (Railway) ghi đè nếu có.
-const DEFAULT_BANK = { name: 'Vietcombank', account: '0611001980457', accountName: 'HOANG DUC LONG', bin: '970436' };
-// Mã BIN (NAPAS) của vài ngân hàng hay dùng - để tự tạo mã VietQR khi chỉ khai báo BANK_NAME.
-const BANK_BINS = {
-  vietcombank: '970436', vcb: '970436', vietinbank: '970415', bidv: '970418', agribank: '970405',
-  techcombank: '970407', mbbank: '970422', mb: '970422', acb: '970416', vpbank: '970432', tpbank: '970423',
-  sacombank: '970403', vib: '970441', shb: '970443', hdbank: '970437', ocb: '970448', msb: '970426'
-};
-
-function bankConfig() {
-  const envAccount = (process.env.BANK_ACCOUNT || '').trim();
-  if (!envAccount) return DEFAULT_BANK;
-  const name = (process.env.BANK_NAME || '').trim();
-  const key = name.toLowerCase().replace(/[^a-z]/g, '');
-  return {
-    name, account: envAccount, accountName: (process.env.BANK_ACCOUNT_NAME || '').trim(),
-    bin: (process.env.BANK_BIN || '').trim() || BANK_BINS[key] || ''
-  };
-}
-
-function paymentInfo(order) {
-  const bank = bankConfig();
-  return {
-    bankName: bank.name,
-    accountNumber: bank.account,
-    accountName: bank.accountName,
-    transferContent: order.code,
-    note: process.env.PAYMENT_NOTE || '',
-    // Mã VietQR có sẵn số tiền + nội dung CK = mã đơn: quét bằng app ngân hàng là chuyển đúng.
-    qr: vietQrPayload({ bin: bank.bin, account: bank.account, amount: order.amount, info: order.code })
-  };
-}
+const paymentInfo = (order) => transferInfo({ amount: order.amount, code: order.code });
 
 /** Bản trả về cho người mua (không có password hash / dữ liệu nội bộ). */
 async function publicOrder(order) {
