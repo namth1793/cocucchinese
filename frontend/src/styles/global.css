@@ -1425,7 +1425,7 @@ input, select, textarea { font-family: inherit; }
 .pay-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .pay-row:last-of-type { border-bottom: none; }
 .pay-label { width: 108px; flex-shrink: 0; color: var(--ink-soft); }
-.pay-value { flex: 1; font-weight: 700; word-break: break-all; }
+.pay-value { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .pay-copy { background: var(--bg-alt); border: none; border-radius: var(--radius-sm); padding: 6px 9px; font-size: 12px; font-weight: 700; color: var(--ink-soft); display: inline-flex; align-items: center; }
 .pay-copy:hover { color: var(--primary); }
 

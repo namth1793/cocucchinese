@@ -19,6 +19,8 @@ import { LessonGate, LevelGate } from './components/CourseGate';
 
 // Trang học / quản trị chỉ tải khi mở tới -> trang công khai (khách từ Google, quảng cáo) nhẹ và nhanh hơn.
 const Tutoring = lazy(() => import('./pages/Tutoring'));
+const TutoringOrder = lazy(() => import('./pages/TutoringOrder'));
+const TutorPortal = lazy(() => import('./pages/TutorPortal'));
 const EmailPrefs = lazy(() => import('./pages/EmailPrefs'));
 const OnlineRoomPage = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomPage })));
 const OnlineRoomsList = lazy(() => import('./pages/OnlineRooms').then((m) => ({ default: m.OnlineRoomsList })));
@@ -126,6 +128,8 @@ export default function App() {
         <Route path="/tai-lieu" element={<FreeDocuments />} />
         <Route path="/lich-khai-giang" element={<OpeningSchedule />} />
         <Route path="/gia-su-tieng-trung" element={<Tutoring />} />
+        <Route path="/gia-su-tieng-trung/don/:token" element={<TutoringOrder />} />
+        <Route path="/gia-su-tieng-trung/nhan-lop/:token" element={<TutorPortal />} />
         <Route path="/bai-viet" element={<PostsList />} />
         <Route path="/bai-viet/chuyen-muc/:slug" element={<CategoryPage />} />
         <Route path="/lop-hoc-online" element={<OnlineRoomsList />} />

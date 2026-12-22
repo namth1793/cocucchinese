@@ -11,6 +11,7 @@ const privacy = `
 <ul>
 <li><strong>Thông tin tài khoản:</strong> họ tên, email, số điện thoại, khoá học bạn muốn học, mật khẩu (chỉ lưu dạng đã mã hoá, không ai đọc được, kể cả quản trị viên).</li>
 <li><strong>Thông tin bạn gửi khi đăng ký tư vấn:</strong> họ tên, số điện thoại, email, nội dung bạn nhắn.</li>
+<li><strong>Tìm gia sư:</strong> họ tên, số điện thoại, email, khu vực, lớp và giờ học bạn chọn. Tên và số điện thoại của bạn được gửi cho gia sư nhận lớp của bạn để hẹn lịch học.</li>
 <li><strong>Quá trình học:</strong> bài đã học, tiến độ, điểm và bài làm trong các bài luyện tập, kiểm tra, đề thi; dữ liệu bài học tương tác tự lưu (để bạn thoát ra vẫn học tiếp được).</li>
 <li><strong>Lớp học online:</strong> thời điểm bạn bấm vào phòng học (điểm danh), nét viết và chữ bạn đưa lên bảng trắng dùng chung của lớp.</li>
 <li><strong>Thanh toán:</strong> mã đơn, khoá học, số tiền và trạng thái chuyển khoản. Chúng tôi <strong>không</strong> thu thập hay lưu số thẻ, mật khẩu hay thông tin đăng nhập ngân hàng của bạn.</li>
@@ -32,6 +33,7 @@ const privacy = `
 <ul>
 <li>Máy chủ và lưu trữ: Railway, Netlify, Cloudflare (lưu dữ liệu web, file bài học, ảnh).</li>
 <li>Gửi email: dịch vụ gửi thư (Brevo hoặc Resend).</li>
+<li>Xác nhận chuyển khoản: SePay (báo cho website khi tài khoản của trung tâm nhận được tiền).</li>
 <li>Thống kê truy cập: Google Analytics.</li>
 <li>Học qua video: Google Meet (khi bạn bấm vào phòng Meet, việc dùng Meet tuân theo chính sách của Google).</li>
 </ul>
