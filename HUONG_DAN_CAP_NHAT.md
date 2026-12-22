@@ -12,7 +12,7 @@
 4. **Quên mật khẩu:** gửi mã 6 số về email, học sinh tự đặt lại mật khẩu ngay trên trang.
 5. **Email tự động:**
    - Email báo điểm sau khi làm bài.
-   - Email nhắc học kiểu Duolingo vào tối Chủ nhật.
+   - Email nhắc học kiểu Duolingo khi học viên khoá mất phí 3 ngày chưa vào học.
    - Học sinh tự tắt được từ link trong email.
 6. **Up file HTML ở mọi cấp độ:** trang cấp độ nào cũng có ô "Up file HTML". Không giới hạn số file, mỗi file tự thành một bài, học sinh bấm vào là mở thẳng file.
 7. **Phân quyền:**
@@ -91,8 +91,8 @@
 | `ADMIN_EMAIL` | `cuc@tiengtrungonline.com` | Email quản trị duy nhất (đây là mặc định, chỉ cần đặt nếu muốn đổi) |
 
 Các biến tuỳ chọn:
-- `WEEKLY_REMINDER_DAY` (0 = Chủ nhật, 6 = Thứ bảy) và `WEEKLY_REMINDER_HOUR` (giờ gửi, mặc định 19): đổi lịch gửi email nhắc học.
-- `WEEKLY_REMINDER=0`: tắt email nhắc học.
+- `STUDY_REMINDER_HOUR` (giờ gửi, mặc định 19) và `STUDY_REMINDER_MAX` (số mail nhắc tối đa mỗi ngày, mặc định 200): chỉnh email nhắc học.
+- `STUDY_REMINDER=0`: tắt email nhắc học.
 - `SCORE_EMAIL=0`: tắt email báo điểm.
 - `ADMIN_INITIAL_PASSWORD` (ít khi cần): đặt lại mật khẩu quản trị khi bị quên mà chưa gửi được email. Xoá biến này sau khi dùng xong.
 - **Không** còn cần `ADMIN_PASSWORDLESS`: quản trị bắt buộc đăng nhập có mật khẩu. Nếu biến này đang có trên Railway thì xoá đi.

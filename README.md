@@ -166,7 +166,7 @@ Trang là SPA nên `index.html` chỉ có 1 tiêu đề chung, còn bot xem trư
 - **Quên mật khẩu:** email gửi mã 6 số (kèm link dự phòng). Học viên nhập mã ngay trên trang (`POST /api/auth/reset-password-code`). Mã hết hạn sau 30 phút; nhập sai 5 lần thì mã bị huỷ.
 - **Email tự động** (`services/notifier.js`, cần cấu hình gửi email):
   - **Báo điểm:** gửi sau khi làm bài; các bài làm liền nhau được gom vào 1 mail sau 3 phút yên lặng.
-  - **Nhắc học cuối tuần kiểu Duolingo:** mặc định Chủ nhật 19h giờ Việt Nam. Mail có tiêu đề vui, kèm số ngày học, số bài đã làm, số từ cần ôn và nút học tiếp.
+  - **Nhắc học kiểu Duolingo:** học viên đăng ký khoá mất phí mà 3 ngày chưa vào học thì nhận 1 mail ngắn, vui kèm nút học tiếp (19h giờ Việt Nam). Vẫn chưa vào thì 3 ngày sau nhắc lại, tối đa 5 lần mỗi đợt nghỉ; học lại thì đếm lại từ đầu.
   - **Tắt nhận mail:** mỗi mail có link tắt nhận, mở trang `/huy-nhan-email`.
-  - **Gửi thử:** admin gửi thử mail nhắc học về email của mình bằng `POST /api/auth/weekly-preview`, body `{ studentLogin }` không bắt buộc.
+  - **Gửi thử:** admin gửi thử mail nhắc học về email của mình bằng `POST /api/auth/study-reminder-preview`, body `{ studentLogin, step }` không bắt buộc.
   - **Biến môi trường:** xem `backend/.env.example`.

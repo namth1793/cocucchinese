@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock, Compass, Download, Gift, MapPin, Phone, Play, Trophy, X } from 'lucide-react';
@@ -15,6 +16,7 @@ import { showPromoBefore } from '../components/PromoGift';
 import { CoursePackages, Faq, Features, FitFor, HeroPhone, TrustStats, useTryLesson } from '../components/HomeSales';
 import { HOME_SALES_DEFAULTS } from '../constants/homeSales';
 import { SmartLink, scrollToId, softCase, telHref, usePublicSite, useReveal, youtubeId } from '../utils/publicSite';
+import { bookGroup } from '../utils/bookCategory';
 
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
@@ -64,13 +66,14 @@ function fileSizeLabel(bytes) {
 export function LibraryCard({ book, index }) {
   const [open, setOpen] = useState(false);
   const long = (book.description || '').length > 220;
-  const meta = [book.author, book.category].filter(Boolean).join(' · ');
+  const meta = [book.author, bookGroup(book.category)].filter(Boolean).join(' · ');
   const fileInfo = book.external ? '' : [book.fileType, fileSizeLabel(book.size)].filter(Boolean).join(' · ');
   // Tài liệu "xịn" (admin tích "cần để lại Zalo"): gửi tên + SĐT trước, nhận mã tải dùng trong 2 giờ.
   const tokenKey = `hsk360_lib_${book.id}`;
   const [token, setToken] = useState(() => sessionStorage.getItem(tokenKey) || '');
   const [gate, setGate] = useState({ name: '', phone: '', sending: false, error: '' });
-  const needForm = book.needContact && !token;
+  const needForm = book.needContact && !token && !book.previewOnly;
+  const [reading, setReading] = useState(false);
   const fileHref = (q) => {
     const params = [q, token && `ma=${encodeURIComponent(token)}`].filter(Boolean).join('&');
     return `${api.defaults.baseURL}/library/${book.id}/download${params ? `?${params}` : ''}`;
@@ -103,7 +106,13 @@ export function LibraryCard({ book, index }) {
           </>
         )}
         {book.introSlug && <Link className="hp-book-intro" to={`/bai-viet/${book.introSlug}`}>Đọc bài giới thiệu sách →</Link>}
-        {needForm ? (
+        {book.previewOnly ? (
+          <div className="hp-book-actions">
+            {book.previewUrls?.length > 0
+              ? <button type="button" className="hp-btn hp-btn-solid hp-book-dl" onClick={() => setReading(true)}><BookOpen size={17} /> Đọc thử {book.previewUrls.length} trang</button>
+              : <span className="hp-book-file">Trang đọc thử đang được cập nhật</span>}
+          </div>
+        ) : needForm ? (
           <form className="hp-book-gate" onSubmit={submitContact}>
             <p><b>Tài liệu đặc biệt:</b> để lại tên và số Zalo để nhận miễn phí. Trung tâm có thể nhắn Zalo hỗ trợ bạn học.</p>
             <div className="hp-book-gate-row">
@@ -127,7 +136,37 @@ export function LibraryCard({ book, index }) {
         </div>
         )}
       </div>
+      {reading && <PreviewReader book={book} onClose={() => setReading(false)} />}
     </article>
+  );
+}
+
+/** Đọc thử sách có bản quyền: xem ảnh các trang đầu ngay trên web (không có nút tải). */
+function PreviewReader({ book, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [onClose]);
+  return createPortal(
+    <div className="hp-modal book-reader" role="dialog" aria-modal="true" aria-label={`Đọc thử ${book.title}`} onClick={onClose}>
+      <div className="book-reader-box" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
+        <div className="book-reader-head">
+          <b>{book.title}</b>
+          <span>Đọc thử {book.previewUrls.length} trang đầu</span>
+          <button type="button" className="book-reader-close" aria-label="Đóng" onClick={onClose}><X size={20} /> Đóng</button>
+        </div>
+        <div className="book-reader-pages">
+          {book.previewUrls.map((u, i) => (
+            <img key={u} src={assetUrl(u)} alt={`${book.title} - trang ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} draggable={false} />
+          ))}
+          <p className="book-reader-end">Hết phần đọc thử. Sách có bản quyền của nhà xuất bản - bạn tìm mua sách gốc để học trọn bộ nhé.</p>
+        </div>
+      </div>
+    </div>
+,
+    document.body
   );
 }
 

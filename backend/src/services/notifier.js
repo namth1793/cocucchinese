@@ -2,15 +2,16 @@
  * Email tự động cho học viên:
  *  1) BÁO ĐIỂM: làm xong bài (bài học HTML, bài kiểm tra, đề thi) -> mail điểm. Các bài làm liền nhau
  *     trong 1 lượt học được gom vào 1 mail (chờ SCORE_QUIET_MS không có kết quả mới rồi mới gửi).
- *  2) NHẮC HỌC CUỐI TUẦN: mỗi tuần 1 mail kiểu Duolingo (tiêu đề vui, số liệu học trong tuần của
- *     chính học viên), gửi vào WEEKLY_REMINDER_DAY / WEEKLY_REMINDER_HOUR giờ Việt Nam.
+ *  2) NHẮC HỌC (chỉ học viên đăng ký khoá mất phí): 3 ngày chưa vào học -> 1 mail ngắn, vui kèm nút học tiếp; vẫn chưa vào thì
+ *     3 ngày sau nhắc lại, tối đa 5 lần mỗi đợt nghỉ. Học lại thì đếm lại từ đầu.
  * Mỗi mail có link tắt nhận (theo từng loại). Chạy trong tiến trình backend (start() ở server.js);
  * trạng thái "đã gửi" lưu trong DB nên khởi động lại server không gửi trùng.
  *
  * Biến môi trường (tuỳ chọn):
- *   WEEKLY_REMINDER=0        tắt mail nhắc cuối tuần
- *   WEEKLY_REMINDER_DAY=0    thứ gửi: 0 = Chủ nhật, 6 = Thứ bảy... (mặc định Chủ nhật)
- *   WEEKLY_REMINDER_HOUR=19  giờ gửi, giờ Việt Nam (mặc định 19h)
+ *   STUDY_REMINDER=0         tắt mail nhắc học
+ *   STUDY_REMINDER_HOUR=19   giờ gửi, giờ Việt Nam (mặc định 19h)
+ *   STUDY_REMINDER_MAX=200   số mail nhắc học tối đa mỗi ngày (Brevo miễn phí 300 mail/ngày, chừa chỗ
+ *                            cho mail quên mật khẩu và báo điểm)
  *   SCORE_EMAIL=0            tắt mail báo điểm
  */
 const jwt = require('jsonwebtoken');
@@ -22,13 +23,14 @@ const { JWT_SECRET } = require('../middleware/auth');
 const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
 const SCORE_QUIET_MS = 3 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-const KINDS = { scores: 'báo điểm sau khi làm bài', weekly: 'nhắc học cuối tuần' };
+const KINDS = { scores: 'báo điểm sau khi làm bài', weekly: 'nhắc học' }; // giữ khoá 'weekly' để ai đã tắt mail nhắc trước đây vẫn được giữ nguyên
 
 const enabled = () => mailer.isConfigured() || process.env.MAIL_DEV_LOG === '1';
 const scoreEmailOn = () => process.env.SCORE_EMAIL !== '0';
-const weeklyOn = () => process.env.WEEKLY_REMINDER !== '0';
-const weeklyDay = () => { const n = Number(process.env.WEEKLY_REMINDER_DAY); return Number.isInteger(n) && n >= 0 && n <= 6 ? n : 0; };
-const weeklyHour = () => { const n = Number(process.env.WEEKLY_REMINDER_HOUR); return Number.isInteger(n) && n >= 0 && n <= 23 ? n : 19; };
+const reminderOn = () => process.env.STUDY_REMINDER !== '0';
+const reminderHour = () => { const n = parseInt(process.env.STUDY_REMINDER_HOUR, 10); return n >= 0 && n <= 23 ? n : 19; };
+const reminderDailyMax = () => { const n = parseInt(process.env.STUDY_REMINDER_MAX, 10); return n > 0 ? n : 200; };
+const REMIND_EVERY_DAYS = 3;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const site = () => ((process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean)[0] || 'https://hsk360.com.vn').replace(/\/$/, '');
@@ -126,31 +128,23 @@ async function sendScoreDigests() {
   }
 }
 
-// ======================= 2) NHẮC HỌC CUỐI TUẦN =======================
+// ======================= 2) NHẮC HỌC KHI NGHỈ 3 NGÀY =======================
 
-const STUDY_TYPES = new Set(['login', 'view_html_page', 'view_course_test', 'view_slide', 'view_exam_paper']);
+const STUDY_TYPES = new Set(['view_html_page', 'view_course_test', 'view_slide', 'view_exam_paper', 'view_mock_exam_html', 'mock_exam_submit']);
 
-const SUBJECTS = {
-  hot: [
-    '🔥 {days} ngày học tuần này — {name} đang cháy quá!',
-    'Tuần này {name} học {days} ngày, giữ phong độ nhé ✨',
-    '{name} ơi, cuối tuần ôn lại {review} từ hay sai là xịn luôn 💪',
-    'Ngày xưng bá HSK không còn xa đâu {name} 🏆'
-  ],
-  warm: [
-    '{name} ơi, thêm một bài nữa là tuần này trọn vẹn 📚',
-    'Một bài học trong chớp nhoáng là đủ ⚡ Vào học nhé {name}!',
-    'Tuần này mới {days} ngày học, cuối tuần bứt tốc nào {name} 🚀',
-    'Chữ Hán đang chờ {name} ghé thăm cuối tuần đó 🐼'
-  ],
-  cold: [
-    '{name} ơi, chữ Hán đang nhớ bạn lắm đó 🥺',
-    'Cầu xin bạn… vào học 10 phút thôi 🙏',
-    'Từ vựng HSK sắp quên mặt {name} rồi 😢',
-    'Cả tuần vắng bóng, quay lại ôn bài nhé {name} 🐼',
-    'Báo động đỏ! Bài học của {name} đang phủ bụi 🚨'
-  ]
-};
+/** Lời nhắc theo lần thứ mấy trong 1 đợt nghỉ. Lần cuối báo sẽ tạm ngừng gửi. */
+const REMINDERS = [
+  { subjects: ['{name} ơi, chữ Hán đang nhớ bạn lắm đó 🥺', '{name} ơi, 10 phút tiếng Trung hôm nay nhé? 🐼'],
+    text: '{away} Chỉ cần 10 phút hôm nay là lấy lại nhịp ngay!' },
+  { subjects: ['Từ vựng HSK sắp quên mặt {name} rồi 😢', 'Một bài thôi, nhanh lắm {name} ơi ⚡'],
+    text: '{away} Từ vựng mà không ôn thì trốn nhanh lắm. Vào kéo chúng về nhé!' },
+  { subjects: ['Báo động đỏ! Bài học của {name} đang phủ bụi 🚨', 'Năn nỉ {name} đó… vào học 10 phút thôi 🙏'],
+    text: '{away} Bài học vẫn để dành chỗ cho bạn, chỉ hơi bám bụi một chút thôi.' },
+  { subjects: ['Bài học hỏi: "{name} đi đâu rồi?" 👀', '{name} ơi, mình vẫn đang đợi nè 🍵'],
+    text: '{away} Bận cũng không sao, học lại từ một bài ngắn thôi cũng được.' },
+  { subjects: ['Thôi, mình không làm phiền {name} nữa 🥲'],
+    text: '{away} Có vẻ mấy lời nhắc này chưa giúp được bạn, nên mình tạm ngừng gửi nhé. Khi nào muốn học lại, bài của bạn vẫn ở đây.' }
+];
 
 function pick(list, seed) {
   let h = 0;
@@ -158,105 +152,136 @@ function pick(list, seed) {
   return list[h % list.length];
 }
 
-/** Số liệu 7 ngày qua của 1 học viên (dùng dữ liệu đã đọc sẵn cho cả lượt gửi). */
-function weekStats(user, logs, results, progress) {
-  const days = new Set();
-  logs.forEach((l) => days.add(vnDate(l.createdAt)));
-  results.forEach((r) => days.add(vnDate(r.createdAt)));
-  const scored = results.filter((r) => r.score !== null && r.max);
-  const best = scored.reduce((b, r) => (!b || r.score / r.max > b.score / b.max ? r : b), null);
-  const review = progress.reduce((n, p) => n + (p.wrongItems || []).length, 0);
-  const lastPage = logs.filter((l) => l.type === 'view_html_page' && l.meta && l.meta.htmlPageId)
-    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))[0];
-  return { days: days.size, done: results.length, best, review, lastPageId: lastPage ? lastPage.meta.htmlPageId : null };
+const dayDiff = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+
+/** Đọc 1 lần cho cả lượt gửi: lần học gần nhất, lần vào web gần nhất, từ hay sai của từng học viên. */
+async function studyData() {
+  const [logs, results, times, progress, enrollments, levels, paidOrders] = await Promise.all([
+    db.findWhere('activityLogs', (l) => l.type === 'login' || STUDY_TYPES.has(l.type)),
+    db.all('testResults'),
+    db.all('studyTime'),
+    db.all('progress'),
+    db.findWhere('enrollments', (e) => access.ACTIVE_STATUSES.includes(e.status)),
+    db.all('levels'),
+    db.findWhere('orders', (o) => o.status === 'paid' && !!o.userId)
+  ]);
+  const ordered = new Set(paidOrders.map((o) => `${o.userId}:${o.levelId}`));
+  const levelById = new Map(levels.map((l) => [l.id, l]));
+  const byUser = new Map();
+  const of = (id) => { if (!byUser.has(id)) byUser.set(id, { study: '', seen: '', lesson: null, review: 0, paid: false }); return byUser.get(id); };
+  const study = (id, at, lesson) => {
+    if (!at) return;
+    const s = of(id);
+    if (at > s.study) s.study = at;
+    if (lesson && (!s.lesson || at > s.lesson.at)) s.lesson = { at, ...lesson };
+  };
+  logs.forEach((l) => {
+    if (l.type === 'login') { const s = of(l.userId); if (l.createdAt > s.seen) s.seen = l.createdAt; return; }
+    study(l.userId, l.createdAt, l.meta && l.meta.htmlPageId ? { pageId: l.meta.htmlPageId } : null);
+  });
+  results.forEach((r) => study(r.userId, r.createdAt));
+  times.forEach((t) => study(t.userId, t.lastPingAt, t.lastLessonId ? { lessonId: t.lastLessonId } : null));
+  progress.forEach((p) => { of(p.userId).review += (p.wrongItems || []).length; });
+  // Học viên khoá mất phí = được mở khoá (duyệt thanh toán hoặc admin cấp quyền) ở khoá không phải 0đ.
+  // Quyền tự cấp cho tài khoản cũ lúc nâng cấp web (migrate.js: không có người cấp, không có đơn) không tính.
+  // Khoá đang mở miễn phí cho mọi người, học thử hay chỉ có tài khoản thì không tính.
+  enrollments.forEach((e) => {
+    const level = levelById.get(e.levelId);
+    const granted = e.grantedBy || e.orderId || ordered.has(`${e.userId}:${e.levelId}`);
+    if (level && level.price !== 0 && granted) of(e.userId).paid = true;
+  });
+  return byUser;
 }
 
-async function weeklyMail(user, stats, key) {
-  const level = stats.days >= 3 ? 'hot' : stats.days >= 1 ? 'warm' : 'cold';
-  const fill = (s) => s.replace(/\{name\}/g, firstName(user)).replace(/\{days\}/g, stats.days).replace(/\{review\}/g, stats.review);
-  let subject = fill(pick(SUBJECTS[level], user.id + key));
-  if (level === 'hot' && !stats.review && subject.includes('từ hay sai')) subject = fill(SUBJECTS.hot[0]);
+/**
+ * Hôm nay (ngày VN) có cần nhắc học viên này không? Trả về { step, away } hoặc null.
+ * Chỉ nhắc học viên đăng ký khoá mất phí.
+ * Mốc tính: lần học / đăng nhập gần nhất; chưa vào lần nào thì tính từ ngày được duyệt / đăng ký.
+ * Học lại thì đợt nhắc bắt đầu lại từ đầu.
+ */
+function reminderDue(user, s, today) {
+  if (!s || !s.paid) return null;
+  const active = [s.study, s.seen].sort().pop() || user.approvedAt || user.registeredAt || user.createdAt;
+  if (!active) return null;
+  const away = dayDiff(vnDate(active), today);
+  if (away < REMIND_EVERY_DAYS) return null;
+  const last = user.studyReminder;
+  const sameBreak = last && last.at > active;
+  if (sameBreak && (last.step >= REMINDERS.length || dayDiff(vnDate(last.at), today) < REMIND_EVERY_DAYS)) return null;
+  return { step: sameBreak ? last.step + 1 : 1, away };
+}
 
-  let continueUrl = `${site()}/`;
-  let continueLabel = 'Vào học ngay';
-  if (stats.lastPageId) {
-    const page = await db.find('htmlPages', stats.lastPageId);
-    if (page) { continueUrl = `${site()}/lessons/${page.lessonId}/html/${page.id}`; continueLabel = 'Học tiếp bài đang dở'; }
-  }
-  const name = esc(firstName(user));
-  const intro = {
-    hot: `Tuần này bạn học <b>${stats.days} ngày</b> — tuyệt vời! Cuối tuần dành 10 phút ôn lại để nhớ lâu hơn nhé.`,
-    warm: `Tuần này bạn đã học <b>${stats.days} ngày</b>. Thêm một bài nữa vào cuối tuần là tuần này trọn vẹn rồi!`,
-    cold: 'Cả tuần nay chưa thấy bạn ghé lớp. Chỉ cần <b>10 phút</b> hôm nay thôi là chữ Hán quay lại ngay!'
-  }[level];
-  const box = (n, label) => `<td style="width:33%;padding:6px"><div style="background:#fff7ed;border:1px solid #fde2c4;border-radius:12px;padding:12px 6px;text-align:center">
-    <div style="font-size:26px;font-weight:bold;color:#b91c1c">${n}</div><div style="font-size:12px;color:#6b7280">${label}</div></div></td>`;
+/** Link bài học gần nhất (nếu bài còn tồn tại và học viên còn quyền học). */
+async function continueLink(user, lesson) {
+  const home = { url: `${site()}/`, label: 'Vào học ngay' };
+  if (!lesson) return home;
+  const page = lesson.pageId ? await db.find('htmlPages', lesson.pageId) : null;
+  const lessonId = page ? page.lessonId : lesson.lessonId;
+  if (!lessonId || !(await db.find('lessons', lessonId)) || !(await access.canAccessLesson(user, lessonId))) return home;
+  return { url: page ? `${site()}/lessons/${lessonId}/html/${page.id}` : `${site()}/lessons/${lessonId}`, label: 'Học tiếp ngay' };
+}
+
+async function reminderMail(user, s, { step, away }) {
+  const r = REMINDERS[step - 1];
+  const name = firstName(user);
+  const awayText = s.study ? `Đã ${away} ngày chưa thấy bạn vào học.` : 'Bạn chưa mở bài học đầu tiên.';
+  const body = r.text.replace('{away}', awayText);
+  const subject = pick(r.subjects, `${user.id}${step}`).replace(/\{name\}/g, name);
+  const go = await continueLink(user, s.lesson);
   const html = layout(user, 'weekly', `
-    <p style="margin-top:0;font-size:17px">Chào <b>${name}</b> 👋</p>
-    <p>${intro}</p>
-    <table style="width:100%;border-collapse:collapse;margin:10px 0"><tr>
-      ${box(stats.days, 'ngày học tuần này')}${box(stats.done, 'bài đã làm')}${box(stats.review, 'từ/câu cần ôn')}
-    </tr></table>
-    ${stats.best ? `<p>🏅 Điểm cao nhất tuần: <b>${esc(scoreLabel(stats.best))}</b> — ${esc(stats.best.title)}</p>` : ''}
-    <p style="margin-top:18px">${button(continueUrl, continueLabel)}${stats.review ? button(`${site()}/review`, `Ôn ${stats.review} từ hay sai`, '#1d4ed8') : ''}</p>
-    <p style="color:#6b7280;font-size:13px">Mẹo: học đều mỗi ngày một chút hiệu quả hơn học dồn cả buổi. 加油！(Jiāyóu — Cố lên!)</p>`);
-  const text = `Chào ${firstName(user)},\n\n${intro.replace(/<[^>]+>/g, '')}\n\nTuần này: ${stats.days} ngày học · ${stats.done} bài đã làm · ${stats.review} từ/câu cần ôn.\n${stats.best ? `Điểm cao nhất: ${scoreLabel(stats.best)} — ${stats.best.title}\n` : ''}\n${continueLabel}: ${continueUrl}\nÔn tập: ${site()}/review\n\nTắt mail nhắc học: ${unsubscribeUrl(user, 'weekly')}`;
+    <p style="margin-top:0;font-size:17px">Chào <b>${esc(name)}</b> 👋</p>
+    <p>${esc(body)}</p>
+    <p style="margin-top:18px">${button(go.url, go.label)}${s.review ? button(`${site()}/review`, `Ôn ${s.review} từ hay sai`, '#1d4ed8') : ''}</p>
+    <p style="color:#6b7280;font-size:13px">加油！(Jiāyóu: Cố lên!)</p>`);
+  const text = `Chào ${name},\n\n${body}\n\n${go.label}: ${go.url}\n${s.review ? `Ôn ${s.review} từ hay sai: ${site()}/review\n` : ''}\nTắt mail nhắc học: ${unsubscribeUrl(user, 'weekly')}`;
   return { subject, html, text };
 }
 
-/** Đọc dữ liệu 7 ngày qua 1 lần cho mọi học viên. */
-async function weekData() {
-  const since = Date.now() - 7 * DAY_MS;
-  const [logs, results, progress, enrollments] = await Promise.all([
-    db.findWhere('activityLogs', (l) => STUDY_TYPES.has(l.type) && Date.parse(l.createdAt) >= since),
-    db.findWhere('testResults', (r) => Date.parse(r.createdAt) >= since),
-    db.all('progress'),
-    db.findWhere('enrollments', (e) => access.ACTIVE_STATUSES.includes(e.status))
-  ]);
-  const group = (list) => { const m = new Map(); list.forEach((x) => { if (!m.has(x.userId)) m.set(x.userId, []); m.get(x.userId).push(x); }); return m; };
-  const everLoggedIn = new Set((await db.findWhere('activityLogs', (l) => l.type === 'login')).map((l) => l.userId));
-  return { logs: group(logs), results: group(results), progress: group(progress), enrolled: new Set(enrollments.map((e) => e.userId)), everLoggedIn };
-}
-
-async function sendWeeklyTo(user, data, key) {
-  const stats = weekStats(user, data.logs.get(user.id) || [], data.results.get(user.id) || [], data.progress.get(user.id) || []);
-  await mailer.sendMail({ to: user.email, ...(await weeklyMail(user, stats, key)) });
-}
-
-let weeklyRunning = false;
-async function runWeekly() {
-  if (!weeklyOn() || !enabled() || weeklyRunning) return;
-  const vn = new Date(Date.now() + VN_OFFSET_MS);
-  if (vn.getUTCDay() !== weeklyDay() || vn.getUTCHours() < weeklyHour()) return;
-  const key = vn.toISOString().slice(0, 10);
-  weeklyRunning = true;
+let reminderRunning = false;
+let reminderDoneDay = ''; // ngày đã gửi xong, để không đọc lại toàn bộ dữ liệu mỗi 5 phút
+async function runStudyReminders(now = Date.now()) {
+  if (!reminderOn() || !enabled() || reminderRunning) return;
+  const hour = new Date(now + VN_OFFSET_MS).getUTCHours();
+  const today = vnDate(now);
+  if (hour < reminderHour() || hour >= Math.max(22, reminderHour() + 1) || reminderDoneDay === today) return;
+  reminderRunning = true;
   try {
-    const data = await weekData();
-    const users = await db.findWhere('users', (u) => canMail(u) && wants(u, 'weekly') && u.lastWeeklyMail !== key
-      && (data.enrolled.has(u.id) || data.everLoggedIn.has(u.id)));
-    if (users.length) console.log(`[notifier] gửi mail nhắc học cuối tuần (${key}) cho ${users.length} học viên`);
-    for (const user of users) {
-      // Đánh dấu trước khi gửi: lỗi giữa chừng cũng không gửi lặp lại cho cùng người trong tuần.
-      await db.update('users', user.id, { lastWeeklyMail: key });
+    const data = await studyData();
+    const users = await db.all('users');
+    const sentToday = users.filter((u) => u.studyReminder && vnDate(u.studyReminder.at) === today).length;
+    // Người mới nghỉ được nhắc trước; quá hạn mức trong ngày thì hôm sau gửi tiếp.
+    const due = users.filter((u) => canMail(u) && wants(u, 'weekly'))
+      .map((user) => ({ user, s: data.get(user.id), due: reminderDue(user, data.get(user.id), today) }))
+      .filter((x) => x.due)
+      .sort((a, b) => a.due.away - b.due.away)
+      .slice(0, Math.max(0, reminderDailyMax() - sentToday));
+    if (due.length) console.log(`[notifier] gửi mail nhắc học (${today}) cho ${due.length} học viên`);
+    for (const { user, s, due: d } of due) {
+      // Đánh dấu trước khi gửi: server khởi động lại giữa chừng cũng không gửi lặp.
+      const at = new Date(now).toISOString();
+      await db.update('users', user.id, { studyReminder: { at, step: d.step } });
       try {
-        await sendWeeklyTo(user, data, key);
+        await mailer.sendMail({ to: user.email, ...(await reminderMail(user, s, d)) });
       } catch (e) {
-        console.error(`[notifier] mail nhắc học gửi tới ${user.email} lỗi:`, e?.response?.data || e.message);
+        console.error(`[notifier] mail nhắc học cho học viên ${user.id} lỗi:`, e?.response?.data || e.message);
+        // Mail chưa tới nơi thì không tính là 1 lần nhắc (3 ngày sau gửi lại đúng lời nhắc này).
+        await db.update('users', user.id, { studyReminder: { at, step: d.step - 1 } });
       }
       await new Promise((r) => setTimeout(r, 400)); // không gửi dồn quá nhanh
     }
+    reminderDoneDay = today;
   } finally {
-    weeklyRunning = false;
+    reminderRunning = false;
   }
 }
 
-/** Gửi thử mail nhắc học cuối tuần cho 1 tài khoản (admin xem trước). */
-async function sendWeeklyPreview(user, toEmail) {
-  const data = await weekData();
-  const stats = weekStats(user, data.logs.get(user.id) || [], data.results.get(user.id) || [], data.progress.get(user.id) || []);
-  const mail = await weeklyMail(user, stats, `preview-${Date.now()}`);
+/** Gửi thử mail nhắc học của 1 tài khoản tới email khác (admin xem trước). step: lần nhắc 1-5. */
+async function sendReminderPreview(user, toEmail, step) {
+  const s = (await studyData()).get(user.id) || { study: '', lesson: null, review: 0 };
+  const n = Math.min(REMINDERS.length, Math.max(1, Math.round(Number(step)) || 1));
+  const mail = await reminderMail(user, s, { step: n, away: n * REMIND_EVERY_DAYS });
   await mailer.sendMail({ to: toEmail, ...mail });
-  return { subject: mail.subject, stats: { days: stats.days, done: stats.done, review: stats.review } };
+  return { subject: mail.subject, step: n };
 }
 
 /** Bật/tắt nhận mail từ link trong mail (không cần đăng nhập). */
@@ -276,11 +301,11 @@ function safe(fn, name) {
 
 function start() {
   if (!enabled()) {
-    console.log('[notifier] chưa cấu hình gửi email - tắt mail báo điểm / nhắc học cuối tuần');
+    console.log('[notifier] chưa cấu hình gửi email - tắt mail báo điểm / nhắc học');
   }
   setInterval(safe(sendScoreDigests, 'báo điểm'), 60 * 1000).unref();
-  setInterval(safe(runWeekly, 'nhắc học'), 5 * 60 * 1000).unref();
-  setTimeout(safe(runWeekly, 'nhắc học'), 30 * 1000).unref();
+  setInterval(safe(() => runStudyReminders(), 'nhắc học'), 5 * 60 * 1000).unref();
+  setTimeout(safe(() => runStudyReminders(), 'nhắc học'), 30 * 1000).unref();
 }
 
-module.exports = { start, markResultForEmail, sendScoreDigests, runWeekly, sendWeeklyPreview, applyUnsubscribe, KINDS };
+module.exports = { start, markResultForEmail, sendScoreDigests, runStudyReminders, reminderDue, sendReminderPreview, applyUnsubscribe, KINDS };

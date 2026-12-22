@@ -2495,3 +2495,19 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .perm-admin-row { align-items: flex-start; }
 .perm-admin-row .user-row-info { flex: 1; min-width: 0; }
 .perm-admin-row .perm-boxes { margin-bottom: 0; }
+/* Trang Tài liệu miễn phí: banner khoá học nhỏ cuối trang */
+.free-docs-course-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 32px 0 8px; padding: 12px 16px; border-radius: 12px; background: #FFF7ED; border: 1px solid #FED7AA; color: #7C2D12; text-decoration: none; font-size: 14.5px; line-height: 1.45; }
+.free-docs-course-banner > span { flex: 1 1 260px; }
+.free-docs-course-banner em { font-style: normal; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; color: var(--primary); white-space: nowrap; }
+.free-docs-course-banner:hover em { text-decoration: underline; }
+/* Đọc thử sách có bản quyền */
+.book-reader { align-items: stretch; }
+.book-reader-box { position: relative; width: min(880px, 100%); max-height: calc(100vh - 32px); margin: auto; display: flex; flex-direction: column; background: #f3f0ea; border-radius: 14px; overflow: hidden; }
+.book-reader-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px 10px 16px; background: #fff; border-bottom: 1px solid #eee; }
+.book-reader-head span { color: #777; font-size: 13px; }
+.book-reader-close { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border: 0; border-radius: 999px; background: var(--primary, #c62828); color: #fff; font-weight: 700; cursor: pointer; }
+.book-reader-pages { overflow-y: auto; padding: 16px; display: grid; gap: 14px; justify-items: center; }
+.book-reader-pages img { width: 100%; max-width: 820px; height: auto; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); user-select: none; -webkit-user-drag: none; }
+.book-reader-end { margin: 6px 0 10px; text-align: center; color: #6b4a00; font-size: 14px; }
+.lib-check-preview label { cursor: pointer; }
+.lib-check-preview input[type=number] { width: 58px; padding: 2px 6px; margin: 0 2px; border: 1px solid var(--border, #ddd); border-radius: 6px; }
