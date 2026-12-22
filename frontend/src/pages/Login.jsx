@@ -217,7 +217,7 @@ function ForgotForm({ initialEmail, onBack }) {
 }
 
 export default function Login() {
-  const { login, loginWithGoogle } = useAuth();
+  const { user, login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -238,6 +238,9 @@ export default function Login() {
     const next = searchParams.get('next') || '';
     navigate(/^\/(?!\/)[\w\-/]*$/.test(next) ? next : '/');
   };
+
+  // Thiết bị đã được nhớ đăng nhập mà mở trang này: vào học luôn.
+  useEffect(() => { if (user) goNext(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = async (e) => {
     e.preventDefault();

@@ -18,9 +18,10 @@ const ADMIN_PASSWORDLESS = process.env.ADMIN_PASSWORDLESS === '1';
 // Học viên tự đăng ký (POST /register) là vào học được ngay các khoá đang mở; khoá admin đã khoá chỉ mở
 // khi xác nhận thanh toán (routes/orders.js) hoặc cấp quyền thủ công (routes/enrollments.js, users.js).
 
-// Học viên đăng nhập 1 lần là thiết bị đó được nhớ 60 ngày, mỗi lần vào web lại tính lại từ đầu (POST /refresh).
+// Học viên đăng nhập 1 lần là thiết bị đó được nhớ mãi (10 năm). Phiên chỉ mất khi đăng xuất, đổi / cấp lại mật khẩu,
+// bị khoá, hoặc đăng nhập ở thiết bị thứ 3 (activeSessions) - xem thêm phần "Nhớ đăng nhập" bên dưới.
 // Quản trị / giáo viên sửa được dữ liệu nên vẫn hết hạn sau 12 giờ.
-const STUDENT_SESSION_TTL = '60d';
+const STUDENT_SESSION_TTL = '3650d';
 const STAFF_SESSION_TTL = '12h';
 function signSession(user, jti) {
   const role = access.effectiveRole(user);
@@ -177,11 +178,57 @@ router.post('/logout', requireAuth, asyncHandler(async (req, res) => {
   res.json({ success: true });
 }));
 
-// Gia hạn phiên của học viên đang dùng web (giữ nguyên phiên / thiết bị). Quản trị, giáo viên: không gia hạn.
-router.post('/refresh', requireAuth, (req, res) => {
-  if (req.user.role !== 'student') return res.json({ token: null });
-  res.json({ token: signSession(req.user, req.jti) });
+// ---------- Nhớ đăng nhập của học viên bằng cookie ----------
+// Safari xoá localStorage của trang nếu 7 ngày không ghé, nên phiên còn được giữ thêm trong cookie do server đặt.
+// Web gọi các API này qua https://hsk360.com.vn/_session/* (netlify.toml chuyển tiếp về đây) để cookie thuộc đúng
+// tên miền của web. Quản trị / giáo viên không được nhớ.
+//  - hsk360_remember: token phiên, HttpOnly (JavaScript không đọc được), chỉ gửi tới /_session.
+//  - hsk360_has_session: chỉ là dấu "1" để web biết có phiên đã nhớ mà gọi khôi phục, khách lạ thì khỏi gọi.
+// Trình duyệt giới hạn cookie tối đa 400 ngày, nên mỗi lần học viên vào web lại đặt lại từ đầu.
+const REMEMBER_COOKIE = 'hsk360_remember';
+const HINT_COOKIE = 'hsk360_has_session';
+const REMEMBER_MS = 400 * 24 * 3600 * 1000;
+const rememberOpts = { httpOnly: true, secure: true, sameSite: 'strict', path: '/_session' };
+const hintOpts = { secure: true, sameSite: 'strict', path: '/' };
+function setRemember(res, token) {
+  res.cookie(REMEMBER_COOKIE, token, { ...rememberOpts, maxAge: REMEMBER_MS });
+  res.cookie(HINT_COOKIE, '1', { ...hintOpts, maxAge: REMEMBER_MS });
+}
+function clearRemember(res) {
+  res.clearCookie(REMEMBER_COOKIE, rememberOpts);
+  res.clearCookie(HINT_COOKIE, hintOpts);
+}
+const readCookie = (req, name) => {
+  const part = String(req.headers.cookie || '').split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name}=`));
+  return part ? part.slice(name.length + 1) : '';
+};
+router.use('/session', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+
+// Vừa đăng nhập hoặc đang dùng web: ghi nhớ phiên hiện tại, trả token dài hạn (đổi luôn phiên 12 giờ kiểu cũ).
+router.post('/session/remember', requireAuth, (req, res) => {
+  if (req.user.role !== 'student') { clearRemember(res); return res.json({ token: null }); }
+  const token = signSession(req.user, req.jti);
+  setRemember(res, token);
+  res.json({ token });
 });
+
+// Trình duyệt đã mất phiên trong localStorage: lấy lại từ cookie. Phiên phải còn hiệu lực như mọi request khác.
+router.post('/session/restore', (req, res, next) => {
+  const token = readCookie(req, REMEMBER_COOKIE);
+  clearRemember(res); // phiên hỏng thì xoá luôn; hợp lệ thì đặt lại ngay bên dưới
+  if (!token) return res.status(401).json({ error: 'Chưa đăng nhập' });
+  req.headers.authorization = `Bearer ${token}`;
+  return requireAuth(req, res, next);
+}, (req, res) => {
+  if (req.user.role !== 'student') return res.status(401).json({ error: 'Vui lòng đăng nhập lại' });
+  const token = signSession(req.user, req.jti);
+  res.removeHeader('Set-Cookie');
+  setRemember(res, token);
+  const { registeredVia, ...user } = req.user;
+  res.json({ token, user });
+});
+
+router.post('/session/forget', (req, res) => { clearRemember(res); res.json({ success: true }); });
 
 router.get('/me', requireAuth, (req, res) => res.json(req.user));
 

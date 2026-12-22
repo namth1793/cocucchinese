@@ -27,8 +27,11 @@ app.use(express.json({ limit: '5mb' }));
 const isBoardTraffic = (req) => /^\/api\/rooms\/[^/]+\/board(\/stream)?$/.test(req.originalUrl.split('?')[0]);
 app.use(morgan('dev', { skip: (req) => isBoardTraffic(req) && req.method !== 'GET' }));
 
+// Nhớ đăng nhập đi qua Netlify nên mọi học viên chung vài IP -> giới hạn riêng, rộng hơn (token có chữ ký, không dò được).
+const isSessionCall = (req) => req.originalUrl.startsWith('/api/auth/session/');
+app.use('/api/auth/session', rateLimit({ windowMs: 15 * 60 * 1000, max: 6000, standardHeaders: 'draft-7', legacyHeaders: false }));
 // Trả header RateLimit chuẩn (draft-7) để client/scanner thấy API có giới hạn tần suất.
-app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: 'draft-7', legacyHeaders: false, skip: isBoardTraffic }));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => isBoardTraffic(req) || isSessionCall(req) }));
 // Bảng trắng: nét vẽ gửi theo lô ~8 lần/giây khi đang viết; cả lớp có thể chung 1 IP (wifi trường) nên giới hạn rộng hơn.
 app.use('/api/rooms', rateLimit({ windowMs: 60 * 1000, max: 3000, standardHeaders: 'draft-7', legacyHeaders: false, skip: (req) => !isBoardTraffic(req) }));
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
