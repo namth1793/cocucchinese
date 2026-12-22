@@ -139,9 +139,9 @@ async function activeEnrollments(userId) {
 }
 
 async function hasAnyAccess(user) {
-  // Tài khoản đăng nhập bằng Google được vào web ngay (chỉ học bài/khoá miễn phí); nội dung từng khoá
+  // Tài khoản tự đăng ký (email hoặc Google) được vào web ngay (chỉ học bài/khoá miễn phí); nội dung từng khoá
   // vẫn kiểm tra riêng bằng canAccessLevel/canAccessLesson nên chưa được cấp quyền thì vẫn bị khoá.
-  if (user && user.googleId && user.role === 'student') return true;
+  if (user && user.role === 'student' && (user.googleId || user.registeredVia)) return true;
   return OPEN_ACCESS || isStaff(user) || (await activeEnrollments(user.id)).length > 0;
 }
 
@@ -219,15 +219,16 @@ async function itemLevelId(item) {
 
 /**
  * Vào phòng học online: staff luôn được; học viên đã đăng nhập được vào phòng đang hiện,
- * nếu phòng giới hạn khoá học thì phải có quyền ở 1 trong các khoá đó.
+ * nếu phòng giới hạn khoá học thì phải có quyền ở 1 trong các khoá đó. Tài khoản tự đăng ký (không qua
+ * duyệt) chưa được mở khoá nào thì chưa vào phòng được, để người lạ không vào lớp đang học.
  */
 async function canEnterRoom(user, room) {
   if (!user || !room) return false;
   if (isStaff(user)) return true;
   if (room.active === false) return false;
   const limit = room.levelIds || [];
-  if (!limit.length) return true;
   const mine = await enrolledLevelIds(user);
+  if (!limit.length) return !user.registeredVia || mine.size > 0;
   return limit.some((id) => mine.has(id));
 }
 

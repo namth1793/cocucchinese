@@ -77,7 +77,7 @@ const DEFAULTS = {
     { q: 'Tôi chưa biết gì về tiếng Trung thì nên học khoá nào?', a: 'Bạn nên bắt đầu từ HSK 1. Nếu chưa chắc trình độ của mình, hãy để lại thông tin ở form đăng ký tư vấn, trung tâm sẽ gọi lại để tư vấn lộ trình phù hợp.' },
     { q: 'Tôi có được học thử trước khi đăng ký không?', a: 'Có, và không cần đăng ký hay đăng nhập. Nhiều khoá học miễn phí toàn bộ, khoá đang bán cho học thử các bài đầu. Bạn bấm "Học thử" ở thẻ khoá học là vào học ngay.' },
     { q: 'Đăng ký và thanh toán như thế nào?', a: 'Bạn bấm "Đăng ký" ở khoá muốn học, điền thông tin rồi quét mã VietQR để chuyển khoản. Trung tâm xác nhận xong sẽ mở khoá học cho tài khoản của bạn.' },
-    { q: 'Tôi không có email thì có học được không?', a: 'Được. Bạn đăng ký bằng số điện thoại, sau đó nhắn Zalo cho trung tâm để được mở tài liệu và khoá học.' },
+    { q: 'Tôi không có email thì có học được không?', a: 'Được. Các bài đang mở miễn phí học được ngay, không cần tài khoản. Muốn có tài khoản để lưu điểm mà không dùng email, bạn nhắn Zalo cho trung tâm để được tạo tài khoản bằng số điện thoại.' },
     { q: 'Tôi học trên điện thoại được không?', a: 'Được. Web chạy trên điện thoại, máy tính bảng và máy tính, bạn chỉ cần đăng nhập là học tiếp được bài đang dở.' },
     { q: 'Học xong có được làm đề thi thử không?', a: 'Có. Trên web có đề thi thử HSK để bạn luyện trước kỳ thi thật và xem lại kết quả.' }
   ],
@@ -212,6 +212,9 @@ function upgradeOldHero(value) {
   const OLD_TRIAL_A = 'Có, và không cần đăng ký hay đăng nhập. Khoá HSK cho học thử 6 bài đầu, các khoá khác 5 bài đầu. Bạn bấm "Học thử" ở thẻ khoá học là vào học ngay.';
   if (Array.isArray(value.features)) value.features = value.features.map((f) => (f && OLD_TRIAL[f.desc] ? { ...f, desc: OLD_TRIAL[f.desc] } : f));
   if (Array.isArray(value.faq)) value.faq = value.faq.map((f) => (f && f.a === OLD_TRIAL_A ? { ...f, a: DEFAULTS.faq.find((d) => d.q === f.q)?.a || f.a } : f));
+  // Đăng ký nay bắt buộc email: đổi câu trả lời cũ (đăng ký bằng số điện thoại) nếu admin chưa sửa.
+  const OLD_NO_EMAIL_A = 'Được. Bạn đăng ký bằng số điện thoại, sau đó nhắn Zalo cho trung tâm để được mở tài liệu và khoá học.';
+  if (Array.isArray(value.faq)) value.faq = value.faq.map((f) => (f && f.a === OLD_NO_EMAIL_A ? { ...f, a: DEFAULTS.faq.find((d) => d.q === f.q)?.a || f.a } : f));
   return value;
 }
 

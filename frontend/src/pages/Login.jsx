@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, KeyRound, LogIn, Mail, Sparkles, UserPlus } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, KeyRound, LogIn, Mail, MessageCircle, Sparkles, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
 import Logo from '../components/Logo';
 import AuthSidePanel from '../components/AuthSidePanel';
 import GoogleSignIn, { googleEnabled } from '../components/GoogleSignIn';
-import ZaloAdminNote from '../components/ZaloAdminNote';
+import ZaloAdminNote, { ADMIN_ZALO, ADMIN_ZALO_LINK } from '../components/ZaloAdminNote';
 
-/** Tự đăng ký: tài khoản tạo ở trạng thái chờ duyệt, admin duyệt xong mới đăng nhập được. */
+/** Tự đăng ký: bắt buộc email, SĐT không bắt buộc. Đăng ký xong là đăng nhập luôn, vào học ngay. */
 function RegisterForm({ onDone }) {
+  const { register } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '', wantedLevelId: '' });
   const [courses, setCourses] = useState([]);
   useEffect(() => { api.get('/courses/catalog').then((res) => setCourses(res.data.courses || [])).catch(() => {}); }, []);
@@ -23,10 +24,10 @@ function RegisterForm({ onDone }) {
     if (form.password !== form.confirm) { setError('Mật khẩu nhập lại không khớp'); return; }
     setLoading(true);
     try {
-      const { data } = await api.post('/auth/register', {
+      await register({
         name: form.name, email: form.email, phone: form.phone, password: form.password, wantedLevelId: form.wantedLevelId || undefined
       });
-      onDone(data.phone || form.phone);
+      onDone();
     } catch (err) {
       setError(err?.response?.data?.error || 'Đăng ký thất bại, vui lòng thử lại');
     } finally {
@@ -42,15 +43,14 @@ function RegisterForm({ onDone }) {
         <input value={form.name} onChange={set('name')} required maxLength={100} autoComplete="name" />
       </div>
       <div className="form-field">
-        <label>Số điện thoại (dùng để đăng nhập)</label>
-        <input type="tel" value={form.phone} onChange={set('phone')} required inputMode="tel" maxLength={30} autoComplete="tel" placeholder="VD: 0912 345 678" />
+        <label>Email</label>
+        <input type="email" value={form.email} onChange={set('email')} required maxLength={200} autoComplete="email" />
+        <small className="field-hint">Dùng để đăng nhập và xem lại điểm các bài đã làm.</small>
       </div>
       <div className="form-field">
-        <label>Email (không bắt buộc)</label>
-        <input type="email" value={form.email} onChange={set('email')} autoComplete="email" />
-        <small className="field-hint">Có email thì đăng nhập bằng email cũng được, và tự lấy lại mật khẩu qua email khi quên.</small>
+        <label>Số điện thoại (không bắt buộc)</label>
+        <input type="tel" value={form.phone} onChange={set('phone')} inputMode="tel" maxLength={30} autoComplete="tel" placeholder="VD: 0912 345 678" />
       </div>
-      <ZaloAdminNote />
       {courses.length > 0 && (
         <div className="form-field">
           <label>Khoá học muốn học</label>
@@ -58,7 +58,7 @@ function RegisterForm({ onDone }) {
             <option value="">-- Chọn khoá (không bắt buộc) --</option>
             {courses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <small className="field-hint">Giáo viên sẽ duyệt tài khoản và mở khoá bạn đã đăng ký mua.</small>
+          <small className="field-hint">Các khoá đang mở học được ngay. Khoá trả phí sẽ được trung tâm mở sau khi bạn mua.</small>
         </div>
       )}
       <div className="form-field">
@@ -72,14 +72,15 @@ function RegisterForm({ onDone }) {
       <p className="auth-legal">Bấm đăng ký là bạn đồng ý với <Link to="/dieu-khoan-su-dung" target="_blank">Điều khoản sử dụng</Link> và <Link to="/chinh-sach-bao-mat" target="_blank">Chính sách bảo mật</Link> của HSK 360.</p>
       <button type="submit" className="btn-primary btn-block" disabled={loading}>
         <UserPlus size={17} />
-        {loading ? 'Đang gửi...' : 'Đăng ký tài khoản'}
+        {loading ? 'Đang tạo tài khoản...' : 'Đăng ký và vào học'}
       </button>
     </form>
   );
 }
 
 /**
- * Quên mật khẩu, 2 bước ngay trên trang:
+ * Quên mật khẩu: cách chính là nhắn Zalo admin để được cấp lại (admin bấm "Cấp lại MK" ở trang Tài khoản).
+ * Cách phụ là nhận mã qua email (cần bật gửi mail trên server), 2 bước ngay trên trang:
  * 1) nhập SĐT hoặc email -> hệ thống gửi MÃ 6 SỐ (kèm link dự phòng) vào email của tài khoản;
  * 2) nhập mã + mật khẩu mới -> đổi mật khẩu.
  */
@@ -187,20 +188,31 @@ function ForgotForm({ initialEmail, onBack }) {
   }
 
   return (
-    <form onSubmit={request}>
-      {error && <div className="form-error">{error}</div>}
-      <div className="form-field">
-        <label>Số điện thoại hoặc email của tài khoản</label>
-        <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" autoFocus />
+    <div>
+      <div className="auth-zalo-help">
+        <p>Nhắn Zalo cho admin kèm <b>họ tên</b> và <b>email hoặc số điện thoại</b> của tài khoản. Admin sẽ cấp lại mật khẩu mới cho bạn.</p>
+        <a href={ADMIN_ZALO_LINK} target="_blank" rel="noopener noreferrer" className="btn-primary btn-block">
+          <MessageCircle size={17} /> Nhắn Zalo {ADMIN_ZALO}
+        </a>
       </div>
-      <button type="submit" className="btn-primary btn-block" disabled={loading}>
-        <Mail size={17} />
-        {loading ? 'Đang gửi...' : 'Gửi mã xác nhận về email'}
-      </button>
+      <details className="auth-forgot-email" open={!!error}>
+        <summary>Hoặc nhận mã qua email</summary>
+        <form onSubmit={request}>
+          {error && <div className="form-error">{error}</div>}
+          <div className="form-field">
+            <label>Số điện thoại hoặc email của tài khoản</label>
+            <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" />
+          </div>
+          <button type="submit" className="btn-secondary btn-block" disabled={loading}>
+            <Mail size={17} />
+            {loading ? 'Đang gửi...' : 'Gửi mã xác nhận về email'}
+          </button>
+        </form>
+      </details>
       <p className="auth-switch-note">
         Nhớ ra mật khẩu rồi? <button type="button" className="link-btn" onClick={onBack}>Đăng nhập</button>
       </p>
-    </form>
+    </div>
   );
 }
 
@@ -213,9 +225,13 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const mode = searchParams.get('dang-ky') !== null ? 'register' : searchParams.get('quen-mat-khau') !== null ? 'forgot' : 'login';
-  const setMode = (m) => { setError(''); setRegistered(''); setGooglePending(null); setSearchParams(m === 'register' ? { 'dang-ky': '' } : m === 'forgot' ? { 'quen-mat-khau': '' } : {}, { replace: true }); };
-  // Email vừa đăng ký xong (đang chờ duyệt) - hiện thông báo thay cho form.
-  const [registered, setRegistered] = useState('');
+  const setMode = (m) => {
+    setError('');
+    setGooglePending(null);
+    // Giữ ?next= khi chuyển tab để đăng ký xong vẫn quay lại đúng trang đang xem.
+    const next = searchParams.get('next');
+    setSearchParams({ ...(m === 'register' ? { 'dang-ky': '' } : m === 'forgot' ? { 'quen-mat-khau': '' } : {}), ...(next ? { next } : {}) }, { replace: true });
+  };
 
   // ?next=/duong-dan: quay lại đúng trang đang xem (VD phòng học online). Chỉ nhận đường dẫn nội bộ.
   const goNext = () => {
@@ -274,9 +290,9 @@ export default function Login() {
             <h1 className="auth-title">{mode === 'register' ? 'Tạo tài khoản mới ✨' : mode === 'forgot' ? 'Quên mật khẩu? 🔑' : 'Chào mừng trở lại 👋'}</h1>
             <p className="auth-sub">
               {mode === 'register'
-                ? 'Đăng ký xong, tài khoản cần quản trị viên duyệt trước khi đăng nhập được.'
+                ? 'Đăng ký xong là vào học ngay, không cần chờ duyệt.'
                 : mode === 'forgot'
-                ? 'Nhập số điện thoại hoặc email, chúng tôi sẽ gửi mã xác nhận 6 số về email của tài khoản để bạn tạo mật khẩu mới.'
+                ? 'Liên hệ Zalo admin để được cấp lại mật khẩu.'
                 : 'Đăng nhập để tiếp tục hành trình chinh phục HSK/YCT'}
             </p>
             {mode !== 'forgot' && (
@@ -286,17 +302,6 @@ export default function Login() {
             </div>
             )}
             {mode === 'forgot' && <ForgotForm initialEmail={email} onBack={() => setMode('login')} />}
-            {mode === 'register' && registered && (
-              <div className="auth-pending-note">
-                <CheckCircle2 size={22} />
-                <div>
-                  <b>Đã gửi đăng ký cho {registered}</b>
-                  <span>Tài khoản đang chờ quản trị viên duyệt. Sau khi được duyệt, bạn đăng nhập bằng số điện thoại (hoặc email nếu có) và mật khẩu vừa tạo.</span>
-                  <button type="button" className="link-btn" onClick={() => setMode('login')}>Về trang đăng nhập</button>
-                </div>
-              </div>
-            )}
-            {mode === 'register' && registered && <ZaloAdminNote>Muốn được duyệt nhanh, nhắn</ZaloAdminNote>}
             {googlePending && (
               <div className="auth-pending-note">
                 <CheckCircle2 size={22} />
@@ -307,8 +312,8 @@ export default function Login() {
               </div>
             )}
             {googlePending && <ZaloAdminNote>Muốn được duyệt nhanh, nhắn</ZaloAdminNote>}
-            {mode === 'register' && !registered && <RegisterForm onDone={(email) => { setRegistered(email); setEmail(email); }} />}
-            {mode === 'register' && !registered && googleBlock}
+            {mode === 'register' && <RegisterForm onDone={goNext} />}
+            {mode === 'register' && googleBlock}
             {mode === 'login' && (
             <form onSubmit={submit}>
               {error && <div className="form-error">{error}</div>}
