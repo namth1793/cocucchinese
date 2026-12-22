@@ -50,7 +50,7 @@ const haNoi = `
 </ul>
 
 <h2>Đăng ký tìm gia sư tiếng Trung tại Hà Nội</h2>
-<p>Bạn điền mục tiêu, khu vực và lịch rảnh ở trang <a href="${PAGE}?dang-ky=tim">Gia sư tiếng Trung</a>. HSK 360 xem đăng ký, chọn gia sư phù hợp rồi gọi hoặc nhắn Zalo cho bạn.</p>
+<p>Bạn điền mục tiêu, khu vực và lịch rảnh ở trang <a href="${PAGE}?dang-ky=tim">Gia sư tiếng Trung</a>. HSK 360 xem đăng ký, chọn gia sư phù hợp rồi gọi hoặc nhắn Zalo cho bạn. Bạn được học thử trước, và được đổi gia sư miễn phí nếu thấy không hợp.</p>
 `;
 
 const online = `
@@ -87,7 +87,7 @@ const online = `
 <p>Học phí tuỳ loại lớp và việc bạn chọn gia sư sinh viên hay giáo viên. Bạn xem mức tham khảo ở <a href="${PAGE}#hoc-phi">bảng học phí</a>.</p>
 
 <h2>Đăng ký học</h2>
-<p>Vào trang <a href="${PAGE}?dang-ky=tim">Gia sư tiếng Trung</a>, chọn hình thức <strong>Online</strong> và ghi lịch rảnh. HSK 360 sẽ liên hệ lại để sắp xếp gia sư cho bạn. Nếu bạn ở Hà Nội và muốn học trực tiếp, đọc thêm <a href="/bai-viet/gia-su-tieng-trung-tai-ha-noi">cách chọn gia sư tiếng Trung tại Hà Nội</a>.</p>
+<p>Vào trang <a href="${PAGE}?dang-ky=tim">Gia sư tiếng Trung</a>, chọn hình thức <strong>Online</strong> và ghi lịch rảnh. HSK 360 sẽ liên hệ lại để sắp xếp gia sư và buổi học thử. Nếu không hợp, bạn được đổi gia sư miễn phí. Nếu bạn ở Hà Nội và muốn học trực tiếp, đọc thêm <a href="/bai-viet/gia-su-tieng-trung-tai-ha-noi">cách chọn gia sư tiếng Trung tại Hà Nội</a>.</p>
 `;
 
 const posts = [

@@ -195,7 +195,7 @@ export default function Tutoring() {
 
   if (!content) return <div className="page-loading" aria-busy="true">Đang tải…</div>;
 
-  const { hero, promo, programs, pricing, roadmap, standards, faq } = content;
+  const { hero, promo, programs, pricing, roadmap, standards, steps, faq } = content;
   const open = (which, info = {}) => { setPicked(info); setParams({ 'dang-ky': which }, { replace: true, preventScrollReset: true }); };
   const close = () => { setPicked({}); setParams({}, { replace: true, preventScrollReset: true }); };
   const hotline = site?.contact?.hotline || ADMIN_ZALO;
@@ -215,6 +215,7 @@ export default function Tutoring() {
             <ul className="tt-chips">
               <li><MapPin size={16} />Tại nhà ở Hà Nội</li>
               <li><Video size={16} />Online mọi nơi</li>
+              {hero.perks.map((x) => <li key={x}><CircleCheck size={16} />{x}</li>)}
             </ul>
           </div>
           <div className="tt-doors">
@@ -329,11 +330,9 @@ export default function Tutoring() {
       </section>
 
       <section className="site-wrap tt-sec">
-        <h2 className="hs-title">Đăng ký tìm gia sư gồm 3 bước</h2>
+        <h2 className="hs-title">{steps.title}</h2>
         <ol className="tt-steps">
-          <li><b>1</b><h3>Gửi đăng ký</h3><p>Điền mục tiêu, hình thức học, khu vực và lịch rảnh.</p></li>
-          <li><b>2</b><h3>Trung tâm liên hệ</h3><p>Trao đổi trình độ, gửi thông tin gia sư phù hợp và thống nhất học phí.</p></li>
-          <li><b>3</b><h3>Bắt đầu học</h3><p>Gia sư đến nhà hoặc dạy online theo lịch đã hẹn.</p></li>
+          {steps.items.map((x, i) => <li key={i}><b>{i + 1}</b><h3>{x.title}</h3><p>{x.desc}</p></li>)}
         </ol>
         <div className="hs-center"><button type="button" className="hs-btn hs-btn-red" onClick={() => open('tim')}>Đăng ký tìm gia sư</button></div>
       </section>

@@ -26,7 +26,7 @@ const TUTOR_STATUSES = ['pending', 'approved', 'hidden'];
 
 const strings = (max, len) => ({ t: 'strings', max, len });
 const SCHEMA = obj({
-  hero: obj({ title: T(80), highlight: T(80), desc: T(300) }),
+  hero: obj({ title: T(80), highlight: T(80), desc: T(300), perks: strings(4, 40) }),
   promo: obj({ enabled: T(5), title: T(120), items: strings(6, 150), deadline: T(80), buttonLabel: T(40) }),
   programs: list(6, obj({ title: T(80), desc: T(300), items: strings(6, 120), buttonLabel: T(40) })),
   pricing: obj({
@@ -35,6 +35,7 @@ const SCHEMA = obj({
   }),
   roadmap: obj({ title: T(100), note: T(300), steps: list(9, obj({ level: T(20), name: T(40), desc: T(200), sessions: T(40) })) }),
   standards: obj({ title: T(100), items: strings(10, 200) }),
+  steps: obj({ title: T(100), items: list(5, obj({ title: T(60), desc: T(250) })) }),
   faq: list(12, obj({ q: T(200), a: T(1000) }))
 });
 

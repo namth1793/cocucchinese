@@ -197,12 +197,14 @@ const lines = (list) => (list || []).join('\n');
 const unlines = (text) => text.split('\n').map((s) => s.trim()).filter(Boolean);
 const toForm = (c) => ({
   ...c,
+  hero: { ...c.hero, perks: lines(c.hero.perks) },
   promo: { ...c.promo, items: lines(c.promo.items) },
   programs: c.programs.map((p) => ({ ...p, items: lines(p.items) })),
   standards: { ...c.standards, items: lines(c.standards.items) }
 });
 const fromForm = (f) => ({
   ...f,
+  hero: { ...f.hero, perks: unlines(f.hero.perks) },
   promo: { ...f.promo, items: unlines(f.promo.items) },
   programs: f.programs.map((p) => ({ ...p, items: unlines(p.items) })),
   standards: { ...f.standards, items: unlines(f.standards.items) }
@@ -274,6 +276,13 @@ function Content({ initial, onSaved }) {
         <Field label="Tiêu đề" value={f.standards.title} onChange={put('standards', 'title')} />
         <Field label="Các tiêu chuẩn (mỗi dòng 1 ý)" textarea value={f.standards.items} onChange={put('standards', 'items')} />
       </Section>
+      <Section title="Các bước đăng ký, học thử">
+        <Field label="Tiêu đề" value={f.steps.title} onChange={put('steps', 'title')} />
+        <ListEditor
+          items={f.steps.items} onChange={put('steps', 'items')} max={5} addLabel="Thêm bước" itemTitle={(x) => x.title} blank={{ title: '', desc: '' }}
+          fields={[{ key: 'title', label: 'Tên bước' }, { key: 'desc', label: 'Mô tả', textarea: true }]}
+        />
+      </Section>
       <Section title="Câu hỏi thường gặp">
         <ListEditor
           items={f.faq} onChange={putList('faq')} max={12} addLabel="Thêm câu hỏi" itemTitle={(x) => x.q} blank={{ q: '', a: '' }}
@@ -286,6 +295,7 @@ function Content({ initial, onSaved }) {
           <Field label="Dòng màu vàng" value={f.hero.highlight} onChange={put('hero', 'highlight')} />
         </div>
         <Field label="Mô tả" textarea value={f.hero.desc} onChange={put('hero', 'desc')} />
+        <Field label="Điểm nổi bật (mỗi dòng 1 ý, tối đa 4)" textarea value={f.hero.perks} onChange={put('hero', 'perks')} />
       </Section>
       <div className="att-save">
         <button type="button" className="btn-primary" onClick={save} disabled={state.busy || !dirty}>{state.busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>
