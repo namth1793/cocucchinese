@@ -301,7 +301,7 @@ router.post('/reset-password', resetLimit, asyncHandler(async (req, res) => {
   res.json({ success: true, email: user.email || '', phone: user.phone || '' });
 }));
 
-// ---------- Email tự động (báo điểm, nhắc học cuối tuần) ----------
+// ---------- Email tự động (báo điểm, nhắc học khi nghỉ 3 ngày) ----------
 // Link "Tắt tại đây" trong mail -> trang /huy-nhan-email gọi API này (không cần đăng nhập, token trong link).
 router.post('/email-prefs', resetLimit, asyncHandler(async (req, res) => {
   const result = await require('../services/notifier').applyUnsubscribe(req.body.token, req.body.on === true);
@@ -309,14 +309,14 @@ router.post('/email-prefs', resetLimit, asyncHandler(async (req, res) => {
   res.json(result);
 }));
 
-// Admin/GV gửi thử mail nhắc học cuối tuần về email của chính mình để xem trước.
-// studentLogin (không bắt buộc): lấy số liệu của học viên đó; bỏ trống = số liệu của chính mình.
-router.post('/weekly-preview', requireAuth, asyncHandler(async (req, res) => {
+// Admin/GV gửi thử mail nhắc học về email của chính mình để xem trước.
+// studentLogin (không bắt buộc): lấy số liệu của học viên đó; bỏ trống = số liệu của chính mình. step: lần nhắc 1-5.
+router.post('/study-reminder-preview', requireAuth, asyncHandler(async (req, res) => {
   if (!access.isStaff(req.user)) return res.status(403).json({ error: 'Không đủ quyền' });
   if (!req.user.email) return res.status(400).json({ error: 'Tài khoản của bạn chưa có email' });
   const target = req.body.studentLogin ? await svc.findUserByLogin(String(req.body.studentLogin)) : await db.find('users', req.user.id);
   if (!target) return res.status(404).json({ error: 'Không tìm thấy học viên' });
-  res.json(await require('../services/notifier').sendWeeklyPreview(target, req.user.email));
+  res.json(await require('../services/notifier').sendReminderPreview(target, req.user.email, req.body.step));
 }));
 
 // Đặt lại bằng mã 6 số trong mail: {login (SĐT hoặc email), code, password}.

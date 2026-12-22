@@ -126,7 +126,7 @@ async function start() {
     process.exit(1);
   }
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
-  // Mail báo điểm + nhắc học cuối tuần.
+  // Mail báo điểm + nhắc học khi nghỉ 3 ngày.
   require('./services/notifier').start();
 }
 
