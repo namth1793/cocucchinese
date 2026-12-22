@@ -88,7 +88,11 @@ async function grantEnrollment({ user, levelId, orderId = null, grantedBy = null
   const existing = (await db.findWhere('enrollments', (e) => e.userId === user.id && e.levelId === levelId))[0];
   const now = new Date().toISOString();
   if (existing) {
-    if (access.ACTIVE_STATUSES.includes(existing.status)) return existing;
+    if (access.ACTIVE_STATUSES.includes(existing.status)) {
+      // Quyền tự cấp cho tài khoản cũ (migrate.js) nay được mua / cấp thật: ghi lại người cấp + đơn.
+      if (existing.grantedBy || existing.orderId || !(grantedBy || orderId)) return existing;
+      return db.update('enrollments', existing.id, { grantedAt: now, grantedBy, orderId, note: note || existing.note });
+    }
     return db.update('enrollments', existing.id, {
       status: ENROLLMENT_STATUS.PURCHASED, grantedAt: now, grantedBy,
       orderId: orderId || existing.orderId, revokedAt: null, note: note || existing.note

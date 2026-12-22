@@ -12,7 +12,7 @@
 4. **Quên mật khẩu:** gửi mã 6 số về email, học sinh tự đặt lại mật khẩu ngay trên trang.
 5. **Email tự động:**
    - Email báo điểm sau khi làm bài.
-   - Email nhắc học kiểu Duolingo khi học viên 3 ngày chưa vào học.
+   - Email nhắc học kiểu Duolingo khi học viên khoá mất phí 3 ngày chưa vào học.
    - Học sinh tự tắt được từ link trong email.
 6. **Up file HTML ở mọi cấp độ:** trang cấp độ nào cũng có ô "Up file HTML". Không giới hạn số file, mỗi file tự thành một bài, học sinh bấm vào là mở thẳng file.
 7. **Phân quyền:**

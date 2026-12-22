@@ -2,7 +2,7 @@
  * Email tự động cho học viên:
  *  1) BÁO ĐIỂM: làm xong bài (bài học HTML, bài kiểm tra, đề thi) -> mail điểm. Các bài làm liền nhau
  *     trong 1 lượt học được gom vào 1 mail (chờ SCORE_QUIET_MS không có kết quả mới rồi mới gửi).
- *  2) NHẮC HỌC: học viên 3 ngày chưa vào học -> 1 mail ngắn, vui kèm nút học tiếp; vẫn chưa vào thì
+ *  2) NHẮC HỌC (chỉ học viên đăng ký khoá mất phí): 3 ngày chưa vào học -> 1 mail ngắn, vui kèm nút học tiếp; vẫn chưa vào thì
  *     3 ngày sau nhắc lại, tối đa 5 lần mỗi đợt nghỉ. Học lại thì đếm lại từ đầu.
  * Mỗi mail có link tắt nhận (theo từng loại). Chạy trong tiến trình backend (start() ở server.js);
  * trạng thái "đã gửi" lưu trong DB nên khởi động lại server không gửi trùng.
@@ -156,15 +156,19 @@ const dayDiff = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / D
 
 /** Đọc 1 lần cho cả lượt gửi: lần học gần nhất, lần vào web gần nhất, từ hay sai của từng học viên. */
 async function studyData() {
-  const [logs, results, times, progress, enrollments] = await Promise.all([
+  const [logs, results, times, progress, enrollments, levels, paidOrders] = await Promise.all([
     db.findWhere('activityLogs', (l) => l.type === 'login' || STUDY_TYPES.has(l.type)),
     db.all('testResults'),
     db.all('studyTime'),
     db.all('progress'),
-    db.findWhere('enrollments', (e) => access.ACTIVE_STATUSES.includes(e.status))
+    db.findWhere('enrollments', (e) => access.ACTIVE_STATUSES.includes(e.status)),
+    db.all('levels'),
+    db.findWhere('orders', (o) => o.status === 'paid' && !!o.userId)
   ]);
+  const ordered = new Set(paidOrders.map((o) => `${o.userId}:${o.levelId}`));
+  const levelById = new Map(levels.map((l) => [l.id, l]));
   const byUser = new Map();
-  const of = (id) => { if (!byUser.has(id)) byUser.set(id, { study: '', seen: '', lesson: null, review: 0, enrolled: false }); return byUser.get(id); };
+  const of = (id) => { if (!byUser.has(id)) byUser.set(id, { study: '', seen: '', lesson: null, review: 0, paid: false }); return byUser.get(id); };
   const study = (id, at, lesson) => {
     if (!at) return;
     const s = of(id);
@@ -178,17 +182,25 @@ async function studyData() {
   results.forEach((r) => study(r.userId, r.createdAt));
   times.forEach((t) => study(t.userId, t.lastPingAt, t.lastLessonId ? { lessonId: t.lastLessonId } : null));
   progress.forEach((p) => { of(p.userId).review += (p.wrongItems || []).length; });
-  enrollments.forEach((e) => { of(e.userId).enrolled = true; });
+  // Học viên khoá mất phí = được mở khoá (duyệt thanh toán hoặc admin cấp quyền) ở khoá không phải 0đ.
+  // Quyền tự cấp cho tài khoản cũ lúc nâng cấp web (migrate.js: không có người cấp, không có đơn) không tính.
+  // Khoá đang mở miễn phí cho mọi người, học thử hay chỉ có tài khoản thì không tính.
+  enrollments.forEach((e) => {
+    const level = levelById.get(e.levelId);
+    const granted = e.grantedBy || e.orderId || ordered.has(`${e.userId}:${e.levelId}`);
+    if (level && level.price !== 0 && granted) of(e.userId).paid = true;
+  });
   return byUser;
 }
 
 /**
  * Hôm nay (ngày VN) có cần nhắc học viên này không? Trả về { step, away } hoặc null.
+ * Chỉ nhắc học viên đăng ký khoá mất phí.
  * Mốc tính: lần học / đăng nhập gần nhất; chưa vào lần nào thì tính từ ngày được duyệt / đăng ký.
  * Học lại thì đợt nhắc bắt đầu lại từ đầu.
  */
 function reminderDue(user, s, today) {
-  if (!s || (!s.enrolled && !s.seen && !s.study)) return null;
+  if (!s || !s.paid) return null;
   const active = [s.study, s.seen].sort().pop() || user.approvedAt || user.registeredAt || user.createdAt;
   if (!active) return null;
   const away = dayDiff(vnDate(active), today);
