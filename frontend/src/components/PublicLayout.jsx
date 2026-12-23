@@ -95,13 +95,14 @@ function useScrollState() {
 
 /**
  * Nút Zalo + gọi điện nổi góc dưới bên trái, rung lắc theo nhịp kèm vòng sóng lan toả.
+ * Trang bài học trên điện thoại dùng bản "fc-inline" nằm cuối trang, để không che nút vào bài / chuyển bài.
  * Chưa nhập hotline/Zalo thì cả hai nút dẫn tới form đăng ký tư vấn.
  */
-function FloatingContact({ contact, children }) {
+function FloatingContact({ contact, className = '', children }) {
   const zalo = zaloLink(contact);
   const phone = contact.hotline ? telHref(contact.hotline) : '';
   return (
-    <div className="fc" role="complementary" aria-label="Liên hệ nhanh">
+    <div className={`fc ${className}`} role="complementary" aria-label="Liên hệ nhanh">
       {children}
       <SmartLink to={zalo || '#dang-ky'} className="fc-btn fc-zalo" aria-label="Chat Zalo">
         <span className="fc-circle">
@@ -140,6 +141,7 @@ export default function PublicLayout() {
   const [q, setQ] = useState('');
   const [drawer, setDrawer] = useState(false);
   const isHome = location.pathname === '/';
+  const isLesson = location.pathname.startsWith('/lessons/');
   // Trang có dải màu kéo hết chiều ngang (không bó trong khung .pub-main).
   const isWide = isHome || /^\/gia-su-tieng-trung\/?$/.test(location.pathname);
   const isStaff = user && (user.role === 'admin' || user.role === 'teacher');
@@ -275,6 +277,7 @@ export default function PublicLayout() {
 
       <main className={isWide ? 'pub-main-home' : `pub-main${/^\/(bai-viet|lop-hoc-online)/.test(location.pathname) ? ' kb-bg' : ''}`}>
         <Outlet />
+        {isLesson && <FloatingContact contact={contact} className="fc-inline" />}
       </main>
 
       <footer className="site-footer">
@@ -330,7 +333,7 @@ export default function PublicLayout() {
         </div>
       </footer>
 
-      <FloatingContact contact={contact}>
+      <FloatingContact contact={contact} className={isLesson ? 'fc-not-phone' : ''}>
         <button
           type="button" className={`site-totop ${scrolled ? 'show' : ''}`} aria-label="Lên đầu trang"
           tabIndex={scrolled ? 0 : -1} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

@@ -1005,3 +1005,12 @@ a.hp-course:hover .hp-course-name { color: var(--s-red); }
   position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap;
   padding: 12px 16px; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-md);
 }
+
+/* Trang bài học: trên điện thoại, nút liên hệ nằm cuối trang thay vì nổi đè lên các nút. */
+.fc.fc-inline { display: none; }
+@media (max-width: 699px) {
+  .fc.fc-not-phone { display: none; }
+  .fc.fc-inline { display: flex; position: static; flex-direction: row; justify-content: center; align-items: center; gap: 28px; margin-top: 32px; }
+  .fc.fc-inline .fc-btn { flex: none; }
+  .fc.fc-inline .fc-wave { display: none; }
+}

@@ -154,24 +154,20 @@ function composeDraft({ title, courseName, facts }) {
   if (exam) lead = `${squash(title)}${byTopic || plain(title).includes(plain(course)) ? '' : ` – ${course}`}: làm bài online để kiểm tra kiến thức đã học.`;
   else {
     lead = leadWith(name);
-    if (lead.length > 95 && t.zh) lead = leadWith(t.zh);
+    if (lead.length > 80 && t.zh) lead = leadWith(t.zh);
   }
   let description = lead;
   if (!exam) {
-    const ex = [];
+    // Kiểu đoạn trích hay gặp trên Google: tên bài · 苹果 (píngguǒ): táo · 香蕉 (xiāngjiāo): chuối · ...
+    let shown = 0;
     words.forEach((w) => {
-      const piece = `${ex.length ? ', ' : ''}${w.zh} (${w.vi})`;
-      if (ex.length < 4 && (lead + ex.join('') + piece).length <= DESC_MAX - 45) ex.push(piece);
+      const piece = ` · ${w.zh} (${w.py}): ${w.vi}`;
+      if (description.length + piece.length <= DESC_MAX) { description += piece; shown += 1; }
     });
-    // Tên bài kết thúc bằng ? hoặc ! thì không thêm dấu chấm.
-    const stop = /[?!？！]$/.test(lead) ? '' : '.';
-    const pick = (base, tails) => base + (tails.find((x) => base.length + x.length <= DESC_MAX) || '');
-    if (ex.length) {
-      description = pick(`${lead}${stop} Từ vựng ${ex.join('')}…`, facts.grammar.length
-        ? [' có pinyin, ngữ pháp và bài tập tương tác.', ' kèm ngữ pháp và bài tập.', ' có pinyin.']
-        : [' có pinyin và nghĩa, kèm bài tập tương tác.', ' kèm bài tập tương tác.', ' có pinyin.']);
-    } else {
-      description = pick(`${lead}${stop}`, [' Học và làm bài tập tương tác ngay trên web, không cần cài đặt.', ' Có bài tập tương tác trên web.']);
+    if (!shown) {
+      const stop = /[?!？！]$/.test(lead) ? '' : '.';
+      const tail = [' Học và làm bài tập tương tác ngay trên web, không cần cài đặt.', ' Có bài tập tương tác trên web.'];
+      description = `${lead}${stop}${tail.find((x) => lead.length + 1 + x.length <= DESC_MAX) || ''}`;
     }
   }
 
@@ -201,7 +197,7 @@ Quy tắc:
 - Giữ nguyên tên bài, không đề nghị đổi tên.
 - Viết tự nhiên, thân thiện, đúng chính tả, không nhồi từ khoá.
 Chỉ trả về một JSON, không kèm chữ nào khác:
-{"description":"120-155 ký tự, có từ khoá chính ở đầu, nói rõ học được gì","content":"văn bản thường, 3-5 câu giới thiệu, sau đó có thể thêm danh sách ngắn bắt đầu bằng •, xuống dòng bằng \\n"}`;
+{"description":"120-155 ký tự, mở đầu bằng từ khoá chính, sau đó là vài từ trong bài theo kiểu: Học tiếng Trung chủ đề mua hoa quả · 苹果 (píngguǒ): táo · 香蕉 (xiāngjiāo): chuối","content":"văn bản thường, 3-5 câu giới thiệu, sau đó có thể thêm danh sách ngắn bắt đầu bằng •, xuống dòng bằng \\n"}`;
 
 function parseJson(text) {
   const s = String(text || '');

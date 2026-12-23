@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
@@ -8,6 +8,27 @@ import { LESSON_MODULES } from '../constants/lessonModules';
 import { useLessonAccess } from '../components/CourseGate';
 import { useAuth } from '../context/AuthContext';
 import { NextLessonBar } from '../components/SiteBlocks';
+
+/** Lời giới thiệu thu gọn 3 dòng để học viên vào bài được ngay; chữ đầy đủ vẫn nằm trong trang. */
+function LessonIntro({ text }) {
+  const ref = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (el) setLong(el.scrollHeight > el.clientHeight + 2);
+  }, [text]);
+  return (
+    <section className="card lesson-intro">
+      <div ref={ref} className={open ? '' : 'lesson-intro-short'}>{text}</div>
+      {long && (
+        <button type="button" className="lesson-intro-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Thu gọn' : 'Xem thêm'}
+        </button>
+      )}
+    </section>
+  );
+}
 
 export default function LessonHome() {
   const { lessonId } = useParams();
@@ -30,6 +51,8 @@ export default function LessonHome() {
   const modules = data ? LESSON_MODULES.filter((m) => counts[m.key] > 0) : [];
   const htmlTarget = counts.html === 1 ? `html/${data.htmlPages[0].id}` : 'html';
 
+  const done = !!summary && !summary.guest && typeof summary.scores?.html === 'number';
+
   return (
     <div>
       <Link to={!lesson ? '/' : toCoursePage ? `/courses/${lesson.levelId}` : `/levels/${lesson.levelId}`} className="top-back-link">
@@ -37,10 +60,6 @@ export default function LessonHome() {
       </Link>
       <h1 className="page-title">{lesson ? lesson.title : '...'}</h1>
       {summary && !summary.guest && <ProgressBar percent={summary.overallPercent} label="Tiến độ tổng" />}
-
-      {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}
-
-      {lesson?.content && <div className="card lesson-intro">{lesson.content}</div>}
 
       <div className="module-list" style={{ marginTop: 18 }}>
         {modules.map((m) => {
@@ -60,12 +79,19 @@ export default function LessonHome() {
         {data && modules.length === 0 && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
       </div>
 
-      <Link to={`/lessons/${lessonId}/result`} className="btn-primary btn-block" style={{ display: 'flex', textAlign: 'center', marginTop: 18 }}>
-        <Trophy size={17} />
-        Xem kết quả cuối bài
-      </Link>
+      {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}
+
+      {lesson?.content && <LessonIntro key={lessonId} text={lesson.content} />}
 
       <NextLessonBar lessonId={lessonId} />
+
+      {/* Chỉ hiện khi đã có điểm: chưa làm bài thì chưa có kết quả để xem. */}
+      {done && (
+        <Link to={`/lessons/${lessonId}/result`} className="btn-primary btn-block" style={{ display: 'flex', textAlign: 'center', marginTop: 18 }}>
+          <Trophy size={17} />
+          Xem kết quả cuối bài
+        </Link>
+      )}
     </div>
   );
 }
