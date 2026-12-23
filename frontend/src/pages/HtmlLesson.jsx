@@ -109,6 +109,7 @@ export default function HtmlLessonViewer() {
   const [pages, setPages] = useState([]);
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
+  const [frameLoaded, setFrameLoaded] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const iframeRef = useRef(null);
   const { user } = useAuth();
@@ -156,6 +157,7 @@ export default function HtmlLessonViewer() {
   useEffect(() => {
     setSrc('');
     setError('');
+    setFrameLoaded(false);
     api.get(`/html-pages/${pageId}/token`)
       .then((res) => setSrc(`${API_BASE}/html-pages/${pageId}/view?token=${encodeURIComponent(res.data.token)}&v=${res.data.version}`))
       .catch((err) => setError(err?.response?.status === 403 ? 'Bạn chưa được cấp quyền xem bài học này.' : 'Không tải được bài học, vui lòng thử lại.'));
@@ -192,12 +194,15 @@ export default function HtmlLessonViewer() {
       </div>
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài học...</p>}
+      {/* File bài học có thể nặng hàng chục MB: báo đang tải tới khi trình duyệt nhận đủ file. */}
+      {src && !frameLoaded && <p className="html-viewer-loading" role="status">Đang tải bài học, mạng chậm có thể mất một lúc…</p>}
       {src && (
         <iframe
           key={src}
           ref={iframeRef}
           title={current?.title || 'Bài học'}
           src={src}
+          onLoad={() => setFrameLoaded(true)}
           sandbox={sandboxFor(src)}
           allow="autoplay; fullscreen; microphone"
           className="html-viewer-frame"

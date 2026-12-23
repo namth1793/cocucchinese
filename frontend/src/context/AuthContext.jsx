@@ -56,7 +56,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{ user, login, register, loginWithGoogle, logout }}>
-      {restoring ? null : children}
+      {restoring ? <div className="page-loading" aria-busy="true">Đang tải…</div> : children}
     </AuthContext.Provider>
   );
 }
