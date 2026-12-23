@@ -1709,7 +1709,6 @@ td.sort-cell button + button { margin-left: 4px; }
 .classroom-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(31, 20, 16, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
 .classroom-panel { width: min(680px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .classroom-panel > * { flex-shrink: 0; }
-.html-viewer-switch { flex-shrink: 0; border: 0; border-top: 1px solid #E5E7EB; background: #fff; color: #6B7280; font-size: 13px; padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); text-decoration: underline; }
 /* Hỏi lại khi thoát giữa lúc đang làm bài */
 .leave-lesson { max-width: 380px; text-align: center; }
 .leave-lesson h2 { margin: 0; font-size: 19px; }
@@ -2109,17 +2108,6 @@ a.result-bar-score:hover { background: #FEE2E2; }
 .next-lesson-btn.is-next { justify-content: flex-end; text-align: right; border-color: #FCA5A5; background: #FEF2F2; }
 .next-lesson-btn.is-next span { align-items: flex-end; }
 .next-lesson-course { font-size: 12px; color: #6B7280; text-align: center; text-decoration: none; }
-.lesson-footer-nav {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; flex-shrink: 0;
-  padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #E5E7EB;
-}
-.lesson-footer-btn {
-  display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 6px 10px; border-radius: 999px;
-  border: 1px solid #E5E7EB; background: #fff; color: #4B5563; font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap;
-}
-.lesson-footer-btn.is-next { justify-self: end; }
-.lesson-footer-btn.is-empty { visibility: hidden; }
-.lesson-footer-mid { font-size: 13px; font-weight: 700; color: #6B7280; text-decoration: none; white-space: nowrap; }
 @media (max-width: 640px) {
   .next-lesson-bar { grid-template-columns: 1fr 1fr; }
   .next-lesson-course { grid-column: 1 / -1; order: -1; }

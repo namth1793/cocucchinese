@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 /**
  * Hỏi lại khi học sinh lỡ thoát giữa lúc đang làm bài (nút lùi / vuốt lùi của điện thoại, nút trên thanh
- * tiêu đề, thanh "Bài trước / Bài tiếp"). File bài học tự báo có đang làm dở không (resume.client.js):
- * { hsk360: 'busy', busy, kept, done } - kept = thoát ra vào lại bài vẫn còn nguyên, done = đã nộp / có điểm.
+ * tiêu đề). File bài học tự báo có đang làm dở không (resume.client.js):
+ * { hsk360: 'busy', busy, kept } - kept = thoát ra vào lại bài vẫn còn nguyên.
  *
  * Trình duyệt không cho chặn nút lùi, nên khi bắt đầu làm bài ta thêm 1 bước lịch sử trùng trang hiện tại:
  * bấm lùi lần đầu chỉ mất bước đó và hiện câu hỏi, bấm lùi thêm lần nữa là thoát thật.
@@ -14,8 +14,6 @@ export function useLeaveGuard({ iframeRef, frameKey, backTo }) {
   const [ask, setAsk] = useState(null); // { go } = việc sẽ làm nếu học sinh vẫn muốn thoát
   const [kept, setKept] = useState(false);
   const busy = useRef(false);
-  const [working, setWorking] = useState(false); // như busy, để vẽ lại giao diện
-  const [done, setDone] = useState(false); // đã có điểm: lúc này mới mời sang bài tiếp
   // Đang có bước lịch sử thêm vào. Dấu nằm trong history.state nên tải lại trang vẫn biết, không thêm lần nữa.
   const armed = useRef(!!window.history.state?.hskGuard);
 
@@ -28,17 +26,12 @@ export function useLeaveGuard({ iframeRef, frameKey, backTo }) {
 
   useEffect(() => {
     busy.current = false;
-    setWorking(false);
-    setDone(false);
     setAsk(null);
     const onMessage = (e) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
-      if (e.data?.hsk360 === 'result') setDone(true);
       if (!e.data || e.data.hsk360 !== 'busy') return;
       busy.current = !!e.data.busy;
-      setWorking(busy.current);
       setKept(!!e.data.kept);
-      if (e.data.busy) setDone(false); else if (e.data.done) setDone(true);
       if (busy.current) arm();
     };
     window.addEventListener('message', onMessage);
@@ -76,7 +69,7 @@ export function useLeaveGuard({ iframeRef, frameKey, backTo }) {
   const stay = () => { setAsk(null); arm(); };
   const confirm = () => { const { go } = ask; busy.current = false; setAsk(null); go(); };
 
-  return { ask, kept, working, done, leave, leaveTo, stay, confirm };
+  return { ask, kept, leave, leaveTo, stay, confirm };
 }
 
 export function LeaveLessonDialog({ guard }) {

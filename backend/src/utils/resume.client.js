@@ -106,11 +106,10 @@
   function tell(snap) {
     var kept = !!snap && (!!book || template || !!tabs);
     var busy = tabs ? tabs.busy() : book ? kept && !bookFinished() : kept || clicks >= 3;
-    var done = tabs ? tabs.done() : !!book && submitted(); // đã có điểm: trang web hiện lại nút sang bài tiếp
-    var key = busy + '|' + kept + '|' + done;
+    var key = busy + '|' + kept;
     if (key === told || window.parent === window) return;
     told = key;
-    window.parent.postMessage({ hsk360: 'busy', busy: busy, kept: kept, done: done }, '*');
+    window.parent.postMessage({ hsk360: 'busy', busy: busy, kept: kept }, '*');
   }
 
   var last = '';

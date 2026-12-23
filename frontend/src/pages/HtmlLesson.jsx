@@ -7,7 +7,6 @@ import PageHeader from '../components/PageHeader';
 import { useAuth } from '../context/AuthContext';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { scoreText } from '../utils/score';
-import { NextLessonBar } from '../components/SiteBlocks';
 import { LeaveLessonDialog, useLeaveGuard } from '../components/LeaveLessonGuard';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api';
@@ -117,8 +116,6 @@ export default function HtmlLessonViewer() {
   const [reloadKey, setReloadKey] = useState(0);
   const iframeRef = useRef(null);
   const guard = useLeaveGuard({ iframeRef, frameKey: src, backTo: `/lessons/${lessonId}` });
-  const [showNav, setShowNav] = useState(false); // tự mở thanh chuyển bài khi chưa làm xong
-  useEffect(() => { setShowNav(false); }, [src, guard.done]);
   const { user } = useAuth();
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
@@ -221,21 +218,6 @@ export default function HtmlLessonViewer() {
         />
       )}
       <ResultNotice saver={saver} />
-      {/* Thanh "Bài trước / Bài tiếp" nằm sát nút "Trang trước / Trang sau" của file, học sinh hay bấm nhầm:
-          từ lúc mở bài tới khi có điểm thì cất đi, muốn chuyển bài phải bấm mở ra, và vẫn hỏi lại trước khi rời bài. */}
-      {!guard.done && !showNav ? (
-        <button type="button" className="html-viewer-switch" onClick={() => setShowNav(true)}>Chuyển sang bài khác</button>
-      ) : (
-      <div onClickCapture={(e) => {
-        const a = e.target.closest('a');
-        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        e.stopPropagation();
-        guard.leaveTo(a.getAttribute('href'));
-      }}>
-        <NextLessonBar lessonId={lessonId} variant="footer" />
-      </div>
-      )}
       <LeaveLessonDialog guard={guard} />
     </div>
   );
