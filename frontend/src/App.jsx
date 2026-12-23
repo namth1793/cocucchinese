@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import TitleSync from './components/TitleSync';
 import Analytics from './components/Analytics';
+import ErrorBoundary from './components/ErrorBoundary';
 import { RequireAuth, RequireStaff } from './components/RequireAuth';
 import { useAuth } from './context/AuthContext';
 
@@ -116,6 +117,7 @@ function RootIndex() {
 export default function App() {
   return (
     <>
+    <ErrorBoundary>
     <Suspense fallback={<div className="page-loading" aria-busy="true">Đang tải…</div>}>
     <Routes>
       <Route path="/login" element={<Login />} />
@@ -240,6 +242,7 @@ export default function App() {
 
     </Routes>
     </Suspense>
+    </ErrorBoundary>
     <TitleSync />
     <Analytics />
     </>
