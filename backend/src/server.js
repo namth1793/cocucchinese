@@ -145,6 +145,8 @@ async function start() {
   require('./services/notifier').start();
   // Đơn gia sư tự động: quá hạn thanh toán, quá giờ nhận lớp, hỏi thăm sau buổi thử.
   require('./services/tutorBooking').start();
+  // File bài học nạp sẵn: tải ở nền, lỗi đã được ghi log bên trong.
+  require('./services/lessonFiles').installLessonFiles();
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
     .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message));
 }
