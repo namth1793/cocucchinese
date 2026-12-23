@@ -106,7 +106,7 @@ function AdminRow({ u, onChange, onError }) {
         {u.status === 'locked' && <span className="user-row-meta"><span>Đang bị khoá</span></span>}
         <PermBoxes value={perms} onChange={(v) => { setPerms(v); setSaved(false); }} disabled={busy} />
         {pwOpen && (
-          <form className="pw-form" onSubmit={setPassword}>
+          <form className="pw-form form-field" onSubmit={setPassword}>
             <label>Mật khẩu mới (ít nhất 8 ký tự)</label>
             <PasswordInput value={pw} onChange={setPw} required placeholder="Gõ mật khẩu hoặc bấm Tạo ngẫu nhiên" />
             <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
