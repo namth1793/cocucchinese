@@ -291,7 +291,9 @@ async function buildMeta(pathname, site, api) {
     if (d.wordCount) parts.push(`${d.wordCount} từ vựng`);
     if (d.grammarCount) parts.push(`${d.grammarCount} điểm ngữ pháp`);
     parts.push('Luyện nghe, nói, đọc, viết và bài tập');
-    const desc = d.description ? `${d.description} · ${parts.join(' · ')}` : parts.join(' · ');
+    // Mô tả đã viết đủ dài thì dùng nguyên câu; mô tả ngắn mới ghép thêm tên khoá, số từ.
+    const own = String(d.description || '').trim();
+    const desc = own.length >= 80 ? own : own ? `${own} · ${parts.join(' · ')}` : parts.join(' · ');
     // Bài trước / bài tiếp: thẻ <link rel> trong <head> + liên kết <a href> thật trong trang để Google
     // đi lần lượt qua các bài (và hiểu chúng thuộc cùng khoá) mà không cần chạy JavaScript.
     const lessonUrl = (l) => `/lessons/${encodeURIComponent(l.id)}`;
@@ -302,6 +304,8 @@ async function buildMeta(pathname, site, api) {
     const body = [
       `<main class="ssr-lesson"><h1>${e(d.title)}</h1>`,
       d.description ? `<p>${e(d.description)}</p>` : '',
+      String(d.content || '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)
+        .map((x) => `<p>${e(x).replace(/\n/g, '<br>')}</p>`).join(''),
       '<nav aria-label="Chuyển bài">',
       d.prev ? `<a href="${e(lessonUrl(d.prev))}" rel="prev">← Bài trước: ${e(d.prev.title)}</a> ` : '',
       `<a href="/courses/${e(encodeURIComponent(d.courseId))}">${e(d.courseName || 'Khoá học')}${d.total ? ` · Bài ${d.position}/${d.total}` : ''}</a>`,
