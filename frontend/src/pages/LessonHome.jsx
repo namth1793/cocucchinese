@@ -66,13 +66,13 @@ export default function LessonHome() {
           const Icon = m.icon;
           const path = m.key === 'html' ? htmlTarget : m.path;
           return (
-            <Link to={`/lessons/${lessonId}/${path}`} key={m.key} className="module-row">
-              <span className="module-row-icon" style={{ background: m.color }}><Icon size={20} /></span>
+            <Link to={`/lessons/${lessonId}/${path}`} key={m.key} className="module-row module-row-cta">
+              <span className="module-row-icon"><Icon size={22} /></span>
               <span className="module-row-body">
                 <span className="module-row-label">{m.label}</span>
                 {counts[m.key] > 1 && <span className="module-row-sub">{counts[m.key]} mục</span>}
               </span>
-              <ChevronRight size={18} className="module-row-chevron" />
+              <ChevronRight size={22} className="module-row-chevron" />
             </Link>
           );
         })}

@@ -744,6 +744,13 @@ input, select, textarea { font-family: inherit; }
 .module-row-label { font-weight: 700; font-size: 14px; color: var(--ink); }
 .module-row-num { font-size: 11px; color: var(--ink-faint); font-weight: 700; letter-spacing: 0.04em; }
 .module-row-chevron { color: var(--ink-faint); flex-shrink: 0; }
+/* Nút vào bài học tương tác ở trang bài học: nền đỏ, chữ trắng, to để dễ bấm. */
+.module-row-cta { background: var(--primary); border-color: var(--primary); padding: 16px 18px; box-shadow: var(--shadow-md); }
+.module-row-cta:hover, .module-row-cta:active { background: var(--primary-dark); border-color: var(--primary-dark); }
+.module-row-cta .module-row-icon { background: rgba(255, 255, 255, 0.2); }
+.module-row-cta .module-row-label { color: #fff; font-size: 17px; }
+.module-row-cta .module-row-sub { color: #fff; }
+.module-row-cta .module-row-chevron { color: #fff; }
 
 .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (min-width: 420px) { .module-grid { grid-template-columns: 1fr 1fr 1fr; } }
