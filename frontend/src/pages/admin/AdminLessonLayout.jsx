@@ -73,10 +73,11 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
         <CoverEditor
           level={{ id: lessonId, name: form.title, code: 'Chưa có ảnh', coverUrl }}
           endpoint={`/lessons/${lessonId}/cover`}
+          autoEndpoint={`/lessons/${lessonId}/cover/auto`}
           maxEdge={LESSON_COVER_EDGE}
           onChanged={(l) => setCoverUrl(l.coverUrl || null)}
           label="Ảnh bìa của bài"
-          hint="Ảnh lưu ngay khi chọn xong. Bài chưa có ảnh riêng thì dùng ảnh bìa của khoá."
+          hint="Bài có file HTML được web tự tạo ảnh. Bạn tải ảnh của mình lên thì web giữ ảnh của bạn."
         />
         <div className="form-field">
           <label>Tên bài học</label>

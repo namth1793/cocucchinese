@@ -313,4 +313,38 @@ async function seedGrammarFolders() {
   console.log(`[migrate] ${key}: tạo thư mục ngữ pháp HSK 1–6 với ${added} bài`);
 }
 
-module.exports = { seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+/**
+ * Gắn ảnh bìa cho các bài đã có file HTML mà chưa có ảnh riêng (chạy 1 lần, khởi động dở dang thì lần sau
+ * làm tiếp): bài trong seed-assets/lesson-covers/index.json dùng ảnh làm sẵn, bài còn lại web tự vẽ.
+ * Ảnh người dùng tự tải lên không bị đụng tới. Bài mới thêm sau này được vẽ ngay khi tải file.
+ */
+async function fillLessonCovers() {
+  const key = 'lesson-covers-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const covers = require('./services/lessonCover');
+  await covers.loadKit(); // máy chủ không chạy được thư viện vẽ thì dừng ở đây, lần khởi động sau thử lại
+  const dir = path.join(__dirname, '..', 'seed-assets', 'lesson-covers');
+  const made = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const urls = {};
+  let done = 0;
+  for (const { id } of await db.all('lessons')) {
+    try {
+      const lesson = await db.find('lessons', id);
+      if (!lesson || lesson.coverUrl || !covers.mayDraw(lesson)) continue;
+      const file = made[id];
+      if (file) {
+        if (!urls[file]) urls[file] = (await storage.saveCover(fs.readFileSync(path.join(dir, file)), file, 'image/jpeg')).url;
+        // Đọc lại: admin có thể vừa tải ảnh của mình lên.
+        if ((await db.find('lessons', id))?.coverUrl) continue;
+        await db.update('lessons', id, { coverUrl: urls[file] });
+        done += 1;
+      } else if ((await covers.autoCover(id))?.coverUrl) done += 1;
+    } catch (e) {
+      console.error(`[migrate] ${key}: bài ${id} lỗi:`, e.message);
+    }
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: gắn ảnh bìa cho ${done} bài học`);
+}
+
+module.exports = { fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };

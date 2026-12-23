@@ -8,7 +8,7 @@ const asyncHandler = require('./asyncHandler');
  * Router CRUD dùng chung cho mọi loại nội dung (từ vựng, ngữ pháp, câu, bài hát, video...).
  * Cho phép hệ thống tái sử dụng cùng một cơ chế lưu trữ/lấy dữ liệu cho nhiều dạng bài,
  * thay vì code riêng cho từng loại nội dung.
- * afterUpdate(item, body): chạy sau khi sửa, trả về bản ghi mới nhất để gửi lại cho trang quản trị.
+ * afterUpdate(item, body, before): chạy sau khi sửa (before = bản ghi trước đó), trả về bản ghi mới nhất để gửi lại cho trang quản trị.
  */
 function crudRoute({ collection, writeRoles = ['admin', 'teacher'], filterKeys = [], afterUpdate = null }) {
   const router = express.Router();
@@ -58,10 +58,11 @@ function crudRoute({ collection, writeRoles = ['admin', 'teacher'], filterKeys =
   }));
 
   router.put('/:id', requireAuth, requireRole(...writeRoles), asyncHandler(async (req, res) => {
+    const before = afterUpdate ? { ...(await db.find(collection, req.params.id)) } : null;
     const item = await db.update(collection, req.params.id, req.body);
     if (collection === 'lessons') access.invalidateFreeLessons();
     if (!item) return res.status(404).json({ error: 'Không tìm thấy' });
-    res.json(afterUpdate ? await afterUpdate(item, req.body || {}) : item);
+    res.json(afterUpdate ? await afterUpdate(item, req.body || {}, before) : item);
   }));
 
   router.delete('/:id', requireAuth, requireRole(...writeRoles), asyncHandler(async (req, res) => {
