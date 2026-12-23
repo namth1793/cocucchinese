@@ -1709,6 +1709,7 @@ td.sort-cell button + button { margin-left: 4px; }
 .classroom-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(31, 20, 16, .55); display: flex; align-items: center; justify-content: center; padding: 12px; }
 .classroom-panel { width: min(680px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .classroom-panel > * { flex-shrink: 0; }
+.html-viewer-switch { flex-shrink: 0; border: 0; border-top: 1px solid #E5E7EB; background: #fff; color: #6B7280; font-size: 13px; padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); text-decoration: underline; }
 /* Hỏi lại khi thoát giữa lúc đang làm bài */
 .leave-lesson { max-width: 380px; text-align: center; }
 .leave-lesson h2 { margin: 0; font-size: 19px; }

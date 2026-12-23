@@ -216,6 +216,7 @@
     lastSent = key;
     armedUntil = 0;
     send('result', best);
+    if (window.__hskGotResult) window.__hskGotResult();
   }
 
   /** resume.client.js vừa mở lại bài làm trước đó: kết quả đang hiện đã lưu rồi, chỉ ghi nhận chứ không lưu lần nữa. */
