@@ -96,7 +96,15 @@ function extractFacts(raw) {
       if (!grammar.includes(g)) grammar.push(g);
     }
   }
-  return { vocab, goals: goals.slice(0, 6), grammar: grammar.slice(0, 6) };
+  // Tên từng phần của bài: "Bài khóa 1 · 在机场 Ở sân bay" -> "ở sân bay", cho biết bài nói về chuyện gì.
+  const scenes = [];
+  for (const m of text.matchAll(/["']?\blt["']?\s*:\s*"([^"\n]{8,120})"/g)) {
+    if (!/[·—]/.test(m[1])) continue;
+    const v = squash(m[1].split(/\s[·—]\s/).pop().replace(/<[^>]*>|\([^)]*\)/g, '').replace(/[\u4e00-\u9fff，。？！、0-9]+/g, ' ')).replace(/^[\s:：.,+-]+|[\s:：.,+-]+$/g, '');
+    if (v.length < 6 || v.length > 60 || !v.includes(' ') || /[?:+]|^hội thoại|HSK|YCT|bài mẫu|theo sách|mở rộng|bài thi/i.test(v)) continue;
+    if (!scenes.some((x) => plain(x).includes(plain(v)) || plain(v).includes(plain(x)))) scenes.push(v);
+  }
+  return { vocab, goals: goals.slice(0, 6), grammar: grammar.slice(0, 6), scenes: scenes.slice(0, 4) };
 }
 // Chuỗi chỉ gồm âm tiết pinyin (VD câu ví dụ) thì không phải nghĩa tiếng Việt.
 const TONE_ONLY = /[ǎěǐǒǔǖǘǚǜāēīōū]/;
@@ -136,55 +144,70 @@ function sampleWords(vocab, n) {
   return vocab.filter((w) => pick.includes(w));
 }
 
+const lowerFirst = (s) => (/^\p{Lu}[\p{Ll}\s]/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+/** Ghép các ý cho tới khi chạm giới hạn, không cắt giữa ý. */
+function joinWithin(items, room) {
+  let out = '';
+  items.forEach((x) => {
+    const next = out ? `${out}, ${x}` : x;
+    if (next.length <= room) out = next;
+  });
+  return out;
+}
+
+/**
+ * Hai dòng mở đầu: từ khoá + tên bài (thẻ H1), rồi tóm tắt bài dạy gì. Không liệt kê từ mới.
+ * Dùng cho cả mô tả trên Google lẫn đoạn đầu phần giới thiệu.
+ */
+function composeLead({ title, course, t, exam, facts }) {
+  const byTopic = !course || /chủ đề/i.test(course);
+  if (exam) {
+    const where = byTopic || plain(title).includes(plain(course)) ? '' : ` (${course})`;
+    return `${squash(title)}${where}: làm bài tiếng Trung online theo từng phần, nộp bài là biết điểm và xem lại câu sai để ôn đúng chỗ còn yếu.`;
+  }
+  const opener = byTopic ? 'Học tiếng Trung' : /tiếng trung/i.test(course) ? course : `Học tiếng Trung ${course}`;
+  const start = (name) => (t.topic
+    ? `Học tiếng Trung chủ đề ${lowerFirst(name)}${byTopic ? '' : ` (${course})`}`
+    : `${opener}${t.no ? ` bài ${t.no}` : ''}${name ? ` ${name}` : ''}`);
+  const both = t.zh && t.vi ? `${t.zh} - ${t.vi}` : t.zh || t.vi || (t.no ? '' : squash(title));
+  let head = start(both);
+  if (head.length > 100 && t.zh && t.vi) head = start(t.vi);
+  const room = DESC_MAX - head.length - 3; // ": " và dấu chấm
+
+  // Ý chính của bài, theo thứ tự đáng tin: mục tiêu, tình huống trong bài khoá, điểm ngữ pháp.
+  const goals = facts.goals.map((g) => lowerFirst(g.split(/[;；]/)[0].replace(/^(Nghe hiểu, đọc hiểu và|Nghe hiểu và|Nắm được|Hiểu và biết)\s+/i, '').replace(/^(sử dụng|dùng) được\s+/i, 'cách dùng ')));
+  const scenes = (facts.scenes || []).map(lowerFirst);
+  const grammar = facts.grammar.map((g) => lowerFirst(g.split(/\s*[:：]\s*/)[0]));
+  const options = [
+    joinWithin(goals, room),
+    scenes.length ? `hội thoại ${joinWithin(scenes, room - 10)}` : '',
+    grammar.length ? `ngữ pháp về ${joinWithin(grammar, room - 12)}` : '',
+    t.topic ? 'cách gọi tên, hỏi đáp và nói thành câu trong tình huống hằng ngày, có bài tập để luyện ngay trên web' : '',
+    'học mẫu câu, luyện nghe nói và làm bài tập tương tác ngay trên web, xem được kết quả sau khi làm',
+    'học mẫu câu và làm bài tập ngay trên web',
+    'có bài tập tương tác'
+  ].filter((x) => x.length >= 20 && x.length <= room);
+  if (!options.length) return head;
+  let lead = `${head}${/[?？!！]$/.test(head) ? ' ' : ': '}${options[0]}${/…$/.test(options[0]) ? '' : '.'}`;
+  const more = [' Có bài tập tương tác, làm xong biết điểm ngay.', ' Có bài tập tương tác ngay trên web.'];
+  if (lead.length < 125 && !/bài tập/.test(lead)) lead += more.find((x) => lead.length + x.length <= DESC_MAX) || '';
+  return lead;
+}
+
 function composeDraft({ title, courseName, facts }) {
   const t = parseTitle(title);
   // Câu tiêu đề của bài đôi khi cũng nằm trong danh sách từ: bỏ đi cho khỏi lặp.
-  const words = sampleWords(facts.vocab.filter((w) => !t.zh || !(w.zh.length > 3 && plain(t.zh).includes(w.zh))).filter((w) => w.zh.length < 6), 12);
+  const words = sampleWords(facts.vocab.filter((w) => !t.zh || !(w.zh.length > 3 && plain(t.zh).includes(w.zh))).filter((w) => w.zh.length < 6), 8);
   const course = squash(courseName);
   const exam = /(?<!chủ )đề (số|thi)|kiểm tra/i.test(`${title} ${/^đề thi/i.test(course) ? course : ''}`);
-  const name = t.vi && t.zh ? `${t.zh} (${t.vi})` : t.zh || t.vi || (t.no ? '' : squash(title));
+  const lead = composeLead({ title, course, t, exam, facts });
 
-  // Mô tả ngắn. Tên khoá đã có chữ "tiếng Trung" (VD "Truyện tiếng Trung") thì dùng luôn tên khoá mở câu.
-  const byTopic = !course || /chủ đề/i.test(course);
-  const opener = byTopic ? 'Học tiếng Trung' : /tiếng trung/i.test(course) ? course : `Học tiếng Trung ${course}`;
-  const leadWith = (n) => (t.topic
-    ? `Học tiếng Trung chủ đề ${n}${byTopic ? '' : ` (${course})`}`
-    : `${opener}${t.no ? ` bài ${t.no}` : ''}${n ? `: ${n}` : ''}`);
-  let lead;
-  if (exam) lead = `${squash(title)}${byTopic || plain(title).includes(plain(course)) ? '' : ` – ${course}`}: làm bài online để kiểm tra kiến thức đã học.`;
-  else {
-    lead = leadWith(name);
-    if (lead.length > 80 && t.zh) lead = leadWith(t.zh);
-  }
-  let description = lead;
-  if (!exam) {
-    // Kiểu đoạn trích hay gặp trên Google: tên bài · 苹果 (píngguǒ): táo · 香蕉 (xiāngjiāo): chuối · ...
-    let shown = 0;
-    words.forEach((w) => {
-      const piece = ` · ${w.zh} (${w.py}): ${w.vi}`;
-      if (description.length + piece.length <= DESC_MAX) { description += piece; shown += 1; }
-    });
-    if (!shown) {
-      const stop = /[?!？！]$/.test(lead) ? '' : '.';
-      const tail = [' Học và làm bài tập tương tác ngay trên web, không cần cài đặt.', ' Có bài tập tương tác trên web.'];
-      description = `${lead}${stop}${tail.find((x) => lead.length + 1 + x.length <= DESC_MAX) || ''}`;
-    }
-  }
-
-  // Giới thiệu đầu trang bài
-  const lines = [];
-  if (exam) {
-    lines.push(`${squash(title)} giúp bạn làm quen với dạng câu hỏi, canh thời gian và biết phần nào cần ôn thêm.`);
-  } else {
-    lines.push(t.topic
-      ? `Bài học tiếng Trung chủ đề ${name}${facts.vocab.length >= 6 ? ', học qua các từ và mẫu câu dùng được ngay' : ''}.`
-      : `${t.no ? `Bài ${t.no}` : 'Bài học'}${course ? ` trong khoá ${course}` : ''}${name ? `: ${name}` : ''}.`);
-    if (facts.goals.length) lines.push(`Sau bài này bạn sẽ:\n${facts.goals.slice(0, 4).map((g) => `• ${g}`).join('\n')}`);
-  }
-  if (words.length >= 3) lines.push(`Từ vựng tiêu biểu: ${words.map((w) => `${w.zh} (${w.py}) ${w.vi}`).join(', ')}.`);
-  if (facts.grammar.length) lines.push(`Ngữ pháp:\n${facts.grammar.slice(0, 4).map((g) => `• ${g}`).join('\n')}`);
-  if (!exam) lines.push('Bạn hãy học từ mới trước, đọc to theo pinyin rồi làm phần bài tập tương tác để nhớ lâu hơn.');
-  return { description, content: lines.join('\n\n'), ai: false };
+  // Giới thiệu đầu trang bài: 2 dòng tóm tắt trước, chi tiết sau, từ vựng để cuối.
+  const lines = [lead];
+  if (!exam && facts.goals.length) lines.push(`Sau bài này bạn sẽ:\n${facts.goals.slice(0, 4).map((g) => `• ${g}`).join('\n')}`);
+  if (facts.grammar.length) lines.push(`Ngữ pháp trong bài:\n${facts.grammar.slice(0, 4).map((g) => `• ${g}`).join('\n')}`);
+  if (words.length >= 3) lines.push(`Một số từ trong bài: ${words.map((w) => `${w.zh} (${w.py}) ${w.vi}`).join(', ')}.`);
+  return { description: lead, content: lines.join('\n\n'), ai: false };
 }
 
 /* ---------- AI (khi có OPENAI_API_KEY) ---------- */
@@ -197,7 +220,7 @@ Quy tắc:
 - Giữ nguyên tên bài, không đề nghị đổi tên.
 - Viết tự nhiên, thân thiện, đúng chính tả, không nhồi từ khoá.
 Chỉ trả về một JSON, không kèm chữ nào khác:
-{"description":"120-155 ký tự, mở đầu bằng từ khoá chính, sau đó là vài từ trong bài theo kiểu: Học tiếng Trung chủ đề mua hoa quả · 苹果 (píngguǒ): táo · 香蕉 (xiāngjiāo): chuối","content":"văn bản thường, 3-5 câu giới thiệu, sau đó có thể thêm danh sách ngắn bắt đầu bằng •, xuống dòng bằng \\n"}`;
+{"description":"2 câu, tổng 120-155 ký tự: chứa từ khoá chính, bám sát tên bài và tóm tắt nội dung chính bài dạy. Không liệt kê từ mới","content":"văn bản thường. Đoạn đầu là đúng 2 câu của description, sau đó 2-3 câu nói rõ hơn học xong làm được gì, có thể thêm danh sách ngắn bắt đầu bằng •, xuống dòng bằng \\n"}`;
 
 function parseJson(text) {
   const s = String(text || '');
@@ -213,6 +236,7 @@ async function aiDraft({ title, courseName, facts }) {
     courseName ? `Khoá: ${courseName}` : '',
     'Dữ liệu bài học:',
     facts.vocab.length ? `- Từ vựng: ${facts.vocab.slice(0, 40).map((w) => `${w.zh} ${w.py} ${w.vi}`).join('; ')}` : '- Từ vựng: không dò được',
+    facts.scenes.length ? `- Các phần trong bài: ${facts.scenes.join('; ')}` : '',
     facts.goals.length ? `- Mục tiêu: ${facts.goals.join('; ')}` : '',
     facts.grammar.length ? `- Ngữ pháp: ${facts.grammar.join('; ')}` : '',
     '- Có bài tập tương tác làm ngay trên web'
@@ -248,7 +272,7 @@ async function aiDraft({ title, courseName, facts }) {
 async function lessonFacts(lesson) {
   const pages = (await db.findWhere('htmlPages', (p) => p.lessonId === lesson.id && p.fileKey && p.published !== false))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  const facts = { vocab: [], goals: [], grammar: [] };
+  const facts = { vocab: [], goals: [], grammar: [], scenes: [] };
   const add = (key, items, id) => items.forEach((x) => { if (!facts[key].some((y) => id(y) === id(x))) facts[key].push(x); });
   for (const page of pages.slice(0, 3)) {
     try {
@@ -258,6 +282,7 @@ async function lessonFacts(lesson) {
       add('vocab', f.vocab, (w) => w.zh);
       add('goals', f.goals, (g) => g);
       add('grammar', f.grammar, (g) => g);
+      add('scenes', f.scenes, (g) => g);
     } catch (e) {
       console.error('[lesson-seo] đọc file bài học lỗi:', e.message);
     }

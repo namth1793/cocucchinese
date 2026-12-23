@@ -303,7 +303,7 @@ async function buildMeta(pathname, site, api) {
     if (d.next) extra.push(`<link rel="next" href="${e(site + lessonUrl(d.next))}" />`);
     const body = [
       `<main class="ssr-lesson"><h1>${e(d.title)}</h1>`,
-      d.description ? `<p>${e(d.description)}</p>` : '',
+      d.description && !String(d.content || '').startsWith(d.description) ? `<p>${e(d.description)}</p>` : '',
       String(d.content || '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)
         .map((x) => `<p>${e(x).replace(/\n/g, '<br>')}</p>`).join(''),
       '<nav aria-label="Chuyển bài">',

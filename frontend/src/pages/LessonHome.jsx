@@ -9,7 +9,7 @@ import { useLessonAccess } from '../components/CourseGate';
 import { useAuth } from '../context/AuthContext';
 import { NextLessonBar } from '../components/SiteBlocks';
 
-/** Lời giới thiệu thu gọn 3 dòng để học viên vào bài được ngay; chữ đầy đủ vẫn nằm trong trang. */
+/** Lời giới thiệu thu gọn 4 dòng (đủ đoạn tóm tắt mở đầu) để học viên vào bài được ngay; chữ đầy đủ vẫn nằm trong trang. */
 function LessonIntro({ text }) {
   const ref = useRef(null);
   const [open, setOpen] = useState(false);
