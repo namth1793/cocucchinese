@@ -194,6 +194,20 @@ const seedStarterPosts = () => seedPosts('starter-posts-v1', require('./data/sta
 const seedTutoringPosts = () => seedPosts('tutoring-posts-v1', require('./data/tutoringPosts'), 'bài viết gia sư');
 
 /**
+ * Bài viết hằng ngày: mỗi file data/dailyPosts/<ngày>.js nạp đúng 1 lần (khoá daily-posts-<ngày>).
+ * File cũ chạy trước để bài mới nhất đứng đầu; 1 file lỗi không chặn các file còn lại.
+ */
+async function seedDailyPosts() {
+  const dir = path.join(__dirname, 'data', 'dailyPosts');
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.js$/.test(f)).sort()) {
+    const day = path.basename(file, '.js');
+    await seedPosts(`daily-posts-${day}`, require(path.join(dir, file)), `bài viết ngày ${day}`)
+      .catch((e) => console.error(`[migrate] nạp bài viết ngày ${day} lỗi:`, e.message));
+  }
+}
+
+/**
  * Bài gia sư theo quận + theo từ khoá. Bài "tại Hà Nội" được chèn thêm danh sách link tới các bài này,
  * nhưng chỉ khi nội dung còn nguyên như lúc nạp (quản trị đã sửa thì giữ nguyên bản của quản trị).
  */
@@ -359,4 +373,4 @@ async function redrawLessonCovers() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+module.exports = { redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
