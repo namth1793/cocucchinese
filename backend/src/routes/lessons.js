@@ -1,6 +1,8 @@
 const crudRoute = require('../utils/crudRoute');
 const db = require('../db');
 const { optionalAuth, requireAuth, requireRole } = require('../middleware/auth');
+const { mediaUpload } = require('../middleware/upload');
+const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const seoWriter = require('../services/lessonSeoWriter');
@@ -94,7 +96,7 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
     content: lesson.content || '',
     courseId: level.id,
     courseName: level.name || level.code || '',
-    coverUrl: level.coverUrl || null,
+    coverUrl: lesson.coverUrl || level.coverUrl || null,
     wordCount: words.length,
     grammarCount: grammarPoints.length,
     htmlOnly: lesson.htmlOnly === true,
@@ -103,6 +105,33 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
     prev: brief(pos > 0 ? siblings[pos - 1] : null),
     next: brief(pos >= 0 ? siblings[pos + 1] : null)
   });
+}));
+
+const COVER_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+// Ảnh bìa riêng của bài học (cùng quyền với sửa bài). Chưa có thì mọi nơi dùng ảnh bìa của khoá.
+router.post('/:id/cover', requireAuth, requireRole('admin', 'teacher'), mediaUpload.single('file'), asyncHandler(async (req, res) => {
+  const lesson = await db.find('lessons', req.params.id);
+  if (!lesson) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  if (!req.file) return res.status(400).json({ error: 'Thiếu file ảnh' });
+  if (!COVER_TYPES.includes(req.file.mimetype)) {
+    return res.status(400).json({ error: 'Chỉ nhận ảnh JPG, PNG, WEBP hoặc GIF' });
+  }
+  try {
+    const { url } = await storage.saveCover(req.file.buffer, req.file.originalname, req.file.mimetype);
+    const updated = await db.update('lessons', lesson.id, { coverUrl: url });
+    await db.logActivity(req.user.id, 'lesson_cover_upload', { lessonId: lesson.id });
+    res.json(updated);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Tải ảnh bìa lên thất bại' });
+  }
+}));
+
+router.delete('/:id/cover', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
+  const updated = await db.update('lessons', req.params.id, { coverUrl: null });
+  if (!updated) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  res.json(updated);
 }));
 
 module.exports = router;

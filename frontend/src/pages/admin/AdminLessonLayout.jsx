@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import api from '../../api/client';
+import CoverEditor from '../../components/CoverEditor';
+import { LESSON_COVER_EDGE } from '../../components/LessonCover';
 
 /**
  * Thông tin chung 1 bài học: tên, mô tả, nội dung giới thiệu (hiện đầu trang bài học).
@@ -8,6 +10,7 @@ import api from '../../api/client';
  */
 export default function AdminLessonLayout({ lessonId, onSaved }) {
   const [form, setForm] = useState(null);
+  const [coverUrl, setCoverUrl] = useState(null);
   const [saving, setSaving] = useState(false);
   const [writing, setWriting] = useState(false);
   const [message, setMessage] = useState('');
@@ -16,6 +19,7 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
   useEffect(() => {
     api.get(`/lessons/${lessonId}`).then((res) => {
       const l = res.data;
+      setCoverUrl(l.coverUrl || null);
       setForm({ title: l.title || '', description: l.description || '', content: l.content || '', order: l.order ?? 1, published: l.published !== false });
     });
   }, [lessonId]);
@@ -66,6 +70,14 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
     <form onSubmit={save} className="lesson-layout-grid">
       <div className="admin-form" style={{ maxWidth: 'none' }}>
         <h3 style={{ marginTop: 0 }}>Thông tin bài học</h3>
+        <CoverEditor
+          level={{ id: lessonId, name: form.title, code: 'Chưa có ảnh', coverUrl }}
+          endpoint={`/lessons/${lessonId}/cover`}
+          maxEdge={LESSON_COVER_EDGE}
+          onChanged={(l) => setCoverUrl(l.coverUrl || null)}
+          label="Ảnh bìa của bài"
+          hint="Ảnh lưu ngay khi chọn xong. Bài chưa có ảnh riêng thì dùng ảnh bìa của khoá."
+        />
         <div className="form-field">
           <label>Tên bài học</label>
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />

@@ -5,6 +5,7 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { formatVnd } from '../constants/enrollment';
 import CourseCover from '../components/CourseCover';
+import { LessonThumb, hasLessonCovers } from '../components/LessonCover';
 import TestCodeForm from '../components/TestCodeForm';
 import { forgetTestUnlock, getTestUnlock } from '../utils/testUnlock';
 import { usePublicSite } from '../utils/publicSite';
@@ -129,14 +130,16 @@ function tabsFor(course) {
 const lessonHref = (l) => (l.htmlOnly ? `/lessons/${l.id}/html` : `/lessons/${l.id}`);
 
 /** Danh sách bài (giáo trình hoặc sách bài tập): bài mở được thì bấm vào học ngay. */
-function Roadmap({ lessons, fullAccess }) {
+function Roadmap({ lessons, fullAccess, courseCover }) {
+  const withCovers = hasLessonCovers(lessons);
   return (
-    <ol className="pub-roadmap">
+    <ol className={`pub-roadmap ${withCovers ? 'has-covers' : ''}`}>
       {lessons.map((l) => {
         const open = fullAccess || l.free;
         const body = (
           <>
             <span className="pub-roadmap-num">{String(l.order).padStart(2, '0')}</span>
+            {withCovers && <LessonThumb lesson={l} courseCover={courseCover} />}
             <span className="pub-roadmap-body">
               <span className="pub-roadmap-title">{l.title}</span>
               {l.description && <span className="pub-roadmap-desc">{l.description}</span>}
@@ -288,7 +291,7 @@ export default function CourseDetail() {
 
           {tab === 'giao-trinh' && (
             <>
-              <Roadmap lessons={course.roadmap} fullAccess={fullAccess} />
+              <Roadmap lessons={course.roadmap} fullAccess={fullAccess} courseCover={course.coverUrl} />
               {course.roadmap.length === 0 && <p className="empty-state" style={{ textAlign: 'left' }}>Lộ trình đang được cập nhật.</p>}
             </>
           )}
@@ -298,7 +301,7 @@ export default function CourseDetail() {
               {(course.workbooks || []).map((wb) => (
                 <div key={wb.id}>
                   {course.workbooks.length > 1 && <h3 className="course-tab-sub">{wb.name}</h3>}
-                  <Roadmap lessons={wb.lessons} fullAccess={fullAccess} />
+                  <Roadmap lessons={wb.lessons} fullAccess={fullAccess} courseCover={course.coverUrl} />
                 </div>
               ))}
               {workbookLessons === 0 && <p className="empty-state" style={{ textAlign: 'left' }}>Sách bài tập của khoá này đang được cập nhật.</p>}

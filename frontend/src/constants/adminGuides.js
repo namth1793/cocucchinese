@@ -55,6 +55,7 @@ export const ADMIN_GUIDES = {
       { target: field('Kết quả đạt được'), title: 'Giới thiệu khoá học', body: 'Điền **Thời lượng**, **Đối tượng phù hợp**, **Giới thiệu khoá học** và **Kết quả đạt được** (mỗi dòng một ý) — hiện ở trang chi tiết khoá học.' },
       { target: 'form.admin-form .admin-actions', title: 'Lưu thông tin khoá', body: 'Bấm **Lưu thay đổi**. Trang khoá học công khai cập nhật ngay.' },
       { target: ADD, title: 'Thêm bài học', body: 'Bấm **+ Thêm mới**, nhập **Tiêu đề bài học** (VD: Bài 1: 你好 - Xin chào), **Mô tả ngắn**, chọn **Xuất bản: Có** rồi bấm **Tạo mới**.', tip: 'Xuất bản = Không thì học viên chưa thấy bài — dùng khi đang soạn dở.' },
+      { target: '.lesson-cover-cell', title: 'Ảnh bìa từng bài', body: 'Bấm ô ảnh trên dòng bài học rồi chọn ảnh. Ảnh **lưu ngay**. Bài chưa có ảnh riêng thì dùng ảnh bìa của khoá.' },
       { target: '.admin-table .sort-cell', title: 'Sắp xếp bài học', body: 'Dùng mũi tên **↑ ↓** để đổi vị trí bài. Thứ tự lưu ngay.' },
       { target: 'a.btn-secondary::Nội dung', title: 'Soạn nội dung bài', body: 'Bấm **Nội dung** trên dòng bài học để vào trình soạn bài (từ vựng, ngữ pháp, PPT, bài khoá...).' },
       { target: 'h2::Quản lý Đề thi thử', title: 'Đề thi thử (nếu có)', body: 'Bấm **+ Thêm mới** của bảng này, nhập **Nhóm**, **Thứ tự**, **Tiêu đề** → **Tạo mới**. Sau đó bấm **Tải lên** ở cột File đề thi để chọn file HTML của đề.' }
@@ -67,6 +68,7 @@ export const ADMIN_GUIDES = {
     intro: 'Sửa tên, mô tả, lời giới thiệu bài và chọn các phần học viên sẽ thấy theo thứ tự nào.',
     steps: [
       { target: tab('Thông tin & bố cục'), title: 'Chọn tab', body: 'Bấm tab **Thông tin & bố cục** (tab đầu tiên).' },
+      { target: '.cover-editor', title: 'Ảnh bìa của bài', body: 'Bấm **Tải ảnh bìa lên** rồi chọn ảnh, ảnh **lưu ngay**. **Xoá ảnh** để bài dùng lại ảnh bìa của khoá.' },
       { target: field('Tên bài học'), title: 'Sửa thông tin bài', body: 'Sửa **Tên bài học**, **Thứ tự bài trong khoá**, **Mô tả ngắn** (hiện ở lộ trình khoá học).' },
       { target: field('Nội dung / giới thiệu'), title: 'Viết lời giới thiệu', body: 'Hiện ở đầu trang bài cho học viên, giữ nguyên xuống dòng — ghi mục tiêu, kiến thức trọng tâm, cách học.' },
       { target: '.section-order-list', title: 'Sắp xếp các phần trong bài', body: 'Dùng mũi tên **lên/xuống** để đổi vị trí, bấm **con mắt** để ẩn/hiện phần đó với học viên.', tip: '"Bài học tương tác" và "Tài liệu" chỉ hiện khi bài thực sự có nội dung tương ứng.' },

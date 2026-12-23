@@ -4,6 +4,7 @@ import { FileCheck2, FileText, ExternalLink } from 'lucide-react';
 import api from '../api/client';
 import { TEST_KINDS } from '../constants/testKinds';
 import ProgressBar from '../components/ProgressBar';
+import { LessonThumb, hasLessonCovers } from '../components/LessonCover';
 
 export default function LevelLessons() {
   const { levelId } = useParams();
@@ -43,6 +44,8 @@ export default function LevelLessons() {
     });
   }, [levelId]);
 
+  const withCovers = hasLessonCovers(lessons);
+
   return (
     <div>
       <Link to="/" className="top-back-link">← Khoá học của tôi</Link>
@@ -76,6 +79,7 @@ export default function LevelLessons() {
       {!level?.examOnly && lessons.map((lesson) => (
         <Link to={lesson.htmlOnly ? `/lessons/${lesson.id}/html` : `/lessons/${lesson.id}`} key={lesson.id} className="lesson-row">
           <span className="lesson-row-num">{String(lesson.order).padStart(2, '0')}</span>
+          {withCovers && <LessonThumb lesson={lesson} courseCover={level?.coverUrl} />}
           <div className="lesson-row-main">
             <div className="lesson-row-title">{lesson.title}</div>
             <div className="lesson-row-desc">{lesson.description}</div>

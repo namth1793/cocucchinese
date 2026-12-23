@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PenSquare } from 'lucide-react';
 import api from '../../api/client';
 import AdminCrud from '../../components/AdminCrud';
+import { LessonCoverCell } from '../../components/LessonCover';
 
 /** levelId: khi truyền vào, khoá danh sách theo đúng cấp độ đó (dùng trong trang chi tiết cấp độ), ẩn ô chọn cấp độ. */
 export default function AdminLessons({ levelId: lockedLevelId }) {
@@ -22,6 +23,7 @@ export default function AdminLessons({ levelId: lockedLevelId }) {
   ];
 
   const columns = [
+    { key: 'coverUrl', label: 'Ảnh bìa', render: (item) => <LessonCoverCell lesson={item} /> },
     { key: 'title', label: 'Tiêu đề' },
     ...(lockedLevelId ? [] : [{ key: 'levelId', label: 'Cấp độ', render: (item) => levelName(item.levelId) }]),
     { key: 'published', label: 'Xuất bản', render: (item) => (item.published ? 'Có' : 'Không') }
