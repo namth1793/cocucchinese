@@ -20,13 +20,30 @@
   } else if (real) {
     // Lần đầu dùng kho mới: mang theo tiến độ cũ file đã ghi trên máy này (nếu có).
     try {
-      for (var i = 0; i < real.length; i += 1) { var key = real.key(i); data[key] = real.getItem(key); }
+      for (var i = 0; i < real.length; i += 1) {
+        var key = real.key(i);
+        // Bài đang làm dở của file khác (xem resume.client.js): không mang theo.
+        if (key.indexOf('__hsk360_resume') === 0 && key !== '__hsk360_resume:' + location.pathname) continue;
+        data[key] = real.getItem(key);
+      }
       if (JSON.stringify(data).length > MAX) data = {};
     } catch (e) { data = {}; }
   }
 
+  // Làm lúc chưa đăng nhập rồi mới đăng nhập: bài làm đó nằm trên máy, đưa vào tài khoản (1 lần rồi xoá khỏi máy).
+  var guestKey = '__hsk360_resume:' + location.pathname;
+  var fromGuest = false;
+  try {
+    if (real && real.getItem(guestKey) !== null) {
+      data[guestKey] = real.getItem(guestKey);
+      real.removeItem(guestKey);
+      fromGuest = true;
+      window.__hskFromGuest = true; // resume.client.js: bài đã nộp thì nộp lại để điểm vào tài khoản
+    }
+  } catch (e) { /* bỏ qua */ }
+
   var timer = null;
-  var dirty = !saved && Object.keys(data).length > 0;
+  var dirty = fromGuest || (!saved && Object.keys(data).length > 0);
   function flush() {
     clearTimeout(timer); timer = null;
     if (!dirty) return;

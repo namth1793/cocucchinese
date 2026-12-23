@@ -5,13 +5,18 @@
  *
  * - File theo khuôn HSK360 (có biến S, qz, tp, tr, LVL và hàm render/applyLevel): ghi đúng câu đang làm,
  *   các đáp án đã chọn, bài đang ở, tab đang mở, chữ đã gõ.
+ * - File "Luyện tập" của sách bài tập (biến st, máy chủ mở ra thành window.__hskSt - xem exposeState.js):
+ *   ghi mọi câu đã chọn và trang đang ở; vào lại là hiện đúng như lúc thoát, bài đã nộp thì xem lại được.
  * - File khác: ghi chữ đã gõ, lựa chọn đã tích trong các ô có id/name (trang tĩnh).
- * Khi bài đã nộp xong thì xoá bản ghi, lần sau vào làm bài mới. */
+ * Khi bài đã nộp xong thì xoá bản ghi, lần sau vào làm bài mới (trừ file "Luyện tập").
+ * Đồng thời báo cho trang web biết học sinh có đang làm dở không, để hỏi lại khi lỡ bấm thoát (HtmlLesson.jsx). */
 (function () {
   if (window.__hskResume) return;
   window.__hskResume = true;
 
-  var KEY = '__hsk360_resume';
+  // Tên riêng cho từng file: khách chưa đăng nhập dùng chung 1 localStorage cho mọi bài.
+  var KEY = '__hsk360_resume:' + location.pathname;
+  var OLD_KEY = '__hsk360_resume';
   var MAX_AGE = 14 * 24 * 3600 * 1000;
   var ls = null;
   try { ls = window.localStorage; ls.getItem(KEY); } catch (e) { return; }
@@ -19,6 +24,7 @@
   var has = function (name) { try { return typeof eval(name) !== 'undefined'; } catch (e) { return false; } }; // eslint-disable-line no-eval
   var get = function (name) { try { return eval(name); } catch (e) { return undefined; } }; // eslint-disable-line no-eval
   var template = has('S') && has('qz') && typeof get('render') === 'function';
+  var book = window.__hskSt && typeof window.__hskSt === 'object' ? window.__hskSt : null;
 
   function fieldKey(el) { return el.id ? '#' + el.id : el.name ? '@' + el.name + (el.type === 'radio' || el.type === 'checkbox' ? '=' + el.value : '') : ''; }
 
@@ -36,8 +42,24 @@
 
   function quizFinished(qz) { return !!qz && qz.pool && qz.i >= qz.pool.length && qz.typed; }
 
+  /** File "Luyện tập": [số câu đã làm, tổng số câu] đọc từ dòng "Đã làm 38/46". */
+  function bookCount() {
+    var el = document.getElementById('stDone');
+    var m = /(\d+)\s*\/\s*(\d+)/.exec(el ? el.textContent : '');
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  function bookFinished() {
+    var n = bookCount();
+    return !!book.sub || (!!n && n[0] >= n[1]);
+  }
+
   /** Ảnh chụp tiến độ hiện tại; null = không có gì đang làm dở. */
   function snapshot() {
+    if (book) {
+      if (!Object.keys(book.ans || {}).length && !Object.keys(book.tmp || {}).length) return null;
+      // e: thời gian đã làm (ms), để đồng hồ trong bài chạy tiếp chứ không tính cả lúc nghỉ.
+      return { t: Date.now(), e: Date.now() - (book.t0 || Date.now()), st: book };
+    }
     var snap = { t: Date.now(), f: fields() };
     var busy = Object.keys(snap.f).length > 0;
     if (template) {
@@ -55,12 +77,25 @@
     return busy ? snap : null;
   }
 
+  /** Báo trang web: busy = đang làm dở, kept = thoát ra vào lại vẫn còn nguyên bài. */
+  var clicks = 0;
+  var told = '';
+  function tell(snap) {
+    var kept = !!snap && (!!book || template);
+    var busy = book ? kept && !bookFinished() : kept || clicks >= 3;
+    var key = busy + '|' + kept;
+    if (key === told || window.parent === window) return;
+    told = key;
+    window.parent.postMessage({ hsk360: 'busy', busy: busy, kept: kept }, '*');
+  }
+
   var last = '';
   function save() {
     var snap;
     try { snap = snapshot(); } catch (e) { return; }
+    tell(snap);
     var text = snap ? JSON.stringify(snap) : '';
-    var body = text.replace(/"t":\d+,/, '');
+    var body = text.replace(/"t":\d+,("e":\d+,)?/, '');
     if (body === last) return;
     last = body;
     try { if (text) ls.setItem(KEY, text); else ls.removeItem(KEY); } catch (e) { /* đầy bộ nhớ: bỏ qua */ }
@@ -97,6 +132,80 @@
     } else {
       fillFields(snap.f);
     }
+  }
+
+  /** File "Luyện tập": trả lại đúng các câu đã làm rồi nhờ nút của file vẽ lại trang đang ở. */
+  function restoreBook(snap) {
+    var s = snap.st;
+    Object.keys(s).forEach(function (k) { if (k !== 'py' && k !== 'fs') book[k] = s[k]; });
+    book.t0 = Date.now() - (snap.e || 0);
+    // Bài nộp lúc chưa đăng nhập: điểm chưa vào tài khoản, nên nộp lại sau khi bài mở xong.
+    var resubmit = !!s.sub && !!window.__hskFromGuest;
+    if (resubmit) book.sub = false;
+    // Chỉ bài đã lưu điểm mới bỏ qua lần nhận điểm này; bài dở thì lúc nộp vẫn phải được ghi.
+    window.__hskRestored = !!s.sub && !resubmit;
+    var next = document.getElementById('bNext');
+    next.disabled = false;
+    book.page = (s.page || 0) - 1; // nút "Trang sau" cộng 1 rồi vẽ lại
+    next.click();
+    if (s.py === false && book.py !== false) { var py = document.getElementById('bPy'); if (py) py.click(); }
+    if (resubmit) {
+      var again = function () { setTimeout(function () { document.getElementById('bSub').click(); }, 1500); };
+      if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+    } else if (s.sub) { var sum = document.getElementById('bSum'); if (sum) sum.click(); }
+  }
+
+  /** Nút "Nộp bài" của file nằm tít trên đầu trang, học sinh làm tới câu cuối không thấy chỗ chấm điểm:
+   *  thêm 1 nút ngay dưới "Trang trước / Trang sau" ở trang cuối, hoặc khi đã làm đủ câu. */
+  function submitButton() {
+    var sub = document.getElementById('bSub');
+    var next = document.getElementById('bNext');
+    var pager = next && next.parentElement;
+    if (!sub || !pager || document.getElementById('hskSubmit')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'hskSubmit';
+    btn.setAttribute('style', 'display:none;width:calc(100% - 2rem);max-width:30rem;margin:1rem auto 0;background:#12803a;color:#fff;border:0;border-radius:.8rem;padding:.9rem 1rem;font-weight:700;font-size:1.05rem;cursor:pointer');
+    btn.addEventListener('click', function () {
+      if (!book.sub) { sub.click(); return; }
+      var sum = document.getElementById('bSum');
+      if (sum) sum.click();
+    });
+    pager.parentNode.insertBefore(btn, pager.nextSibling);
+    var draw = function () {
+      var n = bookCount();
+      var left = n ? n[1] - n[0] : 0;
+      var text = book.sub ? 'Xem lại điểm' : 'Nộp bài, xem điểm' + (left > 0 ? ' (còn ' + left + ' câu chưa làm)' : '');
+      if (btn.textContent !== text) btn.textContent = text;
+      var show = next.disabled || left <= 0 ? 'block' : 'none';
+      if (btn.style.display !== show) btn.style.display = show;
+    };
+    draw();
+    // File vẽ lại số câu / trang sau mỗi lần bấm.
+    var redraw = new MutationObserver(draw);
+    redraw.observe(pager, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+    var done = document.getElementById('stDone');
+    if (done) redraw.observe(done, { childList: true, subtree: true, characterData: true });
+  }
+
+  function bookToast() {
+    var n = bookCount();
+    var done = bookFinished();
+    var box = document.createElement('div');
+    box.setAttribute('role', 'status');
+    box.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483647;background:#14284b;color:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px 14px;font:15px/1.45 Arial,sans-serif;width:min(440px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end');
+    box.innerHTML = '<div style="flex:1 1 170px"></div>'
+      + '<button type="button" data-k="new" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap">Làm lại từ đầu</button>'
+      + '<button type="button" data-k="ok" aria-label="Đóng" style="background:none;color:#fff;border:0;font-size:22px;line-height:1;padding:4px">×</button>';
+    box.children[0].textContent = done ? 'Bài bạn đã làm xong. Bấm số câu để xem lại.' : 'Làm tiếp bài đang dở' + (n ? ': đã làm ' + n[0] + '/' + n[1] + ' câu.' : '.');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-k]') : null;
+      if (!b) return;
+      box.remove();
+      if (b.getAttribute('data-k') === 'new') { var rf = document.getElementById('bRf'); if (rf) rf.click(); }
+    });
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 10000);
   }
 
   function describe(snap) {
@@ -137,7 +246,7 @@
     setInterval(save, 3000);
     var soon = null;
     var later = function () { clearTimeout(soon); soon = setTimeout(save, 600); };
-    document.addEventListener('click', later, true);
+    document.addEventListener('click', function () { clicks += 1; later(); }, true);
     document.addEventListener('input', later, true);
     document.addEventListener('change', later, true);
     window.addEventListener('pagehide', flush);
@@ -146,9 +255,24 @@
 
   function boot() {
     var snap = null;
-    try { snap = JSON.parse(ls.getItem(KEY) || 'null'); } catch (e) { snap = null; }
+    // Bản ghi theo tên cũ chỉ dùng khi kho là của riêng file này (học viên đã đăng nhập).
+    var text = ls.getItem(KEY) || (window.__hskStore ? ls.getItem(OLD_KEY) : null);
+    try {
+      snap = JSON.parse(text || 'null');
+      if (window.__hskStore && ls.getItem(OLD_KEY) !== null) { if (text) ls.setItem(KEY, text); ls.removeItem(OLD_KEY); }
+    } catch (e) { snap = null; }
+    if (book) {
+      submitButton();
+      if (snap && snap.st && document.getElementById('bNext') && Date.now() - snap.t < MAX_AGE) {
+        try { restoreBook(snap); bookToast(); } catch (e) { /* giữ bài trống nếu file đã đổi cấu trúc */ }
+      }
+      start();
+      save();
+      return;
+    }
     if (snap && snap.t && Date.now() - snap.t < MAX_AGE) setTimeout(function () { ask(snap); }, 400);
     else { try { ls.removeItem(KEY); } catch (e) { /* bỏ qua */ } start(); }
   }
-  if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+  // File "Luyện tập" trả bài lại ngay, không chờ phông chữ tải xong kẻo học sinh đã kịp bấm câu mới.
+  if (book || document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 }());
