@@ -193,4 +193,22 @@ async function seedPosts(key, { posts, categories }, label) {
 const seedStarterPosts = () => seedPosts('starter-posts-v1', require('./data/starterPosts'), 'bài viết mở đầu');
 const seedTutoringPosts = () => seedPosts('tutoring-posts-v1', require('./data/tutoringPosts'), 'bài viết gia sư');
 
-module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts };
+/**
+ * Bài gia sư theo quận + theo từ khoá. Bài "tại Hà Nội" được chèn thêm danh sách link tới các bài này,
+ * nhưng chỉ khi nội dung còn nguyên như lúc nạp (quản trị đã sửa thì giữ nguyên bản của quản trị).
+ */
+async function seedTutoringAreaPosts() {
+  const key = 'tutoring-area-posts-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const areas = require('./data/tutoringAreaPosts');
+  const { posts: base, categories } = require('./data/tutoringPosts');
+  const { fields } = require('./routes/posts');
+  const original = base.find((p) => p.slug === 'gia-su-tieng-trung-tai-ha-noi').content;
+  const hub = (await db.findWhere('posts', (p) => p.slug === 'gia-su-tieng-trung-tai-ha-noi'))[0];
+  if (hub && hub.content === fields({ content: original }).content) {
+    await db.update('posts', hub.id, { content: fields({ content: original + areas.areaLinks }).content });
+  }
+  await seedPosts(key, { posts: [...require('./data/tutoringTopicPosts').posts, ...areas.posts], categories }, 'bài gia sư theo khu vực');
+}
+
+module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };

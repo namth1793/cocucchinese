@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts } = require('./migrate');
+const { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -134,6 +134,7 @@ async function start() {
     await applyDefaultCovers();
     await seedStarterPosts().catch((e) => console.error('[migrate] nạp bài viết mở đầu lỗi:', e.message));
     await seedTutoringPosts().catch((e) => console.error('[migrate] nạp bài viết gia sư lỗi:', e.message));
+    await seedTutoringAreaPosts().catch((e) => console.error('[migrate] nạp bài gia sư theo khu vực lỗi:', e.message));
   } catch (e) {
     console.error('Khởi động thất bại (không thể chuẩn bị dữ liệu):', e);
     process.exit(1);
