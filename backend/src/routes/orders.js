@@ -7,6 +7,7 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
 const svc = require('../services/enrollmentService');
 const attendance = require('../services/attendanceQueue');
+const leads = require('../services/leads');
 const asyncHandler = require('../utils/asyncHandler');
 const { transferInfo } = require('../utils/bank');
 
@@ -89,6 +90,7 @@ router.post('/', createLimiter, asyncHandler(async (req, res) => {
     passwordHash: newHash,
     status: 'pending'
   });
+  leads.announce('order', order);
   res.status(201).json(await publicOrder(order));
 }));
 

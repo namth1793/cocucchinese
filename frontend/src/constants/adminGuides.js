@@ -329,7 +329,8 @@ export const ADMIN_GUIDES = {
       { target: '.page-sub + .admin-tabs .tab-btn::Mới', title: 'Xem yêu cầu mới', body: 'Tab **Mới** hiện các yêu cầu chưa xử lý, kèm số lượng.' },
       { target: '.admin-table', title: 'Liên hệ khách', needs: 'Bảng chỉ hiện khi có yêu cầu tư vấn ở tab đang chọn.', body: 'Xem cột **Liên hệ qua** (Zalo/Facebook/Gọi điện). Bấm số điện thoại để gọi, hoặc email để gửi thư.' },
       { target: '.admin-table td select', title: 'Cập nhật trạng thái', needs: 'Bảng chỉ hiện khi có yêu cầu tư vấn ở tab đang chọn.', body: 'Chọn **Đã liên hệ** sau khi gọi, **Đã xong** khi đã chốt hoặc kết thúc.' },
-      { target: '.page-sub + .admin-tabs', title: 'Lọc & dọn dẹp', body: 'Bấm **Đã liên hệ**, **Đã xong**, **Tất cả** để lọc. Nút **thùng rác** cuối dòng để xoá yêu cầu rác.' }
+      { target: '.page-sub + .admin-tabs', title: 'Lọc & dọn dẹp', body: 'Bấm **Đã liên hệ**, **Đã xong**, **Tất cả** để lọc. Nút **thùng rác** cuối dòng để xoá yêu cầu rác.' },
+      { target: '.lead-bell', title: 'Báo khách mới', body: 'Có khách mới thì trang quản trị kêu nhạc. Bấm nút chuông để nghe thử, tắt nhạc, hoặc bật **thông báo về máy này** để nhận cả khi đã đóng web. Khách mới cũng tự vào mục **Học viên đang tư vấn** và **Học viên gia sư** khi mở trang **Điểm danh**.' }
     ],
     done: 'Không bỏ sót khách nào khi tab "Mới" về 0.'
   },
