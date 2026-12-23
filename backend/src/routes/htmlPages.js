@@ -11,6 +11,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
 const { exposeState } = require('../utils/exposeState');
 const seoWriter = require('../services/lessonSeoWriter');
+const { autoCoverLater } = require('../services/lessonCover');
 
 /** Dữ liệu file tự lưu của 1 học viên cho 1 file (thay localStorage, xem utils/storageBridge.client.js). */
 const stateId = (userId, pageId) => `${userId}_${pageId}`;
@@ -102,7 +103,10 @@ router.post('/', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncH
     await db.logActivity(req.user.id, 'upload_html_page', { htmlPageId: page.id, name: req.file.originalname });
     res.status(201).json(present(updated, req.user));
     // Bài chưa có mô tả thì viết sẵn từ nội dung file vừa tải; chạy sau khi đã trả lời nên không làm chậm.
-    if (lessonId && !roomId) seoWriter.autofill(lessonId).catch((e) => console.error('[lesson-seo]', e.message));
+    if (lessonId && !roomId) {
+      seoWriter.autofill(lessonId).catch((e) => console.error('[lesson-seo]', e.message));
+      autoCoverLater(lessonId);
+    }
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Tải file HTML lên thất bại' });
@@ -123,6 +127,7 @@ router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file')
     const updated = await storeFile(page, req.file);
     await db.logActivity(req.user.id, 'replace_html_page', { htmlPageId: page.id, name: req.file.originalname });
     res.json(present(updated, req.user));
+    if (page.lessonId) autoCoverLater(page.lessonId);
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Thay file HTML thất bại' });

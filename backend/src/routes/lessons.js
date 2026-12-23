@@ -7,6 +7,7 @@ const access = require('../utils/access');
 const { isGrammar, slugOf, readyFilter } = require('../utils/grammarFolders');
 const asyncHandler = require('../utils/asyncHandler');
 const seoWriter = require('../services/lessonSeoWriter');
+const lessonCover = require('../services/lessonCover');
 
 // Lưu bài mà mô tả / giới thiệu còn trống (hoặc máy viết theo tên cũ) thì viết luôn, trang quản trị nhận
 // lại chữ để sửa. Viết lỗi không được làm hỏng việc lưu bài.
@@ -20,7 +21,13 @@ async function fillSeo(lesson, body) {
   }
 }
 
-const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'], afterUpdate: fillSeo });
+// Đổi tên bài: ảnh bìa do máy vẽ có in tên bài nên vẽ lại. Ảnh tự tải lên giữ nguyên.
+async function afterUpdate(lesson, body, before) {
+  if (before && body.title !== undefined && before.title !== lesson.title && lessonCover.isAuto(lesson)) lessonCover.autoCoverLater(lesson.id);
+  return fillSeo(lesson, body);
+}
+
+const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'], afterUpdate });
 
 // Nút "Viết lại mô tả": trả bản nháp để admin xem và sửa, chưa lưu.
 router.post('/:id/seo-draft', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
@@ -122,7 +129,7 @@ router.post('/:id/cover', requireAuth, requireRole('admin', 'teacher'), mediaUpl
   }
   try {
     const { url } = await storage.saveCover(req.file.buffer, req.file.originalname, req.file.mimetype);
-    const updated = await db.update('lessons', lesson.id, { coverUrl: url });
+    const updated = await db.update('lessons', lesson.id, { coverUrl: url, coverAuto: null, coverOff: false });
     await db.logActivity(req.user.id, 'lesson_cover_upload', { lessonId: lesson.id });
     res.json(updated);
   } catch (e) {
@@ -131,8 +138,21 @@ router.post('/:id/cover', requireAuth, requireRole('admin', 'teacher'), mediaUpl
   }
 }));
 
+// Nút "Tạo ảnh tự động": vẽ ảnh bìa từ file HTML của bài, thay ảnh đang có.
+router.post('/:id/cover/auto', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
+  if (!(await db.find('lessons', req.params.id))) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  try {
+    const updated = await lessonCover.autoCover(req.params.id, { force: true });
+    if (!updated) return res.status(400).json({ error: 'Bài chưa có file HTML nên chưa vẽ được ảnh. Bạn tải file lên ở tab "Bài học HTML" trước nhé.' });
+    res.json(updated);
+  } catch (e) {
+    console.error('[lesson-cover]', e);
+    res.status(500).json({ error: 'Tạo ảnh tự động thất bại, bạn thử lại hoặc tải ảnh của mình lên.' });
+  }
+}));
+
 router.delete('/:id/cover', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
-  const updated = await db.update('lessons', req.params.id, { coverUrl: null });
+  const updated = await db.update('lessons', req.params.id, { coverUrl: null, coverAuto: null, coverOff: true });
   if (!updated) return res.status(404).json({ error: 'Không tìm thấy bài học' });
   res.json(updated);
 }));
