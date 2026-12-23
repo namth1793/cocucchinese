@@ -212,7 +212,8 @@ export default function HtmlLessonViewer() {
           title={current?.title || 'Bài học'}
           src={src}
           onLoad={() => setFrameLoaded(true)}
-          sandbox={sandboxFor(src)}
+          /* escape-sandbox: thiếu thì trang mở từ link trong bài (vd. YouTube) bị trình duyệt chặn. */
+          sandbox={`${sandboxFor(src)} allow-popups-to-escape-sandbox`}
           allow="autoplay; fullscreen; microphone"
           className="html-viewer-frame"
         />
