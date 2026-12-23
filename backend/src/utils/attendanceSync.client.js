@@ -42,47 +42,7 @@
     return firestore;
   }
 
-  var phoneKey = function (p) { return String(p || '').replace(/\D/g, '').replace(/^84(?=\d{9}$)/, '0'); };
-  function today() {
-    var d = new Date();
-    var two = function (n) { return (n < 10 ? '0' : '') + n; };
-    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
-  }
-
-  // Mỗi hàm trả về true nếu có thêm dòng mới.
-  function addOrder(list, it) {
-    if (list.some(function (s) { return s && s.hskOrderId === it.orderId; })) return false;
-    list.push(Object.assign({ bgColor: '#ffffff', hskOrderId: it.orderId }, it.student));
-    return true;
-  }
-
-  function addConsultation(list, it) {
-    if (list.some(function (s) { return s && (s.hskLeads || []).indexOf(it.id) >= 0; })) return false;
-    var phone = phoneKey(it.row.phone);
-    var same = list.find(function (s) { return s && phone && phoneKey(s.phone) === phone && s.stage !== 'chot' && s.stage !== 'khong'; });
-    if (same) { // khách đang được tư vấn gửi thêm form: ghi nối vào thẻ cũ
-      if (String(same.status || '').indexOf(it.row.status) < 0) same.status = [same.status, it.row.status].filter(Boolean).join('\n');
-      same.hskLeads = (same.hskLeads || []).concat(it.id);
-      same.nextDate = today();
-    } else {
-      list.push(Object.assign({}, it.row, { nextDate: today(), created: String(it.at || '').slice(0, 10) || today(), hskLeads: [it.id] }));
-    }
-    return true;
-  }
-
-  function addTutoring(list, it) {
-    var row = list.find(function (s) { return s && s.id === it.id; });
-    if (!row) {
-      if (it.known) return false; // đã từng có, người dùng tự xoá
-      list.push(Object.assign({ id: it.id, created: String(it.at || '').slice(0, 10), web: it.row }, it.row));
-      return true;
-    }
-    // Đơn vừa ghép gia sư / đổi trạng thái: chỉ cập nhật ô chưa ai sửa tay.
-    var old = row.web || {};
-    Object.keys(it.row).forEach(function (k) { if (row[k] === old[k]) row[k] = it.row[k]; });
-    row.web = it.row;
-    return false;
-  }
+  var L = window.hskAttendanceMerge; // utils/attendanceMerge.js, nối trước script này
 
   function merge(data) {
     var ref = window.cloudDoc(window.cloudDb, 'artifacts', window.cloudAppId, 'users', 'du_lieu_dung_chung', 'classData', 'main_multi');
@@ -99,9 +59,9 @@
             items.forEach(function (it) { if (add(list, it)) added += 1; });
             patch['appData.' + field] = list;
           };
-          apply('globalStudents', data.orders, addOrder);
-          apply('consultingStudents', data.leads.filter(function (x) { return x.kind === 'consultation'; }), addConsultation);
-          apply('tutoringStudents', data.leads.filter(function (x) { return x.kind === 'tutoring'; }), addTutoring);
+          apply('globalStudents', data.orders, L.addOrder);
+          apply('consultingStudents', data.leads.filter(function (x) { return x.kind === 'consultation'; }), L.addConsultation);
+          apply('tutoringStudents', data.leads.filter(function (x) { return x.kind === 'tutoring'; }), L.addTutoring);
           tx.update(ref, patch);
           return added;
         });
@@ -109,11 +69,24 @@
     });
   }
 
+  /** Dữ liệu vừa chuyển sang máy chủ web mà trang này mở từ trước: che lại để không ai nhập tiếp vào kho cũ. */
+  function moved() {
+    if (document.getElementById('hsk-moved')) return;
+    var el = document.createElement('div');
+    el.id = 'hsk-moved';
+    el.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;color:#1f2937;font:600 18px/1.5 system-ui,sans-serif;text-align:center';
+    el.textContent = 'Dữ liệu điểm danh đã chuyển về máy chủ web. Bạn tải lại trang này để dùng tiếp.';
+    document.body.appendChild(el);
+  }
+
   function run() {
     if (busy || !ready() || !idle()) return;
     busy = true;
     fetch(BASE + '/sync?token=' + encodeURIComponent(TOKEN))
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (r.status === 410) moved();
+        return r.ok ? r.json() : null;
+      })
       .then(function (data) {
         if (!data) return null;
         // Chưa gắn được mục "Học viên gia sư" (bản HTML khác cấu trúc) thì để đơn gia sư chờ.

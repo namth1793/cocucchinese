@@ -35,7 +35,9 @@ const COLLECTIONS = [
   // Tiền về báo qua SePay (chỉ lưu giao dịch có mã đơn gia sư), id = mã giao dịch để không ghi 2 lần.
   'bankTransactions',
   // Thiết bị của quản trị nhận thông báo khách mới (Web Push).
-  'pushSubscriptions'
+  'pushSubscriptions',
+  // Dữ liệu trang điểm danh khi đã chuyển khỏi Firebase + các bản sao lưu (services/attendanceStore.js).
+  'attendanceData', 'attendanceBackups'
 ];
 
 function emptyDb() {

@@ -65,6 +65,8 @@ function adminPerms(user) {
   if (!Array.isArray(user.adminPerms)) return [...ADMIN_PERMS];
   return ADMIN_PERMS.filter((p) => user.adminPerms.includes(p));
 }
+/** Trang điểm danh: quản trị chính, và giáo viên / nhân viên / quản trị phụ được quản trị chính cấp quyền từng người. */
+const canAttendance = (user) => isMainAdmin(user) || (!!user && ['admin', 'teacher'].includes(user.role) && user.attendanceAccess === true);
 const cleanPerms = (list) => ADMIN_PERMS.filter((p) => (Array.isArray(list) ? list : []).includes(p));
 const effectiveRole = (user) => (user && user.role === 'admin' && !isAdminEmail(user.email) ? 'teacher' : user && user.role);
 const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
@@ -321,7 +323,7 @@ async function courseProgressPercent(userId, levelId) {
 }
 
 module.exports = {
-  ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole, ADMIN_PERMS, isSubAdmin, adminPerms, cleanPerms,
+  ADMIN_EMAIL, isAdminEmail, isMainAdmin, effectiveRole, ADMIN_PERMS, isSubAdmin, canAttendance, adminPerms, cleanPerms,
   ENROLLMENT_STATUS, ACTIVE_STATUSES, FREE_LESSON_COUNT, LOCK_FREE_LESSONS, HSK_FREE_LESSONS, OTHER_FREE_LESSONS, OPEN_ACCESS, isHskCourse, freeLimit, isFreeCourse, isStaff, normalizeEmail, normalizePhone, isValidPhone, isValidEmail, isForSale, isOpenCourse, lessonSort,
   freeLessonIds, isFreeLesson, invalidateFreeLessons,
   activeEnrollments, hasAnyAccess, enrolledLevelIds, isEnrolledIn, allowedLevelIds, allowedLessonIds,

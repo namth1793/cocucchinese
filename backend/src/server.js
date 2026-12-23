@@ -24,6 +24,7 @@ app.use(cors({ origin: process.env.FRONTEND_URL || '*' }));
 app.use('/api/csp-report', require('./routes/cspReport'));
 // SePay ký trên nội dung gốc nên cũng đặt trước express.json.
 app.use('/api/sepay-webhook', require('./routes/sepay'));
+app.use('/api/classroom/data', express.json({ limit: '20mb' }));
 app.use(express.json({ limit: '5mb' }));
 // Bảng trắng gửi nét vẽ liên tục -> không ghi log từng lần, tránh đầy log.
 const isBoardTraffic = (req) => /^\/api\/rooms\/[^/]+\/board(\/stream)?$/.test(req.originalUrl.split('?')[0]);
@@ -31,8 +32,9 @@ app.use(morgan('dev', { skip: (req) => (isBoardTraffic(req) && req.method !== 'G
 
 // Nhớ đăng nhập đi qua Netlify nên mọi học viên chung vài IP -> giới hạn riêng, rộng hơn (token có chữ ký, không dò được).
 // Chuông báo khách mới hỏi máy chủ 20 giây/lần, nhiều máy chung wifi văn phòng -> giới hạn riêng.
-const isLeadPoll = (req) => req.method === 'GET' && /^\/api\/(leads\/new|classroom\/sync)$/.test(req.originalUrl.split('?')[0]);
-app.use(['/api/leads/new', '/api/classroom/sync'], rateLimit({ windowMs: 15 * 60 * 1000, max: 3000, standardHeaders: 'draft-7', legacyHeaders: false }));
+const isLeadPoll = (req) => ['GET', 'PUT'].includes(req.method) && /^\/api\/(leads\/new|classroom\/(sync|data))$/.test(req.originalUrl.split('?')[0]);
+// Trang điểm danh hỏi 4 giây/lần và lưu mỗi lần sửa.
+app.use(['/api/leads/new', '/api/classroom/sync', '/api/classroom/data'], rateLimit({ windowMs: 15 * 60 * 1000, max: 8000, standardHeaders: 'draft-7', legacyHeaders: false }));
 const isSessionCall = (req) => req.originalUrl.startsWith('/api/auth/session/');
 app.use('/api/auth/session', rateLimit({ windowMs: 15 * 60 * 1000, max: 6000, standardHeaders: 'draft-7', legacyHeaders: false }));
 // Trả header RateLimit chuẩn (draft-7) để client/scanner thấy API có giới hạn tần suất.
