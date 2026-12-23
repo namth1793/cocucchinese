@@ -211,4 +211,38 @@ async function seedTutoringAreaPosts() {
   await seedPosts(key, { posts: [...require('./data/tutoringTopicPosts').posts, ...areas.posts], categories }, 'bài gia sư theo khu vực');
 }
 
-module.exports = { runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+/**
+ * Điền mô tả ngắn + giới thiệu cho các bài đang trống (chữ viết sẵn trong data/lessonSeo.json, theo nội dung
+ * thật của từng bài). Bài mới hoặc vừa đổi tên thì máy tự viết từ file. Chữ admin đã viết được giữ nguyên.
+ * Chạy 1 lần, sau khi web đã mở cổng vì phải đọc file bài học.
+ */
+async function fillLessonSeo() {
+  const key = 'lesson-seo-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const writer = require('./services/lessonSeoWriter');
+  const ready = new Map(require('./data/lessonSeo.json').map((x) => [x.id, x]));
+  let filled = 0;
+  for (const { id } of await db.all('lessons')) {
+    try {
+      const lesson = await db.find('lessons', id);
+      if (!lesson) continue;
+      const need = writer.fieldsToFill(lesson);
+      if (!need.description && !need.content) continue;
+      const text = ready.get(id);
+      if (text && text.title === lesson.title) {
+        const patch = { autoSeo: { title: String(lesson.title).replace(/\s+/g, ' ').trim() } };
+        ['description', 'content'].forEach((k) => {
+          if (need[k]) { patch[k] = text[k]; patch.autoSeo[k] = writer.hash(text[k]); }
+        });
+        await db.update('lessons', id, patch);
+        filled += 1;
+      } else if ((await writer.autofill(id))?.autoSeo) filled += 1;
+    } catch (e) {
+      console.error(`[migrate] ${key}: bài ${id} lỗi:`, e.message);
+    }
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: viết mô tả cho ${filled} bài học`);
+}
+
+module.exports = { fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
