@@ -235,6 +235,21 @@
     if (nav) redraw.observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 
+  /** Nút chuyển trang của file to và ghi "Trang sau", học sinh lẫn với nút chuyển bài của trang web:
+   *  thu lại còn mũi tên nhỏ. Vẫn phải có để bỏ qua câu khó hoặc sang tiếp khi làm sai. */
+  function smallArrows() {
+    [['bPrev', '←'], ['bNext', '→']].forEach(function (x) {
+      var b = document.getElementById(x[0]);
+      if (!b) return;
+      var name = b.textContent.replace(/[←→]/g, '').trim();
+      b.setAttribute('aria-label', name);
+      b.title = name;
+      b.textContent = x[1];
+      b.style.cssText += ';flex:0 0 auto;width:44px;min-width:44px;height:44px;padding:0;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#4b5563;font-size:18px;line-height:1;box-shadow:none';
+      if (hsk3) b.parentElement.style.justifyContent = 'space-between';
+    });
+  }
+
   /** Trả lời xong thì tự sang câu tiếp, học sinh khỏi phải tìm nút "Trang sau" (dễ bấm nhầm "Bài tiếp" bên dưới).
    *  - Trang nhiều câu: đợi làm hết các câu của trang.
    *  - Chế độ luyện tập: chỉ sang khi đã ĐÚNG; làm sai thì ở lại để đọc giải thích / chọn lại.
@@ -377,6 +392,7 @@
       return;
     }
     if (book) {
+      smallArrows();
       submitButton();
       var label = autoNext();
       if (snap && snap.st && document.getElementById('bNext') && Date.now() - snap.t < MAX_AGE) {

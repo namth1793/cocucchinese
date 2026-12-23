@@ -2114,10 +2114,10 @@ a.result-bar-score:hover { background: #FEE2E2; }
   padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #E5E7EB;
 }
 .lesson-footer-btn {
-  display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 8px 14px; border-radius: 999px;
-  border: 1px solid #E5E7EB; background: #fff; color: var(--ink, #111827); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid #E5E7EB; background: #fff; color: #4B5563; font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap;
 }
-.lesson-footer-btn.is-next { justify-self: end; background: var(--primary); border-color: var(--primary); color: #fff; }
+.lesson-footer-btn.is-next { justify-self: end; }
 .lesson-footer-btn.is-empty { visibility: hidden; }
 .lesson-footer-mid { font-size: 13px; font-weight: 700; color: #6B7280; text-decoration: none; white-space: nowrap; }
 @media (max-width: 640px) {

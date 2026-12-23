@@ -147,10 +147,16 @@ async function loadLessonNav(lessonId) {
   };
 }
 
+/** "Bài 9" lấy theo tên bài; tên không có số thì theo thứ tự trong khoá. */
+function lessonNo(lesson, position) {
+  const m = /Bài\s*(\d+)/i.exec(lesson.title || '');
+  return `Bài ${m ? Number(m[1]) : position}`;
+}
+
 /**
  * "Bài trước / Bài tiếp theo" + quay về khoá học. Là thẻ <a href> thật (Google đi theo được).
  *  - mặc định: khối lớn ở cuối trang bài học
- *  - variant="footer": thanh mỏng dính dưới đáy khi xem bài HTML toàn màn hình (vừa điện thoại)
+ *  - variant="footer": thanh mỏng dính dưới đáy khi xem bài HTML toàn màn hình, nút nhỏ ghi "Bài 7", "Bài 9"
  * Bài tiếp theo bị khoá (chưa mua) thì trang bài đó tự hiện hướng dẫn đăng ký - quyền thật do máy chủ kiểm tra.
  */
 export function NextLessonBar({ lessonId, variant = 'full' }) {
@@ -169,16 +175,16 @@ export function NextLessonBar({ lessonId, variant = 'full' }) {
       <nav className="lesson-footer-nav" aria-label="Chuyển bài">
         {prev ? (
           <Link to={lessonHref(prev)} rel="prev" className="lesson-footer-btn" title={prev.title}>
-            <ArrowLeft size={16} /><span>Bài trước</span>
+            <ArrowLeft size={14} /><span>{lessonNo(prev, nav.index)}</span>
           </Link>
         ) : <span className="lesson-footer-btn is-empty" />}
         <Link to={nav.courseHref} className="lesson-footer-mid">Bài {nav.index + 1}/{nav.total}</Link>
         {next ? (
           <Link to={lessonHref(next)} rel="next" className="lesson-footer-btn is-next" title={next.title}>
-            <span>Bài tiếp</span><ArrowRight size={16} />
+            <span>{lessonNo(next, nav.index + 2)}</span><ArrowRight size={14} />
           </Link>
         ) : (
-          <Link to={nav.courseHref} className="lesson-footer-btn is-next"><span>Xong khoá</span><ArrowRight size={16} /></Link>
+          <Link to={nav.courseHref} className="lesson-footer-btn is-next"><span>Xong khoá</span><ArrowRight size={14} /></Link>
         )}
       </nav>
     );
