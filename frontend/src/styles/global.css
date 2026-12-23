@@ -1598,7 +1598,7 @@ input, select, textarea { font-family: inherit; }
 button.module-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .module-row-icon.doc-ext { background: #475569; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
 .lesson-intro { max-width: none; margin-top: 18px; white-space: pre-line; font-size: 14.5px; }
-.lesson-intro-short { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lesson-intro-short { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .lesson-intro-more { margin-top: 6px; padding: 6px 0; border: none; background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
 
 /* File nghe */
