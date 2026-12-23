@@ -1,0 +1,59 @@
+const crypto = require('crypto');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const zlib = require('zlib');
+const db = require('../db');
+const storage = require('../storage');
+
+async function download({ url, sha256 }) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(120000) });
+  if (!res.ok) throw new Error(`tải file lỗi HTTP ${res.status}`);
+  const html = zlib.gunzipSync(Buffer.from(await res.arrayBuffer()));
+  if (crypto.createHash('sha256').update(html).digest('hex') !== sha256) throw new Error('file tải về không đúng bản đã kiểm tra');
+  return html;
+}
+
+/** Thêm file mới vào bài rồi mới ẩn file cũ, nên học viên không lúc nào thấy bài trống. File cũ không bị xoá. */
+async function install(item) {
+  if (!(await db.find('lessons', item.lessonId))) return false;
+  const html = await download(item);
+  const siblings = await db.findWhere('htmlPages', (p) => p.lessonId === item.lessonId);
+  // Khởi động dở dang lần trước: dùng lại trang đã tạo.
+  const page = siblings.find((p) => p.seedKey === item.key) || await db.insert('htmlPages', {
+    lessonId: item.lessonId, title: item.title, seedKey: item.key, published: false, version: 0,
+    order: Math.min(1, ...siblings.map((p) => p.order ?? 0))
+  });
+  const tmp = path.join(os.tmpdir(), `${page.id}.html`);
+  try {
+    fs.writeFileSync(tmp, html);
+    const { key } = await storage.saveHtmlPage(page.id, tmp, item.fileName);
+    await db.update('htmlPages', page.id, {
+      fileKey: key, originalName: item.fileName, size: html.length, version: (page.version || 0) + 1,
+      fileUpdatedAt: new Date().toISOString(), published: true
+    });
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+  for (const id of item.hide) {
+    if (siblings.some((p) => p.id === id)) await db.update('htmlPages', id, { published: false });
+  }
+  return true;
+}
+
+/** Nạp các file trong data/lessonFiles.js (mỗi mục 1 lần). Lỗi mạng thì bỏ qua, lần khởi động sau thử lại. */
+async function installLessonFiles(items = require('../data/lessonFiles')) {
+  for (const item of items) {
+    const key = `lesson-file-${item.key}`;
+    try {
+      if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
+      if (!(await install(item))) continue;
+      await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+      console.log(`[migrate] ${key}: đã đưa ${item.fileName} vào bài học`);
+    } catch (e) {
+      console.error(`[migrate] ${key} lỗi:`, e.message);
+    }
+  }
+}
+
+module.exports = { installLessonFiles };
