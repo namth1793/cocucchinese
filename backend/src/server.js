@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts } = require('./migrate');
+const { redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -146,7 +146,7 @@ async function start() {
   // Đơn gia sư tự động: quá hạn thanh toán, quá giờ nhận lớp, hỏi thăm sau buổi thử.
   require('./services/tutorBooking').start();
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
-    .then(fillLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message));
+    .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message));
 }
 
 start();

@@ -191,7 +191,7 @@ function bullets({ facts, words, workbook, photos, features }) {
   const fit = (s) => s.length >= 8 && s.length <= 38;
   const first = [
     ...facts.goals.map((g) => clean(g.replace(/^(Nghe hiểu, đọc hiểu và|Nghe hiểu và|Nghe hiểu|Nắm được|Hiểu và biết)\s+/i, ''))),
-    ...facts.scenes.filter((s) => !/^(và|bài)\b/i.test(s)).map((s) => (/^truyện/i.test(s) ? cap(s) : `Hội thoại: ${s[0].toLowerCase()}${s.slice(1)}`)),
+    ...facts.scenes.filter((s) => !/^(và|bài)\s/i.test(s)).map((s) => (/^truyện/i.test(s) ? cap(s) : `Hội thoại: ${s}`)),
     ...facts.grammar.map((g) => clean(`Ngữ pháp: ${g.split(/\s*:\s+|\s\(/)[0]}`))
   ].find(fit);
   return [
