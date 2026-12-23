@@ -25,6 +25,17 @@
   var get = function (name) { try { return eval(name); } catch (e) { return undefined; } }; // eslint-disable-line no-eval
   var template = has('S') && has('qz') && typeof get('render') === 'function';
   var book = window.__hskSt && typeof window.__hskSt === 'object' ? window.__hskSt : null;
+  // Khuôn sách bài tập HSK3: cùng kiểu nhưng dữ liệu nằm ở biến chung `state`, vẽ lại bằng render().
+  var hsk3 = false;
+  if (!book && has('state') && typeof get('doSubmit') === 'function' && has('QS') && get('state') && get('state').ans) { book = get('state'); hsk3 = true; }
+  // "Làm lại từ đầu" của khuôn HSK3 tạo `state` mới: luôn lấy bản đang dùng.
+  var sync = function () {
+    if (!hsk3 || get('state') === book) return;
+    var auto = book.auto;
+    book = get('state');
+    if (auto !== undefined) book.auto = auto;
+  };
+  var submitted = function () { sync(); return !!(hsk3 ? book.submitted : book.sub); };
 
   function fieldKey(el) { return el.id ? '#' + el.id : el.name ? '@' + el.name + (el.type === 'radio' || el.type === 'checkbox' ? '=' + el.value : '') : ''; }
 
@@ -44,19 +55,22 @@
 
   /** File "Luyện tập": [số câu đã làm, tổng số câu] đọc từ dòng "Đã làm 38/46". */
   function bookCount() {
+    sync();
+    if (hsk3) { var qs = get('QS'); return [qs.filter(function (s) { return get('filled')(s.it.n); }).length, qs.length]; }
     var el = document.getElementById('stDone');
     var m = /(\d+)\s*\/\s*(\d+)/.exec(el ? el.textContent : '');
     return m ? [Number(m[1]), Number(m[2])] : null;
   }
   function bookFinished() {
     var n = bookCount();
-    return !!book.sub || (!!n && n[0] >= n[1]);
+    return submitted() || (!hsk3 && !!n && n[0] >= n[1]);
   }
 
   /** Ảnh chụp tiến độ hiện tại; null = không có gì đang làm dở. */
   function snapshot() {
+    sync();
     if (book) {
-      if (!Object.keys(book.ans || {}).length && !Object.keys(book.tmp || {}).length) return null;
+      if (hsk3 ? !bookCount()[0] && !book.submitted : !Object.keys(book.ans || {}).length && !Object.keys(book.tmp || {}).length) return null;
       // e: thời gian đã làm (ms), để đồng hồ trong bài chạy tiếp chứ không tính cả lúc nghỉ.
       return { t: Date.now(), e: Date.now() - (book.t0 || Date.now()), st: book };
     }
@@ -134,9 +148,29 @@
     }
   }
 
+  function restoreHsk3(s) {
+    var end = s.endT;
+    Object.keys(s).forEach(function (k) { book[k] = s[k]; });
+    book.submitted = false;
+    get('render')();
+    if (!s.submitted) return;
+    var done = function () { get('doSubmit')(); if (end) book.endT = end; };
+    if (!window.__hskFromGuest) { window.__hskRestored = true; done(); return; }
+    // Nộp lúc chưa đăng nhập: nộp lại sau khi bài mở xong để điểm vào tài khoản.
+    var again = function () { setTimeout(done, 1500); };
+    if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+  }
+
+  function redoBook() {
+    var rf = document.getElementById('bRf');
+    if (rf) { rf.click(); return; }
+    if (hsk3) { get('showResult')(); var r = document.getElementById('mRedo'); if (r) r.click(); get('closeModal')(); }
+  }
+
   /** File "Luyện tập": trả lại đúng các câu đã làm rồi nhờ nút của file vẽ lại trang đang ở. */
   function restoreBook(snap) {
     var s = snap.st;
+    if (hsk3) { restoreHsk3(s); return; }
     Object.keys(s).forEach(function (k) { if (k !== 'py' && k !== 'fs') book[k] = s[k]; });
     book.t0 = Date.now() - (snap.e || 0);
     // Bài nộp lúc chưa đăng nhập: điểm chưa vào tài khoản, nên nộp lại sau khi bài mở xong.
@@ -167,15 +201,16 @@
     btn.id = 'hskSubmit';
     btn.setAttribute('style', 'display:none;width:calc(100% - 2rem);max-width:30rem;margin:1rem auto 0;background:#12803a;color:#fff;border:0;border-radius:.8rem;padding:.9rem 1rem;font-weight:700;font-size:1.05rem;cursor:pointer');
     btn.addEventListener('click', function () {
-      if (!book.sub) { sub.click(); return; }
+      if (hsk3 || !book.sub) { sub.click(); return; }
       var sum = document.getElementById('bSum');
       if (sum) sum.click();
     });
-    pager.parentNode.insertBefore(btn, pager.nextSibling);
+    var card = hsk3 && document.getElementById('card'); // khuôn HSK3 ghim nút chuyển câu ở đáy màn hình
+    if (card) card.parentNode.insertBefore(btn, card.nextSibling); else pager.parentNode.insertBefore(btn, pager.nextSibling);
     var draw = function () {
       var n = bookCount();
       var left = n ? n[1] - n[0] : 0;
-      var text = book.sub ? 'Xem lại điểm' : 'Nộp bài, xem điểm' + (left > 0 ? ' (còn ' + left + ' câu chưa làm)' : '');
+      var text = submitted() ? 'Xem lại điểm' : 'Nộp bài, xem điểm' + (left > 0 ? ' (còn ' + left + ' câu chưa làm)' : '');
       if (btn.textContent !== text) btn.textContent = text;
       var show = next.disabled || left <= 0 ? 'block' : 'none';
       if (btn.style.display !== show) btn.style.display = show;
@@ -186,6 +221,63 @@
     redraw.observe(pager, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
     var done = document.getElementById('stDone');
     if (done) redraw.observe(done, { childList: true, subtree: true, characterData: true });
+    var nav = hsk3 && document.getElementById('nav');
+    if (nav) redraw.observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+
+  /** Trả lời xong thì tự sang câu tiếp, học sinh khỏi phải tìm nút "Trang sau" (dễ bấm nhầm "Bài tiếp" bên dưới).
+   *  - Trang nhiều câu: đợi làm hết các câu của trang.
+   *  - Chế độ luyện tập: chỉ sang khi đã ĐÚNG; làm sai thì ở lại để đọc giải thích / chọn lại.
+   *  - Câu phải gõ chữ, hoặc đang bật nghe tự động: không tự sang.
+   *  Học sinh tắt được bằng nút "Tự sang câu"; lựa chọn được nhớ cùng bài làm. */
+  function autoNext() {
+    var next = document.getElementById('bNext');
+    var tools = document.querySelector('.tools');
+    if (!next || !tools) return;
+    var tg = document.createElement('button');
+    tg.type = 'button';
+    tg.className = 'tb';
+    tg.id = 'hskAuto';
+    var label = function () { tg.textContent = 'Tự sang câu: ' + (book.auto === false ? 'Tắt' : 'Bật'); };
+    tg.addEventListener('click', function () { book.auto = book.auto === false; label(); });
+    label();
+    tools.insertBefore(tg, document.getElementById('bSub'));
+
+    var listening = function () {
+      if (hsk3) { var ar = get('AR'); return !!(ar && ar.on); }
+      return /⏹/.test((document.getElementById('nav') || {}).textContent || '');
+    };
+    var pageDone = function () {
+      if (hsk3) { var s = get('SCREENS')[book.i]; return !!s && !s.it.ex && get('filled')(s.it.n); }
+      var chips = [].slice.call(document.querySelectorAll('#nav .chip.cur'));
+      return chips.length > 0 && chips.every(function (c) {
+        return c.classList.contains('done') && !(book.mode === 'practice' && c.classList.contains('bad'));
+      });
+    };
+    var place = function () { return hsk3 ? book.i : book.page; };
+    var timer = null;
+    var before = '';
+    document.addEventListener('click', function () { clearTimeout(timer); sync(); before = JSON.stringify(book.ans); }, true);
+    document.addEventListener('click', function (e) {
+      // Nút vừa bấm có thể đã bị vẽ lại, nên xét cả đường đi của sự kiện.
+      var path = e.composedPath ? e.composedPath() : [];
+      var inside = path.some(function (n) { return n.id === 'main' || n.id === 'card'; });
+      if (!inside || book.auto === false || submitted() || JSON.stringify(book.ans) === before || listening() || !pageDone()) return;
+      var at = place();
+      timer = setTimeout(function () {
+        if (place() !== at || submitted() || listening()) return;
+        if (!next.disabled) {
+          next.click();
+          // File sách bài tập cuộn về đầu trang, câu mới nằm dưới bảng số câu: đưa thẳng tới câu hỏi.
+          var main = !hsk3 && document.getElementById('main');
+          if (main) main.scrollIntoView({ block: 'start' });
+          return;
+        }
+        var btn = document.getElementById('hskSubmit');
+        if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, book.mode === 'practice' ? 1300 : 800);
+    });
+    return label;
   }
 
   function bookToast() {
@@ -202,7 +294,7 @@
       var b = e.target.closest ? e.target.closest('button[data-k]') : null;
       if (!b) return;
       box.remove();
-      if (b.getAttribute('data-k') === 'new') { var rf = document.getElementById('bRf'); if (rf) rf.click(); }
+      if (b.getAttribute('data-k') === 'new') redoBook();
     });
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 10000);
@@ -239,6 +331,9 @@
     document.body.appendChild(box);
   }
 
+  // resultCapture.client.js gọi khi vừa có điểm: phần đang làm đã xong, thoát ra không cần hỏi nữa.
+  window.__hskGotResult = function () { clicks = 0; setTimeout(save, 50); };
+
   var started = false;
   function start() {
     if (started) return;
@@ -263,8 +358,9 @@
     } catch (e) { snap = null; }
     if (book) {
       submitButton();
+      var label = autoNext();
       if (snap && snap.st && document.getElementById('bNext') && Date.now() - snap.t < MAX_AGE) {
-        try { restoreBook(snap); bookToast(); } catch (e) { /* giữ bài trống nếu file đã đổi cấu trúc */ }
+        try { restoreBook(snap); if (label) label(); bookToast(); } catch (e) { /* giữ bài trống nếu file đã đổi cấu trúc */ }
       }
       start();
       save();

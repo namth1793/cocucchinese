@@ -14,6 +14,7 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
   const [ask, setAsk] = useState(null); // { go } = việc sẽ làm nếu học sinh vẫn muốn thoát
   const [kept, setKept] = useState(false);
   const busy = useRef(false);
+  const [working, setWorking] = useState(false); // như busy, để vẽ lại giao diện
   // Đang có bước lịch sử thêm vào. Dấu nằm trong history.state nên tải lại trang vẫn biết, không thêm lần nữa.
   const armed = useRef(!!window.history.state?.hskGuard);
 
@@ -26,11 +27,13 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
 
   useEffect(() => {
     busy.current = false;
+    setWorking(false);
     setAsk(null);
     const onMessage = (e) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
       if (!e.data || e.data.hsk360 !== 'busy') return;
       busy.current = !!e.data.busy;
+      setWorking(busy.current);
       setKept(!!e.data.kept);
       if (busy.current) arm();
     };
@@ -67,7 +70,7 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
   const stay = () => { setAsk(null); arm(); };
   const confirm = () => { const { go } = ask; busy.current = false; setAsk(null); go(); };
 
-  return { ask, kept, leave, leaveTo, stay, confirm };
+  return { ask, kept, working, leave, leaveTo, stay, confirm };
 }
 
 export function LeaveLessonDialog({ guard }) {
