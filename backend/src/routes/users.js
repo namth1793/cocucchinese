@@ -109,7 +109,7 @@ async function notifyAdminChange(actor, target, on, req) {
   const when = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const who = `${target.name || ''} <${target.email}>`.trim();
   const text = on
-    ? `Tài khoản ${who} vừa được CẤP quyền quản trị phụ HSK 360 lúc ${when} (bởi ${actor.email}). Quyền: ${permText(target)}.\nNgười này đăng nhập bằng email của mình; chưa có mật khẩu thì bấm "Quên mật khẩu?" ở trang đăng nhập để nhận mã về email.\nNếu không phải bạn làm, hãy vào trang Tài khoản > Quản trị viên để bỏ quyền ngay.`
+    ? `Tài khoản ${who} vừa được CẤP quyền quản trị phụ HSK 360 lúc ${when} (bởi ${actor.email}). Quyền: ${permText(target)}.\nNgười này đăng nhập bằng email của mình và mật khẩu do quản trị chính gửi riêng.\nNếu không phải bạn làm, hãy vào trang Tài khoản > Quản trị viên để bỏ quyền ngay.`
     : `Tài khoản ${who} vừa bị BỎ quyền quản trị HSK 360 lúc ${when} (bởi ${actor.email}). Tài khoản này giờ là giáo viên.`;
   try {
     await mailer.sendMail({ to: [access.ADMIN_EMAIL, target.email], subject: `HSK 360 - ${on ? 'Thêm' : 'Bỏ'} quản trị viên: ${target.email}`, text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6">${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>')}</div>` });
@@ -126,25 +126,40 @@ async function setAdmin(req, target, on, perms) {
   await notifyAdminChange(req.user, (await db.find('users', target.id)) || target, on, req);
 }
 
-// Thêm quản trị viên theo email: có tài khoản rồi thì nâng quyền, chưa có thì tạo mới
-// (người đó tự đặt mật khẩu bằng "Quên mật khẩu?" - mã gửi về chính email đó).
+// Mật khẩu quản trị chính tự gõ cho người khác: 8–128 ký tự. '' = không nhập.
+function typedPassword(body) {
+  const p = String((body && body.password) || '');
+  if (!p) return { value: '' };
+  if (p.length < 8 || p.length > 128) return { error: 'Mật khẩu cần từ 8 đến 128 ký tự' };
+  return { value: p };
+}
+
+// Thêm quản trị viên theo email: có tài khoản rồi thì nâng quyền, chưa có thì tạo mới.
+// Tài khoản mới phải có mật khẩu (web chưa chắc gửi được mail "Quên mật khẩu?").
+// Tài khoản có sẵn: không nhập mật khẩu thì giữ mật khẩu cũ, nhập thì thay bằng mật khẩu mới.
 router.post('/admins', ...staff, mainOnly, asyncHandler(async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   const name = String(req.body.name || '').trim();
   if (!access.isValidEmail(email)) return res.status(400).json({ error: 'Email không hợp lệ' });
   if (access.isAdminEmail(email)) return res.status(400).json({ error: 'Đây là tài khoản quản trị chính.' });
+  const pw = typedPassword(req.body);
+  if (pw.error) return res.status(400).json({ error: pw.error });
   let target = (await db.findWhere('users', (u) => String(u.email || '').trim().toLowerCase() === email))[0];
+  if (target && access.isSubAdmin(target)) return res.status(400).json({ error: 'Tài khoản này đã là quản trị viên.' });
   let created = false;
   if (!target) {
+    if (!pw.value) return res.status(400).json({ error: 'Email này chưa có tài khoản: nhập mật khẩu để tạo tài khoản mới.' });
     target = await db.insert('users', {
       name: name || email.split('@')[0], email, phone: '', role: 'teacher', status: 'active', activeSessions: [],
-      passwordHash: bcrypt.hashSync(require('crypto').randomBytes(24).toString('hex'), 10)
+      passwordHash: bcrypt.hashSync(pw.value, 10)
     });
     created = true;
+  } else if (pw.value) {
+    await db.update('users', target.id, { passwordHash: bcrypt.hashSync(pw.value, 10) });
+    await db.logActivity(req.user.id, 'user_reset_password', { targetUser: target.id, from: 'admins' });
   }
-  if (access.isSubAdmin(target)) return res.status(400).json({ error: 'Tài khoản này đã là quản trị viên.' });
   await setAdmin(req, target, true, req.body.perms);
-  res.json({ success: true, created, email });
+  res.json({ success: true, created, email, passwordChanged: !created && !!pw.value });
 }));
 
 // Cấp / bỏ quyền quản trị cho 1 tài khoản có sẵn: { on: true|false }.
@@ -212,10 +227,13 @@ router.put('/:id/status', ...staff, asyncHandler(async (req, res) => {
 }));
 
 // Cấp lại mật khẩu tạm (học viên quên mật khẩu) - trả về 1 lần để admin gửi cho học viên.
+// Gửi kèm { password } thì đặt đúng mật khẩu đó (VD quản trị chính đặt mật khẩu cho quản trị phụ).
 router.post('/:id/reset-password', ...staff, asyncHandler(async (req, res) => {
   const target = await loadManageable(req, res);
   if (!target) return;
-  const tempPassword = svc.randomPassword();
+  const pw = typedPassword(req.body);
+  if (pw.error) return res.status(400).json({ error: pw.error });
+  const tempPassword = pw.value || svc.randomPassword();
   await db.update('users', target.id, { passwordHash: bcrypt.hashSync(tempPassword, 10), activeSessions: [] });
   await db.logActivity(req.user.id, 'user_reset_password', { targetUser: target.id });
   res.json({ email: target.email, tempPassword });

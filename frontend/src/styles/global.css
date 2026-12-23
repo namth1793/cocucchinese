@@ -2515,3 +2515,7 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .book-reader-end { margin: 6px 0 10px; text-align: center; color: #6b4a00; font-size: 14px; }
 .lib-check-preview label { cursor: pointer; }
 .lib-check-preview input[type=number] { width: 58px; padding: 2px 6px; margin: 0 2px; border: 1px solid var(--border, #ddd); border-radius: 6px; }
+.pw-input { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pw-input input { flex: 1 1 220px; min-width: 0; }
+.pw-form { margin-top: 10px; padding: 12px; border: 1px dashed #e5e7eb; border-radius: 10px; background: #fafafa; }
+.pw-form label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
