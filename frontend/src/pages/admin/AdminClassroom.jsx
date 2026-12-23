@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import LeadAlert, { canSeeLeads } from '../../components/LeadAlert';
 import ClassroomVersions from '../../components/ClassroomVersions';
 import { API_BASE } from '../HtmlLesson';
+
+/** Phiên cũ còn ghi trong máy thì trang đăng nhập tưởng đã đăng nhập và quay lại: xoá trước rồi mới sang. */
+const reLogin = () => {
+  ['cocuc_token', 'cocuc_user'].forEach((k) => localStorage.removeItem(k));
+  window.location.href = '/login?next=/diem-danh';
+};
 
 /**
  * Điểm danh học sinh: ứng dụng quản lý lớp (file HTML riêng, admin thay được) mở toàn màn
@@ -51,7 +57,7 @@ export default function AdminClassroom({ isPublic = false }) {
           <ArrowLeft size={16} /> <span>{isPublic ? 'Về trang chủ' : 'Về trang quản trị'}</span>
         </button>
         <div className="html-viewer-title">Điểm danh học sinh</div>
-        {expired ? <Link to="/login" className="html-viewer-back">Đăng nhập lại để nhận khách mới</Link> : <LeadAlert />}
+        {expired ? <button type="button" className="html-viewer-back" onClick={reLogin}>Đăng nhập lại để nhận khách mới</button> : <LeadAlert />}
         {user?.role === 'admin' && (
           <button type="button" className="html-viewer-back classroom-update" onClick={() => setPanelOpen(true)}>
             <Upload size={16} /> Cập nhật HTML
