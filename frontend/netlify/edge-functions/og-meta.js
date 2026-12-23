@@ -312,7 +312,7 @@ async function buildMeta(pathname, site, api) {
         .map((x) => `<p>${e(x).replace(/\n/g, '<br>')}</p>`).join(''),
       '<nav aria-label="Chuyển bài">',
       d.prev ? `<a href="${e(lessonUrl(d.prev))}" rel="prev">← Bài trước: ${e(d.prev.title)}</a> ` : '',
-      `<a href="/courses/${e(encodeURIComponent(d.courseId))}">${e(d.courseName || 'Khoá học')}${d.total ? ` · Bài ${d.position}/${d.total}` : ''}</a>`,
+      `<a href="${d.grammarSlug ? `/ngu-phap/${e(encodeURIComponent(d.grammarSlug))}` : `/courses/${e(encodeURIComponent(d.courseId))}`}">${e(d.courseName || 'Khoá học')}${d.total ? ` · Bài ${d.position}/${d.total}` : ''}</a>`,
       d.next ? ` <a href="${e(lessonUrl(d.next))}" rel="next">Bài tiếp theo: ${e(d.next.title)} →</a>` : '',
       '</nav></main>'
     ].join('');
@@ -325,7 +325,32 @@ async function buildMeta(pathname, site, api) {
       image: absoluteImage(d.coverUrl, site, api),
       url: `${site}/lessons/${encodeURIComponent(id)}`,
       type: 'article',
-      jsonld: [crumbs(site, [['Trang chủ', '/'], ['Khoá học', '/courses'], [d.courseName || 'Khoá học', `/courses/${d.courseId}`], [d.title, `/lessons/${encodeURIComponent(id)}`]])]
+      jsonld: [crumbs(site, [['Trang chủ', '/'], ...(d.grammarSlug ? [['Ngữ pháp theo HSK', '/ngu-phap'], [d.courseName, `/ngu-phap/${d.grammarSlug}`]] : [['Khoá học', '/courses'], [d.courseName || 'Khoá học', `/courses/${d.courseId}`]]), [d.title, `/lessons/${encodeURIComponent(id)}`]])]
+    };
+  }
+
+  // ---------- Ngữ pháp theo HSK: danh sách thư mục và từng thư mục ----------
+  m = path.match(/^\/ngu-phap(?:\/([^/]+))?$/);
+  if (m) {
+    const d = await getJson(`${api}/api/courses/grammar`);
+    if (!d || d === MISSING) return null;
+    const folders = (d.folders || []).filter((f) => f.lessons.length);
+    const f = m[1] ? folders.find((x) => x.slug === decodeURIComponent(m[1])) : null;
+    if (m[1] && !f) return notFound(site, path);
+    const e = escapeHtml;
+    const url = `${site}${path}`;
+    const crumb = [['Trang chủ', '/'], ['Ngữ pháp theo HSK', '/ngu-phap']];
+    const names = f ? f.lessons.slice(0, 4).map((l) => l.title.split(':')[0]).join(', ') : '';
+    const title = f ? `${f.name} tiếng Trung: danh sách điểm ngữ pháp | ${SITE_NAME}` : `Ngữ pháp tiếng Trung theo cấp độ HSK 1–6 | ${SITE_NAME}`;
+    return {
+      title, ogTitle: title,
+      description: clip(f ? `${f.name} gồm ${f.lessons.length} bài, có cấu trúc và ví dụ: ${names}.`
+        : 'Ngữ pháp tiếng Trung chia theo từng cấp HSK, mỗi điểm ngữ pháp một bài có cấu trúc, ví dụ và bài tập, xếp theo thứ tự nên học.', 200),
+      image: `${site}/og-default.jpg`, url, type: 'website', noindex: !folders.length,
+      jsonld: [crumbs(site, f ? [...crumb, [f.name, path]] : crumb)],
+      body: f
+        ? `<main><h1>${e(f.name)}</h1><ol>${f.lessons.map((l) => `<li><a href="/lessons/${e(encodeURIComponent(l.id))}">${e(l.title)}</a>${l.grammar?.formula ? ` ${e(l.grammar.formula)}` : ''}</li>`).join('')}</ol></main>`
+        : `<main><h1>Ngữ pháp tiếng Trung theo HSK</h1><ul>${folders.map((x) => `<li><a href="/ngu-phap/${e(encodeURIComponent(x.slug))}">${e(x.name)}</a></li>`).join('')}</ul></main>`
     };
   }
 
@@ -420,7 +445,7 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
+  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
   excludedPath: ['/lessons/*/html/*'],
   onError: 'bypass'
 };

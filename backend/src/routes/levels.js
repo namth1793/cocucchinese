@@ -4,6 +4,7 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
 const { mediaUpload } = require('../middleware/upload');
 const storage = require('../storage');
+const { isGrammar, readyFilter } = require('../utils/grammarFolders');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -18,7 +19,8 @@ const TYPE_PLACEMENT = {
   HSKK: { category: 'hsk_hskk', group: 'HSKK' },
   YCT: { category: 'kids', group: '' },
   KIDS: { category: 'kids', group: '' },
-  CONVO: { category: 'conversation', group: '' }
+  CONVO: { category: 'conversation', group: '' },
+  GRAMMAR: { category: 'grammar', group: '' }
 };
 
 function withPlacement(body) {
@@ -30,7 +32,12 @@ function withPlacement(body) {
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   let items = await db.all('levels');
   const allowed = await access.allowedLevelIds(req.user);
-  if (allowed) items = items.filter((it) => allowed.has(it.id));
+  if (allowed) {
+    // Thư mục ngữ pháp chưa có bài nào có file thì học viên chưa thấy.
+    const ready = await readyFilter(items);
+    const used = new Set((await db.findWhere('lessons', ready)).map((l) => l.levelId));
+    items = items.filter((it) => allowed.has(it.id) && (!isGrammar(it) || used.has(it.id)));
+  }
   if (req.query.type !== undefined) items = items.filter((it) => String(it.type) === String(req.query.type));
   res.json(items);
 }));

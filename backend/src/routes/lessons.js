@@ -4,6 +4,7 @@ const { optionalAuth, requireAuth, requireRole } = require('../middleware/auth')
 const { mediaUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const access = require('../utils/access');
+const { isGrammar, slugOf, readyFilter } = require('../utils/grammarFolders');
 const asyncHandler = require('../utils/asyncHandler');
 const seoWriter = require('../services/lessonSeoWriter');
 
@@ -75,13 +76,14 @@ router.get('/:id/access', optionalAuth, asyncHandler(async (req, res) => {
 router.get('/:id/meta', asyncHandler(async (req, res) => {
   const lesson = await db.find('lessons', req.params.id);
   const level = lesson ? await db.find('levels', lesson.levelId) : null;
-  if (!lesson || lesson.published === false || !level || !access.isOpenCourse(level)) {
+  const ready = await readyFilter(level ? [level] : []);
+  if (!lesson || lesson.published === false || !level || !access.isOpenCourse(level) || !ready(lesson)) {
     return res.status(404).json({ error: 'Không tìm thấy bài học' });
   }
   const [words, grammarPoints, siblings] = await Promise.all([
     db.findWhere('words', (w) => w.lessonId === lesson.id),
     db.findWhere('grammarPoints', (g) => g.lessonId === lesson.id),
-    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false)
+    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false && ready(l))
   ]);
   // Bài trước / bài tiếp trong cùng khoá (cùng thứ tự với lộ trình công khai) - để trang bài học
   // và thẻ <link rel="prev/next"> + liên kết thật cho Google (og-meta.js) nối các bài với nhau.
@@ -96,6 +98,7 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
     content: lesson.content || '',
     courseId: level.id,
     courseName: level.name || level.code || '',
+    grammarSlug: isGrammar(level) ? slugOf(level) : '',
     coverUrl: lesson.coverUrl || level.coverUrl || null,
     wordCount: words.length,
     grammarCount: grammarPoints.length,

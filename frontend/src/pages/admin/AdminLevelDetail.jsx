@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ClipboardList, FileCheck2, NotebookPen, Pencil, Trophy } from 'lucide-react';
+import { ArrowLeft, ClipboardList, FileCheck2, FolderOpen, NotebookPen, Pencil, Trophy } from 'lucide-react';
 import api from '../../api/client';
 import { SeoBox, SeoFields } from '../../components/GooglePreview';
 import AdminLessons from './AdminLessons';
@@ -161,6 +161,7 @@ function LevelShortcuts({ level }) {
       {!level.examOnly && workbooks.map((wb) => (
         <Link key={wb.id} to={`/admin/levels/${wb.id}`} className="btn-secondary"><NotebookPen size={14} /> {wb.name}{wb.listed === false ? ' (đang ẩn)' : ''}</Link>
       ))}
+      {level.type === 'GRAMMAR' && <Link to={`/ngu-phap/${level.grammarLevel ? `hsk-${level.grammarLevel}` : level.id}`} className="btn-secondary"><FolderOpen size={14} /> Xem trang ngữ pháp</Link>}
       {!parent && !level.examOnly && <Link to={testLink('test')} className="btn-secondary"><FileCheck2 size={14} /> Bài kiểm tra</Link>}
       {!parent && <Link to={testLink('sample')} className="btn-secondary"><ClipboardList size={14} /> Đề thi mẫu</Link>}
       {!parent && <Link to={testLink('real')} className="btn-secondary"><Trophy size={14} /> Đề thi thật</Link>}
@@ -208,8 +209,8 @@ export default function AdminLevelDetail() {
         </p>
       )}
 
-      <LevelHtmlUploader levelId={levelId} onDone={() => setLessonsKey((k) => k + 1)} />
-      <AdminLessons key={`${levelId}-${lessonsKey}`} levelId={levelId} />
+      <LevelHtmlUploader levelId={levelId} grammar={level?.type === 'GRAMMAR'} onDone={() => setLessonsKey((k) => k + 1)} />
+      <AdminLessons key={`${levelId}-${lessonsKey}`} levelId={levelId} grammar={level?.type === 'GRAMMAR'} />
 
       <hr style={{ margin: '28px 0', border: 0, borderTop: '1px solid var(--line)' }} />
       <AdminExamPapers levelId={levelId} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BookOpen, CheckCircle2, ChevronRight, ClipboardList, Clock, FileCheck2, Gift, Layers3, ListChecks, Lock, NotebookPen, ShoppingCart, Trophy, Users } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -196,6 +196,8 @@ export default function CourseDetail() {
 
   if (notFound) return <p className="empty-state">Không tìm thấy khoá học. <Link to="/courses">Xem tất cả khoá học</Link></p>;
   if (!course) return <p className="empty-state">Đang tải...</p>;
+  // Thư mục ngữ pháp có trang riêng; trang khoá chỉ dùng để đăng ký khi thư mục đang khoá.
+  if (course.grammarSlug && (course.openAccess || owned)) return <Navigate to={`/ngu-phap/${course.grammarSlug}`} replace />;
 
   const isStaff = user && (user.role === 'admin' || user.role === 'teacher');
   const firstFree = course.roadmap.find((l) => l.free);

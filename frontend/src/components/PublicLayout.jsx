@@ -28,7 +28,7 @@ function Socials({ contact, className }) {
  * Mọi khoá đang hiện công khai (catalog), chia theo danh mục giống sidebar. Khoá chưa có học phí
  * vẫn hiện kèm nhãn "Sắp mở" và dẫn về /courses vì trang chi tiết chỉ mở cho khoá đang bán.
  */
-function courseGroups(courses) {
+function courseGroups(courses, grammar) {
   const known = new Set(COURSE_CATEGORIES.map((c) => c.key));
   const toItem = (c) => ({ id: c.id, label: c.name, to: c.forSale ? `/courses/${c.id}` : '/courses', soon: !c.forSale });
   const groups = COURSE_CATEGORIES.map((cat) => {
@@ -42,15 +42,18 @@ function courseGroups(courses) {
   });
   const others = (courses || []).filter((c) => !known.has(c.category)).map(toItem);
   groups.push({ key: 'other', label: 'Khoá học khác', items: others });
+  // Thư mục ngữ pháp có trang riêng, chỉ hiện khi đã có bài.
+  groups.push({ key: 'grammar-folders', label: 'Ngữ pháp theo HSK', items: (grammar || []).map((g) => ({ id: g.id, label: g.name, to: `/ngu-phap/${g.slug}` })) });
   return groups.filter((g) => g.items.length);
 }
 
 /** Danh sách mục menu - mục nào trang chủ chưa có nội dung (giảng viên, video...) thì ẩn luôn. */
-function buildNav(content, courses, library, posts, rooms) {
+function buildNav(content, catalog, library, posts, rooms) {
   return [
     { label: 'Trang chủ', to: '/' },
     { label: 'Giới thiệu', to: '#gioi-thieu' },
-    { label: 'Khoá học', to: '/courses', groups: courseGroups(courses) },
+    { label: 'Khoá học', to: '/courses', groups: courseGroups(catalog?.courses, catalog?.grammar) },
+    catalog?.grammar?.length ? { label: 'Ngữ pháp', to: '/ngu-phap' } : null,
     { label: 'Gia sư', to: '/gia-su-tieng-trung' },
     content?.teachers?.length ? { label: 'Giảng viên', to: '#giang-vien' } : null,
     content?.testimonials?.length ? { label: 'Cảm nhận học viên', to: '#cam-nhan' } : null,
@@ -147,7 +150,7 @@ export default function PublicLayout() {
   const isStaff = user && (user.role === 'admin' || user.role === 'teacher');
   const contact = content?.contact || {};
   const brand = content?.why?.brandName || 'HSK 360';
-  const nav = buildNav(content, catalog?.courses, library, posts, rooms);
+  const nav = buildNav(content, catalog, library, posts, rooms);
   const allCourses = catalog?.courses || [];
   const footerCourses = [...allCourses.filter((c) => c.forSale), ...allCourses.filter((c) => !c.forSale)].slice(0, 6);
 

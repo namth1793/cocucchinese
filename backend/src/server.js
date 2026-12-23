@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts } = require('./migrate');
+const { seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -132,6 +132,7 @@ async function start() {
     await seedIfEmpty();
     await runMigrations();
     await applyDefaultCovers();
+    await seedGrammarFolders().catch((e) => console.error('[migrate] tạo thư mục ngữ pháp lỗi:', e.message));
     await seedStarterPosts().catch((e) => console.error('[migrate] nạp bài viết mở đầu lỗi:', e.message));
     await seedTutoringPosts().catch((e) => console.error('[migrate] nạp bài viết gia sư lỗi:', e.message));
     await seedTutoringAreaPosts().catch((e) => console.error('[migrate] nạp bài gia sư theo khu vực lỗi:', e.message));

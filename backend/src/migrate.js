@@ -280,4 +280,37 @@ async function refreshLessonSeo() {
   console.log(`[migrate] ${key}: viết lại giới thiệu ${changed} bài học`);
 }
 
-module.exports = { refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+/**
+ * Tạo 6 thư mục Ngữ pháp HSK 1–6 kèm tên bài theo mục lục data/grammarOutline.js (chạy 1 lần). Bài chưa có
+ * file HTML nên học viên chưa thấy gì cho tới khi admin tải file lên (utils/grammarFolders.js).
+ */
+async function seedGrammarFolders() {
+  const key = 'grammar-folders-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const existing = await db.all('levels');
+  let added = 0;
+  for (const { level, points } of require('./data/grammarOutline')) {
+    // Khởi động dở dang lần trước: dùng lại thư mục đã tạo, chỉ thêm bài còn thiếu.
+    const folder = existing.find((l) => l.grammarLevel === level) || await db.insert('levels', {
+      code: `NP-HSK${level}`, name: `Ngữ pháp HSK ${level}`, type: 'GRAMMAR', category: 'grammar', group: '',
+      order: level, grammarLevel: level,
+      description: `Ngữ pháp HSK ${level} theo đề cương HSK 3.0: mỗi điểm ngữ pháp một bài, xếp theo thứ tự nên học.`
+    });
+    const have = new Set((await db.findWhere('lessons', (l) => l.levelId === folder.id)).map((l) => l.title));
+    for (let i = 0; i < points.length; i += 1) {
+      const { title, ...grammar } = points[i];
+      if (have.has(title)) continue;
+      const description = [
+        `${title} - ngữ pháp HSK ${level}. ${grammar.use}.`,
+        grammar.example ? `Ví dụ: ${grammar.example} ${grammar.meaning}` : ''
+      ].filter(Boolean).join(' ');
+      await db.insert('lessons', { levelId: folder.id, order: i + 1, title, description, published: true, grammar });
+      added += 1;
+    }
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: tạo thư mục ngữ pháp HSK 1–6 với ${added} bài`);
+}
+
+module.exports = { seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };

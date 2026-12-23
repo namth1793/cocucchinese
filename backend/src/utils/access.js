@@ -1,6 +1,7 @@
 const db = require('../db');
 const asyncHandler = require('./asyncHandler');
 const { workbookParentId } = require('./workbooks');
+const { readyFilter } = require('./grammarFolders');
 
 /**
  * Quyền truy cập khoá học (mỗi "khoá học" = 1 cấp độ / level).
@@ -116,7 +117,9 @@ let freeCache = null;
 
 async function freeLessonIds() {
   if (freeCache && freeCache.expires > Date.now()) return freeCache.ids;
-  const [levels, lessons] = await Promise.all([db.all('levels'), db.all('lessons')]);
+  const [levels, allLessons] = await Promise.all([db.all('levels'), db.all('lessons')]);
+  // Bài ngữ pháp chưa có file thì không tính là bài học thử.
+  const lessons = allLessons.filter(await readyFilter(levels));
   const ids = new Set();
   levels.forEach((level) => {
     const limit = freeLimit(level);

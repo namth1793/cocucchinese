@@ -194,7 +194,7 @@ function ConsultForm() {
   const [form, setForm] = useState(empty);
   const [state, setState] = useState({ sending: false, done: false, error: '' });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
-  const interests = [...COURSE_CATEGORIES.map((c) => c.label), 'Chưa rõ, cần tư vấn'];
+  const interests = [...COURSE_CATEGORIES.filter((c) => c.key !== 'grammar').map((c) => c.label), 'Chưa rõ, cần tư vấn'];
 
   const submit = async (e) => {
     e.preventDefault();
