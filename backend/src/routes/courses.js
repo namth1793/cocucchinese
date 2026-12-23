@@ -1,19 +1,23 @@
 const express = require('express');
 const db = require('../db');
-const { requireAuth } = require('../middleware/auth');
+const { optionalAuth, requireAuth } = require('../middleware/auth');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { isWorkbook, workbookParentId } = require('../utils/workbooks');
 const { testKind } = require('../utils/testKinds');
+const { isGrammar, slugOf, readyFilter } = require('../utils/grammarFolders');
 
 const router = express.Router();
 
 /** Thông tin công khai của 1 khoá (không chứa nội dung bài học). */
 async function publicCourse(level) {
-  const lessons = await db.findWhere('lessons', (l) => l.levelId === level.id);
+  const ready = await readyFilter([level]);
+  const lessons = await db.findWhere('lessons', (l) => l.levelId === level.id && ready(l));
   return {
     id: level.id, code: level.code, name: level.name, type: level.type,
     category: level.category, group: level.group || '',
+    // Thư mục ngữ pháp xem ở /ngu-phap/<slug>, khoá thường thì để trống.
+    grammarSlug: isGrammar(level) ? slugOf(level) : '',
     coverUrl: level.coverUrl || null,
     price: level.price ?? null,
     description: level.description || '',
@@ -39,7 +43,7 @@ const isListed = access.isForSale;
 
 router.get('/', asyncHandler(async (req, res) => {
   const all = await db.all('levels');
-  const levels = all.filter((l) => access.isOpenCourse(l) && !isWorkbook(l, all)).sort((a, b) => (a.order || 0) - (b.order || 0));
+  const levels = all.filter((l) => access.isOpenCourse(l) && !isWorkbook(l, all) && !isGrammar(l)).sort((a, b) => (a.order || 0) - (b.order || 0));
   const items = await Promise.all(levels.map(publicCourse));
   res.json(items);
 }));
@@ -49,14 +53,42 @@ router.get('/', asyncHandler(async (req, res) => {
 router.get('/catalog', asyncHandler(async (req, res) => {
   // Sách bài tập nằm trong khoá chính (mục "Sách bài tập"), không hiện thành khoá riêng.
   const all = await db.all('levels');
-  const levels = all.filter((l) => l.listed !== false && !isWorkbook(l, all))
+  const levels = all.filter((l) => l.listed !== false && !isWorkbook(l, all) && !isGrammar(l))
     .sort((a, b) => (a.order || 0) - (b.order || 0));
   const courses = await Promise.all(levels.map(async (l) => ({ ...(await publicCourse(l)), forSale: access.isOpenCourse(l) })));
-  const [lessons, words, sentences] = await Promise.all([db.all('lessons'), db.all('words'), db.all('sentences')]);
+  const ready = await readyFilter(all);
+  const [lessons, words, sentences] = await Promise.all([db.findWhere('lessons', ready), db.all('words'), db.all('sentences')]);
+  const used = new Set(lessons.map((l) => l.levelId));
   res.json({
     courses,
+    // Thư mục ngữ pháp đã có bài để học (hiện ở menu).
+    grammar: all.filter((l) => isGrammar(l) && access.isOpenCourse(l) && used.has(l.id)).sort((a, b) => (a.order || 0) - (b.order || 0))
+      .map((l) => ({ id: l.id, name: l.name, slug: slugOf(l) })),
     stats: { courses: courses.length, lessons: lessons.length, words: words.length, sentences: sentences.length }
   });
+}));
+
+// Trang /ngu-phap: các thư mục ngữ pháp và bài trong từng thư mục. Khách và học viên chỉ nhận bài đã có file;
+// quản trị / giáo viên nhận đủ mục lục (ready = false là bài đang chờ file). Phải khai báo trước '/:id'.
+router.get('/grammar', optionalAuth, asyncHandler(async (req, res) => {
+  const staff = access.isStaff(req.user);
+  const levels = (await db.all('levels')).filter((l) => isGrammar(l) && (staff || access.isOpenCourse(l)))
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+  const ready = await readyFilter(levels);
+  const folders = await Promise.all(levels.map(async (lv) => {
+    const full = await access.canAccessLevel(req.user, lv.id);
+    const limit = access.freeLimit(lv);
+    const all = (await db.findWhere('lessons', (l) => l.levelId === lv.id)).sort(access.lessonSort);
+    const free = new Set(all.filter(ready).slice(0, limit === null ? all.length : limit).map((l) => l.id));
+    return {
+      id: lv.id, slug: slugOf(lv), name: lv.name, listed: lv.listed !== false,
+      lessons: all.filter((l) => staff || ready(l)).map((l) => ({
+        id: l.id, order: l.order, title: l.title, htmlOnly: l.htmlOnly === true,
+        grammar: l.grammar || null, ready: ready(l), open: full || free.has(l.id)
+      }))
+    };
+  }));
+  res.json({ folders });
 }));
 
 // Học viên: các khoá của tôi + trạng thái + tiến độ. Phải khai báo trước '/:id'.
@@ -86,9 +118,10 @@ router.get('/mine/list', requireAuth, asyncHandler(async (req, res) => {
 router.get('/:id', asyncHandler(async (req, res) => {
   const level = await db.find('levels', req.params.id);
   if (!level || !access.isOpenCourse(level)) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
+  const ready = await readyFilter([level]);
   const roadmapOf = async (lv) => {
     const limit = access.freeLimit(lv);
-    return (await db.findWhere('lessons', (l) => l.levelId === lv.id))
+    return (await db.findWhere('lessons', (l) => l.levelId === lv.id && ready(l)))
       .sort(access.lessonSort)
       .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', coverUrl: l.coverUrl || null, htmlOnly: l.htmlOnly === true, free: limit === null || i < limit }));
   };

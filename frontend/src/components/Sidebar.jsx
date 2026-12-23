@@ -11,7 +11,7 @@ function LevelLinks({ items }) {
     return <span className="sidebar-sublink sidebar-sublink-empty">Chưa có khoá nào</span>;
   }
   return items.map((lv) => (
-    <NavLink key={lv.id} to={`/levels/${lv.id}`} className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`}>
+    <NavLink key={lv.id} to={lv.type === 'GRAMMAR' ? `/ngu-phap/${lv.grammarLevel ? `hsk-${lv.grammarLevel}` : lv.id}` : `/levels/${lv.id}`} className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`}>
       {lv.name}
     </NavLink>
   ));

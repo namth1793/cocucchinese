@@ -6,8 +6,17 @@ import AdminCrud from '../../components/AdminCrud';
 import { LessonCoverCell } from '../../components/LessonCover';
 
 /** levelId: khi truyền vào, khoá danh sách theo đúng cấp độ đó (dùng trong trang chi tiết cấp độ), ẩn ô chọn cấp độ. */
-export default function AdminLessons({ levelId: lockedLevelId }) {
+export default function AdminLessons({ levelId: lockedLevelId, grammar = false }) {
   const [levels, setLevels] = useState([]);
+  // Thư mục ngữ pháp: bài nào đã có file (học viên thấy), bài nào còn chờ.
+  const [ready, setReady] = useState(new Set());
+  useEffect(() => {
+    if (!grammar) return;
+    api.get('/courses/grammar').then((res) => {
+      const folder = res.data.folders.find((f) => f.id === lockedLevelId);
+      setReady(new Set((folder?.lessons || []).filter((l) => l.ready).map((l) => l.id)));
+    }).catch(() => {});
+  }, [grammar, lockedLevelId]);
 
   useEffect(() => { if (!lockedLevelId) api.get('/levels').then((res) => setLevels(res.data)); }, [lockedLevelId]);
 
@@ -26,6 +35,7 @@ export default function AdminLessons({ levelId: lockedLevelId }) {
     { key: 'coverUrl', label: 'Ảnh bìa', render: (item) => <LessonCoverCell lesson={item} /> },
     { key: 'title', label: 'Tiêu đề' },
     ...(lockedLevelId ? [] : [{ key: 'levelId', label: 'Cấp độ', render: (item) => levelName(item.levelId) }]),
+    ...(grammar ? [{ key: 'file', label: 'File HTML', render: (item) => (ready.has(item.id) ? 'Đã có' : 'Chờ file') }] : []),
     { key: 'published', label: 'Xuất bản', render: (item) => (item.published ? 'Có' : 'Không') }
   ];
 

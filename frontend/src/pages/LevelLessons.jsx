@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { FileCheck2, FileText, ExternalLink } from 'lucide-react';
 import api from '../api/client';
 import { TEST_KINDS } from '../constants/testKinds';
@@ -45,6 +45,7 @@ export default function LevelLessons() {
   }, [levelId]);
 
   const withCovers = hasLessonCovers(lessons);
+  if (level?.type === 'GRAMMAR') return <Navigate to={`/ngu-phap/${level.grammarLevel ? `hsk-${level.grammarLevel}` : level.id}`} replace />;
 
   return (
     <div>

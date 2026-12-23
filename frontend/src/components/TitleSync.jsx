@@ -9,7 +9,7 @@ import api from '../api/client';
  */
 const DEFAULT_TITLE = 'HSK 360 — Học Tiếng Trung HSK · YCT';
 // Trang tự đặt tiêu đề riêng (vd. TuitionPage) - không ghi đè.
-const SELF_TITLED = [/^\/(chinh-sach-bao-mat|dieu-khoan-su-dung)$/, /^\/hoc-phi\//, /^\/bai-viet\/.+/, /^\/lop-hoc-online\/.+/, /^\/gia-su-tieng-trung\/.+/];
+const SELF_TITLED = [/^\/(chinh-sach-bao-mat|dieu-khoan-su-dung)$/, /^\/hoc-phi\//, /^\/ngu-phap(\/|$)/, /^\/bai-viet\/.+/, /^\/lop-hoc-online\/.+/, /^\/gia-su-tieng-trung\/.+/];
 const FIXED = {
   '/courses': 'Khoá học tiếng Trung HSK, YCT, giao tiếp online | HSK 360',
   '/tai-lieu': 'Tài liệu học tiếng Trung miễn phí: giáo trình, đề thi HSK | HSK 360',

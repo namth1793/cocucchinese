@@ -32,6 +32,8 @@ export default async (request) => {
     { loc: '/chinh-sach-bao-mat', priority: '0.2', changefreq: 'yearly' },
     { loc: '/dieu-khoan-su-dung', priority: '0.2', changefreq: 'yearly' },
     ...(data.courses || []).map((c) => ({ loc: `/courses/${c.id}`, priority: '0.8', changefreq: 'weekly', lastmod: c.updatedAt })),
+    ...((data.grammar || []).length ? [{ loc: '/ngu-phap', priority: '0.8', changefreq: 'weekly' }] : []),
+    ...(data.grammar || []).map((g) => ({ loc: `/ngu-phap/${encodeURIComponent(g.slug)}`, priority: '0.8', changefreq: 'weekly', lastmod: g.updatedAt })),
     ...(data.categories || []).map((c) => ({ loc: `/bai-viet/chuyen-muc/${encodeURIComponent(c.slug)}`, priority: '0.6', changefreq: 'weekly' })),
     ...(data.posts || []).map((p) => ({ loc: `/bai-viet/${encodeURIComponent(p.slug)}`, priority: '0.7', changefreq: 'monthly', lastmod: p.updatedAt })),
     ...(data.lessons || []).map((l) => ({ loc: `/lessons/${l.id}`, priority: '0.5', changefreq: 'monthly', lastmod: l.updatedAt }))
