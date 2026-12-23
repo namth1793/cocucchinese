@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
+import { assetUrl } from '../utils/assetUrl';
 import ProgressBar from '../components/ProgressBar';
 import { LESSON_MODULES } from '../constants/lessonModules';
 import { useLessonAccess } from '../components/CourseGate';
@@ -36,6 +37,8 @@ export default function LessonHome() {
       </Link>
       <h1 className="page-title">{lesson ? lesson.title : '...'}</h1>
       {summary && !summary.guest && <ProgressBar percent={summary.overallPercent} label="Tiến độ tổng" />}
+
+      {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}
 
       {lesson?.content && <div className="card lesson-intro">{lesson.content}</div>}
 

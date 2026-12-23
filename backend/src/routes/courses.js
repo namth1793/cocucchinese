@@ -90,7 +90,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
     const limit = access.freeLimit(lv);
     return (await db.findWhere('lessons', (l) => l.levelId === lv.id))
       .sort(access.lessonSort)
-      .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', htmlOnly: l.htmlOnly === true, free: limit === null || i < limit }));
+      .map((l, i) => ({ id: l.id, order: l.order, title: l.title, description: l.description || '', coverUrl: l.coverUrl || null, htmlOnly: l.htmlOnly === true, free: limit === null || i < limit }));
   };
   const lessons = await roadmapOf(level);
   const allLevels = await db.all('levels');
