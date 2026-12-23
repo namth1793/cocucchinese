@@ -137,8 +137,8 @@
     if (/grid/.test(cs.display) && fixGrid(el, cs)) changed = true;
     if (cs.display !== 'inline') {
       // Giữ bề rộng tối thiểu của file (khi còn vừa) để hàng tự xuống dòng đúng ý người làm file.
-      var min = parseFloat(cs.minWidth);
-      if (mark(el, 'box')) { changed = true; if (min > 0 && /px$/.test(cs.minWidth)) el.style.setProperty('--hskfit-min', min + 'px'); }
+      var min = /px$/.test(cs.minWidth) ? parseFloat(cs.minWidth) : 0; // đọc trước khi gắn: cs tự cập nhật
+      if (mark(el, 'box')) { changed = true; if (min > 0) el.style.setProperty('--hskfit-min', min + 'px'); }
     }
     if (fixText(el, cs)) changed = true;
     return changed;
