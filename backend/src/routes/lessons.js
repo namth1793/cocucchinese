@@ -1,10 +1,33 @@
 const crudRoute = require('../utils/crudRoute');
 const db = require('../db');
-const { optionalAuth } = require('../middleware/auth');
+const { optionalAuth, requireAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const seoWriter = require('../services/lessonSeoWriter');
 
-const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'] });
+// Lưu bài mà mô tả / giới thiệu còn trống (hoặc máy viết theo tên cũ) thì viết luôn, trang quản trị nhận
+// lại chữ để sửa. Viết lỗi không được làm hỏng việc lưu bài.
+async function fillSeo(lesson, body) {
+  if (body.title === undefined) return lesson;
+  try {
+    return (await seoWriter.autofill(lesson.id)) || lesson;
+  } catch (e) {
+    console.error('[lesson-seo]', e.message);
+    return lesson;
+  }
+}
+
+const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'], afterUpdate: fillSeo });
+
+// Nút "Viết lại mô tả": trả bản nháp để admin xem và sửa, chưa lưu.
+router.post('/:id/seo-draft', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
+  const lesson = await db.find('lessons', req.params.id);
+  if (!lesson) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  const title = String((req.body && req.body.title) || lesson.title || '').slice(0, 300);
+  const draft = await seoWriter.writeDraft(lesson, title);
+  if (!draft) return res.status(400).json({ error: 'Bài chưa có file HTML nên chưa biết bài dạy gì. Bạn tải file lên ở tab "Bài học HTML" trước nhé.' });
+  res.json(draft);
+}));
 
 // Gộp toàn bộ nội dung 1 bài học (từ vựng, ngữ pháp, câu, ppt, bài hát, video) trong 1 lần gọi.
 // Bài học thử miễn phí mở cho cả khách chưa đăng nhập.
@@ -68,6 +91,7 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
     id: lesson.id,
     title: lesson.title || '',
     description: lesson.description || '',
+    content: lesson.content || '',
     courseId: level.id,
     courseName: level.name || level.code || '',
     coverUrl: level.coverUrl || null,

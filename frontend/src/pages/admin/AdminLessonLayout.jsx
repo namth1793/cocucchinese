@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Sparkles } from 'lucide-react';
 import api from '../../api/client';
 
 /**
@@ -9,6 +9,7 @@ import api from '../../api/client';
 export default function AdminLessonLayout({ lessonId, onSaved }) {
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [writing, setWriting] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -30,12 +31,32 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
         title: form.title.trim(),
         order: Number(form.order) || 1
       });
-      setMessage('Đã lưu - trang bài học của học viên đã được cập nhật.');
+      // Ô để trống được máy chủ viết sẵn: đưa chữ vào form để admin sửa tiếp.
+      const next = { ...form, description: data.description || '', content: data.content || '' };
+      const wrote = next.description !== form.description || next.content !== form.content;
+      setForm(next);
+      setMessage(wrote ? 'Đã lưu và viết sẵn mô tả. Bạn xem lại, sửa rồi lưu lần nữa nhé.' : 'Đã lưu - trang bài học của học viên đã được cập nhật.');
       if (onSaved) onSaved(data);
     } catch (err) {
       setError(err?.response?.data?.error || 'Lưu thất bại, vui lòng thử lại.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Viết lại cả 2 ô, chỉ đưa vào form - chưa lưu nên bỏ đi được.
+  const rewrite = async () => {
+    setWriting(true);
+    setError('');
+    setMessage('');
+    try {
+      const { data } = await api.post(`/lessons/${lessonId}/seo-draft`, { title: form.title.trim() });
+      setForm((f) => ({ ...f, description: data.description, content: data.content }));
+      setMessage('Đã viết xong. Bạn xem lại, sửa rồi bấm "Lưu thay đổi".');
+    } catch (err) {
+      setError(err?.response?.data?.error || 'Chưa viết được, vui lòng thử lại.');
+    } finally {
+      setWriting(false);
     }
   };
 
@@ -54,8 +75,11 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
           <input type="number" value={form.order} onChange={(e) => setForm({ ...form, order: e.target.value })} />
         </div>
         <div className="form-field">
-          <label>Mô tả ngắn (hiện ở lộ trình khoá học)</label>
-          <textarea rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          <label>Mô tả ngắn (hiện ở lộ trình khoá học và trên Google)</label>
+          <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          <small style={{ color: 'var(--muted)' }}>
+            {form.description.trim().length} ký tự, nên khoảng 120–160. Để trống ô này hoặc ô dưới rồi bấm Lưu, web sẽ viết sẵn theo nội dung bài.
+          </small>
         </div>
         <div className="form-field">
           <label>Nội dung / giới thiệu bài học (hiện ở đầu trang bài, giữ nguyên xuống dòng)</label>
@@ -67,9 +91,12 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
       </div>
 
       <div className="lesson-layout-actions">
+        <button type="button" className="btn-secondary" onClick={rewrite} disabled={writing || saving}>
+          <Sparkles size={15} /> {writing ? 'Đang viết...' : 'Viết lại mô tả'}
+        </button>
         {error && <div className="form-error">{error}</div>}
         {message && <span className="save-ok"><Check size={15} /> {message}</span>}
-        <button type="submit" className="btn-primary" disabled={saving}>{saving ? 'Đang lưu...' : 'Lưu thay đổi'}</button>
+        <button type="submit" className="btn-primary" disabled={saving || writing}>{saving ? 'Đang lưu...' : 'Lưu thay đổi'}</button>
       </div>
     </form>
   );

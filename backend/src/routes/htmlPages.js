@@ -10,6 +10,7 @@ const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
 const { exposeState } = require('../utils/exposeState');
+const seoWriter = require('../services/lessonSeoWriter');
 
 /** Dữ liệu file tự lưu của 1 học viên cho 1 file (thay localStorage, xem utils/storageBridge.client.js). */
 const stateId = (userId, pageId) => `${userId}_${pageId}`;
@@ -100,6 +101,8 @@ router.post('/', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncH
     const updated = await storeFile(page, req.file);
     await db.logActivity(req.user.id, 'upload_html_page', { htmlPageId: page.id, name: req.file.originalname });
     res.status(201).json(present(updated, req.user));
+    // Bài chưa có mô tả thì viết sẵn từ nội dung file vừa tải; chạy sau khi đã trả lời nên không làm chậm.
+    if (lessonId && !roomId) seoWriter.autofill(lessonId).catch((e) => console.error('[lesson-seo]', e.message));
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Tải file HTML lên thất bại' });
