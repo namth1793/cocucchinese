@@ -245,4 +245,32 @@ async function fillLessonSeo() {
   console.log(`[migrate] ${key}: viết mô tả cho ${filled} bài học`);
 }
 
-module.exports = { fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+/**
+ * Đổi mô tả ngắn do máy viết sang kiểu "tên bài · 苹果 (píngguǒ): táo · ..." (chạy 1 lần).
+ * Mô tả admin đã sửa không còn khớp dấu autoSeo nên được giữ nguyên.
+ */
+async function refreshLessonDescriptions() {
+  const key = 'lesson-seo-v2';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const writer = require('./services/lessonSeoWriter');
+  const ready = new Map(require('./data/lessonSeo.json').map((x) => [x.id, x]));
+  let changed = 0;
+  for (const { id } of await db.all('lessons')) {
+    try {
+      const lesson = await db.find('lessons', id);
+      const auto = lesson && lesson.autoSeo;
+      if (!auto || !auto.description || auto.description !== writer.hash(lesson.description)) continue;
+      const text = ready.get(id);
+      const next = text && text.title === lesson.title ? text : await writer.writeDraft(lesson);
+      if (!next || next.description === lesson.description) continue;
+      await db.update('lessons', id, { description: next.description, autoSeo: { ...auto, description: writer.hash(next.description) } });
+      changed += 1;
+    } catch (e) {
+      console.error(`[migrate] ${key}: bài ${id} lỗi:`, e.message);
+    }
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đổi mô tả ${changed} bài học`);
+}
+
+module.exports = { refreshLessonDescriptions, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
