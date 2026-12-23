@@ -142,12 +142,14 @@ router.get('/versions/:id/file', adminOnly, asyncHandler(async (req, res) => {
   return res.type('html').send(content);
 }));
 
-router.get('/token', requireAuth, requireRole('admin', 'teacher'), (req, res) => {
-  res.json({
+const NO_ACCESS = 'Tài khoản của bạn chưa được cấp quyền xem điểm danh. Hãy nhắn quản trị viên.';
+router.get('/token', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {
+  if (!access.canAttendance(await db.find('users', req.user.id))) return res.status(403).json({ error: NO_ACCESS, code: 'NO_ATTENDANCE' });
+  return res.json({
     token: jwt.sign({ sub: req.user.id, jti: req.jti, classroom: true }, JWT_SECRET, { expiresIn: '5m' }),
     dataToken: dataToken(req.user.id, req.jti)
   });
-});
+}));
 /** Mã để trang điểm danh gọi máy chủ; vẫn mất hiệu lực ngay khi đăng xuất hoặc khoá tài khoản. */
 const dataToken = (sub, jti) => jwt.sign({ sub, jti, classroomSync: true }, JWT_SECRET, { expiresIn: '24h' });
 
@@ -186,7 +188,7 @@ router.get('/view', asyncHandler(async (req, res) => {
   if (!user || !(user.activeSessions || []).some((s) => s.jti === payload.jti)) {
     return res.status(401).send('Phiên đăng nhập không còn hiệu lực.');
   }
-  if (user.role !== 'admin' && user.role !== 'teacher') return res.status(403).send('Bạn không có quyền xem trang này.');
+  if (!access.canAttendance(user)) return res.status(403).send(NO_ACCESS);
 
   setAppHeaders(res);
   const fill = (code) => code.replace('__BASE__', JSON.stringify(req.baseUrl)).replace('__TOKEN__', JSON.stringify(dataToken(user.id, payload.jti)));
@@ -216,7 +218,7 @@ const canSeeLeads = (user) => access.adminPerms(user).includes('consultations');
 
 router.get('/sync', asyncHandler(async (req, res) => {
   const user = await syncUser(req.query.token);
-  if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  if (!user || !access.canAttendance(user)) return res.status(401).json({ error: 'Phiên không hợp lệ' });
   res.set('Cache-Control', 'no-store');
   if (await store.isServer()) return res.status(410).json({ error: 'Dữ liệu đã chuyển về máy chủ web' });
   return res.json({
@@ -227,7 +229,7 @@ router.get('/sync', asyncHandler(async (req, res) => {
 
 router.post('/sync/ack', asyncHandler(async (req, res) => {
   const user = await syncUser(req.body && req.body.token);
-  if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  if (!user || !access.canAttendance(user)) return res.status(401).json({ error: 'Phiên không hợp lệ' });
   const ids = Array.isArray(req.body.ids) ? req.body.ids.map(String).slice(0, 500) : [];
   const leads = Array.isArray(req.body.leads) && canSeeLeads(user) ? req.body.leads.slice(0, 500) : [];
   const count = (await attendance.markSynced(ids)).length + (await attendance.markLeads(leads));
@@ -245,6 +247,7 @@ const storeRoute = (fn) => asyncHandler(async (req, res) => {
 const dataUser = asyncHandler(async (req, res, next) => {
   req.dataUser = await syncUser(req.get('X-Classroom-Token'));
   if (!req.dataUser) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  if (!access.canAttendance(req.dataUser)) return res.status(403).json({ error: NO_ACCESS });
   res.set('Cache-Control', 'no-store');
   return next();
 });
@@ -257,6 +260,23 @@ router.get('/data', dataUser, storeRoute(async (req, res) => {
 router.put('/data', dataUser, storeRoute(async (req, res) => {
   const result = await store.save(Number(req.body?.base), req.body?.app);
   res.status(result.conflict ? 409 : 200).json(result);
+}));
+
+// ---------- Ai được mở trang điểm danh (chỉ quản trị chính cấp) ----------
+const staffRow = (u) => ({ id: u.id, name: u.name, email: u.email || '', phone: u.phone || '', isSubAdmin: access.isSubAdmin(u), allowed: access.canAttendance(u) });
+const isGrantable = (u) => !!u && ['admin', 'teacher'].includes(u.role) && !access.isMainAdmin(u) && u.status !== 'locked';
+router.get('/access', adminOnly, asyncHandler(async (req, res) => {
+  const staff = await db.findWhere('users', isGrantable);
+  res.json(staff.map(staffRow).sort((a, b) => Number(b.allowed) - Number(a.allowed) || String(a.name).localeCompare(String(b.name), 'vi')));
+}));
+router.put('/access/:userId', adminOnly, asyncHandler(async (req, res) => {
+  const user = await db.find('users', req.params.userId);
+  if (!isGrantable(user)) return res.status(404).json({ error: 'Không tìm thấy tài khoản giáo viên hoặc nhân viên' });
+  const allowed = req.body?.allowed === true;
+  if (allowed && !user.email) return res.status(400).json({ error: 'Tài khoản này chưa có email. Hãy thêm email ở mục Tài khoản rồi cấp quyền.' });
+  const updated = await db.update('users', user.id, { attendanceAccess: allowed });
+  await db.logActivity(req.user.id, 'attendance_access', { userId: user.id, allowed });
+  return res.json(staffRow(updated));
 }));
 
 const currentHtml = async () => (await readCurrent(await getConfig())).toString('utf8');

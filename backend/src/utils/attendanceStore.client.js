@@ -60,6 +60,12 @@
           notice('Phiên đăng nhập đã hết. Mở tab mới đăng nhập lại hsk360.com.vn, trang này sẽ tự chạy tiếp.' + (dirty ? ' Đừng đóng trang, còn phần chưa lưu.' : ''));
           throw new Error('hết phiên');
         }
+        if (r.status === 403) { // vừa bị thu quyền: xoá dữ liệu khỏi màn hình
+          listener = null; dirty = false;
+          document.body.textContent = d.error;
+          document.body.style.cssText = 'padding:48px 24px;font:600 18px/1.5 system-ui,sans-serif;text-align:center;color:#1f2937;background:#fff';
+          throw new Error('hết phiên');
+        }
         if (!r.ok && !d.conflict) throw new Error(d.error || 'lỗi ' + r.status);
         return d;
       });
@@ -106,11 +112,12 @@
       base = text;
       notice('');
       return null;
-    }).catch(function (e) { dirty = true; throw e; });
+    }).catch(function (e) { dirty = !!listener; throw e; });
   }
 
   /** Mỗi lúc chỉ 1 lần gửi; sửa thêm trong lúc gửi thì gửi tiếp bản mới nhất. */
   function save() {
+    if (!listener) return Promise.resolve();
     openClass(appData.activeClassId);
     dirty = true;
     fresh = null; // bản chờ đã cũ so với lần lưu này, lần hỏi sau lấy lại

@@ -16,6 +16,7 @@ const reLogin = () => {
 /** Gọi thẳng, không qua api: phiên hết hạn thì trả null chứ không bị đẩy ra trang đăng nhập. */
 async function fetchTokens() {
   const r = await fetch(`${API_BASE}/classroom/token`, { headers: { Authorization: `Bearer ${localStorage.getItem('cocuc_token')}` } });
+  if (r.status === 403) return { denied: (await r.json()).error };
   return r.ok ? r.json() : null;
 }
 
@@ -43,7 +44,7 @@ export default function AdminClassroom({ isPublic = false }) {
     const openStaff = (token) => setSrc(`${API_BASE}/classroom/view?token=${encodeURIComponent(token)}&t=${Date.now()}`);
     if (!isPublic) {
       api.get('/classroom/token').then((res) => openStaff(res.data.token))
-        .catch(() => setError('Không tải được trang điểm danh, vui lòng thử lại.'));
+        .catch((e) => setError(e.response?.status === 403 ? e.response.data.error : 'Không tải được trang điểm danh, vui lòng thử lại.'));
       return;
     }
     // Menu công khai. Dữ liệu còn ở Firebase: file HTML tự có mật khẩu, ai cũng mở được; người xem được khách tư vấn
@@ -52,8 +53,9 @@ export default function AdminClassroom({ isPublic = false }) {
       const info = await fetch(`${API_BASE}/classroom/public-info`).then((r) => r.json());
       if (wantsLeads || (info.needLogin && isStaff)) {
         const tokens = await fetchTokens();
-        if (tokens) { openStaff(tokens.token); return; }
-        setExpired(true);
+        if (tokens?.token) { openStaff(tokens.token); return; }
+        if (tokens?.denied && info.needLogin) { setError(tokens.denied); return; }
+        if (!tokens) setExpired(true);
       }
       if (info.needLogin) setNeedLogin(true);
       else setSrc(`${API_BASE}/classroom/public?t=${Date.now()}`);
@@ -68,7 +70,7 @@ export default function AdminClassroom({ isPublic = false }) {
       const frame = frameRef.current;
       if (e.data !== 'hsk-classroom-token' || !frame || e.source !== frame.contentWindow) return;
       const tokens = await fetchTokens().catch(() => null);
-      if (tokens) frame.contentWindow.postMessage({ hskClassroomToken: tokens.dataToken }, new URL(frame.src, window.location.href).origin);
+      if (tokens?.dataToken) frame.contentWindow.postMessage({ hskClassroomToken: tokens.dataToken }, new URL(frame.src, window.location.href).origin);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
@@ -94,7 +96,7 @@ export default function AdminClassroom({ isPublic = false }) {
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {needLogin && (
         <div className="empty-state" style={{ padding: 40 }}>
-          <p>Trang điểm danh dành cho quản trị và giáo viên. Bạn đăng nhập để xem.</p>
+          <p>Trang điểm danh chỉ dành cho người được cấp quyền. Bạn đăng nhập để xem.</p>
           <button type="button" className="btn-primary" onClick={reLogin}>Đăng nhập</button>
         </div>
       )}

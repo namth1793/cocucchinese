@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, RotateCcw, Trash2, X } from 'lucide-react';
 import api from '../api/client';
+import ClassroomAccess from './ClassroomAccess';
 import ClassroomStore from './ClassroomStore';
 
 const formatSize = (b) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
@@ -138,6 +139,7 @@ export default function ClassroomVersions({ onClose, onChanged }) {
             </div>
           );
         })}
+        <ClassroomAccess />
         <ClassroomStore onChanged={onChanged} />
       </div>
     </div>

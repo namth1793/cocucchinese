@@ -50,7 +50,7 @@ export default function ClassroomStore({ onChanged }) {
       {done && <p className="classroom-msg" role="status">{done}</p>}
       {data && !onServer && (
         <>
-          <p className="classroom-panel-note">Dữ liệu đang nằm ở kho Firebase trong file HTML. Bấm nút dưới để web sao lưu, chép về máy chủ và đối chiếu. Kho cũ giữ nguyên, không bị xoá. Sau khi chuyển, phải đăng nhập tài khoản quản trị hoặc giáo viên mới mở được trang điểm danh. Nhắc mọi người đóng trang điểm danh trước khi bấm.</p>
+          <p className="classroom-panel-note">Dữ liệu đang nằm ở kho Firebase trong file HTML. Bấm nút dưới để web sao lưu, chép về máy chủ và đối chiếu. Kho cũ giữ nguyên, không bị xoá. Sau khi chuyển, chỉ bạn và người được cấp quyền ở trên mới mở được trang điểm danh. Nhắc mọi người đóng trang điểm danh trước khi bấm.</p>
           <button type="button" className="btn-primary btn-block" disabled={busy} onClick={() => run(
             'Chuyển dữ liệu điểm danh về máy chủ web? Mọi máy đang mở trang điểm danh cần tải lại trang sau khi chuyển.',
             '/classroom/store/import', (d) => `Đã chuyển và đối chiếu khớp: ${describe(d.summary)}.`
