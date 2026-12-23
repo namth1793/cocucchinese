@@ -7,11 +7,12 @@ import {
 import api from '../api/client';
 import { ADMIN_ZALO } from '../components/ZaloAdminNote';
 import BookingForm from '../components/tutoring/BookingForm';
+import OpenClasses, { ClaimModal } from '../components/tutoring/OpenClasses';
 import SlotPicker from '../components/tutoring/SlotPicker';
 import TutorCard from '../components/tutoring/TutorCard';
 import Modal, { errorText } from '../components/tutoring/TutoringModal';
 import DEFAULTS from '../constants/tutoringDefaults.json';
-import { MODE_LABEL, SUBJECTS, shrinkPhoto } from '../constants/tutoring';
+import { LEVELS, MODE_LABEL, SUBJECTS, shrinkPhoto } from '../constants/tutoring';
 import { usePublicSite } from '../utils/publicSite';
 
 // Khi web tự chốt đơn, 3 bước này thay cho các bước soạn trong Quản trị (viết cho cách ghép tay).
@@ -27,11 +28,11 @@ const AUTO_STEPS = {
 const PROGRAM_ICONS = [GraduationCap, MessageCircle, Rabbit];
 
 function useTutoring() {
-  const [data, setData] = useState({ content: null, tutors: [], auto: false });
+  const [data, setData] = useState({ content: null, tutors: [], classes: [], auto: false });
   useEffect(() => {
     let alive = true;
-    api.get('/tutoring').then((r) => { if (alive) setData(r.data); })
-      .catch(() => { if (alive) setData({ content: DEFAULTS, tutors: [], auto: false }); });
+    api.get('/tutoring').then((r) => { if (alive) setData({ classes: [], ...r.data }); })
+      .catch(() => { if (alive) setData({ content: DEFAULTS, tutors: [], classes: [], auto: false }); });
     return () => { alive = false; };
   }, []);
   return data;
@@ -51,8 +52,8 @@ function useGuides() {
 /** Form phụ huynh / học viên tìm gia sư -> Quản trị > Gia sư > Đơn tìm gia sư. */
 function FindForm({ subjects, initial, onClose }) {
   const [f, setF] = useState({
-    name: '', phone: '', learner: '', subject: subjects[0] || '', mode: 'hanoi', area: '',
-    tutorKind: 'any', schedule: '', message: '', ...initial.fields
+    name: '', phone: '', learner: '', subject: subjects[0] || '', level: LEVELS[0], mode: 'hanoi', area: '',
+    tutorKind: 'any', schedule: '', slots: [], message: '', ...initial.fields
   });
   const [state, setState] = useState({ busy: false, error: '', done: false });
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -79,10 +80,16 @@ function FindForm({ subjects, initial, onClose }) {
           <label>Muốn học
             <select value={f.subject} onChange={set('subject')}>{[...new Set([f.subject, ...subjects])].filter(Boolean).map((s) => <option key={s}>{s}</option>)}</select>
           </label>
+          <label>Trình độ hiện tại
+            <select value={f.level} onChange={set('level')}>{LEVELS.map((x) => <option key={x}>{x}</option>)}</select>
+          </label>
           <label>Hình thức
             <select value={f.mode} onChange={set('mode')}><option value="hanoi">Tại nhà ở Hà Nội</option><option value="online">Online</option></select>
           </label>
           {f.mode === 'hanoi' && <label className="tt-wide">Khu vực<input value={f.area} onChange={set('area')} required maxLength={150} placeholder="VD: phường Cầu Giấy, gần công viên" /></label>}
+          <fieldset className="tt-wide"><legend>Giờ học được trong tuần{f.schedule && ` (đã chọn: ${f.schedule})`}</legend>
+            <SlotPicker value={f.slots} onChange={(slots) => setF((x) => ({ ...x, slots }))} />
+          </fieldset>
           <details className="tt-more tt-wide">
             <summary>Thêm thông tin (không bắt buộc) <ChevronDown size={18} /></summary>
             <div>
@@ -90,13 +97,12 @@ function FindForm({ subjects, initial, onClose }) {
               <label>Gia sư mong muốn
                 <select value={f.tutorKind} onChange={set('tutorKind')}><option value="any">Để trung tâm tư vấn</option><option value="student">Sinh viên</option><option value="teacher">Giáo viên</option></select>
               </label>
-              <label className="tt-wide">Lịch rảnh<input value={f.schedule} onChange={set('schedule')} maxLength={200} placeholder="VD: tối thứ 2, 4 hoặc sáng chủ nhật" /></label>
-              <label className="tt-wide">Trình độ hiện tại và yêu cầu thêm<textarea rows={3} value={f.message} onChange={set('message')} maxLength={1000} /></label>
+              <label className="tt-wide">Giờ cụ thể và yêu cầu thêm<textarea rows={3} value={f.message} onChange={set('message')} maxLength={1000} /></label>
             </div>
           </details>
           {state.error && <p className="form-error tt-wide" role="alert">{state.error}</p>}
           <button type="submit" className="hs-btn hs-btn-red tt-wide" disabled={state.busy}>{state.busy ? 'Đang gửi…' : 'Gửi đăng ký'}</button>
-          <small className="tt-wide">Thông tin chỉ dùng để liên hệ xếp lớp. Xem <Link to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.</small>
+          <small className="tt-wide">Web chỉ đăng lớp, khu vực, giờ học và trình độ để tìm gia sư, không hiện tên và số điện thoại. Xem <Link to="/chinh-sach-bao-mat">chính sách bảo mật</Link>.</small>
         </form>
       )}
     </Modal>
@@ -104,7 +110,7 @@ function FindForm({ subjects, initial, onClose }) {
 }
 
 /** Form giáo viên / sinh viên đăng ký làm gia sư -> chờ quản trị duyệt mới hiện lên web. */
-function ApplyForm({ auto, onClose }) {
+function ApplyForm({ auto, classCode, onClose }) {
   const [f, setF] = useState({
     name: '', phone: '', email: '', kind: 'student', level: '', school: '', experience: '', subjects: [], modes: [], area: '', availability: [], bio: '', consent: false
   });
@@ -118,7 +124,7 @@ function ApplyForm({ auto, onClose }) {
     setState({ busy: true, error: '', done: false });
     try {
       const body = new FormData();
-      body.append('data', JSON.stringify({ ...f, subjects: f.subjects.join(', ') }));
+      body.append('data', JSON.stringify({ ...f, subjects: f.subjects.join(', '), classCode }));
       if (photo) body.append('photo', await shrinkPhoto(photo), 'anh.jpg');
       await api.post('/tutoring/applications', body);
       setState({ busy: false, error: '', done: true });
@@ -130,7 +136,7 @@ function ApplyForm({ auto, onClose }) {
   return (
     <Modal label="Đăng ký làm gia sư" onClose={onClose}>
       <h3>Đăng ký làm gia sư</h3>
-      <p className="os-modal-sub">Dành cho giáo viên, sinh viên biết tiếng Trung. Trung tâm xem hồ sơ trước khi đưa lên web.</p>
+      <p className="os-modal-sub">{classCode ? `Bạn muốn nhận lớp ${classCode}.` : 'Dành cho giáo viên, sinh viên biết tiếng Trung.'} Trung tâm xem hồ sơ trước khi đưa lên web.</p>
       {state.done ? (
         <p className="os-modal-ok">Đã nhận hồ sơ! Trung tâm sẽ xem và liên hệ với bạn.</p>
       ) : (
@@ -169,7 +175,7 @@ function ApplyForm({ auto, onClose }) {
 /** Trang "Gia sư tiếng Trung" (/gia-su-tieng-trung). Nội dung sửa ở Quản trị > Gia sư tiếng Trung. */
 export default function Tutoring() {
   const { content: site } = usePublicSite();
-  const { content, tutors, auto } = useTutoring();
+  const { content, tutors, classes, auto } = useTutoring();
   const { hash } = useLocation();
   const guides = useGuides();
   const [params, setParams] = useSearchParams();
@@ -217,6 +223,7 @@ export default function Tutoring() {
               <small>Giáo viên, sinh viên</small>
               <h2>Làm gia sư</h2>
               <button type="button" className="hs-btn hs-btn-dark" onClick={() => open('lam')}><UserRound size={17} />Đăng ký dạy</button>
+              {classes.length > 0 && <a className="tt-door-link" href="#lop-can-gia-su">{classes.length} lớp đang cần gia sư</a>}
             </div>
           </div>
         </div>
@@ -288,6 +295,8 @@ export default function Tutoring() {
         </section>
       )}
 
+      <OpenClasses items={classes} onClaim={(klass) => open('nhan', { klass })} onApply={() => open('lam')} />
+
       {roadmap.steps.length > 0 && (
         <section className="tt-band">
           <div className="site-wrap tt-sec">
@@ -351,7 +360,8 @@ export default function Tutoring() {
       {form === 'tim' && (auto && !picked.manual
         ? <BookingForm subjects={subjects} initial={picked} onClose={close} onManual={(fields, notice) => setPicked({ ...picked, fields, notice, manual: true })} />
         : <FindForm subjects={subjects} initial={picked} onClose={close} />)}
-      {form === 'lam' && <ApplyForm auto={auto} onClose={close} />}
+      {form === 'nhan' && picked.klass && <ClaimModal klass={picked.klass} zalo={zalo} onApply={() => open('lam', { classCode: picked.klass.code })} onClose={close} />}
+      {form === 'lam' && <ApplyForm auto={auto} classCode={picked.classCode} onClose={close} />}
     </div>
   );
 }

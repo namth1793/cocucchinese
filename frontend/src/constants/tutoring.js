@@ -3,6 +3,9 @@ export const KIND_LABEL = { student: 'Sinh viên', teacher: 'Giáo viên' };
 export const MODE_LABEL = { hanoi: 'Tại nhà ở Hà Nội', online: 'Online' };
 export const SUBJECTS = ['Trẻ em', 'Cơ bản', 'Giao tiếp', 'Luyện thi HSK', 'Luyện thi HSKK', 'Thương mại'];
 
+/** Trình độ người học, khớp LEVELS ở backend/src/utils/openClass.js. */
+export const LEVELS = ['Mới bắt đầu', 'HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'Đã học, chưa rõ cấp'];
+
 /** Lịch rảnh trong tuần, khớp SLOTS ở backend/src/utils/tutorMatch.js: "<thứ>-<buổi>", 0 = chủ nhật. */
 export const WEEKDAYS = [[1, 'T2'], [2, 'T3'], [3, 'T4'], [4, 'T5'], [5, 'T6'], [6, 'T7'], [0, 'CN']];
 export const DAY_PARTS = [['s', 'Sáng'], ['c', 'Chiều'], ['t', 'Tối']];

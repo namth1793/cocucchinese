@@ -239,3 +239,22 @@
   .tt-progress { flex-wrap: nowrap; justify-content: space-between; gap: 4px; margin-right: 32px; font-size: 12.5px; white-space: nowrap; }
   .tt-progress b { width: 20px; height: 20px; font-size: 12px; }
 }
+
+/* Lớp đang cần gia sư */
+.tt-classes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.tt-class { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 22px; background: #fff; border: 1px solid var(--s-line); }
+.tt-class header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tt-class h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--s-ink); overflow-wrap: anywhere; }
+.tt-class header span { flex: none; font-size: 14px; color: var(--s-muted); }
+.tt-class ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 15.5px; line-height: 1.5; }
+.tt-class li { display: flex; gap: 9px; align-items: flex-start; }
+.tt-class li span { min-width: 0; overflow-wrap: anywhere; }
+.tt-class li svg { flex: none; margin-top: 3px; color: var(--s-red); }
+.tt-class .hs-btn { margin-top: auto; }
+.tt-class-plain { margin-bottom: 18px; background: var(--s-paper); }
+.tt-claim { display: grid; gap: 10px; }
+.tt-claim p { margin: 0; line-height: 1.55; }
+.tt-claim .hs-btn + p { margin-top: 10px; }
+.tt-textlink { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--s-red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tt-door-link { font-size: 14.5px; font-weight: 700; color: var(--s-red-dark); text-decoration: underline; text-underline-offset: 3px; }
+.att-raw { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-soft); overflow-wrap: anywhere; }

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import api from '../../api/client';
 import { formatVnd } from '../../constants/enrollment';
-import { formatWhen, trialIso } from '../../constants/tutoring';
+import { LEVELS, formatWhen, trialIso } from '../../constants/tutoring';
 import { Suggestions, TrialTime, useMatch } from './TrialPicker';
 import Modal, { errorText } from './TutoringModal';
 
@@ -13,7 +13,7 @@ const STEPS = ['Chọn lớp', 'Chọn gia sư', 'Thanh toán'];
 export default function BookingForm({ subjects, initial, onClose, onManual }) {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
-  const [f, setF] = useState({ subject: subjects[0] || '', mode: 'hanoi', area: '', tutorKind: 'any', name: '', phone: '', email: '', message: '', ...initial.fields });
+  const [f, setF] = useState({ subject: subjects[0] || '', level: LEVELS[0], mode: 'hanoi', area: '', tutorKind: 'any', name: '', phone: '', email: '', message: '', ...initial.fields });
   const [time, setTime] = useState({ date: '', hour: '' });
   const [tutor, setTutor] = useState(null);
   const [send, setSend] = useState({ busy: false, error: '' });
@@ -56,6 +56,9 @@ export default function BookingForm({ subjects, initial, onClose, onManual }) {
           <form onSubmit={find}>
             <label>Lớp học
               <select value={f.subject} onChange={set('subject')}>{[...new Set([f.subject, ...subjects])].filter(Boolean).map((s) => <option key={s}>{s}</option>)}</select>
+            </label>
+            <label>Trình độ hiện tại
+              <select value={f.level} onChange={set('level')}>{LEVELS.map((x) => <option key={x}>{x}</option>)}</select>
             </label>
             <label>Hình thức
               <select value={f.mode} onChange={set('mode')}><option value="hanoi">Tại nhà ở Hà Nội</option><option value="online">Online</option></select>

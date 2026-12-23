@@ -341,6 +341,7 @@ export const ADMIN_GUIDES = {
       { target: '.att-auto + .admin-tabs .tab-btn::Đơn', title: 'Đơn tìm gia sư', body: 'Khách gửi đơn sẽ nằm ở đây. Bấm số điện thoại để gọi hoặc bấm **Zalo** để nhắn.' },
       { target: '.att-auto', title: 'Tự động chốt đơn', body: 'Khi đã cài SePay và gửi email, khách tự chọn gia sư, quét QR, web tự báo gia sư nhận lớp. Bạn chỉ xem mục **Cần xử lý**: hết gia sư, tiền thừa, khiếu nại. Hoàn tiền bạn tự chuyển.' },
       { target: '.att-card footer select', title: 'Ghép lớp', needs: 'Chỉ hiện khi có đơn ở tab đang chọn.', body: 'Chọn gia sư ở ô **Ghép với gia sư**, đơn tự chuyển sang **Đã ghép lớp**.' },
+      { target: '.att-auto + .admin-tabs .tab-btn::Lớp', title: 'Lớp cần giao', body: 'Đơn chưa có gia sư tự lên mục **Lớp đang cần gia sư** trên web, không kèm tên và số điện thoại. Ở đây bạn sửa địa chỉ, thời gian, trình độ hoặc bấm **Ẩn khỏi web**.' },
       { target: '.att-auto + .admin-tabs .tab-btn::Gia sư', title: 'Duyệt gia sư', body: 'Hồ sơ mới ở mục **Chờ duyệt**. Bấm **Duyệt và hiện lên web** thì khách mới thấy. Số điện thoại gia sư không hiện công khai.' },
       { target: '.att-auto + .admin-tabs .tab-btn::Học phí', title: 'Sửa giá', needs: 'Chỉ quản trị chính thấy tab này.', body: 'Mở **Học phí & nội dung**, sửa giá rồi bấm **Lưu thay đổi**. Khối ưu đãi và số buổi HSK cũng sửa ở đây.' }
     ],
