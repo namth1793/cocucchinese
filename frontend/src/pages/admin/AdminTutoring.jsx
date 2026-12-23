@@ -113,6 +113,7 @@ function Requests({ items, tutors, canPay, onPatch, onAction, onRemove }) {
             </header>
             <dl>
               <div><dt>Muốn học</dt><dd>{x.subject || '—'}</dd></div>
+              <div><dt>Trình độ</dt><dd>{x.level || '—'}</dd></div>
               <div><dt>Người học</dt><dd>{x.learner || '—'}</dd></div>
               <div><dt>Hình thức</dt><dd>{MODE_LABEL[x.mode]}{x.area && x.mode === 'hanoi' ? `: ${x.area}` : ''}</dd></div>
               <div><dt>Gia sư muốn</dt><dd>{x.wantedTutorId ? nameOf(x.wantedTutorId) : WANT[x.tutorKind]}</dd></div>
@@ -148,6 +149,44 @@ function Requests({ items, tutors, canPay, onPatch, onAction, onRemove }) {
           </article>
         ))}
       </div>
+    </>
+  );
+}
+
+/** 1 lớp trong mục "Lớp đang cần gia sư": các ô là đúng những gì khách xem web thấy. */
+function OpenClass({ x, onSave }) {
+  const [f, setF] = useState(x.klass);
+  const set = (k) => (v) => setF((o) => ({ ...o, [k]: v }));
+  const hidden = !!x.listing?.hidden;
+  const { subject, area, schedule, level } = f;
+  const dirty = ['subject', 'area', 'schedule', 'level'].some((k) => f[k] !== x.klass[k]);
+  return (
+    <article className="att-card">
+      <header>
+        <div><h3>Lớp {x.klass.code} <small>{x.name}, {x.phone} (chỉ bạn thấy)</small></h3></div>
+        <span className={`att-status is-${hidden ? 'hidden' : 'approved'}`}>{hidden ? 'Đang ẩn' : 'Đang hiện'}</span>
+      </header>
+      <p className="att-raw">Khách ghi: {[x.mode === 'hanoi' ? x.area : 'Online', x.schedule, x.learner, x.message].filter(Boolean).join(' | ')}</p>
+      <div className="hpa-grid">
+        <Field label="Lớp" value={subject} onChange={set('subject')} />
+        <Field label="Địa chỉ" hint="Chỉ ghi phường, quận" value={area} onChange={set('area')} />
+        <Field label="Thời gian" placeholder="VD: Tối T2, T4 lúc 19h" value={schedule} onChange={set('schedule')} />
+        <Field label="Trình độ" value={level} onChange={set('level')} />
+      </div>
+      <footer>
+        <button type="button" className="btn-primary" disabled={!dirty} onClick={() => onSave(x.id, { listing: { subject, area, schedule, level } })}>Lưu</button>
+        <button type="button" className="btn-secondary" onClick={() => onSave(x.id, { listing: { hidden: !hidden } })}>{hidden ? 'Hiện lên web' : 'Ẩn khỏi web'}</button>
+      </footer>
+    </article>
+  );
+}
+
+function OpenClassList({ items, onSave }) {
+  return (
+    <>
+      <p className="page-sub">Đơn chưa có gia sư tự hiện ở đây và trên trang Gia sư. Ghép gia sư hoặc đóng đơn thì lớp tự mất. Xoá trống một ô rồi lưu thì web tự điền lại.</p>
+      {!items.length && <p className="empty-state">Không có lớp nào cần giao.</p>}
+      <div className="att-list">{items.map((x) => <OpenClass key={`${x.id}${JSON.stringify(x.klass)}`} x={x} onSave={onSave} />)}</div>
     </>
   );
 }
@@ -413,6 +452,7 @@ export default function AdminTutoring() {
   };
   const act = (x, action, body) => run(async () => replace('requests', (await api.post(`/tutoring/requests/${x.id}/${action === 'paid' ? 'paid' : 'action'}`, { action, ...body })).data));
   const toggleAuto = (enabled) => run(async () => { const auto = (await api.put('/tutoring/auto', { enabled })).data; setData((d) => ({ ...d, auto })); });
+  const openClasses = data.requests.filter((x) => x.klass);
   const fresh = data.requests.filter((x) => x.status === 'new').length;
   const pending = data.tutors.filter((x) => x.status === 'pending').length;
 
@@ -422,9 +462,10 @@ export default function AdminTutoring() {
       <p className="page-sub">Xem đơn đăng ký, ghép lớp với gia sư{canEdit ? ', duyệt hồ sơ và sửa học phí' : ''}.</p>
       <a href="/gia-su-tieng-trung" target="_blank" rel="noreferrer" className="hpa-preview-link"><ExternalLink size={15} /> Xem trang Gia sư</a>
       {data.auto && <AutoBar auto={data.auto} canEdit={canEdit} onToggle={toggleAuto} />}
-      <Tabs value={tab} onChange={setTab} items={[['requests', `Đơn tìm gia sư (${fresh} mới)`], ['tutors', `Gia sư (${pending} chờ duyệt)`], ...(canEdit ? [['content', 'Học phí & nội dung']] : [])]} />
+      <Tabs value={tab} onChange={setTab} items={[['requests', `Đơn tìm gia sư (${fresh} mới)`], ['classes', `Lớp cần giao (${openClasses.length})`], ['tutors', `Gia sư (${pending} chờ duyệt)`], ...(canEdit ? [['content', 'Học phí & nội dung']] : [])]} />
       {error && <p className="form-error" role="alert">{error}</p>}
       {tab === 'requests' && <Requests items={data.requests} tutors={data.tutors} canPay={canEdit} onPatch={patch('requests', 'requests')} onAction={act} onRemove={remove('requests', 'requests', 'đơn')} />}
+      {tab === 'classes' && <OpenClassList items={openClasses} onSave={patch('requests', 'requests')} />}
       {tab === 'tutors' && <Tutors items={data.tutors} canEdit={canEdit} onPatch={patch('tutors', 'tutors')} onSaved={(t) => replace('tutors', t)} onRemove={remove('tutors', 'tutors', 'hồ sơ')} />}
       {/* Giữ nguyên form khi chuyển tab để không mất phần đang sửa. */}
       {canEdit && <div hidden={tab !== 'content'}><Content initial={data.content} onSaved={(content) => setData((d) => ({ ...d, content }))} /></div>}

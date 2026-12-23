@@ -5,6 +5,7 @@ const storage = require('../storage');
 const { requireAuth, requireRole, requirePerm } = require('../middleware/auth');
 const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
+const openClass = require('../utils/openClass');
 const { clean, T, obj, list } = require('./homepage').content;
 // Bản sao ở frontend/src/constants/tutoringDefaults.json (trang vẫn hiện khi máy chủ lỗi) - sửa thì sửa cả hai.
 const DEFAULTS = require('../data/tutoringDefaults.json');
@@ -19,6 +20,7 @@ const router = express.Router();
  *  - Khách gửi đơn tìm gia sư (tutorRequests) hoặc đăng ký làm gia sư (tutors, chờ duyệt).
  *  - Người có quyền "consultations" xem đơn và ghép lớp; duyệt / sửa hồ sơ gia sư và sửa học phí chỉ quản trị chính.
  *  - Đặt lịch, thanh toán, nhận lớp tự động: services/tutorBooking.js (chỉ chạy khi đã cài SePay và gửi mail).
+ *  - Đơn chưa có gia sư tự hiện ở "Lớp đang cần gia sư", đã bỏ thông tin học viên: utils/openClass.js.
  *  - Số điện thoại, email, ghi chú của gia sư không bao giờ có trong API công khai.
  */
 const PHONE_RE = /^\+?[0-9 .-]{8,20}$/;
@@ -55,6 +57,10 @@ async function loadContent() {
   const doc = await db.find('settings', 'tutoring');
   return clean(SCHEMA, (doc && doc.value) || {}, DEFAULTS);
 }
+
+/** Tên lớp khách chọn được trên trang (bảng học phí + các nhóm lớp). */
+const subjectsOf = (content) => [...content.pricing.rows.map((x) => x.label), ...content.programs.map((x) => x.title)];
+const newest = (items) => [...items].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
 /** Các trường hồ sơ gia sư nhập được (từ form đăng ký hoặc trang quản trị). */
 function tutorFields(b) {
@@ -110,8 +116,11 @@ async function savePhoto(file) {
 // ---------- Công khai ----------
 router.get('/', asyncHandler(async (req, res) => {
   const tutors = await db.findWhere('tutors', (t) => t.status === 'approved');
+  const content = await loadContent();
+  const open = await db.findWhere('tutorRequests', (r) => openClass.isOpen(r) && !(r.listing && r.listing.hidden));
   res.json({
-    content: await loadContent(),
+    content,
+    classes: newest(open).slice(0, 60).map((r) => openClass.publicClass(r, subjectsOf(content))),
     auto: await booking.isOn(),
     tutors: [...tutors].sort((a, b) => String(b.approvedAt || '').localeCompare(String(a.approvedAt || ''))).map(publicTutor)
   });
@@ -138,7 +147,8 @@ function requestFields(b) {
     mode: pick(b.mode, MODES, 'online'),
     area: str(b.area, 150),
     tutorKind: pick(b.tutorKind, KINDS, 'any'),
-    schedule: str(b.schedule, 200),
+    level: pick(b.level, openClass.LEVELS, ''),
+    schedule: [str(b.schedule, 100), openClass.slotsText(b.slots)].filter(Boolean).join('; '),
     message: str(b.message, 1000)
   };
 }
@@ -221,19 +231,24 @@ router.post('/applications', submitLimit, mediaUpload.single('photo'), asyncHand
     || (req.file && photoError(req.file));
   if (error) return res.status(400).json({ error });
   const photoUrl = req.file ? await savePhoto(req.file) : '';
-  const item = await db.insert('tutors', { ...f, photoUrl, status: 'pending', note: '', source: 'web' });
+  const note = /^L[0-9A-F]{5}$/.test(b.classCode) ? `Muốn nhận lớp ${b.classCode}` : '';
+  const item = await db.insert('tutors', { ...f, photoUrl, status: 'pending', note, source: 'web' });
   res.status(201).json({ id: item.id });
 }));
 
 // ---------- Quản trị ----------
 // Mã trang nhận lớp là chìa khoá riêng của gia sư, chỉ lấy qua nút "Chép link nhận lớp".
 const adminTutor = ({ portalToken, ...t }) => t;
-const newest = (items) => [...items].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 const leads = [requireAuth, requirePerm('consultations')];
 const mainAdmin = [requireAuth, requireRole('admin')];
 
+/** Đơn cho trang quản trị, kèm thẻ đang hiện công khai (klass) nếu lớp chưa có gia sư. */
+const adminRequest = (r, subjects) => ({ ...r, klass: openClass.isOpen(r) ? openClass.publicClass(r, subjects) : null });
+const sendRequest = async (res, r) => res.json(adminRequest(r, subjectsOf(await loadContent())));
+
 router.get('/requests', leads, asyncHandler(async (req, res) => {
-  res.json(newest(await db.all('tutorRequests')));
+  const subjects = subjectsOf(await loadContent());
+  res.json(newest(await db.all('tutorRequests')).map((r) => adminRequest(r, subjects)));
 }));
 
 router.patch('/requests/:id', leads, asyncHandler(async (req, res) => {
@@ -249,21 +264,24 @@ router.patch('/requests/:id', leads, asyncHandler(async (req, res) => {
     if (b.tutorId && !(await db.find('tutors', b.tutorId))) return res.status(400).json({ error: 'Không tìm thấy gia sư' });
     patch.tutorId = b.tutorId;
   }
+  if (current && b.listing && typeof b.listing === 'object') {
+    patch.listing = openClass.listingPatch(current, b.listing, subjectsOf(await loadContent()));
+  }
   const updated = await db.update('tutorRequests', req.params.id, patch);
   if (!updated) return res.status(404).json({ error: 'Không tìm thấy' });
-  res.json(updated);
+  await sendRequest(res, updated);
 }));
 
 // Đơn tự động: xác nhận tiền chỉ quản trị chính, giống đơn mua khoá học.
 router.post('/requests/:id/paid', mainAdmin, bookingRoute(async (req, res) => {
   const item = await booking.adminAction(req.params.id, 'paid');
   await db.logActivity(req.user.id, 'tutoring_paid', { requestId: item.id });
-  res.json(item);
+  await sendRequest(res, item);
 }));
 router.post('/requests/:id/action', leads, bookingRoute(async (req, res) => {
   const { action, tutorId } = req.body || {};
   if (!['resolve', 'cancel', 'assign'].includes(action)) return res.status(400).json({ error: 'Thao tác không hợp lệ' });
-  res.json(await booking.adminAction(req.params.id, action, tutorId));
+  await sendRequest(res, await booking.adminAction(req.params.id, action, tutorId));
 }));
 
 router.delete('/requests/:id', leads, asyncHandler(async (req, res) => {
