@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const { Readable } = require('stream');
 
 /** Đoạn script ghi kết quả, nối vào cuối file bài thi lúc phục vụ - file gốc trên ổ đĩa không bị sửa. */
@@ -29,19 +30,35 @@ function insertAt(buf, force) {
 const HEAD_SCAN_MAX = 256 * 1024;
 
 /**
+ * Nơi ghi nội dung: nén gzip nếu trình duyệt nhận được (ảnh/âm thanh base64 trong file giảm khoảng 1/4 dung lượng).
+ * Mức 1 vì mức cao hơn tốn CPU mà gần như không nhỏ thêm.
+ */
+function openOutput(res) {
+  res.vary('Accept-Encoding');
+  if (!res.req.acceptsEncodings('gzip')) return res;
+  res.set('Content-Encoding', 'gzip');
+  const gzip = zlib.createGzip({ level: 1 });
+  gzip.on('error', (e) => { console.error('Nén file HTML lỗi:', e.message); res.destroy(); });
+  res.on('close', () => gzip.destroy());
+  gzip.pipe(res);
+  return gzip;
+}
+
+/**
  * Gửi dần (file có thể rất nặng, không giữ hết trong RAM) rồi nối script nhận điểm ở cuối.
  * head: đoạn HTML chèn vào đầu file (vd. kho lưu dữ liệu của học viên), có thể bỏ trống.
  */
 function streamHtml(res, stream, head) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
+    const out = openOutput(res);
     let pending = head ? [] : null; // gom phần đầu file cho tới khi tìm được chỗ chèn
     const flushHead = (force) => {
       const buf = Buffer.concat(pending);
       const at = insertAt(buf, force || buf.length >= HEAD_SCAN_MAX);
       if (at < 0) return false;
       pending = null;
-      res.write(Buffer.concat([buf.subarray(0, at), Buffer.from(head, 'utf8'), buf.subarray(at)]));
+      out.write(Buffer.concat([buf.subarray(0, at), Buffer.from(head, 'utf8'), buf.subarray(at)]));
       return true;
     };
     stream.on('data', (chunk) => {
@@ -50,10 +67,10 @@ function streamHtml(res, stream, head) {
         flushHead(false);
         return;
       }
-      if (!res.write(chunk)) { stream.pause(); res.once('drain', () => stream.resume()); }
+      if (!out.write(chunk)) { stream.pause(); out.once('drain', () => stream.resume()); }
     });
     stream.on('error', (e) => { console.error('Gửi file bài thi lỗi:', e.message); res.destroy(); resolve(); });
-    stream.on('end', () => { if (pending) flushHead(true); res.end(TAIL); resolve(); });
+    stream.on('end', () => { if (pending) flushHead(true); out.end(TAIL); resolve(); });
     res.on('close', () => { stream.destroy(); resolve(); });
   });
 }
