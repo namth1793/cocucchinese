@@ -62,12 +62,12 @@
   var has = function (k) { return Object.prototype.hasOwnProperty.call(data, k); };
   var store = {
     getItem: function (k) { k = String(k); return has(k) ? data[k] : null; },
-    setItem: function (k, v) { k = String(k); v = String(v); if (data[k] !== v) { data[k] = v; changed(); } },
+    setItem: function (k, v) { if (window.__hskReplay) return; k = String(k); v = String(v); if (data[k] !== v) { data[k] = v; changed(); } },
     removeItem: function (k) { k = String(k); if (has(k)) { delete data[k]; changed(); } },
     clear: function () { if (Object.keys(data).length) { data = {}; changed(); } },
     key: function (i) { var ks = Object.keys(data); return i >= 0 && i < ks.length ? ks[i] : null; }
   };
-  Object.defineProperty(store, 'length', { get: function () { return Object.keys(data).length; } });
+  Object.defineProperty(store, 'length', { configurable: true, get: function () { return Object.keys(data).length; } });
 
   // Cho cả kiểu viết localStorage.ten = ... / localStorage['ten'].
   var api = typeof Proxy === 'function' ? new Proxy(store, {

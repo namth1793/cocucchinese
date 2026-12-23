@@ -116,9 +116,9 @@ export default function HtmlLessonViewer() {
   const [frameLoaded, setFrameLoaded] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const iframeRef = useRef(null);
-  const guard = useLeaveGuard({ iframeRef, frameKey: src });
-  const [showNav, setShowNav] = useState(false); // mở thanh chuyển bài trong lúc đang làm dở
-  useEffect(() => { setShowNav(false); }, [src, guard.working]);
+  const guard = useLeaveGuard({ iframeRef, frameKey: src, backTo: `/lessons/${lessonId}` });
+  const [showNav, setShowNav] = useState(false); // tự mở thanh chuyển bài khi chưa làm xong
+  useEffect(() => { setShowNav(false); }, [src, guard.done]);
   const { user } = useAuth();
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
@@ -222,8 +222,8 @@ export default function HtmlLessonViewer() {
       )}
       <ResultNotice saver={saver} />
       {/* Thanh "Bài trước / Bài tiếp" nằm sát nút "Trang trước / Trang sau" của file, học sinh hay bấm nhầm:
-          đang làm dở thì cất đi, muốn chuyển bài phải bấm mở ra, và vẫn hỏi lại trước khi rời bài. */}
-      {guard.working && !showNav ? (
+          từ lúc mở bài tới khi có điểm thì cất đi, muốn chuyển bài phải bấm mở ra, và vẫn hỏi lại trước khi rời bài. */}
+      {!guard.done && !showNav ? (
         <button type="button" className="html-viewer-switch" onClick={() => setShowNav(true)}>Chuyển sang bài khác</button>
       ) : (
       <div onClickCapture={(e) => {

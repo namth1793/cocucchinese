@@ -4,17 +4,18 @@ import { useNavigate } from 'react-router-dom';
 /**
  * Hỏi lại khi học sinh lỡ thoát giữa lúc đang làm bài (nút lùi / vuốt lùi của điện thoại, nút trên thanh
  * tiêu đề, thanh "Bài trước / Bài tiếp"). File bài học tự báo có đang làm dở không (resume.client.js):
- * { hsk360: 'busy', busy, kept } - kept = thoát ra vào lại bài vẫn còn nguyên.
+ * { hsk360: 'busy', busy, kept, done } - kept = thoát ra vào lại bài vẫn còn nguyên, done = đã nộp / có điểm.
  *
  * Trình duyệt không cho chặn nút lùi, nên khi bắt đầu làm bài ta thêm 1 bước lịch sử trùng trang hiện tại:
  * bấm lùi lần đầu chỉ mất bước đó và hiện câu hỏi, bấm lùi thêm lần nữa là thoát thật.
  */
-export function useLeaveGuard({ iframeRef, frameKey }) {
+export function useLeaveGuard({ iframeRef, frameKey, backTo }) {
   const navigate = useNavigate();
   const [ask, setAsk] = useState(null); // { go } = việc sẽ làm nếu học sinh vẫn muốn thoát
   const [kept, setKept] = useState(false);
   const busy = useRef(false);
   const [working, setWorking] = useState(false); // như busy, để vẽ lại giao diện
+  const [done, setDone] = useState(false); // đã có điểm: lúc này mới mời sang bài tiếp
   // Đang có bước lịch sử thêm vào. Dấu nằm trong history.state nên tải lại trang vẫn biết, không thêm lần nữa.
   const armed = useRef(!!window.history.state?.hskGuard);
 
@@ -28,13 +29,16 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
   useEffect(() => {
     busy.current = false;
     setWorking(false);
+    setDone(false);
     setAsk(null);
     const onMessage = (e) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
+      if (e.data?.hsk360 === 'result') setDone(true);
       if (!e.data || e.data.hsk360 !== 'busy') return;
       busy.current = !!e.data.busy;
       setWorking(busy.current);
       setKept(!!e.data.kept);
+      if (e.data.busy) setDone(false); else if (e.data.done) setDone(true);
       if (busy.current) arm();
     };
     window.addEventListener('message', onMessage);
@@ -45,12 +49,14 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
     const onPop = () => {
       if (!armed.current) return;
       armed.current = false;
-      if (busy.current) setAsk({ go: () => navigate(-1) });
-      else navigate(-1); // đã làm xong: thoát luôn, không bắt bấm 2 lần
+      // Không dùng navigate(-1): mỗi lần đổi thẻ trong bài cũng là 1 bước lịch sử, lùi 1 bước chỉ đổi thẻ chứ không thoát.
+      const exit = () => navigate(backTo, { replace: true });
+      if (busy.current) setAsk({ go: exit });
+      else exit(); // đã làm xong: thoát luôn, không bắt bấm 2 lần
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [navigate]);
+  }, [navigate, backTo]);
 
   // Vuốt ngang trong bài không bị trình duyệt hiểu là "quay lại trang trước".
   useEffect(() => {
@@ -70,7 +76,7 @@ export function useLeaveGuard({ iframeRef, frameKey }) {
   const stay = () => { setAsk(null); arm(); };
   const confirm = () => { const { go } = ask; busy.current = false; setAsk(null); go(); };
 
-  return { ask, kept, working, leave, leaveTo, stay, confirm };
+  return { ask, kept, working, done, leave, leaveTo, stay, confirm };
 }
 
 export function LeaveLessonDialog({ guard }) {
