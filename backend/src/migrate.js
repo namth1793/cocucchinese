@@ -347,4 +347,16 @@ async function fillLessonCovers() {
   console.log(`[migrate] ${key}: gắn ảnh bìa cho ${done} bài học`);
 }
 
-module.exports = { fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
+/** Vẽ lại 4 ảnh bìa YCT 2 có dòng chữ sai ("Hội thoại: và truyện", "Hội thoại: bài hát"...) - chạy 1 lần. */
+async function redrawLessonCovers() {
+  const key = 'lesson-covers-redraw-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const covers = require('./services/lessonCover');
+  await covers.loadKit();
+  for (const id of ['d1821498-118d-4802-84e4-86fc0f6efcc3', '2827a520-34b4-45a5-96d4-14f94cd4b9f7', '4a507f48-ddf1-419b-bdc9-030fb331831a', 'e24c037a-aaa7-49f4-899a-7f410ba997ad']) {
+    await covers.autoCover(id).catch((e) => console.error(`[migrate] ${key}: bài ${id} lỗi:`, e.message));
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+module.exports = { redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts };
