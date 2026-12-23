@@ -8,9 +8,17 @@ const db = require('../db');
 const { requireAuth, requireRole, JWT_SECRET } = require('../middleware/auth');
 const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
+const access = require('../utils/access');
 const attendance = require('../services/attendanceQueue');
 
-const SYNC_CLIENT = fs.readFileSync(path.join(__dirname, '..', 'utils', 'attendanceSync.client.js'), 'utf8');
+const readClient = (name) => fs.readFileSync(path.join(__dirname, '..', 'utils', name), 'utf8');
+const GUARD_CLIENT = readClient('attendanceGuard.client.js');
+const TUTORING_CLIENT = readClient('attendanceTutoring.client.js');
+const SYNC_CLIENT = readClient('attendanceSync.client.js');
+/** Nối script vào cuối file HTML lúc phục vụ: admin tải bản HTML mới lên thì phần thêm này vẫn còn. */
+const withScripts = (html, ...scripts) => `${html}
+${scripts.map((s) => `<script>${s.replace(/<\/script/gi, '<\\/script')}</script>`).join('\n')}
+`;
 
 /**
  * Ứng dụng quản lý lớp & điểm danh: 1 file HTML tự chứa, dữ liệu nằm trên Firebase của chính nó.
@@ -150,7 +158,8 @@ function setAppHeaders(res) {
 router.get('/public', asyncHandler(async (req, res) => {
   setAppHeaders(res);
   res.set('X-Robots-Tag', 'noindex, nofollow');
-  res.type('html').send(await readCurrent(await getConfig()));
+  // Mục "Học viên gia sư" có cả ở đây (chỉ là giao diện, dữ liệu vẫn sau mật khẩu của file); phần nhận khách mới thì không.
+  res.type('html').send(withScripts((await readCurrent(await getConfig())).toString('utf8'), GUARD_CLIENT, TUTORING_CLIENT));
 }));
 
 router.get('/view', asyncHandler(async (req, res) => {
@@ -169,15 +178,12 @@ router.get('/view', asyncHandler(async (req, res) => {
 
   setAppHeaders(res);
   // Nối script thêm học viên vừa thanh toán vào danh sách (chỉ bản cho staff, không có ở bản công khai).
-  const syncToken = jwt.sign({ sub: user.id, jti: payload.jti, classroomSync: true }, JWT_SECRET, { expiresIn: '3h' });
+  const syncToken = jwt.sign({ sub: user.id, jti: payload.jti, classroomSync: true }, JWT_SECRET, { expiresIn: '24h' }); // vẫn mất hiệu lực ngay khi đăng xuất
   const script = SYNC_CLIENT
     .replace('__BASE__', JSON.stringify(req.baseUrl))
-    .replace('__TOKEN__', JSON.stringify(syncToken))
-    .replace(/<\/script/gi, '<\\/script');
+    .replace('__TOKEN__', JSON.stringify(syncToken));
   const html = (await readCurrent(await getConfig())).toString('utf8');
-  res.type('html').send(`${html}
-<script>${script}</script>
-`);
+  res.type('html').send(withScripts(html, GUARD_CLIENT, TUTORING_CLIENT, script));
 }));
 
 /** Người gọi phải là admin/GV còn phiên đăng nhập; token chỉ có trong trang điểm danh vừa mở. */
@@ -193,19 +199,27 @@ async function syncUser(token) {
   }
 }
 
+/** Thông tin khách tư vấn / gia sư chỉ gửi cho người có quyền "Xem đăng ký tư vấn". */
+const canSeeLeads = (user) => access.adminPerms(user).includes('consultations');
+
 router.get('/sync', asyncHandler(async (req, res) => {
-  if (!(await syncUser(req.query.token))) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  const user = await syncUser(req.query.token);
+  if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
   res.set('Cache-Control', 'no-store');
-  res.json((await attendance.pending()).map((q) => ({ id: q.id, orderId: q.orderId, student: q.student })));
+  res.json({
+    orders: (await attendance.pending()).map((q) => ({ id: q.id, orderId: q.orderId, student: q.student })),
+    leads: canSeeLeads(user) ? await attendance.pendingLeads() : []
+  });
 }));
 
 router.post('/sync/ack', asyncHandler(async (req, res) => {
   const user = await syncUser(req.body && req.body.token);
   if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
   const ids = Array.isArray(req.body.ids) ? req.body.ids.map(String).slice(0, 500) : [];
-  const done = await attendance.markSynced(ids);
-  if (done.length) await db.logActivity(user.id, 'attendance_sync', { count: done.length });
-  res.json({ synced: done.length });
+  const leads = Array.isArray(req.body.leads) && canSeeLeads(user) ? req.body.leads.slice(0, 500) : [];
+  const count = (await attendance.markSynced(ids)).length + (await attendance.markLeads(leads));
+  if (count) await db.logActivity(user.id, 'attendance_sync', { count });
+  res.json({ synced: count });
 }));
 
 module.exports = router;

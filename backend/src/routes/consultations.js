@@ -3,6 +3,7 @@ const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { requireAuth, requirePerm } = require('../middleware/auth');
 const asyncHandler = require('../utils/asyncHandler');
+const leads = require('../services/leads');
 
 const router = express.Router();
 
@@ -32,6 +33,7 @@ router.post('/', submitLimit, asyncHandler(async (req, res) => {
     status: 'new',
     note: ''
   });
+  leads.announce('consultation', item);
   res.status(201).json({ id: item.id });
 }));
 
