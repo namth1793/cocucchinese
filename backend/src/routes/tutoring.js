@@ -5,12 +5,12 @@ const storage = require('../storage');
 const { requireAuth, requireRole, requirePerm } = require('../middleware/auth');
 const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
+const openClass = require('../utils/openClass');
 const { clean, T, obj, list } = require('./homepage').content;
 // Bản sao ở frontend/src/constants/tutoringDefaults.json (trang vẫn hiện khi máy chủ lỗi) - sửa thì sửa cả hai.
 const DEFAULTS = require('../data/tutoringDefaults.json');
 const booking = require('../services/tutorBooking');
 const { SLOTS } = require('../utils/tutorMatch');
-const openClass = require('../utils/openClass');
 
 const router = express.Router();
 
