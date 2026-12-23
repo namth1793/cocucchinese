@@ -30,8 +30,20 @@
     } catch (e) { data = {}; }
   }
 
+  // Làm lúc chưa đăng nhập rồi mới đăng nhập: bài làm đó nằm trên máy, đưa vào tài khoản (1 lần rồi xoá khỏi máy).
+  var guestKey = '__hsk360_resume:' + location.pathname;
+  var fromGuest = false;
+  try {
+    if (real && real.getItem(guestKey) !== null) {
+      data[guestKey] = real.getItem(guestKey);
+      real.removeItem(guestKey);
+      fromGuest = true;
+      window.__hskFromGuest = true; // resume.client.js: bài đã nộp thì nộp lại để điểm vào tài khoản
+    }
+  } catch (e) { /* bỏ qua */ }
+
   var timer = null;
-  var dirty = !saved && Object.keys(data).length > 0;
+  var dirty = fromGuest || (!saved && Object.keys(data).length > 0);
   function flush() {
     clearTimeout(timer); timer = null;
     if (!dirty) return;

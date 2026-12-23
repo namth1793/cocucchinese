@@ -139,13 +139,53 @@
     var s = snap.st;
     Object.keys(s).forEach(function (k) { if (k !== 'py' && k !== 'fs') book[k] = s[k]; });
     book.t0 = Date.now() - (snap.e || 0);
-    window.__hskRestored = true;
+    // Bài nộp lúc chưa đăng nhập: điểm chưa vào tài khoản, nên nộp lại sau khi bài mở xong.
+    var resubmit = !!s.sub && !!window.__hskFromGuest;
+    if (resubmit) book.sub = false;
+    // Chỉ bài đã lưu điểm mới bỏ qua lần nhận điểm này; bài dở thì lúc nộp vẫn phải được ghi.
+    window.__hskRestored = !!s.sub && !resubmit;
     var next = document.getElementById('bNext');
     next.disabled = false;
     book.page = (s.page || 0) - 1; // nút "Trang sau" cộng 1 rồi vẽ lại
     next.click();
     if (s.py === false && book.py !== false) { var py = document.getElementById('bPy'); if (py) py.click(); }
-    if (s.sub) { var sum = document.getElementById('bSum'); if (sum) sum.click(); }
+    if (resubmit) {
+      var again = function () { setTimeout(function () { document.getElementById('bSub').click(); }, 1500); };
+      if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+    } else if (s.sub) { var sum = document.getElementById('bSum'); if (sum) sum.click(); }
+  }
+
+  /** Nút "Nộp bài" của file nằm tít trên đầu trang, học sinh làm tới câu cuối không thấy chỗ chấm điểm:
+   *  thêm 1 nút ngay dưới "Trang trước / Trang sau" ở trang cuối, hoặc khi đã làm đủ câu. */
+  function submitButton() {
+    var sub = document.getElementById('bSub');
+    var next = document.getElementById('bNext');
+    var pager = next && next.parentElement;
+    if (!sub || !pager || document.getElementById('hskSubmit')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'hskSubmit';
+    btn.setAttribute('style', 'display:none;width:calc(100% - 2rem);max-width:30rem;margin:1rem auto 0;background:#12803a;color:#fff;border:0;border-radius:.8rem;padding:.9rem 1rem;font-weight:700;font-size:1.05rem;cursor:pointer');
+    btn.addEventListener('click', function () {
+      if (!book.sub) { sub.click(); return; }
+      var sum = document.getElementById('bSum');
+      if (sum) sum.click();
+    });
+    pager.parentNode.insertBefore(btn, pager.nextSibling);
+    var draw = function () {
+      var n = bookCount();
+      var left = n ? n[1] - n[0] : 0;
+      var text = book.sub ? 'Xem lại điểm' : 'Nộp bài, xem điểm' + (left > 0 ? ' (còn ' + left + ' câu chưa làm)' : '');
+      if (btn.textContent !== text) btn.textContent = text;
+      var show = next.disabled || left <= 0 ? 'block' : 'none';
+      if (btn.style.display !== show) btn.style.display = show;
+    };
+    draw();
+    // File vẽ lại số câu / trang sau mỗi lần bấm.
+    var redraw = new MutationObserver(draw);
+    redraw.observe(pager, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+    var done = document.getElementById('stDone');
+    if (done) redraw.observe(done, { childList: true, subtree: true, characterData: true });
   }
 
   function bookToast() {
@@ -222,6 +262,7 @@
       if (window.__hskStore && ls.getItem(OLD_KEY) !== null) { if (text) ls.setItem(KEY, text); ls.removeItem(OLD_KEY); }
     } catch (e) { snap = null; }
     if (book) {
+      submitButton();
       if (snap && snap.st && document.getElementById('bNext') && Date.now() - snap.t < MAX_AGE) {
         try { restoreBook(snap); bookToast(); } catch (e) { /* giữ bài trống nếu file đã đổi cấu trúc */ }
       }

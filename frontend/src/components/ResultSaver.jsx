@@ -71,7 +71,7 @@ export function ResultNotice({ saver }) {
         <span>Đã lưu kết quả{state.result.part ? ` ${state.result.part}` : ''}{state.result.score !== null ? `: ${scoreText(state.result)}` : ''}. <Link to={`/results/${state.result.id}`} target="_blank">Xem lại</Link></span>
       )}
       {state.status === 'error' && <span>{state.message}. <button type="button" className="link-btn" onClick={save}>Thử lại</button></span>}
-      {state.status === 'guest' && <span>Kết quả chưa được lưu vì bạn chưa đăng nhập. Hãy đăng nhập trước khi làm bài lần sau.</span>}
+      {state.status === 'guest' && <span>Kết quả chưa được lưu vì bạn chưa đăng nhập.</span>}
       {state.status !== 'saving' && <button type="button" className="result-notice-close" aria-label="Đóng thông báo" onClick={dismiss}>×</button>}
     </div>
   );

@@ -195,6 +195,11 @@ export default function HtmlLessonViewer() {
         </div>
         <ResultActions saver={saver} />
       </div>
+      {!user && src && (
+        <div className="result-notice is-guest">
+          <span>Chưa đăng nhập: vẫn làm bài và xem điểm được, nhưng không lưu điểm để xem lại sau. <Link to={`/login?next=${encodeURIComponent(`/lessons/${lessonId}/html/${pageId}`)}`}>Đăng nhập</Link></span>
+        </div>
+      )}
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài học...</p>}
       {src && (

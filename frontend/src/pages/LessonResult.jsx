@@ -31,6 +31,19 @@ export default function LessonResult() {
 
   if (!summary) return <p className="empty-state">Đang tải...</p>;
 
+  // Khách chưa đăng nhập không có điểm lưu ở đây: nói rõ, không hiện 0% như thể làm sai hết.
+  if (summary.guest) {
+    return (
+      <div>
+        <PageHeader icon={Trophy} color="#D97706" title="Kết quả cuối bài" backTo={`/lessons/${lessonId}`} />
+        <div className="card" style={{ textAlign: 'center' }}>
+          <p style={{ marginTop: 0 }}><b>Bạn chưa đăng nhập</b> nên điểm không được lưu ở trang này. Điểm vẫn hiện ngay trong bài khi bấm “Nộp bài”. Muốn lưu điểm để xem lại, hãy đăng nhập.</p>
+          <Link to={`/login?next=${encodeURIComponent(`/lessons/${lessonId}/result`)}`} className="btn-primary">Đăng nhập</Link>
+        </div>
+      </div>
+    );
+  }
+
   const entries = Object.entries(summary.scores);
 
   return (
@@ -85,14 +98,10 @@ export default function LessonResult() {
         </div>
       </div>
 
-      {summary.guest ? (
-        <p className="empty-state">Tiến độ học thử không được lưu. Đăng ký khoá học để lưu kết quả và ôn lại các từ, câu làm sai.</p>
-      ) : (
-        <Link to="/review" className="btn-primary btn-block" style={{ display: 'flex', marginTop: 16 }}>
-          <RotateCcw size={17} />
-          Đi tới Ôn tập
-        </Link>
-      )}
+      <Link to="/review" className="btn-primary btn-block" style={{ display: 'flex', marginTop: 16 }}>
+        <RotateCcw size={17} />
+        Đi tới Ôn tập
+      </Link>
     </div>
   );
 }
