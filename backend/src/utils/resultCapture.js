@@ -7,7 +7,12 @@ const { Readable } = require('stream');
 const CLIENT = fs.readFileSync(path.join(__dirname, 'resultCapture.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Làm tiếp bài đang dở khi lỡ thoát ra (xem resume.client.js).
 const RESUME = fs.readFileSync(path.join(__dirname, 'resume.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-const TAIL = `\n<script>${CLIENT}</script>\n<script>${RESUME}</script>\n`;
+// Giữ bài cho khuôn trộn câu ngẫu nhiên (xem tabReplay.client.js).
+const TABS = fs.readFileSync(path.join(__dirname, 'tabReplay.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const TAIL = `\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
+/** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
+ * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
+const HOOK = "<script>addEventListener('hashchange',function(){if(window.__hskBeforeTab)window.__hskBeforeTab()})</script>";
 const PROXY_MAX = 60 * 1024 * 1024;
 
 /** Kho lưu thay localStorage (xem storageBridge.client.js) - chèn ĐẦU file, chạy trước script của file. */
@@ -52,13 +57,14 @@ function streamHtml(res, stream, head) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
     const out = openOutput(res);
-    let pending = head ? [] : null; // gom phần đầu file cho tới khi tìm được chỗ chèn
+    const top = HOOK + (head || '');
+    let pending = []; // gom phần đầu file cho tới khi tìm được chỗ chèn
     const flushHead = (force) => {
       const buf = Buffer.concat(pending);
       const at = insertAt(buf, force || buf.length >= HEAD_SCAN_MAX);
       if (at < 0) return false;
       pending = null;
-      out.write(Buffer.concat([buf.subarray(0, at), Buffer.from(head, 'utf8'), buf.subarray(at)]));
+      out.write(Buffer.concat([buf.subarray(0, at), Buffer.from(top, 'utf8'), buf.subarray(at)]));
       return true;
     };
     stream.on('data', (chunk) => {

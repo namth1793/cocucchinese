@@ -14,6 +14,12 @@
   if (window.__hskResume) return;
   window.__hskResume = true;
 
+  // Vài file có sẵn liên kết "◀ Bài 3 / Bài 5 ▶" trỏ tới file .html cùng thư mục: trên web không có file đó,
+  // học sinh bấm nhầm là văng ra trang lỗi. Cất đi; chuyển bài dùng nút của trang web.
+  [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    if (/^(?![a-z][a-z0-9+.-]*:|\/|#)[^?#]+\.html?([?#]|$)/i.test(a.getAttribute('href'))) a.style.display = 'none';
+  });
+
   // Tên riêng cho từng file: khách chưa đăng nhập dùng chung 1 localStorage cho mọi bài.
   var KEY = '__hsk360_resume:' + location.pathname;
   var OLD_KEY = '__hsk360_resume';
@@ -35,6 +41,8 @@
     book = get('state');
     if (auto !== undefined) book.auto = auto;
   };
+  // Khuôn trộn câu ngẫu nhiên: xem tabReplay.client.js.
+  var tabs = !book && !template ? window.__hskTabs : null;
   var submitted = function () { sync(); return !!(hsk3 ? book.submitted : book.sub); };
 
   function fieldKey(el) { return el.id ? '#' + el.id : el.name ? '@' + el.name + (el.type === 'radio' || el.type === 'checkbox' ? '=' + el.value : '') : ''; }
@@ -69,6 +77,7 @@
   /** Ảnh chụp tiến độ hiện tại; null = không có gì đang làm dở. */
   function snapshot() {
     sync();
+    if (tabs) { var ts = tabs.snapshot(); return ts ? { t: Date.now(), tabs: ts } : null; }
     if (book) {
       if (hsk3 ? !bookCount()[0] && !book.submitted : !Object.keys(book.ans || {}).length && !Object.keys(book.tmp || {}).length) return null;
       // e: thời gian đã làm (ms), để đồng hồ trong bài chạy tiếp chứ không tính cả lúc nghỉ.
@@ -95,12 +104,13 @@
   var clicks = 0;
   var told = '';
   function tell(snap) {
-    var kept = !!snap && (!!book || template);
-    var busy = book ? kept && !bookFinished() : kept || clicks >= 3;
-    var key = busy + '|' + kept;
+    var kept = !!snap && (!!book || template || !!tabs);
+    var busy = tabs ? tabs.busy() : book ? kept && !bookFinished() : kept || clicks >= 3;
+    var done = tabs ? tabs.done() : !!book && submitted(); // đã có điểm: trang web hiện lại nút sang bài tiếp
+    var key = busy + '|' + kept + '|' + done;
     if (key === told || window.parent === window) return;
     told = key;
-    window.parent.postMessage({ hsk360: 'busy', busy: busy, kept: kept }, '*');
+    window.parent.postMessage({ hsk360: 'busy', busy: busy, kept: kept, done: done }, '*');
   }
 
   var last = '';
@@ -225,6 +235,21 @@
     if (nav) redraw.observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 
+  /** Nút chuyển trang của file to và ghi "Trang sau", học sinh lẫn với nút chuyển bài của trang web:
+   *  thu lại còn mũi tên nhỏ. Vẫn phải có để bỏ qua câu khó hoặc sang tiếp khi làm sai. */
+  function smallArrows() {
+    [['bPrev', '←'], ['bNext', '→']].forEach(function (x) {
+      var b = document.getElementById(x[0]);
+      if (!b) return;
+      var name = b.textContent.replace(/[←→]/g, '').trim();
+      b.setAttribute('aria-label', name);
+      b.title = name;
+      b.textContent = x[1];
+      b.style.cssText += ';flex:0 0 auto;width:44px;min-width:44px;height:44px;padding:0;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#4b5563;font-size:18px;line-height:1;box-shadow:none';
+      if (hsk3) b.parentElement.style.justifyContent = 'space-between';
+    });
+  }
+
   /** Trả lời xong thì tự sang câu tiếp, học sinh khỏi phải tìm nút "Trang sau" (dễ bấm nhầm "Bài tiếp" bên dưới).
    *  - Trang nhiều câu: đợi làm hết các câu của trang.
    *  - Chế độ luyện tập: chỉ sang khi đã ĐÚNG; làm sai thì ở lại để đọc giải thích / chọn lại.
@@ -281,20 +306,20 @@
   }
 
   function bookToast() {
-    var n = bookCount();
-    var done = bookFinished();
+    var n = tabs ? null : bookCount();
+    var done = tabs ? tabs.done() : bookFinished();
     var box = document.createElement('div');
     box.setAttribute('role', 'status');
     box.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483647;background:#14284b;color:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px 14px;font:15px/1.45 Arial,sans-serif;width:min(440px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end');
     box.innerHTML = '<div style="flex:1 1 170px"></div>'
       + '<button type="button" data-k="new" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap">Làm lại từ đầu</button>'
       + '<button type="button" data-k="ok" aria-label="Đóng" style="background:none;color:#fff;border:0;font-size:22px;line-height:1;padding:4px">×</button>';
-    box.children[0].textContent = done ? 'Bài bạn đã làm xong. Bấm số câu để xem lại.' : 'Làm tiếp bài đang dở' + (n ? ': đã làm ' + n[0] + '/' + n[1] + ' câu.' : '.');
+    box.children[0].textContent = done ? (tabs ? 'Bài bạn đã làm xong, kéo lên xuống để xem lại.' : 'Bài bạn đã làm xong. Bấm số câu để xem lại.') : 'Làm tiếp bài đang dở' + (n ? ': đã làm ' + n[0] + '/' + n[1] + ' câu.' : '.');
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-k]') : null;
       if (!b) return;
       box.remove();
-      if (b.getAttribute('data-k') === 'new') redoBook();
+      if (b.getAttribute('data-k') === 'new') { if (tabs) tabs.redo(); else redoBook(); }
     });
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 10000);
@@ -332,7 +357,7 @@
   }
 
   // resultCapture.client.js gọi khi vừa có điểm: phần đang làm đã xong, thoát ra không cần hỏi nữa.
-  window.__hskGotResult = function () { clicks = 0; setTimeout(save, 50); };
+  window.__hskGotResult = function () { clicks = 0; if (tabs) tabs.gotResult(); setTimeout(save, 50); };
 
   var started = false;
   function start() {
@@ -356,7 +381,18 @@
       snap = JSON.parse(text || 'null');
       if (window.__hskStore && ls.getItem(OLD_KEY) !== null) { if (text) ls.setItem(KEY, text); ls.removeItem(OLD_KEY); }
     } catch (e) { snap = null; }
+    if (tabs) {
+      if (snap && snap.tabs && Date.now() - snap.t < MAX_AGE) {
+        // Báo sau khi thẻ đang làm đã được dựng lại; đang ở thẻ khác thì thôi, mở thẻ đó ra là thấy bài.
+        window.addEventListener('hashchange', function once() { window.removeEventListener('hashchange', once); setTimeout(bookToast, 100); });
+        try { tabs.restore(snap.tabs); } catch (e) { /* giữ bài trống nếu file đã đổi */ }
+      }
+      start();
+      save();
+      return;
+    }
     if (book) {
+      smallArrows();
       submitButton();
       var label = autoNext();
       if (snap && snap.st && document.getElementById('bNext') && Date.now() - snap.t < MAX_AGE) {
@@ -370,5 +406,5 @@
     else { try { ls.removeItem(KEY); } catch (e) { /* bỏ qua */ } start(); }
   }
   // File "Luyện tập" trả bài lại ngay, không chờ phông chữ tải xong kẻo học sinh đã kịp bấm câu mới.
-  if (book || document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+  if (book || tabs || document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 }());
