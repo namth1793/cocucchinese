@@ -11,6 +11,7 @@ const { clean, T, obj, list } = require('./homepage').content;
 const DEFAULTS = require('../data/tutoringDefaults.json');
 const booking = require('../services/tutorBooking');
 const { SLOTS } = require('../utils/tutorMatch');
+const { announce } = require('../services/leads');
 
 const router = express.Router();
 
@@ -165,6 +166,7 @@ router.post('/requests', submitLimit, asyncHandler(async (req, res) => {
     status: 'new',
     note: ''
   });
+  announce('tutoring', item);
   res.status(201).json({ id: item.id });
 }));
 
@@ -191,6 +193,7 @@ router.post('/bookings', submitLimit, bookingRoute(async (req, res) => {
   const error = contactError(f) || (f.mode === 'hanoi' && !f.area && 'Vui lòng nhập khu vực học');
   if (error) return res.status(400).json({ error });
   const item = await booking.book(f, str(b.tutorId, 60), b.trialAt);
+  announce('tutoring', item);
   res.status(201).json({ token: item.token });
 }));
 

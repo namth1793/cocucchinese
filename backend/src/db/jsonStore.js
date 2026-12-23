@@ -33,7 +33,9 @@ const COLLECTIONS = [
   // Gia sư tiếng Trung: đơn tìm gia sư (tutorRequests) và hồ sơ gia sư (tutors).
   'tutorRequests', 'tutors',
   // Tiền về báo qua SePay (chỉ lưu giao dịch có mã đơn gia sư), id = mã giao dịch để không ghi 2 lần.
-  'bankTransactions'
+  'bankTransactions',
+  // Thiết bị của quản trị nhận thông báo khách mới (Web Push).
+  'pushSubscriptions'
 ];
 
 function emptyDb() {

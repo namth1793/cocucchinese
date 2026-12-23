@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
 import { COURSE_CATEGORIES, LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
 import Logo from '../../components/Logo';
+import LeadAlert from '../../components/LeadAlert';
 import GuidePopup, { getHiddenGuides } from '../../components/GuidePopup';
 import { guideKeyFor } from '../../constants/adminGuides';
 
@@ -242,6 +243,7 @@ export default function AdminLayout() {
         <header className="navbar">
           <Link to="/admin" className="navbar-mobile-only"><Logo size="sm" /></Link>
           <div className="navbar-actions">
+            <LeadAlert />
             {guideKey && (
               <button type="button" className="guide-trigger" onClick={() => setOpenGuide(guideKey)} title="Xem hướng dẫn cho mục này">
                 <CircleHelp size={16} /> <span>Hướng dẫn</span>

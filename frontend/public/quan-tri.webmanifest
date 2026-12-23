@@ -1,0 +1,12 @@
+{
+  "name": "HSK 360 Quản trị",
+  "short_name": "HSK 360",
+  "lang": "vi",
+  "id": "/admin",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#9E1B12",
+  "icons": [{ "src": "/logo.png", "sizes": "500x500", "type": "image/png" }]
+}

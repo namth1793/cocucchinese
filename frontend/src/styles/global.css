@@ -2519,3 +2519,42 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .pw-input input { flex: 1 1 220px; min-width: 0; }
 .pw-form { margin-top: 10px; padding: 12px; border: 1px dashed #e5e7eb; border-radius: 10px; background: #fafafa; }
 .pw-form label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+
+/* ---------- Báo khách mới (components/LeadAlert.jsx) ---------- */
+.lead-bell {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 7px 12px; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong); background: #fff; color: var(--primary-dark); font-size: 13px; font-weight: 700;
+}
+.lead-bell em { min-width: 19px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: #fff; font-style: normal; font-size: 12px; line-height: 19px; text-align: center; }
+.lead-bell.is-ringing svg { animation: lead-shake 1s ease-in-out infinite; }
+.lead-pop {
+  position: fixed; z-index: 3000; right: 20px; bottom: 20px; width: min(420px, calc(100vw - 24px)); max-height: 80vh; overflow-y: auto;
+  padding: 18px; border-radius: 16px; border: 2px solid var(--primary); background: #fff; color: #1F2937; box-shadow: 0 18px 50px rgba(0,0,0,.28);
+}
+.lead-pop h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--primary-dark); font-size: 18px; }
+.lead-pop h3 svg { animation: lead-shake 1s ease-in-out infinite; }
+.lead-pop ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.lead-pop li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; border-top: 1px solid #E5E7EB; }
+.lead-pop li > div { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; }
+.lead-pop li b { font-size: 16px; overflow-wrap: anywhere; }
+.lead-pop li span { font-size: 14px; overflow-wrap: anywhere; }
+.lead-pop li small { color: #6B7280; font-size: 13px; }
+.lead-pop li a { font-weight: 700; padding: 7px 0; }
+.lead-pop li .lead-call { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: #15803D; color: #fff; }
+.lead-pop > .btn-primary { width: 100%; }
+.lead-unmute { width: 100%; margin-bottom: 8px; padding: 10px; border: 0; border-radius: 10px; background: #FEF3C7; color: #78350F; font-weight: 700; font-size: 14px; }
+.lead-back { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(17,24,39,.5); }
+.lead-set { position: relative; width: min(460px, 100%); max-height: 90vh; overflow-y: auto; padding: 22px; border-radius: 16px; background: #fff; color: #1F2937; }
+.lead-set h3 { margin: 0 32px 6px 0; font-size: 19px; }
+.lead-set section { display: flex; align-items: center; gap: 14px; padding: 14px 0 8px; }
+.lead-set section > div { flex: 1; min-width: 0; }
+.lead-set section p { margin: 3px 0 0; font-size: 14px; color: #4B5563; }
+.lead-x { position: absolute; top: 14px; right: 14px; border: 0; background: none; color: #4B5563; padding: 6px; }
+.lead-try { border: 0; background: none; padding: 4px 0; color: var(--primary-dark); font-weight: 700; font-size: 14px; text-decoration: underline; }
+.lead-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #FEF3C7; color: #78350F; font-size: 14px; }
+@keyframes lead-shake { 0%, 60%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .lead-bell.is-ringing svg, .lead-pop h3 svg { animation: none; } }
+@media (max-width: 720px) {
+  .lead-pop { right: 12px; bottom: 12px; }
+  .lead-bell span { display: none; }
+}

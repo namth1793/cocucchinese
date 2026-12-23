@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import api from '../api/client';
+import { disablePush } from '../utils/leadPush';
 import { canRestore, forgetSession, rememberSession, restoreSession } from '../utils/rememberSession';
 
 const AuthContext = createContext(null);
@@ -46,6 +47,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
+    await disablePush().catch(() => {}); // trước khi mất phiên
     await Promise.all([api.post('/auth/logout').catch(() => {}), forgetSession()]);
     localStorage.removeItem('cocuc_token');
     localStorage.removeItem('cocuc_user');
