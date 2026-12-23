@@ -37,6 +37,17 @@ function useTutoring() {
   return data;
 }
 
+/** Bài viết trong chuyên mục "Gia sư tiếng Trung" (theo quận, học phí, luyện thi...) - thêm / xoá ở Quản trị > Bài viết. */
+function useGuides() {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    api.get('/posts/categories/gia-su-tieng-trung').then((r) => { if (alive) setItems(r.data.items || []); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return items;
+}
+
 /** Form phụ huynh / học viên tìm gia sư -> Quản trị > Gia sư > Đơn tìm gia sư. */
 function FindForm({ subjects, initial, onClose }) {
   const [f, setF] = useState({
@@ -160,6 +171,7 @@ export default function Tutoring() {
   const { content: site } = usePublicSite();
   const { content, tutors, auto } = useTutoring();
   const { hash } = useLocation();
+  const guides = useGuides();
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState({});
   const [filter, setFilter] = useState('all');
@@ -322,7 +334,13 @@ export default function Tutoring() {
               </details>
             ))}
           </div>
-          <p className="tt-after">Đọc thêm: <Link to="/bai-viet/gia-su-tieng-trung-tai-ha-noi">Gia sư tiếng Trung tại Hà Nội</Link> và <Link to="/bai-viet/gia-su-tieng-trung-online">Gia sư tiếng Trung online</Link></p>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section className="site-wrap tt-sec tt-guides">
+          <h2 className="hs-title">Gia sư theo khu vực và mục tiêu</h2>
+          <ul>{guides.map((p) => <li key={p.id}><Link to={`/bai-viet/${p.slug}`}>{p.title.split(':')[0]}</Link></li>)}</ul>
         </section>
       )}
 
