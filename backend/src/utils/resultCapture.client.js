@@ -200,21 +200,35 @@
   var lastSent = '';
   var firstHeadings = {};
 
-  function report(best) {
+  function keyOf(best) {
     // Mỗi ô kết quả chỉ lưu 1 lần; làm lại tạo ô mới nên được lưu tiếp. Kèm tiêu đề trang + tên phần:
     // file có nhiều bài bên trong, 2 phần trùng điểm vẫn là 2 kết quả.
     var h1 = [].filter.call(document.querySelectorAll('h1'), visible)[0];
     var box = best.el ? boxOf(best.el) : null;
     var boxId = '';
     if (box && ids) { if (!ids.has(box)) ids.set(box, nextId++); boxId = ids.get(box); }
-    var key = best.score + '/' + best.max + '|' + (h1 ? textOf(h1) : '') + '|' + partName(best.el) + '|' + boxId;
+    return best.score + '/' + best.max + '|' + (h1 ? textOf(h1) : '') + '|' + partName(best.el) + '|' + boxId;
+  }
+
+  function report(best) {
+    var key = keyOf(best);
     if (key === lastSent) return;
     lastSent = key;
     armedUntil = 0;
     send('result', best);
   }
 
+  /** resume.client.js vừa mở lại bài làm trước đó: kết quả đang hiện đã lưu rồi, chỉ ghi nhận chứ không lưu lần nữa. */
+  function baseline() {
+    window.__hskRestored = false;
+    firstHeadings = headings();
+    var old = findScore();
+    if (old) lastSent = keyOf(old);
+    markSeen();
+  }
+
   function check() {
+    if (window.__hskRestored) { baseline(); return; }
     var armed = Date.now() < armedUntil;
     var seen = headings();
     var fresh = Object.keys(seen).some(function (h) { return !firstHeadings[h]; });
@@ -262,8 +276,8 @@
   }, true);
 
   function start() {
-    firstHeadings = headings();
-    markSeen();
+    if (window.__hskRestored) baseline();
+    else { firstHeadings = headings(); markSeen(); }
     new MutationObserver(schedule).observe(document.body, {
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden']
     });

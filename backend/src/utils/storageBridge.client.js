@@ -20,7 +20,12 @@
   } else if (real) {
     // Lần đầu dùng kho mới: mang theo tiến độ cũ file đã ghi trên máy này (nếu có).
     try {
-      for (var i = 0; i < real.length; i += 1) { var key = real.key(i); data[key] = real.getItem(key); }
+      for (var i = 0; i < real.length; i += 1) {
+        var key = real.key(i);
+        // Bài đang làm dở của file khác (xem resume.client.js): không mang theo.
+        if (key.indexOf('__hsk360_resume') === 0 && key !== '__hsk360_resume:' + location.pathname) continue;
+        data[key] = real.getItem(key);
+      }
       if (JSON.stringify(data).length > MAX) data = {};
     } catch (e) { data = {}; }
   }

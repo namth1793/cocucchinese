@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucide-react';
 import useStudyTimer from '../hooks/useStudyTimer';
 import api from '../api/client';
@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { scoreText } from '../utils/score';
 import { NextLessonBar } from '../components/SiteBlocks';
+import { LeaveLessonDialog, useLeaveGuard } from '../components/LeaveLessonGuard';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -41,7 +42,11 @@ function listenBridge() {
     const pageId = e.source && bridges.get(e.source);
     if (!pageId) return;
     saving[pageId] = (saving[pageId] || Promise.resolve())
-      .then(() => api.put(`/html-pages/${pageId}/state`, { data: d.data }))
+      .then(() => {
+        const put = () => api.put(`/html-pages/${pageId}/state`, { data: d.data });
+        // Mạng chập chờn: thử lại 1 lần, không thì mất các câu vừa làm nếu học sinh thoát ngay sau đó.
+        return put().catch((err) => (err?.response ? null : new Promise((r) => { setTimeout(r, 3000); }).then(put)));
+      })
       .catch(() => {});
   });
 }
@@ -105,12 +110,12 @@ export function HtmlLessonList() {
 /** Xem 1 bài học HTML toàn màn hình, có chuyển nhanh sang phần trước/sau. */
 export default function HtmlLessonViewer() {
   const { lessonId, pageId } = useParams();
-  const navigate = useNavigate();
   const [pages, setPages] = useState([]);
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const iframeRef = useRef(null);
+  const guard = useLeaveGuard({ iframeRef, frameKey: src });
   const { user } = useAuth();
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
@@ -169,7 +174,7 @@ export default function HtmlLessonViewer() {
   return (
     <div className="html-viewer">
       <div className="html-viewer-bar">
-        <button type="button" className="html-viewer-back" onClick={() => navigate(`/lessons/${lessonId}`)}>
+        <button type="button" className="html-viewer-back" onClick={() => guard.leaveTo(`/lessons/${lessonId}`)}>
           <ArrowLeft size={16} /> <span>Về bài học</span>
         </button>
         <div className="html-viewer-title">{current?.title || ''}</div>
@@ -181,12 +186,12 @@ export default function HtmlLessonViewer() {
         <div className="html-viewer-nav">
           {pages.length > 1 && (
             <>
-              <button type="button" disabled={!prev} onClick={() => navigate(`/lessons/${lessonId}/html/${prev.id}`)} title="Phần trước"><ChevronLeft size={18} /></button>
+              <button type="button" disabled={!prev} onClick={() => guard.leaveTo(`/lessons/${lessonId}/html/${prev.id}`)} title="Phần trước"><ChevronLeft size={18} /></button>
               <span>{index + 1}/{pages.length}</span>
-              <button type="button" disabled={!next} onClick={() => navigate(`/lessons/${lessonId}/html/${next.id}`)} title="Phần sau"><ChevronRight size={18} /></button>
+              <button type="button" disabled={!next} onClick={() => guard.leaveTo(`/lessons/${lessonId}/html/${next.id}`)} title="Phần sau"><ChevronRight size={18} /></button>
             </>
           )}
-          <button type="button" onClick={() => setReloadKey((k) => k + 1)} title="Tải lại"><RotateCw size={16} /></button>
+          <button type="button" onClick={() => guard.leave(() => setReloadKey((k) => k + 1))} title="Tải lại"><RotateCw size={16} /></button>
         </div>
         <ResultActions saver={saver} />
       </div>
@@ -204,7 +209,17 @@ export default function HtmlLessonViewer() {
         />
       )}
       <ResultNotice saver={saver} />
-      <NextLessonBar lessonId={lessonId} variant="footer" />
+      {/* Thanh "Bài trước / Bài tiếp" nằm sát nút "Trang trước / Trang sau" của file: lỡ bấm thì hỏi lại. */}
+      <div onClickCapture={(e) => {
+        const a = e.target.closest('a');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        e.stopPropagation();
+        guard.leaveTo(a.getAttribute('href'));
+      }}>
+        <NextLessonBar lessonId={lessonId} variant="footer" />
+      </div>
+      <LeaveLessonDialog guard={guard} />
     </div>
   );
 }

@@ -9,6 +9,7 @@ const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+const { exposeState } = require('../utils/exposeState');
 
 /** Dữ liệu file tự lưu của 1 học viên cho 1 file (thay localStorage, xem utils/storageBridge.client.js). */
 const stateId = (userId, pageId) => `${userId}_${pageId}`;
@@ -196,7 +197,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
     const st = await db.find('htmlPageStates', stateId(user.id, page.id));
     head = bridgeScript(st ? st.data : null);
   }
-  return streamHtml(res, file, head);
+  return streamHtml(res, exposeState(file), head);
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).
