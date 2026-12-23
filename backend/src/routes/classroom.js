@@ -10,11 +10,14 @@ const { mediaUpload } = require('../middleware/upload');
 const asyncHandler = require('../utils/asyncHandler');
 const access = require('../utils/access');
 const attendance = require('../services/attendanceQueue');
+const store = require('../services/attendanceStore');
 
 const readClient = (name) => fs.readFileSync(path.join(__dirname, '..', 'utils', name), 'utf8');
 const GUARD_CLIENT = readClient('attendanceGuard.client.js');
 const TUTORING_CLIENT = readClient('attendanceTutoring.client.js');
+const MERGE_CLIENT = readClient('attendanceMerge.js');
 const SYNC_CLIENT = readClient('attendanceSync.client.js');
+const STORE_CLIENT = readClient('attendanceStore.client.js');
 /** Nối script vào cuối file HTML lúc phục vụ: admin tải bản HTML mới lên thì phần thêm này vẫn còn. */
 const withScripts = (html, ...scripts) => `${html}
 ${scripts.map((s) => `<script>${s.replace(/<\/script/gi, '<\\/script')}</script>`).join('\n')}
@@ -140,8 +143,13 @@ router.get('/versions/:id/file', adminOnly, asyncHandler(async (req, res) => {
 }));
 
 router.get('/token', requireAuth, requireRole('admin', 'teacher'), (req, res) => {
-  res.json({ token: jwt.sign({ sub: req.user.id, jti: req.jti, classroom: true }, JWT_SECRET, { expiresIn: '5m' }) });
+  res.json({
+    token: jwt.sign({ sub: req.user.id, jti: req.jti, classroom: true }, JWT_SECRET, { expiresIn: '5m' }),
+    dataToken: dataToken(req.user.id, req.jti)
+  });
 });
+/** Mã để trang điểm danh gọi máy chủ; vẫn mất hiệu lực ngay khi đăng xuất hoặc khoá tài khoản. */
+const dataToken = (sub, jti) => jwt.sign({ sub, jti, classroomSync: true }, JWT_SECRET, { expiresIn: '24h' });
 
 /** Ứng dụng cần script CDN/Firebase của nó: bỏ CSP mặc định, chỉ giới hạn trang được nhúng. */
 function setAppHeaders(res) {
@@ -155,11 +163,15 @@ function setAppHeaders(res) {
  * Bản công khai cho mục "Điểm danh" ở menu trang chủ: ai cũng mở được, file HTML tự có mật khẩu
  * riêng nên không cần đăng nhập web. Không cho máy tìm kiếm lập chỉ mục.
  */
+router.get('/public-info', asyncHandler(async (req, res) => res.json({ needLogin: await store.isServer() })));
+
 router.get('/public', asyncHandler(async (req, res) => {
   setAppHeaders(res);
   res.set('X-Robots-Tag', 'noindex, nofollow');
+  // Dữ liệu đã chuyển về máy chủ web: bắt buộc đăng nhập, không phát file HTML cho người ngoài nữa.
+  if (await store.isServer()) return res.status(403).send('Trang điểm danh cần đăng nhập tài khoản quản trị hoặc giáo viên.');
   // Mục "Học viên gia sư" có cả ở đây (chỉ là giao diện, dữ liệu vẫn sau mật khẩu của file); phần nhận khách mới thì không.
-  res.type('html').send(withScripts((await readCurrent(await getConfig())).toString('utf8'), GUARD_CLIENT, TUTORING_CLIENT));
+  return res.type('html').send(withScripts((await readCurrent(await getConfig())).toString('utf8'), GUARD_CLIENT, TUTORING_CLIENT));
 }));
 
 router.get('/view', asyncHandler(async (req, res) => {
@@ -177,13 +189,13 @@ router.get('/view', asyncHandler(async (req, res) => {
   if (user.role !== 'admin' && user.role !== 'teacher') return res.status(403).send('Bạn không có quyền xem trang này.');
 
   setAppHeaders(res);
-  // Nối script thêm học viên vừa thanh toán vào danh sách (chỉ bản cho staff, không có ở bản công khai).
-  const syncToken = jwt.sign({ sub: user.id, jti: payload.jti, classroomSync: true }, JWT_SECRET, { expiresIn: '24h' }); // vẫn mất hiệu lực ngay khi đăng xuất
-  const script = SYNC_CLIENT
-    .replace('__BASE__', JSON.stringify(req.baseUrl))
-    .replace('__TOKEN__', JSON.stringify(syncToken));
+  const fill = (code) => code.replace('__BASE__', JSON.stringify(req.baseUrl)).replace('__TOKEN__', JSON.stringify(dataToken(user.id, payload.jti)));
   const html = (await readCurrent(await getConfig())).toString('utf8');
-  res.type('html').send(withScripts(html, GUARD_CLIENT, TUTORING_CLIENT, script));
+  // Nơi lưu là máy chủ: thay Firebase bằng STORE_CLIENT, khách mới do máy chủ tự thêm. Còn Firebase: script nền thêm hộ.
+  const scripts = (await store.isServer())
+    ? [TUTORING_CLIENT, MERGE_CLIENT, fill(STORE_CLIENT)]
+    : [GUARD_CLIENT, TUTORING_CLIENT, MERGE_CLIENT, fill(SYNC_CLIENT)];
+  return res.type('html').send(withScripts(html, ...scripts));
 }));
 
 /** Người gọi phải là admin/GV còn phiên đăng nhập; token chỉ có trong trang điểm danh vừa mở. */
@@ -192,7 +204,7 @@ async function syncUser(token) {
     const p = jwt.verify(String(token || ''), JWT_SECRET);
     if (!p.classroomSync) return null;
     const user = await db.find('users', p.sub);
-    if (!user || (user.role !== 'admin' && user.role !== 'teacher')) return null;
+    if (!user || ['locked', 'pending'].includes(user.status) || (user.role !== 'admin' && user.role !== 'teacher')) return null;
     return (user.activeSessions || []).some((s) => s.jti === p.jti) ? user : null;
   } catch (e) {
     return null;
@@ -206,7 +218,8 @@ router.get('/sync', asyncHandler(async (req, res) => {
   const user = await syncUser(req.query.token);
   if (!user) return res.status(401).json({ error: 'Phiên không hợp lệ' });
   res.set('Cache-Control', 'no-store');
-  res.json({
+  if (await store.isServer()) return res.status(410).json({ error: 'Dữ liệu đã chuyển về máy chủ web' });
+  return res.json({
     orders: (await attendance.pending()).map((q) => ({ id: q.id, orderId: q.orderId, student: q.student })),
     leads: canSeeLeads(user) ? await attendance.pendingLeads() : []
   });
@@ -220,6 +233,54 @@ router.post('/sync/ack', asyncHandler(async (req, res) => {
   const count = (await attendance.markSynced(ids)).length + (await attendance.markLeads(leads));
   if (count) await db.logActivity(user.id, 'attendance_sync', { count });
   res.json({ synced: count });
+}));
+
+// ---------- Dữ liệu điểm danh trên máy chủ web (services/attendanceStore.js) ----------
+const storeRoute = (fn) => asyncHandler(async (req, res) => {
+  try { await fn(req, res); } catch (e) {
+    if (!(e instanceof store.StoreError)) throw e;
+    res.status(e.status).json({ error: e.message });
+  }
+});
+const dataUser = asyncHandler(async (req, res, next) => {
+  req.dataUser = await syncUser(req.get('X-Classroom-Token'));
+  if (!req.dataUser) return res.status(401).json({ error: 'Phiên không hợp lệ' });
+  res.set('Cache-Control', 'no-store');
+  return next();
+});
+
+router.get('/data', dataUser, storeRoute(async (req, res) => {
+  const doc = await store.read(Number(req.query.since) || 0);
+  if (!doc) return res.status(204).end();
+  return res.json(doc);
+}));
+router.put('/data', dataUser, storeRoute(async (req, res) => {
+  const result = await store.save(Number(req.body?.base), req.body?.app);
+  res.status(result.conflict ? 409 : 200).json(result);
+}));
+
+const currentHtml = async () => (await readCurrent(await getConfig())).toString('utf8');
+const sendStatus = async (res) => res.json(await store.status(await currentHtml()));
+router.get('/store', adminOnly, storeRoute(async (req, res) => sendStatus(res)));
+router.post('/store/import', adminOnly, storeRoute(async (req, res) => {
+  await store.importFirebase(await currentHtml());
+  await db.logActivity(req.user.id, 'attendance_store', { mode: 'server' });
+  await sendStatus(res);
+}));
+router.post('/store/back', adminOnly, storeRoute(async (req, res) => {
+  await store.backToFirebase();
+  await db.logActivity(req.user.id, 'attendance_store', { mode: 'firebase' });
+  await sendStatus(res);
+}));
+router.get('/store/backups/:id/file', adminOnly, storeRoute(async (req, res) => {
+  const data = await store.backupData(req.params.id);
+  await db.logActivity(req.user.id, 'attendance_backup_download', { id: req.params.id });
+  res.set('Cache-Control', 'no-store').json(data);
+}));
+router.post('/store/backups/:id/restore', adminOnly, storeRoute(async (req, res) => {
+  await store.restore(req.params.id);
+  await db.logActivity(req.user.id, 'attendance_restore', { id: req.params.id });
+  await sendStatus(res);
 }));
 
 module.exports = router;

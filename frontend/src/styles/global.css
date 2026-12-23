@@ -2558,3 +2558,6 @@ body:has(.kb-bg) { overflow-x: hidden; }
   .lead-pop { right: 12px; bottom: 12px; }
   .lead-bell span { display: none; }
 }
+.classroom-store { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.classroom-store h3, .classroom-store h4 { margin: 0; }
+.classroom-back { align-self: flex-start; padding: 6px 0; border: 0; background: none; color: var(--ink-soft); font-size: 14px; text-decoration: underline; }

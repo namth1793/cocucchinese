@@ -6,6 +6,7 @@
 const webpush = require('web-push');
 const db = require('../db');
 const access = require('../utils/access');
+const store = require('./attendanceStore');
 
 const KINDS = {
   consultation: { collection: 'consultations', status: 'new', label: 'Đăng ký tư vấn', url: '/admin/consultations', about: (x) => x.interest },
@@ -103,6 +104,7 @@ async function pushLead(kind, item) {
 /** Gọi ngay sau khi lưu khách; chạy nền, lỗi không ảnh hưởng tới khách. */
 function announce(kind, item) {
   pushLead(kind, item).catch((e) => console.error('[khách mới]', e.message));
+  store.absorb().catch((e) => console.error('[điểm danh] thêm khách mới lỗi:', e.message));
 }
 
 const test = async (userId, endpoint) => send(

@@ -1,11 +1,23 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import LeadAlert, { canSeeLeads } from '../../components/LeadAlert';
 import ClassroomVersions from '../../components/ClassroomVersions';
 import { API_BASE } from '../HtmlLesson';
+
+/** Phiên cũ còn ghi trong máy thì trang đăng nhập tưởng đã đăng nhập và quay lại đây: xoá trước rồi mới sang. */
+const reLogin = () => {
+  ['cocuc_token', 'cocuc_user'].forEach((k) => localStorage.removeItem(k));
+  window.location.href = '/login?next=/diem-danh';
+};
+
+/** Gọi thẳng, không qua api: phiên hết hạn thì trả null chứ không bị đẩy ra trang đăng nhập. */
+async function fetchTokens() {
+  const r = await fetch(`${API_BASE}/classroom/token`, { headers: { Authorization: `Bearer ${localStorage.getItem('cocuc_token')}` } });
+  return r.ok ? r.json() : null;
+}
 
 /**
  * Điểm danh học sinh: ứng dụng quản lý lớp (file HTML riêng, admin thay được) mở toàn màn
@@ -21,25 +33,46 @@ export default function AdminClassroom({ isPublic = false }) {
   // Người xem được khách tư vấn mở từ menu công khai cũng dùng bản quản trị, để khách mới tự vào danh sách.
   const wantsLeads = isPublic && canSeeLeads(user);
 
+  const isStaff = !!user && (user.role === 'admin' || user.role === 'teacher');
+  const [needLogin, setNeedLogin] = useState(false);
+  const frameRef = useRef(null);
+
   // Thêm mốc thời gian để iframe luôn tải lại đúng bản đang dùng.
-  const loadApp = useCallback(() => {
+  const loadApp = useCallback(async () => {
     setError('');
-    // Bản công khai (menu trang chủ): file HTML tự có mật khẩu, không cần token đăng nhập.
-    const openPublic = () => setSrc(`${API_BASE}/classroom/public?t=${Date.now()}`);
     const openStaff = (token) => setSrc(`${API_BASE}/classroom/view?token=${encodeURIComponent(token)}&t=${Date.now()}`);
-    if (wantsLeads) {
-      // Gọi thẳng, không qua api: phiên hết hạn thì vẫn mở bản công khai chứ không bị đẩy ra trang đăng nhập.
-      fetch(`${API_BASE}/classroom/token`, { headers: { Authorization: `Bearer ${localStorage.getItem('cocuc_token')}` } })
-        .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-        .then((d) => openStaff(d.token))
-        .catch(() => { setExpired(true); openPublic(); });
+    if (!isPublic) {
+      api.get('/classroom/token').then((res) => openStaff(res.data.token))
+        .catch(() => setError('Không tải được trang điểm danh, vui lòng thử lại.'));
       return;
     }
-    if (isPublic) { openPublic(); return; }
-    api.get('/classroom/token')
-      .then((res) => openStaff(res.data.token))
-      .catch(() => setError('Không tải được trang điểm danh, vui lòng thử lại.'));
-  }, [isPublic, wantsLeads]);
+    // Menu công khai. Dữ liệu còn ở Firebase: file HTML tự có mật khẩu, ai cũng mở được; người xem được khách tư vấn
+    // dùng bản quản trị để khách mới tự vào danh sách. Đã chuyển về máy chủ web: bắt buộc đăng nhập.
+    try {
+      const info = await fetch(`${API_BASE}/classroom/public-info`).then((r) => r.json());
+      if (wantsLeads || (info.needLogin && isStaff)) {
+        const tokens = await fetchTokens();
+        if (tokens) { openStaff(tokens.token); return; }
+        setExpired(true);
+      }
+      if (info.needLogin) setNeedLogin(true);
+      else setSrc(`${API_BASE}/classroom/public?t=${Date.now()}`);
+    } catch (e) {
+      setError('Không tải được trang điểm danh, vui lòng thử lại.');
+    }
+  }, [isPublic, wantsLeads, isStaff]);
+
+  // Phiên trong trang điểm danh hết hạn: đã đăng nhập lại (kể cả ở tab khác) thì gửi mã mới vào, không phải tải lại.
+  useEffect(() => {
+    const onMessage = async (e) => {
+      const frame = frameRef.current;
+      if (e.data !== 'hsk-classroom-token' || !frame || e.source !== frame.contentWindow) return;
+      const tokens = await fetchTokens().catch(() => null);
+      if (tokens) frame.contentWindow.postMessage({ hskClassroomToken: tokens.dataToken }, new URL(frame.src, window.location.href).origin);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
   useEffect(() => { loadApp(); }, [loadApp]);
@@ -51,7 +84,7 @@ export default function AdminClassroom({ isPublic = false }) {
           <ArrowLeft size={16} /> <span>{isPublic ? 'Về trang chủ' : 'Về trang quản trị'}</span>
         </button>
         <div className="html-viewer-title">Điểm danh học sinh</div>
-        {expired ? <Link to="/login" className="html-viewer-back">Đăng nhập lại để nhận khách mới</Link> : <LeadAlert />}
+        {expired ? <button type="button" className="html-viewer-back" onClick={reLogin}>Đăng nhập lại</button> : <LeadAlert />}
         {user?.role === 'admin' && (
           <button type="button" className="html-viewer-back classroom-update" onClick={() => setPanelOpen(true)}>
             <Upload size={16} /> Cập nhật HTML
@@ -59,8 +92,14 @@ export default function AdminClassroom({ isPublic = false }) {
         )}
       </div>
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
-      {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải...</p>}
-      {src && !error && <iframe key={src} title="Điểm danh học sinh" src={src} allow="autoplay; fullscreen" className="html-viewer-frame" />}
+      {needLogin && (
+        <div className="empty-state" style={{ padding: 40 }}>
+          <p>Trang điểm danh dành cho quản trị và giáo viên. Bạn đăng nhập để xem.</p>
+          <button type="button" className="btn-primary" onClick={reLogin}>Đăng nhập</button>
+        </div>
+      )}
+      {!error && !needLogin && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải...</p>}
+      {src && !error && <iframe ref={frameRef} key={src} title="Điểm danh học sinh" src={src} allow="autoplay; fullscreen" className="html-viewer-frame" />}
       {panelOpen && <ClassroomVersions onClose={closePanel} onChanged={loadApp} />}
     </div>
   );
