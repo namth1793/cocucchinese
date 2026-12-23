@@ -291,9 +291,13 @@ async function buildMeta(pathname, site, api) {
     if (d.wordCount) parts.push(`${d.wordCount} từ vựng`);
     if (d.grammarCount) parts.push(`${d.grammarCount} điểm ngữ pháp`);
     parts.push('Luyện nghe, nói, đọc, viết và bài tập');
-    // Mô tả đã viết đủ dài thì dùng nguyên câu; mô tả ngắn mới ghép thêm tên khoá, số từ.
+    // Mô tả đã viết đủ dài thì dùng nguyên câu. Mô tả chỉ vài chữ ("Quốc tịch") thì lấy đoạn tóm tắt mở đầu
+    // phần giới thiệu; không có nữa mới ghép tên khoá, số từ.
     const own = String(d.description || '').trim();
-    const desc = own.length >= 80 ? own : own ? `${own} · ${parts.join(' · ')}` : parts.join(' · ');
+    const intro = String(d.content || '').trim().split(/\n{2,}/)[0].trim();
+    const desc = own.length >= 80 ? own
+      : intro.length >= 80 ? intro
+        : own ? `${own} · ${parts.join(' · ')}` : parts.join(' · ');
     // Bài trước / bài tiếp: thẻ <link rel> trong <head> + liên kết <a href> thật trong trang để Google
     // đi lần lượt qua các bài (và hiểu chúng thuộc cùng khoá) mà không cần chạy JavaScript.
     const lessonUrl = (l) => `/lessons/${encodeURIComponent(l.id)}`;
