@@ -14,6 +14,7 @@ const FIXED = {
   '/courses': 'Khoá học tiếng Trung HSK, YCT, giao tiếp online | HSK 360',
   '/tai-lieu': 'Tài liệu học tiếng Trung miễn phí: giáo trình, đề thi HSK | HSK 360',
   '/gia-su-tieng-trung': 'Gia sư tiếng Trung tại Hà Nội và online 1 kèm 1 | HSK 360',
+  '/lich-khai-giang': 'Lịch khai giảng các lớp tiếng Trung | HSK 360',
   '/bai-viet': 'Kiến thức học tiếng Trung, kinh nghiệm thi HSK | HSK 360',
   '/lop-hoc-online': 'Phòng học tiếng Trung online qua Google Meet | HSK 360'
 };
@@ -31,7 +32,7 @@ async function titleFor(pathname) {
     }
     return cache.get(key);
   }
-  m = pathname.match(/^\/courses\/([^/]+)\/?$/);
+  m = pathname.match(/^\/(?:courses|levels)\/([^/]+)\/?$/);
   if (m) {
     const key = 'c:' + m[1];
     if (!cache.has(key)) {
@@ -47,6 +48,16 @@ async function titleFor(pathname) {
     if (!cache.has(key)) {
       cache.set(key, api.get(`/mock-exams/${m[1]}`)
         .then(({ data }) => `${data.title} – Phòng thi ảo ${data.hskLabel || (data.room === 'hskk' ? 'HSKK' : 'HSK')} | HSK 360`)
+        .catch(() => DEFAULT_TITLE));
+    }
+    return cache.get(key);
+  }
+  m = pathname.match(/^\/tests\/([^/]+)\/?$/);
+  if (m) {
+    const key = 't:' + m[1];
+    if (!cache.has(key)) {
+      cache.set(key, api.get(`/course-tests/${encodeURIComponent(m[1])}/meta`)
+        .then(({ data }) => `${data.title.replace(/_+/g, ' ').trim()}${data.courseName ? ` (${data.courseName})` : ''} | HSK 360`)
         .catch(() => DEFAULT_TITLE));
     }
     return cache.get(key);
