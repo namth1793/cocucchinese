@@ -22,7 +22,7 @@ const cache = new Map();
 async function titleFor(pathname) {
   if (FIXED[pathname.replace(/\/+$/, '')]) return FIXED[pathname.replace(/\/+$/, '')];
   let m = pathname.match(/^\/lessons\/([^/]+)/);
-  if (m && !/\/html\//.test(pathname)) {
+  if (m) {
     const key = 'l:' + m[1];
     if (!cache.has(key)) {
       cache.set(key, api.get(`/lessons/${encodeURIComponent(m[1])}/meta`)

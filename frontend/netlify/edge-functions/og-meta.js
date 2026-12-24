@@ -339,7 +339,8 @@ async function buildMeta(pathname, site, api) {
     ].join('');
     return {
       extra,
-      body,
+      // Trang làm bài (/lessons/:id/html/:pageId) chỉ cần thẻ xem trước link, không dựng sẵn chữ giới thiệu.
+      body: /\/html\//.test(path) ? '' : body,
       title: `${d.title} | ${d.courseName ? d.courseName + ' – ' : ''}${SITE_NAME}`,
       ogTitle: d.courseName ? `${d.title} (${d.courseName})` : d.title,
       description: clip(desc, 200),
@@ -467,6 +468,5 @@ export default async (request, context) => {
 
 export const config = {
   path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
-  excludedPath: ['/lessons/*/html/*'],
   onError: 'bypass'
 };
