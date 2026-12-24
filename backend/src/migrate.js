@@ -440,4 +440,41 @@ async function moveCnnWriting() {
   console.log(`[migrate] ${key}: ${canMove ? 'chuyển file luyện viết CNN về đúng khoá' : 'không có gì để chuyển'}`);
 }
 
-module.exports = { shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
+/**
+ * Tạo sẵn chỗ up sách bài tập cho HSK 4 2.0, HSK 4 và HSK 5 (chạy 1 lần), admin chỉ việc up file HTML.
+ * Gắn thẳng workbookOf theo id khoá chính vì HSK 4 và HSK 4 2.0 cùng mã "HSK4". Khoá đã có sách bài tập
+ * (kể cả đang ẩn) thì không tạo thêm; cấp độ trùng mã mà chưa gắn vào khoá nào thì gắn lại cho đúng.
+ */
+async function seedWorkbooks() {
+  const key = 'workbooks-hsk45-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { workbookParentId } = require('./utils/workbooks');
+  const done = [];
+  for (const { parentId, code, name } of [
+    { parentId: 'fb90a55e-6bbf-4f5f-879b-e8c2a5eaa1bd', code: 'HSK4-2.0-SBT', name: 'Sách bài tập HSK 4 2.0' },
+    { parentId: '3264f47a-634f-49c6-9f11-639250880bad', code: 'HSK4-SBT', name: 'Sách bài tập HSK 4' },
+    { parentId: '85d9e7d9-188c-4101-be41-0488800126a1', code: 'HSK5-SBT', name: 'Sách bài tập HSK 5' }
+  ]) {
+    const levels = await db.all('levels');
+    const parent = levels.find((l) => l.id === parentId);
+    if (!parent) { done.push(`${name}: không thấy khoá chính`); continue; }
+    if (levels.some((l) => workbookParentId(l, levels) === parentId)) { done.push(`${name}: đã có`); continue; }
+    const same = levels.find((l) => String(l.code || '').trim().toUpperCase() === code && !workbookParentId(l, levels));
+    if (same) {
+      await db.update('levels', same.id, { workbookOf: parentId });
+      done.push(`${name}: gắn cấp độ có sẵn`);
+      continue;
+    }
+    await db.insert('levels', {
+      code, name, type: 'HSK', category: 'hsk_hskk', group: 'HSK 3.0', order: parent.order ?? 1, workbookOf: parentId,
+      // Khoá chính đang khoá / mở thế nào thì sách bài tập theo như vậy.
+      ...(Number.isInteger(parent.freeLessons) ? { freeLessons: parent.freeLessons } : {})
+    });
+    done.push(`${name}: tạo mới`);
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: ${done.join('; ')}`);
+}
+
+module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
