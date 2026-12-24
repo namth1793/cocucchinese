@@ -546,19 +546,21 @@ router.post('/', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   res.status(201).json({ ...summary(exam), sections: exam.sections || [] });
 }));
 
+/** Đề vừa được hiện cho học viên: bài viết SEO tự viết đang nháp (vì đề còn ẩn) thì đăng luôn. */
+async function publishIntro(exam) {
+  const post = exam.introPostId ? await db.find('posts', exam.introPostId) : null;
+  if (post && post.status === 'draft' && post.autoPublishWithExam) {
+    await db.update('posts', post.id, { status: 'published', publishedAt: new Date().toISOString(), autoPublishWithExam: false });
+  }
+}
+
 router.put('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const exam = await db.find('mockExams', req.params.id);
   if (!exam) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
   const patch = cleanExam(req.body || {}, true);
   if (patch.levelId && !(await db.find('levels', patch.levelId))) return res.status(400).json({ error: 'Khoá học không hợp lệ' });
   const updated = await db.update('mockExams', exam.id, patch);
-  // Đề vừa được hiện cho học viên: bài viết SEO tự viết đang nháp (vì đề còn ẩn) thì đăng luôn.
-  if (patch.published === true && updated.introPostId) {
-    const post = await db.find('posts', updated.introPostId);
-    if (post && post.status === 'draft' && post.autoPublishWithExam) {
-      await db.update('posts', post.id, { status: 'published', publishedAt: new Date().toISOString(), autoPublishWithExam: false });
-    }
-  }
+  if (patch.published === true) await publishIntro(updated);
   res.json({ ...summary(updated), sections: updated.sections || [] });
 }));
 
@@ -721,9 +723,12 @@ router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file')
   try {
     const name = Buffer.from(req.file.originalname, 'latin1').toString('utf8');
     const { key } = await storage.saveHtmlPage(exam.id, req.file.path, name);
+    // File đầu tiên của đề: hiện luôn cho học viên. Thay file sau này thì giữ nguyên ẩn / hiện như admin đã đặt.
     const updated = await db.update('mockExams', exam.id, {
-      kind: 'html', fileKey: key, originalName: name, size: req.file.size, version: (exam.version || 0) + 1
+      kind: 'html', fileKey: key, originalName: name, size: req.file.size, version: (exam.version || 0) + 1,
+      ...(exam.fileKey ? {} : { published: true })
     });
+    if (!exam.fileKey) await publishIntro(updated);
     if (exam.fileKey) await storage.deleteHtmlPage(exam.id, exam.fileKey).catch((e) => console.error('Xoá file đề cũ lỗi:', e.message));
     await db.logActivity(req.user.id, 'upload_mock_exam_html', { examId: exam.id, name });
     res.json({ ...summary(updated), sections: updated.sections || [] });
