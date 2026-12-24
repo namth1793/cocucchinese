@@ -234,7 +234,7 @@ const toForm = (exam) => ({
 });
 
 /** Đề dạng file HTML: tải lên / thay file. Điểm do file tự chấm gửi về như bài kiểm tra HTML. */
-function HtmlUpload({ examId, form, onUploaded }) {
+function HtmlUpload({ examId, form, beforeUpload, onUploaded }) {
   const ref = useRef(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -245,6 +245,7 @@ function HtmlUpload({ examId, form, onUploaded }) {
     if (!/\.html?$/i.test(file.name)) { setErr('Chỉ nhận file .html hoặc .htm'); return; }
     setBusy(true); setErr('');
     try {
+      await beforeUpload();
       const fd = new FormData();
       fd.append('file', file);
       const { data } = await api.post(`/mock-exams/${examId}/file`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
@@ -257,7 +258,7 @@ function HtmlUpload({ examId, form, onUploaded }) {
     <div className="mx-ed-sec">
       <h3 style={{ margin: '0 0 8px', fontSize: 16 }}>File đề HTML</h3>
       <p style={{ fontSize: 13.5, color: 'var(--ink-soft)', marginTop: 0 }}>
-        {form.hasFile ? <>Đang dùng: <b>{form.originalName}</b> (bản {form.version})</> : 'Chưa có file. Chọn file .html của đề (file tự chứa, có nút nộp bài và hiện điểm).'}
+        {form.hasFile ? <>Đang dùng: <b>{form.originalName}</b> (bản {form.version})</> : 'Chưa có file. Chọn file .html của đề (file tự chứa, có nút nộp bài và hiện điểm). Tải xong đề hiện luôn cho học viên.'}
       </p>
       <button type="button" className="btn-primary" onClick={() => ref.current.click()} disabled={busy}>{busy ? 'Đang tải lên…' : form.hasFile ? 'Thay file khác' : 'Chọn file HTML'}</button>
       {err && <p style={{ color: 'var(--primary)' }}>{err}</p>}
@@ -535,7 +536,13 @@ function ExamEditor({ examId }) {
           </div>
         </div>
       )}
-      {form.kind === 'html' && <HtmlUpload examId={examId} form={form} onUploaded={(d) => { setForm(toForm(d)); setMsg('Đã tải file đề lên. Đang mở xem trước…'); setPreview(true); }} />}
+      {form.kind === 'html' && <HtmlUpload
+        examId={examId}
+        form={form}
+        // Tên đề, phòng thi vừa sửa phải được lưu trước, vì tải file xong là đề hiện ngay.
+        beforeUpload={async () => { if (changed) await api.put(`/mock-exams/${examId}`, form); }}
+        onUploaded={(d) => { setForm(toForm(d)); setChanged(false); setMsg(`Đã tải file đề lên${d.published ? ', đề đang hiện cho học viên' : ', đề vẫn đang ẩn'}. Đang mở xem trước…`); setPreview(true); }}
+      />}
       {form.kind !== 'html' && form.sections.map((s, i) => (
         <SectionEditor
           key={s.id}
@@ -625,9 +632,14 @@ function HtmlQuickUpload({ onDone }) {
     e.target.value = '';
     if (!file) return;
     if (!/\.html?$/i.test(file.name)) { setErr('Chỉ nhận file .html hoặc .htm'); return; }
+    // Đề hiện ngay sau khi tải, nên hỏi lại nếu tên file ghi cấp khác với phòng đang chọn (VD file HSK2 vào phòng HSK 3).
+    const lv = levelById(examLevel);
+    const inName = `${title} ${file.name}`.match(/(HSKK?)[\s_-]*([1-6])(?!\d)/i);
+    const named = inName && levelById(`${inName[1].toLowerCase()}-${inName[2]}`);
+    if (named && lv && named.id !== lv.id
+      && !window.confirm(`Tên đề ghi ${named.label} nhưng bạn đang chọn phòng ${lv.label}. Vẫn đưa vào phòng ${lv.label}?`)) return;
     setBusy(true); setErr('');
     try {
-      const lv = levelById(examLevel);
       const { data } = await api.post('/mock-exams', {
         title: title.trim() || file.name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '),
         kind: 'html', examLevel, room: lv?.room || 'hsk', durationMinutes: lv?.room === 'hskk' ? 20 : 60, passPercent: 60, free: true, sections: []
@@ -643,7 +655,7 @@ function HtmlQuickUpload({ onDone }) {
   return (
     <div className="card mx-ed" style={{ padding: 16, marginBottom: 14, borderColor: '#BFDBFE' }}>
       <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>⬆ Tải bài tương tác (file HTML) lên</h3>
-      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>Chọn phòng thi rồi chọn file .html. Đề được tạo ở dạng ẩn và mở xem trước ngay; xem xong tick "Hiện cho học viên".</p>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>Chọn phòng thi rồi chọn file .html. Tải xong đề hiện luôn cho học viên và mở xem trước để bạn kiểm tra. Muốn ẩn thì bỏ tick "Hiện cho học viên" rồi lưu.</p>
       <div className="mx-ed-grid">
         <label>Đưa vào phòng thi<LevelSelect value={examLevel} onChange={setExamLevel} /></label>
         <label>Tên đề (bỏ trống = lấy tên file)<input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
