@@ -339,7 +339,8 @@ async function buildMeta(pathname, site, api) {
     ].join('');
     return {
       extra,
-      body,
+      // Trang làm bài (/lessons/:id/html/:pageId) chỉ cần thẻ xem trước link, không dựng sẵn chữ giới thiệu.
+      body: /\/html\//.test(path) ? '' : body,
       title: `${d.title} | ${d.courseName ? d.courseName + ' – ' : ''}${SITE_NAME}`,
       ogTitle: d.courseName ? `${d.title} (${d.courseName})` : d.title,
       description: clip(desc, 200),
@@ -375,8 +376,56 @@ async function buildMeta(pathname, site, api) {
     };
   }
 
-  // ---------- 1 khoá học ----------
-  m = path.match(/^\/courses\/([^/]+)$/);
+  // ---------- Bài kiểm tra của khoá ----------
+  m = path.match(/^\/tests\/([^/]+)$/);
+  if (m) {
+    const id = decodeURIComponent(m[1]);
+    const d = await getJson(`${api}/api/course-tests/${encodeURIComponent(id)}/meta`);
+    if (!d || !d.title) return null;
+    // Tên lấy từ tên file ("KiemTra_HSK1_Bai1-5_De1") -> bỏ gạch dưới cho dễ đọc.
+    const name = `${d.title.replace(/_+/g, ' ').trim()}${d.courseName ? ` (${d.courseName})` : ''}`;
+    return {
+      title: `${name} | ${SITE_NAME}`, ogTitle: name, noindex: true,
+      description: `Bài kiểm tra tiếng Trung online${d.courseName ? ` khoá ${d.courseName}` : ''}: làm bài trực tiếp trên web, nộp bài là biết điểm.`,
+      image: absoluteImage(d.coverUrl, site, api), url: `${site}/tests/${encodeURIComponent(id)}`, type: 'website', jsonld: []
+    };
+  }
+
+  // ---------- Phòng học online của 1 lớp ----------
+  m = path.match(/^\/lop-hoc-online\/([^/]+)$/);
+  if (m) {
+    const id = decodeURIComponent(m[1]);
+    const rooms = await getJson(`${api}/api/rooms`);
+    const room = Array.isArray(rooms) ? rooms.find((r) => r.id === id) : null;
+    if (!room || !room.name) return null;
+    return {
+      title: `${room.name} - Phòng học online | ${SITE_NAME}`, ogTitle: `${room.name} - Phòng học online`, noindex: true,
+      description: 'Vào lớp học tiếng Trung trực tiếp với giáo viên HSK 360. Đăng nhập bằng tài khoản học viên để vào phòng.',
+      image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website', jsonld: []
+    };
+  }
+
+  // ---------- Trang học phí gửi riêng cho phụ huynh ----------
+  if (/^\/hoc-phi\/[^/]+$/.test(path)) {
+    return {
+      title: `Học phí khoá học | ${SITE_NAME}`, ogTitle: `Học phí khoá học - ${SITE_NAME}`, noindex: true,
+      description: 'Thông tin học phí khoá học tiếng Trung tại HSK 360.',
+      image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website', jsonld: []
+    };
+  }
+
+  // ---------- Lịch khai giảng ----------
+  if (path === '/lich-khai-giang') {
+    return {
+      title: `Lịch khai giảng các lớp tiếng Trung | ${SITE_NAME}`, ogTitle: `Lịch khai giảng lớp tiếng Trung - ${SITE_NAME}`,
+      description: 'Xem lịch khai giảng các lớp tiếng Trung sắp mở, giờ học và hình thức học, giữ chỗ trực tiếp trên web.',
+      image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
+      jsonld: [crumbs(site, [['Trang chủ', '/'], ['Lịch khai giảng', path]])]
+    };
+  }
+
+  // ---------- 1 khoá học (/levels/:id là trang danh sách bài của cùng khoá, dành cho học viên) ----------
+  m = path.match(/^\/(?:courses|levels)\/([^/]+)$/);
   if (m) {
     const id = decodeURIComponent(m[1]);
     const d = await getJson(`${api}/api/courses/${encodeURIComponent(id)}`);
@@ -466,7 +515,6 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
-  excludedPath: ['/lessons/*/html/*'],
+  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/levels/*', '/tests/*', '/hoc-phi/*', '/lich-khai-giang', '/tai-lieu', '/phong-thi', '/phong-thi/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/lop-hoc-online/*', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
   onError: 'bypass'
 };

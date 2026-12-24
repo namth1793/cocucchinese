@@ -202,6 +202,14 @@ router.delete('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   res.json({ success: true });
 }));
 
+// Tên bài + khoá (công khai, như danh sách ở trang khoá học) để link gửi học viên hiện đúng tên trên Zalo.
+router.get('/:id/meta', asyncHandler(async (req, res) => {
+  const test = await db.find('courseTests', req.params.id);
+  if (!test || !test.fileKey || test.published === false) return res.status(404).json({ error: 'Không tìm thấy bài kiểm tra' });
+  const level = await db.find('levels', test.levelId);
+  res.json({ id: test.id, title: test.title, courseName: level ? level.name : '', coverUrl: (level && level.coverUrl) || null });
+}));
+
 // Token ngắn hạn để nhúng vào iframe (iframe không gửi được header Authorization).
 router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
   const test = await db.find('courseTests', req.params.id);
