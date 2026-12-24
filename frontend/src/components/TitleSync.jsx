@@ -41,6 +41,16 @@ async function titleFor(pathname) {
     }
     return cache.get(key);
   }
+  m = pathname.match(/^\/phong-thi\/([0-9a-f-]{36})\/?$/i);
+  if (m) {
+    const key = 'e:' + m[1];
+    if (!cache.has(key)) {
+      cache.set(key, api.get(`/mock-exams/${m[1]}`)
+        .then(({ data }) => `${data.title} – Phòng thi ảo ${data.hskLabel || (data.room === 'hskk' ? 'HSKK' : 'HSK')} | HSK 360`)
+        .catch(() => DEFAULT_TITLE));
+    }
+    return cache.get(key);
+  }
   return DEFAULT_TITLE;
 }
 
