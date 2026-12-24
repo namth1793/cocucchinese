@@ -86,6 +86,19 @@ function organization(site, home) {
   return org;
 }
 
+/**
+ * Chữ dựng sẵn trong trang cho máy đọc không chạy JavaScript (ChatGPT, Perplexity, Claude...).
+ * Chỉ đưa đúng nội dung người xem cũng thấy; React vẽ lại toàn bộ #root ngay khi chạy.
+ */
+const ssrPage = (crumbItems, inner) => {
+  const nav = crumbItems.map(([name, path]) => `<a href="${escapeHtml(path)}">${escapeHtml(name)}</a>`).join(' / ');
+  return `<main class="site-wrap free-docs kb">${nav ? `<nav class="free-docs-crumb">${nav}</nav>` : ''}${inner}</main>`;
+};
+const linkList = (items) => (items.length
+  ? `<ul>${items.map(([name, path, desc]) => `<li><a href="${escapeHtml(path)}">${escapeHtml(name)}</a>${desc ? `: ${escapeHtml(clip(desc, 200))}` : ''}</li>`).join('')}</ul>` : '');
+const postLinks = (items) => linkList((items || []).map((p) => [p.title, `/bai-viet/${encodeURIComponent(p.slug)}`, p.description]));
+const courseLinks = (items) => linkList((Array.isArray(items) ? items : []).map((c) => [c.name, `/courses/${encodeURIComponent(c.id)}`, c.description || (c.lessonCount ? `${c.lessonCount} bài` : '')]));
+
 async function buildMeta(pathname, site, api) {
   const home = await getJson(`${api}/api/homepage`);
   const path = pathname.replace(/\/+$/, '') || '/';
@@ -94,7 +107,14 @@ async function buildMeta(pathname, site, api) {
   if (path === '/') {
     const seo = (home && home.seo) || {};
     const hero = (home && home.hero) || {};
+    const courses = await getJson(`${api}/api/courses`);
+    const e = escapeHtml;
     return {
+      body: hero.title1 ? ssrPage([], [
+        `<h1>${e(hero.title1)} ${e(hero.title2)}</h1><p>${e(hero.promo)}</p>`,
+        Array.isArray(courses) && courses.length ? `<h2>${e(home.courses?.title || 'Khoá học')}</h2>${courseLinks(courses)}` : '',
+        (home.faq || []).map((x) => `<h3>${e(x.q)}</h3><p>${e(x.a)}</p>`).join('')
+      ].join('')) : '',
       title: seo.title || `${SITE_NAME} - Học tiếng Trung HSK, YCT online từ cơ bản đến nâng cao`,
       ogTitle: seo.title || `${SITE_NAME} - Học tiếng Trung HSK, YCT online`,
       description: clip(seo.description || hero.promo || 'Học tiếng Trung online theo giáo trình chuẩn HSK, YCT: từ vựng, ngữ pháp, luyện nghe nói, đề thi thử. Học thử miễn phí, học mọi lúc mọi nơi.', 200),
@@ -106,7 +126,9 @@ async function buildMeta(pathname, site, api) {
 
   // ---------- Danh sách khoá học ----------
   if (path === '/courses') {
+    const courses = await getJson(`${api}/api/courses`);
     return {
+      body: Array.isArray(courses) && courses.length ? ssrPage([['Trang chủ', '/']], `<h1>Các khoá học tiếng Trung</h1>${courseLinks(courses)}`) : '',
       title: `Khoá học tiếng Trung HSK, YCT, giao tiếp online | ${SITE_NAME}`,
       ogTitle: `Các khoá học tiếng Trung - ${SITE_NAME}`,
       description: 'Lộ trình học tiếng Trung từ HSK 1 đến HSK 6, YCT cho trẻ em, HSKK và giao tiếp. Học thử miễn phí các bài đầu, đăng ký là học ngay.',
@@ -235,7 +257,9 @@ async function buildMeta(pathname, site, api) {
 
   // ---------- Kho kiến thức (danh sách bài viết) ----------
   if (path === '/bai-viet') {
+    const posts = await getJson(`${api}/api/posts`);
     return {
+      body: posts?.items?.length ? ssrPage([['Trang chủ', '/']], `<h1>Kiến thức học tiếng Trung</h1>${postLinks(posts.items)}`) : '',
       title: `Kiến thức học tiếng Trung, kinh nghiệm thi HSK | ${SITE_NAME}`,
       ogTitle: `Kho kiến thức tiếng Trung - ${SITE_NAME}`,
       description: 'Bài viết về từ vựng, ngữ pháp, kinh nghiệm tự học và luyện thi HSK, YCT, HSKK do giáo viên HSK 360 biên soạn.',
@@ -253,6 +277,7 @@ async function buildMeta(pathname, site, api) {
     if (!c || !c.name) return null;
     const url = `${site}/bai-viet/chuyen-muc/${encodeURIComponent(slug)}`;
     return {
+      body: ssrPage([['Trang chủ', '/'], ['Kiến thức', '/bai-viet']], `<h1>${escapeHtml(c.name)}</h1>${c.description ? `<p>${escapeHtml(c.description)}</p>` : ''}${postLinks(c.items)}`),
       title: `${c.name} - Kiến thức tiếng Trung | ${SITE_NAME}`,
       ogTitle: `${c.name} - ${SITE_NAME}`,
       description: clip(c.description || `${c.items?.length || 0} bài viết chuyên mục ${c.name}: ${(c.items || []).slice(0, 4).map((p) => p.title).join('; ')}`, 200),
@@ -281,6 +306,11 @@ async function buildMeta(pathname, site, api) {
       title: `${p.seoTitle || p.title} | ${SITE_NAME}`,
       ogTitle: p.seoTitle || p.title,
       description, image, url, type: 'article',
+      // p.content đã được backend lọc sạch (sanitize-html) khi lưu, trang thật cũng chèn đúng đoạn này.
+      body: ssrPage([['Trang chủ', '/'], ['Kiến thức', '/bai-viet'], ...(p.categoryInfo ? [[p.categoryInfo.name, `/bai-viet/chuyen-muc/${encodeURIComponent(p.categoryInfo.slug)}`]] : [])], [
+        `<article><h1 class="post-h1">${escapeHtml(p.title)}</h1><div class="post-content">${p.content || ''}</div></article>`,
+        p.related?.length ? `<aside><h2>Xem thêm</h2>${linkList(p.related.map((x) => [x.title, `/bai-viet/${encodeURIComponent(x.slug)}`]))}</aside>` : ''
+      ].join('')),
       extra: [
         p.publishedAt && `<meta property="article:published_time" content="${escapeHtml(p.publishedAt)}" />`,
         p.updatedAt && `<meta property="article:modified_time" content="${escapeHtml(p.updatedAt)}" />`
@@ -457,6 +487,10 @@ async function buildMeta(pathname, site, api) {
       description,
       image: absoluteImage(d.coverUrl, site, api),
       url, type: 'website',
+      body: ssrPage([['Trang chủ', '/'], ['Khoá học', '/courses']], [
+        `<h1>${escapeHtml(d.name)}</h1><p>${escapeHtml(d.description || description)}</p>`,
+        d.roadmap?.length ? `<h2>Các bài học</h2>${linkList(d.roadmap.map((l) => [l.title, `/lessons/${encodeURIComponent(l.id)}`, l.description]))}` : ''
+      ].join('')),
       jsonld: [course, crumbs(site, [['Trang chủ', '/'], ['Khoá học', '/courses'], [d.name, `/courses/${encodeURIComponent(id)}`]])]
     };
   }
