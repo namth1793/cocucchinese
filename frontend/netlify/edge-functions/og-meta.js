@@ -16,6 +16,7 @@ const DEFAULT_API_ORIGIN = 'https://cocucchinese-production.up.railway.app';
 const SITE_NAME = 'HSK 360';
 const TIMEOUT_MS = 1500;
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const MISSING_TTL_MS = 30 * 1000; // bài vừa đăng không bị báo "không tìm thấy" thêm 5 phút
 const cache = new Map();
 
 const escapeHtml = (s) =>
@@ -39,7 +40,7 @@ const notFound = (site, path) => ({
 
 async function getJson(url) {
   const hit = cache.get(url);
-  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data;
+  if (hit && Date.now() - hit.at < (hit.data === MISSING ? MISSING_TTL_MS : CACHE_TTL_MS)) return hit.data;
   let data = null;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { accept: 'application/json' } });
@@ -307,18 +308,21 @@ async function buildMeta(pathname, site, api) {
   if (m) {
     const id = decodeURIComponent(m[1]);
     const d = await getJson(`${api}/api/lessons/${encodeURIComponent(id)}/meta`);
+    if (d === MISSING) return notFound(site, path);
     if (!d || !d.title) return null;
     const parts = [d.courseName];
     if (d.wordCount) parts.push(`${d.wordCount} từ vựng`);
     if (d.grammarCount) parts.push(`${d.grammarCount} điểm ngữ pháp`);
-    parts.push('Luyện nghe, nói, đọc, viết và bài tập');
     // Mô tả đã viết đủ dài thì dùng nguyên câu. Mô tả chỉ vài chữ ("Quốc tịch") thì lấy đoạn tóm tắt mở đầu
     // phần giới thiệu; không có nữa mới ghép tên khoá, số từ.
     const own = String(d.description || '').trim();
     const intro = String(d.content || '').trim().split(/\n{2,}/)[0].trim();
     const desc = own.length >= 80 ? own
       : intro.length >= 80 ? intro
-        : own ? `${own} · ${parts.join(' · ')}` : parts.join(' · ');
+        : `${own && own !== d.title ? `${own}. ` : ''}${d.title}${d.total && !/^bài\s*\d/i.test(d.title) ? `, bài ${d.position}/${d.total}` : ''} trong khoá ${parts.filter(Boolean).join(' · ') || SITE_NAME}. Học tiếng Trung online cùng ${SITE_NAME}, xem các bài trước và bài tiếp theo của khoá.`;
+    // Google cắt tiêu đề quá dài: bỏ tên web trước, giữ tên bài và tên khoá.
+    const nameTag = `${d.title}${d.courseName ? ` | ${d.courseName}` : ''}`;
+    const titleTag = `${nameTag}${d.courseName ? ' –' : ' |'} ${SITE_NAME}`;
     // Bài trước / bài tiếp: thẻ <link rel> trong <head> + liên kết <a href> thật trong trang để Google
     // đi lần lượt qua các bài (và hiểu chúng thuộc cùng khoá) mà không cần chạy JavaScript.
     const lessonUrl = (l) => `/lessons/${encodeURIComponent(l.id)}`;
@@ -341,7 +345,7 @@ async function buildMeta(pathname, site, api) {
       extra,
       // Trang làm bài (/lessons/:id/html/:pageId) chỉ cần thẻ xem trước link, không dựng sẵn chữ giới thiệu.
       body: /\/html\//.test(path) ? '' : body,
-      title: `${d.title} | ${d.courseName ? d.courseName + ' – ' : ''}${SITE_NAME}`,
+      title: titleTag.length > 65 ? nameTag : titleTag,
       ogTitle: d.courseName ? `${d.title} (${d.courseName})` : d.title,
       description: clip(desc, 200),
       image: absoluteImage(d.coverUrl, site, api),

@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts } = require('./migrate');
+const { shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -132,6 +132,7 @@ async function start() {
     await seedIfEmpty();
     await runMigrations();
     await applyDefaultCovers();
+    await shrinkLevelCovers().catch((e) => console.error('[migrate] thu nhỏ ảnh bìa khoá lỗi:', e.message));
     await fixMisplacedExam().catch((e) => console.error('[migrate] chuyển phòng đề thi lỗi:', e.message));
     await moveCnnWriting().catch((e) => console.error('[migrate] chuyển bài luyện viết CNN lỗi:', e.message));
     await seedGrammarFolders().catch((e) => console.error('[migrate] tạo thư mục ngữ pháp lỗi:', e.message));

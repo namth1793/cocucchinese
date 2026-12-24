@@ -157,6 +157,26 @@ async function applyDefaultCovers() {
 }
 
 /**
+ * 4 ảnh bìa khoá HSK 1-4 tải lên quá to (1886x2560, ~400KB) làm trang chủ và /courses chậm: thay bằng bản thu nhỏ
+ * trong seed-assets/covers-small (tên file = tên ảnh gốc). Chạy 1 lần, chỉ khi khoá còn dùng đúng ảnh gốc đó; file gốc giữ nguyên.
+ */
+async function shrinkLevelCovers() {
+  const key = 'level-covers-small-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const dir = path.join(__dirname, '..', 'seed-assets', 'covers-small');
+  let done = 0;
+  for (const lv of await db.all('levels')) {
+    const file = path.basename(String(lv.coverUrl || ''));
+    if (!file || !fs.existsSync(path.join(dir, file))) continue;
+    const { url } = await storage.saveCover(fs.readFileSync(path.join(dir, file)), file, 'image/jpeg');
+    await db.update('levels', lv.id, { coverUrl: url });
+    done += 1;
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: thu nhỏ ${done} ảnh bìa`);
+}
+
+/**
  * Nạp 3 bài viết mở đầu cho Kho kiến thức (data/starterPosts.js) + ảnh đại diện + 2 chuyên mục.
  * Chạy 1 lần; bài đã có (trùng đường dẫn) thì bỏ qua; quản trị xoá bài sau đó thì không nạp lại.
  */
@@ -420,4 +440,4 @@ async function moveCnnWriting() {
   console.log(`[migrate] ${key}: ${canMove ? 'chuyển file luyện viết CNN về đúng khoá' : 'không có gì để chuyển'}`);
 }
 
-module.exports = { moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
+module.exports = { shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
