@@ -387,4 +387,36 @@ async function fixMisplacedExam() {
   console.log(`[migrate] ${key}: ${moved ? 'chuyển đề HSK2 số 1 về phòng HSK 2' : 'không có gì để chuyển'}`);
 }
 
-module.exports = { fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
+/**
+ * File "Luyện viết CNN 50 đề" bị đặt nhầm ở bài 1 khoá Tiếng Trung công sở -> chuyển sang bài mới trong khoá
+ * "Đề thi viết CNN" (giữ nguyên file, bài làm dở và điểm của học viên). Chạy 1 lần; admin đã tự chuyển thì bỏ qua.
+ */
+async function moveCnnWriting() {
+  const key = 'cnn-writing-move-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const oldLessonId = '6265eefb-ec32-4ab6-9d60-23159c7429ec';
+  const page = await db.find('htmlPages', '042b09e4-ff5f-40e2-a33c-e5f2ba8d350e');
+  const course = await db.find('levels', '7ffa258f-8d1e-4637-a6ee-dba5e1293434');
+  const canMove = !!page && !!course && page.lessonId === oldLessonId;
+  if (canMove) {
+    const { hash, autofill } = require('./services/lessonSeoWriter');
+    const title = 'Luyện viết CNN 50 đề';
+    const siblings = await db.findWhere('lessons', (l) => l.levelId === course.id);
+    // Lần khởi động trước dở dang: dùng lại bài đã tạo.
+    const lesson = siblings.find((l) => l.title === title)
+      || await db.insert('lessons', { levelId: course.id, order: siblings.length + 1, title, description: '', content: '', published: true });
+    await db.update('htmlPages', page.id, { lessonId: lesson.id, title, order: 1 });
+    for (const r of await db.findWhere('testResults', (x) => x.testId === page.id)) {
+      await db.update('testResults', r.id, { lessonId: lesson.id, levelId: course.id });
+    }
+    // Giới thiệu bài cũ do máy viết theo file này nên không còn đúng; chữ admin tự viết thì giữ.
+    const old = await db.find('lessons', oldLessonId);
+    if (old?.autoSeo?.content && old.autoSeo.content === hash(old.content)) await db.update('lessons', old.id, { content: '' });
+    autofill(lesson.id).catch((e) => console.error('[lesson-seo]', e.message));
+    require('./services/lessonCover').autoCoverLater(lesson.id);
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: ${canMove ? 'chuyển file luyện viết CNN về đúng khoá' : 'không có gì để chuyển'}`);
+}
+
+module.exports = { moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
