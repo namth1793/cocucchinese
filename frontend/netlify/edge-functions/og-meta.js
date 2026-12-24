@@ -5,7 +5,7 @@
  * Vì sao cần: trang là React SPA, index.html chỉ có 1 tiêu đề chung. Bot xem trước link (Zalo, Facebook...)
  * không chạy JavaScript; Google có chạy nhưng chậm và không chắc - thẻ nằm sẵn trong HTML là chắc nhất.
  *
- * Trang được xử lý: / · /gia-su-tieng-trung · /courses · /courses/:id · /lessons/:id... · /tai-lieu · /bai-viet · /bai-viet/:slug · /bai-viet/chuyen-muc/:slug
+ * Trang được xử lý: / · /gia-su-tieng-trung · /courses · /courses/:id · /lessons/:id... · /phong-thi · /phong-thi/:id · /tai-lieu · /bai-viet · /bai-viet/:slug · /bai-viet/chuyen-muc/:slug
  * Cách làm: lấy index.html (context.next()), hỏi API backend, thay khối giữa <!--og:start--> và <!--og:end-->.
  * API lỗi / chậm quá 1,5 giây -> trả nguyên index.html, trang vẫn chạy bình thường.
  *
@@ -136,6 +136,27 @@ async function buildMeta(pathname, site, api) {
         : `Đề thi thử ${label} online như thi thật: có đồng hồ, chấm điểm từng kỹ năng nghe, đọc, viết và xem đáp án chi tiết. Miễn phí.`,
       image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
       jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], [`Phòng thi ${label}`, path]])]
+    };
+  }
+
+  // ---------- 1 đề thi: link gửi học viên hiện đúng tên đề + phòng thi ----------
+  const examId = path.match(/^\/phong-thi\/([0-9a-f-]{36})$/i)?.[1];
+  if (examId) {
+    const d = await getJson(`${api}/api/mock-exams/${examId}`);
+    if (!d || !d.title) return null; // đề đang ẩn: admin vẫn mở xem được, nên giữ thẻ chung thay vì báo 404
+    const speak = d.room === 'hskk';
+    const label = d.hskLabel || (speak ? 'HSKK' : 'HSK');
+    const name = `${d.title} – Phòng thi ảo ${label}`;
+    const url = `${site}/phong-thi/${examId}`;
+    const time = d.durationMinutes ? `, thời gian ${d.durationMinutes} phút` : '';
+    const level = /^hskk?-[1-6]$/.test(d.examLevel || '') ? [[`Phòng thi ${label}`, `/phong-thi/cap/${d.examLevel}`]] : [];
+    return {
+      title: `${name} | ${SITE_NAME}`, ogTitle: name,
+      description: clip(d.description || (speak
+        ? `Làm đề ${d.title} trong phòng thi nói ${label} online${time}. Bấm vào link để bắt đầu.`
+        : `Làm đề ${d.title} trong phòng thi ảo ${label} online${time}. Bấm vào link để bắt đầu.`), 200),
+      image: `${site}/og-default.jpg`, url, type: 'website',
+      jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], ...level, [d.title, `/phong-thi/${examId}`]])]
     };
   }
 
@@ -445,7 +466,7 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/cap/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
+  path: ['/', '/gia-su-tieng-trung', '/courses', '/courses/*', '/lessons/*', '/tai-lieu', '/phong-thi', '/phong-thi/*', '/ngu-phap', '/ngu-phap/*', '/bai-viet', '/bai-viet/*', '/lop-hoc-online', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung'],
   excludedPath: ['/lessons/*/html/*'],
   onError: 'bypass'
 };
