@@ -28,7 +28,7 @@ async function draw({ badge, title, sub, hanzi }) {
   x.fillStyle = '#FEE2E2'; x.beginPath(); x.roundRect(100, 205, w + 40, 50, 25); x.fill();
   x.fillStyle = '#B91C1C'; x.fillText(badge, 120, 240);
   let size = 82;
-  do { size -= 2; x.font = `${size}px Nunito900`; } while (Math.max(...title.map((t) => x.measureText(t).width)) > 715);
+  do { size -= 2; x.font = `${size}px Nunito900, NotoSC`; } while (Math.max(...title.map((t) => x.measureText(t).width)) > 715);
   x.fillStyle = '#1F2937';
   title.forEach((t, i) => x.fillText(t, 100, 345 + i * (size + 12)));
   x.font = '32px Nunito700'; x.fillStyle = '#4B5563'; x.fillText(sub, 100, 490);
