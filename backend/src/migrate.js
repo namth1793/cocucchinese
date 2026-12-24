@@ -195,12 +195,13 @@ const seedTutoringPosts = () => seedPosts('tutoring-posts-v1', require('./data/t
 
 /**
  * Bài viết hằng ngày: mỗi file data/dailyPosts/<ngày>.js nạp đúng 1 lần (khoá daily-posts-<ngày>).
+ * Ngày cần thêm bài sau khi file đã nạp thì tạo file <ngày>-2.js.
  * File cũ chạy trước để bài mới nhất đứng đầu; 1 file lỗi không chặn các file còn lại.
  */
 async function seedDailyPosts() {
   const dir = path.join(__dirname, 'data', 'dailyPosts');
   if (!fs.existsSync(dir)) return;
-  for (const file of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.js$/.test(f)).sort()) {
+  for (const file of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}(-\d+)?\.js$/.test(f)).sort()) {
     const day = path.basename(file, '.js');
     await seedPosts(`daily-posts-${day}`, require(path.join(dir, file)), `bài viết ngày ${day}`)
       .catch((e) => console.error(`[migrate] nạp bài viết ngày ${day} lỗi:`, e.message));
