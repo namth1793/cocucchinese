@@ -373,4 +373,18 @@ async function redrawLessonCovers() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
+/**
+ * Đề "HSK2 ĐỀ SỐ 1" (nội dung là đề HSK 2) bị xếp nhầm vào phòng HSK 3 -> chuyển về phòng HSK 2. Chạy 1 lần;
+ * admin đã tự đổi phòng hoặc đổi tên đề thì giữ nguyên.
+ */
+async function fixMisplacedExam() {
+  const key = 'exam-room-fix-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const exam = await db.find('mockExams', 'e0fe111a-13c6-4231-a3b2-bf9a31c83d0f');
+  const moved = !!exam && exam.examLevel === 'hsk-3' && /^HSK\s*2\b/i.test(exam.title || '');
+  if (moved) await db.update('mockExams', exam.id, { examLevel: 'hsk-2', room: 'hsk', hskLabel: 'HSK 2' });
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: ${moved ? 'chuyển đề HSK2 số 1 về phòng HSK 2' : 'không có gì để chuyển'}`);
+}
+
+module.exports = { fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
