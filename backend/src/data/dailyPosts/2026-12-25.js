@@ -179,6 +179,8 @@ ${table(['Chữ', 'Đứng ở đâu', 'Ví dụ', 'Nghĩa'], [
   ])}
 <p>Mẹo cho người Việt: ${zh('的')} thường dịch là "của" hoặc "mà", ${zh('地')} dịch là "một cách", ${zh('得')} dùng khi khen chê việc làm <strong>như thế nào</strong>.</p>
 
+<p>Muốn vừa học vừa làm bài chấm điểm ngay, bạn mở <a href="/lessons/3fc05412-5620-459a-b123-210df45ab57f">bài ngữ pháp HSK 2 về 的 地 得</a> của HSK 360.</p>
+
 <h2>Cách dùng 的: sau nó là danh từ</h2>
 <ul>
 <li>${zh('这是老师的手机。')} Zhè shì lǎoshī de shǒujī. (Đây là điện thoại của cô giáo.)</li>
@@ -236,6 +238,8 @@ ${table(['Chữ', 'Đứng ở đâu', 'Ví dụ', 'Nghĩa'], [
 <li><strong>${zh('地')}:</strong> câu 3, 6. Sau chỗ trống là động từ.</li>
 </ul>
 <p>Câu 7 và câu 8 là cặp dễ nhầm nhất. Nếu bạn làm đúng cả hai thì đã nắm được bài này.</p>
+
+<p>Làm đúng hết rồi thì sang <a href="/lessons/3fc05412-5620-459a-b123-210df45ab57f">bài tập tương tác 的 地 得</a>: 8 dạng luyện tập và 15 câu dịch Việt - Trung. Các điểm ngữ pháp khác nằm trong thư mục <a href="/ngu-phap/hsk-2">ngữ pháp HSK 2</a>.</p>
 
 <h2>Câu hỏi hay gặp</h2>
 <h3>Người Trung Quốc có viết nhầm ba chữ này không?</h3>

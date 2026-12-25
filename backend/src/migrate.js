@@ -228,6 +228,21 @@ async function seedDailyPosts() {
   }
 }
 
+/** Chèn thêm đoạn vào bài đã đăng, theo danh sách trong data/postEdits.js. Mỗi mục chạy một lần. */
+async function applyPostEdits() {
+  const { fields } = require('./routes/posts');
+  for (const { key, slug, before, add } of require('./data/postEdits')) {
+    if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
+    const post = (await db.findWhere('posts', (p) => p.slug === slug))[0];
+    const html = fields({ content: add }).content;
+    if (post && post.content.includes(before) && !post.content.includes(html.trim())) {
+      await db.update('posts', post.id, { content: post.content.replace(before, () => `${html}${before}`) });
+      console.log(`[migrate] đã chèn thêm đoạn vào bài ${slug}`);
+    }
+    await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  }
+}
+
 /**
  * Bài gia sư theo quận + theo từ khoá. Bài "tại Hà Nội" được chèn thêm danh sách link tới các bài này,
  * nhưng chỉ khi nội dung còn nguyên như lúc nạp (quản trị đã sửa thì giữ nguyên bản của quản trị).
@@ -477,4 +492,4 @@ async function seedWorkbooks() {
   console.log(`[migrate] ${key}: ${done.join('; ')}`);
 }
 
-module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts };
+module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits };
