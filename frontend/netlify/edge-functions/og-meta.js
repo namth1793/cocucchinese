@@ -365,6 +365,7 @@ async function buildMeta(pathname, site, api) {
       d.description && !String(d.content || '').startsWith(d.description) ? `<p>${e(d.description)}</p>` : '',
       String(d.content || '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)
         .map((x) => `<p>${e(x).replace(/\n/g, '<br>')}</p>`).join(''),
+      ...(d.articles || []).map((a) => `<p>Đọc thêm: <a href="/bai-viet/${e(encodeURIComponent(a.slug))}">${e(a.title)}</a></p>`),
       '<nav aria-label="Chuyển bài">',
       d.prev ? `<a href="${e(lessonUrl(d.prev))}" rel="prev">← Bài trước: ${e(d.prev.title)}</a> ` : '',
       `<a href="${d.grammarSlug ? `/ngu-phap/${e(encodeURIComponent(d.grammarSlug))}` : `/courses/${e(encodeURIComponent(d.courseId))}`}">${e(d.courseName || 'Khoá học')}${d.total ? ` · Bài ${d.position}/${d.total}` : ''}</a>`,
