@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronRight, Trophy } from 'lucide-react';
+import { BookOpen, ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import ProgressBar from '../components/ProgressBar';
@@ -26,6 +26,28 @@ function LessonIntro({ text }) {
           {open ? 'Thu gọn' : 'Xem thêm'}
         </button>
       )}
+    </section>
+  );
+}
+
+/** Bài viết trên web có link tới bài học này (backend tự tìm). Không có thì không hiện gì. */
+function RelatedArticles({ lessonId }) {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    setItems([]);
+    api.get(`/lessons/${lessonId}/meta`).then((r) => { if (alive) setItems(r.data.articles || []); }).catch(() => {});
+    return () => { alive = false; };
+  }, [lessonId]);
+  if (!items.length) return null;
+  return (
+    <section className="card" style={{ marginTop: 18 }}>
+      <strong>Đọc thêm về bài này</strong>
+      {items.map((a) => (
+        <Link key={a.slug} to={`/bai-viet/${a.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10, minHeight: 28 }}>
+          <BookOpen size={18} style={{ flexShrink: 0 }} />{a.title}
+        </Link>
+      ))}
     </section>
   );
 }
@@ -82,6 +104,8 @@ export default function LessonHome() {
       {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}
 
       {lesson?.content && <LessonIntro key={lessonId} text={lesson.content} />}
+
+      <RelatedArticles lessonId={lessonId} />
 
       <NextLessonBar lessonId={lessonId} />
 

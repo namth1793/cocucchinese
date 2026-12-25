@@ -87,10 +87,12 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
   if (!lesson || lesson.published === false || !level || !access.isOpenCourse(level) || !ready(lesson)) {
     return res.status(404).json({ error: 'Không tìm thấy bài học' });
   }
-  const [words, grammarPoints, siblings] = await Promise.all([
+  const [words, grammarPoints, siblings, posts] = await Promise.all([
     db.findWhere('words', (w) => w.lessonId === lesson.id),
     db.findWhere('grammarPoints', (g) => g.lessonId === lesson.id),
-    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false && ready(l))
+    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false && ready(l)),
+    // Bài viết đã đăng có link tới bài học này -> trang bài học link ngược lại.
+    db.findWhere('posts', (p) => p.status === 'published' && String(p.content || '').includes(`/lessons/${lesson.id}`))
   ]);
   // Bài trước / bài tiếp trong cùng khoá (cùng thứ tự với lộ trình công khai) - để trang bài học
   // và thẻ <link rel="prev/next"> + liên kết thật cho Google (og-meta.js) nối các bài với nhau.
@@ -113,7 +115,8 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
     position: pos + 1,
     total: siblings.length,
     prev: brief(pos > 0 ? siblings[pos - 1] : null),
-    next: brief(pos >= 0 ? siblings[pos + 1] : null)
+    next: brief(pos >= 0 ? siblings[pos + 1] : null),
+    articles: posts.slice(0, 5).map((p) => ({ slug: p.slug, title: p.title }))
   });
 }));
 
