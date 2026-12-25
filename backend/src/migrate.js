@@ -410,6 +410,34 @@ async function redrawLessonCovers() {
 }
 
 /**
+ * Bài ngữ pháp HSK 2 "Bổ ngữ trạng thái với 得 (de)": file bên trong dạy cả 的, 地, 得 nên đổi tên cho đúng nội dung,
+ * kèm mô tả, giới thiệu và ảnh bìa máy vẽ. Chạy 1 lần; admin đã tự đổi tên thì giữ nguyên.
+ */
+async function renameDeLesson() {
+  const key = 'grammar-de-lesson-rename-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const lesson = await db.find('lessons', '3fc05412-5620-459a-b123-210df45ab57f');
+  if (lesson && lesson.title === 'Bổ ngữ trạng thái với 得 (de)') {
+    const { hash } = require('./services/lessonSeoWriter');
+    const title = 'Phân biệt 的 地 得';
+    const description = 'Phân biệt 的 地 得 trong ngữ pháp HSK 2: 的 đứng trước danh từ, 地 đứng trước động từ, 得 đứng sau động từ. Học rồi làm bài tập tương tác, chấm điểm ngay.';
+    const content = `${description}\n\nVí dụ: 我的书 (wǒ de shū) sách của tôi, 高兴地说 (gāoxìng de shuō) vui vẻ nói, 说得很好 (shuō de hěn hǎo) nói rất tốt. Trong bài có 8 dạng luyện tập và 15 câu dịch Việt - Trung.`;
+    await db.update('lessons', lesson.id, {
+      title, description, content,
+      autoSeo: { title, description: hash(description), content: hash(content) },
+      grammar: {
+        ...lesson.grammar, use: 'Chọn đúng chữ "de" theo từ đứng sau hoặc đứng trước nó', group: 'Trợ từ',
+        formula: '的 + danh từ / 地 + động từ / động từ + 得', example: '他高兴地说，他的汉语说得很好。', meaning: 'Anh ấy vui vẻ nói rằng mình nói tiếng Trung rất tốt.'
+      }
+    });
+    const covers = require('./services/lessonCover');
+    if (covers.isAuto(lesson)) await covers.autoCover(lesson.id).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
+    console.log(`[migrate] ${key}: đã đổi tên bài`);
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+/**
  * Đề "HSK2 ĐỀ SỐ 1" (nội dung là đề HSK 2) bị xếp nhầm vào phòng HSK 3 -> chuyển về phòng HSK 2. Chạy 1 lần;
  * admin đã tự đổi phòng hoặc đổi tên đề thì giữ nguyên.
  */
@@ -492,4 +520,4 @@ async function seedWorkbooks() {
   console.log(`[migrate] ${key}: ${done.join('; ')}`);
 }
 
-module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits };
+module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson };
