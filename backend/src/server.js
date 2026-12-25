@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits } = require('./migrate');
+const { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -154,7 +154,8 @@ async function start() {
   // File bài học nạp sẵn: tải ở nền, lỗi đã được ghi log bên trong.
   require('./services/lessonFiles').installLessonFiles();
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
-    .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message));
+    .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message))
+    .then(renameDeLesson).catch((e) => console.error('[migrate] đổi tên bài 的 地 得 lỗi:', e.message));
 }
 
 start();
