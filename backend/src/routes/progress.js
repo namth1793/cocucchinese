@@ -1,12 +1,104 @@
 const express = require('express');
 const db = require('../db');
-const { requireAuth, optionalAuth } = require('../middleware/auth');
+const { requireAuth, optionalAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
+const roadmap = require('../services/roadmap');
+const classRoadmap = require('../services/classRoadmap');
+const { cleanGoal } = require('../services/roadmapGoals');
 
 const router = express.Router();
 
 const { moduleScore } = access;
+
+// Lộ trình của tôi. ?levelId= chỉ lấy 1 khoá (kể cả khoá chưa bắt đầu học).
+router.get('/roadmap', requireAuth, asyncHandler(async (req, res) => {
+  const levelId = req.query.levelId ? String(req.query.levelId) : null;
+  const selfStudy = await roadmap.selfStudyOpen();
+  if (levelId) {
+    const data = await roadmap.forUser(req.user, levelId);
+    return res.json(selfStudy ? data : { ...data, courses: data.courses.map((c) => ({ ...c, goal: null })) });
+  }
+  const classes = await classRoadmap.forStudent(req.user);
+  const own = selfStudy ? await roadmap.forUser(req.user) : { courses: [], others: [] };
+  return res.json({ ...own, selfStudy, classes });
+}));
+
+// Quản trị / giáo viên: bảng theo dõi mọi học viên, và chi tiết từng bài của 1 học viên trong 1 khoá.
+const staffOnly = requireRole('admin', 'teacher');
+router.get('/roadmap/students', requireAuth, staffOnly, asyncHandler(async (req, res) => {
+  res.json(await roadmap.overview());
+}));
+router.get('/roadmap/students/:userId/:levelId', requireAuth, staffOnly, asyncHandler(async (req, res) => {
+  const target = await db.find('users', req.params.userId);
+  if (!target || target.role !== 'student') return res.status(404).json({ error: 'Không tìm thấy học viên' });
+  const { courses } = await roadmap.forUser(target, req.params.levelId);
+  if (!courses.length) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
+  res.json(courses[0]);
+}));
+
+// Điều kiện hoàn thành lộ trình và mức thưởng của từng khoá: chỉ quản trị chính.
+const mainAdmin = requireRole('admin');
+router.get('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  res.json({ on: await roadmap.selfStudyOpen() });
+}));
+router.put('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  await roadmap.setSelfStudy(req.body.on === true);
+  res.json({ on: await roadmap.selfStudyOpen() });
+}));
+
+// Lớp có giáo viên: xem theo quyền trang điểm danh, người có quyền đó điều chỉnh được từng buổi;
+// chỉ quản trị chính được nối lớp với khoá học, tài khoản và đặt số buổi của từng bài.
+const attendanceOnly = asyncHandler(async (req, res, next) => {
+  if (access.canAttendance(await db.find('users', req.user.id))) return next();
+  return res.status(403).json({ code: 'NO_ATTENDANCE', error: 'Tài khoản của bạn chưa được cấp quyền xem điểm danh. Nhờ quản trị chính cấp ở mục Điểm danh, phần "Ai được xem điểm danh".' });
+});
+const sendClasses = async (req, res) => res.json(await classRoadmap.overview(access.isMainAdmin(req.user)));
+router.get('/roadmap/classes', requireAuth, attendanceOnly, asyncHandler(sendClasses));
+router.put('/roadmap/classes/:classId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveLink(req.params.classId, req.body);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/classes/:classId/sessions/:sessionId', requireAuth, attendanceOnly, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveMark(req.params.classId, req.params.sessionId, req.body.mark ?? null);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/courses/:levelId/sessions', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveSessions(req.params.levelId, req.body.sessions);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/classes/:classId/students/:studentId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveMember(req.params.classId, req.params.studentId, req.body.userId ?? null);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+
+router.get('/roadmap/goals', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  res.json(await roadmap.goalList());
+}));
+// applyAll: chép điều kiện sang mọi khoá, riêng mức thưởng của các khoá khác giữ nguyên.
+router.put('/roadmap/goals/:levelId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { goal, error, field } = cleanGoal(req.body.goal || {});
+  if (error) return res.status(400).json({ error, field });
+  const list = await roadmap.goalList();
+  if (!list.some((c) => c.courseId === req.params.levelId)) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
+  for (const c of list) {
+    if (c.courseId === req.params.levelId) await db.update('levels', c.courseId, { roadmapGoal: goal });
+    else if (req.body.applyAll === true) await db.update('levels', c.courseId, { roadmapGoal: { ...goal, reward: c.goal.reward } });
+  }
+  res.json(await roadmap.goalList());
+}));
+// Đánh dấu đã trao / chưa trao thưởng cho học viên đạt đủ điều kiện.
+router.put('/roadmap/awards/:userId/:levelId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const award = (await db.findWhere('roadmapAwards', (a) => a.userId === req.params.userId && a.courseId === req.params.levelId))[0];
+  if (!award) return res.status(404).json({ error: 'Học viên chưa đạt đủ điều kiện' });
+  const givenAt = req.body.given === true ? new Date().toISOString() : null;
+  await db.update('roadmapAwards', award.id, { givenAt });
+  res.json({ givenAt });
+}));
 
 // Ngày theo giờ Việt Nam (UTC+7) để "hôm nay" khớp với học viên, không lệch sau 17h giờ VN.
 const VN_OFFSET = 7 * 3600 * 1000;
@@ -84,7 +176,37 @@ router.post('/:lessonId/ping', requireAuth, access.requireLessonAccess(), asyncH
     const lessons = (doc.lessons || []).includes(lessonId) ? doc.lessons : [...(doc.lessons || []), lessonId];
     await db.update('studyTime', doc.id, { seconds: (doc.seconds || 0) + add, lessons, lastLessonId: lessonId, lastPingAt: new Date(now).toISOString() });
   }
+  // File bài học không tự chấm điểm: đếm riêng thời gian mở file để tính "đã học xong" (services/roadmap.js).
+  const pageId = String((req.body && req.body.timedPageId) || '');
+  if (pageId && add) {
+    const page = await db.find('htmlPages', pageId);
+    if (page && page.lessonId === lessonId) {
+      const prog = await db.getOrCreateProgress(req.user.id, lessonId);
+      const pageSeconds = prog.pageSeconds || {};
+      await db.update('progress', prog.id, { pageSeconds: { ...pageSeconds, [pageId]: (pageSeconds[pageId] || 0) + add } });
+    }
+  }
   res.json({ added: add });
+}));
+
+/**
+ * Video bài giảng: trang xem gửi các đoạn (1% thời lượng, số 0-99) vừa phát. Cộng dồn qua nhiều lần xem,
+ * nên xem nửa hôm nay, nửa ngày mai vẫn đủ; tua qua thì đoạn bị tua không được tính.
+ */
+router.post('/:lessonId/video', requireAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {
+  const lesson = await db.find('lessons', req.params.lessonId);
+  if (!lesson.videoUrl) return res.status(404).json({ error: 'Bài này chưa có video' });
+  const parts = (Array.isArray(req.body.parts) ? req.body.parts : []).filter((n) => Number.isInteger(n) && n >= 0 && n < 100);
+  const prog = await db.getOrCreateProgress(req.user.id, lesson.id);
+  const old = prog.video && prog.video.url === lesson.videoUrl ? prog.video.parts : [];
+  const seen = [...new Set([...old, ...parts])].sort((a, b) => a - b);
+  await db.update('progress', prog.id, { video: { url: lesson.videoUrl, parts: seen, percent: seen.length, at: new Date().toISOString() } });
+  res.json(await roadmap.lessonForUser(req.user.id, lesson.id));
+}));
+
+/** Trạng thái lộ trình của 1 bài: xong chưa, còn thiếu phần nào. */
+router.get('/:lessonId/state', requireAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {
+  res.json(await roadmap.lessonForUser(req.user.id, req.params.lessonId));
 }));
 
 /** Hồ sơ học tập của chính học viên: chỉ số thật lấy từ thời gian học, bài đã học, bài kiểm tra đã nộp. */
@@ -190,8 +312,21 @@ router.post('/:lessonId/html-result', optionalAuth, access.requireLessonAccess()
   if (!ok(score) || !ok(max) || max <= 0 || score > max) return res.status(400).json({ error: 'Điểm không hợp lệ' });
   const prog = await db.getOrCreateProgress(req.user.id, req.params.lessonId);
   const html = (prog.modules && prog.modules.html) || {};
-  const pages = { ...html.pages, [page.id]: { score, max, percent: Math.round((score / max) * 100), at: new Date().toISOString() } };
-  res.json(await db.update('progress', prog.id, { modules: { ...prog.modules, html: { pages } } }));
+  const percent = Math.round((score / max) * 100);
+  const before = (html.pages && html.pages[page.id]) || {};
+  // stage 'test' = điểm mục KIỂM TRA (hoặc bài nộp cả file): tính vào lộ trình, giữ điểm cao nhất từng phần.
+  // 0 điểm = nộp giấy trắng, chưa tính là đã làm.
+  const roadmapPart = {};
+  if (req.body.stage === 'test' && score > 0) {
+    const key = String(req.body.testKey || 'all').slice(0, 40);
+    const total = Number(req.body.testTotal);
+    const tests = before.tests || {};
+    roadmapPart.tests = { ...tests, [key]: { best: Math.max(percent, tests[key] ? tests[key].best : 0), at: new Date().toISOString() } };
+    roadmapPart.testTotal = Number.isInteger(total) && total > 0 && total <= 50 ? total : 1;
+  }
+  const pages = { ...html.pages, [page.id]: { ...before, score, max, percent, at: new Date().toISOString(), ...roadmapPart } };
+  await db.update('progress', prog.id, { modules: { ...prog.modules, html: { pages } } });
+  res.json(await roadmap.lessonForUser(req.user.id, req.params.lessonId));
 }));
 
 router.get('/:lessonId', optionalAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {

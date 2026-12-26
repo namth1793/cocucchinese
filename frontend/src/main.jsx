@@ -21,6 +21,7 @@ import './styles/global.css';
 import './styles/home.css';
 import './styles/home-sales.css';
 import './styles/tutoring.css';
+import './styles/roadmap.css';
 import { startTableLabels } from './utils/tableLabels';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

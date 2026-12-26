@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { GraduationCap, History, Home, MonitorPlay, RotateCcw } from 'lucide-react';
+import { GraduationCap, Route, History, Home, MonitorPlay, RotateCcw } from 'lucide-react';
 
 export default function BottomNav() {
   return (
@@ -11,6 +11,10 @@ export default function BottomNav() {
       <NavLink to="/courses" className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}>
         <span className="bottom-nav-icon"><GraduationCap size={19} /></span>
         <span>Khoá học</span>
+      </NavLink>
+      <NavLink to="/lo-trinh" className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}>
+        <span className="bottom-nav-icon"><Route size={19} /></span>
+        <span>Lộ trình</span>
       </NavLink>
       <NavLink to="/review" className={({ isActive }) => `bottom-nav-item ${isActive ? 'active' : ''}`}>
         <span className="bottom-nav-icon"><RotateCcw size={19} /></span>
