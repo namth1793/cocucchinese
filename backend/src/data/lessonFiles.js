@@ -2,7 +2,24 @@
  * File bài học HTML nạp sẵn vào web (services/lessonFiles.js), mỗi mục chạy 1 lần.
  * File nặng ~10 MB nên không nằm trong kho code: `url` trỏ tới một commit cố định, tải về lúc khởi động
  * và chỉ nhận khi đúng `sha256` (tính trên file đã giải nén). `hide`: id các file cũ của bài cần ẩn.
+ * `lesson`: thông tin để tạo bài học khi bài chưa có.
  */
+const BOYA = require('./boyaLessons');
+const BOYA_SHA = {
+  20: '7a517275ccc9d8107c52267ac968dbd9eda737e0d1fc041aaf8054aec72555d5',
+  21: '4e6c05015633088741e1f249fecadea23d18ba70316a09499810ff3d7bcd54ad',
+  22: '3ff69eb792be75def17bad14c3a69a405757503240f10ab6affe1d797c621aaf',
+  23: 'b554d8b4661cbd859027686757c2e367fcbdb8e35a638eed0c700e96d35ec9f9',
+  24: '2dc8c641f2b70cb694115979b40f3ada6ce09d2fe7ed8f5e0f63dbc40dcc7dcf',
+  25: 'd898a934edff1f07bc9925f0ec5ff43005b14a4577be2aa327fd7a5201a65b1f'
+};
+const boya = (n) => ({
+  key: `boya2-bai${n}-v1`, lessonId: BOYA[n].id, lesson: BOYA[n], title: BOYA[n].title,
+  fileName: `Boya2_Bai_${n}_Bai_hoc_tuong_tac.html`,
+  url: `https://raw.githubusercontent.com/namth1793/cocucchinese/f7238b8860f6a2bd0c676eaa8e0509fb200336bb/lesson-files/boya2-bai${n}.html.gz`,
+  sha256: BOYA_SHA[n], hide: []
+});
+
 module.exports = [
   {
     key: 'yct1-bai03-video-v1',
@@ -12,5 +29,6 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/a1906b4c11bafed7858d524c3620a859620e8534/lesson-files/yct1-bai03.html.gz',
     sha256: '27ff2e73e2877baa0cf5fe58cf1dfc445a4d41fbd000ca0a7d5885d69cd69038',
     hide: ['58f18032-80ff-49b1-b6ba-8887526072e9']
-  }
+  },
+  ...[20, 21, 22, 23, 24, 25].map(boya)
 ];
