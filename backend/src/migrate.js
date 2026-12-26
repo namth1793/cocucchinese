@@ -231,12 +231,12 @@ async function seedDailyPosts() {
 /** Chèn thêm đoạn vào bài đã đăng, theo danh sách trong data/postEdits.js. Mỗi mục chạy một lần. */
 async function applyPostEdits() {
   const { fields } = require('./routes/posts');
-  for (const { key, slug, before, add } of require('./data/postEdits')) {
+  for (const { key, slug, before, add, replace } of require('./data/postEdits')) {
     if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
     const post = (await db.findWhere('posts', (p) => p.slug === slug))[0];
-    const html = fields({ content: add }).content;
+    const html = fields({ content: replace || add }).content;
     if (post && post.content.includes(before) && !post.content.includes(html.trim())) {
-      await db.update('posts', post.id, { content: post.content.replace(before, () => `${html}${before}`) });
+      await db.update('posts', post.id, { content: post.content.replace(before, () => (replace ? html : `${html}${before}`)) });
       console.log(`[migrate] đã chèn thêm đoạn vào bài ${slug}`);
     }
     await db.insert('migrations', { key, ranAt: new Date().toISOString() });
