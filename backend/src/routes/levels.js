@@ -20,6 +20,7 @@ const TYPE_PLACEMENT = {
   YCT: { category: 'kids', group: '' },
   KIDS: { category: 'kids', group: '' },
   CONVO: { category: 'conversation', group: '' },
+  BOYA: { category: 'boya', group: '' },
   GRAMMAR: { category: 'grammar', group: '' }
 };
 
