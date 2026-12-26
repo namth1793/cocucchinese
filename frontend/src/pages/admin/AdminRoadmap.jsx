@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown, Copy, MessageCircle } from 'lucide-react';
 import api from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import GoalPanel, { money } from '../../components/GoalPanel';
 import { RoadmapList } from '../../components/LessonProgress';
+import RoadmapGoals from './RoadmapGoals';
 
 const FLAGS = {
   idle: 'Nghỉ lâu',
@@ -9,6 +12,9 @@ const FLAGS = {
   ok: 'Đang học',
   done: 'Xong khoá'
 };
+// Nút lọc thêm: đã đạt đủ điều kiện lộ trình.
+const FILTERS = { ...FLAGS, goal: 'Đủ điều kiện' };
+const matches = (r, f) => (f === 'goal' ? !!r.goal?.complete : r.flag === f);
 const ORDER = { idle: 0, new: 1, ok: 2, done: 3 };
 const PAGE = 50;
 
@@ -16,7 +22,29 @@ const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const dayText = (n) => (n === null ? 'chưa học buổi nào' : n === 0 ? 'hôm nay' : n === 1 ? 'hôm qua' : `${n} ngày trước`);
 const zaloHref = (phone) => `https://zalo.me/${phone.replace(/\D/g, '')}`;
 
-function StudentRow({ row }) {
+/** Lời nhắn soạn sẵn để dán vào Zalo. */
+const reminder = (row) => {
+  const start = `Chào ${row.name}, `;
+  const link = `Bạn vào ${window.location.origin}/lo-trinh để học tiếp nhé.`;
+  if (row.flag === 'new') return `${start}bạn đã có khoá ${row.courseName} nhưng chưa học bài nào. Mỗi tuần học ${row.weekGoal} buổi là theo kịp lộ trình. ${link}`;
+  if (!row.next) return `${start}chúc mừng bạn đã học xong ${row.courseName}, trung bình ${row.avgPercent ?? 0} điểm.`;
+  const away = row.flag === 'idle' ? ` Đã ${row.idleDays} ngày bạn chưa vào học.` : '';
+  return `${start}bạn đã xong ${row.done}/${row.total} bài khoá ${row.courseName}.${away} Bài tiếp theo là "${row.next.title}". ${link}`;
+};
+
+function StudentRow({ row, isAdmin }) {
+  const [copied, setCopied] = useState('');
+  const [givenAt, setGivenAt] = useState(row.goal?.givenAt || null);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(reminder(row)); setCopied('ok'); } catch { setCopied('fail'); }
+  };
+  const setGiven = async (given) => {
+    if (given && !window.confirm(`Xác nhận đã trao thưởng ${money(row.goal.reward)} cho ${row.name}?`)) return;
+    try {
+      const { data } = await api.put(`/progress/roadmap/awards/${row.userId}/${row.courseId}`, { given });
+      setGivenAt(data.givenAt);
+    } catch { setError('Chưa lưu được, vui lòng thử lại.'); setOpen(true); }
+  };
   const [open, setOpen] = useState(false);
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState('');
@@ -37,6 +65,12 @@ function StudentRow({ row }) {
           <span><b>{row.done}/{row.total}</b> bài đã xong</span>
           <span className="roadmap-track"><span style={{ width: `${row.percent}%` }} /></span>
           <span className="track-sub">{row.next ? `Đang ở: ${row.next.title}` : 'Đã học hết các bài'}</span>
+          {row.goal && (
+            <span className={`track-goal ${row.goal.complete ? 'is-met' : row.goal.behind.length ? 'is-missed' : ''}`}>
+              {row.goal.complete ? 'Đã đạt đủ điều kiện lộ trình' : `Điều kiện lộ trình: đạt ${row.goal.met}/${row.goal.total}`}
+              {!row.goal.complete && row.goal.behind.length > 0 && `. Không đạt: ${row.goal.behind.join(', ').toLowerCase()}`}
+            </span>
+          )}
         </div>
         <dl className="track-facts">
           <div><dt>Điểm TB</dt><dd>{row.avgPercent ?? '—'}</dd></div>
@@ -46,14 +80,20 @@ function StudentRow({ row }) {
         </dl>
         <div className="track-actions">
           {row.phone && <a href={zaloHref(row.phone)} target="_blank" rel="noopener noreferrer" className="btn-secondary"><MessageCircle size={15} /> Nhắn Zalo</a>}
+          <button type="button" className="btn-secondary" onClick={copy}><Copy size={15} /> {copied === 'ok' ? 'Đã chép lời nhắn' : 'Chép lời nhắn'}</button>
+          {isAdmin && row.goal?.complete && row.goal.reward > 0 && (
+            <button type="button" className="btn-secondary" onClick={() => setGiven(!givenAt)}>{givenAt ? 'Đã trao thưởng (bỏ dấu)' : `Trao thưởng ${money(row.goal.reward)}`}</button>
+          )}
           <button type="button" className="btn-secondary" aria-expanded={open} onClick={toggle}>Xem từng bài <ChevronDown size={15} style={{ transform: open ? 'rotate(180deg)' : 'none' }} /></button>
         </div>
       </div>
+      {copied === 'fail' && <textarea className="track-copy" readOnly rows={3} value={reminder(row)} onFocus={(e) => e.target.select()} aria-label="Lời nhắn, chép bằng tay" />}
       {open && (
         <div className="track-detail">
           <p className="track-sub">{[row.phone, row.email].filter(Boolean).join(' · ')}</p>
           {error && <p className="form-error">{error}</p>}
           {!detail && !error && <p className="empty-state">Đang tải...</p>}
+          <GoalPanel goal={detail?.goal} readOnly />
           {detail && <RoadmapList lessons={detail.lessons.length ? detail.lessons : detail.workbook} readOnly />}
           {detail?.lessons.length > 0 && detail.workbook.length > 0 && (
             <>
@@ -69,6 +109,9 @@ function StudentRow({ row }) {
 
 /** Theo dõi học viên: ai học tới đâu, thiếu bài nào, ai nghỉ lâu cần nhắn. */
 export default function AdminRoadmap() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [tab, setTab] = useState('students');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [flag, setFlag] = useState('');
@@ -88,7 +131,7 @@ export default function AdminRoadmap() {
       && (!who || (who === 'paid') === r.enrolled)
       && (!key || fold(`${r.name} ${r.phone} ${r.email}`).includes(key)));
   }, [data, courseId, who, q]);
-  const rows = base.filter((r) => !flag || r.flag === flag)
+  const rows = base.filter((r) => !flag || matches(r, flag))
     .sort((a, b) => Number(b.enrolled) - Number(a.enrolled) || ORDER[a.flag] - ORDER[b.flag] || (b.idleDays ?? 0) - (a.idleDays ?? 0));
   const courses = (data?.courses || []).filter((c) => data.rows.some((r) => r.courseId === c.id));
   const change = (fn) => (v) => { fn(v); setShown(PAGE); };
@@ -97,14 +140,21 @@ export default function AdminRoadmap() {
     <div>
       <h2 style={{ marginTop: 0 }}>Theo dõi học viên</h2>
       <p className="page-sub">Ai học tới đâu, còn thiếu bài nào. Học viên nghỉ từ {data?.idleDays ?? 5} ngày được xếp lên đầu để bạn nhắn Zalo.</p>
-      {error && <p className="empty-state">{error}</p>}
-      {!data && !error && <p className="empty-state">Đang tải...</p>}
-      {data && (
+      {isAdmin && (
+        <div className="tabs track-tabs">
+          <button type="button" className={`tab-btn ${tab === 'students' ? 'active' : ''}`} onClick={() => setTab('students')}>Học viên</button>
+          <button type="button" className={`tab-btn ${tab === 'goals' ? 'active' : ''}`} onClick={() => setTab('goals')}>Điều kiện và thưởng</button>
+        </div>
+      )}
+      {tab === 'goals' && <RoadmapGoals />}
+      {tab === 'students' && error && <p className="empty-state">{error}</p>}
+      {tab === 'students' && !data && !error && <p className="empty-state">Đang tải...</p>}
+      {tab === 'students' && data && (
         <>
           <div className="tabs">
-            {['', 'idle', 'new', 'ok', 'done'].map((f) => (
+            {['', 'idle', 'new', 'ok', 'done', 'goal'].map((f) => (
               <button key={f} type="button" className={`tab-btn ${flag === f ? 'active' : ''}`} onClick={() => change(setFlag)(f)}>
-                {f ? FLAGS[f] : 'Tất cả'} ({f ? base.filter((r) => r.flag === f).length : base.length})
+                {f ? FILTERS[f] : 'Tất cả'} ({f ? base.filter((r) => matches(r, f)).length : base.length})
               </button>
             ))}
           </div>
@@ -126,7 +176,7 @@ export default function AdminRoadmap() {
               </select>
             </div>
           </div>
-          {rows.slice(0, shown).map((r) => <StudentRow key={`${r.userId}-${r.courseId}`} row={r} />)}
+          {rows.slice(0, shown).map((r) => <StudentRow key={`${r.userId}-${r.courseId}`} row={r} isAdmin={isAdmin} />)}
           {rows.length > shown && <button type="button" className="btn-secondary" onClick={() => setShown(shown + PAGE)}>Xem thêm {rows.length - shown} dòng</button>}
           {rows.length === 0 && <p className="empty-state">Không có học viên nào trong mục này.</p>}
         </>

@@ -28,6 +28,8 @@ const COLLECTIONS = [
   'posts',
   // Thời gian học thật: mỗi học viên x mỗi ngày 1 bản ghi (hồ sơ học tập).
   'studyTime',
+  // Học viên đã đạt đủ điều kiện lộ trình 1 khoá (services/roadmapGoals.js), kèm mức thưởng lúc đạt.
+  'roadmapAwards',
   // Phòng thi ảo: đề thi dạng câu hỏi (mockExams) và lượt thi của học viên (mockExamAttempts).
   'mockExams', 'mockExamAttempts',
   // Gia sư tiếng Trung: đơn tìm gia sư (tutorRequests) và hồ sơ gia sư (tutors).

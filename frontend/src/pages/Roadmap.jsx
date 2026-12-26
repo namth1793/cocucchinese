@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Route } from 'lucide-react';
 import api from '../api/client';
+import GoalPanel from '../components/GoalPanel';
 import PageHeader from '../components/PageHeader';
 import { RoadmapList } from '../components/LessonProgress';
 
@@ -15,6 +16,18 @@ export default function Roadmap() {
     api.get('/progress/roadmap').then((res) => setData(res.data)).catch(() => setError('Không tải được lộ trình, vui lòng thử lại.'));
   }, []);
 
+  // Khoá chưa học: tải riêng khi học viên chọn xem trước.
+  const open = async (id) => {
+    setError('');
+    if (!data.courses.some((c) => c.courseId === id)) {
+      try {
+        const res = await api.get('/progress/roadmap', { params: { levelId: id } });
+        setData((d) => ({ ...d, courses: [...d.courses, ...res.data.courses], others: d.others.filter((o) => o.courseId !== id) }));
+      } catch { setError('Không tải được khoá này, vui lòng thử lại.'); return; }
+    }
+    setCourseId(id);
+  };
+
   const course = data?.courses.find((c) => c.courseId === courseId) || data?.courses[0];
   const left = data ? Math.max(0, data.weekGoal - data.weekSessions) : 0;
 
@@ -25,8 +38,16 @@ export default function Roadmap() {
       {!data && !error && <p className="empty-state">Đang tải...</p>}
       {data && !course && (
         <div className="card" style={{ textAlign: 'center' }}>
-          <p style={{ marginTop: 0 }}>Bạn chưa bắt đầu khoá nào. Chọn một khoá và học bài đầu tiên, lộ trình sẽ hiện ở đây.</p>
-          <Link to="/courses" className="btn-primary">Chọn khoá học</Link>
+          <p style={{ margin: 0 }}>Bạn chưa bắt đầu khoá nào. Chọn một khoá ở dưới để xem lộ trình rồi học bài đầu tiên.</p>
+        </div>
+      )}
+      {data?.others.length > 0 && (
+        <div className="form-field roadmap-pick">
+          <label htmlFor="roadmap-other">{course ? 'Xem lộ trình khoá khác' : 'Chọn khoá'}</label>
+          <select id="roadmap-other" value="" onChange={(e) => open(e.target.value)}>
+            <option value="" disabled>Chọn khoá học</option>
+            {data.others.map((o) => <option key={o.courseId} value={o.courseId}>{o.name} ({o.total} bài)</option>)}
+          </select>
         </div>
       )}
       {course && (
@@ -54,13 +75,16 @@ export default function Roadmap() {
               </div>
             </dl>
             <p className="roadmap-week">
-              {left ? `Học thêm ${left} buổi nữa là đủ mục tiêu tuần này. Mỗi ngày học từ 10 phút tính là 1 buổi.` : 'Bạn đã đủ mục tiêu tuần này. Giữ nhịp nhé!'}
+              {!course.started ? 'Mỗi ngày học từ 10 phút tính là 1 buổi.' : left ? `Học thêm ${left} buổi nữa là đủ mục tiêu tuần này. Mỗi ngày học từ 10 phút tính là 1 buổi.` : 'Bạn đã đủ mục tiêu tuần này. Giữ nhịp nhé!'}
             </p>
             {course.next
               ? <Link to={`/lessons/${course.next.id}`} className="btn-primary roadmap-next"><span>{course.started ? 'Học tiếp' : 'Bắt đầu'}: {course.next.title}</span> <ArrowRight size={17} /></Link>
               : <p className="lesson-state is-done">Bạn đã học xong toàn bộ khoá này.</p>}
           </section>
 
+          <GoalPanel goal={course.goal} />
+
+          <h2 className="roadmap-sub">Danh sách bài học <span>{course.done}/{course.total} bài đã xong</span></h2>
           <RoadmapList lessons={course.lessons.length ? course.lessons : course.workbook} />
           {course.workbook.length > 0 && course.lessons.length > 0 && (
             <>

@@ -95,3 +95,54 @@ a.roadmap-row:hover { background: var(--bg); }
   .track-actions { flex-direction: row; flex-wrap: wrap; }
   .track-facts { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
 }
+
+/* Bảng điều kiện hoàn thành lộ trình */
+.roadmap-pick { max-width: 420px; }
+.goal-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 18px; }
+.goal-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.goal-head h2 { margin: 0; font-size: 18px; }
+.goal-count { padding: 4px 12px; border-radius: 999px; background: var(--gold-soft); color: #92400E; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.goal-count.is-met { background: var(--jade-soft); color: #065F46; }
+.goal-note { margin: 10px 0 0; font-size: 14.5px; font-weight: 600; color: var(--jade-dark); }
+.goal-reward { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #78350F; font-size: 14.5px; line-height: 1.5; }
+.goal-reward svg { flex-shrink: 0; margin-top: 2px; }
+.goal-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.goal-list li { display: flex; gap: 12px; padding: 14px 0; }
+.goal-list li + li { border-top: 1px solid var(--line); }
+.goal-list li:last-child { padding-bottom: 0; }
+.goal-mark { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+.is-met > .goal-mark { background: var(--jade); border-color: var(--jade); }
+.is-missed > .goal-mark { background: var(--wrong); border-color: var(--wrong); }
+.goal-body { flex: 1; min-width: 0; }
+.goal-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15.5px; }
+.goal-status { flex-shrink: 0; font-size: 13px; font-weight: 700; color: #92400E; }
+.is-met .goal-status, .is-ontrack .goal-status { color: var(--jade-dark); }
+.is-ontrack > .goal-mark { border-color: var(--jade); }
+.is-missed .goal-status { color: var(--wrong); }
+.goal-body p { margin: 3px 0 0; line-height: 1.5; }
+.goal-need { font-size: 14px; color: var(--ink-soft); }
+.goal-now { font-size: 14px; font-weight: 600; }
+.goal-now a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
+.goal-body .roadmap-track { height: 7px; margin: 8px 0 6px; }
+
+.goal-form { max-width: 860px; }
+.goal-form fieldset { border: 0; border-top: 1px solid var(--line); margin: 18px 0 0; padding: 16px 0 0; }
+.goal-form legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; font-size: 16px; font-weight: 800; }
+.goal-form legend + * { clear: both; }
+.goal-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.goal-fields small { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+.goal-fields input[aria-invalid] { border-color: var(--wrong); }
+.goal-check { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.goal-check input { flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--primary); }
+.goal-save { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.goal-save .lesson-state { margin: 0; }
+
+.track-goal { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; color: #92400E; }
+.track-goal.is-met { color: var(--jade-dark); }
+.track-goal.is-missed { color: var(--wrong); }
+.track-copy { display: block; width: calc(100% - 32px); margin: 0 16px 14px; padding: 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: inherit; font-size: 14px; }
+.track-detail .goal-panel { background: var(--bg); }
+/* Tab chính của trang: gạch chân, phân biệt với hàng nút lọc bên dưới. */
+.track-tabs { gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+.track-tabs .tab-btn { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; box-shadow: none; padding: 10px 12px; font-size: 15px; }
+.track-tabs .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); box-shadow: none; }

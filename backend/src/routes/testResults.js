@@ -62,7 +62,8 @@ router.post('/', asyncHandler(async (req, res) => {
   if (html) await db.insert('testResultFiles', { id: item.id, data: zlib.gzipSync(html).toString('base64') });
 
   const mine = (await db.findWhere('testResults', (r) => r.userId === req.user.id && r.testId === test.id)).sort(newestFirst);
-  for (const old of mine.slice(KEEP_PER_TEST)) {
+  // Giữ thêm lần làm đầu tiên: điều kiện luyện đề của lộ trình chỉ tính điểm lần đầu.
+  for (const old of mine.slice(KEEP_PER_TEST, -1)) {
     await db.remove('testResultFiles', old.id);
     await db.remove('testResults', old.id);
   }

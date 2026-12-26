@@ -17,7 +17,7 @@ export function DoneMark({ status, children }) {
 /** Bài chưa xong còn thiếu gì, nói bằng lời. */
 export function missingText(state) {
   if (!state || state.done) return '';
-  const left = state.parts.filter((p) => !p.done);
+  const left = state.parts.filter((p) => !p.done && !p.optional);
   const texts = left.map((p) => {
     if (p.kind === 'video') return p.watched ? `xem tiếp video (đã xem ${p.watched}%)` : 'xem video bài giảng';
     if (p.testsDone) return `làm tiếp bài kiểm tra (xong ${p.testsDone}/${p.testTotal} phần)`;

@@ -97,7 +97,7 @@ export default function LessonVideoPage() {
       <footer className="lv-foot">
         <span>
           {!user && 'Đăng nhập để lưu lại phần video bạn đã xem.'}
-          {video && (video.done ? 'Bạn đã xem xong video này.' : `Đã xem ${video.watched}%. Xem từ 90% là tính xong video.`)}
+          {video && (video.done ? 'Bạn đã xem xong video này.' : `Đã xem ${video.watched}%.${video.optional ? '' : ' Cần xem từ 90% để tính xong bài.'}`)}
         </span>
         {hasPractice && <Link to={`/lessons/${lessonId}/html`} className={video?.done || !user ? 'btn-primary' : 'btn-secondary'}>Làm bài tập <ArrowRight size={16} /></Link>}
       </footer>

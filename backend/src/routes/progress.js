@@ -4,6 +4,7 @@ const { requireAuth, optionalAuth, requireRole } = require('../middleware/auth')
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const roadmap = require('../services/roadmap');
+const { cleanGoal } = require('../services/roadmapGoals');
 
 const router = express.Router();
 
@@ -25,6 +26,32 @@ router.get('/roadmap/students/:userId/:levelId', requireAuth, staffOnly, asyncHa
   const { courses } = await roadmap.forUser(target, req.params.levelId);
   if (!courses.length) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
   res.json(courses[0]);
+}));
+
+// Điều kiện hoàn thành lộ trình và mức thưởng của từng khoá: chỉ quản trị chính.
+const mainAdmin = requireRole('admin');
+router.get('/roadmap/goals', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  res.json(await roadmap.goalList());
+}));
+// applyAll: chép điều kiện sang mọi khoá, riêng mức thưởng của các khoá khác giữ nguyên.
+router.put('/roadmap/goals/:levelId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { goal, error, field } = cleanGoal(req.body.goal || {});
+  if (error) return res.status(400).json({ error, field });
+  const list = await roadmap.goalList();
+  if (!list.some((c) => c.courseId === req.params.levelId)) return res.status(404).json({ error: 'Không tìm thấy khoá học' });
+  for (const c of list) {
+    if (c.courseId === req.params.levelId) await db.update('levels', c.courseId, { roadmapGoal: goal });
+    else if (req.body.applyAll === true) await db.update('levels', c.courseId, { roadmapGoal: { ...goal, reward: c.goal.reward } });
+  }
+  res.json(await roadmap.goalList());
+}));
+// Đánh dấu đã trao / chưa trao thưởng cho học viên đạt đủ điều kiện.
+router.put('/roadmap/awards/:userId/:levelId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const award = (await db.findWhere('roadmapAwards', (a) => a.userId === req.params.userId && a.courseId === req.params.levelId))[0];
+  if (!award) return res.status(404).json({ error: 'Học viên chưa đạt đủ điều kiện' });
+  const givenAt = req.body.given === true ? new Date().toISOString() : null;
+  await db.update('roadmapAwards', award.id, { givenAt });
+  res.json({ givenAt });
 }));
 
 // Ngày theo giờ Việt Nam (UTC+7) để "hôm nay" khớp với học viên, không lệch sau 17h giờ VN.
