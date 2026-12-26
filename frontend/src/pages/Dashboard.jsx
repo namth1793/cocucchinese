@@ -87,6 +87,7 @@ export default function Dashboard() {
 
       <div className="profile-head">
         <h2 className="page-title" style={{ fontSize: 17, margin: 0 }}>Hồ sơ học tập</h2>
+        <Link to="/lo-trinh" className="profile-continue">Lộ trình của tôi <ArrowRight size={16} /></Link>
         {streak?.current && (
           <Link to={`/lessons/${streak.current.lessonId}`} className="profile-continue">
             <PlayCircle size={16} /> Tiếp tục: {streak.current.levelName ? `${streak.current.levelName} · ` : ''}{streak.current.lessonTitle}

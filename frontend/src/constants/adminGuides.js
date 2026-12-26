@@ -64,19 +64,19 @@ export const ADMIN_GUIDES = {
   },
 
   'lesson-layout': {
-    title: 'Thông tin & bố cục bài học',
-    intro: 'Sửa tên, mô tả, lời giới thiệu bài và chọn các phần học viên sẽ thấy theo thứ tự nào.',
+    title: 'Thông tin bài học',
+    intro: 'Sửa tên, mô tả, lời giới thiệu và gắn video bài giảng.',
     steps: [
-      { target: tab('Thông tin & bố cục'), title: 'Chọn tab', body: 'Bấm tab **Thông tin & bố cục** (tab đầu tiên).' },
+      { target: tab('Thông tin bài học'), title: 'Chọn tab', body: 'Bấm tab **Thông tin bài học** (tab đầu tiên).' },
       { target: '.cover-editor', title: 'Ảnh bìa của bài', body: 'Bấm **Tải ảnh bìa lên** rồi chọn ảnh, ảnh **lưu ngay**. **Tạo ảnh tự động** để web vẽ ảnh từ hình và từ mới trong file HTML. **Xoá ảnh** để bài dùng lại ảnh bìa của khoá.' },
       { target: field('Tên bài học'), title: 'Sửa thông tin bài', body: 'Sửa **Tên bài học**, **Thứ tự bài trong khoá**, **Mô tả ngắn** (hiện ở lộ trình khoá học).' },
       { target: field('Nội dung / giới thiệu'), title: 'Viết lời giới thiệu', body: 'Hiện ở đầu trang bài cho học viên, giữ nguyên xuống dòng — ghi mục tiêu, kiến thức trọng tâm, cách học.' },
-      { target: '.section-order-list', title: 'Sắp xếp các phần trong bài', body: 'Dùng mũi tên **lên/xuống** để đổi vị trí, bấm **con mắt** để ẩn/hiện phần đó với học viên.', tip: '"Bài học tương tác" và "Tài liệu" chỉ hiện khi bài thực sự có nội dung tương ứng.' },
+      { target: field('Video bài giảng'), title: 'Gắn video (không bắt buộc)', body: 'Dán mã ở khung **Embed** của **Bunny Stream**, hoặc link YouTube. Học viên xem từ 90% video và làm xong bài tập thì bài được tính là học xong.' },
       { target: 'label.check-label::Xuất bản bài học', title: 'Xuất bản', body: 'Đánh dấu **Xuất bản bài học** để học viên thấy bài.' },
       { target: '.lesson-layout-actions', title: 'Lưu', body: 'Bấm **Lưu thay đổi**.' },
       { target: 'a.btn-secondary::Xem như học viên', title: 'Kiểm tra', body: 'Bấm **Xem như học viên** để mở bài ở tab mới và kiểm tra.' }
     ],
-    done: 'Bố cục bài đã lưu. Chuyển sang các tab khác để thêm từ vựng, PPT, bài khoá...'
+    done: 'Thông tin bài đã lưu. Chuyển sang tab **Bài học HTML** để tải bài tập tương tác.'
   },
 
   'lesson-html': {

@@ -1,0 +1,97 @@
+/* Lộ trình học: trang học viên, danh sách bài kèm cúp, màn hình video bài giảng, bảng theo dõi của quản trị. */
+.cups { display: inline-flex; gap: 3px; flex-shrink: 0; color: var(--line-strong); }
+.cups .on { color: var(--gold-light); fill: var(--gold-soft); }
+
+.done-mark { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; background: var(--bg-alt); color: var(--ink-soft); }
+.done-mark.is-doing { background: var(--gold-soft); color: #92400E; }
+.done-mark.is-done { background: var(--jade); color: #fff; }
+
+.lesson-state { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
+.lesson-state.is-done { color: var(--jade-dark); }
+.lesson-state .done-mark { width: 24px; height: 24px; }
+.lesson-done-note { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lesson-status { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.lesson-status > span:first-child { display: inline-flex; align-items: center; gap: 4px; }
+.lesson-status.is-doing { color: #92400E; }
+.lesson-status.is-done { color: var(--jade-dark); }
+
+.roadmap-head { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 20px; margin-bottom: 18px; }
+.roadmap-head h2 { margin: 0; font-size: 18px; }
+.roadmap-count { margin: 6px 0 10px; font-size: 15px; color: var(--ink-soft); }
+.roadmap-count b { font-family: var(--font-display); font-size: 30px; color: var(--ink); margin-right: 4px; }
+.roadmap-track { display: block; height: 10px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+.roadmap-track > span { display: block; height: 100%; border-radius: 999px; background: var(--jade); }
+.roadmap-facts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 16px 0 0; }
+.roadmap-facts dt, .track-facts dt { font-size: 13px; color: var(--ink-soft); }
+.roadmap-facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 800; }
+.roadmap-week { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); }
+.roadmap-next { margin-top: 16px; max-width: 100%; text-align: left; }
+.roadmap-next span { min-width: 0; }
+.roadmap-sub { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 24px 0 10px; font-size: 17px; }
+.roadmap-sub span { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.roadmap-rule { margin: 18px 0 0; font-size: 14px; color: var(--ink-soft); max-width: 68ch; }
+
+.roadmap-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.roadmap-list li + li { border-top: 1px solid var(--line); }
+.roadmap-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 58px; color: var(--ink); text-decoration: none; }
+a.roadmap-row:hover { background: var(--bg); }
+.roadmap-row.is-current { background: var(--primary-soft); }
+.roadmap-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.roadmap-title { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.roadmap-missing { font-size: 13.5px; color: #92400E; }
+.roadmap-score { font-size: 13.5px; color: var(--ink-soft); }
+
+/* Video bài giảng */
+.lesson-video { aspect-ratio: 16 / 9; width: 100%; background: #000; }
+.lesson-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.admin-form .lesson-video { max-width: 480px; border-radius: var(--radius-sm); overflow: hidden; }
+
+.lv-page { position: fixed; inset: 0; display: flex; flex-direction: column; background: #140C0A; }
+.lv-bar { display: flex; align-items: center; gap: 14px; padding: 9px 16px; background: #fff; border-bottom: 3px solid var(--primary); flex-shrink: 0; }
+.lv-back { flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; }
+.lv-logo { flex-shrink: 0; }
+.lv-list-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; border: 0; background: none; color: var(--primary-dark); font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.lv-title { flex: 1; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-soft); }
+.lv-title b { color: var(--ink); }
+.lv-title svg { vertical-align: -2px; }
+.lv-nav { display: flex; gap: 6px; flex-shrink: 0; margin-left: auto; }
+.lv-nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 8px; font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.lv-nav a.is-next { color: var(--primary-dark); }
+.lv-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; color: #fff; }
+.lv-stage .lesson-video { width: min(100cqw, 177.78cqh); }
+.lv-foot { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; font-size: 14.5px; font-weight: 600; }
+.lv-foot a { flex-shrink: 0; }
+.lv-drawer-back { position: fixed; inset: 0; z-index: 100; background: rgba(20, 12, 10, .55); }
+.lv-drawer { width: min(420px, 90vw); height: 100%; overflow-y: auto; overscroll-behavior: contain; background: #fff; }
+.lv-drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.lv-drawer-head button { width: 40px; height: 40px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.lv-drawer .roadmap-list { border: 0; border-radius: 0; }
+@media (max-width: 760px) {
+  .lv-bar { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; }
+  .lv-logo { display: none; }
+  .lv-title { order: 3; flex-basis: 100%; }
+  .lv-title > span { display: none; }
+  .lv-list-btn { font-size: 14.5px; }
+}
+
+/* Bảng theo dõi của quản trị */
+.track-row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); margin-bottom: 10px; }
+.track-main { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(180px, 1.5fr) auto auto; align-items: center; gap: 12px 24px; padding: 14px 16px; }
+.track-who, .track-progress { min-width: 0; font-size: 14.5px; }
+.track-progress .roadmap-track { margin: 6px 0; height: 8px; }
+.track-sub { display: block; font-size: 13px; color: var(--ink-soft); margin: 2px 0 0; overflow-wrap: anywhere; }
+.track-facts { display: grid; grid-template-columns: auto auto; gap: 6px 20px; margin: 0; }
+.track-facts dd { margin: 0; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.track-actions { display: flex; flex-direction: column; gap: 8px; }
+.track-actions .btn-secondary { padding: 9px 14px; font-size: 13.5px; white-space: nowrap; justify-content: center; }
+.track-flag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--bg-alt); color: #4B5563; }
+.track-flag.is-idle { background: var(--primary-soft); color: var(--primary-darker); }
+.track-flag.is-ok { background: var(--gold-soft); color: #92400E; }
+.track-flag.is-done { background: var(--jade-soft); color: #065F46; }
+.track-detail { padding: 0 16px 16px; }
+.track-detail .track-sub { margin-bottom: 10px; }
+@media (max-width: 1180px) {
+  .track-main { grid-template-columns: 1fr; }
+  .track-actions { flex-direction: row; flex-wrap: wrap; }
+  .track-facts { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+}

@@ -122,11 +122,11 @@ export function TestimonialCards({ items }) {
   );
 }
 
-const lessonHref = (l) => (l.htmlOnly ? `/lessons/${l.id}/html` : `/lessons/${l.id}`);
+export const lessonHref = (l) => (l.htmlOnly ? `/lessons/${l.id}/html` : `/lessons/${l.id}`);
 
 /** Bài trước / bài tiếp của 1 bài học: khoá công khai lấy từ /meta (không cần đăng nhập),
  *  khoá riêng (không bán công khai) thì lấy danh sách bài của khoá bằng quyền của học viên. */
-async function loadLessonNav(lessonId) {
+export async function loadLessonNav(lessonId) {
   try {
     const { data: m } = await api.get(`/lessons/${lessonId}/meta`);
     return {
@@ -150,9 +150,10 @@ async function loadLessonNav(lessonId) {
 /**
  * "Bài trước / Bài tiếp theo" + quay về khoá học. Là thẻ <a href> thật (Google đi theo được).
  * Chỉ có ở trang bài học. Trong lúc làm bài HTML thì không: file không có nút này, học sinh hay bấm nhầm.
+ * hideNext: học viên chưa học xong bài này thì chưa hiện nút sang bài tiếp (tránh bấm nhầm, bỏ dở bài).
  * Bài tiếp theo bị khoá (chưa mua) thì trang bài đó tự hiện hướng dẫn đăng ký - quyền thật do máy chủ kiểm tra.
  */
-export function NextLessonBar({ lessonId }) {
+export function NextLessonBar({ lessonId, hideNext = false }) {
   const [nav, setNav] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -171,7 +172,7 @@ export function NextLessonBar({ lessonId }) {
         </Link>
       ) : <span />}
       <Link to={nav.courseHref} className="next-lesson-course">{nav.courseName} · Bài {nav.index + 1}/{nav.total}</Link>
-      {next ? (
+      {hideNext ? <span /> : next ? (
         <Link to={lessonHref(next)} rel="next" className="next-lesson-btn is-next">
           <span><small>Bài tiếp theo</small>{next.title}</span><ArrowRight size={16} />
         </Link>

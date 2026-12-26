@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import api from '../../api/client';
 import CoverEditor from '../../components/CoverEditor';
+import LessonVideo from '../../components/LessonVideo';
+import { parseLessonVideo } from '../../utils/lessonVideo';
 import { LESSON_COVER_EDGE } from '../../components/LessonCover';
 
 /**
@@ -20,12 +22,20 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
     api.get(`/lessons/${lessonId}`).then((res) => {
       const l = res.data;
       setCoverUrl(l.coverUrl || null);
-      setForm({ title: l.title || '', description: l.description || '', content: l.content || '', order: l.order ?? 1, published: l.published !== false });
+      setForm({ title: l.title || '', description: l.description || '', content: l.content || '', videoUrl: l.videoUrl || '', order: l.order ?? 1, published: l.published !== false });
     });
   }, [lessonId]);
 
+  const video = parseLessonVideo(form?.videoUrl);
+  const badVideo = !!form?.videoUrl.trim() && !video;
+
   const save = async (e) => {
     e.preventDefault();
+    if (badVideo) {
+      setMessage('');
+      setError('Chưa lưu: ô Video bài giảng không phải link Bunny Stream hoặc YouTube.');
+      return;
+    }
     setSaving(true);
     setError('');
     setMessage('');
@@ -33,10 +43,11 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
       const { data } = await api.put(`/lessons/${lessonId}`, {
         ...form,
         title: form.title.trim(),
+        videoUrl: video ? video.url : '',
         order: Number(form.order) || 1
       });
       // Ô để trống được máy chủ viết sẵn: đưa chữ vào form để admin sửa tiếp.
-      const next = { ...form, description: data.description || '', content: data.content || '' };
+      const next = { ...form, description: data.description || '', content: data.content || '', videoUrl: data.videoUrl || '' };
       const wrote = next.description !== form.description || next.content !== form.content;
       setForm(next);
       setMessage(wrote ? 'Đã lưu và viết sẵn mô tả. Bạn xem lại, sửa rồi lưu lần nữa nhé.' : 'Đã lưu - trang bài học của học viên đã được cập nhật.');
@@ -97,6 +108,13 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
         <div className="form-field">
           <label>Nội dung / giới thiệu bài học (hiện ở đầu trang bài, giữ nguyên xuống dòng)</label>
           <textarea rows={8} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="VD: Mục tiêu bài học, kiến thức trọng tâm, hướng dẫn học..." />
+        </div>
+        <div className="form-field">
+          <label>Video bài giảng (học viên xem trước khi làm bài tập, để trống nếu chưa có)</label>
+          <textarea rows={2} value={form.videoUrl} onChange={(e) => setForm({ ...form, videoUrl: e.target.value })} placeholder="Dán link hoặc mã nhúng (Embed) của Bunny Stream, hoặc link YouTube" />
+          {badVideo && <div className="form-error">Không nhận ra video. Hãy dán mã ở khung Embed của Bunny Stream, hoặc link YouTube.</div>}
+          {video && <span className="save-ok"><Check size={15} /> Đã nhận video {video.provider}</span>}
+          {video && <LessonVideo url={video.url} title={form.title} />}
         </div>
         <label className="check-label">
           <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} /> Xuất bản bài học

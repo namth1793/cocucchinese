@@ -67,7 +67,7 @@
       var s = found.kind === 'fraction' ? 3 : found.kind === 'percent' ? 1 : 0;
       // Nhiều điểm trong cùng một dòng: không rõ đâu là điểm tổng.
       if ((text.match(/\d\s*[\/／]\s*\d/g) || []).length > 1) s -= 8;
-      if (/总分|总成绩|tổng (điểm|kết|cộng)|điểm (số|tổng|của|bài)|得分|kết quả|your score|total/i.test(text)) s += 5;
+      if (/总分|总成绩|tổng (điểm|kết|cộng)|điểm (số|tổng|của|bài)|得分|kết quả|your score|total|^được \d/i.test(text)) s += 5;
       var own = nameOf(el);
       if (/score|result|diem|ketqua|total|big|final|point/i.test(own)) s += 3;
       if (/mini|progress|counter|timer|clock|rubric|legend/i.test(own)) s -= 6;
@@ -189,8 +189,40 @@
     return names.join(' · ').slice(0, 120);
   }
 
+  var isOn = function (el) { return /(^|\s)(on|active|current|cur|selected)(\s|$)/.test(el.getAttribute('class') || '') || el.getAttribute('aria-selected') === 'true'; };
+  var isShown = function (el) { return el.getClientRects().length > 0; };
+  /**
+   * Điểm này thuộc mục nào của file, để lộ trình biết bài đã xong chưa (services/roadmap.js):
+   *  - file có 3 mục HỌC / LUYỆN TẬP / KIỂM TRA: chỉ điểm mục KIỂM TRA là 'test', còn lại 'practice';
+   *  - file không chia mục (sách bài tập, đề): cả file là 1 bài kiểm tra.
+   * testKey / testTotal: mục KIỂM TRA chia "Phần 1, Phần 2" (hay Bài 1-5) thì phải làm đủ; 'all' = bài tổng hợp.
+   */
+  function stageInfo() {
+    var btns = [].filter.call(document.querySelectorAll('button,a,[role=tab],[data-m],[onclick]'), function (b) { return (b.textContent || '').length < 60; });
+    var label = function (b) { return clean(textOf(b)).toLowerCase(); };
+    var test = btns.filter(function (b) {
+      return label(b) === 'kiểm tra' && b.parentElement && [].some.call(b.parentElement.children, function (c) { return label(c) === 'luyện tập'; });
+    })[0];
+    if (!test) return { stage: 'test', testKey: 'all', testTotal: 1 };
+    if (!isOn(test) || btns.some(function (b) { return isOn(b) && isShown(b) && /lỗi hay nhầm|thống kê/.test(label(b)); })) return { stage: 'practice', testKey: '', testTotal: 0 };
+    var PART = /^(phần|bài|bài khóa|bài khoá) (\d+)/;
+    var active = btns.filter(function (b) { return isOn(b) && isShown(b) && (PART.test(label(b)) || /^(tất cả|tổng hợp)/.test(label(b))); })[0];
+    var group = active ? [].filter.call(active.parentElement.children, function (b) { return PART.test(label(b)); }) : [];
+    if (group.length < 2 || !PART.test(label(active))) return { stage: 'test', testKey: 'all', testTotal: Math.max(1, group.length) };
+    var m = label(active).match(PART);
+    return { stage: 'test', testKey: m[1] + ' ' + m[2], testTotal: group.length };
+  }
+
+  /** File không có chỗ nào chấm điểm (chỉ để đọc / nghe): báo để trang web tính theo thời gian học. */
+  function neverScores() {
+    var hint = /kiểm tra|nộp bài|chấm điểm|kết quả|điểm số|submitResult/i;
+    if (hint.test(document.body.textContent)) return false;
+    return ![].some.call(document.scripts, function (s) { return s.textContent.indexOf('__hsk') < 0 && hint.test(s.textContent); });
+  }
+
   function send(type, best) {
     var data = { hsk360: type, score: best ? best.score : null, max: best ? best.max : null, snapshot: '', part: '' };
+    try { var info = stageInfo(); data.stage = info.stage; data.testKey = info.testKey; data.testTotal = info.testTotal; } catch (e) { /* bỏ qua */ }
     try { data.part = partName(best && best.el); } catch (e) { /* bỏ qua */ }
     try { data.snapshot = snapshot(best && best.el); } catch (e) { /* vẫn lưu điểm dù không chụp được trang */ }
     window.parent.postMessage(data, '*');
@@ -228,8 +260,27 @@
     markSeen();
   }
 
+  /**
+   * File chấm ngay từng câu, không có trang kết quả: chỉ có dòng "✔ 7/10" cạnh thanh tiến độ.
+   * Thanh đầy 100% trong mục KIỂM TRA là đã trả lời hết, lúc đó con số mới là điểm cuối.
+   */
+  function fullBarScore() {
+    var bars = document.querySelectorAll('[class*="prog"] > [style*="100%"]');
+    for (var i = 0; i < bars.length; i += 1) {
+      var row = bars[i].parentElement.parentElement;
+      if (bars[i].style.width !== '100%' || !row || !visible(bars[i])) continue;
+      for (var j = 0; j < row.children.length; j += 1) {
+        var m = textOf(row.children[j]).match(/^[✔✓✅] ?(\d+) ?\/ ?(\d+)$/);
+        if (m && num(m[2]) > 0 && num(m[1]) <= num(m[2])) return { el: row.children[j], score: num(m[1]), max: num(m[2]) };
+      }
+    }
+    return null;
+  }
+
   function check() {
     if (window.__hskRestored) { baseline(); return; }
+    var bar = fullBarScore();
+    if (bar && stageInfo().stage === 'test') { markSeen(); report(bar); return; }
     var armed = Date.now() < armedUntil;
     var seen = headings();
     var fresh = Object.keys(seen).some(function (h) { return !firstHeadings[h]; });
@@ -279,6 +330,7 @@
   function start() {
     if (window.__hskRestored) baseline();
     else { firstHeadings = headings(); markSeen(); }
+    try { if (neverScores()) window.parent.postMessage({ hsk360: 'noscore' }, '*'); } catch (e) { /* bỏ qua */ }
     new MutationObserver(schedule).observe(document.body, {
       childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden']
     });

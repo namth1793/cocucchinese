@@ -54,6 +54,8 @@ router.post('/', asyncHandler(async (req, res) => {
   const item = await db.insert('testResults', {
     userId: req.user.id, source, testId: test.id, levelId: test.levelId || (lesson && lesson.levelId) || null,
     lessonId: test.lessonId || null, title, part, score, max, hasSnapshot: !!html,
+    // Mục của file (test / practice): lộ trình dùng để phân biệt với kết quả lưu từ trước (không có trường này).
+    ...(['test', 'practice'].includes(req.body.stage) ? { stage: req.body.stage } : {}),
     // Mail báo điểm (gom các bài làm liền nhau, xem services/notifier.js).
     ...notifier.markResultForEmail(await db.find('users', req.user.id), { score })
   });

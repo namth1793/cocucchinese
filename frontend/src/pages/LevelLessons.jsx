@@ -3,33 +3,26 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { FileCheck2, FileText, ExternalLink } from 'lucide-react';
 import api from '../api/client';
 import { TEST_KINDS } from '../constants/testKinds';
-import ProgressBar from '../components/ProgressBar';
+import { LessonStatus } from '../components/LessonProgress';
 import { LessonThumb, hasLessonCovers } from '../components/LessonCover';
 
 export default function LevelLessons() {
   const { levelId } = useParams();
   const [level, setLevel] = useState(null);
   const [lessons, setLessons] = useState([]);
-  const [summaries, setSummaries] = useState({});
+  const [states, setStates] = useState({});
   const [examGroups, setExamGroups] = useState([]);
   const [tests, setTests] = useState([]);
 
   useEffect(() => {
     api.get('/course-tests', { params: { levelId } }).then((res) => setTests(res.data.filter((t) => t.published))).catch(() => setTests([]));
     api.get(`/levels/${levelId}`).then((res) => setLevel(res.data));
-    api.get('/lessons', { params: { levelId } }).then(async (res) => {
-      const sorted = [...res.data].sort((a, b) => a.order - b.order);
-      setLessons(sorted);
-      const entries = await Promise.all(sorted.map(async (l) => {
-        try {
-          const r = await api.get(`/progress/${l.id}/summary`);
-          return [l.id, r.data.overallPercent];
-        } catch (e) {
-          return [l.id, 0];
-        }
-      }));
-      setSummaries(Object.fromEntries(entries));
-    });
+    api.get('/lessons', { params: { levelId } }).then((res) => setLessons([...res.data].sort((x, y) => x.order - y.order)));
+    // Bài nào đã xong, mấy cúp, còn thiếu gì (services/roadmap.js) - gọi 1 lần cho cả khoá.
+    api.get('/progress/roadmap', { params: { levelId } }).then((res) => {
+      const c = res.data.courses[0];
+      setStates(Object.fromEntries([...(c?.lessons || []), ...(c?.workbook || [])].map((l) => [l.id, l])));
+    }).catch(() => setStates({}));
     api.get('/exam-papers', { params: { levelId } }).then((res) => {
       const byGroup = {};
       res.data.forEach((p) => {
@@ -85,9 +78,7 @@ export default function LevelLessons() {
             <div className="lesson-row-title">{lesson.title}</div>
             <div className="lesson-row-desc">{lesson.description}</div>
           </div>
-          <div style={{ width: 84, flexShrink: 0 }}>
-            <ProgressBar percent={summaries[lesson.id] || 0} />
-          </div>
+          <LessonStatus state={states[lesson.id]} />
         </Link>
       ))}
       {TEST_KINDS.map((k) => {
