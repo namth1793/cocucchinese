@@ -17,6 +17,8 @@ const MAX_SNAPSHOT = 1600000;
 // html = file bài học HTML trong bài học (mục "Bài học tương tác"), test = bài kiểm tra của khoá, exam = đề thi thử.
 const SOURCES = { test: 'courseTests', exam: 'examPapers', html: 'htmlPages', mock: 'mockExams' };
 
+const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+
 const present = (r, levels) => ({
   id: r.id, source: r.source, testId: r.testId, title: r.title, part: r.part || '', levelId: r.levelId || null, lessonId: r.lessonId || null, attemptId: r.attemptId || null,
   courseName: levels.get(r.levelId) || '', score: r.score, max: r.max, hasSnapshot: !!r.hasSnapshot, createdAt: r.createdAt
@@ -38,6 +40,13 @@ router.post('/', asyncHandler(async (req, res) => {
   const test = collection && await db.find(collection, String(testId || ''));
   if (!test) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
   if (!(await access.canAccessItem(req.user, test))) return access.deny(res);
+  // Máy học viên gửi lại điểm chưa chắc đã lưu (frontend/src/utils/resultQueue.js): đã có thì trả về bản cũ, không ghi 2 lần.
+  const clientId = UUID.test(String(req.body.clientId || '')) ? req.body.clientId : null;
+  const existing = clientId ? await db.find('testResults', clientId) : null;
+  if (existing) {
+    if (existing.userId !== req.user.id) return res.status(409).json({ error: 'Kết quả không hợp lệ' });
+    return res.json(present(existing, await levelNames()));
+  }
   const valid = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100000;
   const score = valid(req.body.score) ? req.body.score : null;
   const max = score !== null && valid(req.body.max) && req.body.max > 0 ? req.body.max : null;
@@ -52,6 +61,7 @@ router.post('/', asyncHandler(async (req, res) => {
     ? [lesson && lesson.title, test.title].filter(Boolean).join(' · ')
     : [test.group, test.title].filter(Boolean).join(' · ');
   const item = await db.insert('testResults', {
+    ...(clientId ? { id: clientId } : {}),
     userId: req.user.id, source, testId: test.id, levelId: test.levelId || (lesson && lesson.levelId) || null,
     lessonId: test.lessonId || null, title, part, score, max, hasSnapshot: !!html,
     // Mục của file (test / practice): lộ trình dùng để phân biệt với kết quả lưu từ trước (không có trường này).

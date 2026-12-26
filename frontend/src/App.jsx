@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import TitleSync from './components/TitleSync';
+import ResultSync from './components/ResultSync';
 import Analytics from './components/Analytics';
 import ErrorBoundary from './components/ErrorBoundary';
 import { RequireAuth, RequireStaff } from './components/RequireAuth';
@@ -121,6 +122,7 @@ function RootIndex() {
 export default function App() {
   return (
     <>
+    <ResultSync />
     <ErrorBoundary>
     <Suspense fallback={<div className="page-loading" aria-busy="true">Đang tải…</div>}>
     <Routes>

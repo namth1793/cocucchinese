@@ -6,7 +6,7 @@ import api from '../api/client';
 import PageHeader from '../components/PageHeader';
 import { Cups, VideoRow } from '../components/LessonProgress';
 import { useAuth } from '../context/AuthContext';
-import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { GuestNotice, ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { scoreText } from '../utils/score';
 import { LeaveLessonDialog, useLeaveGuard } from '../components/LeaveLessonGuard';
 
@@ -30,8 +30,23 @@ export function sandboxFor(src) {
  * qua postMessage, trang web lưu lên máy chủ. Bộ lắng nghe dùng chung, không gỡ khi rời trang,
  * để lần ghi cuối lúc học viên thoát ra vẫn được lưu.
  */
-const bridges = new WeakMap(); // cửa sổ khung bài học -> id file
-const saving = {}; // id file -> lượt lưu đang chạy (lưu lần lượt, bản mới nhất ghi sau cùng)
+const bridges = new WeakMap(); // cửa sổ khung bài học -> { path: '/html-pages/<id>', every: ms }
+const saving = {}; // path -> lượt lưu đang chạy (lưu lần lượt, bản mới nhất ghi sau cùng)
+const waiting = {}; // path -> { data, timer }: bản mới nhất đang chờ tới lượt lưu
+const lastSent = {};
+function sendState(path) {
+  const { data, timer } = waiting[path];
+  clearTimeout(timer);
+  delete waiting[path];
+  lastSent[path] = Date.now();
+  saving[path] = (saving[path] || Promise.resolve())
+    .then(() => {
+      const put = () => api.put(`${path}/state`, { data }, { background: true });
+      // Mạng chập chờn: thử lại 1 lần, không thì mất các câu vừa làm nếu học sinh thoát ngay sau đó.
+      return put().catch((err) => (err?.response ? null : new Promise((r) => { setTimeout(r, 3000); }).then(put)));
+    })
+    .catch(() => {});
+}
 let bridgeReady = false;
 function listenBridge() {
   if (bridgeReady) return;
@@ -39,24 +54,26 @@ function listenBridge() {
   window.addEventListener('message', (e) => {
     const d = e.data;
     if (!d || d.hsk360 !== 'storage' || !d.data || typeof d.data !== 'object') return;
-    const pageId = e.source && bridges.get(e.source);
-    if (!pageId) return;
-    saving[pageId] = (saving[pageId] || Promise.resolve())
-      .then(() => {
-        const put = () => api.put(`/html-pages/${pageId}/state`, { data: d.data });
-        // Mạng chập chờn: thử lại 1 lần, không thì mất các câu vừa làm nếu học sinh thoát ngay sau đó.
-        return put().catch((err) => (err?.response ? null : new Promise((r) => { setTimeout(r, 3000); }).then(put)));
-      })
-      .catch(() => {});
+    const frame = e.source && bridges.get(e.source);
+    if (!frame) return;
+    const { path, every } = frame;
+    if (waiting[path]) { waiting[path].data = d.data; if (!document.hidden) return; }
+    const left = document.hidden ? 0 : every - (Date.now() - (lastSent[path] || 0));
+    waiting[path] = waiting[path] || { data: d.data };
+    if (left > 0) waiting[path].timer = setTimeout(() => sendState(path), left);
+    else sendState(path);
   });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(waiting).forEach(sendState); });
 }
 
-/** Dùng ở nơi khác (phòng học online): ghi nhận khung để lưu dữ liệu file tự ghi của học viên. */
-export function registerHtmlFrame(win, pageId) {
+/** Ghi nhận khung để lưu dữ liệu file tự ghi của học viên. every: lưu thưa nhất cách nhau bao nhiêu ms. */
+export function registerFrame(win, path, every = 0) {
   if (!win) return;
   listenBridge();
-  bridges.set(win, pageId);
+  bridges.set(win, { path, every });
 }
+/** Dùng ở nơi khác (phòng học online). */
+export const registerHtmlFrame = (win, pageId) => registerFrame(win, `/html-pages/${pageId}`);
 
 /** Danh sách bài học HTML của 1 bài (khi có nhiều hơn 1). */
 export function HtmlLessonList() {
@@ -123,7 +140,7 @@ export default function HtmlLessonViewer() {
   const guard = useLeaveGuard({ iframeRef, frameKey: src, backTo: `/lessons/${lessonId}` });
   const { user } = useAuth();
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
-  const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
+  const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef, lessonId });
   const [last, setLast] = useState(null); // lần làm gần nhất đã lưu của phần này
   // Thời gian học thật cho "Hồ sơ học tập".
   const [noScore, setNoScore] = useState(false); // file không tự chấm điểm -> tính theo thời gian mở
@@ -139,24 +156,19 @@ export default function HtmlLessonViewer() {
       .catch(() => {});
   }, [pageId, user]);
   useEffect(() => {
-    if (saver.state?.status === 'saved') setLast(saver.state.result);
+    if (saver.state?.status !== 'saved') return;
+    setLast(saver.state.result);
+    if (saver.state.progress) setProgress(saver.state.progress);
   }, [saver.state]);
 
-  // Đồng thời ghi điểm (dạng x/y) vào "Kết quả cuối bài" của bài học như trước.
   useEffect(() => {
     if (!user) return undefined;
     const onMessage = (e) => {
-      if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
-      const d = e.data;
-      if (d && d.hsk360 === 'noscore') { setNoScore(true); return; }
-      if (!d || (d.hsk360 !== 'result' && d.hsk360 !== 'manual') || typeof d.score !== 'number' || !d.max) return;
-      // stage / testKey / testTotal: điểm thuộc mục nào của file, để lộ trình biết bài đã xong chưa.
-      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max, stage: d.stage, testKey: d.testKey, testTotal: d.testTotal })
-        .then((res) => setProgress(res.data)).catch(() => {});
+      if (iframeRef.current && e.source === iframeRef.current.contentWindow && e.data?.hsk360 === 'noscore') setNoScore(true);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [lessonId, pageId, user]);
+  }, [pageId, user]);
 
   useEffect(() => {
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => {});
@@ -165,8 +177,7 @@ export default function HtmlLessonViewer() {
   // Ghi nhận khung bài học vừa tạo để nhận dữ liệu file tự lưu (xem listenBridge).
   useEffect(() => {
     if (!src || !user || !iframeRef.current) return;
-    listenBridge();
-    bridges.set(iframeRef.current.contentWindow, pageId);
+    registerHtmlFrame(iframeRef.current.contentWindow, pageId);
   }, [src, user, pageId]);
 
   useEffect(() => {
@@ -207,11 +218,7 @@ export default function HtmlLessonViewer() {
         </div>
         <ResultActions saver={saver} />
       </div>
-      {!user && src && (
-        <div className="result-notice is-guest">
-          <span>Chưa đăng nhập: vẫn làm bài và xem điểm được, nhưng không lưu điểm để xem lại sau. <Link to={`/login?next=${encodeURIComponent(`/lessons/${lessonId}/html/${pageId}`)}`}>Đăng nhập</Link></span>
-        </div>
-      )}
+      {src && <GuestNotice saver={saver} />}
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài học...</p>}
       {/* File bài học có thể nặng hàng chục MB: báo đang tải tới khi trình duyệt nhận đủ file. */}

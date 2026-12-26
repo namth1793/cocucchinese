@@ -327,7 +327,14 @@
     schedule();
   }, true);
 
+  /** Đề có ô "Họ và tên" với nút "Đăng nhập": chỉ ghi tên, không phải đăng nhập web. Học sinh tưởng đã đăng nhập nên mất điểm. */
+  function renameFakeLogin() {
+    var b = document.querySelector('#login-form button');
+    if (b && document.getElementById('student-name') && /^đăng nhập/i.test(textOf(b))) b.textContent = 'Vào làm bài ✍️';
+  }
+
   function start() {
+    renameFakeLogin();
     if (window.__hskRestored) baseline();
     else { firstHeadings = headings(); markSeen(); }
     try { if (neverScores()) window.parent.postMessage({ hsk360: 'noscore' }, '*'); } catch (e) { /* bỏ qua */ }

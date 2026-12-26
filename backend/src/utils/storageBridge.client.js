@@ -38,7 +38,6 @@
       data[guestKey] = real.getItem(guestKey);
       real.removeItem(guestKey);
       fromGuest = true;
-      window.__hskFromGuest = true; // resume.client.js: bài đã nộp thì nộp lại để điểm vào tài khoản
     }
   } catch (e) { /* bỏ qua */ }
 

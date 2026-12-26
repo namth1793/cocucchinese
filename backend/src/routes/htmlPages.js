@@ -9,13 +9,10 @@ const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+const frameState = require('../services/frameState');
 const { exposeState } = require('../utils/exposeState');
 const seoWriter = require('../services/lessonSeoWriter');
 const { autoCoverLater } = require('../services/lessonCover');
-
-/** Dữ liệu file tự lưu của 1 học viên cho 1 file (thay localStorage, xem utils/storageBridge.client.js). */
-const stateId = (userId, pageId) => `${userId}_${pageId}`;
-const STATE_MAX = 500000;
 
 const router = express.Router();
 const staffOnly = requireRole('admin', 'teacher');
@@ -202,8 +199,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   // Học viên đã đăng nhập: chèn kho lưu dữ liệu của chính họ vào đầu file để tiến độ/điểm file tự ghi không mất.
   let head = '';
   if (user) {
-    const st = await db.find('htmlPageStates', stateId(user.id, page.id));
-    head = bridgeScript(st ? st.data : null);
+    head = bridgeScript(await frameState.load(user.id, page.id));
   }
   return streamHtml(res, exposeState(file), head);
 }));
@@ -213,15 +209,8 @@ router.put('/:id/state', requireAuth, asyncHandler(async (req, res) => {
   const page = await db.find('htmlPages', req.params.id);
   if (!page) return res.status(404).json({ error: 'Không tìm thấy bài học' });
   if (!(await canAccessPage(req.user, page))) return access.deny(res);
-  const data = req.body && req.body.data;
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return res.status(400).json({ error: 'Dữ liệu không hợp lệ' });
-  const clean = {};
-  for (const [k, v] of Object.entries(data)) if (typeof v === 'string') clean[String(k).slice(0, 200)] = v;
-  if (JSON.stringify(clean).length > STATE_MAX) return res.status(413).json({ error: 'Dữ liệu bài học quá lớn' });
-  const id = stateId(req.user.id, page.id);
-  if (await db.find('htmlPageStates', id)) await db.update('htmlPageStates', id, { data: clean });
-  else await db.insert('htmlPageStates', { id, userId: req.user.id, htmlPageId: page.id, data: clean });
-  res.json({ success: true });
+  const { status, ...body } = await frameState.save(req.user.id, page.id, req.body && req.body.data);
+  res.status(status).json(body);
 }));
 
 module.exports = router;
