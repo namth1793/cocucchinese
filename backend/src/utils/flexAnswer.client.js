@@ -92,7 +92,10 @@
       if (r.zh !== got && !same(r.zh, got) && !same(r.zh, got, text)) continue; // lọc nhanh, so theo cả khung câu hỏi
       var m = meaning(r, text);
       if (!(r.zh === got || same(r.zh, got) || (m && same(r.zh, got, m.vi)))) continue;
+      // Gõ đúng y một câu mẫu của đề này: giữ nguyên, để câu đang đúng không bao giờ thành sai.
+      if (m && r.zh.replace(NOT_HAN, '') === chars.join('')) return null;
       var rank = m ? m.vi.length * 1000 - m.far : -1;
+      if (m && window.__hskSame.plain(r.zh) === window.__hskSame.plain(got)) rank += 1e6; // chỉ khác cách viết số
       if (!best || rank > best.rank) best = { zh: r.zh, rank: rank };
     }
     return best && best.zh !== got ? best.zh : null;
