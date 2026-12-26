@@ -438,6 +438,33 @@ async function renameDeLesson() {
 }
 
 /**
+ * Đổi tên + viết mô tả cho 3 bộ đề thi vào 10 chuyên và thi THPT theo cụm từ người học hay tìm (data/examLessons.js).
+ * Chạy 1 lần; bài admin đã đổi tên sau đó thì giữ nguyên. Bộ đề vào 10 đang để nháp thì xuất bản luôn.
+ */
+async function retitleExamLessons() {
+  const { key, lessons, courses } = require('./data/examLessons');
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { hash } = require('./services/lessonSeoWriter');
+  const covers = require('./services/lessonCover');
+  for (const { id, from, title, description, more, publish } of lessons) {
+    const lesson = await db.find('lessons', id);
+    if (!lesson || lesson.title !== from) continue;
+    const content = `${description}\n\n${more}`;
+    await db.update('lessons', id, {
+      title, description, content, autoSeo: { title, description: hash(description), content: hash(content) },
+      ...(publish ? { published: true } : {})
+    });
+    if (covers.isAuto(lesson)) await covers.autoCover(id).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
+    console.log(`[migrate] ${key}: đã đổi tên "${from}"`);
+  }
+  for (const { id, seoTitle, description } of courses) {
+    const course = await db.find('levels', id);
+    if (course && !course.seoTitle && !course.description) await db.update('levels', id, { seoTitle, description });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+/**
  * Đề "HSK2 ĐỀ SỐ 1" (nội dung là đề HSK 2) bị xếp nhầm vào phòng HSK 3 -> chuyển về phòng HSK 2. Chạy 1 lần;
  * admin đã tự đổi phòng hoặc đổi tên đề thì giữ nguyên.
  */
@@ -535,4 +562,4 @@ async function seedBoyaCourses() {
   console.log(`[migrate] ${key}: tạo ${added} mục sách Boya`);
 }
 
-module.exports = { seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson };
+module.exports = { seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
