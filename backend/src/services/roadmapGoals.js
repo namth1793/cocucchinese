@@ -80,9 +80,10 @@ function firstScores(attempts, results) {
  * Tình trạng từng điều kiện: met = đạt, ontrack = đang theo kịp (chỉ chốt được khi học xong), doing = đang làm,
  * missed = không còn đạt được.
  * startDay: ngày học đầu tiên trong khoá (null = chưa học); finishDay: ngày xong bài cuối (null = chưa xong).
+ * rewarded: đã mua khoá và công tắc thưởng đang bật.
  * sessionDays: các ngày học đủ thời lượng tính là 1 buổi trong khoá này.
  */
-function evaluate({ level, course, startDay, finishDay, sessionDays, examMap, scores, today, award, enrolled }) {
+function evaluate({ level, course, startDay, finishDay, sessionDays, examMap, scores, today, award, rewarded }) {
   const goal = goalOf(level);
   if (!goal.on) return null;
   const items = [];
@@ -144,7 +145,7 @@ function evaluate({ level, course, startDay, finishDay, sessionDays, examMap, sc
 
   const met = items.filter((i) => i.status === 'met').length;
   return { items, met, total: items.length, complete: !!award || met === items.length, completeAt: award ? award.at : null, missed: items.some((i) => i.status === 'missed'), 
-    reward: enrolled ? (award ? award.reward || 0 : goal.reward) : 0, givenAt: award?.givenAt || null };
+    reward: rewarded ? (award ? award.reward || 0 : goal.reward) : 0, givenAt: award?.givenAt || null };
 }
 
 module.exports = { DEFAULTS, goalOf, cleanGoal, hskNumber, examsByLevel, firstScores, evaluate };

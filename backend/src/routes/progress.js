@@ -14,7 +14,7 @@ const { moduleScore } = access;
 // Lộ trình của tôi. ?levelId= chỉ lấy 1 khoá (kể cả khoá chưa bắt đầu học).
 router.get('/roadmap', requireAuth, asyncHandler(async (req, res) => {
   const levelId = req.query.levelId ? String(req.query.levelId) : null;
-  const selfStudy = await roadmap.selfStudyOpen();
+  const { on: selfStudy } = await roadmap.settings();
   if (levelId) {
     const data = await roadmap.forUser(req.user, levelId);
     return res.json(selfStudy ? data : { ...data, courses: data.courses.map((c) => ({ ...c, goal: null })) });
@@ -40,11 +40,13 @@ router.get('/roadmap/students/:userId/:levelId', requireAuth, staffOnly, asyncHa
 // Điều kiện hoàn thành lộ trình và mức thưởng của từng khoá: chỉ quản trị chính.
 const mainAdmin = requireRole('admin');
 router.get('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
-  res.json({ on: await roadmap.selfStudyOpen() });
+  res.json(await roadmap.settings());
 }));
 router.put('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
-  await roadmap.setSelfStudy(req.body.on === true);
-  res.json({ on: await roadmap.selfStudyOpen() });
+  const patch = {};
+  for (const key of ['on', 'reward']) if (typeof req.body[key] === 'boolean') patch[key] = req.body[key];
+  await roadmap.saveSettings(patch);
+  res.json(await roadmap.settings());
 }));
 
 // Lớp có giáo viên: xem theo quyền trang điểm danh, người có quyền đó điều chỉnh được từng buổi;

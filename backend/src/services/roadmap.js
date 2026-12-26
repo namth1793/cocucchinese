@@ -144,7 +144,7 @@ async function stampDone(states, who) {
 }
 
 /** Bảng điều kiện của 1 khoá (null = quản trị tắt). times / results: của học viên này; award: đã đạt đủ từ trước. */
-function goalState(state, level, examMap, who, times, scores, award, enrolled) {
+function goalState(state, level, examMap, who, times, scores, award, rewarded) {
   const ids = new Set([...state.lessons, ...state.workbook].map((l) => l.id));
   const inCourse = times.filter((t) => (t.lessons || []).some((id) => ids.has(id)));
   const main = state.lessons.length ? state.lessons : state.workbook;
@@ -153,7 +153,7 @@ function goalState(state, level, examMap, who, times, scores, award, enrolled) {
   const today = dateKey(Date.now());
   const finished = state.done === state.total;
   return goals.evaluate({
-    level, course: state, examMap, scores, award, enrolled, today,
+    level, course: state, examMap, scores, award, rewarded, today,
     startDay: days.sort()[0] || (state.started ? progs.map((p) => dateKey(p.createdAt)).sort()[0] : null) || null,
     finishDay: finished ? progs.map((p) => dateKey(p.doneAt || Date.now())).sort().pop() || today : null,
     sessionDays: inCourse.filter((t) => (t.seconds || 0) >= SESSION_SECONDS).map((t) => t.date)
@@ -161,8 +161,8 @@ function goalState(state, level, examMap, who, times, scores, award, enrolled) {
 }
 
 /** Vừa đạt đủ điều kiện: ghi lại ngày đạt và mức thưởng lúc đó. */
-async function stampAward(userId, courseId, goal, award) {
-  if (!goal || !goal.complete || award) return;
+async function stampAward(userId, courseId, goal, award, open) {
+  if (!open || !goal || !goal.complete || award) return; // chưa mở lộ trình tự học thì chưa chốt cho ai
   const added = await db.insert('roadmapAwards', { userId, courseId, at: new Date().toISOString(), reward: goal.reward, givenAt: null });
   goal.completeAt = added.at;
 }
@@ -174,7 +174,8 @@ const strip = (c) => {
 
 /** Lộ trình của chính học viên: các khoá đã mua + khoá đã bắt đầu học. */
 async function forUser(user, onlyCourseId = null) {
-  const [data, progress, times, results, allowed, attempts, mockResults, awards] = await Promise.all([
+  const [conf, data, progress, times, results, allowed, attempts, mockResults, awards] = await Promise.all([
+    settings(),
     loadCourses(),
     db.findWhere('progress', (p) => p.userId === user.id),
     db.findWhere('studyTime', (t) => t.userId === user.id),
@@ -194,8 +195,8 @@ async function forUser(user, onlyCourseId = null) {
   for (const s of states) {
     const { level } = data.courses.find((c) => c.level.id === s.courseId);
     const award = awards.find((a) => a.courseId === s.courseId);
-    s.goal = goalState(s, level, data.examMap, who, times, scores, award, s.enrolled);
-    await stampAward(user.id, s.courseId, s.goal, award);
+    s.goal = goalState(s, level, data.examMap, who, times, scores, award, s.enrolled && conf.reward);
+    await stampAward(user.id, s.courseId, s.goal, award, conf.on);
   }
   const shown = new Set(states.map((s) => s.courseId));
   // Khoá chưa học: vẫn chọn xem trước được lộ trình.
@@ -225,7 +226,8 @@ async function lessonForUser(userId, lessonId) {
 
 /** Bảng theo dõi của quản trị: mỗi dòng = 1 học viên trong 1 khoá (đã mua, hoặc đang tự học khoá mở). */
 async function overview() {
-  const [data, users, progress, times, results, enrollments, attempts, mockResults, awards] = await Promise.all([
+  const [conf, data, users, progress, times, results, enrollments, attempts, mockResults, awards] = await Promise.all([
+    settings(),
     loadCourses(), db.all('users'), db.all('progress'), db.all('studyTime'),
     db.findWhere('testResults', (r) => r.source === 'html'),
     db.findWhere('enrollments', (e) => access.ACTIVE_STATUSES.includes(e.status)),
@@ -251,8 +253,8 @@ async function overview() {
     const scores = states.length ? goals.firstScores(attemptsOf.get(u.id) || [], mockOf.get(u.id) || []) : null;
     for (const s of states) {
       const award = awardOf.get(`${u.id}|${s.courseId}`);
-      const goal = goalState(s, levelOfCourse.get(s.courseId), data.examMap, who, t, scores, award, bought.has(s.courseId));
-      await stampAward(u.id, s.courseId, goal, award);
+      const goal = goalState(s, levelOfCourse.get(s.courseId), data.examMap, who, t, scores, award, bought.has(s.courseId) && conf.reward);
+      await stampAward(u.id, s.courseId, goal, award, conf.on);
       // Lần học và số buổi tính riêng trong khoá này.
       const ids = new Set([...s.lessons, ...s.workbook].map((l) => l.id));
       const study = studySummary(t.filter((x) => (x.lessons || []).some((id) => ids.has(id))), r.filter((x) => ids.has(x.lessonId)));
@@ -284,13 +286,18 @@ async function goalList() {
 }
 
 /**
- * Lộ trình tự học (điều kiện, tiền thưởng) chỉ hiện cho học viên khi quản trị chính mở; mặc định tắt vì video chưa đủ.
+ * Lộ trình tự học (điều kiện, tiền thưởng) chỉ hiện cho học viên khi quản trị chính mở (on).
+ * Tiền thưởng có công tắc riêng (reward): tắt thì không nơi nào hiện mức thưởng. Cả hai mặc định tắt.
  * Lớp có giáo viên đi theo điểm danh, xem services/classRoadmap.js.
  */
-const selfStudyOpen = async () => (await db.find('settings', 'roadmapSelfStudy'))?.value?.on === true;
-async function setSelfStudy(on) {
-  if (await db.find('settings', 'roadmapSelfStudy')) await db.update('settings', 'roadmapSelfStudy', { value: { on } });
-  else await db.insert('settings', { id: 'roadmapSelfStudy', value: { on } });
+async function settings() {
+  const value = (await db.find('settings', 'roadmapSelfStudy'))?.value || {};
+  return { on: value.on === true, reward: value.reward === true };
+}
+async function saveSettings(patch) {
+  const value = { ...(await settings()), ...patch };
+  if (await db.find('settings', 'roadmapSelfStudy')) await db.update('settings', 'roadmapSelfStudy', { value });
+  else await db.insert('settings', { id: 'roadmapSelfStudy', value });
 }
 
-module.exports = { VIDEO_DONE, dateKey, groupBy, loadCourses, learner, courseState, forUser, lessonForUser, overview, goalList, selfStudyOpen, setSelfStudy };
+module.exports = { VIDEO_DONE, dateKey, groupBy, loadCourses, learner, courseState, forUser, lessonForUser, overview, goalList, settings, saveSettings };

@@ -25,19 +25,21 @@ const examNote = (c) => {
   return `${part(hsk, `Phòng HSK ${c.hsk}`)}. ${part(hskk, `Phòng HSKK ${c.hsk}`)}. Web có ít đề hơn số bạn đặt thì học viên chỉ cần làm hết số đề đang có.`;
 };
 
-/** Mở / tắt lộ trình tự học cho học viên. Tắt: học viên chỉ thấy lộ trình theo lớp. */
+/** Hai công tắc: mở lộ trình tự học cho học viên, và áp dụng tiền thưởng. */
 function SelfStudySwitch() {
-  const [on, setOn] = useState(null);
+  const [conf, setConf] = useState(null);
   const [error, setError] = useState('');
-  useEffect(() => { api.get('/progress/roadmap/self-study').then((res) => setOn(res.data.on)).catch(() => setError('Không tải được, vui lòng thử lại.')); }, []);
-  const change = async (e) => {
+  useEffect(() => { api.get('/progress/roadmap/self-study').then((res) => setConf(res.data)).catch(() => setError('Không tải được, vui lòng thử lại.')); }, []);
+  const change = (key) => async (e) => {
     setError('');
-    try { setOn((await api.put('/progress/roadmap/self-study', { on: e.target.checked })).data.on); } catch { setError('Chưa lưu được, vui lòng thử lại.'); }
+    try { setConf((await api.put('/progress/roadmap/self-study', { [key]: e.target.checked })).data); } catch { setError('Chưa lưu được, vui lòng thử lại.'); }
   };
   return (
     <div className="card goal-form" style={{ marginBottom: 14 }}>
-      <label className="goal-check"><input type="checkbox" checked={on === true} disabled={on === null} onChange={change} /> Mở lộ trình tự học cho học viên</label>
-      <p className="page-sub" style={{ margin: 0 }}>{on ? 'Học viên đang thấy điều kiện và tiền thưởng ở trang Lộ trình.' : 'Đang tắt. Học viên chưa thấy điều kiện và tiền thưởng, bạn bật khi video đã đủ.'}</p>
+      <label className="goal-check"><input type="checkbox" checked={conf?.on === true} disabled={!conf} onChange={change('on')} /> Mở lộ trình tự học cho học viên</label>
+      <p className="page-sub">{conf?.on ? 'Học viên đang thấy lộ trình tự học và các điều kiện.' : 'Đang tắt. Học viên chưa thấy phần tự học, bạn bật khi video đã đủ.'}</p>
+      <label className="goal-check"><input type="checkbox" checked={conf?.reward === true} disabled={!conf} onChange={change('reward')} /> Áp dụng tiền thưởng</label>
+      <p className="page-sub" style={{ margin: 0 }}>{conf?.reward ? 'Người đã mua khoá thấy mức thưởng khi lộ trình tự học đang mở.' : 'Đang tắt. Không học viên nào thấy tiền thưởng. Mức thưởng ở dưới chỉ có tác dụng khi bạn bật.'}</p>
       {error && <p className="form-error" role="alert">{error}</p>}
     </div>
   );
