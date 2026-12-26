@@ -47,7 +47,8 @@ router.put('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (re
   res.json({ on: await roadmap.selfStudyOpen() });
 }));
 
-// Lớp có giáo viên: xem theo quyền trang điểm danh, chỉ quản trị chính được nối lớp với khoá học và tài khoản.
+// Lớp có giáo viên: xem theo quyền trang điểm danh, người có quyền đó điều chỉnh được từng buổi;
+// chỉ quản trị chính được nối lớp với khoá học, tài khoản và đặt số buổi của từng bài.
 const attendanceOnly = asyncHandler(async (req, res, next) => {
   if (access.canAttendance(await db.find('users', req.user.id))) return next();
   return res.status(403).json({ code: 'NO_ATTENDANCE', error: 'Tài khoản của bạn chưa được cấp quyền xem điểm danh. Nhờ quản trị chính cấp ở mục Điểm danh, phần "Ai được xem điểm danh".' });
@@ -56,6 +57,16 @@ const sendClasses = async (req, res) => res.json(await classRoadmap.overview(acc
 router.get('/roadmap/classes', requireAuth, attendanceOnly, asyncHandler(sendClasses));
 router.put('/roadmap/classes/:classId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
   const { error, status } = await classRoadmap.saveLink(req.params.classId, req.body);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/classes/:classId/sessions/:sessionId', requireAuth, attendanceOnly, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveMark(req.params.classId, req.params.sessionId, req.body.mark ?? null);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/courses/:levelId/sessions', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveSessions(req.params.levelId, req.body.sessions);
   if (error) return res.status(status || 400).json({ error });
   return sendClasses(req, res);
 }));

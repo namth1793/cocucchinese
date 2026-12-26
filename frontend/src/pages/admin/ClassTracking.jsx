@@ -4,7 +4,8 @@ import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { dayLabel, MARKS, partText } from '../../components/ClassRoadmap';
 
-const PACES = [['1/3', '3 buổi học 1 bài'], ['1/2', '2 buổi học 1 bài'], ['1', 'Mỗi buổi 1 bài'], ['2', 'Mỗi buổi 2 bài'], ['3', 'Mỗi buổi 3 bài']];
+const COUNTS = [[1, '1 buổi'], [2, '2 buổi'], [3, '3 buổi'], [4, '4 buổi'], [5, '5 buổi'], [6, '6 buổi']];
+const ADJUSTED = { review: 'Đã đổi thành buổi ôn tập', more: 'Chưa xong bài, buổi sau học tiếp', done: 'Xong bài sớm trong buổi này' };
 const HOMEWORK = { done: 'làm đủ', incomplete: 'làm thiếu', not_done: 'chưa làm' };
 const errorOf = (e, text) => e?.response?.data?.error || text;
 
@@ -56,6 +57,37 @@ function Student({ cls, s, titles, accounts, onLink }) {
   );
 }
 
+/** Mỗi bài dạy mấy buổi: đặt một lần, mọi lớp học khoá này dùng chung. */
+function LessonSessions({ cls, busy, onSave }) {
+  const [open, setOpen] = useState(false);
+  const total = cls.lessons.reduce((n, l) => n + l.sessions, 0);
+  return (
+    <div className="lesson-sessions">
+      <button type="button" className="btn-secondary" aria-expanded={open} onClick={() => setOpen(!open)}>
+        Số buổi của từng bài ({cls.lessons.length} bài, {total} buổi) <ChevronDown size={15} style={{ transform: open ? 'rotate(180deg)' : 'none' }} />
+      </button>
+      {open && (
+        <>
+          <p className="page-sub">Đặt một lần cho khoá {cls.courseName}, mọi lớp học khoá này dùng chung.</p>
+          <ul className="roadmap-list">
+            {cls.lessons.map((l, i) => (
+              <li key={l.id}>
+                <label className="roadmap-row lesson-count">
+                  <span className="roadmap-title">{l.title}</span>
+                  <select value={l.sessions} disabled={busy} onChange={(e) => onSave({ [l.id]: Number(e.target.value) })}>
+                    {COUNTS.map(([n, label]) => <option key={n} value={n}>{label}</option>)}
+                    {i > 0 && <option value={0}>Học chung buổi với bài trước</option>}
+                  </select>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
 function ClassCard({ cls, courses, accounts, onData }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -64,7 +96,6 @@ function ClassCard({ cls, courses, accounts, onData }) {
   const titles = new Map(cls.lessons.map((l) => [l.id, l.title]));
   const linked = cls.students.filter((s) => s.account).length;
   const need = cls.students.filter((s) => s.need).length;
-  const skip = cls.sessions.filter((s) => s.review).map((s) => s.id);
 
   const send = async (url, body) => {
     setBusy(true); setError('');
@@ -72,7 +103,8 @@ function ClassCard({ cls, courses, accounts, onData }) {
     setBusy(false);
   };
   const base = `/progress/roadmap/classes/${encodeURIComponent(cls.classId)}`;
-  const save = (patch) => send(base, { courseId: cls.courseId, pace: cls.pace, startLesson: cls.startLesson, skip, ...patch });
+  const save = (patch) => send(base, { courseId: cls.courseId, startLesson: cls.startLesson, ...patch });
+  const adjust = (s, mark) => send(`${base}/sessions/${encodeURIComponent(s.id)}`, { mark });
   const link = (s, value) => send(`${base}/students/${encodeURIComponent(s.studentId)}`, { userId: value === 'none' ? null : value || 'auto' });
 
   return (
@@ -102,12 +134,6 @@ function ClassCard({ cls, courses, accounts, onData }) {
                 {cls.courseId && (
                   <>
                     <div className="form-field">
-                      <label htmlFor={`cl-pace-${cls.classId}`}>Tốc độ học</label>
-                      <select id={`cl-pace-${cls.classId}`} value={cls.pace} disabled={busy} onChange={(e) => save({ pace: e.target.value })}>
-                        {PACES.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
-                      </select>
-                    </div>
-                    <div className="form-field">
                       <label htmlFor={`cl-start-${cls.classId}`}>Buổi 1 bắt đầu từ</label>
                       <select id={`cl-start-${cls.classId}`} value={cls.startLesson} disabled={busy} onChange={(e) => save({ startLesson: Number(e.target.value) })}>
                         {cls.lessons.map((l, i) => <option key={l.id} value={i + 1}>{l.title}</option>)}
@@ -117,6 +143,7 @@ function ClassCard({ cls, courses, accounts, onData }) {
                 )}
               </div>
               {cls.courseId && <p className="page-sub" style={{ margin: 0 }}>Lịch lớp: {cls.days ? `${cls.days} (${cls.daysPerWeek} buổi mỗi tuần)` : 'chưa xếp, đặt ngày học trong trang điểm danh để web tính ngày các buổi tới'}{cls.next && cls.endDate ? `. Dự kiến xong ${dayLabel(cls.endDate)}.` : '.'}</p>}
+              {cls.courseId && <LessonSessions cls={cls} busy={busy} onSave={(sessions) => send(`/progress/roadmap/courses/${cls.courseId}/sessions`, { sessions })} />}
             </div>
           )}
           {error && <p className="form-error" role="alert">{error}</p>}
@@ -127,6 +154,7 @@ function ClassCard({ cls, courses, accounts, onData }) {
               {cls.students.map((s) => <Student key={s.studentId} cls={cls} s={s} titles={titles} accounts={accounts} onLink={link} />)}
               {cls.students.length === 0 && <p className="empty-state">Lớp chưa có học viên trong trang điểm danh.</p>}
               <h4>Các buổi học</h4>
+              <p className="page-sub">Lớp học chậm hơn dự kiến thì bấm "Học tiếp bài này" ở buổi đó, các buổi sau tự lùi lại.</p>
               <ol className="roadmap-list session-list class-sessions">
                 {cls.sessions.map((s) => (
                   <li key={s.number}>
@@ -135,10 +163,21 @@ function ClassCard({ cls, courses, accounts, onData }) {
                       <span className="roadmap-body">
                         <span className="roadmap-score">{dayLabel(s.date)}{s.state === 'unmarked' ? ' · Chưa điểm danh' : s.planned ? ' · Dự kiến' : ''}</span>
                         <span className="session-lesson">{s.lessonIds.length ? `${s.lessonIds.map((id) => titles.get(id)).join(' và ')}${partText(s.part)}` : 'Ôn tập'}</span>
+                        {s.own && <span className="roadmap-missing">{ADJUSTED[s.own]}</span>}
                         {s.content && <span className="roadmap-score">Giáo viên ghi: {s.content}</span>}
                       </span>
-                      {editor && s.id && (
-                        <button type="button" className="btn-secondary" disabled={busy} onClick={() => save({ skip: s.review ? skip.filter((id) => id !== s.id) : [...skip, s.id] })}>{s.review ? 'Tính là học bài mới' : 'Đổi thành buổi ôn tập'}</button>
+                      {s.id && (
+                        <span className="session-actions">
+                          {s.own && <button type="button" className="btn-secondary" disabled={busy} onClick={() => adjust(s, null)}>Bỏ điều chỉnh</button>}
+                          {!s.own && s.lessonIds.length > 0 && (
+                            <>
+                              {s.last
+                                ? <button type="button" className="btn-secondary" disabled={busy} onClick={() => adjust(s, 'more')}>Học tiếp bài này</button>
+                                : <button type="button" className="btn-secondary" disabled={busy} onClick={() => adjust(s, 'done')}>Đã xong bài này</button>}
+                              <button type="button" className="btn-secondary" disabled={busy} onClick={() => adjust(s, 'review')}>Buổi ôn tập</button>
+                            </>
+                          )}
+                        </span>
                       )}
                     </div>
                   </li>

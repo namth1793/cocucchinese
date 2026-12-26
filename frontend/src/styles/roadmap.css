@@ -171,10 +171,16 @@ a.session-lesson:hover { text-decoration-color: currentColor; }
 .class-body h4 { margin: 20px 0 8px; font-size: 15.5px; }
 .class-student { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(190px, 1.1fr) minmax(200px, 1.6fr) auto; gap: 10px 20px; align-items: center; }
 .class-student .track-actions .btn-secondary { min-height: 40px; }
-.class-student select { width: 100%; min-height: 42px; margin-top: 6px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.class-student select, .lesson-count select { width: 100%; min-height: 42px; margin-top: 6px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
 .class-student p { margin: 0; font-size: 14px; line-height: 1.55; }
 .class-student .track-copy { grid-column: 1 / -1; width: 100%; margin: 0; }
 .class-sessions { max-height: 460px; overflow-y: auto; }
-.class-sessions .btn-secondary { flex-shrink: 0; padding: 7px 12px; font-size: 13px; }
+.session-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.session-actions .btn-secondary { min-height: 40px; padding: 7px 12px; font-size: 13px; }
+.lesson-sessions { margin-top: 14px; }
+.lesson-sessions .page-sub { margin: 12px 0 10px; }
+.lesson-count { justify-content: space-between; }
+.lesson-count .roadmap-title { flex: 1; min-width: 0; }
+.lesson-count select { flex-shrink: 0; width: min(250px, 46%); margin: 0; }
 @media (max-width: 900px) { .class-student { grid-template-columns: 1fr; } .class-student .track-actions { flex-direction: row; flex-wrap: wrap; } }
-@media (max-width: 560px) { .session-list .roadmap-row { flex-wrap: wrap; } .session-list .roadmap-body { flex-basis: calc(100% - 60px); } .session-list .session-tag, .class-sessions .btn-secondary { margin-left: 46px; } }
+@media (max-width: 560px) { .session-list .roadmap-row { flex-wrap: wrap; } .session-list .roadmap-body { flex-basis: calc(100% - 60px); } .session-list .session-tag, .session-actions { margin-left: 46px; } .session-actions { justify-content: flex-start; } }

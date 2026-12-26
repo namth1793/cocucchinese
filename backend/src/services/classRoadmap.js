@@ -2,10 +2,12 @@
  * Lộ trình của lớp CÓ GIÁO VIÊN (online và trực tiếp): đi theo buổi học trong trang điểm danh, không theo ngày tự học.
  * Lớp, học viên, ngày học, có mặt / nghỉ: chỉ ĐỌC từ dữ liệu điểm danh (services/attendanceStore.js), không ghi vào đó.
  * Phần nối thêm lưu riêng:
- *  - classRoadmaps (id = mã lớp): khoá học trên web, tốc độ học, bài bắt đầu, các buổi ôn tập không tính bài mới.
+ *  - level.lessonSessions: mỗi bài dạy mấy buổi, dùng chung cho mọi lớp học khoá đó.
+ *  - classRoadmaps (id = mã lớp): khoá học trên web, bài bắt đầu, và marks = điều chỉnh từng buổi khi lớp học khác dự
+ *    kiến ('review' = ôn tập, 'more' = chưa xong bài, buổi sau học tiếp, 'done' = xong bài sớm).
  *  - classMembers: quản trị chọn tay tài khoản web của 1 học viên trong lớp (userId null = không nối). Chưa chọn tay thì
  *    tự nối khi số điện thoại VÀ tên khớp đúng 1 tài khoản (anh chị em hay dùng chung số nên không chỉ dựa vào số).
- * Buổi thứ n của lớp ứng với bài nào tính theo tốc độ, bỏ qua các buổi ôn tập.
+ * Buổi thứ n của lớp học bài nào: đi lần lượt theo số buổi của từng bài và các điều chỉnh ở trên.
  */
 const db = require('../db');
 const access = require('../utils/access');
@@ -15,8 +17,10 @@ const roadmap = require('./roadmap');
 const WEEKDAYS = ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 const DAY = 86400000;
 const NEED_HOMEWORK = 3; // còn thiếu từ ngần này bài thì xếp vào nhóm cần nhắc
-/** Tốc độ: số bài mỗi buổi / số buổi mỗi bài. */
-const PACES = { '1/3': [1, 3], '1/2': [1, 2], 1: [1, 1], 2: [2, 1], 3: [3, 1] };
+const MAX_SESSIONS = 6;
+const MARKS = ['review', 'more', 'done'];
+/** Số buổi dạy 1 bài, đặt ở khoá học và dùng chung cho mọi lớp. 0 = học chung buổi với bài trước. */
+const sessionsOf = (level, lessonId) => { const n = (level?.lessonSessions || {})[lessonId]; return Number.isInteger(n) ? n : 1; };
 
 const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -58,40 +62,48 @@ function matcher(people, users, members) {
 }
 
 /** Các buổi của lớp (đã học + dự kiến theo lịch) kèm bài ứng với từng buổi. */
-function timetable(cls, link, lessons, today) {
+function timetable(cls, link, level, lessons, today) {
   const records = cls.attendanceRecords || {};
-  const skip = new Set(link.skip || []);
-  const [perSession, sessionsPer] = PACES[link.pace] || PACES[1];
+  const marks = link.marks || {};
   const start = Math.min(Math.max(1, link.startLesson || 1), lessons.length || 1) - 1;
-  const slots = Math.ceil((lessons.length - start) / perSession) * sessionsPer;
-  let k = 0;
-  const lessonsAt = () => {
-    const i = k;
-    k += 1;
-    if (i >= slots) return { lessonIds: [], part: null };
-    const from = start + Math.floor(i / sessionsPer) * perSession;
-    return { lessonIds: lessons.slice(from, from + perSession).map((l) => l.id), part: sessionsPer > 1 ? `${(i % sessionsPer) + 1}/${sessionsPer}` : null };
+  // Mỗi nhóm = 1 bài, kèm các bài sau nó đặt "học chung buổi" (0 buổi).
+  const groups = [];
+  lessons.slice(start).forEach((l) => {
+    const need = sessionsOf(level, l.id);
+    if (need === 0 && groups.length) groups[groups.length - 1].ids.push(l.id);
+    else groups.push({ ids: [l.id], need: need || 1, rows: 0 });
+  });
+  let at = 0;
+  /** Bài của buổi kế tiếp. mark 'more': chưa xong, buổi sau học tiếp; 'done': xong bài ngay trong buổi này. */
+  const take = (mark) => {
+    const g = groups[at];
+    if (!g || mark === 'review') return { group: null, index: 0, lessonIds: [] };
+    g.rows += 1;
+    if (mark === 'more') g.need = Math.max(g.need, g.rows + 1);
+    if (mark === 'done' || g.rows >= g.need) at += 1;
+    return { group: g, index: g.rows, lessonIds: g.ids };
   };
   const rows = list(cls.sessions).map((s, i) => {
     const marked = Object.values(records[s.id] || {}).some((r) => statusOf(r));
     const date = isDay(s.date) ? s.date : null;
-    const review = skip.has(s.id);
+    const own = marks[s.id] || null;
     const state = marked ? 'held' : date && date < today ? 'unmarked' : 'next';
-    return { id: s.id, number: i + 1, date, state, review, ...(review ? { lessonIds: [], part: null } : lessonsAt()) };
+    return { id: s.id, number: i + 1, date, state, own, review: own === 'review', ...take(own) };
   });
   // Những buổi chưa tạo trong trang điểm danh: tính ngày theo lịch của lớp.
   const days = classDays(cls);
   const last = rows.map((r) => r.date).filter(Boolean).sort().pop();
   let cursor = Math.max(Date.parse(today) - DAY, last ? Date.parse(last) : 0);
-  while (k < slots) {
+  while (at < groups.length) {
     let date = null;
     if (days.length) {
       do cursor += DAY; while (!days.includes(new Date(cursor).getUTCDay()));
       date = new Date(cursor).toISOString().slice(0, 10);
     }
-    rows.push({ id: null, number: rows.length + 1, date, state: 'next', review: false, planned: true, ...lessonsAt() });
+    rows.push({ id: null, number: rows.length + 1, date, state: 'next', own: null, review: false, planned: true, ...take(null) });
   }
-  return rows;
+  // part "2/3": buổi thứ 2 trong 3 buổi của bài; last: bài xong ở buổi này.
+  return rows.map(({ group, index, ...r }) => ({ ...r, part: group && group.rows > 1 ? `${index}/${group.rows}` : null, last: !!group && index === group.rows }));
 }
 
 /** Lộ trình của 1 học viên trong 1 lớp. course: courseState() của khoá đã nối, null khi học viên chưa nối tài khoản web. */
@@ -99,7 +111,7 @@ function memberState(cls, rows, student, course) {
   const records = cls.attendanceRecords || {};
   const lessonOf = new Map((course ? [...course.lessons, ...course.workbook] : []).map((l) => [l.id, l]));
   const first = rows.findIndex((r) => r.id && statusOf((records[r.id] || {})[student.id]));
-  const sessions = rows.map((r, i) => {
+  const sessions = rows.map(({ own, last, ...r }, i) => {
     const rec = r.id ? (records[r.id] || {})[student.id] : null;
     const mark = statusOf(rec);
     return { ...r, mark: r.state === 'held' ? mark || (first < 0 || i < first ? 'before' : 'none') : null, homework: rec && typeof rec === 'object' ? rec.btvn || null : null };
@@ -159,7 +171,7 @@ async function forStudent(user) {
   return mine.map(({ id, cls, link, student }) => {
     const course = courses.courses.find((c) => c.level.id === link.courseId);
     if (!course) return null;
-    const rows = timetable(cls, link, mainLessons(course), today);
+    const rows = timetable(cls, link, course.level, mainLessons(course), today);
     const state = roadmap.courseState(course, courses.pagesOf, who);
     const lessons = mainLessons(state).map(({ allDone, ...l }) => l);
     return { ...classInfo(id, cls, rows, course), ...memberState(cls, rows, student, state), lessons };
@@ -181,12 +193,12 @@ async function overview(editor) {
     const link = links.find((l) => l.id === id) || {};
     const course = courses.courses.find((c) => c.level.id === link.courseId) || null;
     const lessons = course ? mainLessons(course) : [];
-    const rows = timetable(cls, link, lessons, today);
+    const rows = timetable(cls, link, course && course.level, lessons, today);
     const content = new Map(list(cls.sessions).map((s) => [s.id, String(s.content || '')]));
     return {
       ...(course ? classInfo(id, cls, rows, course) : { classId: id, name: (cls.admin && cls.admin.className) || 'Lớp chưa đặt tên', days: daysText(classDays(cls)), courseId: null, courseName: '', held: rows.filter((r) => r.state === 'held').length }),
-      daysPerWeek: classDays(cls).length, pace: link.pace || '1', startLesson: link.startLesson || 1,
-      lessons: lessons.map((l) => ({ id: l.id, title: l.title })),
+      daysPerWeek: classDays(cls).length, startLesson: link.startLesson || 1,
+      lessons: lessons.map((l) => ({ id: l.id, title: l.title, sessions: sessionsOf(course.level, l.id) })),
       sessions: rows.map((r) => ({ ...r, content: content.get(r.id) || '' })),
       students: classStudents(cls).map((s) => {
         const { userId, manual } = find(id, s);
@@ -218,16 +230,37 @@ async function saveLink(classId, body) {
   const cls = await findClass(classId);
   if (!cls) return { error: 'Không tìm thấy lớp trong trang điểm danh', status: 404 };
   const courseId = body.courseId ? String(body.courseId) : null;
-  const pace = String(body.pace || '1');
   const startLesson = Number(body.startLesson || 1);
   const course = courseId && (await roadmap.loadCourses()).courses.find((c) => c.level.id === courseId);
   if (courseId && !course) return { error: 'Không tìm thấy khoá học' };
-  if (!Object.hasOwn(PACES, pace)) return { error: 'Tốc độ học không hợp lệ' };
   if (!Number.isInteger(startLesson) || startLesson < 1 || (course && startLesson > mainLessons(course).length)) return { error: 'Bài bắt đầu không hợp lệ' };
-  const known = new Set(list(cls.sessions).map((s) => s.id));
-  const row = { courseId, pace, startLesson, skip: [...new Set(list(body.skip).map(String))].filter((id) => known.has(id)) };
+  const row = { courseId, startLesson };
   if (await db.find('classRoadmaps', classId)) await db.update('classRoadmaps', classId, row);
   else await db.insert('classRoadmaps', { id: classId, ...row });
+  return {};
+}
+
+/** Điều chỉnh 1 buổi đã có trong trang điểm danh; mark null = theo dự kiến. Các buổi sau tự lùi hoặc tiến theo. */
+async function saveMark(classId, sessionId, mark) {
+  const [cls, link] = await Promise.all([findClass(classId), db.find('classRoadmaps', classId)]);
+  if (!cls || !link || !list(cls.sessions).some((s) => s.id === sessionId)) return { error: 'Không tìm thấy buổi học', status: 404 };
+  if (mark !== null && !MARKS.includes(mark)) return { error: 'Điều chỉnh không hợp lệ' };
+  const { [sessionId]: old, ...marks } = link.marks || {};
+  await db.update('classRoadmaps', classId, { marks: mark ? { ...marks, [sessionId]: mark } : marks });
+  return {};
+}
+
+/** Số buổi của các bài trong khoá: { lessonId: 0..MAX_SESSIONS }, bài không gửi lên giữ nguyên. */
+async function saveSessions(levelId, sessions) {
+  const course = (await roadmap.loadCourses()).courses.find((c) => c.level.id === levelId);
+  if (!course) return { error: 'Không tìm thấy khoá học', status: 404 };
+  const known = new Set(mainLessons(course).map((l) => l.id));
+  const next = { ...(course.level.lessonSessions || {}) };
+  for (const [id, n] of Object.entries(sessions && typeof sessions === 'object' ? sessions : {})) {
+    if (!known.has(id) || !Number.isInteger(n) || n < 0 || n > MAX_SESSIONS) return { error: 'Số buổi không hợp lệ' };
+    next[id] = n;
+  }
+  await db.update('levels', levelId, { lessonSessions: next });
   return {};
 }
 
@@ -246,4 +279,4 @@ async function saveMember(classId, studentId, userId) {
   return {};
 }
 
-module.exports = { forStudent, overview, saveLink, saveMember };
+module.exports = { forStudent, overview, saveLink, saveMark, saveSessions, saveMember };
