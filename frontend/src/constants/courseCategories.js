@@ -10,7 +10,7 @@ export const COURSE_CATEGORIES = [
       { key: 'HSKK', label: 'HSKK', emoji: '🗣️' }
     ]
   },
-  { key: 'boya', label: 'Giáo trình Boya', emoji: '📚' },
+  { key: 'boya', label: 'Giáo trình Boyal', emoji: '📚' },
   { key: 'kids', label: 'Tiếng Trung trẻ em', emoji: '👶' },
   { key: 'conversation', label: 'Tiếng Trung giao tiếp', emoji: '🗣️' },
   { key: 'grammar', label: 'Ngữ pháp theo HSK', emoji: '📁' }
@@ -28,7 +28,7 @@ export const LEVEL_TYPE_OPTIONS = [
   { value: 'YCT', label: 'YCT (→ Tiếng Trung trẻ em)' },
   { value: 'KIDS', label: 'Trẻ em khác (→ Tiếng Trung trẻ em)' },
   { value: 'CONVO', label: 'Giao tiếp (→ Tiếng Trung giao tiếp)' },
-  { value: 'BOYA', label: 'Boya (→ Giáo trình Boya)' },
+  { value: 'BOYA', label: 'Boyal (→ Giáo trình Boyal)' },
   { value: 'GRAMMAR', label: 'Ngữ pháp (→ Ngữ pháp theo HSK)' }
 ];
 

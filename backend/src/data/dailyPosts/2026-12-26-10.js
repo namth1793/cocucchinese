@@ -1,8 +1,8 @@
-/** Học Boya sơ cấp 2 theo từng bài: bài 20 đến 25. Từ vựng lấy từ file bài học; đoạn đọc, ví dụ và bài tập do HSK 360 tự soạn. */
+/** Học Boyal sơ cấp 2 theo từng bài: bài 20 đến 25. Từ vựng lấy từ file bài học; đoạn đọc, ví dụ và bài tập do HSK 360 tự soạn. */
 const VOCAB = require('../boyaVocab.json');
 const LESSONS = require('../boyaLessons');
 
-const SERIES = 'Học Boya sơ cấp 2 theo từng bài';
+const SERIES = 'Học Boyal sơ cấp 2 theo từng bài';
 const zh = (s) => `<span lang="zh">${s}</span>`;
 const slugOf = (n) => `boya-so-cap-2-bai-${n}`;
 const table = (rows) => `<table>
@@ -17,15 +17,15 @@ const list = (items, start = 1) => `<ol${start > 1 ? ` start="${start}"` : ''}>\
 function build(n, d) {
   const lesson = `/lessons/${LESSONS[n].id}`;
   const near = [n - 1, n + 1].filter((x) => LESSONS[x])
-    .map((x) => `<a href="/bai-viet/${slugOf(x)}">Boya sơ cấp 2 bài ${x}</a>`).join(' và ');
+    .map((x) => `<a href="/bai-viet/${slugOf(x)}">Boyal sơ cấp 2 bài ${x}</a>`).join(' và ');
   return `
-<p><strong>Boya sơ cấp 2 bài ${n}</strong> tên là ${zh(d.hz)}, nghĩa là "${d.vi}". ${d.intro}</p>
+<p><strong>Boyal sơ cấp 2 bài ${n}</strong> tên là ${zh(d.hz)}, nghĩa là "${d.vi}". ${d.intro}</p>
 <p>Muốn nghe bài khoá và làm bài chấm điểm ngay, bạn mở <a href="${lesson}">bài học tương tác ${zh(d.hz)}</a>.</p>
 
 <h2>Bài khoá nói về điều gì?</h2>
 <p>${d.summary}</p>
 
-<h2>Từ vựng Boya sơ cấp 2 bài ${n}</h2>
+<h2>Từ vựng Boyal sơ cấp 2 bài ${n}</h2>
 ${table(VOCAB[n])}
 <p><strong>Dễ nhầm:</strong> ${d.confuse}</p>
 
@@ -48,7 +48,7 @@ ${list([...d.fill.map((x) => x[2]), ...d.order.map((x) => zh(x[1])), ...d.trans.
 <p>Câu 8 đến 10 có thể có cách dịch khác vẫn đúng.</p>
 
 <h2>Học tiếp</h2>
-<p>Làm đúng từ 8 câu là bạn nắm được bài. Bạn học tiếp ${near}, hoặc xem lại <a href="/bai-viet/boya-so-cap-2">giới thiệu sách Boya sơ cấp 2</a> và bảng <a href="/bai-viet/boya-tuong-duong-hsk-may">Boya tương đương HSK mấy</a>. ${d.end || ''}</p>
+<p>Làm đúng từ 8 câu là bạn nắm được bài. Bạn học tiếp ${near}, hoặc xem lại <a href="/bai-viet/boya-so-cap-2">giới thiệu sách Boyal sơ cấp 2</a> và bảng <a href="/bai-viet/boya-tuong-duong-hsk-may">Boyal tương đương HSK mấy</a>. ${d.end || ''}</p>
 `;
 }
 
@@ -210,32 +210,32 @@ const DATA = {
     ],
     order: [['替 / 我 / 票 / 他 / 买了 / 一张', '我替他买了一张票。'], ['生意 / 一天比一天 / 这家店 / 好 / 的', '这家店的生意一天比一天好。']],
     trans: [['Tôi làm thêm ở một cửa hàng.', '我在一家商店打工。', 'Wǒ zài yì jiā shāngdiàn dǎ gōng.'], ['Cô ấy rất kiên nhẫn với khách.', '她对客人很耐心。', 'Tā duì kèrén hěn nàixīn.'], ['Đêm khuya, bác tài xế vẫn ở bên con gái tôi.', '深夜，司机还陪着我女儿。', "Shēnyè, sījī hái péizhe wǒ nǚ'ér."]],
-    end: 'Học xong cuốn này, bạn lên <a href="/bai-viet/boya-trung-cap-1">Boya trung cấp 1</a>.'
+    end: 'Học xong cuốn này, bạn lên <a href="/bai-viet/boya-trung-cap-1">Boyal trung cấp 1</a>.'
   }
 };
 
 const DESC = {
-  20: 'Boya sơ cấp 2 bài 20 好咖啡总是放在热杯子里的: 31 từ mới có pinyin, ngữ pháp 一边…一边…, 除了…以外, đoạn đọc thêm và 10 câu bài tập có đáp án.',
-  21: 'Boya sơ cấp 2 bài 21 黄金周 (Tuần lễ Vàng): 28 từ mới có pinyin, ngữ pháp 只有…才…, V遍, 一方面…另一方面… và 10 câu bài tập có đáp án.',
-  22: 'Boya sơ cấp 2 bài 22 一个电话 (Một cuộc điện thoại): 32 từ mới có pinyin, ngữ pháp 越…越…, 连…也…, V上, đoạn đọc và 10 câu bài tập có đáp án.',
-  23: 'Boya sơ cấp 2 bài 23 笑话 (Chuyện cười): 35 từ mới có pinyin, ngữ pháp 不管…都…, 非…不可, 既…也…, V起来 và 10 câu bài tập có đáp án.',
-  24: 'Boya sơ cấp 2 bài 24 人生 (Đời người): 28 từ mới có pinyin, câu bị động với 被, V倒, V出来, 临…前, đoạn đọc thêm và 10 câu bài tập có đáp án.',
-  25: 'Boya sơ cấp 2 bài 25 点心小姐 (Cô gái bán điểm tâm): 28 từ mới có pinyin, ôn ngữ pháp bài 21 đến 24, đoạn đọc và 10 câu bài tập có đáp án.'
+  20: 'Boyal sơ cấp 2 bài 20 好咖啡总是放在热杯子里的: 31 từ mới có pinyin, ngữ pháp 一边…一边…, 除了…以外, đoạn đọc thêm và 10 câu bài tập có đáp án.',
+  21: 'Boyal sơ cấp 2 bài 21 黄金周 (Tuần lễ Vàng): 28 từ mới có pinyin, ngữ pháp 只有…才…, V遍, 一方面…另一方面… và 10 câu bài tập có đáp án.',
+  22: 'Boyal sơ cấp 2 bài 22 一个电话 (Một cuộc điện thoại): 32 từ mới có pinyin, ngữ pháp 越…越…, 连…也…, V上, đoạn đọc và 10 câu bài tập có đáp án.',
+  23: 'Boyal sơ cấp 2 bài 23 笑话 (Chuyện cười): 35 từ mới có pinyin, ngữ pháp 不管…都…, 非…不可, 既…也…, V起来 và 10 câu bài tập có đáp án.',
+  24: 'Boyal sơ cấp 2 bài 24 人生 (Đời người): 28 từ mới có pinyin, câu bị động với 被, V倒, V出来, 临…前, đoạn đọc thêm và 10 câu bài tập có đáp án.',
+  25: 'Boyal sơ cấp 2 bài 25 点心小姐 (Cô gái bán điểm tâm): 28 từ mới có pinyin, ôn ngữ pháp bài 21 đến 24, đoạn đọc và 10 câu bài tập có đáp án.'
 };
 
 const posts = [20, 21, 22, 23, 24, 25].map((n) => {
   const d = DATA[n];
   return {
     slug: slugOf(n), cover: `${slugOf(n)}.jpg`, category: SERIES, order: n,
-    title: `Boya sơ cấp 2 bài ${n}: ${d.hz} (${d.vi}) - từ vựng, ngữ pháp, bài tập`,
-    seoTitle: `Boya sơ cấp 2 bài ${n}: từ vựng, ngữ pháp, bài tập`,
-    description: DESC[n], focusKeyword: `Boya sơ cấp 2 bài ${n}`,
-    coverAlt: `Boya sơ cấp 2 bài ${n}: ${d.hz}, ${d.vi}`, content: build(n, d),
-    art: { badge: `Boya sơ cấp 2 · Bài ${n}`, title: d.short, sub: 'Từ vựng · Ngữ pháp · Bài tập', hanzi: d.hanzi }
+    title: `Boyal sơ cấp 2 bài ${n}: ${d.hz} (${d.vi}) - từ vựng, ngữ pháp, bài tập`,
+    seoTitle: `Boyal sơ cấp 2 bài ${n}: từ vựng, ngữ pháp, bài tập`,
+    description: DESC[n], focusKeyword: `Boyal sơ cấp 2 bài ${n}`,
+    coverAlt: `Boyal sơ cấp 2 bài ${n}: ${d.hz}, ${d.vi}`, content: build(n, d),
+    art: { badge: `Boyal sơ cấp 2 · Bài ${n}`, title: d.short, sub: 'Từ vựng · Ngữ pháp · Bài tập', hanzi: d.hanzi }
   };
 });
 
 module.exports = {
   posts,
-  categories: [{ name: SERIES, description: 'Mỗi bài trong giáo trình Boya sơ cấp 2 có một trang riêng: từ vựng, ngữ pháp, đoạn đọc thêm và bài tập có đáp án.', numbered: false }]
+  categories: [{ name: SERIES, description: 'Mỗi bài trong giáo trình Boyal sơ cấp 2 có một trang riêng: từ vựng, ngữ pháp, đoạn đọc thêm và bài tập có đáp án.', numbered: false }]
 };

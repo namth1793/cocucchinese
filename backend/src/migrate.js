@@ -547,7 +547,7 @@ async function seedWorkbooks() {
   console.log(`[migrate] ${key}: ${done.join('; ')}`);
 }
 
-/** Tạo 4 mục sách Boya trống (data/boyaCourses.js), admin chỉ việc up bài. Chạy 1 lần; xoá mục rồi thì không tạo lại. */
+/** Tạo 4 mục sách Boyal trống (data/boyaCourses.js), admin chỉ việc up bài. Chạy 1 lần; xoá mục rồi thì không tạo lại. */
 async function seedBoyaCourses() {
   const key = 'boya-courses-v1';
   if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
@@ -559,7 +559,72 @@ async function seedBoyaCourses() {
   }
   access.invalidateFreeLessons();
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
-  console.log(`[migrate] ${key}: tạo ${added} mục sách Boya`);
+  console.log(`[migrate] ${key}: tạo ${added} mục sách Boyal`);
 }
 
-module.exports = { seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/**
+ * Chủ web chọn ghi tên sách là "Boyal" (tên in trên bìa là Boya): đổi các mục, bài học, bài viết, chuyên mục và ảnh bìa
+ * đã có trên web. Đường dẫn bài viết giữ nguyên. Chạy 1 lần, sau khi các file bài học đã nạp xong.
+ */
+async function renameBoyal() {
+  const key = 'boyal-rename-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const swap = (v) => (typeof v === 'string' ? v.replace(/\bBoya\b/g, 'Boyal').replace(/^BOYA-/, 'BOYAL-') : v);
+  const patchOf = (row, names) => Object.fromEntries(names.filter((k) => swap(row[k]) !== row[k]).map((k) => [k, swap(row[k])]));
+  const rename = async (table, row, names) => {
+    const patch = patchOf(row, names);
+    if (Object.keys(patch).length) await db.update(table, row.id, patch);
+    return Object.keys(patch).length > 0;
+  };
+  const courseIds = new Set(require('./data/boyaCourses').map((c) => c.id));
+  for (const c of await db.findWhere('levels', (l) => courseIds.has(l.id))) await rename('levels', c, ['code', 'name', 'description', 'seoTitle', 'seoDescription']);
+
+  const covers = require('./services/lessonCover');
+  for (const l of await db.findWhere('lessons', (x) => courseIds.has(x.levelId))) {
+    for (const page of await db.findWhere('htmlPages', (p) => p.lessonId === l.id && p.fileKey)) {
+      await rename('htmlPages', page, ['title']);
+      await renameInHtml(page).catch((e) => console.error(`[migrate] ${key}: file của "${l.title}" lỗi:`, e.message));
+    }
+    if (await rename('lessons', l, ['title', 'description', 'content']) && covers.isAuto(l)) {
+      await covers.autoCover(l.id).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
+    }
+  }
+
+  const dir = path.join(__dirname, '..', 'seed-assets', 'posts');
+  const seeds = ['2026-12-26-9', '2026-12-26-10'].flatMap((d) => require(`./data/dailyPosts/${d}`).posts);
+  const bannerOf = {};
+  for (const { slug, cover } of seeds) {
+    const post = (await db.findWhere('posts', (p) => p.slug === slug))[0];
+    if (!post || !(await rename('posts', post, ['title', 'seoTitle', 'description', 'focusKeyword', 'coverAlt', 'content', 'category']))) continue;
+    const { url } = await storage.saveCover(fs.readFileSync(path.join(dir, cover)), cover, 'image/jpeg');
+    await db.update('posts', post.id, { coverUrl: url });
+    bannerOf[post.coverUrl] = url;
+  }
+  const doc = await db.find('settings', 'postCategories');
+  if (doc && Array.isArray(doc.value)) {
+    const value = doc.value.map((c) => ({ ...c, name: swap(c.name), description: swap(c.description), imageUrl: bannerOf[c.imageUrl] || c.imageUrl }));
+    await db.update('settings', 'postCategories', { value: require('./routes/posts').cleanCategories(value) });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đã đổi tên sách thành Boyal`);
+}
+
+/** Đổi dòng "Boya Sơ cấp ..." hiện ở đầu file bài học HTML. */
+async function renameInHtml(page) {
+  const chunks = [];
+  for await (const c of await storage.openHtmlPage(page.id, page.fileKey)) chunks.push(Buffer.from(c));
+  const old = Buffer.concat(chunks).toString('utf8');
+  const html = old.replace(/\bBoya (?=Sơ cấp|Trung cấp)/g, 'Boyal ');
+  if (html === old) return;
+  const tmp = path.join(require('os').tmpdir(), `boyal-${page.id}.html`);
+  try {
+    fs.writeFileSync(tmp, html);
+    const { key } = await storage.saveHtmlPage(page.id, tmp, page.originalName);
+    await db.update('htmlPages', page.id, { fileKey: key, size: Buffer.byteLength(html), version: (page.version || 0) + 1, fileUpdatedAt: new Date().toISOString() });
+    if (key !== page.fileKey) await storage.deleteHtmlPage(page.id, page.fileKey).catch(() => {});
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+}
+
+module.exports = { renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

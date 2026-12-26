@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -137,7 +137,7 @@ async function start() {
     await moveCnnWriting().catch((e) => console.error('[migrate] chuyển bài luyện viết CNN lỗi:', e.message));
     await seedGrammarFolders().catch((e) => console.error('[migrate] tạo thư mục ngữ pháp lỗi:', e.message));
     await seedWorkbooks().catch((e) => console.error('[migrate] tạo sách bài tập HSK 4, 5 lỗi:', e.message));
-    await seedBoyaCourses().catch((e) => console.error('[migrate] tạo mục sách Boya lỗi:', e.message));
+    await seedBoyaCourses().catch((e) => console.error('[migrate] tạo mục sách Boyal lỗi:', e.message));
     await seedStarterPosts().catch((e) => console.error('[migrate] nạp bài viết mở đầu lỗi:', e.message));
     await seedTutoringPosts().catch((e) => console.error('[migrate] nạp bài viết gia sư lỗi:', e.message));
     await seedTutoringAreaPosts().catch((e) => console.error('[migrate] nạp bài gia sư theo khu vực lỗi:', e.message));
@@ -153,7 +153,8 @@ async function start() {
   // Đơn gia sư tự động: quá hạn thanh toán, quá giờ nhận lớp, hỏi thăm sau buổi thử.
   require('./services/tutorBooking').start();
   // File bài học nạp sẵn: tải ở nền, lỗi đã được ghi log bên trong.
-  require('./services/lessonFiles').installLessonFiles();
+  require('./services/lessonFiles').installLessonFiles()
+    .then(renameBoyal).catch((e) => console.error('[migrate] đổi tên sách Boyal lỗi:', e.message));
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
     .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message))
     .then(renameDeLesson).catch((e) => console.error('[migrate] đổi tên bài 的 地 得 lỗi:', e.message))
