@@ -13,7 +13,11 @@ const TABS = fs.readFileSync(path.join(__dirname, 'tabReplay.client.js'), 'utf8'
 const FIT = fs.readFileSync(path.join(__dirname, 'autoFit.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Gõ đúng chữ Hán vào ô pinyin cũng tính đúng (xem hanziAnswer.client.js).
 const HANZI = fs.readFileSync(path.join(__dirname, 'hanziAnswer.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-const TAIL = `\n<script>${FIT}</script>\n<script>${HANZI}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
+// Câu dịch khác đáp án mẫu nhưng cùng nghĩa, đúng ngữ pháp cũng tính đúng (xem sameMeaning.client.js, flexAnswer.client.js).
+const SAME = fs.readFileSync(path.join(__dirname, 'sameMeaning.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const MORE = fs.readFileSync(path.join(__dirname, 'moreAnswers.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const FLEX = fs.readFileSync(path.join(__dirname, 'flexAnswer.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const TAIL = `\n<script>${FIT}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
 /** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
  * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
 const HOOK = "<script>addEventListener('hashchange',function(){if(window.__hskBeforeTab)window.__hskBeforeTab()})</script>";

@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const { same: sameMeaning } = require('../utils/sameMeaning.client.js');
 const db = require('../db');
 const { requireAuth, optionalAuth, requireRole } = require('../middleware/auth');
 const access = require('../utils/access');
@@ -185,6 +186,15 @@ async function canTake(user, exam) {
 
 const normText = (s) => String(s || '').toLowerCase().replace(/[\s。，、,.!?！？;；:："'“”‘’()（）]/g, '');
 
+const VIETNAMESE = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệịỉĩọỏốồổỗộớờởỡợụủũứừửữựỳỵỷỹ]/i;
+/** Câu gõ chữ: khớp 1 trong các đáp án; câu dịch từ tiếng Việt thì cách nói khác cùng nghĩa cũng đúng. */
+function textMatches(q, given) {
+  const refs = q.answer.split('|').filter((s) => normText(s));
+  if (refs.some((s) => normText(s) === normText(given))) return true;
+  const vi = VIETNAMESE.test(q.prompt || '') ? q.prompt : '';
+  return refs.some((s) => /[\u3400-\u9fff]/.test(s) && sameMeaning(s, given, vi));
+}
+
 /** Chấm 1 lượt thi. Câu tự luận không có đáp án mẫu: chờ giáo viên chấm, không tính vào tổng. */
 function grade(exam, answers, manual = {}) {
   const results = {};
@@ -212,7 +222,7 @@ function grade(exam, answers, manual = {}) {
       total += 1;
       rawMax += q.points || 1;
       const ok = q.type === 'text'
-        ? !!given && q.answer.split('|').map(normText).filter(Boolean).includes(normText(given))
+        ? !!given && textMatches(q, given)
         : !!given && given === q.answer;
       if (ok) { raw += q.points || 1; correct += 1; }
       results[q.id] = { given, correct: ok };
