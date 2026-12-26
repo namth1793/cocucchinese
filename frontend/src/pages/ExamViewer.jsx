@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import api from '../api/client';
-import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { GuestNotice, ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { API_BASE } from './HtmlLesson';
 
 export default function ExamViewer() {
@@ -55,6 +55,7 @@ export default function ExamViewer() {
           </a>
         )}
       </div>
+      {src && <GuestNotice saver={saver} />}
       <ResultNotice saver={saver} />
       {error && <p className="empty-state" style={{ padding: 20 }}>{error}</p>}
       {src && (

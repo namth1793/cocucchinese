@@ -8,7 +8,7 @@ import ZaloAdminNote from '../components/ZaloAdminNote';
 import DeviceCheck from '../components/DeviceCheck';
 import { levelById } from '../constants/examLevels';
 import { ResultView } from './MockExams';
-import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { GuestNotice, ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { API_BASE, sandboxFor } from './HtmlLesson';
 import MockPractice from './MockPractice';
 import MockPresent from './MockPresent';
@@ -172,6 +172,7 @@ function HtmlExam({ info, onExit }) {
         <div className="mx-bar-title" style={{ display: 'block' }}>{info.title}</div>
         {src && <ResultActions saver={saver} />}
       </div>
+      {src && <GuestNotice saver={saver} />}
       <ResultNotice saver={saver} />
       {error && <p className="empty-state">{error}</p>}
       {src && <iframe ref={iframeRef} title={info.title} src={src} sandbox={sandboxFor(src)} allow="microphone; autoplay" />}

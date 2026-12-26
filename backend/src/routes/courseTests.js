@@ -9,7 +9,8 @@ const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
-const { streamHtml } = require('../utils/resultCapture');
+const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+const frameState = require('../services/frameState');
 const { testKind, cleanKind } = require('../utils/testKinds');
 
 /**
@@ -198,6 +199,7 @@ router.delete('/:id', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   if (!test) return res.status(404).json({ error: 'Không tìm thấy bài kiểm tra' });
   await storage.deleteHtmlPage(test.id).catch((e) => console.error('Xoá file bài kiểm tra lỗi:', e.message));
   await db.remove('courseTests', test.id);
+  for (const st of await db.findWhere('htmlPageStates', (x) => x.htmlPageId === test.id)) await db.remove('htmlPageStates', st.id);
   await db.logActivity(req.user.id, 'delete_course_test', { courseTestId: test.id, title: test.title });
   res.json({ success: true });
 }));
@@ -252,7 +254,17 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
   const file = await storage.openHtmlPage(test.id, test.fileKey);
   if (!file) return res.status(404).send('File không tồn tại.');
-  return streamHtml(res, file);
+  // Học viên đã đăng nhập: lịch sử và bài làm dở mà đề tự ghi được giữ theo tài khoản.
+  return streamHtml(res, file, user ? bridgeScript(await frameState.load(user.id, test.id)) : '');
+}));
+
+// Lưu dữ liệu đề tự ghi (gửi từ trang làm bài, xem TestViewer.jsx).
+router.put('/:id/state', requireAuth, asyncHandler(async (req, res) => {
+  const test = await db.find('courseTests', req.params.id);
+  if (!test) return res.status(404).json({ error: 'Không tìm thấy bài kiểm tra' });
+  if (!(await access.canAccessLevel(req.user, test.levelId))) return access.deny(res);
+  const { status, ...body } = await frameState.save(req.user.id, test.id, req.body && req.body.data);
+  res.status(status).json(body);
 }));
 
 module.exports = router;

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, KeyRound, LogIn, Mail, MessageCircle, Sparkles, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/client';
+import { waitingCount } from '../utils/resultQueue';
 import Logo from '../components/Logo';
 import AuthSidePanel from '../components/AuthSidePanel';
 import GoogleSignIn, { googleEnabled } from '../components/GoogleSignIn';
@@ -298,6 +299,9 @@ export default function Login() {
                 ? 'Liên hệ Zalo admin để được cấp lại mật khẩu.'
                 : 'Đăng nhập để tiếp tục hành trình chinh phục HSK/YCT'}
             </p>
+            {mode !== 'forgot' && waitingCount() > 0 && (
+              <p className="auth-waiting-score">Điểm bài bạn vừa làm đang được giữ trên máy này. Đăng nhập xong web sẽ tự lưu vào tài khoản.</p>
+            )}
             {mode !== 'forgot' && (
             <div className="auth-mode-tabs" role="tablist">
               <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Đăng nhập</button>

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, RotateCw } from 'lucide-react';
 import api from '../api/client';
-import { API_BASE, sandboxFor } from './HtmlLesson';
-import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
+import { API_BASE, registerFrame, sandboxFor } from './HtmlLesson';
+import { GuestNotice, ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import TestCodeForm from '../components/TestCodeForm';
 import { testKindOf } from '../constants/testKinds';
 import { forgetTestUnlock, getTestUnlock, testUnlockHeaders } from '../utils/testUnlock';
@@ -60,6 +60,13 @@ export default function TestViewer() {
       });
   }, [testId, reloadKey]);
 
+  // "Lịch sử làm bài" và bài làm dở mà đề tự ghi được giữ theo tài khoản, đổi máy hay trình duyệt vẫn còn.
+  // Đề ghi lại đồng hồ 5 giây/lần nên chỉ gửi lên máy chủ 10 giây/lần.
+  const { loggedIn } = saver;
+  useEffect(() => {
+    if (src && loggedIn) registerFrame(iframeRef.current?.contentWindow, `/course-tests/${testId}`, 10000);
+  }, [src, loggedIn, testId]);
+
   return (
     <div className="html-viewer">
       <div className="html-viewer-bar">
@@ -72,6 +79,7 @@ export default function TestViewer() {
           <button type="button" onClick={() => setReloadKey((k) => k + 1)} title="Tải lại"><RotateCw size={16} /></button>
         </div>
       </div>
+      {src && <GuestNotice saver={saver} />}
       <ResultNotice saver={saver} />
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {needCode && (

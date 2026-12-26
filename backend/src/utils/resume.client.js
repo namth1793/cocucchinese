@@ -163,11 +163,9 @@
     book.submitted = false;
     get('render')();
     if (!s.submitted) return;
-    var done = function () { get('doSubmit')(); if (end) book.endT = end; };
-    if (!window.__hskFromGuest) { window.__hskRestored = true; done(); return; }
-    // Nộp lúc chưa đăng nhập: nộp lại sau khi bài mở xong để điểm vào tài khoản.
-    var again = function () { setTimeout(done, 1500); };
-    if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+    window.__hskRestored = true;
+    get('doSubmit')();
+    if (end) book.endT = end;
   }
 
   function redoBook() {
@@ -182,20 +180,15 @@
     if (hsk3) { restoreHsk3(s); return; }
     Object.keys(s).forEach(function (k) { if (k !== 'py' && k !== 'fs') book[k] = s[k]; });
     book.t0 = Date.now() - (snap.e || 0);
-    // Bài nộp lúc chưa đăng nhập: điểm chưa vào tài khoản, nên nộp lại sau khi bài mở xong.
-    var resubmit = !!s.sub && !!window.__hskFromGuest;
-    if (resubmit) book.sub = false;
-    // Chỉ bài đã lưu điểm mới bỏ qua lần nhận điểm này; bài dở thì lúc nộp vẫn phải được ghi.
-    window.__hskRestored = !!s.sub && !resubmit;
+    // Chỉ bài đã nộp mới bỏ qua lần nhận điểm này (điểm đã lưu, hoặc trang web đang giữ trong hàng chờ:
+    // frontend/src/utils/resultQueue.js); bài dở thì lúc nộp vẫn phải được ghi.
+    window.__hskRestored = !!s.sub;
     var next = document.getElementById('bNext');
     next.disabled = false;
     book.page = (s.page || 0) - 1; // nút "Trang sau" cộng 1 rồi vẽ lại
     next.click();
     if (s.py === false && book.py !== false) { var py = document.getElementById('bPy'); if (py) py.click(); }
-    if (resubmit) {
-      var again = function () { setTimeout(function () { document.getElementById('bSub').click(); }, 1500); };
-      if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
-    } else if (s.sub) { var sum = document.getElementById('bSum'); if (sum) sum.click(); }
+    if (s.sub) { var sum = document.getElementById('bSum'); if (sum) sum.click(); }
   }
 
   /** Nút "Nộp bài" của file nằm tít trên đầu trang, học sinh làm tới câu cuối không thấy chỗ chấm điểm:

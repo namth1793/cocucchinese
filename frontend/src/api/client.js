@@ -20,10 +20,12 @@ api.interceptors.response.use(
   },
   (err) => {
     // Chỉ đá về trang đăng nhập khi phiên đang có bị từ chối - khách học thử không có token thì giữ nguyên trang.
-    if (err.response && err.response.status === 401 && localStorage.getItem('cocuc_token') && window.location.pathname !== '/login') {
+    // background: lệnh lưu ngầm lúc đang làm bài, không đá học sinh ra giữa chừng (điểm lúc nộp vẫn được giữ, xem resultQueue.js).
+    if (err.response && err.response.status === 401 && !err.config?.background && localStorage.getItem('cocuc_token') && window.location.pathname !== '/login') {
       localStorage.removeItem('cocuc_token');
       localStorage.removeItem('cocuc_user');
-      window.location.href = '/login';
+      // Đăng nhập lại xong thì quay về đúng trang đang mở.
+      window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
     }
     return Promise.reject(err);
   }
