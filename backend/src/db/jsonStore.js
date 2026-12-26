@@ -30,6 +30,8 @@ const COLLECTIONS = [
   'studyTime',
   // Học viên đã đạt đủ điều kiện lộ trình 1 khoá (services/roadmapGoals.js), kèm mức thưởng lúc đạt.
   'roadmapAwards',
+  // Lớp có giáo viên: nối lớp / học viên ở trang điểm danh với khoá học / tài khoản web (services/classRoadmap.js).
+  'classRoadmaps', 'classMembers',
   // Phòng thi ảo: đề thi dạng câu hỏi (mockExams) và lượt thi của học viên (mockExamAttempts).
   'mockExams', 'mockExamAttempts',
   // Gia sư tiếng Trung: đơn tìm gia sư (tutorRequests) và hồ sơ gia sư (tutors).

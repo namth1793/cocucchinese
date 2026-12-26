@@ -283,4 +283,14 @@ async function goalList() {
   });
 }
 
-module.exports = { VIDEO_DONE, forUser, lessonForUser, overview, goalList };
+/**
+ * Lộ trình tự học (điều kiện, tiền thưởng) chỉ hiện cho học viên khi quản trị chính mở; mặc định tắt vì video chưa đủ.
+ * Lớp có giáo viên đi theo điểm danh, xem services/classRoadmap.js.
+ */
+const selfStudyOpen = async () => (await db.find('settings', 'roadmapSelfStudy'))?.value?.on === true;
+async function setSelfStudy(on) {
+  if (await db.find('settings', 'roadmapSelfStudy')) await db.update('settings', 'roadmapSelfStudy', { value: { on } });
+  else await db.insert('settings', { id: 'roadmapSelfStudy', value: { on } });
+}
+
+module.exports = { VIDEO_DONE, dateKey, groupBy, loadCourses, learner, courseState, forUser, lessonForUser, overview, goalList, selfStudyOpen, setSelfStudy };

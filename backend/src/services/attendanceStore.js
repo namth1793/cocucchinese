@@ -107,6 +107,9 @@ const absorb = () => exclusive(async () => {
   await queue.markLeads(leads);
 });
 
+/** Dữ liệu đang có để phần khác của web ĐỌC (không được sửa đối tượng trả về); null khi còn ở Firebase. */
+const peek = async () => ((await isServer()) ? (await current()).app : null);
+
 let absorbedAt = 0;
 /** Bản mới nhất; null nếu máy hỏi đang có đúng phiên bản đó. */
 async function read(since) {
@@ -210,4 +213,4 @@ const restore = (id) => exclusive(async () => {
   await write(L.ensureIds(app));
 });
 
-module.exports = { StoreError, isServer, read, save, absorb, importFirebase, backToFirebase, status, backupData, restore };
+module.exports = { StoreError, isServer, peek, read, save, absorb, importFirebase, backToFirebase, status, backupData, restore };

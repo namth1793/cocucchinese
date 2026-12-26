@@ -146,3 +146,35 @@ a.roadmap-row:hover { background: var(--bg); }
 .track-tabs { gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 0; }
 .track-tabs .tab-btn { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; box-shadow: none; padding: 10px 12px; font-size: 15px; }
 .track-tabs .tab-btn.active { color: var(--primary-dark); border-bottom-color: var(--primary); box-shadow: none; }
+
+/* Lộ trình lớp có giáo viên */
+.roadmap-empty h2 { margin: 0 0 6px; font-size: 18px; }
+.roadmap-empty p { margin: 0 0 14px; line-height: 1.55; max-width: 62ch; }
+.roadmap-empty a:not(.btn-secondary) { color: var(--primary-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.class-next { margin: 16px 0 0; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #78350F; font-size: 15px; line-height: 1.5; }
+.class-next b { display: block; }
+.session-list .roadmap-row { align-items: flex-start; }
+.session-lesson { font-size: 15px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+a.session-lesson { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+a.session-lesson:hover { text-decoration-color: currentColor; }
+.session-list .is-soon { background: var(--gold-soft); }
+.session-tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--bg-alt); color: #4B5563; }
+.session-tag.is-present, .session-tag.is-late { background: var(--jade-soft); color: #065F46; }
+.session-tag.is-excused, .session-tag.is-unexcused { background: var(--primary-soft); color: var(--primary-darker); }
+
+.class-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); margin-bottom: 12px; }
+.class-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.class-name { display: block; font-size: 16.5px; }
+.class-top svg { flex-shrink: 0; }
+.class-body { padding: 0 16px 16px; }
+.class-form { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
+.class-body h4 { margin: 20px 0 8px; font-size: 15.5px; }
+.class-student { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(190px, 1.1fr) minmax(200px, 1.6fr) auto; gap: 10px 20px; align-items: center; }
+.class-student .track-actions .btn-secondary { min-height: 40px; }
+.class-student select { width: 100%; min-height: 42px; margin-top: 6px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.class-student p { margin: 0; font-size: 14px; line-height: 1.55; }
+.class-student .track-copy { grid-column: 1 / -1; width: 100%; margin: 0; }
+.class-sessions { max-height: 460px; overflow-y: auto; }
+.class-sessions .btn-secondary { flex-shrink: 0; padding: 7px 12px; font-size: 13px; }
+@media (max-width: 900px) { .class-student { grid-template-columns: 1fr; } .class-student .track-actions { flex-direction: row; flex-wrap: wrap; } }
+@media (max-width: 560px) { .session-list .roadmap-row { flex-wrap: wrap; } .session-list .roadmap-body { flex-basis: calc(100% - 60px); } .session-list .session-tag, .class-sessions .btn-secondary { margin-left: 46px; } }

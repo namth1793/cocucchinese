@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Route } from 'lucide-react';
 import api from '../api/client';
+import ClassRoadmap from '../components/ClassRoadmap';
 import GoalPanel from '../components/GoalPanel';
 import PageHeader from '../components/PageHeader';
 import { RoadmapList } from '../components/LessonProgress';
 
-/** "Lộ trình của tôi": học tới đâu, bài nào xong, bài nào còn thiếu, tuần này học mấy buổi. */
+/**
+ * "Lộ trình của tôi": lớp có giáo viên đi theo buổi học trong trang điểm danh (ClassRoadmap).
+ * Phần tự học (điều kiện, thưởng) chỉ có khi quản trị mở (data.selfStudy).
+ */
 export default function Roadmap() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -36,7 +40,16 @@ export default function Roadmap() {
       <PageHeader icon={Route} title="Lộ trình của tôi" subtitle="Xem bạn đã học tới đâu và còn thiếu bài nào" />
       {error && <p className="empty-state">{error}</p>}
       {!data && !error && <p className="empty-state">Đang tải...</p>}
-      {data && !course && (
+      {data?.classes.map((c) => <ClassRoadmap key={c.classId} data={c} />)}
+      {data && !data.selfStudy && data.classes.length === 0 && (
+        <div className="card roadmap-empty">
+          <h2>Bạn chưa có lớp nào trên web</h2>
+          <p>Lộ trình dành cho học viên đang học lớp có giáo viên. Nếu bạn đang học ở lớp, nhắn Zalo <a href="https://zalo.me/0971782882" target="_blank" rel="noopener noreferrer">0971782882</a> kèm tên lớp để được thêm vào.</p>
+          <Link to="/courses" className="btn-secondary">Xem các khoá học</Link>
+        </div>
+      )}
+      {data?.selfStudy && data.classes.length > 0 && <h2 className="roadmap-sub">Tự học thêm</h2>}
+      {data?.selfStudy && !course && (
         <div className="card" style={{ textAlign: 'center' }}>
           <p style={{ margin: 0 }}>Bạn chưa bắt đầu khoá nào. Chọn một khoá ở dưới để xem lộ trình rồi học bài đầu tiên.</p>
         </div>

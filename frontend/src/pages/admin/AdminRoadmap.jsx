@@ -4,6 +4,7 @@ import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import GoalPanel, { money } from '../../components/GoalPanel';
 import { RoadmapList } from '../../components/LessonProgress';
+import ClassTracking from './ClassTracking';
 import RoadmapGoals from './RoadmapGoals';
 
 const FLAGS = {
@@ -111,7 +112,7 @@ function StudentRow({ row, isAdmin }) {
 export default function AdminRoadmap() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
-  const [tab, setTab] = useState('students');
+  const [tab, setTab] = useState('classes');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [flag, setFlag] = useState('');
@@ -139,13 +140,13 @@ export default function AdminRoadmap() {
   return (
     <div>
       <h2 style={{ marginTop: 0 }}>Theo dõi học viên</h2>
-      <p className="page-sub">Ai học tới đâu, còn thiếu bài nào. Học viên nghỉ từ {data?.idleDays ?? 5} ngày được xếp lên đầu để bạn nhắn Zalo.</p>
-      {isAdmin && (
-        <div className="tabs track-tabs">
-          <button type="button" className={`tab-btn ${tab === 'students' ? 'active' : ''}`} onClick={() => setTab('students')}>Học viên</button>
-          <button type="button" className={`tab-btn ${tab === 'goals' ? 'active' : ''}`} onClick={() => setTab('goals')}>Điều kiện và thưởng</button>
-        </div>
-      )}
+      <div className="tabs track-tabs">
+        {[['classes', 'Lớp có giáo viên'], ['students', 'Tự học'], ...(isAdmin ? [['goals', 'Cài đặt tự học']] : [])].map(([id, label]) => (
+          <button key={id} type="button" className={`tab-btn ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+      {tab === 'classes' && <ClassTracking />}
+      {tab === 'students' && <p className="page-sub">Học viên tự học trên web: ai học tới đâu, còn thiếu bài nào. Người nghỉ từ {data?.idleDays ?? 5} ngày được xếp lên đầu.</p>}
       {tab === 'goals' && <RoadmapGoals />}
       {tab === 'students' && error && <p className="empty-state">{error}</p>}
       {tab === 'students' && !data && !error && <p className="empty-state">Đang tải...</p>}

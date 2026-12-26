@@ -25,6 +25,24 @@ const examNote = (c) => {
   return `${part(hsk, `Phòng HSK ${c.hsk}`)}. ${part(hskk, `Phòng HSKK ${c.hsk}`)}. Web có ít đề hơn số bạn đặt thì học viên chỉ cần làm hết số đề đang có.`;
 };
 
+/** Mở / tắt lộ trình tự học cho học viên. Tắt: học viên chỉ thấy lộ trình theo lớp. */
+function SelfStudySwitch() {
+  const [on, setOn] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => { api.get('/progress/roadmap/self-study').then((res) => setOn(res.data.on)).catch(() => setError('Không tải được, vui lòng thử lại.')); }, []);
+  const change = async (e) => {
+    setError('');
+    try { setOn((await api.put('/progress/roadmap/self-study', { on: e.target.checked })).data.on); } catch { setError('Chưa lưu được, vui lòng thử lại.'); }
+  };
+  return (
+    <div className="card goal-form" style={{ marginBottom: 14 }}>
+      <label className="goal-check"><input type="checkbox" checked={on === true} disabled={on === null} onChange={change} /> Mở lộ trình tự học cho học viên</label>
+      <p className="page-sub" style={{ margin: 0 }}>{on ? 'Học viên đang thấy điều kiện và tiền thưởng ở trang Lộ trình.' : 'Đang tắt. Học viên chưa thấy điều kiện và tiền thưởng, bạn bật khi video đã đủ.'}</p>
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
 /** Quản trị chính chỉnh điều kiện lộ trình và mức thưởng của từng khoá. */
 export default function RoadmapGoals() {
   const [list, setList] = useState(null);
@@ -60,6 +78,8 @@ export default function RoadmapGoals() {
 
   if (!course || !form) return <p className="empty-state">{state.error || (list ? 'Chưa có khoá nào có bài học.' : 'Đang tải...')}</p>;
   return (
+    <>
+    <SelfStudySwitch />
     <form className="card goal-form" onSubmit={save} noValidate>
       <div className="form-field">
         <label htmlFor="rg-course">Khoá học</label>
@@ -94,5 +114,6 @@ export default function RoadmapGoals() {
         {state.saved && <span className="lesson-state is-done" role="status"><Check size={16} /> Đã lưu</span>}
       </div>
     </form>
+    </>
   );
 }

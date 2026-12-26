@@ -4,6 +4,7 @@ const { requireAuth, optionalAuth, requireRole } = require('../middleware/auth')
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const roadmap = require('../services/roadmap');
+const classRoadmap = require('../services/classRoadmap');
 const { cleanGoal } = require('../services/roadmapGoals');
 
 const router = express.Router();
@@ -12,7 +13,15 @@ const { moduleScore } = access;
 
 // Lộ trình của tôi. ?levelId= chỉ lấy 1 khoá (kể cả khoá chưa bắt đầu học).
 router.get('/roadmap', requireAuth, asyncHandler(async (req, res) => {
-  res.json(await roadmap.forUser(req.user, req.query.levelId ? String(req.query.levelId) : null));
+  const levelId = req.query.levelId ? String(req.query.levelId) : null;
+  const selfStudy = await roadmap.selfStudyOpen();
+  if (levelId) {
+    const data = await roadmap.forUser(req.user, levelId);
+    return res.json(selfStudy ? data : { ...data, courses: data.courses.map((c) => ({ ...c, goal: null })) });
+  }
+  const classes = await classRoadmap.forStudent(req.user);
+  const own = selfStudy ? await roadmap.forUser(req.user) : { courses: [], others: [] };
+  return res.json({ ...own, selfStudy, classes });
 }));
 
 // Quản trị / giáo viên: bảng theo dõi mọi học viên, và chi tiết từng bài của 1 học viên trong 1 khoá.
@@ -30,6 +39,32 @@ router.get('/roadmap/students/:userId/:levelId', requireAuth, staffOnly, asyncHa
 
 // Điều kiện hoàn thành lộ trình và mức thưởng của từng khoá: chỉ quản trị chính.
 const mainAdmin = requireRole('admin');
+router.get('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  res.json({ on: await roadmap.selfStudyOpen() });
+}));
+router.put('/roadmap/self-study', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  await roadmap.setSelfStudy(req.body.on === true);
+  res.json({ on: await roadmap.selfStudyOpen() });
+}));
+
+// Lớp có giáo viên: xem theo quyền trang điểm danh, chỉ quản trị chính được nối lớp với khoá học và tài khoản.
+const attendanceOnly = asyncHandler(async (req, res, next) => {
+  if (access.canAttendance(await db.find('users', req.user.id))) return next();
+  return res.status(403).json({ code: 'NO_ATTENDANCE', error: 'Tài khoản của bạn chưa được cấp quyền xem điểm danh. Nhờ quản trị chính cấp ở mục Điểm danh, phần "Ai được xem điểm danh".' });
+});
+const sendClasses = async (req, res) => res.json(await classRoadmap.overview(access.isMainAdmin(req.user)));
+router.get('/roadmap/classes', requireAuth, attendanceOnly, asyncHandler(sendClasses));
+router.put('/roadmap/classes/:classId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveLink(req.params.classId, req.body);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+router.put('/roadmap/classes/:classId/students/:studentId', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
+  const { error, status } = await classRoadmap.saveMember(req.params.classId, req.params.studentId, req.body.userId ?? null);
+  if (error) return res.status(status || 400).json({ error });
+  return sendClasses(req, res);
+}));
+
 router.get('/roadmap/goals', requireAuth, mainAdmin, asyncHandler(async (req, res) => {
   res.json(await roadmap.goalList());
 }));
