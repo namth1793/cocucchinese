@@ -312,17 +312,12 @@ function moduleScore(m) {
   return Math.round((m.correct / m.attempts) * 100);
 }
 
-/** Phần trăm tiến độ trung bình của các bài trong 1 khoá (theo % hoàn thành từng module đã làm). */
+/** % khoá đã học xong = số bài đã xong / tổng số bài (cùng cách tính với trang Lộ trình, xem services/roadmap.js). */
 async function courseProgressPercent(userId, levelId) {
-  const lessons = await db.findWhere('lessons', (l) => l.levelId === levelId);
-  if (lessons.length === 0) return 0;
-  let total = 0;
-  for (const l of lessons) {
-    const prog = (await db.findWhere('progress', (p) => p.userId === userId && p.lessonId === l.id))[0];
-    const scores = Object.values((prog && prog.modules) || {}).map(moduleScore).filter((v) => typeof v === 'number');
-    if (scores.length) total += scores.reduce((a, b) => a + b, 0) / scores.length;
-  }
-  return Math.round(total / lessons.length);
+  const user = await db.find('users', userId);
+  if (!user) return 0;
+  const { courses } = await require('../services/roadmap').forUser(user, levelId);
+  return courses.length ? courses[0].percent : 0;
 }
 
 module.exports = {

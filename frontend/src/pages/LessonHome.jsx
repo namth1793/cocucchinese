@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { BookOpen, ChevronRight, Trophy } from 'lucide-react';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
-import ProgressBar from '../components/ProgressBar';
 import { LESSON_MODULES } from '../constants/lessonModules';
 import { useLessonAccess } from '../components/CourseGate';
 import { useAuth } from '../context/AuthContext';
 import { NextLessonBar } from '../components/SiteBlocks';
+import { Cups, DoneMark, VideoRow, missingText } from '../components/LessonProgress';
 
 /** Lời giới thiệu thu gọn 4 dòng (đủ đoạn tóm tắt mở đầu) để học viên vào bài được ngay; chữ đầy đủ vẫn nằm trong trang. */
 function LessonIntro({ text }) {
@@ -56,6 +56,7 @@ export default function LessonHome() {
   const { lessonId } = useParams();
   const [data, setData] = useState(null);
   const [summary, setSummary] = useState(null);
+  const [state, setState] = useState(null); // trạng thái bài trong lộ trình (chỉ khi đã đăng nhập)
   const trial = useLessonAccess()?.freeTrial;
   const { user } = useAuth();
   // Khách chưa đăng nhập (học thử, hoặc khoá mở toàn bộ OPEN_ACCESS) không vào được /levels (cần đăng nhập)
@@ -65,7 +66,9 @@ export default function LessonHome() {
   useEffect(() => {
     api.get(`/lessons/${lessonId}/full`).then((res) => setData(res.data));
     api.get(`/progress/${lessonId}/summary`).then((res) => setSummary(res.data));
-  }, [lessonId]);
+    setState(null);
+    if (user) api.get(`/progress/${lessonId}/state`).then((res) => setState(res.data)).catch(() => {});
+  }, [lessonId, user]);
 
   const lesson = data?.lesson;
   // Trang bài học chỉ còn "Bài học tương tác" (bài HTML), hiện khi bài có ít nhất 1 bài HTML.
@@ -81,8 +84,13 @@ export default function LessonHome() {
         {toCoursePage ? '← Về trang khoá học' : '← Danh sách bài học'}
       </Link>
       <h1 className="page-title">{lesson ? lesson.title : '...'}</h1>
-      {summary && !summary.guest && <ProgressBar percent={summary.overallPercent} label="Tiến độ tổng" />}
+      {state && state.parts.length > 0 && (
+        <p className={`lesson-state ${state.done ? 'is-done' : ''}`}>
+          {state.done ? <><DoneMark status="done" /> Đã học xong <Cups count={state.cups} /></> : missingText(state)}
+        </p>
+      )}
 
+      {lesson?.videoUrl && <VideoRow lessonId={lessonId} watched={state?.parts.find((p) => p.kind === 'video')?.watched} step />}
       <div className="module-list" style={{ marginTop: 18 }}>
         {modules.map((m) => {
           const Icon = m.icon;
@@ -91,14 +99,14 @@ export default function LessonHome() {
             <Link to={`/lessons/${lessonId}/${path}`} key={m.key} className="module-row module-row-cta">
               <span className="module-row-icon"><Icon size={22} /></span>
               <span className="module-row-body">
-                <span className="module-row-label">{m.label}</span>
+                <span className="module-row-label">{lesson?.videoUrl ? 'Bước 2: Làm bài tập' : m.label}</span>
                 {counts[m.key] > 1 && <span className="module-row-sub">{counts[m.key]} mục</span>}
               </span>
               <ChevronRight size={22} className="module-row-chevron" />
             </Link>
           );
         })}
-        {data && modules.length === 0 && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
+        {data && modules.length === 0 && !lesson?.videoUrl && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
       </div>
 
       {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}
@@ -107,7 +115,7 @@ export default function LessonHome() {
 
       <RelatedArticles lessonId={lessonId} />
 
-      <NextLessonBar lessonId={lessonId} />
+      <NextLessonBar lessonId={lessonId} hideNext={user?.role === 'student' && !!state && state.parts.length > 0 && !state.done} />
 
       {/* Chỉ hiện khi đã có điểm: chưa làm bài thì chưa có kết quả để xem. */}
       {done && (

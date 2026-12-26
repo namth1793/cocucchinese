@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library, Lock, MonitorPlay } from 'lucide-react';
+import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library, Lock, MonitorPlay, Route } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
 import { COURSE_CATEGORIES, LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
@@ -193,6 +193,9 @@ export default function AdminLayout() {
               Học viên &amp; thanh toán
             </NavLink>
           )}
+          <NavLink to="/admin/roadmap" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+            Theo dõi học viên
+          </NavLink>
           <NavLink to="/admin/users" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
             {can('teachers') ? 'Tài khoản' : 'Tài khoản học sinh'}
           </NavLink>
@@ -299,6 +302,9 @@ export default function AdminLayout() {
               <ReceiptText size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Học viên
             </NavLink>
           )}
+          <NavLink to="/admin/roadmap" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+            <Route size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Theo dõi học viên
+          </NavLink>
           <NavLink to="/admin/users" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
             <ShieldCheck size={13} style={{ marginRight: 4, verticalAlign: -2 }} />{can('teachers') ? 'Tài khoản' : 'Học sinh'}
           </NavLink>

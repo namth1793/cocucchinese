@@ -29,6 +29,9 @@ const AdminOnlineRooms = lazy(() => import('./pages/admin/AdminOnlineRooms'));
 const AdminPosts = lazy(() => import('./pages/admin/AdminPosts'));
 const OrderStatus = lazy(() => import('./pages/OrderStatus'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Roadmap = lazy(() => import('./pages/Roadmap'));
+const LessonVideoPage = lazy(() => import('./pages/LessonVideoPage'));
+const AdminRoadmap = lazy(() => import('./pages/admin/AdminRoadmap'));
 const LevelLessons = lazy(() => import('./pages/LevelLessons'));
 const LessonHome = lazy(() => import('./pages/LessonHome'));
 const SlideViewer = lazy(() => import('./pages/SlideViewer'));
@@ -159,6 +162,7 @@ export default function App() {
       <Route element={<LessonGate banner={false} />}>
         {/* Bài học HTML xem toàn màn hình (ngoài khung Layout) */}
         <Route path="/lessons/:lessonId/html/:pageId" element={<HtmlLessonViewer />} />
+        <Route path="/lessons/:lessonId/bai-giang" element={<LessonVideoPage />} />
       </Route>
       {/* Phòng thi ảo: danh sách đề mở cho cả khách xem; vào thi cần đăng nhập */}
       <Route element={<LessonShell />}>
@@ -202,6 +206,7 @@ export default function App() {
         <Route path="/exam/:paperId" element={<ExamViewer />} />
         <Route path="/results/:resultId" element={<TestResultView />} />
         <Route element={<Layout />}>
+          <Route path="/lo-trinh" element={<Roadmap />} />
           <Route path="/review" element={<Review />} />
           <Route path="/results" element={<TestResults />} />
           <Route path="/phong-thi/ket-qua/:attemptId" element={<MockExamResult />} />
@@ -225,6 +230,7 @@ export default function App() {
             <Route path="mock-exams/:examId/:view" element={<AdminMockExams />} />
             <Route path="instructors" element={<AdminInstructors />} />
             <Route path="users" element={<AdminUsers />} />
+            <Route path="roadmap" element={<AdminRoadmap />} />
             <Route path="students" element={<AdminStudents />} />
             <Route path="tuition" element={<AdminTuition />} />
             <Route path="course-locks" element={<AdminCourseLocks />} />

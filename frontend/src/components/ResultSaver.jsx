@@ -36,7 +36,7 @@ export function useResultSaver({ source, testId, iframeRef }) {
       const d = e.data;
       if (!d || (d.hsk360 !== 'result' && d.hsk360 !== 'manual')) return;
       if (!user) { setState({ status: 'guest' }); return; }
-      pending.current = { score: d.score, max: d.max, snapshot: d.snapshot, part: typeof d.part === 'string' ? d.part : '' };
+      pending.current = { score: d.score, max: d.max, snapshot: d.snapshot, part: typeof d.part === 'string' ? d.part : '', stage: d.stage };
       save();
     };
     window.addEventListener('message', onMessage);

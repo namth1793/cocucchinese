@@ -29,16 +29,17 @@ function addGuestStudy(lessonId, seconds) {
   try { localStorage.setItem(GUEST_STUDY_KEY, JSON.stringify(v)); } catch { /* bộ nhớ đầy: bỏ qua */ }
 }
 
-export default function useStudyTimer(lessonId, user) {
+/** timedPageId: file không tự chấm điểm, máy chủ đếm riêng thời gian mở file để tính đã học xong. */
+export default function useStudyTimer(lessonId, user, timedPageId = '') {
   useEffect(() => {
     if (!lessonId) return undefined;
     const id = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
-      if (user) api.post(`/progress/${lessonId}/ping`, { seconds: TICK }).catch(() => {});
+      if (user) api.post(`/progress/${lessonId}/ping`, { seconds: TICK, ...(timedPageId ? { timedPageId } : {}) }).catch(() => {});
       else addGuestStudy(lessonId, TICK);
     }, TICK * 1000);
     return () => clearInterval(id);
-  }, [lessonId, user]);
+  }, [lessonId, user, timedPageId]);
 }
 
 /** Hồ sơ học thử của khách (chuỗi ngày, phút học, số bài) - tính từ dữ liệu trên máy này. */

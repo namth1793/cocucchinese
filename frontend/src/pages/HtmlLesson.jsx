@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, RotateCw } from 'lucid
 import useStudyTimer from '../hooks/useStudyTimer';
 import api from '../api/client';
 import PageHeader from '../components/PageHeader';
+import { Cups, VideoRow } from '../components/LessonProgress';
 import { useAuth } from '../context/AuthContext';
 import { ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { scoreText } from '../utils/score';
@@ -61,11 +62,13 @@ export function registerHtmlFrame(win, pageId) {
 export function HtmlLessonList() {
   const { lessonId } = useParams();
   const [pages, setPages] = useState(null);
+  const [lesson, setLesson] = useState(null); // null = đang tải
   const [latest, setLatest] = useState({}); // id phần -> { result mới nhất, số lần làm }
   const { user } = useAuth();
 
   useEffect(() => {
     api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => setPages([]));
+    api.get(`/lessons/${lessonId}`).then((res) => setLesson(res.data)).catch(() => setLesson({}));
   }, [lessonId]);
 
   // Điểm lần làm gần nhất của từng phần (lịch sử đã sắp mới nhất trước).
@@ -81,14 +84,16 @@ export function HtmlLessonList() {
     }).catch(() => {});
   }, [lessonId, user]);
 
-  if (pages && pages.length === 1) return <Navigate to={`/lessons/${lessonId}/html/${pages[0].id}`} replace />;
+  // Bài có video bài giảng: hiện danh sách để học viên xem video trước, không vào thẳng bài tập.
+  if (pages && lesson && pages.length === 1 && !lesson.videoUrl) return <Navigate to={`/lessons/${lessonId}/html/${pages[0].id}`} replace />;
 
   return (
     <div>
       <PageHeader icon={FileCode2} color="#C2410C" title="Bài học tương tác" subtitle="Chọn phần muốn học" backTo={`/lessons/${lessonId}`} />
-      {pages === null && <p className="empty-state">Đang tải...</p>}
+      {lesson?.videoUrl && <VideoRow lessonId={lessonId} />}
+      {(pages === null || lesson === null) && <p className="empty-state">Đang tải...</p>}
       <div className="module-list">
-        {pages?.map((p, i) => (
+        {lesson && pages?.map((p, i) => (
           <Link key={p.id} to={`/lessons/${lessonId}/html/${p.id}`} className="module-row">
             <span className="module-row-icon" style={{ background: '#C2410C' }}>{i + 1}</span>
             <span className="module-row-body">
@@ -101,7 +106,7 @@ export function HtmlLessonList() {
           </Link>
         ))}
       </div>
-      {pages?.length === 0 && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
+      {pages?.length === 0 && !lesson?.videoUrl && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
     </div>
   );
 }
@@ -121,7 +126,10 @@ export default function HtmlLessonViewer() {
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef });
   const [last, setLast] = useState(null); // lần làm gần nhất đã lưu của phần này
   // Thời gian học thật cho "Hồ sơ học tập".
-  useStudyTimer(lessonId, user);
+  const [noScore, setNoScore] = useState(false); // file không tự chấm điểm -> tính theo thời gian mở
+  useStudyTimer(lessonId, user, noScore ? pageId : '');
+  const [progress, setProgress] = useState(null); // trạng thái bài trong lộ trình sau khi vừa có điểm
+  useEffect(() => { setNoScore(false); setProgress(null); }, [pageId]);
 
   useEffect(() => {
     setLast(null);
@@ -140,8 +148,11 @@ export default function HtmlLessonViewer() {
     const onMessage = (e) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
       const d = e.data;
-      if (!d || d.hsk360 !== 'result' || typeof d.score !== 'number' || !d.max) return;
-      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max }).catch(() => {});
+      if (d && d.hsk360 === 'noscore') { setNoScore(true); return; }
+      if (!d || (d.hsk360 !== 'result' && d.hsk360 !== 'manual') || typeof d.score !== 'number' || !d.max) return;
+      // stage / testKey / testTotal: điểm thuộc mục nào của file, để lộ trình biết bài đã xong chưa.
+      api.post(`/progress/${lessonId}/html-result`, { htmlPageId: pageId, score: d.score, max: d.max, stage: d.stage, testKey: d.testKey, testTotal: d.testTotal })
+        .then((res) => setProgress(res.data)).catch(() => {});
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
@@ -216,6 +227,12 @@ export default function HtmlLessonViewer() {
           allow="autoplay; fullscreen; microphone"
           className="html-viewer-frame"
         />
+      )}
+      {progress?.done && (
+        <div className="result-notice is-saved" role="status">
+          <span className="lesson-done-note">Bạn đã học xong bài này <Cups count={progress.cups} /> <Link to="/lo-trinh">Xem lộ trình</Link></span>
+          <button type="button" className="result-notice-close" aria-label="Đóng thông báo" onClick={() => setProgress(null)}>×</button>
+        </div>
       )}
       <ResultNotice saver={saver} />
       <LeaveLessonDialog guard={guard} />
