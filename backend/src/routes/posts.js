@@ -39,7 +39,7 @@ const SAFE = {
     a: ['href', 'target', 'rel', 'title'],
     img: ['src', 'alt', 'width', 'height', 'loading'],
     th: ['colspan', 'rowspan'], td: ['colspan', 'rowspan'],
-    span: ['lang'], p: ['lang']
+    span: ['lang'], p: ['lang'], ol: ['start']
   },
   allowedSchemes: ['http', 'https', 'mailto', 'tel'],
   allowProtocolRelative: false,

@@ -1,5 +1,6 @@
 // Chèn thêm đoạn vào bài viết ĐÃ đăng (file trong data/dailyPosts chỉ được đọc một lần lúc nạp, sửa ở đó
 // không đổi bài đang ở trên web). Mỗi mục chạy một lần: đoạn `add` đứng ngay trước `before`.
+// Có `replace` thì thay hẳn đoạn `before` bằng đoạn đó (dùng khi sửa thông tin sai).
 // Bài đã có sẵn đoạn đó, hoặc quản trị đã sửa mất chỗ `before`, thì giữ nguyên bài.
 const DE = 'phan-biet-de-trong-tieng-trung';
 
@@ -13,5 +14,10 @@ module.exports = [
     key: 'post-edit-de-ngu-phap-sau-dap-an', slug: DE,
     before: '<h2>Câu hỏi hay gặp</h2>',
     add: '<p>Làm đúng hết rồi thì sang <a href="/lessons/3fc05412-5620-459a-b123-210df45ab57f">bài tập tương tác 的 地 得</a>: 8 dạng luyện tập và 15 câu dịch Việt - Trung. Các điểm ngữ pháp khác nằm trong thư mục <a href="/ngu-phap/hsk-2">ngữ pháp HSK 2</a>.</p>\n\n'
+  },
+  {
+    key: 'post-edit-cau-truc-hsk-3-phan-viet', slug: 'cau-truc-de-thi-hsk-3-0',
+    before: '<li><strong>HSK 3:</strong> 10 câu, thêm dạng dùng từ cho sẵn để ghép thành câu.</li>',
+    replace: '<li><strong>HSK 3:</strong> 10 câu, gồm 5 câu nhìn pinyin viết chữ Hán và 5 câu nhìn tranh, dùng từ cho sẵn để đặt câu. Xem <a href="/bai-viet/meo-thi-hsk-3">mẹo thi HSK 3 theo đề mới</a>.</li>'
   }
 ];

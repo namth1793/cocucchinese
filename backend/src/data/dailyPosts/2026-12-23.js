@@ -43,7 +43,7 @@ const cauTruc = `
 <ul>
 <li><strong>HSK 1:</strong> không thi viết. Bạn chỉ cần nghe và đọc hiểu.</li>
 <li><strong>HSK 2:</strong> 10 câu, nhìn pinyin và điền chữ Hán.</li>
-<li><strong>HSK 3:</strong> 10 câu, thêm dạng dùng từ cho sẵn để ghép thành câu.</li>
+<li><strong>HSK 3:</strong> 10 câu, gồm 5 câu nhìn pinyin viết chữ Hán và 5 câu nhìn tranh, dùng từ cho sẵn để đặt câu. Xem <a href="/bai-viet/meo-thi-hsk-3">mẹo thi HSK 3 theo đề mới</a>.</li>
 <li><strong>HSK 4:</strong> 6 câu, gồm viết câu theo tranh và một đoạn văn từ 80 chữ.</li>
 <li><strong>HSK 5:</strong> hai bài viết, một bài từ 100 chữ và một bài từ 200 chữ.</li>
 <li><strong>HSK 6:</strong> hai bài viết, một bài từ 150 chữ và một bài từ 300 chữ.</li>
