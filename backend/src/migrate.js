@@ -520,4 +520,19 @@ async function seedWorkbooks() {
   console.log(`[migrate] ${key}: ${done.join('; ')}`);
 }
 
-module.exports = { seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson };
+/** Tạo 4 mục sách Boya trống (data/boyaCourses.js), admin chỉ việc up bài. Chạy 1 lần; xoá mục rồi thì không tạo lại. */
+async function seedBoyaCourses() {
+  const key = 'boya-courses-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  let added = 0;
+  for (const course of require('./data/boyaCourses')) {
+    if (await db.find('levels', course.id)) continue;
+    await db.insert('levels', { ...course, type: 'BOYA', category: 'boya', group: '' });
+    added += 1;
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: tạo ${added} mục sách Boya`);
+}
+
+module.exports = { seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson };

@@ -44,10 +44,14 @@ export function useTryLesson() {
   return { tryCourse, busyId };
 }
 
-const canTry = (c) => c.forSale && (c.openAccess || c.freeLessons > 0);
+const canTry = (c) => c.forSale && c.lessonCount > 0 && (c.openAccess || c.freeLessons > 0);
+
+/** Mục mới tạo, chưa có bài nào: không ghi "miễn phí" cho khỏi hiểu nhầm. */
+const isEmpty = (c) => c.lessonCount === 0 && !c.examOnly;
 
 function courseBadge(c) {
   if (!c.forSale) return 'Sắp mở';
+  if (isEmpty(c)) return 'Sắp có bài';
   if (c.openAccess) return 'Học miễn phí';
   if (c.freeLessons > 0) return `Học thử ${c.freeLessons} bài`;
   return 'Đang mở đăng ký';
@@ -55,6 +59,7 @@ function courseBadge(c) {
 
 function PriceTag({ course, big = false }) {
   if (!course.forSale) return <span className={`hs-price is-soon ${big ? 'is-big' : ''}`}>Sắp mở</span>;
+  if (isEmpty(course)) return <span className={`hs-price is-soon ${big ? 'is-big' : ''}`}>Sắp có bài</span>;
   if (course.openAccess) return <span className={`hs-price is-free ${big ? 'is-big' : ''}`}>Miễn phí</span>;
   return <span className={`hs-price ${big ? 'is-big' : ''}`}>{formatVnd(course.price)}</span>;
 }
