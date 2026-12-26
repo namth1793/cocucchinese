@@ -16,8 +16,11 @@ async function download({ url, sha256 }) {
 
 /** Thêm file mới vào bài rồi mới ẩn file cũ, nên học viên không lúc nào thấy bài trống. File cũ không bị xoá. */
 async function install(item) {
-  if (!(await db.find('lessons', item.lessonId))) return false;
+  const exists = await db.find('lessons', item.lessonId);
+  // Bài mới (item.lesson): chỉ tạo khi khoá còn đó và file đã tải xong, để học viên không thấy bài trống.
+  if (!exists && !(item.lesson && await db.find('levels', item.lesson.levelId))) return false;
   const html = await download(item);
+  if (!exists) await db.insert('lessons', { ...item.lesson, published: true });
   const siblings = await db.findWhere('htmlPages', (p) => p.lessonId === item.lessonId);
   // Khởi động dở dang lần trước: dùng lại trang đã tạo.
   const page = siblings.find((p) => p.seedKey === item.key) || await db.insert('htmlPages', {
@@ -38,6 +41,7 @@ async function install(item) {
   for (const id of item.hide) {
     if (siblings.some((p) => p.id === id)) await db.update('htmlPages', id, { published: false });
   }
+  if (!exists) require('./lessonCover').autoCoverLater(item.lessonId);
   return true;
 }
 
