@@ -149,6 +149,7 @@ function cleanExam(body, partial = false) {
     const n = Number(body.passPercent);
     out.passPercent = Number.isFinite(n) && n >= 0 && n <= 100 ? n : 60;
   }
+  if (has('reviewOnly')) out.reviewOnly = body.reviewOnly === true;
   if (has('free')) out.free = body.free === true;
   if (has('allowPractice')) out.allowPractice = body.allowPractice !== false;
   if (has('published')) out.published = body.published === true;
@@ -183,6 +184,8 @@ function onlyDrawn(exam, ids) {
 }
 
 const isHtml = (exam) => exam.kind === 'html';
+/** File HTML chỉ nằm ở mục "Ôn đề trước khi thi", không vào phòng thi. */
+const isReviewOnly = (exam) => isHtml(exam) && exam.reviewOnly === true;
 /** Các phần thi để hiện danh sách: gộp các bài cùng tên phần (section.part). */
 function partsOf(sections) {
   const out = [];
@@ -238,6 +241,7 @@ function summary(exam, extra = {}) {
     examLevel: lv ? lv.id : null, introPostId: exam.introPostId || null,
     id: exam.id, title: exam.title, description: exam.description || '', hskLabel: exam.hskLabel || '',
     room: exam.room === 'hskk' ? 'hskk' : 'hsk', kind: isHtml(exam) ? 'html' : 'questions',
+    reviewOnly: isReviewOnly(exam),
     hasFile: !!exam.fileKey, originalName: exam.originalName || '', version: exam.version || 0,
     levelId: exam.levelId || null, durationMinutes: exam.durationMinutes || 40, passPercent: exam.passPercent ?? 60,
     free: exam.free === true, published: exam.published === true, order: exam.order ?? 0,
@@ -369,6 +373,9 @@ router.get('/', optionalAuth, asyncHandler(async (req, res) => {
   const staff = access.isStaff(req.user);
   let exams = await db.all('mockExams');
   if (!staff || req.query.all !== '1') exams = exams.filter((e) => e.published === true);
+  // ?on=1: mục "Ôn đề trước khi thi" = mọi file HTML đã tải lên, kể cả file đang dùng ở phòng thi.
+  if (req.query.on === '1') exams = exams.filter(isHtml);
+  else if (!staff || req.query.all !== '1') exams = exams.filter((e) => !isReviewOnly(e));
   if (req.query.levelId) exams = exams.filter((e) => e.levelId === req.query.levelId);
   if (req.query.room) exams = exams.filter((e) => (e.room === 'hskk' ? 'hskk' : 'hsk') === req.query.room);
   if (!staff) exams = exams.filter(hasContent);
@@ -941,7 +948,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
   const file = await pageVersions.open(exam, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
-  return streamHtml(res, file.stream, file.head);
+  return streamHtml(res, file.stream, file.head, { asIs: isReviewOnly(exam) });
 }));
 
 module.exports = router;

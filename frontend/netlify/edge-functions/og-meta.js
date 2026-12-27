@@ -168,7 +168,7 @@ async function buildMeta(pathname, site, api) {
     const label = `${prep[1].toUpperCase()} ${prep[2]}`;
     return {
       title: `Ôn đề ${label} trước khi thi | ${SITE_NAME}`, ogTitle: `Ôn đề ${label} trước khi thi - ${SITE_NAME}`,
-      description: `Ôn ${label} trước khi vào phòng thi ảo: bài hướng dẫn, ngữ pháp và luyện từng câu theo đề, xem đáp án ngay.`,
+      description: `Ôn đề ${label} trước khi vào phòng thi ảo: làm từng đề ngay trên trình duyệt, không cần cài đặt.`,
       image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
       jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], [`Ôn đề ${label}`, path]])]
     };

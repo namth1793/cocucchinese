@@ -27,7 +27,9 @@ const SHOW = fs.readFileSync(path.join(__dirname, 'hsk4Show.client.js'), 'utf8')
 const STROKES = fs.readFileSync(path.join(__dirname, 'hsk4Words.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Điện thoại: bớt các nút không cần (xem phoneTidy.client.js).
 const PHONE = fs.readFileSync(path.join(__dirname, 'phoneTidy.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-const TAIL = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${SHOW}</script>\n<script>${STROKES}</script>\n<script>${PHONE}</script>\n<script>${LESSON_TEST}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
+// LOOK: các script sửa cách trình bày. File ở mục "Ôn đề trước khi thi" giữ nguyên như bản tải lên nên không chèn phần này.
+const LOOK = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${SHOW}</script>\n<script>${STROKES}</script>\n<script>${PHONE}</script>\n<script>${LESSON_TEST}</script>`;
+const TAIL = `\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
 /** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
  * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
 const HOOK = "<script>addEventListener('hashchange',function(){if(window.__hskBeforeTab)window.__hskBeforeTab()})</script>";
@@ -70,8 +72,9 @@ function openOutput(res) {
 /**
  * Gửi dần (file có thể rất nặng, không giữ hết trong RAM) rồi nối script nhận điểm ở cuối.
  * head: đoạn HTML chèn vào đầu file (vd. kho lưu dữ liệu của học viên), có thể bỏ trống.
+ * asIs: giữ nguyên giao diện của file, chỉ nối phần chấm điểm và giữ bài làm dở.
  */
-function streamHtml(res, stream, head) {
+function streamHtml(res, stream, head, { asIs = false } = {}) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
     const out = openOutput(res);
@@ -94,7 +97,7 @@ function streamHtml(res, stream, head) {
       if (!out.write(chunk)) { stream.pause(); out.once('drain', () => stream.resume()); }
     });
     stream.on('error', (e) => { console.error('Gửi file bài thi lỗi:', e.message); res.destroy(); resolve(); });
-    stream.on('end', () => { if (pending) flushHead(true); out.end(TAIL); resolve(); });
+    stream.on('end', () => { if (pending) flushHead(true); out.end(asIs ? TAIL : LOOK + TAIL); resolve(); });
     res.on('close', () => { stream.destroy(); resolve(); });
   });
 }
