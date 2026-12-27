@@ -8,6 +8,7 @@ import { Cups, VideoRow } from '../components/LessonProgress';
 import { useAuth } from '../context/AuthContext';
 import { GuestNotice, ResultActions, ResultNotice, useResultSaver } from '../components/ResultSaver';
 import { scoreText } from '../utils/score';
+import { ExamSetBar, ExamSetDialog, useExamSetLock } from '../components/ExamSetLock';
 import { LeaveLessonDialog, useLeaveGuard } from '../components/LeaveLessonGuard';
 
 export const API_BASE = import.meta.env.VITE_API_URL || '/api';
@@ -139,6 +140,7 @@ export default function HtmlLessonViewer() {
   const iframeRef = useRef(null);
   const guard = useLeaveGuard({ iframeRef, frameKey: src, backTo: `/lessons/${lessonId}` });
   const { user } = useAuth();
+  const examSet = useExamSetLock({ iframeRef, frameKey: src });
   // Lưu từng lần làm vào "Lịch sử kết quả" (xem lại được điểm + bài làm), giống bài kiểm tra / đề thi.
   const saver = useResultSaver({ source: 'html', testId: pageId, iframeRef, lessonId });
   const [last, setLast] = useState(null); // lần làm gần nhất đã lưu của phần này
@@ -218,6 +220,7 @@ export default function HtmlLessonViewer() {
         </div>
         <ResultActions saver={saver} />
       </div>
+      <ExamSetBar lock={examSet} />
       {src && <GuestNotice saver={saver} />}
       {error && <p className="empty-state" style={{ padding: 24 }}>{error}</p>}
       {!error && !src && <p className="empty-state" style={{ padding: 24 }}>Đang tải bài học...</p>}
@@ -242,6 +245,7 @@ export default function HtmlLessonViewer() {
         </div>
       )}
       <ResultNotice saver={saver} />
+      <ExamSetDialog lock={examSet} />
       <LeaveLessonDialog guard={guard} />
     </div>
   );

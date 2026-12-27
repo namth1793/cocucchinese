@@ -9,8 +9,9 @@ const asyncHandler = require('./asyncHandler');
  * Cho phép hệ thống tái sử dụng cùng một cơ chế lưu trữ/lấy dữ liệu cho nhiều dạng bài,
  * thay vì code riêng cho từng loại nội dung.
  * afterUpdate(item, body, before): chạy sau khi sửa (before = bản ghi trước đó), trả về bản ghi mới nhất để gửi lại cho trang quản trị.
+ * cleanBody(req): bỏ khỏi req.body các trường người này không được sửa.
  */
-function crudRoute({ collection, writeRoles = ['admin', 'teacher'], filterKeys = [], afterUpdate = null }) {
+function crudRoute({ collection, writeRoles = ['admin', 'teacher'], filterKeys = [], afterUpdate = null, cleanBody = null }) {
   const router = express.Router();
 
   // Bản ghi bài học (collection lessons) tự là 1 bài - kiểm tra theo chính id của nó để bài
@@ -52,12 +53,14 @@ function crudRoute({ collection, writeRoles = ['admin', 'teacher'], filterKeys =
   }));
 
   router.post('/', requireAuth, requireRole(...writeRoles), asyncHandler(async (req, res) => {
+    if (cleanBody) cleanBody(req);
     const item = await db.insert(collection, req.body);
     if (collection === 'lessons') access.invalidateFreeLessons();
     res.status(201).json(item);
   }));
 
   router.put('/:id', requireAuth, requireRole(...writeRoles), asyncHandler(async (req, res) => {
+    if (cleanBody) cleanBody(req);
     const before = afterUpdate ? { ...(await db.find(collection, req.params.id)) } : null;
     const item = await db.update(collection, req.params.id, req.body);
     if (collection === 'lessons') access.invalidateFreeLessons();

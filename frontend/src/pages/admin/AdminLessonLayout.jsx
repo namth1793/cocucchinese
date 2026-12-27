@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
 import api from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
 import CoverEditor from '../../components/CoverEditor';
 import LessonVideo from '../../components/LessonVideo';
 import { parseLessonVideo } from '../../utils/lessonVideo';
@@ -11,6 +12,7 @@ import { LESSON_COVER_EDGE } from '../../components/LessonCover';
  * Trang bài học chỉ còn phần bài HTML tương tác nên không còn mục sắp xếp các phần.
  */
 export default function AdminLessonLayout({ lessonId, onSaved }) {
+  const mainAdmin = useAuth().user?.role === 'admin';
   const [form, setForm] = useState(null);
   const [coverUrl, setCoverUrl] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -22,7 +24,7 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
     api.get(`/lessons/${lessonId}`).then((res) => {
       const l = res.data;
       setCoverUrl(l.coverUrl || null);
-      setForm({ title: l.title || '', description: l.description || '', content: l.content || '', videoUrl: l.videoUrl || '', order: l.order ?? 1, published: l.published !== false });
+      setForm({ title: l.title || '', description: l.description || '', content: l.content || '', videoUrl: l.videoUrl || '', order: l.order ?? 1, published: l.published !== false, freeExams: l.freeExams ?? '' });
     });
   }, [lessonId]);
 
@@ -116,6 +118,13 @@ export default function AdminLessonLayout({ lessonId, onSaved }) {
           {video && <span className="save-ok"><Check size={15} /> Đã nhận video {video.provider}</span>}
           {video && <LessonVideo url={video.url} title={form.title} />}
         </div>
+        {mainAdmin && (
+          <div className="form-field">
+            <label>Số đề xem miễn phí (chỉ dùng cho file có nhiều đề, như bộ đề CNN, THPT)</label>
+            <input type="number" min="0" value={form.freeExams} onChange={(e) => setForm({ ...form, freeExams: e.target.value })} placeholder="Để trống = mở hết" />
+            <small style={{ color: 'var(--muted)' }}>Các đề còn lại hiện lời nhắn liên hệ Zalo. Học viên được bạn mở khoá học này thì xem được cả bộ.</small>
+          </div>
+        )}
         <label className="check-label">
           <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} /> Xuất bản bài học
         </label>

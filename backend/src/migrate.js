@@ -627,4 +627,27 @@ async function renameInHtml(page) {
   }
 }
 
-module.exports = { renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/** Bộ đề vào 10 CNN, viết CNN và THPT: xem miễn phí 2 đề, còn lại cần mở khoá (utils/examSetLock.js). Chạy 1 lần; admin sửa số đề ở trang sửa bài. */
+async function lockExamSets() {
+  const key = 'exam-set-lock-v1';
+  const { startedExams } = require('./utils/examSetLock');
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  for (const [id, freeExamIds] of [
+    ['f93e09d7-f33a-4a30-98bb-d8c9a30b6adf', ['1', '2']],
+    ['96cd2cc7-7c93-46aa-8427-324b03b0b095', ['d1', 'd2']],
+    // Mã 1405 trùng câu với 1401 (chỉ đảo thứ tự) nên đề thứ 2 là mã 1426.
+    ['4994f018-fd6e-44b7-88be-b88b213b7f5d', ['qg1401', 'qg1426']]
+  ]) {
+    if (!(await db.find('lessons', id))) continue;
+    // Học viên đang làm dở đề nào thì đề đó vẫn mở cho người đó, không mất bài.
+    const pages = new Set((await db.findWhere('htmlPages', (p) => p.lessonId === id)).map((p) => p.id));
+    for (const st of await db.findWhere('htmlPageStates', (s) => pages.has(s.htmlPageId))) {
+      const keptExams = startedExams(st.data);
+      if (keptExams.length) await db.update('htmlPageStates', st.id, { keptExams });
+    }
+    await db.update('lessons', id, { freeExams: 2, freeExamIds });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+module.exports = { lockExamSets, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

@@ -2596,3 +2596,17 @@ body:has(.kb-bg) { overflow-x: hidden; }
 .classroom-person small { font-size: 13px; color: var(--ink-soft); }
 .classroom-person em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--jade-dark); }
 .classroom-find { padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: 15px; }
+
+/* Bộ đề chỉ mở vài đề đầu (components/ExamSetLock.jsx) */
+.exam-set-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; font-size: 14px; font-weight: 600; background: #FEF3C7; color: #92400E; }
+.exam-set-bar span { display: inline-flex; align-items: center; gap: 6px; }
+.exam-set-bar button { min-height: 34px; padding: 4px 14px; border: 0; border-radius: 999px; background: #B91C1C; color: #fff; font: inherit; cursor: pointer; white-space: nowrap; }
+.exam-set-dialog { max-width: 440px; }
+.exam-set-offer { display: flex; flex-direction: column; gap: 12px; }
+.exam-set-option { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--line, #E7E0DA); border-radius: var(--radius-sm); }
+.exam-set-option > svg { flex-shrink: 0; margin-top: 2px; color: #B91C1C; }
+.exam-set-option div { display: flex; flex-direction: column; gap: 3px; }
+.exam-set-option b { font-size: 15.5px; }
+.exam-set-option span { font-size: 14px; color: var(--ink-soft); }
+.exam-set-offer .btn-primary { justify-content: center; text-align: center; }
+.exam-set-note { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
