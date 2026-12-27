@@ -4,6 +4,7 @@ import { BookOpen, CheckCircle2, ChevronRight, ClipboardList, Clock, FileCheck2,
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { formatVnd } from '../constants/enrollment';
+import { ExamSetOffer } from '../components/ExamSetLock';
 import CourseCover from '../components/CourseCover';
 import { LessonThumb, hasLessonCovers } from '../components/LessonCover';
 import TestCodeForm from '../components/TestCodeForm';
@@ -218,6 +219,7 @@ export default function CourseDetail() {
   const tabTests = activeTab?.testKind ? testsOf(activeTab.testKind) : [];
   const examOnly = course.examOnly;
   const paperSet = isPaperSet(course);
+  const lockedSet = Number.isInteger(course.freeExams); // mỗi bộ đề chỉ mở vài đề đầu
   const unit = paperSet ? 'bộ đề' : 'bài học';
 
   return (
@@ -236,11 +238,11 @@ export default function CourseDetail() {
           </div>
           {course.description && <p className="pub-detail-desc">{course.description}</p>}
 
-          {!examOnly && course.openAccess && !isStaff && firstFree && (
+          {!examOnly && course.openAccess && !isStaff && !(lockedSet && owned) && firstFree && (
             <div className="trial-callout">
               <span className="trial-callout-icon"><Gift size={20} /></span>
               <span className="trial-callout-text">
-                <b>Miễn phí toàn bộ {course.lessonCount} {unit}</b>
+                <b>{lockedSet ? `Miễn phí ${course.freeExams} đề của mỗi bộ` : `Miễn phí toàn bộ ${course.lessonCount} ${unit}`}</b>
                 <span>Không cần đăng ký hay đăng nhập, {paperSet ? 'vào làm đề ngay' : 'vào học ngay'}.</span>
               </span>
               <Link to={lessonHref(firstFree)} className="btn-primary">{paperSet ? 'Làm đề ngay' : 'Học ngay'}</Link>
@@ -367,7 +369,9 @@ export default function CourseDetail() {
               <div className="pub-order-price">{formatVnd(course.price)}</div>
               <Link to={`/admin/levels/${course.id}`} className="btn-secondary btn-block">Mở trong trang quản trị</Link>
             </div>
-          ) : course.openAccess ? (
+          ) : lockedSet && !owned ? (
+            <div className="card pub-order-card"><ExamSetOffer /></div>
+          ) : course.openAccess && !lockedSet ? (
             <div className="card pub-order-card">
               <div className="pub-order-price" style={{ fontSize: 18 }}>Khoá học miễn phí</div>
               {!examOnly && firstFree && <Link to={lessonHref(firstFree)} className="btn-primary btn-block">{paperSet ? 'Vào làm đề ngay' : 'Vào học ngay'}</Link>}

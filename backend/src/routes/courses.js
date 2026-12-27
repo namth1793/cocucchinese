@@ -5,6 +5,7 @@ const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { isWorkbook, workbookParentId } = require('../utils/workbooks');
 const { testKind } = require('../utils/testKinds');
+const { limitOf } = require('../utils/examSetLock');
 const { isGrammar, slugOf, readyFilter } = require('../utils/grammarFolders');
 
 const router = express.Router();
@@ -33,6 +34,8 @@ async function publicCourse(level) {
     examOnly: level.examOnly === true,
     // Khoá miễn phí toàn bộ: mọi bài học được ngay, frontend ẩn giá/form đăng ký.
     openAccess: access.isFreeCourse(level),
+    // Khoá có bộ đề chỉ mở vài đề đầu (lesson.freeExams): số đề miễn phí mỗi bộ; null = không khoá.
+    freeExams: lessons.map(limitOf).find((n) => n !== null) ?? null,
     // Số bài học thử miễn phí thực có (khoá ít bài hơn giới hạn thì ít hơn).
     freeLessons: access.isFreeCourse(level) ? lessons.length : Math.min(lessons.length, access.freeLimit(level))
   };

@@ -1,5 +1,6 @@
 const express = require('express');
 const fs = require('fs');
+const { Readable } = require('stream');
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const db = require('../db');
@@ -11,6 +12,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
 const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
+const { limitOf, lockExamSet } = require('../utils/examSetLock');
 const { exposeState } = require('../utils/exposeState');
 const seoWriter = require('../services/lessonSeoWriter');
 const { autoCoverLater } = require('../services/lessonCover');
@@ -162,6 +164,21 @@ router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
   res.json({ token, version: page.version });
 }));
 
+/** Bộ đề đang khoá với người này: số đề xem miễn phí; null = xem được cả bộ (nhân viên, học viên đã được mở khoá). */
+async function examSetLimit(user, page) {
+  if (!page.lessonId || access.isStaff(user)) return null;
+  const lesson = await db.find('lessons', page.lessonId);
+  const limit = limitOf(lesson);
+  if (limit === null || (await access.isEnrolledIn(user, lesson.levelId))) return null;
+  return { limit, ids: lesson.freeExamIds, kept: user ? await frameState.keptExams(user.id, page.id) : [] };
+}
+
+async function readAll(stream) {
+  const chunks = [];
+  for await (const c of stream) chunks.push(Buffer.from(c));
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 router.get('/:id/view', asyncHandler(async (req, res) => {
   let payload;
   try {
@@ -192,6 +209,16 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   let head = '';
   if (user) {
     head = bridgeScript(await frameState.load(user.id, page.id));
+  }
+  const locked = await examSetLimit(user, page);
+  if (locked) {
+    const set = lockExamSet(await readAll(file.stream), locked);
+    // Không nhận ra khuôn file thì không gửi, để đề khoá không lọt ra ngoài.
+    if (!set) {
+      console.error(`[exam-set] Không khoá được từng đề trong file ${page.id}: khuôn file lạ.`);
+      return res.status(403).send('Bộ đề này cần mở khoá. Vui lòng liên hệ Zalo 0971782882.');
+    }
+    return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')])), head + file.head + set.head);
   }
   return streamHtml(res, exposeState(file.stream), head + file.head);
 }));

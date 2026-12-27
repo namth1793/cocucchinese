@@ -45,7 +45,7 @@ export default function Courses() {
                 {c.duration && <span><Clock size={13} /> {c.duration}</span>}
               </span>
               {c.lessonCount === 0 && !c.examOnly ? <span className="pub-course-free">Bài học đang được cập nhật</span> : c.openAccess
-                ? <span className="pub-course-free"><Gift size={13} /> Miễn phí toàn bộ bài học</span>
+                ? <span className="pub-course-free"><Gift size={13} /> {Number.isInteger(c.freeExams) ? `Miễn phí ${c.freeExams} đề mỗi bộ` : 'Miễn phí toàn bộ bài học'}</span>
                 : <>
                   {c.freeLessons > 0 && <span className="pub-course-free"><Gift size={13} /> Học thử miễn phí {c.freeLessons} bài đầu</span>}
                   <span className="pub-course-price">{formatVnd(c.price)}</span>

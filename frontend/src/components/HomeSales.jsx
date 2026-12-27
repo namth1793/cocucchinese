@@ -52,6 +52,7 @@ const isEmpty = (c) => c.lessonCount === 0 && !c.examOnly;
 function courseBadge(c) {
   if (!c.forSale) return 'Sắp mở';
   if (isEmpty(c)) return 'Sắp có bài';
+  if (Number.isInteger(c.freeExams)) return `Miễn phí ${c.freeExams} đề mỗi bộ`;
   if (c.openAccess) return 'Học miễn phí';
   if (c.freeLessons > 0) return `Học thử ${c.freeLessons} bài`;
   return 'Đang mở đăng ký';
@@ -60,6 +61,7 @@ function courseBadge(c) {
 function PriceTag({ course, big = false }) {
   if (!course.forSale) return <span className={`hs-price is-soon ${big ? 'is-big' : ''}`}>Sắp mở</span>;
   if (isEmpty(course)) return <span className={`hs-price is-soon ${big ? 'is-big' : ''}`}>Sắp có bài</span>;
+  if (Number.isInteger(course.freeExams)) return <span className={`hs-price is-free ${big ? 'is-big' : ''}`}>Xem thử miễn phí</span>;
   if (course.openAccess) return <span className={`hs-price is-free ${big ? 'is-big' : ''}`}>Miễn phí</span>;
   return <span className={`hs-price ${big ? 'is-big' : ''}`}>{formatVnd(course.price)}</span>;
 }
@@ -235,7 +237,7 @@ function PackageCard({ course, index, onDetail, onTry, trying }) {
           <PriceTag course={course} />
           {canTry(course) && (
             <button type="button" className="hs-btn hs-btn-red hs-pack-try" onClick={() => onTry(course)} disabled={trying}>
-              <PlayCircle size={17} /> {trying ? 'Đang mở bài…' : course.openAccess ? 'Vào học miễn phí' : `Học thử ${course.freeLessons} bài miễn phí`}
+              <PlayCircle size={17} /> {trying ? 'Đang mở bài…' : course.openAccess ? (Number.isInteger(course.freeExams) ? 'Làm đề miễn phí' : 'Vào học miễn phí') : `Học thử ${course.freeLessons} bài miễn phí`}
             </button>
           )}
           <div className="hs-pack-actions">
@@ -282,7 +284,7 @@ function CourseSheet({ course, onClose }) {
   const gets = [
     c.lessonCount > 0 && `${c.lessonCount} bài học tương tác, học trên điện thoại và máy tính`,
     c.forSale && !c.openAccess && c.freeLessons > 0 && `Học thử miễn phí ${c.freeLessons} bài đầu trước khi đăng ký`,
-    c.openAccess && 'Toàn bộ bài học miễn phí',
+    c.openAccess && (Number.isInteger(c.freeExams) ? `Miễn phí ${c.freeExams} đề của mỗi bộ` : 'Toàn bộ bài học miễn phí'),
     detail?.stats?.words > 0 && `${detail.stats.words.toLocaleString('vi-VN')} từ vựng có phát âm`,
     detail?.stats?.grammarPoints > 0 && `${detail.stats.grammarPoints} điểm ngữ pháp`,
     tests.length > 0 && `${tests.length} đề thi / bài kiểm tra làm trực tuyến`,
