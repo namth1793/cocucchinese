@@ -17,8 +17,8 @@ const THEMES = [
   { css: css('kiemtra'), match: (title) => /^HSK360 \| (Ôn tập tương tác|Bài kiểm tra 45 phút)/.test(title) },
   { css: css('dethi'), match: (title, head) => head.includes('.sky{position:fixed') }
 ];
-// Trang bảng giá và đăng ký, không phải bài học.
-const NOT_LESSON = /^HSK360 · Đăng ký & thanh toán/;
+// Trang bảng giá và đăng ký, không phải bài học (tên trung tâm ở đầu có thể là tên cũ, lúc này chưa đổi).
+const NOT_LESSON = / · Đăng ký & thanh toán khóa/;
 
 /**
  * Khoá HSK1 2.0: trung tâm đang tự sửa, các file này giữ nguyên (mã file: phiên bản hiện tại).
