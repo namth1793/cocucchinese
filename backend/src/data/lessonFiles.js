@@ -163,5 +163,86 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-do-an-do-uong.html.gz',
     sha256: 'fea725b863554810151c43662e4de0fd2724418af0a5a1f6daa4ee1931560264',
     hide: []
+  },
+  {
+    key: 'ten-hsk360-do-an-do-uong-v1',
+    lessonId: 'c0384a5d-e200-4887-aa25-68a5f2affea4',
+    replace: { id: '014462c8-38f7-4955-965b-e1b4f9125fdb', version: 9 },
+    fileName: 'HSK360 do-an-do-uong.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-do-an-do-uong.html.gz',
+    sha256: '05e7731ecb58b2f71ffe52633fa8cd61ff9d015bc929136ce924b487cd2527a4',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-rua-va-tho-v1',
+    lessonId: '2aeea559-1b7c-492f-a0f5-ff8b9189dabf',
+    replace: { id: 'fa582400-7ee1-42dd-b392-d236de1ede4b', version: 1 },
+    fileName: 'HSK360 rua-va-tho.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-rua-va-tho.html.gz',
+    sha256: 'feb66fd4238a439c14eefb8cb42583735a306a67d370d199c84d8daeb576584a',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-mot-ngay-cua-toi-v1',
+    lessonId: 'f4315123-d61b-470d-bf23-f310bd4868c2',
+    replace: { id: '4458ae81-63bb-45b7-8060-0f33eba544b3', version: 1 },
+    fileName: 'HSK360 mot-ngay-cua-toi.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-mot-ngay-cua-toi.html.gz',
+    sha256: '83eea2b3eb0cca23ec4f180955f52c0a787716c868dde9f9e6c76c116072aa94',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-giao-tiep-bai-1-v1',
+    lessonId: 'f02d9e66-1cf1-4f22-8638-886e24ff5381',
+    replace: { id: '4c6d67d2-4f09-4600-b14b-838aac011e90', version: 1 },
+    fileName: 'HSK360 giao-tiep-bai-1.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-giao-tiep-bai-1.html.gz',
+    sha256: 'cd35b92b40ce5953d7a23a570c95658c00b84fefb3530991b43493c9a995b347',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-cong-viec-bai-1-v1',
+    lessonId: 'b6d77dfe-e222-4b42-8f42-d3b33edd2ce9',
+    replace: { id: '0c515043-6df3-49d3-84b4-ade156bb22ce', version: 1 },
+    fileName: 'HSK360 cong-viec-bai-1.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-cong-viec-bai-1.html.gz',
+    sha256: '8db035cd0d0df4df36d88ee1072a1cd2b2ed34921f3d6f9081cfc9357ff2c135',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-kham-benh-v1',
+    lessonId: 'c2eaa5e1-3d2f-4aae-8f30-7440d00172ed',
+    replace: { id: 'b3191fa0-4bf9-4ab3-b493-6a2071bf7c2c', version: 3 },
+    fileName: 'HSK360 kham-benh.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-kham-benh.html.gz',
+    sha256: 'a50cc11e69cecf9b0754dffff31eac9b4e9f1c2cc797fc2bd3bf472222d17e5b',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-nghe-nghiep-hsk1-v1',
+    lessonId: 'a4ca3299-4af4-41f9-99f5-6b84de5f7332',
+    replace: { id: '33d54ec8-8208-486d-9a88-caf60c336648', version: 1 },
+    fileName: 'HSK360 nghe-nghiep-hsk1.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-nghe-nghiep-hsk1.html.gz',
+    sha256: '841862be35c4e55f0cb691126f3741ea3ca6495e3a547a5846257d40803434f4',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-nghe-nghiep-kid-v1',
+    lessonId: '90313627-ecd3-4054-b71a-a06adcc571a0',
+    replace: { id: '167908cc-75ba-4aed-840f-27758e386e9f', version: 1 },
+    fileName: 'HSK360 nghe-nghiep-kid.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-nghe-nghiep-kid.html.gz',
+    sha256: '6435d87aebe4468234ffc0cbbcb90cad4f8d2dfbf184e2b725dfd4936e3b4f06',
+    hide: []
+  },
+  {
+    key: 'ten-hsk360-hsk1-bai-7-v1',
+    lessonId: '0449e4a5-8a45-46c2-9dd5-652eca79aed9',
+    replace: { id: 'bf52066f-49e6-457b-9de5-a2791acb7e40', version: 2 },
+    fileName: 'HSK360 hsk1-bai-7.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-hsk1-bai-7.html.gz',
+    sha256: '394f884827433dcdd3d17035de327e7e70f2f63112d51c703e69ea00ad43a311',
+    hide: []
   }
 ];
