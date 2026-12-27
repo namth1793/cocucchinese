@@ -5,6 +5,7 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
 import { AudioBar, PassageCard } from '../components/MockTools';
+import TeachPanel, { WholeExam, useTeach, withSample } from '../components/TeachPanel';
 import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
@@ -184,6 +185,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
   const { user } = useAuth();
   const staff = !guest && (user?.role === 'admin' || user?.role === 'teacher');
   const [filter, setFilter] = useState('all');
+  const teach = useTeach(data.exam);
   const [marks, setMarks] = useState({});
   const [busy, setBusy] = useState('');
   const [note, setNote] = useState('');
@@ -310,6 +312,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
       {data.exam ? (
         <>
           <h2 style={{ fontSize: 18, margin: '24px 0 10px' }}>Xem lại bài làm</h2>
+          <WholeExam teach={teach} />
           <div className="mx-review-filter">
             <button type="button" className={`tab-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>Tất cả ({flat.length})</button>
             <button type="button" className={`tab-btn ${filter === 'wrong' ? 'active' : ''}`} onClick={() => setFilter('wrong')}>Câu sai ({wrongCount})</button>
@@ -329,7 +332,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                 )}
                 <MockQuestion
                   number={f.index + 1}
-                  question={f.q}
+                  question={withSample(f.q, teach)}
                   section={f.section}
                   review={res(f)}
                   showClip
@@ -337,6 +340,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                     <GradeBox q={f.q} r={res(f)} value={marks[f.q.id]} onChange={(v) => setMarks((m) => ({ ...m, [f.q.id]: v }))} />
                   ) : null}
                 />
+                <TeachPanel teach={teach} question={f.q} section={f.section} open inReview />
               </div>
             ))}
           </div>

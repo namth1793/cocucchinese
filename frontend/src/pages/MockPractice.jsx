@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LogOut, MonitorPlay, Pause, Pin, Play, Repeat, Star, Timer, Trash2 } from 'lucide-react';
 import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
 import { AudioBar, FontButtons, PassageCard, useFontScale, useStopwatch } from '../components/MockTools';
+import TeachPanel, { useTeach, withSample } from '../components/TeachPanel';
 import StudyText from '../components/StudyText';
 import { flatten } from './MockExamRoom';
 
@@ -34,6 +35,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
   const [pinAudio, setPinAudio] = useState(true);
   const [pinPassage, setPinPassage] = useState(true);
   const [scale, changeScale] = useFontScale();
+  const teach = useTeach(exam);
   const [help, setHelp] = useState(false);
   const watch = useStopwatch(true);
 
@@ -108,7 +110,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
               <MockQuestion
                 key={q.id}
                 number={current + 1}
-                question={q}
+                question={withSample(q, teach)}
                 section={item.section}
                 value={answers[q.id] || ''}
                 onChange={setAnswer}
@@ -119,6 +121,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
                 showClip
               />
               {hintFor === q.id && !isOpen && <div className="mx-note-block"><StudyText text={q.hints} /></div>}
+              <TeachPanel teach={teach} question={q} section={item.section} open={!!isOpen} />
             </div>
             <div className="mx-footer">
               <button type="button" onClick={() => go(current - 1)} disabled={current === 0}><ChevronLeft size={15} /> Quay lại</button>

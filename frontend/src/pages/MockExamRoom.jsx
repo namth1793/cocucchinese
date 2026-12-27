@@ -161,7 +161,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
               <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
             {info.kind !== 'html' && info.allowPractice && !withLesson && (
-              <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>Trình chiếu (dạy trên lớp)</button>
+              <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>{info.hasTeach ? 'Giáo viên chữa đề (trình chiếu)' : 'Trình chiếu (dạy trên lớp)'}</button>
             )}
           </div>
         )}
@@ -170,6 +170,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
         {!info.locked && info.kind !== 'html' && info.allowPractice && !info.hasGuide && (
           <p style={{ fontSize: 15, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
             <b>Thi thử:</b> có đồng hồ, nộp bài mới xem điểm. <b>Chữa bài:</b> làm từng câu, xem đáp án và lời giải ngay, không lưu điểm.
+            {info.hasTeach && <> <b>Giáo viên chữa đề:</b> chiếu từng câu lên màn hình lớp. Câu nào cũng có từ mới, ngữ pháp và giải thích từng đáp án.</>}
           </p>
         )}
       </div>

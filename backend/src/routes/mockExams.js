@@ -17,6 +17,7 @@ const pageVersions = require('../services/pageVersions');
 const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
+const { hasTeach, teachOf } = require('../services/examTeach');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -243,6 +244,7 @@ function summary(exam, extra = {}) {
     allowPractice: exam.allowPractice !== false,
     questionCount: questionCount(exam), timedCount: timedCount(exam),
     hasGuide: (exam.sections || []).some((s) => s.guide),
+    hasTeach: hasTeach(exam),
     ...(stagesOf(exam).length ? { stages: stagesOf(exam) } : {}),
     sections: partsOf(exam.sections).map(({ part, items }) => ({
       id: items[0].id, title: part || items[0].title, skill: items[0].skill, pick: items[0].pick || 0,
@@ -552,15 +554,25 @@ router.post('/:id/guest-submit', guestLimit, asyncHandler(async (req, res) => {
 }));
 
 // Chế độ chữa bài / luyện tập: không tính giờ, không lưu điểm, có đáp án + lời giải + lời nghe để học viên tự đối chiếu.
-router.get('/:id/practice', optionalAuth, asyncHandler(async (req, res) => {
+const practiceExam = asyncHandler(async (req, res, next) => {
   const exam = await db.find('mockExams', req.params.id);
   if (!exam || (exam.published !== true && !access.isStaff(req.user))) return res.status(404).json({ error: 'Không tìm thấy đề thi' });
   if (exam.allowPractice === false && !access.isStaff(req.user)) return res.status(403).json({ error: 'Đề này không mở chế độ chữa bài.' });
   if (!(await canTake(req.user, exam))) return res.status(req.user ? 403 : 401).json({ error: req.user ? 'Đề thi này dành cho học viên của khoá học.' : 'Đăng nhập để làm đề thi này.' });
   if (isHtml(exam) || !questionCount(exam)) return res.status(400).json({ error: 'Đề này không có chế độ chữa bài.' });
-  const full = { ...summary(exam), sections: exam.sections || [] };
-  res.json({ exam: req.user ? full : guestUrls(exam, full) });
-}));
+  req.exam = exam;
+  next();
+});
+router.get('/:id/practice', optionalAuth, practiceExam, (req, res) => {
+  const full = { ...summary(req.exam), sections: req.exam.sections || [] };
+  res.json({ exam: req.user ? full : guestUrls(req.exam, full) });
+});
+// Chữa đề: từ mới, ngữ pháp, giải thích từng đáp án. Tải riêng, chỉ khi chữa bài / trình chiếu / xem lại bài đã nộp.
+router.get('/:id/teach', optionalAuth, practiceExam, (req, res) => {
+  const teach = teachOf(req.exam);
+  if (!teach) return res.status(404).json({ error: 'Đề này chưa có phần chữa đề.' });
+  return res.json(teach);
+});
 
 // Nhập đề giấy (PDF / ảnh chụp) bằng AI -> tạo đề NHÁP (ẩn) để admin xem lại, gắn tranh / audio rồi mới hiện.
 const IMPORT_TYPES = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
