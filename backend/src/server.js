@@ -110,6 +110,7 @@ app.use('/api/site-pages', require('./routes/sitePages'));
 app.use('/api/consultations', require('./routes/consultations'));
 app.use('/api/tutoring', require('./routes/tutoring'));
 app.use('/api/leads', require('./routes/leads'));
+app.use('/api/backup', require('./routes/backup'));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, db: db.mode, storage: storage.mode }));
 

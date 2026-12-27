@@ -139,4 +139,4 @@ async function deleteSlideDeck(slideId) {
   fs.rmSync(dir, { recursive: true, force: true });
 }
 
-module.exports = { mode: 'local', saveMedia, saveCover, saveExamFile, saveFile, saveHtmlPage, sendHtmlPage, openHtmlPage, deleteHtmlPage, saveSlidePage, sendSlidePage, saveSlideSource, sendSlideSource, deleteSlideDeck };
+module.exports = { mode: 'local', root: UPLOAD_ROOT, saveMedia, saveCover, saveExamFile, saveFile, saveHtmlPage, sendHtmlPage, openHtmlPage, deleteHtmlPage, saveSlidePage, sendSlidePage, saveSlideSource, sendSlideSource, deleteSlideDeck };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library, Lock, MonitorPlay, Route } from 'lucide-react';
+import { BookOpen, CalendarCheck, ChevronRight, FileCheck2, GraduationCap, LogOut, Plus, ReceiptText, ShieldCheck, Trash2, X, Type, House, Inbox, CircleHelp, KeyRound, Library, Lock, MonitorPlay, Route, DatabaseBackup } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
 import { COURSE_CATEGORIES, LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
@@ -224,6 +224,11 @@ export default function AdminLayout() {
               Font chữ &amp; hiển thị
             </NavLink>
           )}
+          {user.role === 'admin' && (
+            <NavLink to="/admin/backup" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
+              Tải toàn bộ dữ liệu
+            </NavLink>
+          )}
         </nav>
 
         <div className="sidebar-footer">
@@ -331,6 +336,11 @@ export default function AdminLayout() {
           {user.role === 'admin' && (
             <NavLink to="/admin/typography" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
               <Type size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Font chữ
+            </NavLink>
+          )}
+          {user.role === 'admin' && (
+            <NavLink to="/admin/backup" className={({ isActive }) => `tab-btn ${isActive ? 'active' : ''}`}>
+              <DatabaseBackup size={13} style={{ marginRight: 4, verticalAlign: -2 }} />Tải dữ liệu
             </NavLink>
           )}
         </nav>
