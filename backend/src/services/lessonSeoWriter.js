@@ -69,6 +69,8 @@ function extractFacts(raw) {
   const str = new RegExp(STR, 'g');
   for (let m = head.exec(text); m && vocab.length < 80; m = head.exec(text)) {
     const [, zh, py] = m;
+    // Tên bài khoá (zt / vt) không phải từ mới.
+    if (/["']zt["']\s*:\s*$/.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
     if (seen.has(zh) || /^[横竖撇捺提钩折]$/.test(zh) || !PINYIN.test(py) || (!TONE.test(py) && zh.length > 1)) continue;
     str.lastIndex = 0;
     const next = text.slice(head.lastIndex, head.lastIndex + 260).split(/[}\]]/)[0];

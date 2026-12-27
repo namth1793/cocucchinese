@@ -67,4 +67,4 @@ const posts = (book) => book.lessons.map((l) => {
   };
 });
 
-module.exports = { posts, lessonText, pageTitle };
+module.exports = { posts, lessonText, pageTitle, mark, example, ol };
