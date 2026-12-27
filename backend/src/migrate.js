@@ -760,6 +760,34 @@ async function seedHsk6Set() {
 }
 
 /**
+ * Phần hướng dẫn của đề HSKK 6 nằm trong khoá HSKK Cao cấp, trang đề chỉ còn thi thử. Mỗi đề 1 bài học
+ * (lesson.examId = id đề): Học cách làm + Luyện từng câu, nội dung vẫn lấy từ đề. Chạy 1 lần.
+ */
+async function seedHskk6Lessons() {
+  const key = 'hskk6-lessons-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const course = (await db.findWhere('levels', (l) => l.code === 'HSKK-CC'))[0];
+  if (!course) return;
+  for (let n = 1; n <= 6; n += 1) {
+    const examId = `hskk-6-de-${n}`;
+    const id = `hskk-6-bai-${n}`;
+    if (!(await db.find('mockExams', examId)) || (await db.find('lessons', id))) continue;
+    await db.insert('lessons', {
+      id, levelId: course.id, order: 100 + n, examId,
+      title: n === 1 ? 'Hướng dẫn làm bài HSKK 6' : `Bài mẫu và luyện nói HSKK 6, đề số ${n}`,
+      description: n === 1
+        ? 'Cách làm 3 dạng bài nói HSKK 6: nghe thuật lại, nhìn tranh kể chuyện, trả lời câu hỏi. Có công thức, từ vựng và 12 bài mẫu.'
+        : 'Bài mẫu có pinyin và tiếng Việt cho 5 câu nói trong đề, rồi tự ghi âm luyện từng câu.'
+    });
+  }
+  const one = await db.find('mockExams', 'hskk-6-de-1');
+  const old = '\nHọc cách làm trước, luyện từng câu, rồi thi thử như thật.';
+  if (one && String(one.description).includes(old)) await db.update('mockExams', one.id, { description: one.description.replace(old, '') });
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đã đưa hướng dẫn HSKK 6 vào khoá ${course.name}`);
+}
+
+/**
  * HSK 4 bài 11 đến 20: đổi tên từ tên bài sách 2.0 / tên file sang tên bài sách 3.0, viết lại mô tả (data/hsk4Lessons.js).
  * Khoá chưa có bài 10 nên bài 11 đang mang số 10: đặt lại số theo tên bài, chừa trống số 10. Bài 4 sửa lại đúng tên trong sách.
  * Chạy 1 lần; bài admin đã tự đổi tên thì giữ nguyên. Id bài và file bên trong không đổi nên học viên không mất bài.
@@ -805,4 +833,4 @@ async function renameHsk4Lessons() {
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);
 }
 
-module.exports = { renameHsk4Lessons, seedHskk6Exam, seedHsk6Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

@@ -111,6 +111,8 @@ function OrderForm({ course }) {
 /** testKind: loại bài trong courseTests hiện ở tab đó (bài kiểm tra / đề thi mẫu / đề thi thật). */
 const COURSE_TABS = [
   { key: 'giao-trinh', label: 'Giáo trình', icon: BookOpen },
+  // Khoá luyện đề: bài hướng dẫn cách làm đề trong phòng thi (lesson.examId).
+  { key: 'huong-dan', label: 'Hướng dẫn', icon: BookOpen },
   { key: 'sach-bai-tap', label: 'Sách bài tập', icon: NotebookPen },
   { key: 'bai-kiem-tra', label: 'Bài kiểm tra', icon: FileCheck2, testKind: 'test' },
   { key: 'de-thi-mau', label: 'Đề thi mẫu', icon: ClipboardList, testKind: 'sample' },
@@ -120,8 +122,10 @@ const COURSE_TABS = [
 /** Khoá chỉ gồm các bộ đề đăng dạng bài học (Đề thi viết CNN, Đề thi đại học D4): nhận theo tên khoá "Đề thi ...". */
 const isPaperSet = (course) => !course.examOnly && !(course.workbooks || []).length && /^đề thi/i.test(String(course.name || '').normalize('NFC').trim());
 
+const guidesOf = (course) => (course.roadmap || []).filter((l) => l.examId);
+
 /**
- * Khoá luyện đề (examOnly): chỉ Đề thi mẫu + Đề thi thật. Khoá bộ đề (isPaperSet): chỉ Đề thi, thêm mục khác khi có bài.
+ * Khoá luyện đề (examOnly): chỉ Đề thi mẫu + Đề thi thật, thêm Hướng dẫn khi có. Khoá bộ đề (isPaperSet): chỉ Đề thi, thêm mục khác khi có bài.
  * Khoá thường: Giáo trình, Sách bài tập, Bài kiểm tra; tab đề thi chỉ hiện khi khoá có đề loại đó.
  */
 function tabsFor(course) {
@@ -130,8 +134,8 @@ function tabsFor(course) {
     return COURSE_TABS.filter((t) => t.key === 'giao-trinh' || kinds.has(t.testKind))
       .map((t) => (t.key === 'giao-trinh' ? { ...t, label: 'Đề thi', icon: ClipboardList } : t));
   }
-  if (course.examOnly) return COURSE_TABS.filter((t) => t.testKind === 'sample' || t.testKind === 'real');
-  return COURSE_TABS.filter((t) => !t.testKind || t.testKind === 'test' || kinds.has(t.testKind));
+  if (course.examOnly) return COURSE_TABS.filter((t) => t.testKind === 'sample' || t.testKind === 'real' || (t.key === 'huong-dan' && guidesOf(course).length));
+  return COURSE_TABS.filter((t) => t.key !== 'huong-dan' && (!t.testKind || t.testKind === 'test' || kinds.has(t.testKind)));
 }
 
 /** Bài tạo từ ô "Up file HTML" của cấp độ (htmlOnly): mở thẳng file HTML. */
@@ -231,7 +235,7 @@ export default function CourseDetail() {
           <h1 className="pub-detail-title">{course.name}</h1>
           <div className="pub-course-meta" style={{ marginBottom: 14 }}>
             {examOnly
-              ? <span><ClipboardList size={14} /> {course.tests?.length || 0} đề thi</span>
+              ? <><span><ClipboardList size={14} /> {course.tests?.length || 0} đề thi</span>{guidesOf(course).length > 0 && <span><BookOpen size={14} /> {guidesOf(course).length} bài hướng dẫn</span>}</>
               : <span><BookOpen size={14} /> {course.lessonCount} {unit}</span>}
             {course.duration && <span><Clock size={14} /> {course.duration}</span>}
             {course.audience && <span><Users size={14} /> {course.audience}</span>}
@@ -297,6 +301,7 @@ export default function CourseDetail() {
               >
                 <t.icon size={18} /> <span>{t.label}</span>
                 <small>{t.key === 'giao-trinh' ? `${course.roadmap.length} ${paperSet ? 'bộ đề' : 'bài'}`
+                  : t.key === 'huong-dan' ? `${guidesOf(course).length} bài`
                   : t.key === 'sach-bai-tap' ? `${workbookLessons} bài`
                     : `${testsOf(t.testKind).length} ${t.testKind === 'test' ? 'bài' : 'đề'}`}</small>
               </button>
@@ -309,6 +314,8 @@ export default function CourseDetail() {
               {course.roadmap.length === 0 && <p className="empty-state" style={{ textAlign: 'left' }}>Lộ trình đang được cập nhật.</p>}
             </>
           )}
+
+          {tab === 'huong-dan' && <Roadmap lessons={guidesOf(course)} fullAccess={fullAccess} courseCover={course.coverUrl} renumber />}
 
           {tab === 'sach-bai-tap' && (
             <>
