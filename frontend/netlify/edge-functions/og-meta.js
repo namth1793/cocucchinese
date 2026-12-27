@@ -162,6 +162,18 @@ async function buildMeta(pathname, site, api) {
     };
   }
 
+  // ---------- Ôn đề trước khi thi, từng cấp ----------
+  const prep = path.match(/^\/phong-thi\/on\/(hskk?)-([1-6])$/);
+  if (prep) {
+    const label = `${prep[1].toUpperCase()} ${prep[2]}`;
+    return {
+      title: `Ôn đề ${label} trước khi thi | ${SITE_NAME}`, ogTitle: `Ôn đề ${label} trước khi thi - ${SITE_NAME}`,
+      description: `Ôn ${label} trước khi vào phòng thi ảo: bài hướng dẫn, ngữ pháp và luyện từng câu theo đề, xem đáp án ngay.`,
+      image: `${site}/og-default.jpg`, url: `${site}${path}`, type: 'website',
+      jsonld: [crumbs(site, [['Trang chủ', '/'], ['Phòng thi ảo', '/phong-thi'], [`Ôn đề ${label}`, path]])]
+    };
+  }
+
   // ---------- 1 đề thi: link gửi học viên hiện đúng tên đề + phòng thi ----------
   const examId = path.match(/^\/phong-thi\/([0-9a-f-]{36})$/i)?.[1];
   if (examId) {

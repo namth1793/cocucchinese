@@ -618,3 +618,33 @@
 @media (max-width: 560px) { .mx-intro-teach { flex-direction: column; align-items: stretch; } .mx-intro-teach .btn-primary { justify-content: center; } }
 /* Trình chiếu: chừa chỗ cho từ cho sẵn và đáp án dưới tranh */
 @media (min-width: 641px) { .mx-present .mx-q-img { max-height: 34vh; } }
+
+/* ---------- Ôn đề trước khi thi ---------- */
+.mx-level-card.is-off:hover { transform: none; border-color: var(--line); }
+.mx-prep-h1 { margin: 4px 0 6px; font-size: 26px; font-family: var(--font-display); }
+.mx-prep-lead, .mx-prep-link { margin: 0 0 16px; font-size: 16px; color: var(--ink-soft); }
+.mx-prep-lead a, .mx-prep-link a { display: inline-block; padding: 8px 0; font-weight: 700; color: #1D4ED8; text-decoration: underline; }
+.mx-prep-step { margin: 0 0 26px; }
+.mx-prep-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 20px; }
+.mx-prep-step h2 span { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #16A34A; color: #fff; font-size: 17px; }
+.mx-prep-step > p { margin: 0 0 10px; font-size: 16px; color: var(--ink-soft); }
+.mx-prep-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.mx-prep-list li + li { border-top: 1px solid var(--line); }
+.mx-prep-row, .mx-prep-exam { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; color: var(--ink); text-decoration: none; }
+.mx-prep-row:hover { background: #F0FDF4; }
+.mx-prep-row svg { flex: none; color: #16A34A; }
+.mx-prep-list b { display: block; font-size: 17px; }
+.mx-prep-list small { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-soft); }
+.mx-prep-btns { flex: none; display: flex; gap: 8px; }
+.mx-prep-go { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: var(--radius-md); }
+.mx-prep-go b { font-size: 18px; }
+.mx-prep-go p { margin: 2px 0 0; font-size: 16px; color: var(--ink-soft); }
+.mx-prep-go a { flex: none; }
+@media (max-width: 640px) {
+  .mx-room-tabs { flex-wrap: wrap; }
+  .mx-room-tabs button { flex: 1 1 calc(50% - 5px); }
+  .mx-room-tabs button:last-child { flex-basis: 100%; max-width: none; }
+  .mx-prep-exam, .mx-prep-go { flex-direction: column; align-items: stretch; }
+  .mx-prep-btns a { flex: 1; justify-content: center; text-align: center; }
+  .mx-prep-go a { text-align: center; justify-content: center; }
+}

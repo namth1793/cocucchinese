@@ -10,6 +10,7 @@ import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
 import { EXAM_LEVELS, levelById } from '../constants/examLevels';
+import { PrepLevels, usePrepSources, prepOf } from './ExamPrep';
 import '../styles/mockExam.css';
 
 /** Thẻ 1 đề trong danh sách. */
@@ -42,8 +43,10 @@ function ExamCard({ e, user }) {
 
 const ROOM_INFO = {
   hsk: { title: 'Phòng thi HSK', sub: 'Nghe · Đọc · Viết' },
-  hskk: { title: 'Phòng thi HSKK', sub: 'Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi' }
+  hskk: { title: 'Phòng thi HSKK', sub: 'Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi' },
+  on: { title: 'Ôn đề trước khi thi', sub: 'Mẹo làm bài · Ngữ pháp · Luyện từng câu' }
 };
+const roomFromUrl = () => { const p = new URLSearchParams(window.location.search).get('phong'); return ROOM_INFO[p] ? p : 'hsk'; };
 
 /**
  * Phòng thi ảo: /phong-thi = chọn phòng HSK 1–6 hoặc HSKK 1–6; /phong-thi/cap/:levelId = các đề của 1 phòng.
@@ -56,7 +59,8 @@ export default function MockExams() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
   const [skill, setSkill] = useState('');
-  const [room, setRoom] = useState(() => (level ? level.room : new URLSearchParams(window.location.search).get('phong') === 'hskk' ? 'hskk' : 'hsk'));
+  const [room, setRoom] = useState(() => (level ? level.room : roomFromUrl()));
+  const prepSources = usePrepSources(!!level || room === 'on');
 
   useEffect(() => {
     api.get('/mock-exams').then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề, vui lòng thử lại.'));
@@ -71,7 +75,8 @@ export default function MockExams() {
   const others = all.filter((e) => e.room === room && !levelById(e.examLevel));
   const inLevel = level ? all.filter((e) => e.examLevel === level.id) : [];
   const shown = inLevel.filter((e) => !skill || e.sections.some((s) => s.skill === skill));
-  const pickRoom = (r) => { setRoom(r); if (level) navigate(`/phong-thi?phong=${r}`); };
+  const pickRoom = (r) => { setRoom(r); navigate(`/phong-thi?phong=${r}`, { replace: true }); };
+  const canPrep = level && prepSources && !prepOf(level, { exams: all, ...prepSources }).empty;
 
   return (
     <div className="container mx-scope" style={{ paddingBottom: 40 }}>
@@ -83,7 +88,7 @@ export default function MockExams() {
       {level && <Link to={`/phong-thi?phong=${level.room}`} className="top-back-link" style={{ marginBottom: 10, display: 'inline-flex' }}><ArrowLeft size={14} /> Tất cả phòng {level.room === 'hskk' ? 'HSKK' : 'HSK'}</Link>}
       {!level && (
         <div className="mx-room-tabs">
-          {['hsk', 'hskk'].map((r) => (
+          {Object.keys(ROOM_INFO).map((r) => (
             <button key={r} type="button" className={room === r ? 'active' : ''} onClick={() => pickRoom(r)}>
               <b>{ROOM_INFO[r].title}</b><span>{ROOM_INFO[r].sub}</span>
             </button>
@@ -93,7 +98,8 @@ export default function MockExams() {
       {error && <p className="empty-state">{error}</p>}
       {!items && !error && <p className="empty-state">Đang tải…</p>}
 
-      {items && !level && (
+      {items && !level && room === 'on' && <PrepLevels exams={all} sources={prepSources} />}
+      {items && !level && room !== 'on' && (
         <>
           <div className="mx-level-grid">
             {levelsInRoom.map((l) => {
@@ -122,6 +128,7 @@ export default function MockExams() {
 
       {items && level && (
         <>
+          {canPrep && <p className="mx-prep-link">Chưa sẵn sàng? <Link to={`/phong-thi/on/${level.id}`}>Ôn {level.label} trước khi thi</Link></p>}
           {level.room === 'hsk' && <div className="mx-skill-tabs">
             <button type="button" className={!skill ? 'active' : ''} onClick={() => setSkill('')}>Tất cả kỹ năng</button>
             <button type="button" className={skill === 'nghe' ? 'active' : ''} onClick={() => setSkill('nghe')}><Headphones size={15} /> Nghe</button>
