@@ -19,5 +19,10 @@ module.exports = [
     key: 'post-edit-cau-truc-hsk-3-phan-viet', slug: 'cau-truc-de-thi-hsk-3-0',
     before: '<li><strong>HSK 3:</strong> 10 câu, thêm dạng dùng từ cho sẵn để ghép thành câu.</li>',
     replace: '<li><strong>HSK 3:</strong> 10 câu, gồm 5 câu nhìn pinyin viết chữ Hán và 5 câu nhìn tranh, dùng từ cho sẵn để đặt câu. Xem <a href="/bai-viet/meo-thi-hsk-3">mẹo thi HSK 3 theo đề mới</a>.</li>'
+  },
+  {
+    key: 'post-edit-hsk-1-bai-3-link-bai-4', slug: 'hsk-1-bai-3',
+    before: '<a href="/lessons/30079c81-730a-48ca-8f0c-6a0321023bd6">bài 4: <span lang="zh">我有两个孩子</span></a>',
+    replace: '<a href="/bai-viet/hsk-1-bai-4">bài 4: <span lang="zh">我有两个孩子</span></a>'
   }
 ];
