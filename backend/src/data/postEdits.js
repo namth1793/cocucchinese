@@ -24,5 +24,6 @@ module.exports = [
     key: 'post-edit-hsk-1-bai-3-link-bai-4', slug: 'hsk-1-bai-3',
     before: '<a href="/lessons/30079c81-730a-48ca-8f0c-6a0321023bd6">bài 4: <span lang="zh">我有两个孩子</span></a>',
     replace: '<a href="/bai-viet/hsk-1-bai-4">bài 4: <span lang="zh">我有两个孩子</span></a>'
-  }
+  },
+  ...require('./boyaBookEdits')
 ];
