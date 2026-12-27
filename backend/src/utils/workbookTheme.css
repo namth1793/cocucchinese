@@ -1,7 +1,7 @@
 /* Màu xanh của các bài HSK 4 cho khuôn "Sách bài tập" vốn màu đỏ (20 bài khoá HSK 4 2.0).
  * exposeState.js chèn đoạn này vào trước bảng màu của file lúc gửi đi; file gốc và bài đang làm dở không bị đụng tới.
  * Khối <style> của file đứng sau, nên các luật ở đây viết với html body để thắng. */
-html body{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body #top .rf{background:#fff;border-color:#D3E0EF;color:#233B5D}
 html body rt,html body .gb .ic{color:#C00000}
 html body #hd{background:rgba(255,255,255,.75)}
 html body .tb.dark{background:#233B5D;border-color:#233B5D}

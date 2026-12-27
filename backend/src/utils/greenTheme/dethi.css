@@ -1,0 +1,5 @@
+/* Bộ đề thi có sẵn nền trời riêng (khung .sky): dùng nền chung cho giống các bài học. */
+@media screen{
+html body:not(.dark)>.sky{display:none}
+html body:not(.dark) .main{background:transparent;box-shadow:none}
+}
