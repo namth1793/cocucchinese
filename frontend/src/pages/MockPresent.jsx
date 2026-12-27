@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, LogOut, Maximize, Minimize, Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import MockQuestion from '../components/MockQuestion';
 import { AudioBar, PassageCard } from '../components/MockTools';
+import TeachPanel, { useTeach, withSample } from '../components/TeachPanel';
 import { flatten } from './MockExamRoom';
 import { checkOne } from './MockPractice';
 
@@ -12,19 +13,22 @@ const fmt = (t) => `${String(Math.floor(Math.max(0, t) / 60)).padStart(2, '0')}:
 /**
  * Trình chiếu đề lên máy chiếu / TV khi dạy trên lớp: mỗi màn 1 câu, chữ to (chỉnh cỡ chữ), đồng hồ
  * bấm giờ hoặc đếm ngược, nghe cả bài / nghe từng câu, bấm "Đáp án" hiện đáp án + lời nghe + phân tích.
+ * Đề có phần chữa đề: thêm từ mới, ngữ pháp, giải thích từng đáp án ngay dưới câu.
  * Phím tắt: ← → chuyển câu, D hiện đáp án, F toàn màn hình.
  */
 export default function MockPresent({ exam, onExit }) {
   const flat = useMemo(() => flatten(exam.sections || []), [exam]);
+  const teach = useTeach(exam);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState({});
   const [shown, setShown] = useState({});
-  const [scale, setScale] = useState(() => Number(localStorage.getItem('mx_present_font')) || 140);
+  const [scale, setScale] = useState(() => Number(localStorage.getItem('mx_present_font')) || (window.innerWidth <= 640 ? 100 : 140));
   const [sec, setSec] = useState(0);
   const [running, setRunning] = useState(false);
   const [limit, setLimit] = useState(0); // 0 = bấm giờ đếm lên; >0 = đếm ngược số giây
   const [full, setFull] = useState(false);
   const rootRef = useRef(null);
+  const bodyRef = useRef(null);
 
   useEffect(() => { localStorage.setItem('mx_present_font', String(scale)); }, [scale]);
   useEffect(() => {
@@ -39,8 +43,16 @@ export default function MockPresent({ exam, onExit }) {
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
+  // Điện thoại: dãy số câu nằm 1 hàng cuộn ngang, luôn giữ câu đang xem ở giữa.
+  const dotsRef = useRef(null);
+  useEffect(() => {
+    const box = dotsRef.current;
+    const el = box?.children[i];
+    if (el) box.scrollLeft = el.offsetLeft - box.offsetLeft - (box.clientWidth - el.clientWidth) / 2;
+  }, [i]);
+
   const item = flat[i];
-  const go = (n) => setI(Math.max(0, Math.min(flat.length - 1, n)));
+  const go = (n) => { setI(Math.max(0, Math.min(flat.length - 1, n))); if (bodyRef.current) bodyRef.current.scrollTop = 0; };
   const toggleFull = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (rootRef.current?.requestFullscreen) rootRef.current.requestFullscreen().catch(() => {});
@@ -85,10 +97,10 @@ export default function MockPresent({ exam, onExit }) {
           <button type="button" onClick={() => setScale((s) => Math.max(80, s - 10))}>A-</button>
           <button type="button" onClick={() => setScale((s) => Math.min(250, s + 10))}>A+ {scale}%</button>
         </span>
-        <button type="button" onClick={toggleFull}>{full ? <Minimize size={16} /> : <Maximize size={16} />} {full ? 'Thu nhỏ' : 'Toàn màn hình'}</button>
+        <button type="button" className="mx-present-full" onClick={toggleFull}>{full ? <Minimize size={16} /> : <Maximize size={16} />} {full ? 'Thu nhỏ' : 'Toàn màn hình'}</button>
       </div>
 
-      <div className="mx-present-body">
+      <div ref={bodyRef} className="mx-present-body">
         <div className="mx-present-sec">{SKILL_CN[item.section.skill]} · {item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</div>
         {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} label="Nghe cả bài" transcript={open ? item.section.transcript : ''} start={item.section.audioStart} end={item.section.audioEnd} />}
         <PassageCard section={item.section} range={range} pinned={false} study={open && !item.section.audioUrl ? item.section.transcript : ''} />
@@ -96,7 +108,7 @@ export default function MockPresent({ exam, onExit }) {
           <MockQuestion
             key={q.id}
             number={i + 1}
-            question={q}
+            question={withSample(q, teach)}
             section={item.section}
             value={answers[q.id] || ''}
             onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))}
@@ -104,6 +116,7 @@ export default function MockPresent({ exam, onExit }) {
             onRecorded={async (blob) => setAnswers((a) => ({ ...a, [q.id]: URL.createObjectURL(blob) }))}
             showClip
           />
+          <TeachPanel teach={teach} question={q} section={item.section} open={open} />
         </div>
       </div>
 
@@ -112,7 +125,7 @@ export default function MockPresent({ exam, onExit }) {
         <button type="button" className={`ans ${open ? 'on' : ''}`} onClick={toggleAns}>{open ? <><EyeOff size={18} /> Ẩn đáp án</> : <><Eye size={18} /> Đáp án</>}</button>
         <button type="button" onClick={() => go(i + 1)} disabled={i === flat.length - 1}>Câu sau <ChevronRight size={20} /></button>
       </div>
-      <div className="mx-present-dots">
+      <div ref={dotsRef} className="mx-present-dots">
         {flat.map((f) => (
           <button key={f.q.id} type="button" className={`${f.index === i ? 'active' : ''} ${shown[f.q.id] ? 'seen' : ''}`} onClick={() => go(f.index)}>{f.index + 1}</button>
         ))}

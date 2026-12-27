@@ -539,3 +539,59 @@
   .mx-keys { flex-wrap: nowrap; gap: 6px; }
   .mx-keys .mx-opt { flex: 1 1 0; min-width: 0; padding-left: 0; padding-right: 0; justify-content: center; }
 }
+
+/* ---------- Chữa đề: từ mới, ngữ pháp, giải thích từng đáp án (TeachPanel) ---------- */
+.mx-teach { margin-top: 12px; font-size: 19px; line-height: 1.6; }
+.mx-teach-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.mx-teach-tabs button { min-height: 46px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: #fff; color: var(--ink); font-weight: 800; font-size: 17px; }
+.mx-teach-tabs button.on { background: #15803D; border-color: #15803D; color: #fff; }
+.mx-teach-body { margin-top: 10px; padding: 14px 16px; background: #fff; border: 1px solid #BBF7D0; border-radius: var(--radius-md); overflow-wrap: anywhere; }
+.mx-teach p, .mx-t-whole p { margin: 0 0 6px; }
+.mx-teach [lang=zh], .mx-t-whole [lang=zh] { font-family: var(--font-cn); }
+.mx-t-qvi { padding-bottom: 6px; }
+.mx-t-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mx-t-opts li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-alt); }
+.mx-t-opts li.right { background: #DCFCE7; }
+.mx-t-opts li p { margin: 2px 0 0; }
+.mx-t-opts li b { font-size: 21px; font-weight: 600; }
+.mx-t-key { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; min-width: 44px; font-weight: 800; color: var(--wrong); line-height: 1.8; }
+.mx-t-opts li.right .mx-t-key { color: #15803D; }
+.mx-t-word { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mx-t-word:last-child { border-bottom: 0; }
+.mx-t-word-top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.mx-t-word-top b { font-size: 25px; font-weight: 600; }
+.mx-t-word-top i { font-style: normal; color: #1D4ED8; }
+.mx-t-word-top em { font-style: normal; font-size: 15px; font-weight: 700; color: var(--ink-soft); background: var(--bg-alt); border-radius: 99px; padding: 1px 10px; }
+.mx-t-word .mx-st { margin-top: 6px; padding-left: 12px; border-left: 3px solid #BBF7D0; }
+.mx-teach .mx-st-line, .mx-t-whole .mx-st-line { margin-bottom: 6px; }
+.mx-t-tip { padding: 8px 12px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; }
+.mx-t-gram + .mx-t-gram { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.mx-t-gram h4 { margin: 0 0 4px; font-size: 22px; color: #15803D; }
+.mx-t-label { font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+.mx-t-form { white-space: pre-line; padding: 8px 12px; background: #F0FDF4; border-radius: 10px; }
+.mx-t-mis { margin-top: 8px; padding: 10px 12px; background: var(--bg-alt); border-radius: 10px; }
+.mx-t-mis .no { color: var(--wrong); }
+.mx-t-mis .ok { color: #15803D; }
+.mx-t-mis svg { vertical-align: -2px; }
+.mx-t-whole { margin-bottom: 14px; }
+@media (max-width: 640px) {
+  .mx-teach-tabs { gap: 6px; }
+  .mx-teach-tabs button { padding: 0 13px; font-size: 16px; }
+  .mx-teach-body { padding: 12px; }
+}
+/* Trình chiếu trên điện thoại: thu gọn thanh trên và dãy số câu để còn chỗ xem bài. */
+@media (max-width: 640px) {
+  .mx-present-bar { gap: 6px; padding: 6px 8px; }
+  .mx-present-full { display: none !important; }
+  .mx-present-clock { order: 3; }
+  .mx-present-clock select { max-width: 96px; }
+  .mx-present-foot { gap: 6px; padding: 8px 8px 4px; }
+  .mx-present-foot button { flex: 1 1 0; justify-content: center; padding: 10px 6px; min-height: 46px; font-size: 15px; white-space: nowrap; }
+  .mx-present-dots { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); }
+  .mx-present-dots button { flex: 0 0 44px; height: 44px; font-size: 16px; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .mx-present-foot button { min-height: 48px; font-size: 17px; }
+  .mx-present-dots { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  .mx-present-dots button { flex: 0 0 44px; height: 44px; font-size: 16px; }
+}

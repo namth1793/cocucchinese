@@ -1,0 +1,4940 @@
+{
+ "sections": {
+  "l3-9": {
+   "title": "曹冲称象",
+   "titleVi": "Tào Xung cân voi",
+   "words": [
+    {
+     "zh": "庞大",
+     "py": "pángdà",
+     "vi": "to lớn",
+     "level": "6"
+    },
+    {
+     "zh": "围观",
+     "py": "wéiguān",
+     "vi": "vây xem",
+     "level": "7-9"
+    },
+    {
+     "zh": "大臣",
+     "py": "dàchén",
+     "vi": "đại thần",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "国王和大臣们商量了一整天。\n[py] Guówáng hé dàchén men shāngliáng le yìzhěngtiān.\n[vi] Nhà vua và các đại thần bàn bạc cả ngày.",
+      "曹操一时兴起，向身边的大臣们提出了一个问题：“谁能称出它的重量？”\n[py] Cáocāo yìshí xīngqǐ, xiàng shēnbiān de dàchén men tíchū le yígè wèntí: “Shuí néng chēng chū tā de zhòngliàng?”\n[vi] Tào Tháo nhất thời hứng chí, hỏi các đại thần bên cạnh: “Ai cân được trọng lượng của nó?”"
+     ]
+    },
+    {
+     "zh": "主张",
+     "py": "zhǔzhāng",
+     "vi": "chủ trương",
+     "level": "6"
+    },
+    {
+     "zh": "违背",
+     "py": "wéibèi",
+     "vi": "làm trái",
+     "level": "7-9"
+    },
+    {
+     "zh": "束手无策",
+     "py": "shùshǒu-wúcè",
+     "vi": "bó tay không cách nào",
+     "level": "7-9"
+    },
+    {
+     "zh": "之际",
+     "py": "zhījì",
+     "vi": "lúc",
+     "level": "7-9"
+    },
+    {
+     "zh": "借助",
+     "py": "jièzhù",
+     "vi": "mượn, nhờ vào",
+     "level": "6"
+    },
+    {
+     "zh": "记号",
+     "py": "jìhao",
+     "vi": "dấu",
+     "level": "7-9"
+    },
+    {
+     "zh": "喜出望外",
+     "py": "xǐchūwàngwài",
+     "vi": "mừng rỡ khôn xiết",
+     "level": "7-9"
+    },
+    {
+     "zh": "大功告成",
+     "py": "dàgōnggàochéng",
+     "vi": "thành công trọn vẹn"
+    },
+    {
+     "zh": "高明",
+     "py": "gāomíng",
+     "vi": "giỏi, cao minh",
+     "level": "7-9"
+    },
+    {
+     "zh": "化整为零",
+     "py": "huàzhěngwéilíng",
+     "vi": "chia nhỏ ra"
+    },
+    {
+     "zh": "若干",
+     "py": "ruògān",
+     "vi": "một số",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "何不……呢",
+     "use": "Sao không…?: câu hỏi mang ý đề nghị.",
+     "example": "正当众人束手无策之际，曹操年仅六岁的儿子曹冲从人群中站了出来，不慌不忙地说：“何不借助水的力量呢？\n[py] Zhèngdāng zhòngrén shùshǒuwúcè zhījì, Cáocāo nián jǐn liùsuì de érzi Cáochōng cóng rénqún zhōng zhàn le chūlái, bùhuāngbùmáng de shuō: “Hébú jièzhù shuǐ de lìliàng ne?"
+    },
+    {
+     "pattern": "先……，再……，直至……",
+     "use": "Trước hết… rồi… cho đến khi…: kể trình tự, cần nghe kỹ.",
+     "example": "再把大象牵上岸，往船里装石块，直至船身下沉到同一位置。\n[py] Zài bǎ dàxiàng qiān shàng'àn, wǎng chuán lǐ zhuāng shíkuài, zhízhì chuánshēn xiàchén dào tóngyí wèizhì."
+    },
+    {
+     "pattern": "把……化整为零",
+     "use": "Chia cái lớn thành nhiều phần nhỏ.",
+     "example": "曹冲的高明之处，在于把一个无法直接解决的难题化整为零，转化成了若干个简单的问题。\n[py] Cáochōng de gāomíng zhī chù, zàiyú bǎ yígè wúfǎ zhíjiē jiějué de nántí huàzhěngwéilíng, zhuǎnhuàchéng le ruògāngè jiǎndān de wèntí."
+    }
+   ]
+  },
+  "l3-12": {
+   "title": "台风的名字",
+   "titleVi": "Tên của các cơn bão",
+   "words": [
+    {
+     "zh": "频繁",
+     "py": "pínfán",
+     "vi": "thường xuyên",
+     "level": "6"
+    },
+    {
+     "zh": "温柔",
+     "py": "wēnróu",
+     "vi": "dịu dàng",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "护士说话的声音非常温柔。\n[py] Hùshì shuōhuà de shēngyīn fēicháng wēnróu.\n[vi] Giọng nói của cô y tá rất dịu dàng."
+     ]
+    },
+    {
+     "zh": "鲜明",
+     "py": "xiānmíng",
+     "vi": "rõ rệt",
+     "level": "6"
+    },
+    {
+     "zh": "发泄",
+     "py": "fāxiè",
+     "vi": "trút ra",
+     "level": "7-9"
+    },
+    {
+     "zh": "命名",
+     "py": "mìngmíng",
+     "vi": "đặt tên",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "这条街是用一位英雄的名字命名的。\n[py] Zhè tiáo jiē shì yòng yíwèi yīngxióng de míngzì mìngmíng de.\n[vi] Con phố này được đặt theo tên một anh hùng."
+     ]
+    },
+    {
+     "zh": "循环",
+     "py": "xúnhuán",
+     "vi": "xoay vòng",
+     "level": "6"
+    },
+    {
+     "zh": "单调",
+     "py": "dāndiào",
+     "vi": "đơn điệu",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "每天重复同样的工作，生活十分单调。\n[py] Měitiān chóngfù tóngyàng de gōngzuò, shēnghuó shífēn dāndiào.\n[vi] Ngày nào cũng lặp lại công việc như nhau, cuộc sống rất đơn điệu.",
+      "与单调的数字编号相比，生动的名字便于公众记忆，发布预警时也不易混淆。\n[py] Yǔ dāndiào de shùzì biānhào xiāngbǐ, shēngdòng de míngzì biànyú gōngzhòng jìyì, fābù yùjǐng shí yě búyì hùnxiáo.\n[vi] So với đánh số đơn điệu, cái tên sinh động giúp công chúng dễ nhớ, khi phát cảnh báo cũng khó nhầm lẫn."
+     ]
+    },
+    {
+     "zh": "预警",
+     "py": "yùjǐng",
+     "vi": "cảnh báo sớm",
+     "level": "7-9"
+    },
+    {
+     "zh": "混淆",
+     "py": "hùnxiáo",
+     "vi": "nhầm lẫn",
+     "level": "7-9"
+    },
+    {
+     "zh": "沿用",
+     "py": "yányòng",
+     "vi": "tiếp tục dùng",
+     "level": "7-9"
+    },
+    {
+     "zh": "惨重",
+     "py": "cǎnzhòng",
+     "vi": "nặng nề",
+     "level": "7-9"
+    },
+    {
+     "zh": "伤亡",
+     "py": "shāngwáng",
+     "vi": "thương vong",
+     "level": "6",
+     "pos": "dt./đgt.",
+     "examples": [
+      "幸好这次事故没有造成伤亡。\n[py] Xìnghǎo zhècì shìgù méiyǒu zàochéng shāngwáng.\n[vi] May là vụ tai nạn này không gây thương vong."
+     ]
+    },
+    {
+     "zh": "勾起",
+     "py": "gōuqǐ",
+     "vi": "gợi lên"
+    },
+    {
+     "zh": "空缺",
+     "py": "kòngquē",
+     "vi": "bỏ trống"
+    },
+    {
+     "zh": "填补",
+     "py": "tiánbǔ",
+     "vi": "bù vào",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "有的……，有的……，还有的……",
+     "use": "Có cái… có cái… lại có cái…: liệt kê.",
+     "example": "每逢夏秋两季，新闻里便会频繁出现各种台风的名字，有的取自花卉，有的取自动物，还有的听上去格外温柔，与其破坏力形成了鲜明对比。\n[py] Měiféng xiàqiū liǎngjì, xīnwén lǐ biàn huì pínfán chūxiàn gèzhǒng táifēng de míngzì, yǒu de qǔzì huāhuì, yǒu de qǔzì dòngwù, háiyǒu de tīng shàngqù géwài wēnróu, yǔqí pòhuàilì xíngchéng le xiānmíngduìbǐ."
+    },
+    {
+     "pattern": "与……相比",
+     "use": "So với…: bài hay hỏi lợi ích ngay sau cụm này.",
+     "example": "与单调的数字编号相比，生动的名字便于公众记忆，发布预警时也不易混淆。\n[py] Yǔ dāndiào de shùzì biānhào xiāngbǐ, shēngdòng de míngzì biànyú gōngzhòng jìyì, fābù yùjǐng shí yě búyì hùnxiáo."
+    },
+    {
+     "pattern": "倘若……，有权……",
+     "use": "Nếu… thì có quyền…",
+     "example": "倘若某个台风造成了极其惨重的伤亡和损失，受灾国家有权申请将其“除名”，原因有二：一是避免勾起人们痛苦的回忆，二是使该名字成为那场灾难的专属记录。\n[py] Tǎngruò mǒugè táifēng zàochéng le jíqí cǎnzhòng de shāngwáng hé sǔnshī, shòuzāi guójiā yǒuquán shēnqǐng jiāng qí “chúmíng”, yuányīn yǒu èr: yí shì bìmiǎn gōuqǐ rénmen tòngkǔ de huíyì, èr shì shǐ gāi míngzì chéngwéi nàchǎng zāinàn de zhuānshǔ jìlù."
+    }
+   ]
+  },
+  "l3-15": {
+   "title": "降噪耳机",
+   "titleVi": "Tai nghe chống ồn",
+   "words": [
+    {
+     "zh": "嘈杂",
+     "py": "cáozá",
+     "vi": "ồn ào",
+     "level": "7-9"
+    },
+    {
+     "zh": "喧闹",
+     "py": "xuānnào",
+     "vi": "náo nhiệt",
+     "level": "7-9"
+    },
+    {
+     "zh": "瞬间",
+     "py": "shùnjiān",
+     "vi": "trong nháy mắt",
+     "level": "6"
+    },
+    {
+     "zh": "密封",
+     "py": "mìfēng",
+     "vi": "kín",
+     "level": "7-9"
+    },
+    {
+     "zh": "阻隔",
+     "py": "zǔgé",
+     "vi": "ngăn cách"
+    },
+    {
+     "zh": "被动",
+     "py": "bèidòng",
+     "vi": "bị động",
+     "level": "6"
+    },
+    {
+     "zh": "麦克风",
+     "py": "màikèfēng",
+     "vi": "micro",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "请对着麦克风说话。\n[py] Qǐng duì zhe màikèfēng shuōhuà.\n[vi] Xin hãy nói vào micro."
+     ]
+    },
+    {
+     "zh": "噪声",
+     "py": "zàoshēng",
+     "vi": "tiếng ồn",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "工地的噪声让人无法休息。\n[py] Gōngdì de zàoshēng ràng rén wúfǎ xiūxī.\n[vi] Tiếng ồn từ công trường khiến người ta không thể nghỉ ngơi."
+     ]
+    },
+    {
+     "zh": "捕捉",
+     "py": "bǔzhuō",
+     "vi": "bắt lấy",
+     "level": "7-9"
+    },
+    {
+     "zh": "随即",
+     "py": "suíjí",
+     "vi": "ngay sau đó",
+     "level": "7-9"
+    },
+    {
+     "zh": "抵消",
+     "py": "dǐxiāo",
+     "vi": "triệt tiêu",
+     "level": "7-9"
+    },
+    {
+     "zh": "频",
+     "py": "pín",
+     "vi": "tần số"
+    },
+    {
+     "zh": "突如其来",
+     "py": "tūrú-qílái",
+     "vi": "đột ngột",
+     "level": "7-9"
+    },
+    {
+     "zh": "大打折扣",
+     "py": "dàdǎzhékòu",
+     "vi": "giảm nhiều"
+    },
+    {
+     "zh": "务必",
+     "py": "wùbì",
+     "vi": "nhất định phải",
+     "level": "7-9"
+    },
+    {
+     "zh": "酿成",
+     "py": "niàngchéng",
+     "vi": "gây ra"
+    },
+    {
+     "zh": "减弱",
+     "py": "jiǎnruò",
+     "vi": "yếu đi, giảm",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "到了晚上，风力明显减弱。\n[py] Dào le wǎnshàng, fēnglì míngxiǎn jiǎnruò.\n[vi] Đến tối, sức gió yếu đi rõ rệt.",
+      "从后天起，风力减弱，天气转晴，气温会慢慢回升。\n[py] Cóng hòutiān qǐ, fēnglì jiǎnruò, tiānqì zhuǎnqíng, qìwēn huì mànmàn huíshēng.\n[vi] Từ ngày kia, gió yếu dần, trời chuyển nắng, nhiệt độ sẽ từ từ tăng trở lại."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "属于……；而……则是……",
+     "use": "Thuộc về… còn… thì là…: so sánh hai loại tai nghe.",
+     "example": "普通耳机依靠耳罩的密封性来阻隔外界的声音，属于被动降噪；\n[py] Pǔtōng ěrjī yīkào ěrzhào de mìfēngxìng lái zǔgé wàijiè de shēngyīn, shǔyú bèidòng jiàngzào;"
+    },
+    {
+     "pattern": "与之完全相反",
+     "use": "Hoàn toàn trái ngược với nó: 之 thay cho tiếng ồn.",
+     "example": "耳机上的微型麦克风首先捕捉外界的噪声，内置芯片随即计算出一个与之完全相反的声波并播放出来，波峰与波谷相遇，彼此抵消，噪声便大幅减弱。\n[py] Ěrjī shàng de wēixíng màikèfēng shǒuxiān bǔzhuō wàijiè de zàoshēng, nèizhì xīnpiàn suíjí jìsuàn chū yígè yǔ zhī wánquán xiāngfǎn de shēngbō bìng bōfàng chūlái, bōfēng yǔ bōgǔ xiāngyù, bǐcǐ dǐxiāo, zàoshēng biàn dàfú jiǎnruò."
+    },
+    {
+     "pattern": "务必……，以免……",
+     "use": "Nhất định phải… để tránh…: lời dặn, thường là đáp án câu cuối.",
+     "example": "需要提醒的是，步行或骑车时务必关闭降噪功能，以免因听不见车辆靠近而酿成事故。\n[py] Xūyào tíxǐng de shì, bùxíng huò qíchē shí wùbì guānbì jiàngzào gōngnéng, yǐmiǎn yīn tīngbújiàn chēliàng kàojìn ér niàngchéng shìgù."
+    }
+   ]
+  },
+  "l3-18": {
+   "title": "瓷都景德镇",
+   "titleVi": "Kinh đô gốm sứ Cảnh Đức Trấn",
+   "words": [
+    {
+     "zh": "提及",
+     "py": "tíjí",
+     "vi": "nhắc đến",
+     "level": "7-9"
+    },
+    {
+     "zh": "赞赏有加",
+     "py": "zànshǎngyǒujiā",
+     "vi": "hết lời khen ngợi"
+    },
+    {
+     "zh": "赐予",
+     "py": "cìyǔ",
+     "vi": "ban cho"
+    },
+    {
+     "zh": "命名",
+     "py": "mìngmíng",
+     "vi": "đặt tên",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "这条街是用一位英雄的名字命名的。\n[py] Zhè tiáo jiē shì yòng yíwèi yīngxióng de míngzì mìngmíng de.\n[vi] Con phố này được đặt theo tên một anh hùng."
+     ]
+    },
+    {
+     "zh": "得天独厚",
+     "py": "détiāndúhòu",
+     "vi": "được trời ưu đãi",
+     "level": "7-9"
+    },
+    {
+     "zh": "蕴藏",
+     "py": "yùncáng",
+     "vi": "chứa đựng",
+     "level": "7-9"
+    },
+    {
+     "zh": "茂密",
+     "py": "màomì",
+     "vi": "rậm rạp",
+     "level": "7-9"
+    },
+    {
+     "zh": "贯穿",
+     "py": "guànchuān",
+     "vi": "chảy xuyên",
+     "level": "7-9"
+    },
+    {
+     "zh": "工序",
+     "py": "gōngxù",
+     "vi": "công đoạn",
+     "level": "6"
+    },
+    {
+     "zh": "涌入",
+     "py": "yǒngrù",
+     "vi": "đổ về"
+    },
+    {
+     "zh": "闲置",
+     "py": "xiánzhì",
+     "vi": "bỏ không",
+     "level": "7-9"
+    },
+    {
+     "zh": "审美",
+     "py": "shěnměi",
+     "vi": "thẩm mỹ",
+     "level": "6"
+    },
+    {
+     "zh": "融为一体",
+     "py": "róngwéi yìtǐ",
+     "vi": "hòa làm một"
+    },
+    {
+     "zh": "注入",
+     "py": "zhùrù",
+     "vi": "thổi vào, rót vào"
+    },
+    {
+     "zh": "木材",
+     "py": "mùcái",
+     "vi": "gỗ",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这种木材适合做家具。\n[py] Zhèzhǒng mùcái shìhé zuò jiājù.\n[vi] Loại gỗ này hợp để làm đồ nội thất.",
+      "福建土楼是客家人建造的大型住宅，用当地的泥土、木材和石头筑成，外形有圆有方。\n[py] Fújiàn tǔlóu shì kèjiārén jiànzào de dàxíng zhùzhái, yòng dāngdì de nítǔ, mùcái hé shítou zhùchéng, wàixíng yǒu yuán yǒufāng.\n[vi] Thổ lâu Phúc Kiến là nhà ở quy mô lớn do người Khách Gia xây, đắp bằng đất, gỗ và đá địa phương, hình dáng có tròn có vuông."
+     ]
+    },
+    {
+     "zh": "皇帝",
+     "py": "huángdì",
+     "vi": "hoàng đế",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这座花园是给皇帝修建的。\n[py] Zhè zuò huāyuán shì gěi huángdì xiūjiàn de.\n[vi] Khu vườn này được xây cho hoàng đế.",
+      "这座小城烧制瓷器的历史长达千余年，宋代皇帝对此地出产的瓷器赞赏有加，竟将自己的年号“景德”赐予它，小镇由此得名。\n[py] Zhè zuò xiǎochéng shāozhì cíqì de lìshǐ cháng dá qiānyúnián, sòngdài huángdì duìcǐ dì chūchǎn de cíqì zànshǎng yǒujiā, jìng jiāng zìjǐ de niánhào “jǐng dé” cìyǔ tā, xiǎozhèn yóucǐ demíng.\n[vi] Thành phố nhỏ này có lịch sử nung sứ hơn nghìn năm, hoàng đế đời Tống hết lời khen ngợi đồ sứ nơi đây, thậm chí ban niên hiệu “Cảnh Đức” của mình cho nó, thị trấn nhờ vậy mà có tên."
+     ]
+    },
+    {
+     "zh": "联想",
+     "py": "liánxiǎng",
+     "vi": "liên tưởng",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "看到雪，我就联想到家乡。\n[py] Kàndào xuě, wǒ jiù liánxiǎng dào jiāxiāng.\n[vi] Nhìn thấy tuyết là tôi liên tưởng đến quê hương.",
+      "提及中国瓷器，人们首先联想到的便是江西的景德镇。\n[py] Tíjí Zhōngguó cíqì, rénmen shǒuxiān liánxiǎng dào de biànshì Jiāngxī de Jǐngdézhèn.\n[vi] Nhắc đến đồ sứ Trung Quốc, người ta nghĩ ngay đến Cảnh Đức Trấn ở Giang Tây."
+     ]
+    },
+    {
+     "zh": "活力",
+     "py": "huólì",
+     "vi": "sức sống",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "年轻员工给公司带来了活力。\n[py] Niánqīng yuángōng gěi gōngsī dàilái le huólì.\n[vi] Nhân viên trẻ mang lại sức sống cho công ty.",
+      "他们租下闲置的旧厂房作为工作室，平日埋头创作，周末到集市摆摊，将传统工艺与现代审美融为一体，为瓷都注入了新的活力。\n[py] Tāmen zūxià xiánzhì de jiù chǎngfáng zuòwéi gōngzuòshì, píngrì máitóu chuàngzuò, zhōumò dào jíshì bǎitān, jiāng chuántǒnggōngyì yǔ xiàndài shěnměi róngwéiyìtǐ, wèi cídōu zhùrù le xīn de huólì.\n[vi] Họ thuê những nhà xưởng cũ bỏ không làm xưởng, ngày thường cắm cúi sáng tác, cuối tuần ra chợ bày bán, hòa quyện nghề truyền thống với thẩm mỹ hiện đại, thổi sức sống mới vào kinh đô gốm sứ."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "由此得名",
+     "use": "Từ đó mà có tên: nghe cụm này thì xem ngay ý phía trước.",
+     "example": "这座小城烧制瓷器的历史长达千余年，宋代皇帝对此地出产的瓷器赞赏有加，竟将自己的年号“景德”赐予它，小镇由此得名。\n[py] Zhè zuò xiǎochéng shāozhì cíqì de lìshǐ cháng dá qiānyúnián, sòngdài huángdì duìcǐ dì chūchǎn de cíqì zànshǎng yǒujiā, jìng jiāng zìjǐ de niánhào “jǐng dé” cìyǔ tā, xiǎozhèn yóucǐ demíng."
+    },
+    {
+     "pattern": "得益于……",
+     "use": "Nhờ có…: nêu nguyên nhân tốt.",
+     "example": "景德镇能够成为瓷都，得益于得天独厚的自然条件：附近山中蕴藏着优质的瓷土，茂密的森林提供了烧窑所需的木材，而贯穿全城的河流又能将易碎的瓷器平稳地运往各地。\n[py] Jǐngdézhèn nénggòu chéngwéi cídōu, deyìyú detiāndúhòu de zìrán tiáojiàn: fùjìn shānzhōng yùncáng zhe yōuzhì dì cítǔ, màomì de sēnlín tígōng le shāoyáo suǒ xū de mùcái, ér guànchuān quánchéng de héliú yòu néng jiāng yìsuì de cíqì píngwěn de yùnwǎng gèdì."
+    },
+    {
+     "pattern": "将 A 与 B 融为一体",
+     "use": "Hòa A và B làm một.",
+     "example": "他们租下闲置的旧厂房作为工作室，平日埋头创作，周末到集市摆摊，将传统工艺与现代审美融为一体，为瓷都注入了新的活力。\n[py] Tāmen zūxià xiánzhì de jiù chǎngfáng zuòwéi gōngzuòshì, píngrì máitóu chuàngzuò, zhōumò dào jíshì bǎitān, jiāng chuántǒnggōngyì yǔ xiàndài shěnměi róngwéiyìtǐ, wèi cídōu zhùrù le xīn de huólì."
+    }
+   ]
+  },
+  "l3-22": {
+   "title": "咖啡渣的第二次生命",
+   "titleVi": "Cuộc đời thứ hai của bã cà phê",
+   "words": [
+    {
+     "zh": "沦为",
+     "py": "lúnwèi",
+     "vi": "trở thành (xấu đi)"
+    },
+    {
+     "zh": "填埋",
+     "py": "tiánmái",
+     "vi": "chôn lấp"
+    },
+    {
+     "zh": "释放",
+     "py": "shìfàng",
+     "vi": "thải ra",
+     "level": "6"
+    },
+    {
+     "zh": "气体",
+     "py": "qìtǐ",
+     "vi": "chất khí",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这种气体没有颜色，也没有气味。\n[py] Zhèzhǒng qìtǐ méiyǒu yánsè, yě méiyǒu qìwèi.\n[vi] Chất khí này không màu, cũng không mùi.",
+      "据估算，全球每年产生的咖啡渣高达上千万吨，若全部填埋，会释放出大量温室气体，加剧气候变暖。\n[py] Jù gūsuàn, quánqiú měinián chǎnshēng de kāfēi zhā gāo dá shàng qiānwàndūn, ruò quánbù tiánmái, huì shìfàngchū dàliàng wēnshì qìtǐ, jiājù qìhòu biànnuǎn.\n[vi] Ước tính, bã cà phê toàn cầu mỗi năm lên tới hơn chục triệu tấn, nếu chôn lấp hết sẽ thải ra lượng lớn khí nhà kính, làm khí hậu nóng lên thêm."
+     ]
+    },
+    {
+     "zh": "加剧",
+     "py": "jiājù",
+     "vi": "làm trầm trọng thêm",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "两国之间的矛盾进一步加剧。\n[py] Liǎngguózhījiān de máodùn jìnyíbù jiājù.\n[vi] Mâu thuẫn giữa hai nước càng thêm gay gắt.",
+      "据估算，全球每年产生的咖啡渣高达上千万吨，若全部填埋，会释放出大量温室气体，加剧气候变暖。\n[py] Jù gūsuàn, quánqiú měinián chǎnshēng de kāfēi zhā gāo dá shàng qiānwàndūn, ruò quánbù tiánmái, huì shìfàngchū dàliàng wēnshì qìtǐ, jiājù qìhòu biànnuǎn.\n[vi] Ước tính, bã cà phê toàn cầu mỗi năm lên tới hơn chục triệu tấn, nếu chôn lấp hết sẽ thải ra lượng lớn khí nhà kính, làm khí hậu nóng lên thêm."
+     ]
+    },
+    {
+     "zh": "吸附",
+     "py": "xīfù",
+     "vi": "hút bám"
+    },
+    {
+     "zh": "掺入",
+     "py": "cànrù",
+     "vi": "trộn vào"
+    },
+    {
+     "zh": "土壤",
+     "py": "tǔrǎng",
+     "vi": "đất",
+     "level": "6"
+    },
+    {
+     "zh": "纤维",
+     "py": "xiānwéi",
+     "vi": "sợi",
+     "level": "7-9"
+    },
+    {
+     "zh": "透气",
+     "py": "tòuqì",
+     "vi": "thoáng khí",
+     "level": "7-9"
+    },
+    {
+     "zh": "症结",
+     "py": "zhēngjié",
+     "vi": "nút thắt",
+     "level": "7-9"
+    },
+    {
+     "zh": "发霉",
+     "py": "fāméi",
+     "vi": "mốc"
+    },
+    {
+     "zh": "高昂",
+     "py": "gāo'áng",
+     "vi": "cao, đắt",
+     "level": "7-9"
+    },
+    {
+     "zh": "望而却步",
+     "py": "wàngérquèbù",
+     "vi": "chùn bước"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "若……，会……",
+     "use": "Nếu… sẽ…: 若 = 如果.",
+     "example": "据估算，全球每年产生的咖啡渣高达上千万吨，若全部填埋，会释放出大量温室气体，加剧气候变暖。\n[py] Jù gūsuàn, quánqiú měinián chǎnshēng de kāfēi zhā gāo dá shàng qiānwàndūn, ruò quánbù tiánmái, huì shìfàngchū dàliàng wēnshì qìtǐ, jiājù qìhòu biànnuǎn."
+    },
+    {
+     "pattern": "既然……，为何……",
+     "use": "Đã… thì tại sao…: câu hỏi dẫn sang nguyên nhân.",
+     "example": "既然用途如此广泛，回收率为何依然偏低呢？\n[py] Jìrán yòngtú rúcǐ guǎngfàn, huíshōulǜ wèihé yīrán piāndī ne?"
+    },
+    {
+     "pattern": "症结在于……",
+     "use": "Mấu chốt nằm ở…: sau cụm này là đáp án câu 25.",
+     "example": "症结在于运输：咖啡渣含水量高，常温下放置一两天便会发霉，必须每日挨家挨户上门收取，高昂的物流成本令许多企业望而却步。\n[py] Zhēngjié zàiyú yùnshū: kāfēi zhā hánshuǐliàng gāo, chángwēnxià fàngzhì yìliǎngtiān biàn huì fāméi, bìxū měirì āijiā'āihù shàngmén shōuqǔ, gāo'áng de wùliú chéngběn lìng xǔduō qǐyè wàng'érquèbù."
+    }
+   ]
+  },
+  "l3-26": {
+   "title": "简历不要写太长",
+   "titleVi": "Đừng viết CV quá dài",
+   "words": [
+    {
+     "zh": "密密麻麻",
+     "py": "mìmìmámá",
+     "vi": "chi chít"
+    },
+    {
+     "zh": "唯恐",
+     "py": "wéikǒng",
+     "vi": "chỉ sợ"
+    },
+    {
+     "zh": "遗漏",
+     "py": "yílòu",
+     "vi": "bỏ sót",
+     "level": "7-9"
+    },
+    {
+     "zh": "殊不知",
+     "py": "shūbùzhī",
+     "vi": "nào ngờ"
+    },
+    {
+     "zh": "浏览",
+     "py": "liúlǎn",
+     "vi": "lướt xem",
+     "level": "5"
+    },
+    {
+     "zh": "无济于事",
+     "py": "wújìyúshì",
+     "vi": "vô ích",
+     "level": "7-9"
+    },
+    {
+     "zh": "职位",
+     "py": "zhíwèi",
+     "vi": "vị trí công việc",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "有三十个人申请这个职位。\n[py] Yǒu sānshígè rén shēnqǐng zhège zhíwèi.\n[vi] Có ba mươi người ứng tuyển vị trí này.",
+      "因此，简历应尽量控制在一页以内，并将与应聘职位关系最为密切的经历置于最醒目的位置。\n[py] Yīncǐ, jiǎnlì yīng jǐnliàng kòngzhì zài yíyè yǐnèi, bìng jiāng yǔ yìngpìn zhíwèi guānxì zuìwèi mìqiè de jīnglì zhìyú zuì xǐngmù dì wèizhì.\n[vi] Vì thế, CV nên cố gắng gói trong một trang, và đặt kinh nghiệm liên quan mật thiết nhất với vị trí ứng tuyển ở chỗ nổi bật nhất."
+     ]
+    },
+    {
+     "zh": "醒目",
+     "py": "xǐngmù",
+     "vi": "nổi bật",
+     "level": "7-9"
+    },
+    {
+     "zh": "笼统",
+     "py": "lǒngtǒng",
+     "vi": "chung chung",
+     "level": "7-9"
+    },
+    {
+     "zh": "切忌",
+     "py": "qièjì",
+     "vi": "tối kỵ",
+     "level": "7-9"
+    },
+    {
+     "zh": "各异",
+     "py": "gèyì",
+     "vi": "mỗi cái mỗi khác"
+    },
+    {
+     "zh": "逐一",
+     "py": "zhúyī",
+     "vi": "từng cái một",
+     "level": "7-9"
+    },
+    {
+     "zh": "弄虚作假",
+     "py": "nòngxū-zuòjiǎ",
+     "vi": "gian dối",
+     "level": "7-9"
+    },
+    {
+     "zh": "予以",
+     "py": "yǔyǐ",
+     "vi": "(được) dành cho",
+     "level": "7-9"
+    },
+    {
+     "zh": "录用",
+     "py": "lùyòng",
+     "vi": "tuyển dụng",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "他被一家大公司录用了。\n[py] Tā bèi yìjiā dà gōngsī lùyòng le.\n[vi] Anh ấy được một công ty lớn nhận vào làm.",
+      "如今很多公司都会对候选人进行背景调查，一旦发现弄虚作假，即便能力再出众，也不会予以录用。\n[py] Rújīn hěnduō gōngsī dōu huì duì hòuxuǎnrén jìnxíng bèijǐng diàochá, yídàn fāxiàn nòngxūzuòjiǎ, jíbiàn nénglì zài chūzhòng, yě búhuì yǔyǐ lùyòng.\n[vi] Ngày nay nhiều công ty đều điều tra lý lịch ứng viên, một khi phát hiện gian dối thì dù năng lực xuất sắc đến mấy cũng không được tuyển dụng."
+     ]
+    },
+    {
+     "zh": "暴露",
+     "py": "bàolù",
+     "vi": "để lộ, bộc lộ",
+     "pos": "đgt.",
+     "examples": [
+      "这次考试暴露了很多问题。\n[py] Zhècì kǎoshì bàolù le hěnduō wèntí.\n[vi] Kỳ thi này bộc lộ nhiều vấn đề."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "唯恐……",
+     "use": "Chỉ sợ…: nêu tâm lý lo lắng.",
+     "example": "求职时，不少人把简历写得密密麻麻，唯恐遗漏任何一点儿经历。\n[py] Qiúzhí shí, bùshǎo rén bǎ jiǎnlì xiě de mìmìmámá, wéikǒng yílòu rènhé yìdiǎn'ér jīnglì."
+    },
+    {
+     "pattern": "再……也……",
+     "use": "Dù… đến mấy cũng…",
+     "example": "如果在这短短的时间内抓不住重点，再丰富的经历也无济于事。\n[py] Rúguǒ zài zhè duǎnduǎnde shíjiān nèi zhuābúzhù zhòngdiǎn, zài fēngfù de jīnglì yě wújìyúshì."
+    },
+    {
+     "pattern": "与其……，不如……",
+     "use": "Thay vì… chi bằng…: lời khuyên nằm sau 不如.",
+     "example": "描述工作业绩时，与其笼统地说“认真负责、吃苦耐劳”，不如用具体的数据来说话，例如“三个月内使销售额增长了百分之二十”。\n[py] Miáoshù gōngzuò yèjì shí, yǔqí lǒngtǒng de shuō “rènzhēnfùzé, chīkǔnàiláo”, bùrú yòng jùtǐ de shùjù lái shuōhuà, lìrú “sāngè yuè nèi shǐ xiāoshòu'é zēngzhǎng le bǎifēnzhī'èrshí”."
+    }
+   ]
+  },
+  "l3-29": {
+   "title": "采访美食纪录片导演",
+   "titleVi": "Phỏng vấn đạo diễn phim tài liệu ẩm thực",
+   "words": [
+    {
+     "zh": "镜头",
+     "py": "jìngtóu",
+     "vi": "ống kính",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "孩子对着镜头笑了起来。\n[py] Háizi duì zhe jìngtóu xiàoleqǐlái.\n[vi] Đứa trẻ cười trước ống kính.",
+      "江导演，您的镜头始终对准街头巷尾的小吃，却很少涉足高档餐厅，这是出于什么考虑？\n[py] Jiāng dǎoyǎn, nín de jìngtóu shǐzhōng duìzhǔn jiētóuxiàngwěi de xiǎochī, què hěnshǎo shèzú gāodàng cāntīng, zhè shì chūyú shénme kǎolǜ?\n[vi] Đạo diễn Giang, ống kính của anh luôn hướng vào món ăn vặt đầu đường cuối ngõ mà ít đặt chân đến nhà hàng cao cấp, đây là vì cân nhắc gì?"
+     ]
+    },
+    {
+     "zh": "涉足",
+     "py": "shèzú",
+     "vi": "đặt chân đến"
+    },
+    {
+     "zh": "固然",
+     "py": "gùrán",
+     "vi": "đành rằng",
+     "level": "7-9"
+    },
+    {
+     "zh": "街头",
+     "py": "jiētóu",
+     "vi": "đầu đường",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "街头有很多卖小吃的人。\n[py] Jiētóu yǒu hěnduō mài xiǎochī de rén.\n[vi] Trên đường phố có nhiều người bán đồ ăn vặt.",
+      "江导演，您的镜头始终对准街头巷尾的小吃，却很少涉足高档餐厅，这是出于什么考虑？\n[py] Jiāng dǎoyǎn, nín de jìngtóu shǐzhōng duìzhǔn jiētóuxiàngwěi de xiǎochī, què hěnshǎo shèzú gāodàng cāntīng, zhè shì chūyú shénme kǎolǜ?\n[vi] Đạo diễn Giang, ống kính của anh luôn hướng vào món ăn vặt đầu đường cuối ngõ mà ít đặt chân đến nhà hàng cao cấp, đây là vì cân nhắc gì?"
+     ]
+    },
+    {
+     "zh": "喜怒哀乐",
+     "py": "xǐ-nù-āi-lè",
+     "vi": "vui buồn mừng giận",
+     "level": "7-9"
+    },
+    {
+     "zh": "湿润",
+     "py": "shīrùn",
+     "vi": "ướt, ẩm",
+     "level": "7-9"
+    },
+    {
+     "zh": "推辞",
+     "py": "tuīcí",
+     "vi": "từ chối",
+     "level": "7-9"
+    },
+    {
+     "zh": "勉强",
+     "py": "miǎnqiǎng",
+     "vi": "ép, miễn cưỡng",
+     "level": "6",
+     "pos": "đgt./tt.",
+     "examples": [
+      "他不想去，你就别勉强他了。\n[py] Tā bùxiǎng qù, nǐ jiù bié miǎnqiǎng tā le.\n[vi] Cậu ấy không muốn đi thì bạn đừng ép."
+     ]
+    },
+    {
+     "zh": "急功近利",
+     "py": "jígōng-jìnlì",
+     "vi": "nôn nóng cầu lợi",
+     "level": "7-9"
+    },
+    {
+     "zh": "客套",
+     "py": "kètào",
+     "vi": "lời khách sáo"
+    },
+    {
+     "zh": "轰动",
+     "py": "hōngdòng",
+     "vi": "chấn động",
+     "level": "7-9"
+    },
+    {
+     "zh": "蜂拥而至",
+     "py": "fēngyōngérzhì",
+     "vi": "ùn ùn kéo đến"
+    },
+    {
+     "zh": "自责",
+     "py": "zìzé",
+     "vi": "tự trách",
+     "level": "7-9"
+    },
+    {
+     "zh": "透露",
+     "py": "tòulù",
+     "vi": "tiết lộ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "他向记者透露了一个好消息。\n[py] Tā xiàng jìzhě tòulù le yígè hǎoxiāoxī.\n[vi] Anh ấy tiết lộ với phóng viên một tin tốt."
+     ]
+    },
+    {
+     "zh": "店铺",
+     "py": "diànpù",
+     "vi": "cửa hàng",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这条老街上有上百家店铺。\n[py] Zhè tiáo lǎo jiēshàng yǒu shàng bǎijiā diànpù.\n[vi] Trên con phố cổ này có hàng trăm cửa hàng."
+     ]
+    },
+    {
+     "zh": "琢磨",
+     "py": "zuómo",
+     "vi": "nghiền ngẫm",
+     "level": "7-9"
+    },
+    {
+     "zh": "忠告",
+     "py": "zhōnggào",
+     "vi": "lời khuyên",
+     "level": "7-9"
+    },
+    {
+     "zh": "凌晨",
+     "py": "língchén",
+     "vi": "rạng sáng",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "他工作到凌晨两点才睡。\n[py] Tā gōngzuò dào língchén liǎngdiǎn cái shuì.\n[vi] Anh ấy làm việc đến 2 giờ sáng mới ngủ."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "……固然……，却……",
+     "use": "Đúng là… nhưng…",
+     "example": "高档餐厅的菜肴固然精美，却与普通人的生活相距甚远。\n[py] Gāodàng cāntīng de càiyáo gùrán jīngměi, què yǔ pǔtōngrén de shēnghuó xiāngjùshènyuǎn."
+    },
+    {
+     "pattern": "说到底",
+     "use": "Nói cho cùng: dẫn vào ý thật của người nói.",
+     "example": "说到底，我拍的是人，食物只是一扇窗口。\n[py] Shuōdàodǐ, wǒ pāi de shì rén, shíwù zhǐshì yíshàn chuāngkǒu."
+    },
+    {
+     "pattern": "宁可……，也不能……",
+     "use": "Thà… chứ không thể…: phần sau 宁可 là điều chấp nhận.",
+     "example": "自那以后，我在片中不再透露店铺的具体地址，宁可少一些热度，也不能打乱别人的生活。\n[py] Zì nà yǐhòu, wǒ zài piànzhōng búzài tòulù diànpù de jùtǐdìzhǐ, nìngkě shǎo yìxiē rèdù, yě bùnéng dǎluàn biérén de shēnghuó."
+    }
+   ]
+  },
+  "l3-33": {
+   "title": "采访山区邮递员",
+   "titleVi": "Phỏng vấn nữ bưu tá vùng núi",
+   "words": [
+    {
+     "zh": "翻越",
+     "py": "fānyuè",
+     "vi": "vượt qua"
+    },
+    {
+     "zh": "沿途",
+     "py": "yántú",
+     "vi": "dọc đường",
+     "level": "7-9"
+    },
+    {
+     "zh": "借宿",
+     "py": "jièsù",
+     "vi": "ngủ nhờ"
+    },
+    {
+     "zh": "接班",
+     "py": "jiēbān",
+     "vi": "kế nhiệm",
+     "level": "7-9"
+    },
+    {
+     "zh": "冲动",
+     "py": "chōngdòng",
+     "vi": "bốc đồng",
+     "level": "6",
+     "pos": "dt./tt.",
+     "examples": [
+      "冷静一点，不要冲动。\n[py] Lěngjìng yìdiǎn, búyào chōngdòng.\n[vi] Bình tĩnh một chút, đừng bốc đồng."
+     ]
+    },
+    {
+     "zh": "顶替",
+     "py": "dǐngtì",
+     "vi": "thay chỗ"
+    },
+    {
+     "zh": "险情",
+     "py": "xiǎnqíng",
+     "vi": "tình huống nguy hiểm"
+    },
+    {
+     "zh": "山洪",
+     "py": "shānhóng",
+     "vi": "lũ quét"
+    },
+    {
+     "zh": "骤降",
+     "py": "zhòujiàng",
+     "vi": "giảm đột ngột"
+    },
+    {
+     "zh": "裹",
+     "py": "guǒ",
+     "vi": "bọc",
+     "level": "7-9"
+    },
+    {
+     "zh": "受潮",
+     "py": "shòucháo",
+     "vi": "bị ẩm"
+    },
+    {
+     "zh": "踏实",
+     "py": "tāshi",
+     "vi": "yên tâm",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "他做事踏实，大家都信任他。\n[py] Tā zuòshì tàshí, dàjiā dōu xìnrèn tā.\n[vi] Anh ấy làm việc chắc chắn, mọi người đều tin tưởng."
+     ]
+    },
+    {
+     "zh": "捎",
+     "py": "shāo",
+     "vi": "mang giúp",
+     "level": "7-9"
+    },
+    {
+     "zh": "高薪",
+     "py": "gāoxīn",
+     "vi": "lương cao"
+    },
+    {
+     "zh": "聘请",
+     "py": "pìnqǐng",
+     "vi": "mời làm",
+     "level": "5"
+    },
+    {
+     "zh": "婉言谢绝",
+     "py": "wǎnyánxièjué",
+     "vi": "khéo léo từ chối"
+    },
+    {
+     "zh": "运转",
+     "py": "yùnzhuǎn",
+     "vi": "vận hành",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "原本……，谁料……",
+     "use": "Vốn định… ai ngờ…: nêu kết quả ngoài dự tính.",
+     "example": "原本只打算顶替一年，谁料一干就是半辈子。\n[py] Yuánběn zhǐ dǎsuàn dǐngtì yìnián, shuíliào yì gān jiùshì bànbèizi."
+    },
+    {
+     "pattern": "好在……",
+     "use": "May mà…: nêu điều may trong hoàn cảnh xấu.",
+     "example": "好在邮包我用雨衣裹得严严实实，天亮后打开一看，一封信都没有受潮。\n[py] Hǎo zài yóubāo wǒ yòng yǔyī guǒde yányánshíshí, tiānliàng hòu dǎkāi yí kàn, yìfēngxìn dōu méiyǒu shòucháo."
+    },
+    {
+     "pattern": "不仅……，还得……",
+     "use": "Không chỉ… mà còn phải…",
+     "example": "有些老人不识字，我不仅要送信，还得念给他们听，顺便捎点儿日用品。\n[py] Yǒuxiē lǎorén bù shízì, wǒ bùjǐn yào sòngxìn, hái děi niàn gěi tāmen tīng, shùnbiàn shāo diǎn'ér rìyòngpǐn."
+    }
+   ]
+  },
+  "l3-37": {
+   "title": "采访天文爱好者",
+   "titleVi": "Phỏng vấn người yêu thiên văn",
+   "words": [
+    {
+     "zh": "一丝不苟",
+     "py": "yìsī-bùgǒu",
+     "vi": "cẩn thận từng ly",
+     "level": "7-9"
+    },
+    {
+     "zh": "观测",
+     "py": "guāncè",
+     "vi": "quan sát",
+     "level": "7-9"
+    },
+    {
+     "zh": "辨认",
+     "py": "biànrèn",
+     "vi": "nhận ra",
+     "level": "7-9"
+    },
+    {
+     "zh": "微弱",
+     "py": "wēiruò",
+     "vi": "yếu ớt",
+     "level": "7-9"
+    },
+    {
+     "zh": "排除",
+     "py": "páichú",
+     "vi": "loại trừ",
+     "level": "6"
+    },
+    {
+     "zh": "误差",
+     "py": "wùchā",
+     "vi": "sai số",
+     "level": "7-9"
+    },
+    {
+     "zh": "核对",
+     "py": "héduì",
+     "vi": "đối chiếu",
+     "level": "7-9"
+    },
+    {
+     "zh": "彩票",
+     "py": "cǎipiào",
+     "vi": "vé số",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "他买彩票中了一百块钱。\n[py] Tā mǎi cǎipiào zhòng le yìbǎikuài qián.\n[vi] Anh ấy mua vé số trúng một trăm tệ."
+     ]
+    },
+    {
+     "zh": "误解",
+     "py": "wùjiě",
+     "vi": "hiểu lầm",
+     "level": "6",
+     "pos": "đgt./dt.",
+     "examples": [
+      "你误解了我的意思。\n[py] Nǐ wùjiě le wǒ de yìsi.\n[vi] Bạn hiểu lầm ý của tôi rồi."
+     ]
+    },
+    {
+     "zh": "肉眼",
+     "py": "ròuyǎn",
+     "vi": "mắt thường"
+    },
+    {
+     "zh": "不妨",
+     "py": "bùfáng",
+     "vi": "chi bằng, nên thử",
+     "level": "7-9"
+    },
+    {
+     "zh": "困扰",
+     "py": "kùnrǎo",
+     "vi": "làm phiền lòng",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "这个问题一直困扰着科学家。\n[py] Zhège wèntí yìzhí kùnrǎo zhe kēxuéjiā.\n[vi] Vấn đề này luôn làm các nhà khoa học đau đầu.",
+      "目前最令您困扰的是什么？\n[py] Mùqián zuì lìng nín kùnrǎo de shì shénme?\n[vi] Hiện nay điều gì khiến anh phiền lòng nhất?"
+     ]
+    },
+    {
+     "zh": "遮蔽",
+     "py": "zhēbì",
+     "vi": "che khuất"
+    },
+    {
+     "zh": "干扰",
+     "py": "gānrǎo",
+     "vi": "quấy nhiễu",
+     "level": "6"
+    },
+    {
+     "zh": "迁徙",
+     "py": "qiānxǐ",
+     "vi": "di cư",
+     "level": "7-9"
+    },
+    {
+     "zh": "呼吁",
+     "py": "hūyù",
+     "vi": "kêu gọi",
+     "level": "7-9"
+    },
+    {
+     "zh": "响应",
+     "py": "xiǎngyìng",
+     "vi": "hưởng ứng",
+     "level": "7-9"
+    },
+    {
+     "zh": "微不足道",
+     "py": "wēibùzúdào",
+     "vi": "chẳng đáng gì",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "算是……",
+     "use": "Coi như là…: nhận xét nhẹ nhàng.",
+     "example": "三十岁生日那天，我给自己买了第一台望远镜，算是把童年找了回来。\n[py] Sānshísuì shēngrì nàtiān, wǒ gěi zìjǐ mǎi le dìyītái wàngyuǎnjìng, suànshì bǎ tóngnián zhǎo le huílái."
+    },
+    {
+     "pattern": "不是……，而是……",
+     "use": "Không phải… mà là…: sở thích được nuôi dần chứ không đắp bằng tiền.",
+     "example": "兴趣是要慢慢培养的，不是用钱堆出来的。\n[py] Xìngqù shì yào mànmàn péiyǎng de, búshì yòngqián duī chūlái de."
+    },
+    {
+     "pattern": "非得……不可",
+     "use": "Nhất định phải… mới được.",
+     "example": "十年前驱车半小时便能找到理想的观测点，如今非得跑出一百多公里不可。\n[py] Shínián qián qūchē bànxiǎoshí biàn néng zhǎodào lǐxiǎng de guāncèdiǎn, rújīn fēide pǎo chū yìbǎiduōgōnglǐ bùkě."
+    }
+   ]
+  },
+  "r3-41": {
+   "title": "风筝",
+   "titleVi": "Cánh diều",
+   "words": [
+    {
+     "zh": "起源",
+     "py": "qǐyuán",
+     "vi": "bắt nguồn",
+     "level": "6",
+     "pos": "đgt./dt.",
+     "examples": [
+      "茶文化起源于中国。\n[py] Cháwénhuà qǐyuányú Zhōngguó.\n[vi] Văn hóa trà bắt nguồn từ Trung Quốc."
+     ]
+    },
+    {
+     "zh": "廉价",
+     "py": "liánjià",
+     "vi": "giá rẻ",
+     "level": "7-9"
+    },
+    {
+     "zh": "普及",
+     "py": "pǔjí",
+     "vi": "phổ biến",
+     "level": "5"
+    },
+    {
+     "zh": "单纯",
+     "py": "dānchún",
+     "vi": "đơn thuần",
+     "level": "6"
+    },
+    {
+     "zh": "传递",
+     "py": "chuándì",
+     "vi": "truyền đi",
+     "level": "5"
+    },
+    {
+     "zh": "素有",
+     "py": "sùyǒu",
+     "vi": "từ lâu có"
+    },
+    {
+     "zh": "美誉",
+     "py": "měiyù",
+     "vi": "tiếng tốt",
+     "level": "7-9"
+    },
+    {
+     "zh": "高手",
+     "py": "gāoshǒu",
+     "vi": "cao thủ",
+     "level": "6"
+    },
+    {
+     "zh": "一决高下",
+     "py": "yījuégāoxià",
+     "vi": "tranh tài cao thấp"
+    },
+    {
+     "zh": "盘旋",
+     "py": "pánxuán",
+     "vi": "lượn vòng",
+     "level": "7-9"
+    },
+    {
+     "zh": "场面",
+     "py": "chǎngmiàn",
+     "vi": "khung cảnh",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "婚礼的场面热闹极了。\n[py] Hūnlǐ de chǎngmiàn rènào jíle.\n[vi] Khung cảnh đám cưới vô cùng náo nhiệt."
+     ]
+    },
+    {
+     "zh": "裨益",
+     "py": "bìyì",
+     "vi": "lợi ích"
+    },
+    {
+     "zh": "依据",
+     "py": "yījù",
+     "vi": "căn cứ",
+     "level": "5"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "既……又……",
+     "use": "Vừa… vừa…",
+     "example": "最初的风筝以木头为材料，造纸术发明之后，人们改用竹子和纸，既轻便又廉价，风筝这才在民间普及开来。\n[py] Zuìchū de fēngzhēng yǐ mùtou wèi cáiliào, zàozhǐshù fāmíng zhīhòu, rénmen gǎiyòng zhúzi hé zhǐ, jì qīngbiàn yòu liánjià, fēngzhēng zhè cái zài mínjiān pǔjí kāilái."
+    },
+    {
+     "pattern": "并非单纯……，还曾……",
+     "use": "Không chỉ đơn thuần là… mà còn từng…",
+     "example": "古时候，它并非单纯的玩具，还曾在战争中用于传递情报，甚至测量敌营的距离。\n[py] Gǔshíhòu, tā bìngfēi dānchún de wánjù, hái céng zài zhànzhēng zhōng yòngyú chuándìqíngbào, shènzhì cèliáng díyíng de jùlí."
+    },
+    {
+     "pattern": "虽然……，却……",
+     "use": "Tuy… nhưng…",
+     "example": "这种做法虽然缺乏科学依据，却寄托着人们对平安健康的美好愿望。\n[py] Zhèzhǒng zuòfǎ suīrán quēfá kēxuéyījù, què jìtuō zhe rénmen duì píng'ān jiànkāng de měihǎoyuànwàng."
+    }
+   ]
+  },
+  "r3-46": {
+   "title": "露营热",
+   "titleVi": "Cơn sốt cắm trại",
+   "words": [
+    {
+     "zh": "悄然",
+     "py": "qiǎorán",
+     "vi": "lặng lẽ"
+    },
+    {
+     "zh": "郊外",
+     "py": "jiāowài",
+     "vi": "ngoại ô",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "周末我们常到郊外去散步。\n[py] Zhōumò wǒmen cháng dào jiāowài qù sànbù.\n[vi] Cuối tuần chúng tôi thường ra ngoại ô đi dạo."
+     ]
+    },
+    {
+     "zh": "帐篷",
+     "py": "zhàngpeng",
+     "vi": "lều",
+     "level": "7-9"
+    },
+    {
+     "zh": "仰望",
+     "py": "yǎngwàng",
+     "vi": "ngước nhìn",
+     "level": "7-9"
+    },
+    {
+     "zh": "摆脱",
+     "py": "bǎituō",
+     "vi": "thoát khỏi",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "他终于摆脱了烦恼。\n[py] Tā zhōngyú bǎituō le fánnǎo.\n[vi] Cuối cùng anh ấy cũng thoát khỏi phiền muộn."
+     ]
+    },
+    {
+     "zh": "恰好",
+     "py": "qiàhǎo",
+     "vi": "vừa khéo",
+     "level": "6"
+    },
+    {
+     "zh": "亲近",
+     "py": "qīnjìn",
+     "vi": "gần gũi",
+     "level": "7-9"
+    },
+    {
+     "zh": "折叠",
+     "py": "zhédié",
+     "vi": "gấp",
+     "level": "7-9"
+    },
+    {
+     "zh": "便携",
+     "py": "biànxié",
+     "vi": "mang theo được"
+    },
+    {
+     "zh": "改造",
+     "py": "gǎizào",
+     "vi": "cải tạo",
+     "level": "6"
+    },
+    {
+     "zh": "隐患",
+     "py": "yǐnhuàn",
+     "vi": "nguy cơ tiềm ẩn",
+     "level": "7-9"
+    },
+    {
+     "zh": "呼吁",
+     "py": "hūyù",
+     "vi": "kêu gọi",
+     "level": "7-9"
+    },
+    {
+     "zh": "脚印",
+     "py": "jiǎoyìn",
+     "vi": "dấu chân",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "雪地上留下了一串脚印。\n[py] Xuědì shàng liúxià le yíchuàn jiǎoyìn.\n[vi] Trên tuyết để lại một chuỗi dấu chân."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "对……而言",
+     "use": "Đối với…",
+     "example": "对抽不出时间长途旅行的上班族而言，这种“走出家门却不必远行”的方式，恰好满足了他们亲近自然的愿望。\n[py] Duì chōubùchū shíjiān chángtúlǚxíng de shàngbānzú éryán, zhèzhǒng “zǒuchū jiāmén què búbì yuǎnxíng” de fāngshì, qiàhǎo mǎnzú le tāmen qīnjìn zìrán de yuànwàng."
+    },
+    {
+     "pattern": "除了……，什么都不……",
+     "use": "Ngoài… ra thì không… gì cả.",
+     "example": "专家呼吁，相关部门应尽快完善营地的管理制度，游客也应当提高环保意识，做到除了脚印，什么都不留下。\n[py] Zhuānjiā hūyù, xiāngguān bùmén yīng jǐnkuài wánshàn yíngdì de guǎnlǐzhìdù, yóukè yě yīngdāng tígāo huánbǎo yìshí, zuòdào chúle jiǎoyìn, shénme dōu bù liúxià."
+    },
+    {
+     "pattern": "甚至",
+     "use": "Thậm chí: đẩy mức độ nghiêm trọng lên.",
+     "example": "然而，热闹过后，草地上往往一片狼藉，甚至有人在禁火区内生火做饭，留下了严重的安全隐患。\n[py] Rán'ér, rènào guòhòu, cǎodìshàng wǎngwǎng yípiànlángjí, shènzhì yǒurén zài jìnhuǒ qūnèi shēnghuǒ zuòfàn, liúxià le yánzhòng de ānquányǐnhuàn."
+    }
+   ]
+  },
+  "r3-51": {
+   "title": "电梯的秘密",
+   "titleVi": "Bí mật của thang máy",
+   "words": [
+    {
+     "zh": "狭小",
+     "py": "xiáxiǎo",
+     "vi": "chật hẹp",
+     "level": "7-9"
+    },
+    {
+     "zh": "恐惧",
+     "py": "kǒngjù",
+     "vi": "sợ hãi",
+     "level": "6"
+    },
+    {
+     "zh": "断裂",
+     "py": "duànliè",
+     "vi": "đứt gãy",
+     "level": "7-9"
+    },
+    {
+     "zh": "概率",
+     "py": "gàilǜ",
+     "vi": "xác suất",
+     "level": "6"
+    },
+    {
+     "zh": "微乎其微",
+     "py": "wēihūqíwēi",
+     "vi": "vô cùng nhỏ"
+    },
+    {
+     "zh": "悬挂",
+     "py": "xuánguà",
+     "vi": "treo",
+     "level": "7-9"
+    },
+    {
+     "zh": "惊心动魄",
+     "py": "jīngxīn-dòngpò",
+     "vi": "thót tim",
+     "level": "7-9"
+    },
+    {
+     "zh": "助手",
+     "py": "zhùshǒu",
+     "vi": "trợ thủ",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "教授的助手准备好了资料。\n[py] Jiàoshòu de zhùshǒu zhǔnbèi hǎo le zīliào.\n[vi] Trợ lý của giáo sư đã chuẩn bị xong tài liệu."
+     ]
+    },
+    {
+     "zh": "出乎",
+     "py": "chūhū",
+     "vi": "vượt ngoài (dự liệu)"
+    },
+    {
+     "zh": "奥秘",
+     "py": "àomì",
+     "vi": "bí mật",
+     "level": "7-9"
+    },
+    {
+     "zh": "装置",
+     "py": "zhuāngzhì",
+     "vi": "thiết bị",
+     "level": "7-9"
+    },
+    {
+     "zh": "沿用",
+     "py": "yányòng",
+     "vi": "tiếp tục dùng",
+     "level": "7-9"
+    },
+    {
+     "zh": "视野",
+     "py": "shìyě",
+     "vi": "tầm nhìn",
+     "level": "7-9"
+    },
+    {
+     "zh": "开阔",
+     "py": "kāikuò",
+     "vi": "rộng thoáng",
+     "level": "7-9"
+    },
+    {
+     "zh": "身价倍增",
+     "py": "shēnjiàbèizēng",
+     "vi": "giá trị tăng gấp bội"
+    },
+    {
+     "zh": "拔地而起",
+     "py": "bá dì ér qǐ",
+     "vi": "mọc lên"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "即便……，还有……",
+     "use": "Cho dù… vẫn còn…: nhượng bộ.",
+     "example": "退一步说，即便所有钢绳同时断裂，还有另一道防线。\n[py] Tuìyíbùshuō, jíbiàn suǒyǒu gāngshéng tóngshí duànliè, háiyǒu lìng yídào fángxiàn."
+    },
+    {
+     "pattern": "一旦……，便会……",
+     "use": "Một khi… thì sẽ…",
+     "example": "其中的奥秘在于他发明的安全钳：一旦下降速度超过限定值，它便会自动卡住两侧的轨道。\n[py] Qízhōng de àomì zàiyú tā fāmíng de ānquán qián: yídàn xiàjiàng sùdù chāoguò xiàndìngzhí, tā biàn huì zìdòng kǎzhù liǎngcè de guǐdào."
+    },
+    {
+     "pattern": "不再……，反而……",
+     "use": "Không còn… ngược lại còn…",
+     "example": "安全电梯问世后，高层不再是负担，反而因视野开阔而身价倍增，摩天大楼随之拔地而起，现代都市的面貌由此改写。\n[py] Ānquán diàntī wènshì hòu, gāocéng búzài shì fùdān, fǎn'ér yīn shìyě kāikuò ér shēnjiàbèizēng, mótiāndàlóu suízhī bádì'érqǐ, xiàndài dūshì de miànmào yóucǐ gǎixiě."
+    }
+   ]
+  },
+  "r3-56": {
+   "title": "塞翁失马",
+   "titleVi": "Tái ông mất ngựa",
+   "words": [
+    {
+     "zh": "边境",
+     "py": "biānjìng",
+     "vi": "biên giới",
+     "level": "7-9"
+    },
+    {
+     "zh": "无缘无故",
+     "py": "wúyuánwúgù",
+     "vi": "vô duyên vô cớ"
+    },
+    {
+     "zh": "泰然自若",
+     "py": "tàiránzìruò",
+     "vi": "điềm nhiên"
+    },
+    {
+     "zh": "固然",
+     "py": "gùrán",
+     "vi": "đành rằng",
+     "level": "7-9"
+    },
+    {
+     "zh": "罕见",
+     "py": "hǎnjiàn",
+     "vi": "hiếm có",
+     "level": "6"
+    },
+    {
+     "zh": "忧心忡忡",
+     "py": "yōuxīnchōngchōng",
+     "vi": "lo lắng không yên"
+    },
+    {
+     "zh": "祸患",
+     "py": "huòhuàn",
+     "vi": "tai họa"
+    },
+    {
+     "zh": "担忧",
+     "py": "dānyōu",
+     "vi": "lo lắng",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "不必为我的安全担忧。\n[py] Búbì wèi wǒ de ānquán dānyōu.\n[vi] Không cần lo lắng cho sự an toàn của tôi."
+     ]
+    },
+    {
+     "zh": "应验",
+     "py": "yìngyàn",
+     "vi": "ứng nghiệm"
+    },
+    {
+     "zh": "爱不释手",
+     "py": "àibúshìshǒu",
+     "vi": "mê không rời tay",
+     "level": "7-9"
+    },
+    {
+     "zh": "残疾",
+     "py": "cánjí",
+     "vi": "tàn tật",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这些设施方便了残疾人出行。\n[py] Zhèxiē shèshī fāngbiàn le cánjírén chūxíng.\n[vi] Những thiết bị này giúp người khuyết tật đi lại thuận tiện."
+     ]
+    },
+    {
+     "zh": "慰问",
+     "py": "wèiwèn",
+     "vi": "thăm hỏi",
+     "level": "7-9"
+    },
+    {
+     "zh": "爆发",
+     "py": "bàofā",
+     "vi": "bùng nổ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "两国之间突然爆发了战争。\n[py] Liǎngguózhījiān tūrán bàofā le zhànzhēng.\n[vi] Giữa hai nước đột nhiên bùng nổ chiến tranh."
+     ]
+    },
+    {
+     "zh": "悉数",
+     "py": "xīshù",
+     "vi": "toàn bộ"
+    },
+    {
+     "zh": "免于",
+     "py": "miǎnyú",
+     "vi": "được miễn"
+    },
+    {
+     "zh": "转化",
+     "py": "zhuǎnhuà",
+     "vi": "chuyển hóa",
+     "level": "7-9"
+    },
+    {
+     "zh": "绝望",
+     "py": "juéwàng",
+     "vi": "tuyệt vọng",
+     "level": "6"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "……固然……，可……",
+     "use": "Mất thì đúng là mất, nhưng…",
+     "example": "塞翁却泰然自若，说道：“马固然丢了，可谁知道这不会是件好事呢？”\n[py] Sài wēng què tàiránzìruò, shuōdào: “Mǎ gùrán diū le, kě shuí zhīdào zhè búhuì shì jiàn hǎoshì ne?”"
+    },
+    {
+     "pattern": "不但……，还……",
+     "use": "Không những… mà còn…",
+     "example": "数月之后，那匹马不但自己跑了回来，还带回了一匹罕见的骏马。\n[py] Shùyuè zhīhòu, nà pǐ mǎ búdàn zìjǐ pǎo le huílái, hái dàihuí le yìpǐ hǎnjiàn de jùnmǎ."
+    },
+    {
+     "pattern": "未必不……",
+     "use": "Chưa chắc đã không…: phủ định hai lần, nghĩa là rất có thể.",
+     "example": "邻居们又赶来道贺，塞翁反倒忧心忡忡：“平白无故得到好马，未必不会招来祸患。”\n[py] Línjūmen yòu gǎnlái dàohè, sài wēng fǎndào yōuxīnchōngchōng: “Píngbáiwúgù dédào hǎo mǎ, wèibì búhuì zhāolái huòhuàn.”"
+    }
+   ]
+  },
+  "r3-61": {
+   "title": "找个“搭子”一起玩儿",
+   "titleVi": "Tìm “đồng bọn” cùng chơi",
+   "words": [
+    {
+     "zh": "屡见不鲜",
+     "py": "lǚjiànbùxiān",
+     "vi": "không hiếm"
+    },
+    {
+     "zh": "本质",
+     "py": "běnzhì",
+     "vi": "bản chất",
+     "level": "5"
+    },
+    {
+     "zh": "患难与共",
+     "py": "huànnànyǔgòng",
+     "vi": "hoạn nạn có nhau"
+    },
+    {
+     "zh": "前提",
+     "py": "qiántí",
+     "vi": "tiền đề",
+     "level": "6"
+    },
+    {
+     "zh": "各奔东西",
+     "py": "gèbēndōngxī",
+     "vi": "ai đi đường nấy"
+    },
+    {
+     "zh": "维系",
+     "py": "wéixì",
+     "vi": "duy trì"
+    },
+    {
+     "zh": "坦言",
+     "py": "tǎnyán",
+     "vi": "nói thẳng",
+     "level": "7-9"
+    },
+    {
+     "zh": "边界",
+     "py": "biānjiè",
+     "vi": "ranh giới",
+     "level": "7-9"
+    },
+    {
+     "zh": "排解",
+     "py": "páijiě",
+     "vi": "giải tỏa"
+    },
+    {
+     "zh": "折射",
+     "py": "zhéshè",
+     "vi": "phản ánh",
+     "level": "7-9"
+    },
+    {
+     "zh": "处境",
+     "py": "chǔjìng",
+     "vi": "hoàn cảnh",
+     "level": "7-9"
+    },
+    {
+     "zh": "背井离乡",
+     "py": "bèijǐnglíxiāng",
+     "vi": "xa quê"
+    },
+    {
+     "zh": "分散",
+     "py": "fēnsàn",
+     "vi": "phân tán",
+     "level": "6",
+     "pos": "đgt./tt.",
+     "examples": [
+      "毕业后，同学们分散到了全国各地。\n[py] Bìyè hòu, tóngxuémen fēnsàn dào le quánguó gèdì.\n[vi] Sau khi tốt nghiệp, bạn học phân tán khắp cả nước."
+     ]
+    },
+    {
+     "zh": "繁忙",
+     "py": "fánmáng",
+     "vi": "bận rộn",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "机场是这座城市最繁忙的地方。\n[py] Jīchǎng shì zhè zuò chéngshì zuì fánmáng de dìfāng.\n[vi] Sân bay là nơi bận rộn nhất thành phố này."
+     ]
+    },
+    {
+     "zh": "形单影只",
+     "py": "xíngdānyǐngzhī",
+     "vi": "lẻ bóng"
+    },
+    {
+     "zh": "寻觅",
+     "py": "xúnmì",
+     "vi": "tìm kiếm",
+     "level": "7-9"
+    },
+    {
+     "zh": "志趣相投",
+     "py": "zhìqùxiāngtóu",
+     "vi": "cùng sở thích"
+    },
+    {
+     "zh": "沉浸",
+     "py": "chénjìn",
+     "vi": "đắm chìm",
+     "level": "7-9"
+    },
+    {
+     "zh": "丧失",
+     "py": "sàngshī",
+     "vi": "mất đi",
+     "level": "6"
+    },
+    {
+     "zh": "空虚",
+     "py": "kōngxū",
+     "vi": "trống rỗng",
+     "level": "7-9"
+    },
+    {
+     "zh": "透露",
+     "py": "tòulù",
+     "vi": "tiết lộ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "他向记者透露了一个好消息。\n[py] Tā xiàng jìzhě tòulù le yígè hǎoxiāoxī.\n[vi] Anh ấy tiết lộ với phóng viên một tin tốt."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "所谓……，是指……",
+     "use": "Cái gọi là… là chỉ…: nêu định nghĩa.",
+     "example": "所谓“搭子”，是指为了完成某一特定活动而临时结成的伙伴：吃饭有“饭搭子”，备考有“学习搭子”，就连看展览、遛狗都能找到相应的同伴。\n[py] Suǒwèi “dā zi”, shì zhǐ wèile wánchéng mǒu yí tèdìng huódòng ér línshí jiéchéng de huǒbàn: chīfàn yǒu “fàn dā zi”, bèikǎo yǒu “xuéxí dā zi”, jiù lián kàn zhǎnlǎn, liúgǒu dōu néng zhǎodào xiāngyìng de tóngbàn."
+    },
+    {
+     "pattern": "既不必……，也无须……",
+     "use": "Vừa không cần… cũng chẳng cần…",
+     "example": "搭子则仅以共同的兴趣和合适的时间为前提，活动结束便各奔东西，既不必打听对方的工作和家境，也无须为维系感情而费心。\n[py] Dā zi zé jǐn yǐ gòngtóng de xìngqù hé héshì de shíjiān wèi qiántí, huódòng jiéshù biàn gèbēndōngxī, jì búbì dǎtīng duìfāng de gōngzuò hé jiājìng, yě wúxū wèi wéixì gǎnqíng ér fèixīn."
+    },
+    {
+     "pattern": "与其……，不如……",
+     "use": "Thay vì lẻ loi, chi bằng tìm một người bạn hợp ý.",
+     "example": "与其形单影只，不如在网上寻觅一位志趣相投的伙伴，效率高，压力小。\n[py] Yǔqí xíngdānyǐngzhī, bùrú zài wǎngshàng xúnmì yíwèi zhìqùxiāngtóu de huǒbàn, xiàolǜgāo, yālì xiǎo."
+    }
+   ]
+  },
+  "r3-65": {
+   "title": "花园里的“医生”",
+   "titleVi": "“Bác sĩ” trong vườn hoa",
+   "words": [
+    {
+     "zh": "康复",
+     "py": "kāngfù",
+     "vi": "phục hồi",
+     "level": "6"
+    },
+    {
+     "zh": "俯身",
+     "py": "fǔshēn",
+     "vi": "cúi người"
+    },
+    {
+     "zh": "辅助",
+     "py": "fǔzhù",
+     "vi": "hỗ trợ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "这个软件可以辅助学生学习。\n[py] Zhège ruǎnjiàn kěyǐ fǔzhù xuéshēng xuéxí.\n[vi] Phần mềm này có thể hỗ trợ học sinh học tập."
+     ]
+    },
+    {
+     "zh": "借助",
+     "py": "jièzhù",
+     "vi": "nhờ vào",
+     "level": "6"
+    },
+    {
+     "zh": "修剪",
+     "py": "xiūjiǎn",
+     "vi": "cắt tỉa"
+    },
+    {
+     "zh": "患者",
+     "py": "huànzhě",
+     "vi": "bệnh nhân",
+     "level": "6"
+    },
+    {
+     "zh": "机械",
+     "py": "jīxiè",
+     "vi": "máy móc",
+     "level": "6"
+    },
+    {
+     "zh": "功效",
+     "py": "gōngxiào",
+     "vi": "hiệu quả",
+     "level": "6"
+    },
+    {
+     "zh": "尤为",
+     "py": "yóuwéi",
+     "vi": "càng, đặc biệt",
+     "level": "7-9"
+    },
+    {
+     "zh": "指责",
+     "py": "zhǐzé",
+     "vi": "trách móc",
+     "level": "6"
+    },
+    {
+     "zh": "绽放",
+     "py": "zhànfàng",
+     "vi": "nở rộ",
+     "level": "7-9"
+    },
+    {
+     "zh": "瞬间",
+     "py": "shùnjiān",
+     "vi": "khoảnh khắc",
+     "level": "6"
+    },
+    {
+     "zh": "佐证",
+     "py": "zuǒzhèng",
+     "vi": "bằng chứng"
+    },
+    {
+     "zh": "激素",
+     "py": "jīsù",
+     "vi": "hoóc-môn",
+     "level": "7-9"
+    },
+    {
+     "zh": "趋于",
+     "py": "qūyú",
+     "vi": "dần trở nên",
+     "level": "7-9"
+    },
+    {
+     "zh": "开辟",
+     "py": "kāipì",
+     "vi": "mở ra",
+     "level": "7-9"
+    },
+    {
+     "zh": "适得其反",
+     "py": "shì dé qí fǎn",
+     "vi": "phản tác dụng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "较之于……",
+     "use": "So với…: cách nói trang trọng của 比.",
+     "example": "对手脚不灵便的患者而言，挖土能锻炼臂力，捏住细小的种子则能训练手指的精确度，较之于在器械上机械地重复同一动作，要有趣得多，患者因而更愿意坚持。\n[py] Duì shǒujiǎo bù língbiàn de huànzhě éryán, wātǔ néng duànliàn bìlì, niēzhù xìxiǎo de zhǒngzi zé néng xùnliàn shǒuzhǐ de jīngquèdù, jiàozhīyú zài qìxiè shàng jīxiè de chóngfù tóngyí dòngzuò, yào yǒuqù de duō, huànzhě yīn'ér gèng yuànyì jiānchí."
+    },
+    {
+     "pattern": "正因如此",
+     "use": "Chính vì vậy",
+     "example": "正因如此，除医院之外，越来越多的学校、监狱乃至企业纷纷开辟了小型花园。\n[py] Zhèngyīnrúcǐ, chú yīyuàn zhīwài, yuèláiyuè duō de xuéxiào, jiānyù nǎizhì qǐyè fēnfēn kāipì le xiǎoxíng huāyuán."
+    },
+    {
+     "pattern": "以免……",
+     "use": "Để tránh…: 适得其反 = phản tác dụng.",
+     "example": "对花粉过敏者，更应事先告知工作人员，以免适得其反。\n[py] Duì huāfěn guòmǐnzhě, gèng yīng shìxiān gàozhī gōngzuòrényuán, yǐmiǎn shìdéqífǎn."
+    }
+   ]
+  },
+  "r3-69": {
+   "title": "去广东喝早茶",
+   "titleVi": "Đi Quảng Đông uống trà sáng",
+   "words": [
+    {
+     "zh": "寒暄",
+     "py": "hánxuān",
+     "vi": "hàn huyên",
+     "level": "7-9"
+    },
+    {
+     "zh": "琳琅满目",
+     "py": "línlángmǎnmù",
+     "vi": "vô vàn đẹp mắt"
+    },
+    {
+     "zh": "简陋",
+     "py": "jiǎnlòu",
+     "vi": "đơn sơ",
+     "level": "7-9"
+    },
+    {
+     "zh": "微薄",
+     "py": "wēibó",
+     "vi": "ít ỏi"
+    },
+    {
+     "zh": "演变",
+     "py": "yǎnbiàn",
+     "vi": "biến đổi dần",
+     "level": "7-9"
+    },
+    {
+     "zh": "日益",
+     "py": "rìyì",
+     "vi": "ngày càng",
+     "level": "6"
+    },
+    {
+     "zh": "精致",
+     "py": "jīngzhì",
+     "vi": "tinh tế",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "盒子里装着一块精致的手表。\n[py] Hézi lǐ zhuāng zhe yíkuài jīngzhì de shǒubiǎo.\n[vi] Trong hộp đựng một chiếc đồng hồ tinh xảo."
+     ]
+    },
+    {
+     "zh": "升华",
+     "py": "shēnghuá",
+     "vi": "thăng hoa",
+     "level": "7-9"
+    },
+    {
+     "zh": "约定俗成",
+     "py": "yuēdìng-súchéng",
+     "vi": "quy ước ngầm",
+     "level": "7-9"
+    },
+    {
+     "zh": "礼仪",
+     "py": "lǐyí",
+     "vi": "lễ nghi",
+     "level": "7-9"
+    },
+    {
+     "zh": "斟",
+     "py": "zhēn",
+     "vi": "rót"
+    },
+    {
+     "zh": "以示",
+     "py": "yǐshì",
+     "vi": "để tỏ ý"
+    },
+    {
+     "zh": "微服",
+     "py": "wēifú",
+     "vi": "(vua) mặc thường phục"
+    },
+    {
+     "zh": "惶恐",
+     "py": "huángkǒng",
+     "vi": "hoảng sợ"
+    },
+    {
+     "zh": "暴露",
+     "py": "bàolù",
+     "vi": "để lộ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "这次考试暴露了很多问题。\n[py] Zhècì kǎoshì bàolù le hěnduō wèntí.\n[vi] Kỳ thi này bộc lộ nhiều vấn đề."
+     ]
+    },
+    {
+     "zh": "掀开",
+     "py": "xiānkāi",
+     "vi": "mở ra"
+    },
+    {
+     "zh": "心领神会",
+     "py": "xīnlǐngshénhuì",
+     "vi": "hiểu ý ngay"
+    },
+    {
+     "zh": "从容",
+     "py": "cóngróng",
+     "vi": "ung dung",
+     "level": "7-9"
+    },
+    {
+     "zh": "皇帝",
+     "py": "huángdì",
+     "vi": "hoàng đế",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这座花园是给皇帝修建的。\n[py] Zhè zuò huāyuán shì gěi huángdì xiūjiàn de.\n[vi] Khu vườn này được xây cho hoàng đế.",
+      "这座小城烧制瓷器的历史长达千余年，宋代皇帝对此地出产的瓷器赞赏有加，竟将自己的年号“景德”赐予它，小镇由此得名。\n[py] Zhè zuò xiǎochéng shāozhì cíqì de lìshǐ cháng dá qiānyúnián, sòngdài huángdì duìcǐ dì chūchǎn de cíqì zànshǎng yǒujiā, jìng jiāng zìjǐ de niánhào “jǐng dé” cìyǔ tā, xiǎozhèn yóucǐ demíng.\n[vi] Thành phố nhỏ này có lịch sử nung sứ hơn nghìn năm, hoàng đế đời Tống hết lời khen ngợi đồ sứ nơi đây, thậm chí ban niên hiệu “Cảnh Đức” của mình cho nó, thị trấn nhờ vậy mà có tên."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "以……代替……",
+     "use": "Dùng… thay cho…",
+     "example": "相传这一动作与乾隆皇帝有关：他微服出巡时，亲自为随从倒茶，随从既惶恐又不敢暴露其身份，情急之下，便以弯曲的手指代替下跪。\n[py] Xiāngchuán zhè yí dòngzuò yǔ qiánlónghuángdì yǒuguān: tā wēifú chūxún shí, qīnzì wèi suícóng dào chá, suícóng jì huángkǒng yòu bùgǎn bàolù qí shēnfèn, qíngjízhīxià, biàn yǐ wānqū de shǒuzhǐ dàitì xiàguì."
+    },
+    {
+     "pattern": "不是……，而是……",
+     "use": "Người Quảng Đông thưởng thức không phải trà mà là thời gian.",
+     "example": "有人说，广东人品的不是茶，而是时间。\n[py] Yǒurén shuō, Guǎngdōng rénpǐn de búshì chá, érshì shíjiān."
+    },
+    {
+     "pattern": "若……，只要……",
+     "use": "Nếu… chỉ cần…",
+     "example": "此外，若想添水，无须开口，只要将壶盖掀开，服务员自会心领神会。\n[py] Cǐwài, ruòxiǎng tiānshuǐ, wúxū kāikǒu, zhǐyào jiāng húgài xiānkāi, fúwùyuán zì huì xīnlǐngshénhuì."
+    }
+   ]
+  },
+  "r3-73": {
+   "title": "从古书里找到的新药",
+   "titleVi": "Loại thuốc mới tìm thấy từ sách cổ",
+   "words": [
+    {
+     "zh": "肆虐",
+     "py": "sìnüè",
+     "vi": "hoành hành"
+    },
+    {
+     "zh": "危及",
+     "py": "wēijí",
+     "vi": "nguy hại đến",
+     "level": "7-9"
+    },
+    {
+     "zh": "雪上加霜",
+     "py": "xuěshàng-jiāshuāng",
+     "vi": "họa vô đơn chí",
+     "level": "7-9"
+    },
+    {
+     "zh": "失效",
+     "py": "shīxiào",
+     "vi": "mất tác dụng",
+     "level": "7-9"
+    },
+    {
+     "zh": "迫在眉睫",
+     "py": "pòzàiméijié",
+     "vi": "cấp bách"
+    },
+    {
+     "zh": "迫切",
+     "py": "pòqiè",
+     "vi": "bức thiết",
+     "level": "6",
+     "pos": "tt.",
+     "examples": [
+      "灾区迫切需要药品和食物。\n[py] Zāiqū pòqièxūyào yàopǐn hé shíwù.\n[vi] Vùng thiên tai rất cần thuốc men và thức ăn."
+     ]
+    },
+    {
+     "zh": "临危受命",
+     "py": "línwēishòumìng",
+     "vi": "nhận nhiệm vụ lúc nguy nan"
+    },
+    {
+     "zh": "继而",
+     "py": "jì’ér",
+     "vi": "tiếp đó",
+     "level": "7-9"
+    },
+    {
+     "zh": "筛选",
+     "py": "shāixuǎn",
+     "vi": "sàng lọc",
+     "level": "6"
+    },
+    {
+     "zh": "逐一",
+     "py": "zhúyī",
+     "vi": "lần lượt",
+     "level": "7-9"
+    },
+    {
+     "zh": "僵局",
+     "py": "jiāngjú",
+     "vi": "bế tắc",
+     "level": "7-9"
+    },
+    {
+     "zh": "敏锐",
+     "py": "mǐnruì",
+     "vi": "nhạy bén",
+     "level": "7-9"
+    },
+    {
+     "zh": "推测",
+     "py": "tuīcè",
+     "vi": "suy đoán",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "专家推测这座城市有三千年历史。\n[py] Zhuānjiā tuīcè zhè zuò chéngshì yǒu sānqiānnián lìshǐ.\n[vi] Chuyên gia suy đoán thành phố này có lịch sử 3000 năm."
+     ]
+    },
+    {
+     "zh": "提取",
+     "py": "tíqǔ",
+     "vi": "chiết xuất",
+     "level": "6"
+    },
+    {
+     "zh": "临床",
+     "py": "línchuáng",
+     "vi": "lâm sàng",
+     "level": "7-9"
+    },
+    {
+     "zh": "耽误",
+     "py": "dānwu",
+     "vi": "làm lỡ",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "别让手机耽误了你的学习。\n[py] Bié ràng shǒujī dānwù le nǐ de xuéxí.\n[vi] Đừng để điện thoại làm lỡ việc học của bạn."
+     ]
+    },
+    {
+     "zh": "所幸",
+     "py": "suǒxìng",
+     "vi": "may thay"
+    },
+    {
+     "zh": "挽救",
+     "py": "wǎnjiù",
+     "vi": "cứu",
+     "level": "7-9"
+    },
+    {
+     "zh": "启示",
+     "py": "qǐshì",
+     "vi": "gợi mở",
+     "level": "6"
+    },
+    {
+     "zh": "验证",
+     "py": "yànzhèng",
+     "vi": "kiểm chứng",
+     "level": "6"
+    },
+    {
+     "zh": "焕发",
+     "py": "huànfā",
+     "vi": "tỏa ra",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "因……而……",
+     "use": "Vì… mà…",
+     "example": "雪上加霜的是，原有的药物因长期使用而逐渐失效，研制新药已是迫在眉睫，各国都有迫切的需求。\n[py] Xuěshàngjiāshuāng de shì, yuányǒu de yàowù yīn chángqī shǐyòng ér zhújiàn shīxiào, yánzhì xīnyào yǐ shì pòzàiméijié, gèguó dū yǒu pòqiè de xūqiú."
+    },
+    {
+     "pattern": "从……入手",
+     "use": "Bắt đầu từ…: nêu điểm khởi đầu của nghiên cứu.",
+     "example": "她与同事从历代医书入手，走访民间，收集了两千余个药方，继而从中筛选出数百种草药逐一试验。\n[py] Tā yǔ tóngshì cóng lìdài yīshū rùshǒu, zǒufǎng mínjiān, shōují le liǎngqiānyú gè yàofāng, jì'ér cóngzhōng shāixuǎn chū shùbǎizhǒng cǎoyào zhúyí shìyàn."
+    },
+    {
+     "pattern": "唯有……，方能……",
+     "use": "Chỉ có… mới có thể…: 方能 = 才能.",
+     "example": "这一发现也启示我们，古老的智慧唯有经过现代科学的验证，方能焕发出新的光彩。\n[py] Zhè yì fāxiàn yě qǐshì wǒmen, gǔlǎo de zhìhuì wéiyǒu jīngguò xiàndàikēxué de yànzhèng, fāng néng huànfā chūxīn de guāngcǎi."
+    }
+   ]
+  },
+  "r3-77": {
+   "title": "中国人为什么喜欢竹子",
+   "titleVi": "Vì sao người Trung Quốc yêu cây tre",
+   "words": [
+    {
+     "zh": "脍炙人口",
+     "py": "kuàizhìrénkǒu",
+     "vi": "được truyền tụng"
+    },
+    {
+     "zh": "寻常",
+     "py": "xúncháng",
+     "vi": "bình thường",
+     "level": "7-9"
+    },
+    {
+     "zh": "占据",
+     "py": "zhànjù",
+     "vi": "chiếm",
+     "level": "6"
+    },
+    {
+     "zh": "崇高",
+     "py": "chónggāo",
+     "vi": "cao quý",
+     "level": "7-9"
+    },
+    {
+     "zh": "联想",
+     "py": "liánxiǎng",
+     "vi": "liên tưởng",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "看到雪，我就联想到家乡。\n[py] Kàndào xuě, wǒ jiù liánxiǎng dào jiāxiāng.\n[vi] Nhìn thấy tuyết là tôi liên tưởng đến quê hương.",
+      "提及中国瓷器，人们首先联想到的便是江西的景德镇。\n[py] Tíjí Zhōngguó cíqì, rénmen shǒuxiān liánxiǎng dào de biànshì Jiāngxī de Jǐngdézhèn.\n[vi] Nhắc đến đồ sứ Trung Quốc, người ta nghĩ ngay đến Cảnh Đức Trấn ở Giang Tây."
+     ]
+    },
+    {
+     "zh": "象征",
+     "py": "xiàngzhēng",
+     "vi": "tượng trưng",
+     "level": "5"
+    },
+    {
+     "zh": "坚韧",
+     "py": "jiānrèn",
+     "vi": "kiên cường",
+     "level": "7-9"
+    },
+    {
+     "zh": "呼应",
+     "py": "hūyìng",
+     "vi": "ứng với",
+     "level": "7-9"
+    },
+    {
+     "zh": "寓意",
+     "py": "yùyì",
+     "vi": "ngụ ý",
+     "level": "7-9"
+    },
+    {
+     "zh": "屈服",
+     "py": "qūfú",
+     "vi": "khuất phục",
+     "level": "7-9"
+    },
+    {
+     "zh": "息息相关",
+     "py": "xīxī-xiāngguān",
+     "vi": "gắn bó mật thiết",
+     "level": "7-9"
+    },
+    {
+     "zh": "问世",
+     "py": "wènshì",
+     "vi": "ra đời",
+     "level": "7-9"
+    },
+    {
+     "zh": "夸张",
+     "py": "kuāzhāng",
+     "vi": "phóng đại",
+     "level": "6"
+    },
+    {
+     "zh": "赋予",
+     "py": "fùyǔ",
+     "vi": "trao cho",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "法律赋予公民平等的权利。\n[py] Fǎlǜ fùyǔ gōngmín píngděng de quánlì.\n[vi] Pháp luật trao cho công dân quyền bình đẳng."
+     ]
+    },
+    {
+     "zh": "使命",
+     "py": "shǐmìng",
+     "vi": "sứ mệnh",
+     "level": "7-9"
+    },
+    {
+     "zh": "砍伐",
+     "py": "kǎnfá",
+     "vi": "chặt",
+     "level": "7-9"
+    },
+    {
+     "zh": "堪称",
+     "py": "kānchēng",
+     "vi": "có thể gọi là",
+     "level": "7-9"
+    },
+    {
+     "zh": "取之不尽",
+     "py": "qǔzhībùjìn",
+     "vi": "lấy mãi không hết"
+    },
+    {
+     "zh": "推广",
+     "py": "tuīguǎng",
+     "vi": "phổ biến",
+     "level": "5"
+    },
+    {
+     "zh": "毫不",
+     "py": "háobù",
+     "vi": "không hề, không chút",
+     "level": "6",
+     "pos": "phó.",
+     "examples": [
+      "他毫不客气地拒绝了我。\n[py] Tā háobúkèqì de jùjué le wǒ.\n[vi] Anh ấy từ chối tôi không chút khách sáo.",
+      "同样，干净的地上如果出现了一点儿垃圾，很快就会有人毫不犹豫地扔下更多。\n[py] Tóngyàng, gānjìng de dìshàng rúguǒ chūxiàn le yìdiǎn'ér lājī, hěnkuài jiù huì yǒurén háobùyóuyù de rēngxià gèng duō.\n[vi] Tương tự, trên nền đất sạch nếu xuất hiện một chút rác, rất nhanh sẽ có người không do dự vứt thêm nhiều hơn."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "宁可……，也不能……",
+     "use": "Thà… chứ không thể…: bài dùng 宁愿……也不能…… để giải thích câu thơ.",
+     "example": "意思是说，宁愿餐桌上没有肉，也不能让住处没有竹子。\n[py] Yìsi shì shuō, nìngyuàn cānzhuōshàng méiyǒu ròu, yě bùnéng ràng zhùchù méiyǒu zhúzi."
+    },
+    {
+     "pattern": "以……代替……",
+     "use": "Dùng tre thay nhựa.",
+     "example": "以竹代替塑料制作吸管、餐具和包装，既环保又经济，许多国家正在大力推广。\n[py] Yǐ zhú dàitì sùliào zhìzuò xīguǎn, cānjù hé bāozhuāng, jì huánbǎo yòu jīngjì, xǔduō guójiā zhèngzài dàlìtuīguǎng."
+    },
+    {
+     "pattern": "只是……",
+     "use": "Chỉ là…: câu kết chuyển ý nhẹ.",
+     "example": "从古代文人的书房到当代超市的货架，竹子始终未曾离开过中国人的生活，只是换了一种陪伴的方式。\n[py] Cóng gǔdài wénrén de shūfáng dào dāngdài chāoshì de huòjià, zhúzi shǐzhōng wèicéng líkāi guò Zhōngguó rén de shēnghuó, zhǐshì huàn le yìzhǒng péibàn de fāngshì."
+    }
+   ]
+  }
+ },
+ "questions": {
+  "q1": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Chuột bị thợ săn bắt: sai, sư tử mắc lưới thợ săn."
+    },
+    {
+     "key": "B",
+     "text": "Sư tử không chịu thả chuột: sai, nó đã thả."
+    },
+    {
+     "key": "C",
+     "text": "Kẻ yếu cũng giúp được việc lớn: đúng, chuột nhỏ cứu được sư tử."
+    },
+    {
+     "key": "D",
+     "text": "Cuối cùng sư tử ăn chuột: sai."
+    }
+   ],
+   "title": "狮子和老鼠",
+   "titleVi": "Sư tử và chuột",
+   "words": [
+    {
+     "zh": "狮子",
+     "py": "shīzi",
+     "vi": "sư tử",
+     "level": "6"
+    },
+    {
+     "zh": "求饶",
+     "py": "qiúráo",
+     "vi": "xin tha"
+    },
+    {
+     "zh": "报答",
+     "py": "bàodá",
+     "vi": "báo đáp",
+     "level": "7-9"
+    },
+    {
+     "zh": "猎人",
+     "py": "lièrén",
+     "vi": "thợ săn",
+     "level": "7-9"
+    },
+    {
+     "zh": "赶忙",
+     "py": "gǎnmáng",
+     "vi": "vội vàng",
+     "level": "6",
+     "pos": "phó.",
+     "examples": [
+      "听到电话响，他赶忙跑过去接。\n[py] Tīngdào diànhuàxiǎng, tā gǎnmáng pǎo guòqù jiē.\n[vi] Nghe chuông điện thoại, anh ấy vội chạy đến nghe.",
+      "不久，狮子被猎人的网困住了，老鼠听见叫声，赶忙跑来咬断绳子，救出了狮子。\n[py] Bùjiǔ, shīzi bèi lièrén de wǎng kùnzhù le, lǎoshǔ tīngjiàn jiàoshēng, gǎnmáng pǎo lái yǎoduàn shéngzi, jiùchū le shīzi.\n[vi] Không lâu sau, sư tử bị mắc trong lưới của thợ săn, chuột nghe tiếng kêu, vội chạy đến cắn đứt dây, cứu sư tử ra."
+     ]
+    },
+    {
+     "zh": "绳子",
+     "py": "shéngzi",
+     "vi": "dây thừng",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "把……V + bổ ngữ",
+     "use": "把狮子吵醒了 = làm sư tử thức giấc: câu chữ 把 nêu kết quả của hành động.",
+     "example": "一只老鼠不小心从狮子身上跑过，把狮子吵醒了。\n[py] Yìzhī lǎoshǔ bù xiǎoxīn cóng shīzi shēnshàng pǎo guò, bǎ shīzi chǎoxǐng le."
+    },
+    {
+     "pattern": "被……V 住了",
+     "use": "Bị… giữ lại, vây lại: 住 chỉ trạng thái không thoát được.",
+     "example": "不久，狮子被猎人的网困住了，老鼠听见叫声，赶忙跑来咬断绳子，救出了狮子。\n[py] Bùjiǔ, shīzi bèi lièrén de wǎng kùnzhù le, lǎoshǔ tīngjiàn jiàoshēng, gǎnmáng pǎo lái yǎoduàn shéngzi, jiùchū le shīzi."
+    }
+   ]
+  },
+  "q2": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Chỗ sạch không ai vứt rác: sai, có chút rác là người ta vứt thêm."
+    },
+    {
+     "key": "B",
+     "text": "Vấn đề nhỏ nên giải quyết sớm: đúng, 小问题要在一开始就解决."
+    },
+    {
+     "key": "C",
+     "text": "Cửa sổ nhà cũ dễ hỏng: hiểu theo nghĩa đen, sai."
+    },
+    {
+     "key": "D",
+     "text": "Người làm vỡ phải đền: bài không nói."
+    }
+   ],
+   "title": "破窗效应",
+   "titleVi": "Hiệu ứng cửa sổ vỡ",
+   "words": [
+    {
+     "zh": "扇",
+     "py": "shān",
+     "vi": "cánh (lượng từ cửa)",
+     "level": "5"
+    },
+    {
+     "zh": "修理",
+     "py": "xiūlǐ",
+     "vi": "sửa chữa",
+     "level": "4"
+    },
+    {
+     "zh": "毫不犹豫",
+     "py": "háo bù yóuyù",
+     "vi": "không do dự"
+    },
+    {
+     "zh": "效应",
+     "py": "xiàoyìng",
+     "vi": "hiệu ứng",
+     "level": "6"
+    },
+    {
+     "zh": "麻烦",
+     "py": "máfan",
+     "vi": "rắc rối",
+     "level": "4"
+    },
+    {
+     "zh": "毫不",
+     "py": "háobù",
+     "vi": "không hề, không chút",
+     "level": "6",
+     "pos": "phó.",
+     "examples": [
+      "他毫不客气地拒绝了我。\n[py] Tā háobúkèqì de jùjué le wǒ.\n[vi] Anh ấy từ chối tôi không chút khách sáo.",
+      "同样，干净的地上如果出现了一点儿垃圾，很快就会有人毫不犹豫地扔下更多。\n[py] Tóngyàng, gānjìng de dìshàng rúguǒ chūxiàn le yìdiǎn'ér lājī, hěnkuài jiù huì yǒurén háobùyóuyù de rēngxià gèng duō.\n[vi] Tương tự, trên nền đất sạch nếu xuất hiện một chút rác, rất nhanh sẽ có người không do dự vứt thêm nhiều hơn."
+     ]
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "用不了多久",
+     "use": "Chẳng bao lâu: 用不了 + thời gian, chỉ việc đến nhanh.",
+     "example": "一座楼房如果有一扇窗户破了，又没有人及时修理，用不了多久，别的窗户也会被人打破。\n[py] Yízuò lóufáng rúguǒ yǒu yíshàn chuānghù pò le, yòu méiyǒu rén jíshí xiūlǐ, yòng bùliǎo duōjiǔ, biéde chuānghù yě huì bèi rén dǎpò."
+    },
+    {
+     "pattern": "……，否则就会……",
+     "use": "Nếu không thì sẽ…: hậu quả nằm ở vế sau.",
+     "example": "它提醒我们，小问题要在一开始就解决，否则就会变成大麻烦。\n[py] Tā tíxǐng wǒmen, xiǎo wèntí yào zài yì kāishǐ jiù jiějué, fǒuzé jiù huì biànchéng dà máfán."
+    }
+   ]
+  },
+  "q3": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Bỏ bữa sáng ảnh hưởng cả buổi sáng: đúng, 上午容易注意力不集中."
+    },
+    {
+     "key": "B",
+     "text": "Bỏ bữa sáng giảm cân: sai, trưa lại ăn quá nhiều."
+    },
+    {
+     "key": "C",
+     "text": "Bữa sáng phải thật thịnh soạn: sai, 不必复杂."
+    },
+    {
+     "key": "D",
+     "text": "Buổi sáng hợp ăn đồ rán: sai, 最好少吃."
+    }
+   ],
+   "title": "早饭怎么吃",
+   "titleVi": "Ăn sáng thế nào",
+   "words": [
+    {
+     "zh": "能量",
+     "py": "néngliàng",
+     "vi": "năng lượng",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "食物为身体提供能量。\n[py] Shíwù wèi shēntǐ tígōng néngliàng.\n[vi] Thức ăn cung cấp năng lượng cho cơ thể.",
+      "医生指出，经过一整夜，身体里的能量已经消耗得差不多了，不吃早饭，上午容易注意力不集中，中午又会吃得过多。\n[py] Yīshēng zhǐchū, jīngguò yìzhěngyè, shēntǐ lǐ de néngliàng yǐjīng xiāohào de chàbuduō le, bùchī zǎofàn, shàngwǔ róngyì zhùyìlì bù jízhōng, zhōngwǔ yòu huì chī de guò duō.\n[vi] Bác sĩ chỉ ra, qua cả đêm, năng lượng trong cơ thể đã tiêu hao gần hết, không ăn sáng thì buổi sáng dễ mất tập trung, trưa lại ăn quá nhiều."
+     ]
+    },
+    {
+     "zh": "消耗",
+     "py": "xiāohào",
+     "vi": "tiêu hao",
+     "level": "6"
+    },
+    {
+     "zh": "注意力",
+     "py": "zhùyìlì",
+     "vi": "sự chú ý"
+    },
+    {
+     "zh": "集中",
+     "py": "jízhōng",
+     "vi": "tập trung",
+     "level": "5"
+    },
+    {
+     "zh": "油炸",
+     "py": "yóuzhá",
+     "vi": "chiên rán"
+    },
+    {
+     "zh": "干脆",
+     "py": "gāncuì",
+     "vi": "dứt khoát",
+     "level": "6"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "干脆",
+     "use": "Dứt khoát, bèn … luôn: 干脆不吃早饭 = bỏ luôn bữa sáng.",
+     "example": "早上时间紧，不少年轻人干脆不吃早饭，或者边走边吃。\n[py] Zǎoshàng shíjiān jǐn, bùshǎo niánqīngrén gāncuì bùchī zǎofàn, huòzhě biānzǒubiānchī."
+    },
+    {
+     "pattern": "边……边……",
+     "use": "Vừa… vừa…: hai việc làm cùng lúc.",
+     "example": "早上时间紧，不少年轻人干脆不吃早饭，或者边走边吃。\n[py] Zǎoshàng shíjiān jǐn, bùshǎo niánqīngrén gāncuì bùchī zǎofàn, huòzhě biānzǒubiānchī."
+    }
+   ]
+  },
+  "q4": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Ga rất xa: sai, quay đầu chỉ mất năm phút."
+    },
+    {
+     "key": "B",
+     "text": "Bác nông dân không biết đường: sai, bác nói đùa."
+    },
+    {
+     "key": "C",
+     "text": "Xe của khách hỏng: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Khách đi sai hướng: đúng, 你开的方向反了."
+    }
+   ],
+   "title": "问路",
+   "titleVi": "Hỏi đường",
+   "words": [
+    {
+     "zh": "游客",
+     "py": "yóukè",
+     "vi": "du khách",
+     "level": "3"
+    },
+    {
+     "zh": "大吃一惊",
+     "py": "dàchī-yìjīng",
+     "vi": "vô cùng kinh ngạc",
+     "level": "6"
+    },
+    {
+     "zh": "绕",
+     "py": "rào",
+     "vi": "đi vòng",
+     "level": "5"
+    },
+    {
+     "zh": "掉头",
+     "py": "diàotóu",
+     "vi": "quay đầu",
+     "level": "7-9"
+    },
+    {
+     "zh": "方向",
+     "py": "fāngxiàng",
+     "vi": "phương hướng",
+     "level": "3"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "怎么可能……",
+     "use": "Sao có thể…: câu hỏi tu từ, tỏ ý không tin.",
+     "example": "游客大吃一惊：“怎么可能这么远？”\n[py] Yóukè dàchīyìjīng: “Zěnme kěnéng zhème yuǎn?”"
+    },
+    {
+     "pattern": "要……才能……",
+     "use": "Phải… mới có thể…",
+     "example": "老农笑着指了指他身后：“你开的方向反了，要绕地球一圈才能到。\n[py] Lǎonóng xiào zhe zhǐ le zhǐ tā shēnhòu: “Nǐ kāi de fāngxiàng fǎn le, yào rào dìqiú yìquān cáinéng dào."
+    }
+   ]
+  },
+  "q5": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Đọc được truyện tự viết: đúng, 也可以是自己写的故事."
+    },
+    {
+     "key": "B",
+     "text": "Phải đến đài truyền hình đăng ký: sai, nộp trên mạng."
+    },
+    {
+     "key": "C",
+     "text": "Chỉ học sinh được đăng ký: sai, không giới hạn tuổi, nghề."
+    },
+    {
+     "key": "D",
+     "text": "Ghi âm phải trên ba phút: sai, trong vòng ba phút."
+    }
+   ],
+   "title": "朗读大赛",
+   "titleVi": "Cuộc thi đọc diễn cảm",
+   "words": [
+    {
+     "zh": "朗读",
+     "py": "lǎngdú",
+     "vi": "đọc diễn cảm",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "请大家跟我一起朗读课文。\n[py] Qǐng dàjiā gēn wǒ yìqǐ lǎngdúkèwén.\n[vi] Mời mọi người cùng tôi đọc to bài khóa.",
+      "第五届“好声音”朗读大赛将于下个月十号正式开始。\n[py] Dìwǔjiè “hǎo shēngyīn” lǎngdú dàsài jiāng yú xiàgèyuè shíhào zhèngshì kāishǐ.\n[vi] Cuộc thi đọc diễn cảm “Giọng hay” lần thứ năm sẽ chính thức bắt đầu vào ngày 10 tháng sau."
+     ]
+    },
+    {
+     "zh": "往年",
+     "py": "wǎngnián",
+     "vi": "những năm trước",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "今年的冬天比往年冷得多。\n[py] Jīnnián de dōngtiān bǐ wǎngnián lěng de duō.\n[vi] Mùa đông năm nay lạnh hơn mọi năm nhiều.",
+      "与往年不同，今年的比赛不限年龄，也不限职业，只要您热爱朗读，都可以报名。\n[py] Yǔ wǎngnián bùtóng, jīnnián de bǐsài bú xiàn niánlíng, yě bú xiàn zhíyè, zhǐyào nín rè'ài lǎngdú, dōu kěyǐ bàomíng.\n[vi] Khác với mọi năm, cuộc thi năm nay không giới hạn độ tuổi và nghề nghiệp, chỉ cần bạn yêu thích đọc diễn cảm đều có thể đăng ký."
+     ]
+    },
+    {
+     "zh": "提交",
+     "py": "tíjiāo",
+     "vi": "nộp",
+     "level": "5"
+    },
+    {
+     "zh": "录音",
+     "py": "lùyīn",
+     "vi": "bản ghi âm",
+     "level": "5"
+    },
+    {
+     "zh": "诗歌",
+     "py": "shīgē",
+     "vi": "thơ ca",
+     "level": "6"
+    },
+    {
+     "zh": "散文",
+     "py": "sǎnwén",
+     "vi": "tản văn",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "她喜欢读散文，不爱看小说。\n[py] Tā xǐhuān dú sǎnwén, bú àikàn xiǎoshuō.\n[vi] Cô ấy thích đọc tản văn, không thích đọc tiểu thuyết.",
+      "参赛者需要在网上提交一段三分钟以内的录音，可以是诗歌、散文，也可以是自己写的故事。\n[py] Cānsàizhě xūyào zài wǎngshàng tíjiāo yíduàn sānfēnzhōng yǐnèi de lùyīn, kěyǐ shì shīgē, sǎnwén, yě kěyǐ shì zìjǐ xiě de gùshì.\n[vi] Người dự thi cần nộp trên mạng một đoạn ghi âm trong vòng ba phút, có thể là thơ, tản văn, cũng có thể là câu chuyện tự viết."
+     ]
+    },
+    {
+     "zh": "决赛",
+     "py": "juésài",
+     "vi": "chung kết",
+     "level": "5"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不限……，也不限……",
+     "use": "Không giới hạn… cũng không giới hạn…",
+     "example": "与往年不同，今年的比赛不限年龄，也不限职业，只要您热爱朗读，都可以报名。\n[py] Yǔ wǎngnián bùtóng, jīnnián de bǐsài bú xiàn niánlíng, yě bú xiàn zhíyè, zhǐyào nín rè'ài lǎngdú, dōu kěyǐ bàomíng."
+    },
+    {
+     "pattern": "只要……，都……",
+     "use": "Chỉ cần… là đều…",
+     "example": "与往年不同，今年的比赛不限年龄，也不限职业，只要您热爱朗读，都可以报名。\n[py] Yǔ wǎngnián bùtóng, jīnnián de bǐsài bú xiàn niánlíng, yě bú xiàn zhíyè, zhǐyào nín rè'ài lǎngdú, dōu kěyǐ bàomíng."
+    }
+   ]
+  },
+  "q6": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Gió to kéo dài một tuần: sai, từ ngày kia gió yếu đi."
+    },
+    {
+     "key": "B",
+     "text": "Ngày kia thời tiết tốt lên: đúng, 风力减弱，天气转晴."
+    },
+    {
+     "key": "C",
+     "text": "Ngày mai cả thành phố có tuyết lớn: sai, chỉ vùng núi có thể có tuyết nhỏ."
+    },
+    {
+     "key": "D",
+     "text": "Tối nay ấm lên: sai, nhiệt độ giảm 8 đến 10 độ."
+    }
+   ],
+   "title": "天气预报",
+   "titleVi": "Dự báo thời tiết",
+   "words": [
+    {
+     "zh": "气温",
+     "py": "qìwēn",
+     "vi": "nhiệt độ",
+     "level": "4"
+    },
+    {
+     "zh": "伴有",
+     "py": "bànyǒu",
+     "vi": "kèm theo"
+    },
+    {
+     "zh": "保暖",
+     "py": "bǎonuǎn",
+     "vi": "giữ ấm",
+     "level": "6"
+    },
+    {
+     "zh": "加固",
+     "py": "jiāgù",
+     "vi": "gia cố"
+    },
+    {
+     "zh": "风力",
+     "py": "fēnglì",
+     "vi": "sức gió",
+     "level": "6"
+    },
+    {
+     "zh": "减弱",
+     "py": "jiǎnruò",
+     "vi": "yếu đi",
+     "level": "6",
+     "pos": "đgt.",
+     "examples": [
+      "到了晚上，风力明显减弱。\n[py] Dào le wǎnshàng, fēnglì míngxiǎn jiǎnruò.\n[vi] Đến tối, sức gió yếu đi rõ rệt.",
+      "从后天起，风力减弱，天气转晴，气温会慢慢回升。\n[py] Cóng hòutiān qǐ, fēnglì jiǎnruò, tiānqì zhuǎnqíng, qìwēn huì mànmàn huíshēng.\n[vi] Từ ngày kia, gió yếu dần, trời chuyển nắng, nhiệt độ sẽ từ từ tăng trở lại."
+     ]
+    },
+    {
+     "zh": "回升",
+     "py": "huíshēng",
+     "vi": "tăng trở lại",
+     "level": "7-9"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "受……影响",
+     "use": "Do ảnh hưởng của…: mở đầu bản tin thời tiết.",
+     "example": "受冷空气影响，今天夜里到明天白天，我市气温将下降八到十度，最低气温零下三度，并伴有五到六级大风。\n[py] Shòu lěngkōngqì yǐngxiǎng, jīntiān yèlǐ dào míngtiān báitiān, wǒshì qìwēn jiāng xiàjiàng bā dào shídù, zuìdīqìwēn língxià sāndù, bìng bànyǒu wǔ dào liùjí dàfēng."
+    },
+    {
+     "pattern": "从……起",
+     "use": "Kể từ…: xác định mốc thời gian, chìa khóa của câu 6.",
+     "example": "从后天起，风力减弱，天气转晴，气温会慢慢回升。\n[py] Cóng hòutiān qǐ, fēnglì jiǎnruò, tiānqì zhuǎnqíng, qìwēn huì mànmàn huíshēng."
+    }
+   ]
+  },
+  "q7": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Lạc đà cả đời không cần uống nước: sai, gặp nước nó uống một trăm lít."
+    },
+    {
+     "key": "B",
+     "text": "Lạc đà dễ ra mồ hôi: sai, 很少出汗."
+    },
+    {
+     "key": "C",
+     "text": "Kích thước bướu không đổi: sai, thiếu ăn thì bướu nhỏ đi."
+    },
+    {
+     "key": "D",
+     "text": "Trong bướu chứa mỡ: đúng, 储存的是脂肪."
+    }
+   ],
+   "title": "骆驼的驼峰",
+   "titleVi": "Bướu lạc đà",
+   "words": [
+    {
+     "zh": "骆驼",
+     "py": "luòtuó",
+     "vi": "lạc đà"
+    },
+    {
+     "zh": "沙漠",
+     "py": "shāmò",
+     "vi": "sa mạc",
+     "level": "5"
+    },
+    {
+     "zh": "储存",
+     "py": "chǔcún",
+     "vi": "dự trữ",
+     "level": "6"
+    },
+    {
+     "zh": "脂肪",
+     "py": "zhīfáng",
+     "vi": "mỡ",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "吃太多脂肪对身体不好。\n[py] Chī tài duō zhīfáng duì shēntǐ bùhǎo.\n[vi] Ăn quá nhiều chất béo không tốt cho cơ thể.",
+      "其实，驼峰里储存的是脂肪。\n[py] Qíshí, tuófēng lǐ chǔcún de shì zhīfáng.\n[vi] Thực ra, trong bướu dự trữ mỡ."
+     ]
+    },
+    {
+     "zh": "维持",
+     "py": "wéichí",
+     "vi": "duy trì",
+     "level": "5"
+    },
+    {
+     "zh": "耐渴",
+     "py": "nàikě",
+     "vi": "chịu khát"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "之所以……，是因为……",
+     "use": "Sở dĩ… là vì…: nêu kết quả trước, nguyên nhân sau.",
+     "example": "它之所以耐渴，是因为很少出汗，排出的水分也极少。\n[py] Tā zhīsuǒyǐ nàikě, shìyīnwèi hěnshǎo chūhàn, páichū de shuǐfèn yě jíshǎo."
+    },
+    {
+     "pattern": "其实",
+     "use": "Thực ra: báo hiệu sửa lại hiểu lầm, đáp án thường ở ngay sau.",
+     "example": "其实，驼峰里储存的是脂肪。\n[py] Qíshí, tuófēng lǐ chǔcún de shì zhīfáng."
+    }
+   ]
+  },
+  "q8": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Thổ lâu đều hình tròn: sai, có cả hình vuông."
+    },
+    {
+     "key": "B",
+     "text": "Tường mỏng và nhẹ: sai, dày hơn một mét."
+    },
+    {
+     "key": "C",
+     "text": "Nhiều gia đình sống chung một tòa: đúng, 可以住几百口人."
+    },
+    {
+     "key": "D",
+     "text": "Xây bằng thép: sai, bằng đất, gỗ, đá."
+    }
+   ],
+   "title": "福建土楼",
+   "titleVi": "Thổ lâu Phúc Kiến",
+   "words": [
+    {
+     "zh": "住宅",
+     "py": "zhùzhái",
+     "vi": "nhà ở",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这一带是安静的住宅区。\n[py] Zhè yídài shì ānjìng de zhùzháiqū.\n[vi] Khu vực này là khu nhà ở yên tĩnh.",
+      "福建土楼是客家人建造的大型住宅，用当地的泥土、木材和石头筑成，外形有圆有方。\n[py] Fújiàn tǔlóu shì kèjiārén jiànzào de dàxíng zhùzhái, yòng dāngdì de nítǔ, mùcái hé shítou zhùchéng, wàixíng yǒu yuán yǒufāng.\n[vi] Thổ lâu Phúc Kiến là nhà ở quy mô lớn do người Khách Gia xây, đắp bằng đất, gỗ và đá địa phương, hình dáng có tròn có vuông."
+     ]
+    },
+    {
+     "zh": "泥土",
+     "py": "nítǔ",
+     "vi": "đất",
+     "level": "7-9"
+    },
+    {
+     "zh": "木材",
+     "py": "mùcái",
+     "vi": "gỗ",
+     "level": "6",
+     "pos": "dt.",
+     "examples": [
+      "这种木材适合做家具。\n[py] Zhèzhǒng mùcái shìhé zuò jiājù.\n[vi] Loại gỗ này hợp để làm đồ nội thất.",
+      "福建土楼是客家人建造的大型住宅，用当地的泥土、木材和石头筑成，外形有圆有方。\n[py] Fújiàn tǔlóu shì kèjiārén jiànzào de dàxíng zhùzhái, yòng dāngdì de nítǔ, mùcái hé shítou zhùchéng, wàixíng yǒu yuán yǒufāng.\n[vi] Thổ lâu Phúc Kiến là nhà ở quy mô lớn do người Khách Gia xây, đắp bằng đất, gỗ và đá địa phương, hình dáng có tròn có vuông."
+     ]
+    },
+    {
+     "zh": "家族",
+     "py": "jiāzú",
+     "vi": "dòng họ",
+     "level": "7-9"
+    },
+    {
+     "zh": "水井",
+     "py": "shuǐjǐng",
+     "vi": "giếng nước"
+    },
+    {
+     "zh": "遗产",
+     "py": "yíchǎn",
+     "vi": "di sản",
+     "level": "6"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "有……有……",
+     "use": "Có cái… có cái…: 有圆有方 = có tòa tròn, có tòa vuông.",
+     "example": "福建土楼是客家人建造的大型住宅，用当地的泥土、木材和石头筑成，外形有圆有方。\n[py] Fújiàn tǔlóu shì kèjiārén jiànzào de dàxíng zhùzhái, yòng dāngdì de nítǔ, mùcái hé shítou zhùchéng, wàixíng yǒu yuán yǒufāng."
+    },
+    {
+     "pattern": "被列为……",
+     "use": "Được xếp vào…",
+     "example": "二〇〇八年，福建土楼被列为世界文化遗产。\n[py] Èr 〇〇 bānián, Fújiàn tǔlóu bèi lièwéi shìjiè wénhuàyíchǎn."
+    }
+   ]
+  },
+  "q9": {
+   "question": "Vì sao các đại thần không cân được voi?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cách đưa ra đều không làm được: đúng, cân khổng lồ thì không ai nhấc nổi, mổ voi thì trái ý."
+    },
+    {
+     "key": "B",
+     "text": "Cho rằng câu hỏi vô nghĩa: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Không ai dám lại gần voi: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Không muốn trái ý Tôn Quyền: sai, trái ý Tào Tháo."
+    }
+   ]
+  },
+  "q10": {
+   "question": "Tào Xung dùng gì thay cho con voi?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gỗ cùng thể tích: sai."
+    },
+    {
+     "key": "B",
+     "text": "Nhiều con vật nhỏ: sai."
+    },
+    {
+     "key": "C",
+     "text": "Đá có cùng trọng lượng: đúng, 往船里装石块."
+    },
+    {
+     "key": "D",
+     "text": "Thùng gỗ đầy nước: sai."
+    }
+   ]
+  },
+  "q11": {
+   "question": "Cách của Tào Xung gợi cho ta điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chia việc khó thành việc nhỏ: đúng, 化整为零."
+    },
+    {
+     "key": "B",
+     "text": "Tuổi tác quyết định trí tuệ: sai, cậu mới sáu tuổi."
+    },
+    {
+     "key": "C",
+     "text": "Nên nghe ý đại thần: sai, họ không có cách."
+    },
+    {
+     "key": "D",
+     "text": "Thực hành quan trọng hơn lý thuyết: bài không nói."
+    }
+   ]
+  },
+  "q12": {
+   "question": "Đầu thế kỷ 20, có nhà khí tượng đặt tên bão thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dùng tên động vật địa phương: đó là cách ngày nay."
+    },
+    {
+     "key": "B",
+     "text": "Dùng tên người mình ghét: đúng, 用自己讨厌的人名."
+    },
+    {
+     "key": "C",
+     "text": "Các nước bỏ phiếu: sai."
+    },
+    {
+     "key": "D",
+     "text": "Đánh số theo thời gian: sai."
+    }
+   ]
+  },
+  "q13": {
+   "question": "Dùng tên thay số có lợi gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thể hiện văn hóa các nước: bài không nêu là lợi ích."
+    },
+    {
+     "key": "B",
+     "text": "Giảm tác hại của bão: sai."
+    },
+    {
+     "key": "C",
+     "text": "Dự báo chính xác hơn: sai."
+    },
+    {
+     "key": "D",
+     "text": "Dễ nhớ, dễ phân biệt: đúng, 便于公众记忆……不易混淆."
+    }
+   ]
+  },
+  "q14": {
+   "question": "Tên bão nào bị “gạch tên”?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đã dùng một lần: sai, tên được dùng lặp lại."
+    },
+    {
+     "key": "B",
+     "text": "Nghe quá dịu dàng: sai."
+    },
+    {
+     "key": "C",
+     "text": "Gây thảm họa nặng: đúng, 造成了极其惨重的伤亡和损失."
+    },
+    {
+     "key": "D",
+     "text": "Khó phát âm: bài không nói."
+    }
+   ]
+  },
+  "q15": {
+   "question": "Nguyên lý cơ bản của chống ồn chủ động là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Biến tiếng ồn thành điện: sai."
+    },
+    {
+     "key": "B",
+     "text": "Dùng chụp tai dày chặn tiếng: đó là chống ồn bị động."
+    },
+    {
+     "key": "C",
+     "text": "Mở nhạc to nhất: sai."
+    },
+    {
+     "key": "D",
+     "text": "Dùng sóng âm ngược để triệt tiêu: đúng, 波峰与波谷相遇，彼此抵消."
+    }
+   ]
+  },
+  "q16": {
+   "question": "Tai nghe chống ồn hiệu quả nhất với âm thanh nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tiếng hét bất chợt: sai, chip không kịp phản ứng."
+    },
+    {
+     "key": "B",
+     "text": "Tiếng động cơ máy bay: đúng, 平稳持续的低频声音."
+    },
+    {
+     "key": "C",
+     "text": "Tiếng nói của khách bên cạnh: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Tiếng còi xe chói tai: sai, cũng là tiếng bất chợt."
+    }
+   ]
+  },
+  "q17": {
+   "question": "Người nói nhắc mọi người chú ý điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "So sánh giá khi mua: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Không đeo lâu: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Khi đi bộ nên tắt chống ồn: đúng, 步行或骑车时务必关闭."
+    },
+    {
+     "key": "D",
+     "text": "Đi máy bay nên giảm âm lượng: bài không nói."
+    }
+   ]
+  },
+  "q18": {
+   "question": "Tên Cảnh Đức Trấn từ đâu mà có?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Từ niên hiệu của vua Tống: đúng, 将自己的年号“景德”赐予它."
+    },
+    {
+     "key": "B",
+     "text": "Từ tên ngọn núi gần đó: sai."
+    },
+    {
+     "key": "C",
+     "text": "Từ tên một người thợ: sai."
+    },
+    {
+     "key": "D",
+     "text": "Từ tên một loại gốm: sai."
+    }
+   ]
+  },
+  "q19": {
+   "question": "Dòng sông có vai trò gì trong nghề gốm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cung cấp đất: đất lấy từ núi."
+    },
+    {
+     "key": "B",
+     "text": "Cung cấp năng lượng nung: củi lấy từ rừng."
+    },
+    {
+     "key": "C",
+     "text": "Tiện chở đồ gốm dễ vỡ: đúng, 平稳地运往各地."
+    },
+    {
+     "key": "D",
+     "text": "Phòng cháy rừng: bài không nói."
+    }
+   ]
+  },
+  "q20": {
+   "question": "“72 công đoạn” cho thấy điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Phân công rất tỉ mỉ: đúng, 分工之细令人惊叹."
+    },
+    {
+     "key": "B",
+     "text": "Thiếu thợ: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Nhiều loại gốm: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Chi phí thấp: bài không nói."
+    }
+   ]
+  },
+  "q21": {
+   "question": "Có thể biết gì về “Cảnh phiêu”?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đa số sinh ở đây: sai, họ từ khắp nơi đến."
+    },
+    {
+     "key": "B",
+     "text": "Chỉ sáng tác cuối tuần: sai, cuối tuần đi bán hàng."
+    },
+    {
+     "key": "C",
+     "text": "Sản xuất hàng loạt trong xưởng: sai, họ thuê xưởng làm phòng sáng tác."
+    },
+    {
+     "key": "D",
+     "text": "Kết hợp truyền thống với hiện đại: đúng, 融为一体."
+    }
+   ]
+  },
+  "q22": {
+   "question": "Chôn lấp nhiều bã cà phê gây hậu quả gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ô nhiễm sông gần đó: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Làm khí hậu nóng nhanh hơn: đúng, 加剧气候变暖."
+    },
+    {
+     "key": "C",
+     "text": "Có mùi khó chịu: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Làm đất khô: sai, bã còn làm phân bón."
+    }
+   ]
+  },
+  "q23": {
+   "question": "Để bã cà phê trong tủ lạnh để làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tăng mùi thơm thức ăn: sai."
+    },
+    {
+     "key": "B",
+     "text": "Chống mốc: sai, chính bã dễ bị mốc."
+    },
+    {
+     "key": "C",
+     "text": "Giữ thực phẩm lâu hơn: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Khử mùi lạ: đúng, 吸附异味."
+    }
+   ]
+  },
+  "q24": {
+   "question": "Đồ thể thao làm từ sợi bã cà phê có ưu điểm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Màu tươi, khó phai: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Thoáng, giảm mùi mồ hôi: đúng, 不仅透气，还能减轻汗味."
+    },
+    {
+     "key": "C",
+     "text": "Giữ ấm tốt: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Rẻ và bền: bài không nói."
+    }
+   ]
+  },
+  "q25": {
+   "question": "Nguyên nhân chính khiến tỷ lệ thu hồi thấp là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Kỹ thuật chế biến lạc hậu: sai, đã làm được cốc, nội thất, sợi."
+    },
+    {
+     "key": "B",
+     "text": "Người dân thiếu ý thức: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Khó bán sản phẩm: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Chi phí vận chuyển quá cao: đúng, 症结在于运输."
+    }
+   ]
+  },
+  "q26": {
+   "question": "Vì sao CV không nên viết quá dài?",
+   "options": [
+    {
+     "key": "A",
+     "text": "In tốn tiền: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Người tuyển dụng đọc rất nhanh: đúng, 不过十几秒."
+    },
+    {
+     "key": "C",
+     "text": "Dễ lộ khuyết điểm: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Công ty quy định số chữ: bài không nói."
+    }
+   ]
+  },
+  "q27": {
+   "question": "Khi tả thành tích công việc nên làm thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nhấn mạnh mình có trách nhiệm: sai, đó là nói chung chung."
+    },
+    {
+     "key": "B",
+     "text": "Viết khiêm tốn: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Dùng số liệu cụ thể: đúng, 用具体的数据来说话."
+    },
+    {
+     "key": "D",
+     "text": "Nhờ đồng nghiệp cũ xác nhận: bài không nói."
+    }
+   ]
+  },
+  "q28": {
+   "question": "Theo người nói, điều quan trọng nhất khi viết CV là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nội dung phải thật: đúng, 最不容忽视的是真实性."
+    },
+    {
+     "key": "B",
+     "text": "Lời văn hài hước: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Trình bày đẹp: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Kinh nghiệm phong phú: sai, CV gian dối thì giỏi mấy cũng bị loại."
+    }
+   ]
+  },
+  "q29": {
+   "question": "“Đồ ăn chỉ là một ô cửa sổ” nghĩa là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Từ cửa sổ nhìn thấy phố: hiểu theo nghĩa đen, sai."
+    },
+    {
+     "key": "B",
+     "text": "Quán nhỏ sơ sài: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Món ngon thu hút người xem: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Anh muốn qua món ăn để nói về con người: đúng, 我拍的是人."
+    }
+   ]
+  },
+  "q30": {
+   "question": "Vì sao vợ chồng già mãi không tăng giá?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sợ khách sang chỗ khác: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Được nhà nước trợ cấp: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Ngại lấy thêm tiền của hàng xóm cũ: đúng, 涨价我张不开嘴."
+    },
+    {
+     "key": "D",
+     "text": "Tiền thuê không tăng: sai, 房租翻了好几倍."
+    }
+   ]
+  },
+  "q31": {
+   "question": "Người nam lấy lòng tin của hai cụ bằng cách nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ngày nào cũng đến làm giúp: đúng, 磨豆子、刷碗，整整干了十天."
+    },
+    {
+     "key": "B",
+     "text": "Trả nhiều tiền: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Nhờ hàng xóm khuyên: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Hứa giấu tên: bài không nói."
+    }
+   ]
+  },
+  "q32": {
+   "question": "Vì sao sau này anh không công bố địa chỉ quán?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Quán hay chuyển chỗ: sai, hai cụ bán một chỗ 35 năm."
+    },
+    {
+     "key": "B",
+     "text": "Sợ làm phiền cuộc sống của chủ quán: đúng, 不能打乱别人的生活."
+    },
+    {
+     "key": "C",
+     "text": "Khán giả không quan tâm: sai, hàng trăm người kéo đến."
+    },
+    {
+     "key": "D",
+     "text": "Tránh quảng cáo miễn phí: bài không nói."
+    }
+   ]
+  },
+  "q33": {
+   "question": "Vì sao lúc đầu người nữ nhận việc này?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sốt ruột vì bố không tìm được người nối nghề: đúng, 他急得整夜睡不着……我一时冲动."
+    },
+    {
+     "key": "B",
+     "text": "Dân làng năn nỉ: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Thích đi một mình trong núi: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Lương khá: bài không nói."
+    }
+   ]
+  },
+  "q34": {
+   "question": "Đêm gặp lũ núi, chị đã làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Liều bơi sang bờ bên kia: sai, chị bị kẹt cả đêm."
+    },
+    {
+     "key": "B",
+     "text": "Giữ túi thư rất cẩn thận: đúng, 用雨衣裹得严严实实."
+    },
+    {
+     "key": "C",
+     "text": "Ngủ nhờ nhà dân: đó là chuyện những chuyến đi thường ngày."
+    },
+    {
+     "key": "D",
+     "text": "Gọi về cơ quan cầu cứu: bài không nói."
+    }
+   ]
+  },
+  "q35": {
+   "question": "Chị nói mình là “tai và mắt” của các cụ vì:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đưa các cụ lên phố khám bệnh: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Hay trò chuyện, đi dạo cùng: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Dạy dùng điện thoại: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Đọc thư và chuyển tin giúp: đúng, 有些老人不识字 nên chị 还得念给他们听."
+    }
+   ]
+  },
+  "q36": {
+   "question": "Vì sao chị không lên thành phố làm việc?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gia đình không đồng ý: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Thấy người trong núi cần mình hơn: đúng, 都有人站在那儿等我."
+    },
+    {
+     "key": "C",
+     "text": "Không quen đời sống thành phố: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Lương ở đó không cao: sai, 高薪聘请."
+    }
+   ]
+  },
+  "q37": {
+   "question": "Vì sao năm 30 tuổi anh mua kính thiên văn?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nhớ những ngày ngắm sao thuở nhỏ: đúng, 把童年找了回来."
+    },
+    {
+     "key": "B",
+     "text": "Muốn tìm tiểu hành tinh mới: chuyện đó xảy ra sau này."
+    },
+    {
+     "key": "C",
+     "text": "Bạn rủ vào nhóm: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Công việc cần: sai, anh là kế toán."
+    }
+   ]
+  },
+  "q38": {
+   "question": "Phát hiện điểm sáng di chuyển, anh làm gì trước?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nhờ đồng nghiệp xác nhận: sai."
+    },
+    {
+     "key": "B",
+     "text": "Báo cáo ngay: sai, kiểm tra xong mới dám báo."
+    },
+    {
+     "key": "C",
+     "text": "Mua lại thiết bị: sai."
+    },
+    {
+     "key": "D",
+     "text": "Kiểm tra số liệu nhiều lần: đúng, 反复核对了数据，才敢上报."
+    }
+   ]
+  },
+  "q39": {
+   "question": "Anh khuyên người mới học điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Học lớp chuyên nghiệp: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Mua thiết bị tốt nhất: sai, nhiều người mua xong bỏ xó."
+    },
+    {
+     "key": "C",
+     "text": "Nhận biết chòm sao bằng mắt thường trước: đúng, 凭肉眼就足够了."
+    },
+    {
+     "key": "D",
+     "text": "Lên núi cao quan sát: bài không khuyên vậy."
+    }
+   ]
+  },
+  "q40": {
+   "question": "Nhóm tình nguyện anh tham gia chủ yếu làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tổ chức lên núi chụp ảnh: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Kêu gọi giảm đèn ban đêm: đúng, 呼吁公园……关闭装饰性灯光."
+    },
+    {
+     "key": "C",
+     "text": "Bảo vệ chim di cư: chỉ là một tác hại được nhắc tới."
+    },
+    {
+     "key": "D",
+     "text": "Dạy trẻ em ngắm sao: bài không nói."
+    }
+   ]
+  },
+  "q41": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Thoải mái: 心情轻松."
+    },
+    {
+     "key": "B",
+     "text": "Dễ dàng, tùy tiện: 轻易放弃."
+    },
+    {
+     "key": "C",
+     "text": "Nhẹ và tiện: đúng, tả con diều làm bằng tre và giấy."
+    },
+    {
+     "key": "D",
+     "text": "Nhẹ, không nặng (mức độ): 轻微的伤."
+    }
+   ]
+  },
+  "q42": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Tin tình báo: đúng, hợp ngữ cảnh chiến tranh."
+    },
+    {
+     "key": "B",
+     "text": "Tình tiết: 故事情节."
+    },
+    {
+     "key": "C",
+     "text": "Cảnh tượng, tình cảnh: 感人的情景."
+    },
+    {
+     "key": "D",
+     "text": "Cảm xúc: 情绪低落."
+    }
+   ]
+  },
+  "q43": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Đúng giờ: 准时上课."
+    },
+    {
+     "key": "B",
+     "text": "Tạm thời, đột xuất: 临时改变."
+    },
+    {
+     "key": "C",
+     "text": "Đúng kỳ hạn: đúng, 如期举行."
+    },
+    {
+     "key": "D",
+     "text": "Bất cứ lúc nào: 随时联系."
+    }
+   ]
+  },
+  "q44": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Hùng vĩ: đúng, 场面壮观."
+    },
+    {
+     "key": "B",
+     "text": "Quyết liệt: 竞争激烈."
+    },
+    {
+     "key": "C",
+     "text": "Lớn mạnh: 队伍壮大."
+    },
+    {
+     "key": "D",
+     "text": "Mạnh mẽ: 强烈的感情."
+    }
+   ]
+  },
+  "q45": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Nhờ vả (khẩu ngữ): 拜托你了."
+    },
+    {
+     "key": "B",
+     "text": "Dựa dẫm: 依赖父母."
+    },
+    {
+     "key": "C",
+     "text": "Gửi gắm: đúng, 寄托愿望."
+    },
+    {
+     "key": "D",
+     "text": "Ủy thác: 委托律师."
+    }
+   ]
+  },
+  "q46": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Khơi dậy: 激起兴趣, phải có tân ngữ."
+    },
+    {
+     "key": "B",
+     "text": "Mọc lên, kéo lên: 太阳升起."
+    },
+    {
+     "key": "C",
+     "text": "Gây ra: 引起注意, phải có tân ngữ."
+    },
+    {
+     "key": "D",
+     "text": "Nổi lên, thành trào lưu: đúng, 悄然兴起."
+    }
+   ]
+  },
+  "q47": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Tràn đầy: 充满信心."
+    },
+    {
+     "key": "B",
+     "text": "Thỏa mãn: đúng, 满足愿望."
+    },
+    {
+     "key": "C",
+     "text": "Phù hợp với: 符合要求."
+    },
+    {
+     "key": "D",
+     "text": "Có đủ: 具备条件."
+    }
+   ]
+  },
+  "q48": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Huy động: 调动积极性."
+    },
+    {
+     "key": "B",
+     "text": "Phát động: 发动群众."
+    },
+    {
+     "key": "C",
+     "text": "Sức đẩy: là danh từ, không mang tân ngữ."
+    },
+    {
+     "key": "D",
+     "text": "Kéo theo: đúng, 带动产业发展."
+    }
+   ]
+  },
+  "q49": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Mờ: 视线模糊."
+    },
+    {
+     "key": "B",
+     "text": "Trống: 一片空白."
+    },
+    {
+     "key": "C",
+     "text": "Bừa bãi: đúng, 一片狼藉."
+    },
+    {
+     "key": "D",
+     "text": "Thảm hại (người): 样子狼狈."
+    }
+   ]
+  },
+  "q50": {
+   "options": [
+    {
+     "key": "A",
+     "text": "Xong: 准备完毕."
+    },
+    {
+     "key": "B",
+     "text": "Đầy đủ, nguyên vẹn: là tính từ."
+    },
+    {
+     "key": "C",
+     "text": "Đầy đủ: là tính từ, 设施完备."
+    },
+    {
+     "key": "D",
+     "text": "Hoàn thiện: đúng, 完善管理制度."
+    }
+   ]
+  },
+  "q51": {
+   "why": "Trước chỗ trống là 倘若钢绳突然断裂, sau là dấu hỏi. Cần câu hỏi về nỗi lo.",
+   "options": [
+    {
+     "key": "A",
+     "text": "hành khách nên kiên nhẫn chờ chuyến sau"
+    },
+    {
+     "key": "B",
+     "text": "nhà chọc trời theo đó mọc lên"
+    },
+    {
+     "key": "C",
+     "text": "nó sẽ tự động kẹp chặt ray hai bên"
+    },
+    {
+     "key": "D",
+     "text": "đám đông vây xem kêu lên kinh hãi"
+    },
+    {
+     "key": "E",
+     "text": "thang máy có rơi thẳng xuống không"
+    },
+    {
+     "key": "F",
+     "text": "bất kỳ sợi nào trong đó cũng đủ chịu toàn bộ trọng lượng"
+    }
+   ]
+  },
+  "q52": {
+   "why": "Vế trước nói có 4 đến 8 sợi cáp, vế sau dùng 其中任何一根 để nói từng sợi.",
+   "options": [
+    {
+     "key": "A",
+     "text": "hành khách nên kiên nhẫn chờ chuyến sau"
+    },
+    {
+     "key": "B",
+     "text": "nhà chọc trời theo đó mọc lên"
+    },
+    {
+     "key": "C",
+     "text": "nó sẽ tự động kẹp chặt ray hai bên"
+    },
+    {
+     "key": "D",
+     "text": "đám đông vây xem kêu lên kinh hãi"
+    },
+    {
+     "key": "E",
+     "text": "thang máy có rơi thẳng xuống không"
+    },
+    {
+     "key": "F",
+     "text": "bất kỳ sợi nào trong đó cũng đủ chịu toàn bộ trọng lượng"
+    }
+   ]
+  },
+  "q53": {
+   "why": "Ông ra lệnh chặt sợi dây duy nhất, câu tiếp là phản ứng của người xem.",
+   "options": [
+    {
+     "key": "A",
+     "text": "hành khách nên kiên nhẫn chờ chuyến sau"
+    },
+    {
+     "key": "B",
+     "text": "nhà chọc trời theo đó mọc lên"
+    },
+    {
+     "key": "C",
+     "text": "nó sẽ tự động kẹp chặt ray hai bên"
+    },
+    {
+     "key": "D",
+     "text": "đám đông vây xem kêu lên kinh hãi"
+    },
+    {
+     "key": "E",
+     "text": "thang máy có rơi thẳng xuống không"
+    },
+    {
+     "key": "F",
+     "text": "bất kỳ sợi nào trong đó cũng đủ chịu toàn bộ trọng lượng"
+    }
+   ]
+  },
+  "q54": {
+   "why": "一旦……，它便会……: điều kiện và phản ứng tự động của bộ kẹp an toàn.",
+   "options": [
+    {
+     "key": "A",
+     "text": "hành khách nên kiên nhẫn chờ chuyến sau"
+    },
+    {
+     "key": "B",
+     "text": "nhà chọc trời theo đó mọc lên"
+    },
+    {
+     "key": "C",
+     "text": "nó sẽ tự động kẹp chặt ray hai bên"
+    },
+    {
+     "key": "D",
+     "text": "đám đông vây xem kêu lên kinh hãi"
+    },
+    {
+     "key": "E",
+     "text": "thang máy có rơi thẳng xuống không"
+    },
+    {
+     "key": "F",
+     "text": "bất kỳ sợi nào trong đó cũng đủ chịu toàn bộ trọng lượng"
+    }
+   ]
+  },
+  "q55": {
+   "why": "Tầng cao trở nên có giá, nên nhà chọc trời 随之 mọc lên. Đáp án A thừa.",
+   "options": [
+    {
+     "key": "A",
+     "text": "hành khách nên kiên nhẫn chờ chuyến sau"
+    },
+    {
+     "key": "B",
+     "text": "nhà chọc trời theo đó mọc lên"
+    },
+    {
+     "key": "C",
+     "text": "nó sẽ tự động kẹp chặt ray hai bên"
+    },
+    {
+     "key": "D",
+     "text": "đám đông vây xem kêu lên kinh hãi"
+    },
+    {
+     "key": "E",
+     "text": "thang máy có rơi thẳng xuống không"
+    },
+    {
+     "key": "F",
+     "text": "bất kỳ sợi nào trong đó cũng đủ chịu toàn bộ trọng lượng"
+    }
+   ]
+  },
+  "q56": {
+   "why": "Ngựa bỏ đi là chuyện xui, nên hàng xóm đến an ủi. Câu sau có 却 tả thái độ khác của ông.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thế là Tái ông quyết định dọn vào thành ở"
+    },
+    {
+     "key": "B",
+     "text": "hàng xóm lần lượt đến nhà an ủi"
+    },
+    {
+     "key": "C",
+     "text": "hai cha con giữ được tính mạng"
+    },
+    {
+     "key": "D",
+     "text": "nhưng ai biết được đây lại không phải chuyện tốt"
+    },
+    {
+     "key": "E",
+     "text": "để lại tật suốt đời"
+    },
+    {
+     "key": "F",
+     "text": "còn dẫn về một con tuấn mã hiếm có"
+    }
+   ]
+  },
+  "q57": {
+   "why": "Trước chỗ trống có 固然, cần vế chuyển ý bắt đầu bằng 可.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thế là Tái ông quyết định dọn vào thành ở"
+    },
+    {
+     "key": "B",
+     "text": "hàng xóm lần lượt đến nhà an ủi"
+    },
+    {
+     "key": "C",
+     "text": "hai cha con giữ được tính mạng"
+    },
+    {
+     "key": "D",
+     "text": "nhưng ai biết được đây lại không phải chuyện tốt"
+    },
+    {
+     "key": "E",
+     "text": "để lại tật suốt đời"
+    },
+    {
+     "key": "F",
+     "text": "còn dẫn về một con tuấn mã hiếm có"
+    }
+   ]
+  },
+  "q58": {
+   "why": "Trước chỗ trống có 不但, cần vế có 还.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thế là Tái ông quyết định dọn vào thành ở"
+    },
+    {
+     "key": "B",
+     "text": "hàng xóm lần lượt đến nhà an ủi"
+    },
+    {
+     "key": "C",
+     "text": "hai cha con giữ được tính mạng"
+    },
+    {
+     "key": "D",
+     "text": "nhưng ai biết được đây lại không phải chuyện tốt"
+    },
+    {
+     "key": "E",
+     "text": "để lại tật suốt đời"
+    },
+    {
+     "key": "F",
+     "text": "còn dẫn về một con tuấn mã hiếm có"
+    }
+   ]
+  },
+  "q59": {
+   "why": "Ngã ngựa dẫn tới tật ở chân. Phía sau có 因腿疾 xác nhận.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thế là Tái ông quyết định dọn vào thành ở"
+    },
+    {
+     "key": "B",
+     "text": "hàng xóm lần lượt đến nhà an ủi"
+    },
+    {
+     "key": "C",
+     "text": "hai cha con giữ được tính mạng"
+    },
+    {
+     "key": "D",
+     "text": "nhưng ai biết được đây lại không phải chuyện tốt"
+    },
+    {
+     "key": "E",
+     "text": "để lại tật suốt đời"
+    },
+    {
+     "key": "F",
+     "text": "còn dẫn về một con tuấn mã hiếm có"
+    }
+   ]
+  },
+  "q60": {
+   "why": "Người con được miễn đi lính nên kết quả là giữ được mạng. Đáp án A thừa vì bài không nói chuyển nhà.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thế là Tái ông quyết định dọn vào thành ở"
+    },
+    {
+     "key": "B",
+     "text": "hàng xóm lần lượt đến nhà an ủi"
+    },
+    {
+     "key": "C",
+     "text": "hai cha con giữ được tính mạng"
+    },
+    {
+     "key": "D",
+     "text": "nhưng ai biết được đây lại không phải chuyện tốt"
+    },
+    {
+     "key": "E",
+     "text": "để lại tật suốt đời"
+    },
+    {
+     "key": "F",
+     "text": "còn dẫn về một con tuấn mã hiếm có"
+    }
+   ]
+  },
+  "q61": {
+   "question": "So với bạn bè, quan hệ “đáp tử”:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Không cần đầu tư tình cảm lâu dài: đúng, 无须为维系感情而费心."
+    },
+    {
+     "key": "B",
+     "text": "Phải biết gia cảnh nhau: sai, 不必打听."
+    },
+    {
+     "key": "C",
+     "text": "Thường kéo dài nhiều năm: sai, xong việc là 各奔东西."
+    },
+    {
+     "key": "D",
+     "text": "Cùng nhau chịu hoạn nạn: sai, đó là bạn bè."
+    }
+   ]
+  },
+  "q62": {
+   "question": "Đoạn ba chủ yếu phân tích:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vì sao người trẻ bận: chỉ là một chi tiết."
+    },
+    {
+     "key": "B",
+     "text": "Vì sao “đáp tử” phổ biến: đúng, xa quê, bạn cũ phân tán, bận việc."
+    },
+    {
+     "key": "C",
+     "text": "Cái hay của đời sống đô thị: sai."
+    },
+    {
+     "key": "D",
+     "text": "Rủi ro giao tiếp trên mạng: nằm ở đoạn cuối."
+    }
+   ]
+  },
+  "q63": {
+   "question": "Các học giả lo rằng người ta có thể:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mất kiên nhẫn vun đắp tình cảm sâu: đúng, 丧失经营深厚感情的耐心."
+    },
+    {
+     "key": "B",
+     "text": "Sợ nơi công cộng: sai."
+    },
+    {
+     "key": "C",
+     "text": "Lên mạng quá nhiều: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Ngày càng lười làm việc: bài không nói."
+    }
+   ]
+  },
+  "q64": {
+   "question": "Khi tìm “đáp tử”, tác giả nhắc cần:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sớm thành bạn lâu dài: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Chú ý an toàn cá nhân: đúng, 切勿随意透露个人住址."
+    },
+    {
+     "key": "C",
+     "text": "Thỏa thuận chia tiền trước: bài không nói, chỉ khuyên đừng dính tới tiền."
+    },
+    {
+     "key": "D",
+     "text": "Giới thiệu kỹ về mình: sai, không nên tiết lộ."
+    }
+   ]
+  },
+  "q65": {
+   "question": "So với tập bằng máy, ưu thế của liệu pháp làm vườn là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thay hẳn được phẫu thuật: sai, 绝不能取代."
+    },
+    {
+     "key": "B",
+     "text": "Không cần chuyên gia: sai, 在专业人员的指导下."
+    },
+    {
+     "key": "C",
+     "text": "Chữa khỏi nhanh: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Dễ giúp người bệnh kiên trì: đúng, 患者因而更愿意坚持."
+    }
+   ]
+  },
+  "q66": {
+   "question": "Ví dụ chàng trai trẻ để nói rằng liệu pháp này:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hợp với mọi lứa tuổi: sai."
+    },
+    {
+     "key": "B",
+     "text": "Luyện được tay trái: chỉ là chi tiết."
+    },
+    {
+     "key": "C",
+     "text": "Giúp lấy lại niềm tin sống: đúng, 自己并不是一个只能被照顾的人."
+    },
+    {
+     "key": "D",
+     "text": "Tăng thu nhập: sai."
+    }
+   ]
+  },
+  "q67": {
+   "question": "“佐证” ở đoạn bốn có thể hiểu là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Kết luận nghiên cứu trái ngược: sai, số liệu phía sau ủng hộ."
+    },
+    {
+     "key": "B",
+     "text": "Bằng chứng ủng hộ một ý kiến: đúng."
+    },
+    {
+     "key": "C",
+     "text": "Vấn đề cần bàn thêm: sai."
+    },
+    {
+     "key": "D",
+     "text": "Cách cải thiện môi trường: sai."
+    }
+   ]
+  },
+  "q68": {
+   "question": "Về liệu pháp làm vườn, câu nào đúng?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hiệu quả hơn thuốc: sai, chỉ là hỗ trợ."
+    },
+    {
+     "key": "B",
+     "text": "Chủ yếu chữa mất trí nhớ: sai, dùng cho nhiều người bệnh."
+    },
+    {
+     "key": "C",
+     "text": "Có thể bất lợi với người dị ứng: đúng, 对花粉过敏者."
+    },
+    {
+     "key": "D",
+     "text": "Chỉ có ở bệnh viện: sai, cả trường học, nhà tù, công ty."
+    }
+   ]
+  },
+  "q69": {
+   "question": "Lúc đầu trà sáng được ưa chuộng vì:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Rẻ mà no bụng: đúng, 只收取微薄的费用……再吃两个包子."
+    },
+    {
+     "key": "B",
+     "text": "Trà lâu sang trọng: đó là giai đoạn sau."
+    },
+    {
+     "key": "C",
+     "text": "Hợp thói quen của vua: sai."
+    },
+    {
+     "key": "D",
+     "text": "Điểm tâm phong phú: đó là giai đoạn sau."
+    }
+   ]
+  },
+  "q70": {
+   "question": "Tùy tùng của Càn Long gõ ngón tay lên bàn để:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tỏ ý đã no: sai."
+    },
+    {
+     "key": "B",
+     "text": "Giục vua rời đi: sai."
+    },
+    {
+     "key": "C",
+     "text": "Nhắc phục vụ thêm nước: sai, thêm nước thì mở nắp ấm."
+    },
+    {
+     "key": "D",
+     "text": "Tỏ lòng kính trọng mà không lộ thân phận: đúng, 代替下跪."
+    }
+   ]
+  },
+  "q71": {
+   "question": "Uống trà sáng muốn thêm nước thì làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mở nắp ấm trà: đúng, 将壶盖掀开."
+    },
+    {
+     "key": "B",
+     "text": "Gọi to phục vụ: sai, 无须开口."
+    },
+    {
+     "key": "C",
+     "text": "Gõ nhẹ ngón tay: đó là lời cảm ơn."
+    },
+    {
+     "key": "D",
+     "text": "Mang ấm ra quầy: bài không nói."
+    }
+   ]
+  },
+  "q72": {
+   "question": "Tác giả thấy trà sáng Quảng Đông đáng quý ở chỗ:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giữ trọn lễ nghi đời Thanh: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Giá hợp với công nhân: đó là ngày xưa."
+    },
+    {
+     "key": "C",
+     "text": "Thúc đẩy thương nghiệp: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Giúp người ta sống chậm bên gia đình: đúng, 愿意为家人停留半日."
+    }
+   ]
+  },
+  "q73": {
+   "question": "Khi đó việc làm thuốc mới “cấp bách” vì:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sách y cổ sắp thất truyền: sai."
+    },
+    {
+     "key": "B",
+     "text": "Giá thảo dược tăng: bài không nói."
+    },
+    {
+     "key": "C",
+     "text": "Thuốc cũ đã mất tác dụng: đúng, 逐渐失效."
+    },
+    {
+     "key": "D",
+     "text": "Người bệnh từ chối chữa: sai."
+    }
+   ]
+  },
+  "q74": {
+   "question": "Câu trong sách cổ gợi ý bà Đồ U U:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đổi sang loại cỏ khác: sai, vẫn dùng thanh hao."
+    },
+    {
+     "key": "B",
+     "text": "Tránh chiết xuất ở nhiệt độ cao: đúng, 高温破坏了其中的有效成分."
+    },
+    {
+     "key": "C",
+     "text": "Sắc lâu hơn: sai, ngược lại."
+    },
+    {
+     "key": "D",
+     "text": "Tăng lượng thanh hao: bài không nói."
+    }
+   ]
+  },
+  "q75": {
+   "question": "Bà và đồng nghiệp “lấy thân thử thuốc” cho thấy họ:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cũng mắc sốt rét: bài không nói."
+    },
+    {
+     "key": "B",
+     "text": "Không tin thuốc mới: sai."
+    },
+    {
+     "key": "C",
+     "text": "Thiếu kinh nghiệm: sai."
+    },
+    {
+     "key": "D",
+     "text": "Có tinh thần hy sinh vì khoa học: đúng, 为了不耽误治疗时机."
+    }
+   ]
+  },
+  "q76": {
+   "question": "Bài viết chủ yếu nói về:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Quá trình tìm ra artemisinin: đúng, kể từ nhu cầu đến khi thành công."
+    },
+    {
+     "key": "B",
+     "text": "Cách lây và phòng sốt rét: chỉ là bối cảnh."
+    },
+    {
+     "key": "C",
+     "text": "Tiêu chuẩn xét giải Nobel: sai."
+    },
+    {
+     "key": "D",
+     "text": "Việc chỉnh lý sách y cổ: sai."
+    }
+   ]
+  },
+  "q77": {
+   "question": "Câu thơ của Tô Thức cho thấy ông:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nghèo không có thịt ăn: hiểu sai, đây là cách nói so sánh."
+    },
+    {
+     "key": "B",
+     "text": "Phản đối làm nhà bằng tre: sai."
+    },
+    {
+     "key": "C",
+     "text": "Rất coi trọng việc nơi ở có tre: đúng, 不可居无竹."
+    },
+    {
+     "key": "D",
+     "text": "Thích mở tiệc trong rừng tre: bài không nói."
+    }
+   ]
+  },
+  "q78": {
+   "question": "Tre “từng đốt vươn lên” tượng trưng cho:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tinh thần không khuất phục trước áp lực: đúng, 寓意在压力面前绝不屈服."
+    },
+    {
+     "key": "B",
+     "text": "Thái độ khiêm tốn: đó là nghĩa của thân rỗng."
+    },
+    {
+     "key": "C",
+     "text": "Mức sống tăng: nghĩa hay gặp nhưng bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Gia đình đoàn kết: sai."
+    }
+   ]
+  },
+  "q79": {
+   "question": "Theo đoạn ba, một số nơi miền Nam trồng tre để:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mừng thọ: sai."
+    },
+    {
+     "key": "B",
+     "text": "Làm nhạc cụ bán: chỉ nhắc cây sáo."
+    },
+    {
+     "key": "C",
+     "text": "Sau này làm nhà cho con: đúng, 待其成年，便用这些竹子盖房成家."
+    },
+    {
+     "key": "D",
+     "text": "Chống xói mòn: bài không nói."
+    }
+   ]
+  },
+  "q80": {
+   "question": "Tre hợp thay nhựa chủ yếu vì:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đắt hơn nhựa nhiều: sai, 既环保又经济."
+    },
+    {
+     "key": "B",
+     "text": "Mọc nhanh và mọc lại liên tục: đúng, 根茎会再度发芽，无须重新栽种."
+    },
+    {
+     "key": "C",
+     "text": "Trồng ở mọi khí hậu: bài không nói."
+    },
+    {
+     "key": "D",
+     "text": "Cứng bền hơn nhựa: bài không nói."
+    }
+   ]
+  },
+  "q81": {
+   "grammar": [
+    {
+     "pattern": "不得不……",
+     "use": "Đành phải…: việc ngoài ý muốn.",
+     "example": "由于公司安排，我下个月15号要调到上海工作，不得不提前离开这里。\n[py] Yóuyú gōngsī ānpái, wǒ xiàgèyuè 15 hào yào diào dào Shànghǎi gōngzuò, bùdébù tíqián líkāi zhèlǐ."
+    },
+    {
+     "pattern": "不知道是否可以……",
+     "use": "Không biết có thể… không: cách đề nghị lịch sự.",
+     "example": "不知道是否可以这样处理：我先把下个月的房租照常交给您，同时在网上发布租房信息，也问问身边的同事和朋友。\n[py] Bù zhīdào shìfǒu kěyǐ zhèyàng chǔlǐ: wǒ xiān bǎ xiàgèyuè de fángzū zhàocháng jiāogěi nín, tóngshí zài wǎngshàng fābù zūfáng xìnxī, yě wènwèn shēnbiān de tóngshì hé péngyǒu."
+    }
+   ],
+   "words": [],
+   "sample": "张先生：\n[py] Zhāngxiānshēng:\n[vi] Anh Trương:\n您好！我是住在302房间的小黎。有一件事想跟您商量。\n[py] Nínhǎo! Wǒ shì zhù zài 302 fángjiān de Xiǎolí. Yǒu yíjiàn shì xiǎng gēn nín shāngliáng.\n[vi] Chào anh! Em là Tiểu Lê ở phòng 302. Có một việc em muốn trao đổi với anh.\n由于公司安排，我下个月15号要调到上海工作，不得不提前离开这里。我们的合同到6月底才到期，还差三个月左右。我知道提前退租是我的责任，给您添了麻烦，实在抱歉。\n[py] Yóuyú gōngsī ānpái, wǒ xiàgèyuè 15 hào yào diào dào Shànghǎi gōngzuò, bùdébù tíqián líkāi zhèlǐ. Wǒmen de hétóng dào 6 yuèdǐ cái dàoqī, hái chà sāngè yuè zuǒyòu. Wǒ zhīdào tíqián tuìzū shì wǒ de zérèn, gěi nín tiān le máfán, shízài bàoqiàn.\n[vi] Do công ty sắp xếp, ngày 15 tháng sau em phải chuyển đến Thượng Hải làm việc nên đành rời khỏi đây sớm. Hợp đồng của chúng ta đến cuối tháng 6 mới hết, còn khoảng ba tháng. Em biết trả nhà sớm là lỗi của em, gây phiền cho anh, em thật sự xin lỗi.\n不知道是否可以这样处理：我先把下个月的房租照常交给您，同时在网上发布租房信息，也问问身边的同事和朋友。如果您也有认识的人想租房，麻烦您帮忙介绍一下。这套房子阳光好，离地铁近，家具也都保护得很好，应该很快就能找到合适的租客。周末我都在家，随时可以带人看房。搬走以前，我会把房间打扫干净。\n[py] Bù zhīdào shìfǒu kěyǐ zhèyàng chǔlǐ: wǒ xiān bǎ xiàgèyuè de fángzū zhàocháng jiāogěi nín, tóngshí zài wǎngshàng fābù zūfáng xìnxī, yě wènwèn shēnbiān de tóngshì hé péngyǒu. Rúguǒ nín yě yǒu rènshí de rén xiǎng zūfáng, máfán nín bāngmáng jièshào yíxià. Zhè tào fángzi yángguāng hǎo, lí dìtiě jìn, jiājù yě dōu bǎohù de hěn hǎo, yīnggāi hěnkuài jiù néng zhǎodào héshì de zūkè. Zhōumò wǒ dōu zàijiā, suíshí kěyǐ dài rén kàn fáng. Bānzǒu yǐqián, wǒhuì bǎ fángjiān dǎsǎo gānjìng.\n[vi] Không biết có thể làm thế này không: em vẫn trả tiền nhà tháng sau như thường, đồng thời đăng tin cho thuê trên mạng và hỏi thêm đồng nghiệp, bạn bè. Nếu anh có người quen muốn thuê, nhờ anh giới thiệu giúp. Căn nhà này nhiều nắng, gần tàu điện ngầm, đồ đạc cũng giữ gìn tốt, chắc sẽ sớm tìm được người thuê phù hợp. Cuối tuần em đều ở nhà, lúc nào cũng có thể đưa người đến xem. Trước khi chuyển đi em sẽ dọn sạch phòng.\n您看这样行不行？如果有别的要求，请告诉我，我们再商量。谢谢您这一年来的照顾！\n[py] Nín kàn zhèyàng xíngbùxíng? Rúguǒ yǒu biéde yāoqiú, qǐng gàosù wǒ, wǒmen zài shāngliáng. Xièxiènín zhè yìnián lái de zhàogù!\n[vi] Anh thấy vậy có được không? Nếu có yêu cầu gì khác, anh cứ nói để mình bàn thêm. Cảm ơn anh đã quan tâm em suốt một năm qua!\n小黎\n[py] Xiǎolí\n[vi] Tiểu Lê",
+   "question": "Nhà bạn thuê còn ba tháng nữa mới hết hạn, nhưng vì điều chuyển công tác, tháng sau bạn phải rời thành phố. Hãy nhắn WeChat cho chủ nhà là anh Trương, nói rõ tình hình, xin trả nhà sớm và nhờ anh cùng tìm người thuê mới. Ít nhất 150 chữ."
+  },
+  "q82": {
+   "grammar": [
+    {
+     "pattern": "从长远来看",
+     "use": "Xét về lâu dài: mở ý kết của bài.",
+     "example": "从长远来看，一个人只有做自己喜欢的事，才能坚持几十年，遇到困难也不会轻易放弃。\n[py] Cóng chángyuǎn láikàn, yígè rén zhǐyǒu zuò zìjǐ xǐhuān de shì, cáinéng jiānchí jǐshínián, yùdàokùnnán yě búhuì qīngyì fàngqì."
+    },
+    {
+     "pattern": "毕竟",
+     "use": "Dù sao thì, suy cho cùng: nêu lý do ai cũng phải thừa nhận.",
+     "example": "毕竟，毕业以后要靠工作来养活自己，完全不考虑就业也是不现实的。\n[py] Bìjìng, bìyè yǐhòu yào kào gōngzuò lái yǎnghuó zìjǐ, wánquán bù kǎolǜ jiùyè yě shì bú xiànshí de."
+    }
+   ],
+   "words": [],
+   "sample": "每年高考以后，很多家庭都会为选专业的事争论不休：孩子想学自己喜欢的，父母却希望他选一个好找工作的。如果是我，我会优先选择自己喜欢的专业。\n[py] Měinián gāokǎo yǐhòu, hěnduō jiātíng dōu huì wèi xuǎn zhuānyè de shì zhēnglùnbùxiū: háizi xiǎng xué zìjǐ xǐhuān de, fùmǔ què xīwàng tā xuǎn yígè hǎozhǎo gōngzuò de. Rúguǒ shì wǒ, wǒhuì yōuxiānxuǎnzé zìjǐ xǐhuān de zhuānyè.\n[vi] Mỗi năm sau kỳ thi đại học, nhiều gia đình lại tranh cãi về việc chọn ngành: con muốn học ngành mình thích, bố mẹ lại mong con chọn ngành dễ xin việc. Nếu là tôi, tôi sẽ ưu tiên ngành mình thích.\n首先，兴趣是学习的动力。大学四年并不短，如果每天面对的都是自己不喜欢的内容，学习就会变成一种痛苦，成绩也不会好。我的表姐听父母的话学了会计，结果天天发愁，大三的时候还是换了专业，白白耽误了两年时间。其次，从就业的角度来看，现在热门的专业，四年以后未必仍旧热门。前几年大家都抢着学的一些专业，现在已经人太多了，找工作反而更难。\n[py] Shǒuxiān, xìngqù shì xuéxí de dònglì. Dàxué sìnián bìng bù duǎn, rúguǒ měitiān miànduì de dōu shì zìjǐ bù xǐhuān de nèiróng, xuéxí jiù huì biànchéng yìzhǒng tòngkǔ, chéngjì yě búhuì hǎo. Wǒ de biǎojiě tīng fùmǔ dehuà xué le kuàijì, jiéguǒ tiāntiān fāchóu, dàsān de shíhòu háishì huàn le zhuānyè, báibái dānwù le liǎngnián shíjiān. Qícì, cóng jiùyè de jiǎodù láikàn, xiànzài rèmén de zhuānyè, sìnián yǐhòu wèibì réngjiù rèmén. Qián jǐnián dàjiā dōu qiǎng zhe xué de yìxiē zhuānyè, xiànzài yǐjīng rén tài duō le, zhǎo gōngzuò fǎn'ér gèng nán.\n[vi] Trước hết, sở thích là động lực học tập. Bốn năm đại học không ngắn, nếu ngày nào cũng phải học thứ mình không thích thì việc học thành nỗi khổ, kết quả cũng không tốt. Chị họ tôi nghe lời bố mẹ học kế toán, kết quả ngày nào cũng buồn rầu, đến năm ba vẫn đổi ngành, phí mất hai năm. Thứ hai, xét về việc làm, ngành hiện giờ đang hot thì bốn năm sau chưa chắc vẫn hot. Vài ngành mấy năm trước ai cũng tranh nhau học nay đã quá đông người, tìm việc lại càng khó.\n当然，我也理解父母的担忧。毕竟，毕业以后要靠工作来养活自己，完全不考虑就业也是不现实的。所以，在选择喜欢的专业的同时，我会提前了解这个行业需要什么样的人才，利用假期去实习，多学一门外语或者一项技术，让自己更有竞争力。\n[py] Dāngrán, wǒ yě lǐjiě fùmǔ de dānyōu. Bìjìng, bìyè yǐhòu yào kào gōngzuò lái yǎnghuó zìjǐ, wánquán bù kǎolǜ jiùyè yě shì bú xiànshí de. Suǒyǐ, zài xuǎnzé xǐhuān de zhuānyè de tóngshí, wǒhuì tíqián liǎojiě zhège hángyè xūyào shénmeyàng de réncái, lìyòng jiàqī qù shíxí, duō xué yìmén wàiyǔ huòzhě yíxiàng jìshù, ràng zìjǐ gèng yǒu jìngzhēnglì.\n[vi] Tất nhiên, tôi cũng hiểu nỗi lo của bố mẹ. Dù sao tốt nghiệp rồi phải nhờ công việc để nuôi sống bản thân, hoàn toàn không nghĩ đến việc làm cũng là không thực tế. Vì vậy, cùng với việc chọn ngành mình thích, tôi sẽ tìm hiểu trước xem ngành đó cần người thế nào, tranh thủ kỳ nghỉ đi thực tập, học thêm một ngoại ngữ hoặc một kỹ năng để mình có sức cạnh tranh hơn.\n从长远来看，一个人只有做自己喜欢的事，才能坚持几十年，遇到困难也不会轻易放弃。总之，兴趣决定方向，能力决定能走多远。最理想的情况是，在自己喜欢的领域里，努力成为别人需要的人。\n[py] Cóng chángyuǎn láikàn, yígè rén zhǐyǒu zuò zìjǐ xǐhuān de shì, cáinéng jiānchí jǐshínián, yùdàokùnnán yě búhuì qīngyì fàngqì. Zǒngzhī, xìngqù juédìng fāngxiàng, nénglì juédìng néng zǒu duō yuǎn. Zuì lǐxiǎng de qíngkuàng shì, zài zìjǐ xǐhuān de lǐngyù lǐ, nǔlì chéngwéi biérén xūyào de rén.\n[vi] Về lâu dài, một người chỉ khi làm việc mình thích mới bền bỉ được mấy chục năm, gặp khó khăn cũng không dễ bỏ cuộc. Tóm lại, sở thích quyết định hướng đi, năng lực quyết định đi được bao xa. Lý tưởng nhất là trong lĩnh vực mình thích, cố gắng trở thành người mà người khác cần.",
+   "question": "Khi chọn ngành đại học, có người cho rằng nên chọn ngành mình thích, có người cho rằng nên chọn ngành dễ xin việc. Nếu là bạn, bạn chọn thế nào? Hãy nêu quan điểm về sở thích, việc làm, phát triển lâu dài. Ít nhất 300 chữ."
+  }
+ },
+ "grammar": [
+  {
+   "pattern": "方式副词：不禁",
+   "form": "主语 + 不禁 + 动词 / 形容词 (+ 起来)",
+   "use": "“không nén được, bất giác”: cảm xúc hay hành động tự nhiên bật ra, không kiềm được.",
+   "note": "Đứng sau chủ ngữ, trước động từ như 笑, 哭, 想起, 感叹. Không dùng ở cuối câu.\nDùng nhiều trong văn viết, nghĩa gần 忍不住. 忍不住 có thể đứng cuối câu, 不禁 thì không.",
+   "examples": [
+    "看到这里，他不禁流下了眼泪。\n[py] Kàndào zhèlǐ, tā bùjīn liúxià le yǎnlèi.\n[vi] Xem đến đây, anh ấy bất giác rơi nước mắt.",
+    "听了他的话，我不禁想起了小时候。\n[py] Tīng le tā dehuà, wǒ bùjīn xiǎngqǐ le xiǎoshíhòu.\n[vi] Nghe anh ấy nói, tôi bất giác nhớ về hồi nhỏ."
+   ],
+   "mistakes": [
+    {
+     "wrong": "我想笑，实在不禁。",
+     "right": "我想笑，实在忍不住。",
+     "why": "不禁 không đứng một mình ở cuối câu."
+    }
+   ]
+  },
+  {
+   "pattern": "时间副词：仍旧",
+   "form": "主语 + 仍旧 + 动词 / 形容词",
+   "use": "“vẫn, vẫn như cũ”: tình trạng cũ không thay đổi.",
+   "note": "Đứng sau chủ ngữ, trước động từ. Hay đi với vế nhượng bộ 虽然, 尽管, 过了……年.\n仍旧, 依旧, 仍然 gần nghĩa nhau, đều dùng nhiều trong văn viết; khẩu ngữ dùng 还是.",
+   "examples": [
+    "他已经七十岁了，仍旧每天跑步。\n[py] Tā yǐjīng qīshísuì le, réngjiù měitiān pǎobù.\n[vi] Ông đã 70 tuổi mà vẫn chạy bộ mỗi ngày.",
+    "虽然下着雨，比赛仍旧进行。\n[py] Suīrán xiàzheyǔ, bǐsài réngjiù jìnxíng.\n[vi] Tuy trời mưa, trận đấu vẫn diễn ra."
+   ],
+   "mistakes": [
+    {
+     "wrong": "他仍旧突然走了。",
+     "right": "他突然走了。",
+     "why": "仍旧 chỉ trạng thái kéo dài, không đi với việc xảy ra đột ngột."
+    }
+   ]
+  },
+  {
+   "pattern": "介词：除（……外）",
+   "form": "除 + 名词 / 动词 + 外 / 以外 / 之外，都 / 还 ……",
+   "use": "“ngoài… ra”: loại trừ (đi với 都) hoặc bổ sung (đi với 还, 也).",
+   "note": "Đứng đầu câu, sau đó là dấu phẩy. 除 là dạng văn viết của 除了, thường phải có 外 đi kèm.\n除A外，都…… = trừ A ra, tất cả đều. 除A外，还…… = ngoài A, còn thêm.",
+   "examples": [
+    "除星期一外，博物馆每天都开放。\n[py] Chú xīngqīyī wài, bówùguǎn měitiān dōu kāifàng.\n[vi] Trừ thứ Hai ra, bảo tàng mở cửa hằng ngày.",
+    "除中文外，他还会说英语和法语。\n[py] Chú Zhōngwén wài, tā hái huì shuō yīngyǔ hé fǎyǔ.\n[vi] Ngoài tiếng Trung, anh ấy còn biết nói tiếng Anh và tiếng Pháp."
+   ],
+   "mistakes": [
+    {
+     "wrong": "除他，大家都来了。",
+     "right": "除他外，大家都来了。",
+     "why": "Dùng 除 một chữ thì cần 外 / 以外 đi kèm."
+    }
+   ]
+  },
+  {
+   "pattern": "固定格式：东一A，西一A",
+   "form": "东一 + 量词，西一 + 量词\n东一句，西一句 / 东一下，西一下",
+   "use": "“chỗ này một…, chỗ kia một…”: lộn xộn, rải rác, không có trật tự.",
+   "note": "Hai vế dùng cùng một lượng từ. Thường làm vị ngữ hoặc trạng ngữ.\nDùng trong khẩu ngữ, thường mang ý chê không gọn gàng, không tập trung.",
+   "examples": [
+    "桌子上的书东一本，西一本。\n[py] Zhuōzi shàng de shū dōng yìběn, xī yìběn.\n[vi] Sách trên bàn chỗ này một quyển, chỗ kia một quyển.",
+    "大家东一句，西一句地聊着。\n[py] Dàjiā dōng yíjù, xī yíjù de liáozhe.\n[vi] Mọi người trò chuyện mỗi người một câu."
+   ],
+   "mistakes": [
+    {
+     "wrong": "他东一件，西一本地买东西。",
+     "right": "他东一件，西一件地买东西。",
+     "why": "Hai vế phải cùng một lượng từ."
+    }
+   ]
+  },
+  {
+   "pattern": "固定格式：放着X不Y",
+   "form": "放着 + 名词 + 不 + 动词，(却 / 偏)……",
+   "use": "“có X sẵn đấy mà không Y”: có điều kiện tốt mà không dùng, người nói thấy khó hiểu hoặc chê trách.",
+   "note": "X là thứ có sẵn, Y là hành động đáng lẽ nên làm với X.\nKhẩu ngữ, thường đi với 怎么, 偏, 却 ở vế sau.",
+   "examples": [
+    "他放着大路不走，偏走小路。\n[py] Tā fàng zhe dàlù bù zǒu, piān zǒu xiǎolù.\n[vi] Anh ta có đường lớn không đi, cứ đi đường nhỏ.",
+    "你怎么放着热饭不吃，吃方便面？\n[py] Nǐ zěnme fàng zhe rèfàn bùchī, chī fāngbiànmiàn?\n[vi] Sao cơm nóng để đấy không ăn lại ăn mì gói?"
+   ],
+   "mistakes": [
+    {
+     "wrong": "他放着不好工作做。",
+     "right": "他放着好工作不做。",
+     "why": "不 phải đứng ngay trước động từ, sau X."
+    }
+   ]
+  },
+  {
+   "pattern": "条件复句：凡是……，都……",
+   "form": "凡是 + 名词 / ……的，都 + ……",
+   "use": "“hễ là, phàm là… thì đều…”: tất cả trong một phạm vi, không có ngoại lệ.",
+   "note": "凡是 đứng đầu câu, trước chủ ngữ; vế sau có 都.\n凡是 nêu phạm vi, 都 tổng kết. Không đặt 凡是 ở vị trí tân ngữ.",
+   "examples": [
+    "凡是认识他的人，都说他很热情。\n[py] Fánshì rènshí tā de rén, dōu shuō tā hěn rèqíng.\n[vi] Hễ ai quen anh ấy đều nói anh ấy nhiệt tình.",
+    "凡是不懂的地方，都可以问我。\n[py] Fánshì bù dǒng de dìfāng, dōu kěyǐ wèn wǒ.\n[vi] Phàm là chỗ nào không hiểu đều có thể hỏi tôi."
+   ],
+   "mistakes": [
+    {
+     "wrong": "我尊重凡是老人。",
+     "right": "凡是老人，我都尊重。",
+     "why": "凡是 phải đứng đầu câu."
+    }
+   ]
+  }
+ ],
+ "compare": [
+  {
+   "tip": "“终止” là chấm dứt hẳn; “中止” là dừng giữa chừng, có thể tiếp tục.",
+   "words": [
+    {
+     "zh": "终止",
+     "py": "zhōngzhǐ",
+     "vi": "chấm dứt",
+     "example": "双方决定终止合作关系。\n[py] Shuāngfāng juédìng zhōngzhǐ hézuò guānxì.\n[vi] Hai bên quyết định chấm dứt quan hệ hợp tác."
+    },
+    {
+     "zh": "中止",
+     "py": "zhōngzhǐ",
+     "vi": "ngừng giữa chừng",
+     "example": "因天气原因，比赛被迫中止。\n[py] Yīn tiānqì yuányīn, bǐsài bèipò zhōngzhǐ.\n[vi] Vì thời tiết, trận đấu buộc phải dừng giữa chừng."
+    }
+   ]
+  },
+  {
+   "tip": "“事务” là công việc phải làm; “事物” là sự vật, hiện tượng.",
+   "words": [
+    {
+     "zh": "事务",
+     "py": "shìwù",
+     "vi": "công việc, sự vụ",
+     "example": "他每天要处理大量日常事务。\n[py] Tā měitiān yào chǔlǐ dàliàng rìchángshìwù.\n[vi] Mỗi ngày anh ấy phải xử lý nhiều công việc thường nhật."
+    },
+    {
+     "zh": "事物",
+     "py": "shìwù",
+     "vi": "sự vật",
+     "example": "任何事物都有两面性。\n[py] Rènhéshìwù dōu yǒu liǎngmiànxìng.\n[vi] Bất cứ sự vật nào cũng có hai mặt."
+    }
+   ]
+  },
+  {
+   "tip": "“意义” là ý nghĩa; “异议” là ý kiến phản đối: 提出异议, 毫无异议.",
+   "words": [
+    {
+     "zh": "意义",
+     "py": "yìyì",
+     "vi": "ý nghĩa",
+     "example": "这项发明具有重大的历史意义。\n[py] Zhèxiàng fāmíng jùyǒu zhòngdà de lìshǐ yìyì.\n[vi] Phát minh này có ý nghĩa lịch sử to lớn."
+    },
+    {
+     "zh": "异议",
+     "py": "yìyì",
+     "vi": "ý kiến khác, sự phản đối",
+     "example": "对这个方案，大家没有异议。\n[py] Duì zhège fāng'àn, dàjiā méiyǒu yìyì.\n[vi] Mọi người không có ý kiến khác về phương án này."
+    }
+   ]
+  },
+  {
+   "tip": "“不止” đi với số lượng (vượt quá) hoặc sau động từ (大笑不止); “不只” nghĩa là “không chỉ”, đi với 也, 还.",
+   "words": [
+    {
+     "zh": "不止",
+     "py": "bùzhǐ",
+     "vi": "không chỉ (con số), không ngừng",
+     "example": "他看起来不止四十岁。\n[py] Tā kànqǐlái bùzhǐ sìshísuì.\n[vi] Trông ông ấy không chỉ bốn mươi tuổi."
+    },
+    {
+     "zh": "不只",
+     "py": "bùzhǐ",
+     "vi": "không chỉ, chẳng những",
+     "example": "她不只会唱歌，还会作曲。\n[py] Tā bù zhǐ huì chànggē, hái huì zuòqǔ.\n[vi] Cô ấy không chỉ biết hát mà còn biết sáng tác."
+    }
+   ]
+  },
+  {
+   "tip": "“化妆” là trang điểm cho đẹp; “化装” là hóa trang thành người khác.",
+   "words": [
+    {
+     "zh": "化妆",
+     "py": "huàzhuāng",
+     "vi": "trang điểm",
+     "example": "她出门前要花半个小时化妆。\n[py] Tā chū ménqián yào huā bàngè xiǎoshí huàzhuāng.\n[vi] Trước khi ra ngoài cô ấy mất nửa tiếng trang điểm."
+    },
+    {
+     "zh": "化装",
+     "py": "huàzhuāng",
+     "vi": "hóa trang, cải trang",
+     "example": "警察化装成游客，抓住了小偷。\n[py] Jǐngchá huàzhuāng chéng yóukè, zhuāzhù le xiǎotōu.\n[vi] Cảnh sát cải trang thành du khách và bắt được kẻ trộm."
+    }
+   ]
+  },
+  {
+   "tip": "“公务” là việc công; “公物” là đồ vật của công.",
+   "words": [
+    {
+     "zh": "公务",
+     "py": "gōngwù",
+     "vi": "việc công, công vụ",
+     "example": "他因公务去了一趟北京。\n[py] Tā yīn gōngwù qù le yítàng Běijīng.\n[vi] Anh ấy đi Bắc Kinh một chuyến vì việc công."
+    },
+    {
+     "zh": "公物",
+     "py": "gōngwù",
+     "vi": "của công, tài sản công",
+     "example": "损坏公物必须赔偿。\n[py] Sǔnhuài gōngwù bìxū péicháng.\n[vi] Làm hỏng của công phải bồi thường."
+    }
+   ]
+  },
+  {
+   "tip": "“预订” là đặt trước (phòng, vé, bàn); “预定” là định trước (thời gian, kế hoạch).",
+   "words": [
+    {
+     "zh": "预订",
+     "py": "yùdìng",
+     "vi": "đặt trước",
+     "example": "节假日出行最好提前预订酒店。\n[py] Jiéjiàrì chūxíng zuìhǎo tíqián yùdìng jiǔdiàn.\n[vi] Đi chơi ngày lễ tốt nhất nên đặt khách sạn trước."
+    },
+    {
+     "zh": "预定",
+     "py": "yùdìng",
+     "vi": "dự định, định trước",
+     "example": "工程比预定时间提前完成了。\n[py] Gōngchéng bǐ yùdìng shíjiān tíqiánwánchéng le.\n[vi] Công trình hoàn thành sớm hơn thời gian đã định."
+    }
+   ]
+  },
+  {
+   "tip": "报复 bàofù và 抱负 bàofù đọc giống hệt nhau; 包袱 bāofu có thanh 1 và chữ sau nhẹ.",
+   "words": [
+    {
+     "zh": "报复",
+     "py": "bàofù",
+     "vi": "trả thù",
+     "example": "他害怕对方报复，不敢说出真相。\n[py] Tā hàipà duìfāng bàofù, bùgǎn shuōchū zhēnxiàng.\n[vi] Anh ấy sợ đối phương trả thù nên không dám nói ra sự thật."
+    },
+    {
+     "zh": "抱负",
+     "py": "bàofù",
+     "vi": "hoài bão",
+     "example": "她从小就是个有抱负的人。\n[py] Tā cóngxiǎo jiùshì gè yǒu bàofù de rén.\n[vi] Từ nhỏ cô ấy đã là người có hoài bão."
+    },
+    {
+     "zh": "包袱",
+     "py": "bāofu",
+     "vi": "gánh nặng (tinh thần), tay nải",
+     "example": "不要把过去的失败当成包袱。\n[py] Búyào bǎ guòqù de shībài dàngchéng bāofu.\n[vi] Đừng coi thất bại đã qua là gánh nặng."
+    }
+   ]
+  },
+  {
+   "tip": "Cùng âm tiết liánxì/liànxí, khác thanh: 联系 (2–4), 练习 (4–2).",
+   "words": [
+    {
+     "zh": "联系",
+     "py": "liánxì",
+     "vi": "liên hệ, liên lạc",
+     "example": "毕业以后，我们一直保持联系。\n[py] Bìyè yǐhòu, wǒmen yìzhí bǎochíliánxì.\n[vi] Sau khi tốt nghiệp, chúng tôi vẫn giữ liên lạc."
+    },
+    {
+     "zh": "练习",
+     "py": "liànxí",
+     "vi": "luyện tập, bài tập",
+     "example": "他每天早上练习发音。\n[py] Tā měitiān zǎoshàng liànxí fāyīn.\n[vi] Sáng nào anh ấy cũng luyện phát âm."
+    }
+   ]
+  },
+  {
+   "tip": "Đọc giống hệt nhau (shùmù); chữ viết khác nên phải dựa vào câu để chọn.",
+   "words": [
+    {
+     "zh": "树木",
+     "py": "shùmù",
+     "vi": "cây cối",
+     "example": "大风过后，路边不少树木都倒了。\n[py] Dàfēng guòhòu, lùbiān bùshǎo shùmù dōu dào le.\n[vi] Sau trận gió lớn, nhiều cây cối ven đường bị đổ."
+    },
+    {
+     "zh": "数目",
+     "py": "shùmù",
+     "vi": "con số, số lượng",
+     "example": "请核对一下货物的数目。\n[py] Qǐng héduì yíxià huòwù de shùmù.\n[vi] Hãy đối chiếu lại số lượng hàng."
+    }
+   ]
+  },
+  {
+   "tip": "Khác thanh chữ đầu: 题材 tícái (thanh 2), 体裁 tǐcái (thanh 3).",
+   "words": [
+    {
+     "zh": "题材",
+     "py": "tícái",
+     "vi": "đề tài, chất liệu",
+     "example": "这部电影以农村生活为题材。\n[py] Zhèbù diànyǐng yǐ nóngcūn shēnghuó wèi tícái.\n[vi] Bộ phim này lấy cuộc sống nông thôn làm đề tài."
+    },
+    {
+     "zh": "体裁",
+     "py": "tǐcái",
+     "vi": "thể loại (văn học)",
+     "example": "诗歌是最古老的文学体裁之一。\n[py] Shīgē shì zuì gǔlǎo de wénxué tǐcái zhīyī.\n[vi] Thơ ca là một trong những thể loại văn học cổ nhất."
+    }
+   ]
+  },
+  {
+   "tip": "Khác thanh chữ sau: 眼睛 yǎnjing (thanh nhẹ), 眼镜 yǎnjìng (thanh 4).",
+   "words": [
+    {
+     "zh": "眼睛",
+     "py": "yǎnjīng",
+     "vi": "mắt",
+     "example": "她的眼睛又大又亮。\n[py] Tā de yǎnjīng yòu dà yòu liàng.\n[vi] Mắt cô ấy vừa to vừa sáng."
+    },
+    {
+     "zh": "眼镜",
+     "py": "yǎnjìng",
+     "vi": "kính mắt",
+     "example": "爷爷戴上眼镜，仔细地看报纸。\n[py] Yéyé dài shàng yǎnjìng, zǐxì de kàn bàozhǐ.\n[vi] Ông đeo kính vào, đọc báo chăm chú."
+    }
+   ]
+  }
+ ]
+}

@@ -36,7 +36,7 @@ const toggle = (k) => {
 const subscribe = (f) => { listeners.add(f); return () => listeners.delete(f); };
 const useShow = (k) => useSyncExternalStore(subscribe, () => state[k]);
 
-function Toggles() {
+export function Toggles() {
   const py = useShow('py');
   const vi = useShow('vi');
   return (
@@ -63,13 +63,13 @@ function Items({ items }) {
 
 const needToggles = (blocks) => blocks.some((b) => b.items.some((x) => !x.word && (x.py || x.vi)));
 
-/** collapsible: mỗi tiêu đề "##" thành 1 ô bấm mở (màn "Học cách làm"), ô đầu mở sẵn. */
-export default function StudyText({ text, collapsible = false }) {
+/** collapsible: mỗi tiêu đề "##" thành 1 ô bấm mở (màn "Học cách làm"), ô đầu mở sẵn. noToggles: nút ẩn / hiện đã có ở khung ngoài. */
+export default function StudyText({ text, collapsible = false, noToggles = false }) {
   const blocks = parseStudyText(text);
   const first = blocks.findIndex((b) => b.title);
   return (
     <div className="mx-st">
-      {needToggles(blocks) && <Toggles />}
+      {!noToggles && needToggles(blocks) && <Toggles />}
       {blocks.map((b, i) => (collapsible && b.title ? (
         <details key={i} className="mx-st-box" open={i === first}>
           <summary>{b.title}</summary>
