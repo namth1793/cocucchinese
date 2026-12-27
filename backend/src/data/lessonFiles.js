@@ -52,8 +52,8 @@ module.exports = [
     lessonId: '4249514b-0479-456c-bf47-7e5cefd02a25',
     replace: { id: '592c1506-7186-4fbe-8865-e13abbb4c513', version: 1 },
     fileName: 'HSK360 Thoi tiet (2 hoi thoai).html',
-    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/678c8f136f5736d9d3d61755b089ab0f48dc96ba/lesson-files/chu-de-thoi-tiet-v2.html.gz',
-    sha256: '30fca626708e5ea0e3e7d12b61d9e6297073a1ef4bbc1339ac7ec713ec8efbc5',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/3c9be3db2786b85be01b0c4ca87d664c4d57775b/lesson-files/chu-de-thoi-tiet-v2.html.gz',
+    sha256: '2c271bc10a7f8a4c221aade4b891ade2237b1d2b90b6dde2537784de6116ba66',
     hide: []
   }
 ];
