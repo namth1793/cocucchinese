@@ -306,7 +306,9 @@ const book = {
   course: '/courses/3264f47a-634f-49c6-9f11-639250880bad',
   series: 'Học HSK 4 theo từng bài',
   slug: (n) => `hsk-4-bai-${n}`,
-  lessons
+  lessons,
+  // Bài 4 trong sách là 很高兴能帮到你.
+  bai4: { id: '1c4869a2-1bf9-4346-a54c-c70fc16198d3', wrong: '很高兴能帮助你', right: '很高兴能帮到你' }
 };
 
 module.exports = book;

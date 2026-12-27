@@ -706,6 +706,7 @@ async function seedHskk6Exam() {
 
 /**
  * HSK 4 bài 11 đến 20: đổi tên từ tên bài sách 2.0 / tên file sang tên bài sách 3.0, viết lại mô tả (data/hsk4Lessons.js).
+ * Khoá chưa có bài 10 nên bài 11 đang mang số 10: đặt lại số theo tên bài, chừa trống số 10. Bài 4 sửa lại đúng tên trong sách.
  * Chạy 1 lần; bài admin đã tự đổi tên thì giữ nguyên. Id bài và file bên trong không đổi nên học viên không mất bài.
  */
 async function renameHsk4Lessons() {
@@ -722,6 +723,7 @@ async function renameHsk4Lessons() {
     // Mô tả, giới thiệu admin đã tự viết thì không còn khớp dấu autoSeo: giữ nguyên.
     const auto = lesson.autoSeo || {};
     const patch = { title, autoSeo: { title } };
+    if (lesson.order === l.n - 1) patch.order = l.n;
     for (const [k, text] of Object.entries({ description, content })) {
       if (lesson[k] && auto[k] !== hash(lesson[k])) continue;
       patch[k] = text;
@@ -732,6 +734,17 @@ async function renameHsk4Lessons() {
     if (page && page.title === l.pageFrom) await db.update('htmlPages', l.page, { title });
     if (covers.isAuto(lesson)) await covers.autoCover(l.id).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
     renamed.push(l.n);
+  }
+  const { id: bai4, wrong, right } = require('./data/hsk4Lessons').bai4;
+  const four = await db.find('lessons', bai4);
+  if (four && String(four.title).includes(wrong)) {
+    const patch = Object.fromEntries(['title', 'description', 'content'].filter((k) => four[k]).map((k) => [k, four[k].replaceAll(wrong, right)]));
+    const auto = { ...four.autoSeo };
+    if (auto.title) auto.title = auto.title.replaceAll(wrong, right);
+    for (const k of ['description', 'content']) if (auto[k] && auto[k] === hash(four[k])) auto[k] = hash(patch[k]);
+    await db.update('lessons', bai4, { ...patch, autoSeo: auto });
+    if (covers.isAuto(four)) await covers.autoCover(bai4).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
+    renamed.push(4);
   }
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);

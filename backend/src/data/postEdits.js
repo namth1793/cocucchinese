@@ -30,5 +30,10 @@ module.exports = [
     before: '<h2>Khác gì giáo trình chuẩn HSK 4 cũ?</h2>',
     add: `<p>Học thử từng bài của tập 2, có từ vựng, ngữ pháp và bài tập kèm đáp án: ${require('./hsk4Lessons').lessons.map((l) => `<a href="/bai-viet/hsk-4-bai-${l.n}">bài ${l.n}</a>`).join(', ')}.</p>\n\n`
   },
+  {
+    key: 'post-edit-giao-trinh-hsk-4-khoa-hoc', slug: 'giao-trinh-hsk-4',
+    before: 'hiện đi theo 20 bài của sách cũ, mỗi bài ghép thêm từ, ngữ pháp và bài khoá của phần 3.0.',
+    replace: 'đặt tên bài theo sách 3.0. Mỗi bài có bài khoá, từ mới của phần 3.0 và cả phần bài cùng số trong sách cũ.'
+  },
   ...require('./boyaBookEdits')
 ];
