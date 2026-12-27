@@ -55,7 +55,7 @@ const hasContent = (e) => (e.kind === 'html' ? !!e.fileKey : (e.sections || []).
 /** Đề đang mở của từng phòng: Map 'hsk-1' -> [exam]. */
 function examsByLevel(exams) {
   const map = new Map();
-  exams.filter((e) => e.published === true && hasContent(e)).forEach((e) => {
+  exams.filter((e) => e.published === true && e.reviewOnly !== true && hasContent(e)).forEach((e) => {
     const id = levelOf(e)?.id;
     if (id) map.set(id, [...(map.get(id) || []), e]);
   });

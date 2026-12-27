@@ -30,8 +30,29 @@ async function replaceUploaded(item, page, html) {
   return true;
 }
 
+/** item.exam: file HTML của mục "Ôn đề trước khi thi" (mockExams có reviewOnly). Tải xong mới hiện cho học viên. */
+async function installReview(item) {
+  // Ổ đĩa máy chủ sắp đầy thì chưa nạp, lần khởi động sau thử lại.
+  if (!require('./pageVersions').hasRoom()) throw new Error('ổ đĩa còn dưới 1 GB, chưa nạp file');
+  const html = await download(item);
+  const { examLevel } = item.exam;
+  const exam = await db.find('mockExams', item.exam.id) || await db.insert('mockExams', {
+    ...item.exam, description: '', room: 'hsk', hskLabel: examLevel.toUpperCase().replace('-', ' '), levelId: null, kind: 'html', reviewOnly: true,
+    free: true, published: false, allowPractice: true, durationMinutes: 60, passPercent: 60, sections: []
+  });
+  const tmp = path.join(os.tmpdir(), `${exam.id}.html`);
+  try {
+    fs.writeFileSync(tmp, html);
+    await require('./pageVersions').replaceFile('mockExams', exam, { path: tmp, size: html.length }, item.fileName, { published: true });
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+  return true;
+}
+
 /** Thêm file mới vào bài rồi mới ẩn file cũ, nên học viên không lúc nào thấy bài trống. File cũ không bị xoá. */
 async function install(item) {
+  if (item.exam) return installReview(item);
   const exists = await db.find('lessons', item.lessonId);
   // Bài mới (item.lesson): chỉ tạo khi khoá còn đó và file đã tải xong, để học viên không thấy bài trống.
   if (!exists && !(item.lesson && await db.find('levels', item.lesson.levelId))) return false;
@@ -62,15 +83,15 @@ async function install(item) {
   return true;
 }
 
-/** Nạp các file trong data/lessonFiles.js (mỗi mục 1 lần). Lỗi mạng thì bỏ qua, lần khởi động sau thử lại. */
-async function installLessonFiles(items = require('../data/lessonFiles')) {
+/** Nạp các file trong data/lessonFiles.js và data/reviewFiles.js (mỗi mục 1 lần). Lỗi mạng thì bỏ qua, lần khởi động sau thử lại. */
+async function installLessonFiles(items = [...require('../data/lessonFiles'), ...require('../data/reviewFiles')]) {
   for (const item of items) {
     const key = `lesson-file-${item.key}`;
     try {
       if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
       if (!(await install(item))) continue;
       await db.insert('migrations', { key, ranAt: new Date().toISOString() });
-      console.log(`[migrate] ${key}: đã đưa ${item.fileName} vào bài học`);
+      console.log(`[migrate] ${key}: đã đưa ${item.fileName} lên web`);
     } catch (e) {
       console.error(`[migrate] ${key} lỗi:`, e.message);
     }

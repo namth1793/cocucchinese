@@ -528,6 +528,7 @@ function ExamEditor({ examId }) {
         <div style={{ display: 'flex', gap: 20, marginTop: 10, flexWrap: 'wrap' }}>
           <label className="mx-check"><input type="checkbox" checked={form.free} onChange={(e) => set({ free: e.target.checked })} /> Miễn phí (ai đăng nhập cũng làm được)</label>
           <label className="mx-check"><input type="checkbox" checked={form.published} onChange={(e) => set({ published: e.target.checked })} /> Hiện cho học viên</label>
+          {form.kind === 'html' && <label className="mx-check"><input type="checkbox" checked={form.reviewOnly === true} onChange={(e) => set({ reviewOnly: e.target.checked })} /> Chỉ hiện ở mục "Ôn đề trước khi thi"</label>}
           <label className="mx-check"><input type="checkbox" checked={form.allowPractice !== false} onChange={(e) => set({ allowPractice: e.target.checked })} /> Cho chế độ chữa bài (xem đáp án ngay)</label>
         </div>
         {!form.free && !form.levelId && <p style={{ fontSize: 12.5, color: 'var(--gold)', margin: '8px 0 0' }}>Đề không gắn khoá nào thì ai đăng nhập cũng làm được.</p>}
@@ -626,49 +627,66 @@ function ExamAttempts({ examId }) {
   );
 }
 
-/** Tải bài tương tác (file HTML) lên 1 bước: chọn phòng + file -> tạo đề, tải file, mở xem trước. */
-function HtmlQuickUpload({ onDone }) {
+/** Tên file ghi cấp nào (VD HSK3_DE_01.html -> HSK 3), không rõ thì null. */
+const levelInName = (name) => { const m = name.match(/(HSKK?)[\s_-]*([1-6])(?!\d)/i); return m ? levelById(`${m[1].toLowerCase()}-${m[2]}`) : null; };
+const titleOfFile = (name) => name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ');
+
+/** Tải file HTML lên 1 bước: chọn nơi hiện + cấp + file (chọn được nhiều file) -> tạo đề, tải file, mở xem trước. */
+function HtmlQuickUpload({ onDone, onMany }) {
   const ref = useRef(null);
+  const [place, setPlace] = useState('on');
   const [examLevel, setExamLevel] = useState('hsk-1');
   const [title, setTitle] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
   const pick = async (e) => {
-    const file = e.target.files && e.target.files[0];
+    const files = [...(e.target.files || [])].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     e.target.value = '';
-    if (!file) return;
-    if (!/\.html?$/i.test(file.name)) { setErr('Chỉ nhận file .html hoặc .htm'); return; }
-    // Đề hiện ngay sau khi tải, nên hỏi lại nếu tên file ghi cấp khác với phòng đang chọn (VD file HSK2 vào phòng HSK 3).
+    if (!files.length) return;
+    if (files.some((f) => !/\.html?$/i.test(f.name))) { setErr('Chỉ nhận file .html hoặc .htm'); return; }
+    // Đề hiện ngay sau khi tải, nên hỏi lại nếu tên file ghi cấp khác với cấp đang chọn (VD file HSK2 vào HSK 3).
     const lv = levelById(examLevel);
-    const inName = `${title} ${file.name}`.match(/(HSKK?)[\s_-]*([1-6])(?!\d)/i);
-    const named = inName && levelById(`${inName[1].toLowerCase()}-${inName[2]}`);
-    if (named && lv && named.id !== lv.id
-      && !window.confirm(`Tên đề ghi ${named.label} nhưng bạn đang chọn phòng ${lv.label}. Vẫn đưa vào phòng ${lv.label}?`)) return;
-    setBusy(true); setErr('');
+    const odd = files.map((f) => ({ f, named: levelInName(files.length === 1 ? `${title} ${f.name}` : f.name) })).find((x) => x.named && lv && x.named.id !== lv.id);
+    if (odd && !window.confirm(`Tên đề "${odd.f.name}" ghi ${odd.named.label} nhưng bạn đang chọn ${lv.label}. Vẫn đưa vào ${lv.label}?`)) return;
+    setErr('');
+    let last = null;
+    let done = 0;
     try {
-      const { data } = await api.post('/mock-exams', {
-        title: title.trim() || file.name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' '),
-        kind: 'html', examLevel, room: lv?.room || 'hsk', durationMinutes: lv?.room === 'hskk' ? 20 : 60, passPercent: 60, free: true, sections: []
-      });
-      const fd = new FormData();
-      fd.append('file', file);
-      await api.post(`/mock-exams/${data.id}/file`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
-      onDone(data.id);
+      for (const file of files) {
+        setBusy(files.length > 1 ? `Đang tải ${done + 1}/${files.length}…` : 'Đang tải lên…');
+        const { data } = await api.post('/mock-exams', {
+          title: (files.length === 1 && title.trim()) || titleOfFile(file.name), reviewOnly: place === 'on',
+          kind: 'html', examLevel, room: lv?.room || 'hsk', durationMinutes: lv?.room === 'hskk' ? 20 : 60, passPercent: 60, free: true, sections: []
+        });
+        const fd = new FormData();
+        fd.append('file', file);
+        await api.post(`/mock-exams/${data.id}/file`, fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        last = data.id;
+        done += 1;
+      }
+      if (files.length === 1) onDone(last); else onMany();
     } catch (e2) {
-      setErr(e2?.response?.data?.error || 'Tải bài lên thất bại.');
-    } finally { setBusy(false); }
+      setErr(`${files.length > 1 ? `Đã tải xong ${done}/${files.length} file, dừng ở "${files[done].name}". ` : ''}${e2?.response?.data?.error || 'Tải bài lên thất bại.'}`);
+      if (files.length > 1) onMany();
+    } finally { setBusy(''); }
   };
   return (
     <div className="card mx-ed" style={{ padding: 16, marginBottom: 14, borderColor: '#BFDBFE' }}>
-      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>⬆ Tải bài tương tác (file HTML) lên</h3>
-      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>Chọn phòng thi rồi chọn file .html. Tải xong đề hiện luôn cho học viên và mở xem trước để bạn kiểm tra. Muốn ẩn thì bỏ tick "Hiện cho học viên" rồi lưu.</p>
+      <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>⬆ Tải file HTML lên</h3>
+      <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '0 0 10px' }}>Chọn nơi hiện, chọn cấp rồi chọn file .html (chọn được nhiều file cùng cấp một lúc). Tải xong đề hiện luôn cho học viên. Muốn ẩn thì bỏ tick "Hiện cho học viên" rồi lưu.</p>
       <div className="mx-ed-grid">
-        <label>Đưa vào phòng thi<LevelSelect value={examLevel} onChange={setExamLevel} /></label>
+        <label>Hiện ở
+          <select value={place} onChange={(e) => setPlace(e.target.value)}>
+            <option value="on">Mục "Ôn đề trước khi thi"</option>
+            <option value="phong">Phòng thi (và cả mục ôn đề)</option>
+          </select>
+        </label>
+        <label>Cấp độ<LevelSelect value={examLevel} onChange={setExamLevel} /></label>
         <label>Tên đề (bỏ trống = lấy tên file)<input type="text" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       </div>
-      <button type="button" className="btn-primary" style={{ marginTop: 10 }} onClick={() => ref.current.click()} disabled={busy}>{busy ? 'Đang tải lên…' : 'Chọn file HTML và tải lên'}</button>
+      <button type="button" className="btn-primary" style={{ marginTop: 10 }} onClick={() => ref.current.click()} disabled={!!busy}>{busy || 'Chọn file HTML và tải lên'}</button>
       {err && <p style={{ color: 'var(--primary)', margin: '8px 0 0' }}>{err}</p>}
-      <input ref={ref} type="file" hidden accept=".html,.htm,text/html" onChange={pick} />
+      <input ref={ref} type="file" hidden multiple accept=".html,.htm,text/html" onChange={pick} />
     </div>
   );
 }
@@ -785,13 +803,13 @@ export default function AdminMockExams() {
         <h1 style={{ fontSize: 22, margin: 0, flex: 1 }}>Phòng thi ảo</h1>
         <button type="button" className="btn-primary" onClick={() => create('hsk')}><Plus size={15} /> Đề HSK</button>
         <button type="button" className="btn-primary" onClick={() => create('hskk')}><Plus size={15} /> Đề HSKK (nói)</button>
-        <button type="button" className="btn-secondary" onClick={() => { setShowHtml((v) => !v); setShowImport(false); }}>⬆ Tải bài tương tác (HTML)</button>
+        <button type="button" className="btn-secondary" onClick={() => { setShowHtml((v) => !v); setShowImport(false); }}>⬆ Tải file HTML (ôn đề, phòng thi)</button>
         <button type="button" className="btn-secondary" onClick={() => { setShowImport((v) => !v); setShowHtml(false); }}>📄 Đề giấy + file nghe (AI)</button>
       </div>
       <p style={{ color: 'var(--ink-soft)', fontSize: 13.5, marginTop: 0 }}>
         Đề thi làm trực tiếp trên web: có giờ, tự chấm điểm, lưu kết quả theo tài khoản. Học viên vào ở trang <a href="/phong-thi" target="_blank" rel="noreferrer">/phong-thi</a>.
       </p>
-      {showHtml && <HtmlQuickUpload onDone={(id) => navigate(`/admin/mock-exams/${id}?xemtruoc=1`)} />}
+      {showHtml && <HtmlQuickUpload onMany={load} onDone={(id) => navigate(`/admin/mock-exams/${id}?xemtruoc=1`)} />}
       {showImport && <ImportPanel onDone={(d) => { window.alert(`AI đã đọc ${d.questionCount} câu.${d.audioNote ? ` ${d.audioNote}` : ''}${d.needImage ? ` ${d.needImage} câu cần gắn tranh.` : ''}${d.missingAnswer ? ` ${d.missingAnswer} câu chưa có đáp án.` : ''} Kiểm tra lại trước khi hiện cho học viên.`); navigate(`/admin/mock-exams/${d.id}`); }} />}
       {items && items.length > 0 && (
         <div className="card" style={{ padding: '12px 14px', margin: '0 0 14px', display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -824,7 +842,7 @@ export default function AdminMockExams() {
           <div className="mx-admin-row-main">
             <b>{e.title}</b>
             <span>
-              {[levelById(e.examLevel) ? `Phòng ${levelById(e.examLevel).label}` : `${e.room === 'hskk' ? 'Phòng HSKK' : 'Phòng HSK'} · ${e.hskLabel || 'chưa xếp cấp'}`, e.introPostId ? 'Có bài SEO' : '', e.kind === 'html' ? (e.hasFile ? 'File HTML' : 'Chưa có file HTML') : `${e.questionCount} câu`, `${e.durationMinutes} phút`, e.free ? 'Miễn phí' : (e.courseName || 'Không gắn khoá'), e.published ? 'Đang hiện' : 'Đang ẩn'].filter(Boolean).join(' · ')}
+              {[e.reviewOnly ? 'Mục ôn đề' : '', levelById(e.examLevel) ? `${e.reviewOnly ? '' : 'Phòng '}${levelById(e.examLevel).label}` : `${e.room === 'hskk' ? 'Phòng HSKK' : 'Phòng HSK'} · ${e.hskLabel || 'chưa xếp cấp'}`, e.introPostId ? 'Có bài SEO' : '', e.kind === 'html' ? (e.hasFile ? 'File HTML' : 'Chưa có file HTML') : `${e.questionCount} câu`, `${e.durationMinutes} phút`, e.free ? 'Miễn phí' : (e.courseName || 'Không gắn khoá'), e.published ? 'Đang hiện' : 'Đang ẩn'].filter(Boolean).join(' · ')}
             </span>
           </div>
           <div className="mx-admin-actions">

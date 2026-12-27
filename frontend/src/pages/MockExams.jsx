@@ -10,7 +10,7 @@ import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
 import { EXAM_LEVELS, levelById } from '../constants/examLevels';
-import { PrepLevels, usePrepSources, prepOf } from './ExamPrep';
+import { PrepLevels, useReviewExams } from './ExamPrep';
 import '../styles/mockExam.css';
 
 /** Thẻ 1 đề trong danh sách. */
@@ -44,7 +44,7 @@ function ExamCard({ e, user }) {
 const ROOM_INFO = {
   hsk: { title: 'Phòng thi HSK', sub: 'Nghe · Đọc · Viết' },
   hskk: { title: 'Phòng thi HSKK', sub: 'Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi' },
-  on: { title: 'Ôn đề trước khi thi', sub: 'Mẹo làm bài · Ngữ pháp · Luyện từng câu' }
+  on: { title: 'Ôn đề trước khi thi', sub: 'Làm trước trên file bài tập từng đề' }
 };
 const roomFromUrl = () => { const p = new URLSearchParams(window.location.search).get('phong'); return ROOM_INFO[p] ? p : 'hsk'; };
 
@@ -60,7 +60,7 @@ export default function MockExams() {
   const [error, setError] = useState('');
   const [skill, setSkill] = useState('');
   const [room, setRoom] = useState(() => (level ? level.room : roomFromUrl()));
-  const prepSources = usePrepSources(!!level || room === 'on');
+  const { items: review, error: reviewError } = useReviewExams();
 
   useEffect(() => {
     api.get('/mock-exams').then((r) => setItems(r.data)).catch(() => setError('Không tải được danh sách đề, vui lòng thử lại.'));
@@ -76,7 +76,7 @@ export default function MockExams() {
   const inLevel = level ? all.filter((e) => e.examLevel === level.id) : [];
   const shown = inLevel.filter((e) => !skill || e.sections.some((s) => s.skill === skill));
   const pickRoom = (r) => { setRoom(r); navigate(`/phong-thi?phong=${r}`, { replace: true }); };
-  const canPrep = level && prepSources && !prepOf(level, { exams: all, ...prepSources }).empty;
+  const canPrep = level && (review || []).some((e) => e.examLevel === level.id);
 
   return (
     <div className="container mx-scope" style={{ paddingBottom: 40 }}>
@@ -95,10 +95,10 @@ export default function MockExams() {
           ))}
         </div>
       )}
-      {error && <p className="empty-state">{error}</p>}
-      {!items && !error && <p className="empty-state">Đang tải…</p>}
+      {error && room !== 'on' && <p className="empty-state">{error}</p>}
+      {!items && !error && room !== 'on' && <p className="empty-state">Đang tải…</p>}
 
-      {items && !level && room === 'on' && <PrepLevels exams={all} sources={prepSources} />}
+      {!level && room === 'on' && <PrepLevels items={review} error={reviewError} />}
       {items && !level && room !== 'on' && (
         <>
           <div className="mx-level-grid">

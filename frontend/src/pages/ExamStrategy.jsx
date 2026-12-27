@@ -5,7 +5,7 @@ import StudyText from '../components/StudyText';
 import { flatten } from './MockExamRoom';
 
 /** "Mẹo làm bài và chiến lược", học trước khi thi: mỗi dạng bài 1 tab, học xong thì luyện đúng dạng đó trong đề. */
-export default function ExamStrategy({ exam, onExit, onBack = onExit, backLabel = 'Về trang đề', onPractice }) {
+export default function ExamStrategy({ exam, onExit, onPractice }) {
   const [guide, setGuide] = useState(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState(0);
@@ -19,7 +19,7 @@ export default function ExamStrategy({ exam, onExit, onBack = onExit, backLabel 
   const go = (i) => { setTab(i); window.scrollTo(0, 0); };
   return (
     <div className="mx-guide mx-scope">
-      <button type="button" className="btn-secondary" onClick={onBack}><ArrowLeft size={15} /> {backLabel}</button>
+      <button type="button" className="btn-secondary" onClick={onExit}><ArrowLeft size={15} /> Về trang đề</button>
       <h1>{guide.title}</h1>
       <div className="mx-guide-tabs" role="tablist">
         {guide.tabs.map((x, i) => (
