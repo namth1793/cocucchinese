@@ -336,10 +336,12 @@ async function buildMeta(pathname, site, api) {
   // ---------- 1 bài học ----------
   m = path.match(/^\/lessons\/([^/]+)/);
   if (m) {
-    const id = decodeURIComponent(m[1]);
-    const d = await getJson(`${api}/api/lessons/${encodeURIComponent(id)}/meta`);
+    // Link thẳng vào file bài học: hỏi theo file, vì file có thể đã chuyển sang bài khác.
+    const pageId = path.match(/\/html\/([^/]+)/)?.[1];
+    const d = await getJson(`${api}/api/lessons/${encodeURIComponent(decodeURIComponent(m[1]))}/meta${pageId ? `?page=${encodeURIComponent(decodeURIComponent(pageId))}` : ''}`);
     if (d === MISSING) return notFound(site, path);
     if (!d || !d.title) return null;
+    const id = d.id || decodeURIComponent(m[1]);
     const parts = [d.courseName];
     if (d.wordCount) parts.push(`${d.wordCount} từ vựng`);
     if (d.grammarCount) parts.push(`${d.grammarCount} điểm ngữ pháp`);

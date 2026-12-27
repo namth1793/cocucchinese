@@ -157,6 +157,8 @@ function parseTitle(title) {
   if (m) s = s.slice(m[0].length);
   // File gộp nhiều bài ("Lesson 1: 国家 - Quốc gia Lesson 2: ..."): lấy phần đầu làm tên.
   s = s.replace(/^lesson\s*\d+\s*[:：.\-–]?\s*/i, '').split(/\s+lesson\s*\d+\s*[:：]/i)[0];
+  // Số thứ tự kiểu "爱好（三）：舞蹈" không phải tên bài.
+  s = s.replace(/（[一二三四五六七八九十]）[:：]/g, '，').replace(/（[一二三四五六七八九十]）/g, '');
   const topic = /chủ đề/i.test(s);
   const zh = (s.match(/[“"]?[\u4e00-\u9fff][\u4e00-\u9fff，,。？！、…“”"\s]*/) || [''])[0].replace(/[\s,，。"]+$/, '').trim();
   const vi = (zh ? s.replace(zh, ' ') : s).replace(/\s+/g, ' ')
