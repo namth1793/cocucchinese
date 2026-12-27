@@ -14,7 +14,7 @@ const fmt = (t) => `${String(Math.floor(Math.max(0, t) / 60)).padStart(2, '0')}:
  * Trình chiếu đề lên máy chiếu / TV khi dạy trên lớp: mỗi màn 1 câu, chữ to (chỉnh cỡ chữ), đồng hồ
  * bấm giờ hoặc đếm ngược, nghe cả bài / nghe từng câu, bấm "Đáp án" hiện đáp án + lời nghe + phân tích.
  * Đề có phần chữa đề: thêm từ mới, ngữ pháp, giải thích từng đáp án ngay dưới câu.
- * Phím tắt: ← → chuyển câu, D hiện đáp án, F toàn màn hình.
+ * Phím tắt: ← → chuyển câu, D / phím cách / Enter hiện đáp án, F toàn màn hình.
  */
 export default function MockPresent({ exam, onExit }) {
   const flat = useMemo(() => flatten(exam.sections || []), [exam]);
@@ -66,6 +66,8 @@ export default function MockPresent({ exam, onExit }) {
       if (e.key === 'ArrowRight' || e.key === 'PageDown') go(i + 1);
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1);
       else if (e.key === 'd' || e.key === 'D') toggleAns();
+      // Đang chọn 1 nút thì phím cách / Enter là bấm nút đó, không hiện đáp án.
+      else if ((e.key === ' ' || e.key === 'Enter') && !/^(button|a|summary)$/i.test(e.target.tagName)) { e.preventDefault(); toggleAns(); }
       else if (e.key === 'f' || e.key === 'F') toggleFull();
     };
     window.addEventListener('keydown', onKey);
