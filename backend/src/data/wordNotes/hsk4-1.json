@@ -45,7 +45,7 @@
   "任何": {"dn": [["无论什么", "wúlùn shénme", "bất cứ… nào"]], "pb": "任何 đứng ngay trước danh từ: 任何人. 无论什么 đi cùng 都: 无论什么人都可以参加."},
   "食堂": {"dn": [["餐厅", "cāntīng", "nhà ăn, nhà hàng"]], "pb": "食堂 là nhà ăn trong trường, cơ quan. 餐厅 là nhà hàng bên ngoài hoặc phòng ăn của khách sạn."},
   "表现": {"dn": [["展现", "zhǎnxiàn", "thể hiện ra"]], "pb": "表现 dùng rộng, còn chỉ thái độ, kết quả của người: 他表现很好. 展现 là bày ra cho người khác thấy, hay gặp trong văn viết."},
-  "要是": {"dn": [["如果", "rúguǒ", "nếu"]], "pb": "Nghĩa như nhau, đều đi với 就. 要是 dùng khi nói. 如果 dùng cả khi nói và viết."},
+  "要是": {"dn": [["如果", "rúguǒ", "nếu"]], "pb": "Nghĩa như nhau, đều đi với 就. 要是 dùng khi nói. 如果 dùng cả khi nói và viết.", "da": [["钥匙", "yàoshi", "chìa khoá (一把钥匙)"]]},
   "加油": {"dn": [["努力", "nǔlì", "cố gắng"]], "pb": "加油 là lời cổ vũ: 加油！ 努力 là chăm chỉ cố gắng, tả được người: 他学习很努力."},
   "课程": {"dn": [["科目", "kēmù", "môn học"]], "pb": "课程 là khoá học, môn học cùng nội dung dạy. 科目 là tên môn khi phân loại: 考试科目 (môn thi)."},
   "本科": {"dn": [["大学", "dàxué", "đại học"]], "pb": "本科 là hệ cử nhân, để phân biệt với cao đẳng, cao học. 大学 là trường đại học hoặc bậc đại học nói chung."},

@@ -1,22 +1,21 @@
 /* Chạy BÊN TRONG file HTML bài học (nối vào cuối file - xem resultCapture.js).
  * Khuôn HSK 4, thẻ từ mới: ngay dưới chữ to có thêm chữ nhỏ chạy từng nét theo thứ tự viết, hết chữ này tới chữ kia
  * rồi lặp lại. Chỉ chạy khi thẻ đang ở trên màn hình; chạm vào thì chạy lại từ đầu.
- * Cuối thẻ có thêm từ đồng nghĩa và cách phân biệt (dữ liệu: backend/src/data/wordNotes/hsk4-<số bài>.json).
- * Chữ chạy nét có ở mọi bài của khuôn; từ đồng nghĩa chỉ có ở các bài trong NOTES. */
+ * Cuối thẻ có thêm từ đồng nghĩa, từ đồng âm và cách phân biệt, chỉ ở từ nào thật sự có (dữ liệu: backend/src/data/wordNotes/hsk4-<số bài>.json).
+ * Bài mới chưa có dữ liệu thì thẻ giữ nguyên. */
 (function () {
-  var NOTES = [1];
   var no = (/^HSK4 · Bài (\d+) · /.exec(document.title) || [])[1];
   var view = document.getElementById('view'), lt = document.querySelector('.hdr .lt');
   if (!window.__hskShow || !view || !lt || !no || lt.textContent.indexOf('từ bổ sung HSK4 3.0') < 0) return;
-  if (NOTES.indexOf(Number(no)) >= 0) notes();
+  notes();
   if (!Element.prototype.animate || !window.IntersectionObserver || window.__hskStrokes) return;
   window.__hskStrokes = true;
 
-  /** Từ đồng nghĩa và cách phân biệt ở cuối mỗi thẻ từ. */
+  /** Từ đồng nghĩa, đồng âm và cách phân biệt ở cuối mỗi thẻ từ. */
   function notes() {
     if (window.__hskNotes) return;
     window.__hskNotes = true;
-    fetch('/api/word-notes/hsk4-' + no + '?v=2').then(function (r) {
+    fetch('/api/word-notes/hsk4-' + no + '?v=3').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (list) {
@@ -26,18 +25,27 @@
         + '.hsknote i{font-style:normal;white-space:nowrap;color:#C00000;font-weight:600}.hsknote div{margin-top:.15rem}';
       document.head.appendChild(st);
       var put = function (to, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; to.appendChild(e); };
-      var note = function (n) {
-        var d = document.createElement('div'), how = document.createElement('div');
-        d.className = 'hsknote';
-        put(d, 'b', '', '🔁 Đồng nghĩa: ');
-        n.dn.forEach(function (r, i) {
-          if (i) d.appendChild(document.createTextNode(' · '));
-          put(d, 'span', 'hz', r[0]); d.appendChild(document.createTextNode(' '));
-          put(d, 'i', '', r[1]); d.appendChild(document.createTextNode(' ' + r[2]));
+      var words = function (d, label, rows) {
+        var line = document.createElement('div');
+        put(line, 'b', '', label);
+        rows.forEach(function (r, i) {
+          if (i) line.appendChild(document.createTextNode(' · '));
+          put(line, 'span', 'hz', r[0]); line.appendChild(document.createTextNode(' '));
+          put(line, 'i', '', r[1]); line.appendChild(document.createTextNode(' ' + r[2]));
         });
-        put(how, 'b', '', 'Phân biệt: ');
-        how.appendChild(document.createTextNode(n.pb));
-        d.appendChild(how);
+        d.appendChild(line);
+      };
+      var note = function (n) {
+        var d = document.createElement('div');
+        d.className = 'hsknote';
+        if (n.dn) words(d, '🔁 Đồng nghĩa: ', n.dn);
+        if (n.pb) {
+          var how = document.createElement('div');
+          put(how, 'b', '', 'Phân biệt: ');
+          how.appendChild(document.createTextNode(n.pb));
+          d.appendChild(how);
+        }
+        if (n.da) words(d, '🔊 Đồng âm: ', n.da);
         return d;
       };
       var fill = function () {
