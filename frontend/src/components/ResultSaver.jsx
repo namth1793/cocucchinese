@@ -67,10 +67,12 @@ function LoginLink({ children }) {
 
 /** Báo ngay khi mở bài mà chưa đăng nhập trên trình duyệt này (tên gõ trong đề không phải là đăng nhập web). */
 export function GuestNotice({ saver }) {
-  if (saver.loggedIn || saver.state?.status === 'guest') return null;
+  const [closed, setClosed] = useState(false);
+  if (closed || saver.loggedIn || saver.state?.status === 'guest') return null;
   return (
-    <div className="result-notice is-guest">
-      <span>Bạn chưa đăng nhập HSK 360 trên trình duyệt này nên điểm chưa vào tài khoản. <LoginLink>Đăng nhập</LoginLink></span>
+    <div className="result-notice is-guest is-hint">
+      <span><span className="hint-long">Bạn chưa đăng nhập HSK 360 trên trình duyệt này nên điểm chưa vào tài khoản. </span><span className="hint-short">Chưa đăng nhập, điểm chưa lưu. </span><LoginLink>Đăng nhập</LoginLink></span>
+      <button type="button" className="result-notice-close" aria-label="Đóng thông báo" onClick={() => setClosed(true)}>×</button>
     </div>
   );
 }
