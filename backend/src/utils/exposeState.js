@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const { Transform, pipeline } = require('stream');
 
 /**
@@ -11,12 +13,16 @@ const { Transform, pipeline } = require('stream');
  *    Chỉ gọi khi đang mở đúng mục "Bài giảng".
  * 3. Đề vào 10 CNN, đề 1 câu 58, đáp án C: chữ 会 bị gõ nhầm thành chữ Hàn.
  * 4. Tên cũ của trung tâm (BRAND) còn trong nhiều file: đổi hết thành HSK360. Mẫu dài đứng trước mẫu ngắn.
+ * 5. Khuôn "Sách bài tập" HSK 4 màu đỏ: đổi bảng màu sang xanh như các bài khác (xem workbookTheme.css).
  */
+const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
 const EDITS = [
   ["var st={mode:'practice',page:0,", "var st=window.__hskSt={mode:'practice',page:0,"],
   ['\nvPres();</script>', "\nif(S.main==='pres')vPres();</script>"],
   // \uD68C là chữ Hàn trông giống 会.
-  ['王老师坐飞机去开\uD68C了', '王老师坐飞机去开会了']
+  ['王老师坐飞机去开\uD68C了', '王老师坐飞机去开会了'],
+  [':root{--red:#b3201a;--red2:#d32b25;--bar1:#bd1d1d;--bar2:#e0332e;--navy:#14284b;--cream:#fbf1ea;--line:#ecd9ce;--ink:#2a2118;--mute:#6f6258;',
+    `${WORKBOOK_THEME}:root{--red:#23863A;--red2:#2E9E44;--bar1:#1F7A34;--bar2:#2E9E44;--navy:#233B5D;--cream:#E9F6ED;--line:#CFE3D8;--ink:#2B3A55;--mute:#5F6D83;`]
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 const BRAND = [
   ['Tiếng Trung Chinese · HSK360', 'HSK360'],

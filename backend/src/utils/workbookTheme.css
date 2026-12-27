@@ -1,0 +1,24 @@
+/* Màu xanh của các bài HSK 4 cho khuôn "Sách bài tập" vốn màu đỏ (20 bài khoá HSK 4 2.0).
+ * exposeState.js chèn đoạn này vào trước bảng màu của file lúc gửi đi; file gốc và bài đang làm dở không bị đụng tới.
+ * Khối <style> của file đứng sau, nên các luật ở đây viết với html body để thắng. */
+html body{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body rt,html body .gb .ic{color:#C00000}
+html body #hd{background:rgba(255,255,255,.75)}
+html body .tb.dark{background:#233B5D;border-color:#233B5D}
+html body .chev{display:none}
+html body .op:hover,html body .tile2:hover{background:#F1FAF4}
+html body .cd,html body .rbox{background:#fff;box-shadow:0 4px 0 #D3E6F5}
+html body .cd,html body .rbox{border:2px solid #E3ECF6}
+html body .exbox .lbl{background:#6C7A90}
+html body #abR{accent-color:#7ED99A}
+html body .wave path:first-child{fill:#8BD66E}
+html body .wave path:last-child{fill:#6CC653}
+@media(max-width:700px){
+html body .brand{display:none}
+html body #hd{gap:.4rem;padding-top:.4rem;padding-bottom:.5rem}
+html body .lesson .big{font-size:1.2rem;line-height:1.8}
+html body .tools,html body #nav .ng{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+html body .tools>*,html body #nav .ng>*{flex:none}
+html body #nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.4rem;padding-top:.45rem;padding-bottom:.45rem}
+html body #nav .mode{align-self:flex-start}
+}
