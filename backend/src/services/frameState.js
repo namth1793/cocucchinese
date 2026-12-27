@@ -9,6 +9,12 @@ async function load(userId, pageId) {
   return st ? st.data : null;
 }
 
+/** Đề được giữ mở riêng cho học viên này (ghi 1 lần lúc bộ đề bắt đầu bị khoá, xem lockExamSets trong migrate.js). */
+async function keptExams(userId, pageId) {
+  const st = await db.find('htmlPageStates', stateId(userId, pageId));
+  return (st && st.keptExams) || [];
+}
+
 async function save(userId, pageId, data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return { status: 400, error: 'Dữ liệu không hợp lệ' };
   const clean = {};
@@ -20,4 +26,4 @@ async function save(userId, pageId, data) {
   return { status: 200, success: true };
 }
 
-module.exports = { load, save };
+module.exports = { load, save, keptExams };

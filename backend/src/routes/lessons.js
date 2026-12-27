@@ -27,7 +27,19 @@ async function afterUpdate(lesson, body, before) {
   return fillSeo(lesson, body);
 }
 
-const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'], afterUpdate });
+// Khoá / mở đề trong bộ đề (utils/examSetLock.js): chỉ quản trị chính, giống khoá / mở khoá học.
+function cleanBody(req) {
+  if (!req.body) return;
+  if (!access.isMainAdmin(req.user)) {
+    delete req.body.freeExams;
+    delete req.body.freeExamIds;
+  } else if (req.body.freeExams !== undefined) {
+    const n = parseInt(req.body.freeExams, 10);
+    req.body.freeExams = n >= 0 ? n : null;
+  }
+}
+
+const router = crudRoute({ collection: 'lessons', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId'], afterUpdate, cleanBody });
 
 // Nút "Viết lại mô tả": trả bản nháp để admin xem và sửa, chưa lưu.
 router.post('/:id/seo-draft', requireAuth, requireRole('admin', 'teacher'), asyncHandler(async (req, res) => {

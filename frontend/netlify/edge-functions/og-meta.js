@@ -467,7 +467,7 @@ async function buildMeta(pathname, site, api) {
     if (d === MISSING) return notFound(site, path);
     if (!d || !d.name) return null;
     const url = `${site}/courses/${encodeURIComponent(id)}`;
-    const free = d.openAccess ? 'Học miễn phí toàn bộ.' : d.freeLessons ? `Học thử miễn phí ${d.freeLessons} bài đầu.` : '';
+    const free = Number.isInteger(d.freeExams) ? `Miễn phí ${d.freeExams} đề của mỗi bộ.` : d.openAccess ? 'Học miễn phí toàn bộ.' : d.freeLessons ? `Học thử miễn phí ${d.freeLessons} bài đầu.` : '';
     const description = clip(d.seoDescription || d.description
       || `Khoá học ${d.name} online gồm ${d.lessonCount || 0} bài: từ vựng, ngữ pháp, hội thoại, luyện nghe nói và bài tập có chấm điểm. ${free}`, 200);
     const course = {
