@@ -32,3 +32,11 @@ test('file HSK 4 hiện tên bài theo giáo trình 3.0, phần bài khoá sách
   const want = page('我们来中国学习了', 'Chúng tôi đến Trung Quốc để học tập', 'Wǒmen lái Zhōngguó xuéxí le', ' (简单的爱情)');
   for (const size of [61, 5000, 1e6]) assert.strictEqual(await through(src, size), want);
 });
+
+test('khuôn nền cam đào đổi sang nền xanh, riêng HSK 1 giữ màu cũ', async () => {
+  const page = (title) => `<head><title>${title}</title><style>:root{\n--bg:#fdefe4;--surface:#ffffff}</style></head><body>学</body>`;
+  for (const title of ['Ôn tập HSK 3 Bài 2', 'Ôn tập YCT 1', 'HSK 4 上 · Bài 1', 'Ôn tập HSK 10']) {
+    assert.match(await through(page(title), 40), /<\/title><style>[^<]*html:root\{--bg:#EAF6FF/);
+  }
+  for (const title of ['Ôn tập HSK 1 · Bài 2', 'Ôn tập Bài 4']) assert.strictEqual(await through(page(title), 40), page(title));
+});

@@ -1,0 +1,16 @@
+/* Bộ "Luyện viết" nền cam đào. */
+html:root{--navy:#233B5D;--peach:#EAF6FF;--peach2:#D3E0EF;--mint:#CFEBD6;--gray:#5F6D83;--lp:#2E9E44!important;--ls:#E6F5EA!important;--la:#8CCFA0!important}
+html body .groups button.on{background:#2E9E44!important}
+html body{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60px 26px at 82% 9%,#fff 98%,transparent),radial-gradient(90px 34px at 88% 12%,#fff 98%,transparent),radial-gradient(60% 18% at 8% 108%,#8BD66E 98%,transparent),radial-gradient(55% 16% at 60% 112%,#6CC653 98%,transparent),radial-gradient(40% 12% at 100% 106%,#F6D85A 98%,transparent)}
+html body .sb{border-right-color:#D3E6F5}
+html body .hero{background:#fff;border:2px solid #E3ECF6;box-shadow:0 4px 0 #D3E6F5}
+html body .card,html body .q,html body .gcard{border-color:#E3ECF6;box-shadow:0 4px 0 #D3E6F5}
+html body .subtabs button{background:#fff;border-bottom-color:#D3E0EF}
+html body .subtabs button.on{background:#2E9E44;border-bottom-color:#237A34}
+html body .home.on,html body .btn2:not(.alt),html body .pills button.on,html body .hb.on,html body .fab.on{background:#2E9E44;border-color:#237A34}
+html body .step,html body .vcard{border-color:#E3ECF6}
+html body .prog{background:#DCE7F3}
+html body table.t td{border-color:#D7E6F2}
+html body .fab{color:#C00000;border-color:#D3E0EF}
+html body footer{color:#5F6D83}
