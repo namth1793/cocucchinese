@@ -11,7 +11,7 @@
  * Khi bài đã nộp xong thì xoá bản ghi, lần sau vào làm bài mới (trừ file "Luyện tập").
  * Đồng thời báo cho trang web biết học sinh có đang làm dở không, để hỏi lại khi lỡ bấm thoát (HtmlLesson.jsx). */
 (function () {
-  if (window.__hskResume) return;
+  if (window.__hskResume || window.__hskMoved) return;
   window.__hskResume = true;
 
   // Vài file có sẵn liên kết "◀ Bài 3 / Bài 5 ▶" trỏ tới file .html cùng thư mục: trên web không có file đó,
@@ -21,6 +21,9 @@
   });
 
   // Tên riêng cho từng file: khách chưa đăng nhập dùng chung 1 localStorage cho mọi bài.
+  // Phiên bản file đang mở (pageVersion.client.js). Cũ hơn bản mới nhất = đang làm nốt bài dở của bản trước.
+  var ver = window.__hskVer || null;
+  var outdated = !!ver && ver.v !== ver.latest;
   var KEY = '__hsk360_resume:' + location.pathname;
   var OLD_KEY = '__hsk360_resume';
   var MAX_AGE = 14 * 24 * 3600 * 1000;
@@ -117,6 +120,8 @@
     var snap;
     try { snap = snapshot(); } catch (e) { return; }
     tell(snap);
+    if (window.__hskReplay) return; // đang chuyển sang bản mới
+    if (snap && ver) snap.v = ver.v;
     var text = snap ? JSON.stringify(snap) : '';
     var body = text.replace(/"t":\d+,("e":\d+,)?/, '');
     if (body === last) return;
@@ -304,17 +309,18 @@
     box.setAttribute('role', 'status');
     box.setAttribute('style', 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483647;background:#14284b;color:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px 14px;font:15px/1.45 Arial,sans-serif;width:min(440px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end');
     box.innerHTML = '<div style="flex:1 1 170px"></div>'
-      + '<button type="button" data-k="new" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap">Làm lại từ đầu</button>'
+      + '<button type="button" data-k="new" style="background:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap">' + (outdated ? 'Làm bản mới' : 'Làm lại từ đầu') + '</button>'
       + '<button type="button" data-k="ok" aria-label="Đóng" style="background:none;color:#fff;border:0;font-size:22px;line-height:1;padding:4px">×</button>';
     box.children[0].textContent = done ? (tabs ? 'Bài bạn đã làm xong, kéo lên xuống để xem lại.' : 'Bài bạn đã làm xong. Bấm số câu để xem lại.') : 'Làm tiếp bài đang dở' + (n ? ': đã làm ' + n[0] + '/' + n[1] + ' câu.' : '.');
+    if (outdated) box.children[0].textContent += ' Bài này đã có bản mới, bạn đang ở bản cũ để giữ các câu đã làm.';
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-k]') : null;
       if (!b) return;
       box.remove();
-      if (b.getAttribute('data-k') === 'new') { if (tabs) tabs.redo(); else redoBook(); }
+      if (b.getAttribute('data-k') === 'new') { if (outdated) ver.renew(); else if (tabs) tabs.redo(); else redoBook(); }
     });
     document.body.appendChild(box);
-    setTimeout(function () { box.remove(); }, 10000);
+    setTimeout(function () { box.remove(); }, outdated ? 20000 : 10000);
   }
 
   function describe(snap) {
@@ -334,13 +340,14 @@
       + '<div style="color:#444;margin-bottom:10px"></div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-k="go" style="flex:1;background:#dc2626;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:bold;font-size:15px;cursor:pointer">Làm tiếp</button>'
       + '<button type="button" data-k="new" style="flex:1;background:#f3f4f6;color:#111;border:0;border-radius:999px;padding:10px 14px;font-weight:bold;font-size:15px;cursor:pointer">Bỏ, làm từ đầu</button></div>';
-    box.children[1].textContent = describe(snap) + ' (lúc ' + new Date(snap.t).toLocaleString('vi-VN') + ').';
+    box.children[1].textContent = describe(snap) + ' (lúc ' + new Date(snap.t).toLocaleString('vi-VN') + ').' + (outdated ? ' Bài này đã có bản mới; làm từ đầu là làm bản mới.' : '');
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-k]') : null;
       if (!b) return;
       e.stopPropagation();
       box.remove();
       if (b.getAttribute('data-k') === 'go') restore(snap);
+      else if (outdated) { ver.renew(); return; }
       else { try { ls.removeItem(KEY); } catch (err) { /* bỏ qua */ } }
       last = '';
       start();

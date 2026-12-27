@@ -11,6 +11,7 @@ const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
 const frameState = require('../services/frameState');
+const pageVersions = require('../services/pageVersions');
 const { testKind, cleanKind } = require('../utils/testKinds');
 
 /**
@@ -38,16 +39,7 @@ function present(test, user) {
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.createdAt).localeCompare(String(b.createdAt));
 const nextOrder = async (levelId) => (await db.findWhere('courseTests', (t) => t.levelId === levelId)).length + 1;
 
-/** Ghi file HTML mới, xoá phiên bản cũ sau khi lưu thành công. */
-async function storeFile(test, file) {
-  const { key } = await storage.saveHtmlPage(test.id, file.path, file.originalname);
-  const updated = await db.update('courseTests', test.id, {
-    fileKey: key, originalName: file.originalname, size: file.size,
-    version: (test.version || 0) + 1, fileUpdatedAt: new Date().toISOString()
-  });
-  if (test.fileKey) await storage.deleteHtmlPage(test.id, test.fileKey).catch((e) => console.error('Xoá file bài kiểm tra cũ lỗi:', e.message));
-  return updated;
-}
+const storeFile = (test, file) => pageVersions.replaceFile('courseTests', test, file, file.originalname);
 
 // ---------- Mã code làm bài kiểm tra ----------
 // Mỗi mã gắn với 1 khoá: học sinh nhập đúng mã thì mở được mọi bài kiểm tra của khoá đó.
@@ -157,7 +149,7 @@ router.post('/', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncH
   }
 }));
 
-// Thay file HTML (giữ nguyên tiêu đề/khoá học, học viên thấy ngay bản mới).
+// Thay file HTML (giữ nguyên tiêu đề/khoá học, học viên thấy ngay bản mới, ai đang làm dở thì làm nốt bản cũ).
 router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncHandler(async (req, res) => {
   const cleanup = () => req.file && fs.unlink(req.file.path, () => {});
   const test = await db.find('courseTests', req.params.id);
@@ -252,10 +244,10 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const frontend = (process.env.FRONTEND_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  const file = await storage.openHtmlPage(test.id, test.fileKey);
+  const file = await pageVersions.open(test, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
   // Học viên đã đăng nhập: lịch sử và bài làm dở mà đề tự ghi được giữ theo tài khoản.
-  return streamHtml(res, file, user ? bridgeScript(await frameState.load(user.id, test.id)) : '');
+  return streamHtml(res, file.stream, (user ? bridgeScript(await frameState.load(user.id, test.id)) : '') + file.head);
 }));
 
 // Lưu dữ liệu đề tự ghi (gửi từ trang làm bài, xem TestViewer.jsx).

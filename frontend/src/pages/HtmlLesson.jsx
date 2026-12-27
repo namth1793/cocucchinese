@@ -34,18 +34,31 @@ const bridges = new WeakMap(); // cửa sổ khung bài học -> { path: '/html-
 const saving = {}; // path -> lượt lưu đang chạy (lưu lần lượt, bản mới nhất ghi sau cùng)
 const waiting = {}; // path -> { data, timer }: bản mới nhất đang chờ tới lượt lưu
 const lastSent = {};
+// Máy chủ khởi động lại (web lên bản mới) mất chừng 1 phút: thử lại đủ lâu để không mất các câu vừa làm.
+const queued = {}; // path -> số bản đang lưu hoặc xếp hàng
+const RETRY_MS = [3000, 7000, 15000, 30000, 60000];
+const canRetry = (err) => !err?.response || err.response.status >= 500;
+async function putState(path, data) {
+  for (let i = 0; ; i += 1) {
+    try {
+      await api.put(`${path}/state`, { data }, { background: true });
+      return;
+    } catch (err) {
+      if (!canRetry(err) || i >= RETRY_MS.length) return;
+      await new Promise((r) => { setTimeout(r, RETRY_MS[i]); });
+      if (queued[path] > 1) return; // đã có bản mới hơn chờ lưu, bản này thừa
+    }
+  }
+}
 function sendState(path) {
   const { data, timer } = waiting[path];
   clearTimeout(timer);
   delete waiting[path];
   lastSent[path] = Date.now();
+  queued[path] = (queued[path] || 0) + 1;
   saving[path] = (saving[path] || Promise.resolve())
-    .then(() => {
-      const put = () => api.put(`${path}/state`, { data }, { background: true });
-      // Mạng chập chờn: thử lại 1 lần, không thì mất các câu vừa làm nếu học sinh thoát ngay sau đó.
-      return put().catch((err) => (err?.response ? null : new Promise((r) => { setTimeout(r, 3000); }).then(put)));
-    })
-    .catch(() => {});
+    .then(() => putState(path, data))
+    .finally(() => { queued[path] -= 1; });
 }
 let bridgeReady = false;
 function listenBridge() {
