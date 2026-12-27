@@ -17,7 +17,9 @@ const HANZI = fs.readFileSync(path.join(__dirname, 'hanziAnswer.client.js'), 'ut
 const SAME = fs.readFileSync(path.join(__dirname, 'sameMeaning.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 const MORE = fs.readFileSync(path.join(__dirname, 'moreAnswers.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 const FLEX = fs.readFileSync(path.join(__dirname, 'flexAnswer.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-const TAIL = `\n<script>${FIT}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
+// Sửa phần Kiểm tra của khuôn Easy Steps (xem lessonTest.client.js).
+const LESSON_TEST = fs.readFileSync(path.join(__dirname, 'lessonTest.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const TAIL = `\n<script>${FIT}</script>\n<script>${LESSON_TEST}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
 /** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
  * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
 const HOOK = "<script>addEventListener('hashchange',function(){if(window.__hskBeforeTab)window.__hskBeforeTab()})</script>";

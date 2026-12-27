@@ -116,12 +116,19 @@ const COURSE_TABS = [
   { key: 'de-thi-that', label: 'Đề thi thật', icon: Trophy, testKind: 'real' }
 ];
 
+/** Khoá chỉ gồm các bộ đề đăng dạng bài học (Đề thi viết CNN, Đề thi đại học D4): nhận theo tên khoá "Đề thi ...". */
+const isPaperSet = (course) => !course.examOnly && !(course.workbooks || []).length && /^đề thi/i.test(String(course.name || '').normalize('NFC').trim());
+
 /**
- * Khoá luyện đề (examOnly): chỉ Đề thi mẫu + Đề thi thật. Khoá thường: Giáo trình, Sách bài tập,
- * Bài kiểm tra; tab đề thi chỉ hiện khi khoá có đề loại đó.
+ * Khoá luyện đề (examOnly): chỉ Đề thi mẫu + Đề thi thật. Khoá bộ đề (isPaperSet): chỉ Đề thi, thêm mục khác khi có bài.
+ * Khoá thường: Giáo trình, Sách bài tập, Bài kiểm tra; tab đề thi chỉ hiện khi khoá có đề loại đó.
  */
 function tabsFor(course) {
   const kinds = new Set((course.tests || []).map((t) => t.kind || 'test'));
+  if (isPaperSet(course)) {
+    return COURSE_TABS.filter((t) => t.key === 'giao-trinh' || kinds.has(t.testKind))
+      .map((t) => (t.key === 'giao-trinh' ? { ...t, label: 'Đề thi', icon: ClipboardList } : t));
+  }
   if (course.examOnly) return COURSE_TABS.filter((t) => t.testKind === 'sample' || t.testKind === 'real');
   return COURSE_TABS.filter((t) => !t.testKind || t.testKind === 'test' || kinds.has(t.testKind));
 }
@@ -130,15 +137,15 @@ function tabsFor(course) {
 const lessonHref = (l) => (l.htmlOnly ? `/lessons/${l.id}/html` : `/lessons/${l.id}`);
 
 /** Danh sách bài (giáo trình hoặc sách bài tập): bài mở được thì bấm vào học ngay. */
-function Roadmap({ lessons, fullAccess, courseCover }) {
+function Roadmap({ lessons, fullAccess, courseCover, renumber = false }) {
   const withCovers = hasLessonCovers(lessons);
   return (
     <ol className={`pub-roadmap ${withCovers ? 'has-covers' : ''}`}>
-      {lessons.map((l) => {
+      {lessons.map((l, i) => {
         const open = fullAccess || l.free;
         const body = (
           <>
-            <span className="pub-roadmap-num">{String(l.order).padStart(2, '0')}</span>
+            <span className="pub-roadmap-num">{String(renumber ? i + 1 : l.order).padStart(2, '0')}</span>
             {withCovers && <LessonThumb lesson={l} courseCover={courseCover} />}
             <span className="pub-roadmap-body">
               <span className="pub-roadmap-title">{l.title}</span>
@@ -210,6 +217,8 @@ export default function CourseDetail() {
   const testsOf = (kind) => (course.tests || []).filter((t) => (t.kind || 'test') === kind);
   const tabTests = activeTab?.testKind ? testsOf(activeTab.testKind) : [];
   const examOnly = course.examOnly;
+  const paperSet = isPaperSet(course);
+  const unit = paperSet ? 'bộ đề' : 'bài học';
 
   return (
     <div>
@@ -221,7 +230,7 @@ export default function CourseDetail() {
           <div className="pub-course-meta" style={{ marginBottom: 14 }}>
             {examOnly
               ? <span><ClipboardList size={14} /> {course.tests?.length || 0} đề thi</span>
-              : <span><BookOpen size={14} /> {course.lessonCount} bài học</span>}
+              : <span><BookOpen size={14} /> {course.lessonCount} {unit}</span>}
             {course.duration && <span><Clock size={14} /> {course.duration}</span>}
             {course.audience && <span><Users size={14} /> {course.audience}</span>}
           </div>
@@ -231,10 +240,10 @@ export default function CourseDetail() {
             <div className="trial-callout">
               <span className="trial-callout-icon"><Gift size={20} /></span>
               <span className="trial-callout-text">
-                <b>Miễn phí toàn bộ {course.lessonCount} bài học</b>
-                <span>Không cần đăng ký hay đăng nhập, vào học ngay.</span>
+                <b>Miễn phí toàn bộ {course.lessonCount} {unit}</b>
+                <span>Không cần đăng ký hay đăng nhập, {paperSet ? 'vào làm đề ngay' : 'vào học ngay'}.</span>
               </span>
-              <Link to={lessonHref(firstFree)} className="btn-primary">Học ngay</Link>
+              <Link to={lessonHref(firstFree)} className="btn-primary">{paperSet ? 'Làm đề ngay' : 'Học ngay'}</Link>
             </div>
           )}
 
@@ -249,7 +258,7 @@ export default function CourseDetail() {
             </div>
           )}
 
-          {!examOnly && <div className="pub-stat-row">
+          {!examOnly && !paperSet && <div className="pub-stat-row">
             <div className="pub-stat"><Layers3 size={16} /><b>{course.stats.words}</b> từ vựng</div>
             <div className="pub-stat"><BookOpen size={16} /><b>{course.stats.grammarPoints}</b> điểm ngữ pháp</div>
             <div className="pub-stat"><ListChecks size={16} /><b>{course.stats.sentences}</b> câu ví dụ</div>
@@ -277,23 +286,24 @@ export default function CourseDetail() {
             </>
           )}
 
-          <div className="course-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
+          {tabs.length === 1 && <h2 className="pub-section-title">{tabs[0].label}</h2>}
+          {tabs.length > 1 && <div className="course-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}>
             {tabs.map((t) => (
               <button
                 key={t.key} type="button" role="tab" aria-selected={tab === t.key}
                 className={`course-tab ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}
               >
                 <t.icon size={18} /> <span>{t.label}</span>
-                <small>{t.key === 'giao-trinh' ? `${course.roadmap.length} bài`
+                <small>{t.key === 'giao-trinh' ? `${course.roadmap.length} ${paperSet ? 'bộ đề' : 'bài'}`
                   : t.key === 'sach-bai-tap' ? `${workbookLessons} bài`
                     : `${testsOf(t.testKind).length} ${t.testKind === 'test' ? 'bài' : 'đề'}`}</small>
               </button>
             ))}
-          </div>
+          </div>}
 
           {tab === 'giao-trinh' && (
             <>
-              <Roadmap lessons={course.roadmap} fullAccess={fullAccess} courseCover={course.coverUrl} />
+              <Roadmap lessons={course.roadmap} fullAccess={fullAccess} courseCover={course.coverUrl} renumber={paperSet} />
               {course.roadmap.length === 0 && <p className="empty-state" style={{ textAlign: 'left' }}>Lộ trình đang được cập nhật.</p>}
             </>
           )}
@@ -360,7 +370,7 @@ export default function CourseDetail() {
           ) : course.openAccess ? (
             <div className="card pub-order-card">
               <div className="pub-order-price" style={{ fontSize: 18 }}>Khoá học miễn phí</div>
-              {!examOnly && firstFree && <Link to={lessonHref(firstFree)} className="btn-primary btn-block">Vào học ngay</Link>}
+              {!examOnly && firstFree && <Link to={lessonHref(firstFree)} className="btn-primary btn-block">{paperSet ? 'Vào làm đề ngay' : 'Vào học ngay'}</Link>}
             </div>
           ) : owned ? (
             <div className="card pub-order-card">
