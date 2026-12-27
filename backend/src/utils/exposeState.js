@@ -15,7 +15,7 @@ const EDITS = [
   ["var st={mode:'practice',page:0,", "var st=window.__hskSt={mode:'practice',page:0,"],
   ['\nvPres();</script>', "\nif(S.main==='pres')vPres();</script>"],
   // \uD68C là chữ Hàn trông giống 会.
-  ['王老师去开\uD68C坐飞机', '王老师去开会坐飞机']
+  ['王老师坐飞机去开\uD68C了', '王老师坐飞机去开会了']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
 /** Thay chỗ xuất hiện đầu tiên của `find` khi dữ liệu chảy qua. */
