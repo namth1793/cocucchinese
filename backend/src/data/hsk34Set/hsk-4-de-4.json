@@ -1,0 +1,1746 @@
+{
+ "id": "hsk-4-de-4",
+ "title": "HSK 4 (HSK 3.0) – Đề mô phỏng số 4",
+ "description": "70 câu theo cấu trúc đề HSK 4 mới: 听力 32 câu, 阅读 32 câu, 写作 6 câu.\nNguồn: Bộ đề mô phỏng HSK 4, phiên bản 3.0 (Bắc Nhã Books), đề 4.",
+ "examLevel": "hsk-4",
+ "durationMinutes": 77,
+ "passPercent": 60,
+ "free": true,
+ "stages": [
+  {
+   "skill": "nghe",
+   "minutes": 22,
+   "audio": "nghe.mp3"
+  },
+  {
+   "skill": "doc",
+   "minutes": 30
+  },
+  {
+   "skill": "viet",
+   "minutes": 25
+  }
+ ],
+ "sections": [
+  {
+   "id": "n1",
+   "part": "听力 第一部分",
+   "title": "听力 第一部分 · 1–7",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "天气不好"
+      },
+      {
+       "key": "B",
+       "text": "要加班"
+      },
+      {
+       "key": "C",
+       "text": "不想出门"
+      },
+      {
+       "key": "D",
+       "text": "身体不适"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 89.23,
+     "audioEnd": 110.83,
+     "transcript": "男：周末我去登山了，那里的空气非常新鲜。\n[py] Zhōumò wǒ qù dēngshān le, nàlǐ de kōngqì fēicháng xīnxiān.\n女：我本来想去，但临时要加班写报告，只好取消了。\n[py] Wǒ běnlái xiǎng qù, dàn línshí yào jiābān xiě bàogào, zhǐhǎo qǔxiāo le.\n问：女的为什么没去登山？\n[py] Nǚ de wèishénme méi qù dēngshān?\n## 选项\nA 天气不好\n[py] tiānqì bù hǎo\nB 要加班\n[py] yào jiābān\nC 不想出门\n[py] bù xiǎng chūmén\nD 身体不适\n[py] shēntǐ búshì"
+    },
+    {
+     "id": "q2",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "环境舒服"
+      },
+      {
+       "key": "B",
+       "text": "人很多"
+      },
+      {
+       "key": "C",
+       "text": "书很便宜"
+      },
+      {
+       "key": "D",
+       "text": "位置很远"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 118.13,
+     "audioEnd": 138.2,
+     "transcript": "女：市中心新开了一家大型书店，里面有咖啡馆和阅读区域。\n[py] Shìzhōngxīn xīn kāi le yìjiā dàxíng shūdiàn, lǐmiàn yǒu kāfēiguǎn hé yuèdú qūyù.\n男：我去过，环境比较舒适，还买了一些书。\n[py] Wǒ qùguò, huánjìng bǐjiào shūshì, hái mǎi le yìxiē shū.\n问：男的觉得那家书店怎么样？\n[py] Nán de juéde nà jiā shūdiàn zěnmeyàng?\n## 选项\nA 环境舒服\n[py] huánjìng shūfu\nB 人很多\n[py] rén hěn duō\nC 书很便宜\n[py] shū hěn piányi\nD 位置很远\n[py] wèizhì hěn yuǎn"
+    },
+    {
+     "id": "q3",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "学做菜"
+      },
+      {
+       "key": "B",
+       "text": "点外卖"
+      },
+      {
+       "key": "C",
+       "text": "找餐厅"
+      },
+      {
+       "key": "D",
+       "text": "请朋友"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 145.82,
+     "audioEnd": 163.2,
+     "transcript": "男：我打算报一个线上烹饪课，想学做几道简单的家常菜。\n[py] Wǒ dǎsuàn bào yígè xiàn shàng pēngrèn kè, xiǎng xué zuò jǐdào jiǎndān de jiāchángcài.\n女：这个主意不错，以后在家做饭会更健康。\n[py] Zhège zhǔyì búcuò, yǐhòu zàijiā zuòfàn huì gèng jiànkāng.\n问：男的打算做什么？\n[py] Nán de dǎsuàn zuò shénme?\n## 选项\nA 学做菜\n[py] xué zuòcài\nB 点外卖\n[py] diǎn wàimài\nC 找餐厅\n[py] zhǎo cāntīng\nD 请朋友\n[py] qǐng péngyou"
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "今天"
+      },
+      {
+       "key": "B",
+       "text": "明天"
+      },
+      {
+       "key": "C",
+       "text": "后天"
+      },
+      {
+       "key": "D",
+       "text": "下周"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 171.84,
+     "audioEnd": 190.41,
+     "transcript": "女：公司有个比较着急的安排，需要你明天去广州出差，大概待三天。\n[py] Gōngsī yǒu gè bǐjiào zháojí de ānpái, xūyào nǐ míngtiān qù guǎngzhōu chūchāi, dàgài dài sāntiān.\n男：好的，那我今天把行李准备好。\n[py] Hǎo de, nà wǒ jīntiān bǎ xíngli zhǔnbèi hǎo.\n问：男的什么时候出发？\n[py] Nán de shénme shíhou chūfā?\n## 选项\nA 今天\n[py] jīntiān\nB 明天\n[py] míngtiān\nC 后天\n[py] hòutiān\nD 下周\n[py] xiàzhōu"
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "房租太高"
+      },
+      {
+       "key": "B",
+       "text": "房子太小"
+      },
+      {
+       "key": "C",
+       "text": "离公司远"
+      },
+      {
+       "key": "D",
+       "text": "附近太吵"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 198.14,
+     "audioEnd": 215.75,
+     "transcript": "男：我想换房子，现在住的地方离公司太远。\n[py] Wǒ xiǎng huàn fángzi, xiànzài zhù de dìfang lí gōngsī tài yuǎn.\n女：你可以看看地铁附近的房子，上下班也很方便。\n[py] Nǐ kěyǐ kànkan dìtiě fùjìn de fángzi, shàngxiàbān yě hěn fāngbiàn.\n问：男的为什么想换房子？\n[py] Nán de wèishénme xiǎng huàn fángzi?\n## 选项\nA 房租太高\n[py] fángzū tài gāo\nB 房子太小\n[py] fángzi tài xiǎo\nC 离公司远\n[py] lí gōngsī yuǎn\nD 附近太吵\n[py] fùjìn tài chǎo"
+    },
+    {
+     "id": "q6",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "很有意义"
+      },
+      {
+       "key": "B",
+       "text": "有点儿无聊"
+      },
+      {
+       "key": "C",
+       "text": "太麻烦了"
+      },
+      {
+       "key": "D",
+       "text": "不太重要"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 223.43,
+     "audioEnd": 243.78,
+     "transcript": "女：社区下周要办一次环保活动，主要是打扫公园和宣传垃圾分类。\n[py] Shèqū xiàzhōu yào bàn yícì huánbǎo huódòng, zhǔyào shì dǎsǎo gōngyuán hé xuānchuán lājī fēnlèi.\n男：这种活动很有意义，我想报名参加。\n[py] Zhèzhǒng huódòng hěn yǒu yìyì, wǒ xiǎng bàomíng cānjiā.\n问：男的对活动的看法是？\n[py] Nán de duì huódòng de kànfǎ shì?\n## 选项\nA 很有意义\n[py] hěn yǒu yìyì\nB 有点儿无聊\n[py] yǒudiǎnr wúliáo\nC 太麻烦了\n[py] tài máfan le\nD 不太重要\n[py] bú tài zhòngyào"
+    },
+    {
+     "id": "q7",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "天天坚持练字"
+      },
+      {
+       "key": "B",
+       "text": "每周上书法课"
+      },
+      {
+       "key": "C",
+       "text": "自己在家临帖"
+      },
+      {
+       "key": "D",
+       "text": "跟着视频练习"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 251.43,
+     "audioEnd": 271.4,
+     "transcript": "女：哇，你的书法写得真好，一定练习了很久吧？\n[py] Wa, nǐ de shūfǎ xiě de zhēn hǎo, yídìng liànxí le hěn jiǔ ba?\n男：是的，我已经练了三年了，到现在每周都去老师家上课。\n[py] Shì de, wǒ yǐjīng liàn le sānnián le, dào xiànzài měizhōu dōu qù lǎoshī jiā shàngkè.\n问：男的怎么练书法？\n[py] Nán de zěnme liàn shūfǎ?\n## 选项\nA 天天坚持练字\n[py] tiāntiān jiānchí liàn zì\nB 每周上书法课\n[py] měi zhōu shàng shūfǎkè\nC 自己在家临帖\n[py] zìjǐ zài jiā lín tiè\nD 跟着视频练习\n[py] gēnzhe shìpín liànxí"
+    }
+   ],
+   "audioStart": 0,
+   "audioEnd": 277.4
+  },
+  {
+   "id": "n8",
+   "part": "听力 第一部分",
+   "title": "听力 第一部分 · 8–14",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q8",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "修改计划"
+      },
+      {
+       "key": "B",
+       "text": "发邮件"
+      },
+      {
+       "key": "C",
+       "text": "开会讨论"
+      },
+      {
+       "key": "D",
+       "text": "看文件"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 311.65,
+     "audioEnd": 336.48,
+     "transcript": "女：我发的下个月工作计划你看了吗？\n[py] Wǒ fā de xiàgèyuè gōngzuò jìhuà nǐ kàn le ma?\n男：看了，不过时间可能有点儿紧，需要再商量。\n[py] Kàn le, búguò shíjiān kěnéng yǒudiǎnr jǐn, xūyào zài shāngliáng.\n女：那我们下午开会讨论吧。\n[py] Nà wǒmen xiàwǔ kāihuìtǎolùn ba.\n男：好的，我也让小李参加。\n[py] Hǎo de, wǒ yě ràng xiǎo lǐ cānjiā.\n问：他们下午打算做什么？\n[py] Tāmen xiàwǔ dǎsuàn zuò shénme?\n## 选项\nA 修改计划\n[py] xiūgǎi jìhuà\nB 发邮件\n[py] fā yóujiàn\nC 开会讨论\n[py] kāihuì tǎolùn\nD 看文件\n[py] kàn wénjiàn"
+    },
+    {
+     "id": "q9",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "很新"
+      },
+      {
+       "key": "B",
+       "text": "速度慢"
+      },
+      {
+       "key": "C",
+       "text": "没电了"
+      },
+      {
+       "key": "D",
+       "text": "坏屏幕"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 344.04,
+     "audioEnd": 364.72,
+     "transcript": "男：我的笔记本电脑最近速度很慢，影响工作。\n[py] Wǒ de bǐjìběndiànnǎo zuìjìn sùdù hěnmàn, yǐngxiǎng gōngzuò.\n女：你可以先用软件清理一下。\n[py] Nǐ kěyǐ xiān yòng ruǎnjiàn qīnglǐ yíxià.\n男：我试过了，效果不明显，可能要去店里检查。\n[py] Wǒ shì guò le, xiàoguǒ bù míngxiǎn, kěnéng yào qù diànlǐ jiǎnchá.\n女：那我给你推荐一家维修店。\n[py] Nà wǒ gěi nǐ tuījiàn yìjiā wéixiū diàn.\n问：男的的电脑怎么了？\n[py] Nán de de diànnǎo zěnme le?\n## 选项\nA 很新\n[py] hěn xīn\nB 速度慢\n[py] sùdù màn\nC 没电了\n[py] méi diàn le\nD 坏屏幕\n[py] huài píngmù"
+    },
+    {
+     "id": "q10",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "聚餐"
+      },
+      {
+       "key": "B",
+       "text": "开会"
+      },
+      {
+       "key": "C",
+       "text": "出差"
+      },
+      {
+       "key": "D",
+       "text": "学习"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 372.32,
+     "audioEnd": 393.49,
+     "transcript": "女：为了庆祝项目成功，周末我们组织一次户外聚餐吧。\n[py] Wèile qìngzhù xiàngmù chénggōng, zhōumò wǒmen zǔzhī yícì hùwài jùcān ba.\n男：好主意，我可以准备一些食物和饮料。\n[py] Hǎo zhǔyì, wǒ kěyǐ zhǔnbèi yìxiē shíwù hé yǐnliào.\n女：那我负责联系场地。\n[py] Nà wǒ fùzé liánxì chǎngdì.\n男：好的，记得提醒大家注意天气。\n[py] Hǎo de, jìde tíxǐng dàjiā zhùyì tiānqì.\n问：周末他们要做什么？\n[py] Zhōumò tāmen yào zuò shénme?\n## 选项\nA 聚餐\n[py] jùcān\nB 开会\n[py] kāihuì\nC 出差\n[py] chūchāi\nD 学习\n[py] xuéxí"
+    },
+    {
+     "id": "q11",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "两个主菜"
+      },
+      {
+       "key": "B",
+       "text": "一份青菜"
+      },
+      {
+       "key": "C",
+       "text": "一份热汤"
+      },
+      {
+       "key": "D",
+       "text": "只点烤鸭"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 401.23,
+     "audioEnd": 425.82,
+     "transcript": "男：这家店的招牌菜是烤鸭和红烧肉，我们点来尝尝吧？\n[py] Zhèjiā diàn de zhāopáicài shì kǎoyā hé hóngshāoròu, wǒmen diǎn lái chángchang ba?\n女：可以，再点一个青菜就好。\n[py] Kěyǐ, zài diǎn yígè qīngcài jiù hǎo.\n男：那再要一份鸡汤吧，听说很好喝。\n[py] Nà zài yào yífèn jītāng ba, tīngshuō hěn hǎohē.\n女：好的，天气凉，喝点热汤正好。\n[py] Hǎo de, tiānqì liáng, hē diǎn rètāng zhènghǎo.\n问：他们最后加了什么？\n[py] Tāmen zuìhòu jiā le shénme?\n## 选项\nA 两个主菜\n[py] liǎng ge zhǔcài\nB 一份青菜\n[py] yí fèn qīngcài\nC 一份热汤\n[py] yí fèn rè tāng\nD 只点烤鸭\n[py] zhǐ diǎn kǎoyā"
+    },
+    {
+     "id": "q12",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "工作忙"
+      },
+      {
+       "key": "B",
+       "text": "去旅游"
+      },
+      {
+       "key": "C",
+       "text": "生病了"
+      },
+      {
+       "key": "D",
+       "text": "忘记了"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 433.03,
+     "audioEnd": 457.99,
+     "transcript": "女：昨天的同学聚会你怎么没来？大家等了你很久。\n[py] Zuótiān de tóngxuéjùhuì nǐ zěnme méi lái? Dàjiā děng le nǐ hěn jiǔ.\n男：抱歉，我昨天下午突然发烧，去医院了。\n[py] Bàoqiàn, wǒ zuótiānxiàwǔ tūrán fāshāo, qù yīyuàn le.\n女：原来如此，现在好点了吗？\n[py] Yuánláirúcǐ, xiànzài hǎo diǎn le ma?\n男：好多了，可惜没见到大家。\n[py] Hǎoduō le, kěxī méi jiàndào dàjiā.\n问：男的为什么没来聚会？\n[py] Nán de wèishénme méi lái jùhuì?\n## 选项\nA 工作忙\n[py] gōngzuò máng\nB 去旅游\n[py] qù lǚyóu\nC 生病了\n[py] shēngbìng le\nD 忘记了\n[py] wàngjì le"
+    },
+    {
+     "id": "q13",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "天气变化"
+      },
+      {
+       "key": "B",
+       "text": "食物便宜"
+      },
+      {
+       "key": "C",
+       "text": "距离很远"
+      },
+      {
+       "key": "D",
+       "text": "人特别多"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 465.8,
+     "audioEnd": 491.21,
+     "transcript": "男：下周去云南旅行，东西准备好了吗？\n[py] Xiàzhōu qù yúnnán lǚxíng, dōngxi zhǔnbèi hǎolema?\n女：差不多了，那边早晚有点儿冷，我想带件外套。\n[py] Chàbuduō le, nàbiān zǎowǎn yǒudiǎnr lěng, wǒ xiǎng dài jiàn wàitào.\n男：对，出门前带点儿常用的药比较好。\n[py] Duì, chū ménqián dài diǎnr chángyòng de yào bǐjiào hǎo.\n女：好的，相机和充电器我也会带。\n[py] Hǎo de, xiàngjī hé chōngdiànqì wǒ yě huì dài.\n问：去云南要注意什么？\n[py] Qù yúnnán yào zhùyì shénme?\n## 选项\nA 天气变化\n[py] tiānqì biànhuà\nB 食物便宜\n[py] shíwù piányi\nC 距离很远\n[py] jùlí hěn yuǎn\nD 人特别多\n[py] rén tèbié duō"
+    },
+    {
+     "id": "q14",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "跳舞"
+      },
+      {
+       "key": "B",
+       "text": "唱歌"
+      },
+      {
+       "key": "C",
+       "text": "短剧"
+      },
+      {
+       "key": "D",
+       "text": "魔术"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 498.78,
+     "audioEnd": 523.93,
+     "transcript": "女：公司年会节目开始报名了，你准备表演什么？\n[py] Gōngsī nián huì jiémù kāishǐ bàomíng le, nǐ zhǔnbèi biǎoyǎn shénme?\n男：我想演一个关于办公室生活的短剧。\n[py] Wǒ xiǎng yǎn yígè guānyú bàngōngshì shēnghuó de duǎnjù.\n女：听起来不错，需要我帮忙准备吗？\n[py] Tīng qǐlái búcuò, xūyào wǒ bāngmáng zhǔnbèi ma?\n男：那太好了，能帮我找点背景音乐吗？\n[py] Nà tàihǎole, néng bāng wǒ zhǎo diǎn bèijǐngyīnyuè ma?\n问：男的年会要表演什么？\n[py] Nán de nián huì yào biǎoyǎn shénme?\n## 选项\nA 跳舞\n[py] tiàowǔ\nB 唱歌\n[py] chànggē\nC 短剧\n[py] duǎnjù\nD 魔术\n[py] móshù"
+    }
+   ],
+   "audioStart": 277.4,
+   "audioEnd": 529.93
+  },
+  {
+   "id": "n15",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 15–19",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q15",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "天气不好"
+      },
+      {
+       "key": "B",
+       "text": "线路维修"
+      },
+      {
+       "key": "C",
+       "text": "车站人多"
+      },
+      {
+       "key": "D",
+       "text": "换新司机"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 579.9,
+     "audioEnd": 608.08,
+     "transcript": "乘客您好，开往南京的D312次列车因为线路维修，将推迟四十分钟发车。请您在候车室等待。如果您需要换乘其他车次，请到服务台办理。\n[py] Chéngkè nínhǎo, kāiwǎng nánjīng de D312 cìlièchē yīnwèi xiànlù wéixiū, jiāng tuīchí sìshífēnzhōng fāchē. Qǐng nín zài hòuchēshì děngdài. Rúguǒ nín xūyào huànchéng qítā chēcì, qǐng dào fúwùtái bànlǐ.\n问：这趟列车为什么晚点？\n[py] Zhè tàng lièchē wèishénme wǎndiǎn?\n## 选项\nA 天气不好\n[py] tiānqì bù hǎo\nB 线路维修\n[py] xiànlù wéixiū\nC 车站人多\n[py] chēzhàn rén duō\nD 换新司机\n[py] huànxīn sījī"
+    },
+    {
+     "id": "q16",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "去买书"
+      },
+      {
+       "key": "B",
+       "text": "交罚款"
+      },
+      {
+       "key": "C",
+       "text": "还书"
+      },
+      {
+       "key": "D",
+       "text": "借新书"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 615.71,
+     "audioEnd": 639.7,
+     "transcript": "昨天我在书柜里发现了一本从图书馆借的书，已经晚还很久了。今天我必须去图书馆还书，还要交罚款。下次我一定会按时还书。\n[py] Zuótiān wǒ zài shūguì lǐ fāxiàn le yìběn cóng túshūguǎn jiè de shū, yǐjīng wǎn hái hěn jiǔ le. Jīntiān wǒ bìxū qù túshūguǎn huán shū, háiyào jiāo fákuǎn. Xiàcì wǒ yídìng huì ànshí huán shū.\n问：他说今天要做什么？\n[py] Tā shuō jīntiān yào zuò shénme?\n## 选项\nA 去买书\n[py] qù mǎi shū\nB 交罚款\n[py] jiāo fákuǎn\nC 还书\n[py] huán shū\nD 借新书\n[py] jiè xīnshū"
+    },
+    {
+     "id": "q17",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "周三下午"
+      },
+      {
+       "key": "B",
+       "text": "周三上午"
+      },
+      {
+       "key": "C",
+       "text": "周四上午"
+      },
+      {
+       "key": "D",
+       "text": "周四下午"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 647.32,
+     "audioEnd": 670.91,
+     "transcript": "小刘，客户想把周四上午的会议改到周三下午。我看了一下你的时间，周三下午可以。请你准备会议材料，并通知其他同事新的时间。\n[py] Xiǎo liú, kèhù xiǎng bǎ zhōusì shàngwǔ de huìyì gǎi dào zhōusān xiàwǔ. Wǒ kàn le yíxià nǐ de shíjiān, zhōusān xiàwǔ kěyǐ. Qǐng nǐ zhǔnbèi huìyì cáiliào, bìng tōngzhī qítā tóngshì xīn de shíjiān.\n问：会议改到什么时候？\n[py] Huìyì gǎi dào shénme shíhou?\n## 选项\nA 周三下午\n[py] zhōusān xiàwǔ\nB 周三上午\n[py] zhōusān shàngwǔ\nC 周四上午\n[py] zhōusì shàngwǔ\nD 周四下午\n[py] zhōusì xiàwǔ"
+    },
+    {
+     "id": "q18",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "去爬山"
+      },
+      {
+       "key": "B",
+       "text": "去旅行"
+      },
+      {
+       "key": "C",
+       "text": "看电影"
+      },
+      {
+       "key": "D",
+       "text": "去运动"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 678.52,
+     "audioEnd": 702.08,
+     "transcript": "天气预报说周末会下雨，我们可能不能去爬山了。如果下雨，我们可以去参观博物馆，或者一起看电影。大家觉得哪个计划更好？\n[py] Tiānqìyùbào shuō zhōumò huì xiàyǔ, wǒmen kěnéng bùnéng qù páshān le. Rúguǒ xiàyǔ, wǒmen kěyǐ qù cānguān bówùguǎn, huòzhě yìqǐ kàn diànyǐng. Dàjiā juéde nǎge jìhuà gènghǎo?\n问：下雨的话，他们可能做什么？\n[py] Xiàyǔ dehuà, tāmen kěnéng zuò shénme?\n## 选项\nA 去爬山\n[py] qù páshān\nB 去旅行\n[py] qù lǚxíng\nC 看电影\n[py] kàn diànyǐng\nD 去运动\n[py] qù yùndòng"
+    },
+    {
+     "id": "q19",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "没有纸"
+      },
+      {
+       "key": "B",
+       "text": "经常出错"
+      },
+      {
+       "key": "C",
+       "text": "用得太少"
+      },
+      {
+       "key": "D",
+       "text": "放错地方"
+      }
+     ],
+     "answer": "B",
+     "audioStart": 709.57,
+     "audioEnd": 730.41,
+     "transcript": "办公室的打印机最近常常出问题，不是卡纸，就是打印不清楚。为了不影响工作，我们应该找人来修一下，或者换一台新的打印机。\n[py] Bàngōngshì de dǎyìnjī zuìjìn chángcháng chū wèntí, búshì kǎzhǐ, jiùshì dǎyìn bù qīngchu. Wèile bù yǐngxiǎng gōngzuò, wǒmen yīnggāi zhǎo rén lái xiū yíxià, huòzhě huàn yìtái xīn de dǎyìnjī.\n问：打印机现在有什么问题？\n[py] Dǎyìnjī xiànzài yǒu shénme wèntí?\n## 选项\nA 没有纸\n[py] méiyǒu zhǐ\nB 经常出错\n[py] jīngcháng chūcuò\nC 用得太少\n[py] yòng de tài shǎo\nD 放错地方\n[py] fàngcuò dìfang"
+    }
+   ],
+   "audioStart": 529.93,
+   "audioEnd": 736.41
+  },
+  {
+   "id": "n20",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 20–21",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q20",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "时间自由"
+      },
+      {
+       "key": "B",
+       "text": "费用更低"
+      },
+      {
+       "key": "C",
+       "text": "老师更多"
+      },
+      {
+       "key": "D",
+       "text": "考试更少"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 792.14,
+     "audioEnd": 825.49,
+     "transcript": "现在，网上上课越来越方便，很多人选择这种方式。学生可以用电脑或手机参加课程，不用去学校。网上内容很丰富，比如外语、做饭等。不过，这种方式需要自己安排好时间，每天坚持，效果才会更好。\n[py] Xiànzài, wǎngshàng shàngkè yuèláiyuè fāngbiàn, hěnduō rén xuǎnzé zhèzhǒng fāngshì. Xuésheng kěyǐ yòng diànnǎo huò shǒujī cānjiā kèchéng, búyòng qù xuéxiào. Wǎngshàng nèiróng hěn fēngfù, bǐrú wàiyǔ, zuòfàn děng. Búguò, zhèzhǒng fāngshì xūyào zìjǐ ānpái hǎo shíjiān, měitiān jiānchí, xiàoguǒ cái huì gènghǎo.\n问：现在很多人为什么选择在网上学习？\n[py] Xiànzài hěnduō rén wèishénme xuǎnzé zài wǎngshàng xuéxí?\n## 选项\nA 时间自由\n[py] shíjiān zìyóu\nB 费用更低\n[py] fèiyòng gèng dī\nC 老师更多\n[py] lǎoshī gèng duō\nD 考试更少\n[py] kǎoshì gèng shǎo"
+    },
+    {
+     "id": "q21",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "坚持学习"
+      },
+      {
+       "key": "B",
+       "text": "课程种类"
+      },
+      {
+       "key": "C",
+       "text": "上课设备"
+      },
+      {
+       "key": "D",
+       "text": "学习地点"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 832.83,
+     "audioEnd": 836.52,
+     "transcript": "问：网上学习最重要的是什么？\n[py] Wǎngshàng xuéxí zuì zhòngyào de shì shénme?\n## 选项\nA 坚持学习\n[py] jiānchí xuéxí\nB 课程种类\n[py] kèchéng zhǒnglèi\nC 上课设备\n[py] shàngkè shèbèi\nD 学习地点\n[py] xuéxí dìdiǎn"
+    }
+   ],
+   "audioStart": 736.41,
+   "audioEnd": 842.52
+  },
+  {
+   "id": "n22",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 22–23",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q22",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "沟通能力"
+      },
+      {
+       "key": "B",
+       "text": "工作经验"
+      },
+      {
+       "key": "C",
+       "text": "技术水平"
+      },
+      {
+       "key": "D",
+       "text": "加班时间"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 843.77,
+     "audioEnd": 871.04,
+     "transcript": "在工作中，沟通能力往往比专业能力更重要。能够清楚表达自己的想法，并理解他人的需求，有助于减少误会，提高团队合作效率，也能让工作过程更加顺利，帮助团队更快达成共同目标。\n[py] Zàigōngzuòzhōng, gōutōng nénglì wǎngwǎng bǐ zhuānyè nénglì gèng zhòngyào. Nénggòu qīngchu biǎodá zìjǐ de xiǎngfǎ, bìng lǐjiě tārén de xūqiú, yǒuzhùyú jiǎnshǎo wùhuì, tígāo tuánduì hézuò xiàolǜ, yě néng ràng gōngzuò guòchéng gèngjiā shùnlì, bāngzhù tuánduì gèng kuài dáchéng gòngtóng mùbiāo.\n问：说话人认为工作中最重要的是：\n[py] Shuōhuà rén rènwéi gōngzuò zhōng zuì zhòngyào de shì:\n## 选项\nA 沟通能力\n[py] gōutōng nénglì\nB 工作经验\n[py] gōngzuò jīngyàn\nC 技术水平\n[py] jìshù shuǐpíng\nD 加班时间\n[py] jiābān shíjiān"
+    },
+    {
+     "id": "q23",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "减少误会"
+      },
+      {
+       "key": "B",
+       "text": "增加竞争"
+      },
+      {
+       "key": "C",
+       "text": "提高压力"
+      },
+      {
+       "key": "D",
+       "text": "延长进度"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 878.98,
+     "audioEnd": 882.24,
+     "transcript": "问：良好沟通能带来什么？\n[py] Liánghǎo gōutōng néng dàilái shénme?\n## 选项\nA 减少误会\n[py] jiǎnshǎo wùhuì\nB 增加竞争\n[py] zēngjiā jìngzhēng\nC 提高压力\n[py] tígāo yālì\nD 延长进度\n[py] yáncháng jìndù"
+    }
+   ],
+   "audioStart": 842.52,
+   "audioEnd": 888.24
+  },
+  {
+   "id": "n24",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 24–25",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q24",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "北方"
+      },
+      {
+       "key": "B",
+       "text": "南方"
+      },
+      {
+       "key": "C",
+       "text": "全国"
+      },
+      {
+       "key": "D",
+       "text": "城市"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 890.36,
+     "audioEnd": 919.55,
+     "transcript": "李经理，这是这次工作的报告，请您看一下。报告里说，我们的新产品在北方市场卖得非常好，增长很快，大家的评价也不错。但是在南方，因为竞争比较多，情况跟以前差不多，没有太大的变化。具体内容我都写在后面了。\n[py] Lǐjīnglǐ, zhè shì zhècì gōngzuò de bàogào, qǐng nín kàn yíxià. Bàogào lǐ shuō, wǒmen de xīn chǎnpǐn zài běifāng shìchǎng mài de fēicháng hǎo, zēngzhǎng hěnkuài, dàjiā de píngjià yě búcuò. Dànshì zài nánfāng, yīnwèi jìngzhēng bǐjiào duō, qíngkuàng gēn yǐqián chàbuduō, méiyǒu tài dà de biànhuà. Jùtǐnèiróng wǒ dōu xiě zài hòumiàn le.\n问：新产品在哪个地方卖得更好？\n[py] Xīn chǎnpǐn zài nǎge dìfang mài de gènghǎo?\n## 选项\nA 北方\n[py] běifāng\nB 南方\n[py] nánfāng\nC 全国\n[py] quánguó\nD 城市\n[py] chéngshì"
+    },
+    {
+     "id": "q25",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "变化不大"
+      },
+      {
+       "key": "B",
+       "text": "增长很快"
+      },
+      {
+       "key": "C",
+       "text": "越来越差"
+      },
+      {
+       "key": "D",
+       "text": "非常理想"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 927.68,
+     "audioEnd": 930.93,
+     "transcript": "问：南方的销售情况怎么样？\n[py] Nánfāng de xiāoshòu qíngkuàng zěnmeyàng?\n## 选项\nA 变化不大\n[py] biànhuà bú dà\nB 增长很快\n[py] zēngzhǎng hěn kuài\nC 越来越差\n[py] yuè lái yuè chà\nD 非常理想\n[py] fēicháng lǐxiǎng"
+    }
+   ],
+   "audioStart": 888.24,
+   "audioEnd": 936.93
+  },
+  {
+   "id": "n26",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 26–27",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q26",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "取行李"
+      },
+      {
+       "key": "B",
+       "text": "换座位"
+      },
+      {
+       "key": "C",
+       "text": "系安全带"
+      },
+      {
+       "key": "D",
+       "text": "排队登机"
+      }
+     ],
+     "answer": "C",
+     "audioStart": 938.96,
+     "audioEnd": 966.16,
+     "transcript": "女士们先生们，我们的飞机即将起飞。请您在座位上坐好，系好安全带，并关闭所有电子设备。本次航班将提供免费饮料及餐食。飞行时间约两个半小时，预计今天下午四点抵达北京首都国际机场。谢谢！\n[py] Nǚshìmen xiānsheng men, wǒmen de fēijī jíjiāng qǐfēi. Qǐng nín zài zuòwèi shàng zuò hǎo, xì hǎo ānquándài, bìng guānbì suǒyǒu diànzishèbèi. Běncì hángbān jiāng tígōng miǎnfèi yǐnliào jí cānshí. Fēixíng shíjiān yuē liǎnggè bànxiǎoshí, yùjì jīntiānxiàwǔ sìdiǎn dǐdá Běijīng shǒudūguójìjīchǎng. Xièxie!\n问：现在旅客需要做什么？\n[py] Xiànzài lǚkè xūyào zuò shénme?\n## 选项\nA 取行李\n[py] qǔ xíngli\nB 换座位\n[py] huàn zuòwèi\nC 系安全带\n[py] jì ānquándài\nD 排队登机\n[py] páiduì dēngjī"
+    },
+    {
+     "id": "q27",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "下午四点"
+      },
+      {
+       "key": "B",
+       "text": "下午两点"
+      },
+      {
+       "key": "C",
+       "text": "中午十二点"
+      },
+      {
+       "key": "D",
+       "text": "晚上六点"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 974.34,
+     "audioEnd": 977.42,
+     "transcript": "问：飞机几点到达北京？\n[py] Fēijī jǐdiǎn dàodá Běijīng?\n## 选项\nA 下午四点\n[py] xiàwǔ sì diǎn\nB 下午两点\n[py] xiàwǔ liǎng diǎn\nC 中午十二点\n[py] zhōngwǔ shí'èr diǎn\nD 晚上六点\n[py] wǎnshang liù diǎn"
+    }
+   ],
+   "audioStart": 936.93,
+   "audioEnd": 983.42
+  },
+  {
+   "id": "n28",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 28–29",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q28",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "借书机器"
+      },
+      {
+       "key": "B",
+       "text": "新书推荐"
+      },
+      {
+       "key": "C",
+       "text": "阅读方法"
+      },
+      {
+       "key": "D",
+       "text": "图书活动"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 985.09,
+     "audioEnd": 1010.13,
+     "transcript": "市图书馆这个星期六下午两点有一次免费活动。工作人员会向大家介绍如何使用图书馆的自助借书机。活动大概一个小时，因为座位不多，想参加的人需要提前报名，并带好借书证按时参加。\n[py] Shìtúshūguǎn zhège xīngqīliù xiàwǔ liǎngdiǎn yǒu yícì miǎnfèi huódòng. Gōngzuòrényuán huì xiàng dàjiā jièshào rúhé shǐyòng túshūguǎn de zìzhù jièshū jī. Huódòng dàgài yígè xiǎoshí, yīnwèi zuòwèi bù duō, xiǎng cānjiā de rén xūyào tíqián bàomíng, bìng dài hǎo jièshūzhèng ànshí cānjiā.\n问：这次活动主要介绍什么？\n[py] Zhècì huódòng zhǔyào jièshào shénme?\n## 选项\nA 借书机器\n[py] jiè shū jīqì\nB 新书推荐\n[py] xīnshū tuījiàn\nC 阅读方法\n[py] yuèdú fāngfǎ\nD 图书活动\n[py] túshū huódòng"
+    },
+    {
+     "id": "q29",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "提前报名"
+      },
+      {
+       "key": "B",
+       "text": "早点排队"
+      },
+      {
+       "key": "C",
+       "text": "联系朋友"
+      },
+      {
+       "key": "D",
+       "text": "带上相机"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 1018.11,
+     "audioEnd": 1021.95,
+     "transcript": "问：想参加活动的人需要先做什么？\n[py] Xiǎng cānjiā huódòng de rén xūyào xiān zuò shénme?\n## 选项\nA 提前报名\n[py] tíqián bàomíng\nB 早点排队\n[py] zǎo diǎn páiduì\nC 联系朋友\n[py] liánxì péngyou\nD 带上相机\n[py] dàishàng xiàngjī"
+    }
+   ],
+   "audioStart": 983.42,
+   "audioEnd": 1027.95
+  },
+  {
+   "id": "n30",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 30–32",
+   "skill": "nghe",
+   "instruction": "听录音，选择正确答案。",
+   "questions": [
+    {
+     "id": "q30",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "阅读听力"
+      },
+      {
+       "key": "B",
+       "text": "写作口语"
+      },
+      {
+       "key": "C",
+       "text": "语法词汇"
+      },
+      {
+       "key": "D",
+       "text": "全部内容"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 1030.12,
+     "audioEnd": 1065.49,
+     "transcript": "王老师，您推荐的那套HSK四级模拟试题，我已经做完了阅读部分和听力部分。阅读题我觉得还行，但听力部分的最后几段长对话，说话人的语速比较快，我有些地方没完全听懂。所以我想请教您，有什么好的方法可以帮助提高听力水平，特别是听懂这种比较长的对话？我计划接下来两周重点练习听力。\n[py] Wánglǎoshī, nín tuījiàn de nà tào HSK sìjí mónǐ shìtí, wǒ yǐjīng zuò wán le yuèdú bùfèn hé tīnglì bùfèn. Yuèdú tí wǒ juéde hái xíng, dàn tīnglì bùfèn de zuìhòu jǐduàn cháng duìhuà, shuōhuà rén de yǔsù bǐjiào kuài, wǒ yǒuxiē dìfang méi wánquán tīngdǒng. Suǒyǐ wǒ xiǎng qǐngjiào nín, yǒu shénme hǎo de fāngfǎ kěyǐ bāngzhù tígāo tīnglì shuǐpíng, tèbié shì tīngdǒng zhèzhǒng bǐjiào cháng de duìhuà? Wǒ jìhuà jiēxiàlái liǎngzhōu zhòngdiǎn liànxí tīnglì.\n问：学生已经完成了哪一部分？\n[py] Xuésheng yǐjīng wánchéng le nǎ yíbùfèn?\n## 选项\nA 阅读听力\n[py] yuèdú tīnglì\nB 写作口语\n[py] xiězuò kǒuyǔ\nC 语法词汇\n[py] yǔfǎ cíhuì\nD 全部内容\n[py] quánbù nèiróng"
+    },
+    {
+     "id": "q31",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "听力部分"
+      },
+      {
+       "key": "B",
+       "text": "阅读部分"
+      },
+      {
+       "key": "C",
+       "text": "写作部分"
+      },
+      {
+       "key": "D",
+       "text": "单词部分"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 1073.32,
+     "audioEnd": 1076.82,
+     "transcript": "问：学生觉得哪一部分比较难？\n[py] Xuésheng juéde nǎ yíbùfèn bǐjiào nán?\n## 选项\nA 听力部分\n[py] tīnglì bùfen\nB 阅读部分\n[py] yuèdú bùfen\nC 写作部分\n[py] xiězuò bùfen\nD 单词部分\n[py] dāncí bùfen"
+    },
+    {
+     "id": "q32",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "多练听力"
+      },
+      {
+       "key": "B",
+       "text": "参加考试"
+      },
+      {
+       "key": "C",
+       "text": "换学习资料"
+      },
+      {
+       "key": "D",
+       "text": "停止练习"
+      }
+     ],
+     "answer": "A",
+     "audioStart": 1085.0,
+     "audioEnd": 1088.06,
+     "transcript": "问：学生接下来打算怎么做？\n[py] Xuésheng jiēxiàlái dǎsuàn zěnme zuò?\n## 选项\nA 多练听力\n[py] duō liàn tīnglì\nB 参加考试\n[py] cānjiā kǎoshì\nC 换学习资料\n[py] huàn xuéxí zīliào\nD 停止练习\n[py] tíngzhǐ liànxí"
+    }
+   ],
+   "audioStart": 1027.95,
+   "audioEnd": 1118.06
+  },
+  {
+   "id": "d33",
+   "part": "阅读 第一部分",
+   "title": "阅读 第一部分 · 33–37",
+   "skill": "doc",
+   "instruction": "选词填空。（例题选 F）",
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "加强"
+    },
+    {
+     "key": "B",
+     "text": "忽然"
+    },
+    {
+     "key": "C",
+     "text": "工资"
+    },
+    {
+     "key": "D",
+     "text": "厨师"
+    },
+    {
+     "key": "E",
+     "text": "重新"
+    },
+    {
+     "key": "F",
+     "text": "打扰"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q33",
+     "type": "choice",
+     "prompt": "他决定（　　　）复习所有重要的知识点，并计划每天多学一小时。",
+     "answer": "E",
+     "transcript": "他决定重新复习所有重要的知识点，并计划每天多学一小时。\n[py] Tā juédìng chóngxīn fùxí suǒyǒu zhòngyào de zhīshídiǎn, bìng jìhuà měi tiān duō xué yì xiǎoshí."
+    },
+    {
+     "id": "q34",
+     "type": "choice",
+     "prompt": "会议进行到一半时，他（　　　）站起来说家里有急事需要处理。",
+     "answer": "B",
+     "transcript": "会议进行到一半时，他忽然站起来说家里有急事需要处理。\n[py] Huìyì jìnxíng dào yíbàn shí, tā hūrán zhàn qǐlai shuō jiāli yǒu jíshì xūyào chǔlǐ."
+    },
+    {
+     "id": "q35",
+     "type": "choice",
+     "prompt": "这份工作的（　　　）虽然不算很高，但对新人来说是个不错的开始。",
+     "answer": "C",
+     "transcript": "这份工作的工资虽然不算很高，但对新人来说是个不错的开始。\n[py] Zhè fèn gōngzuò de gōngzī suīrán bú suàn hěn gāo, dàn duì xīnrén láishuō shì ge búcuò de kāishǐ."
+    },
+    {
+     "id": "q36",
+     "type": "choice",
+     "prompt": "我爸爸曾是一家大饭店的（　　　），他最擅长做各种美味的中国菜。",
+     "answer": "D",
+     "transcript": "我爸爸曾是一家大饭店的厨师，他最擅长做各种美味的中国菜。\n[py] Wǒ bàba céng shì yì jiā dà fàndiàn de chúshī, tā zuì shàncháng zuò gèzhǒng měiwèi de Zhōngguó cài."
+    },
+    {
+     "id": "q37",
+     "type": "choice",
+     "prompt": "学校希望通过增加锻炼来（　　　）学生们的身体素质，促进健康。",
+     "answer": "A",
+     "transcript": "学校希望通过增加锻炼来加强学生们的身体素质，促进健康。\n[py] Xuéxiào xīwàng tōngguò zēngjiā duànliàn lái jiāqiáng xuéshengmen de shēntǐ sùzhì, cùjìn jiànkāng."
+    }
+   ]
+  },
+  {
+   "id": "d38",
+   "part": "阅读 第一部分",
+   "title": "阅读 第一部分 · 38–42",
+   "skill": "doc",
+   "instruction": "选词填空。（例题选 C）",
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "表扬"
+    },
+    {
+     "key": "B",
+     "text": "博士"
+    },
+    {
+     "key": "C",
+     "text": "倒"
+    },
+    {
+     "key": "D",
+     "text": "参赛"
+    },
+    {
+     "key": "E",
+     "text": "诚实"
+    },
+    {
+     "key": "F",
+     "text": "错过"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q38",
+     "type": "choice",
+     "prompt": "A：这次全市的数学竞赛，我们班只有你一个人决定（　　　）吗？\nB：对，我已经认真准备了很久，会尽力取得好成绩的。",
+     "answer": "D",
+     "transcript": "A：这次全市的数学竞赛，我们班只有你一个人决定参赛吗？\n[py] A: Zhè cì quánshì de shùxué jìngsài, wǒmen bān zhǐyǒu nǐ yí ge rén juédìng cānsài ma?\nB：对，我已经认真准备了很久，会尽力取得好成绩的。\n[py] B: Duì, wǒ yǐjīng rènzhēn zhǔnbèile hěn jiǔ, huì jìnlì qǔdé hǎo chéngjì de."
+    },
+    {
+     "id": "q39",
+     "type": "choice",
+     "prompt": "A：你哥哥真了不起，听说他读完硕士后，现在正在读（　　　）？\nB：是的，他对自己的研究领域特别感兴趣，想成为大学教授。",
+     "answer": "B",
+     "transcript": "A：你哥哥真了不起，听说他读完硕士后，现在正在读博士？\n[py] A: Nǐ gēge zhēn liǎobuqǐ, tīngshuō tā dúwán shuòshì hòu, xiànzài zhèngzài dú bóshì?\nB：是的，他对自己的研究领域特别感兴趣，想成为大学教授。\n[py] B: Shì de, tā duì zìjǐ de yánjiū lǐngyù tèbié gǎn xìngqù, xiǎng chéngwéi dàxué jiàoshòu."
+    },
+    {
+     "id": "q40",
+     "type": "choice",
+     "prompt": "A：我昨天不小心把咖啡洒在了重要的报告上，经理很生气吗？\nB：没有，他反而（　　　）你处理及时，马上重新准备了一份新报告。",
+     "answer": "A",
+     "transcript": "A：我昨天不小心把咖啡洒在了重要的报告上，经理很生气吗？\n[py] A: Wǒ zuótiān bù xiǎoxīn bǎ kāfēi sǎ zàile zhòngyào de bàogào shang, jīnglǐ hěn shēngqì ma?\nB：没有，他反而表扬你处理及时，马上重新准备了一份新报告。\n[py] B: Méiyǒu, tā fǎn'ér biǎoyáng nǐ chǔlǐ jíshí, mǎshàng chóngxīn zhǔnbèile yí fèn xīn bàogào."
+    },
+    {
+     "id": "q41",
+     "type": "choice",
+     "prompt": "A：我昨天在公园的长椅上捡到了一个钱包，里面有现金和证件。\nB：你真是一个（　　　）的人，应该想办法尽快联系到失主归还。",
+     "answer": "E",
+     "transcript": "A：我昨天在公园的长椅上捡到了一个钱包，里面有现金和证件。\n[py] A: Wǒ zuótiān zài gōngyuán de chángyǐ shang jiǎn dàole yí ge qiánbāo, lǐmiàn yǒu xiànjīn hé zhèngjiàn.\nB：你真是一个诚实的人，应该想办法尽快联系到失主归还。\n[py] B: Nǐ zhēnshì yí ge chéngshí de rén, yīnggāi xiǎng bànfǎ jǐnkuài liánxì dào shīzhǔ guīhuán."
+    },
+    {
+     "id": "q42",
+     "type": "choice",
+     "prompt": "A：真可惜！上周商场周年庆大减价，所有东西都特别便宜。\nB：哎呀，我那天忙了一整天工作，完全（　　　）了这个好机会！",
+     "answer": "F",
+     "transcript": "A：真可惜！上周商场周年庆大减价，所有东西都特别便宜。\n[py] A: Zhēn kěxī! Shàngzhōu shāngchǎng zhōunián qìng dàjiǎnjià, suǒyǒu dōngxi dōu tèbié piányi.\nB：哎呀，我那天忙了一整天工作，完全错过了这个好机会！\n[py] B: Āiyā, wǒ nà tiān mángle yì zhěng tiān gōngzuò, wánquán cuòguò le zhège hǎo jīhuì!"
+    }
+   ]
+  },
+  {
+   "id": "d43",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 43–50",
+   "skill": "doc",
+   "instruction": "阅读短文，选择正确答案。",
+   "questions": [
+    {
+     "id": "q43",
+     "type": "choice",
+     "prompt": "许多餐厅开始提供“小份菜”或“半份菜”的选择。这样顾客既能品尝更多种类的菜品，又不会因为点太多而吃不完，有效减少了食物浪费。\n★ 餐厅提供“小份菜”主要是为了：",
+     "options": [
+      {
+       "key": "A",
+       "text": "降低价格"
+      },
+      {
+       "key": "B",
+       "text": "减少浪费"
+      },
+      {
+       "key": "C",
+       "text": "吸引儿童"
+      },
+      {
+       "key": "D",
+       "text": "节省时间"
+      }
+     ],
+     "answer": "B",
+     "transcript": "许多餐厅开始提供“小份菜”或“半份菜”的选择。这样顾客既能品尝更多种类的菜品，又不会因为点太多而吃不完，有效减少了食物浪费。\n[py] Xǔduō cāntīng kāishǐ tígōng “xiǎofèncài” huò “bànfèncài” de xuǎnzé. Zhèyàng gùkè jìnéng pǐncháng gèng duō zhǒnglèi de càipǐn, yòu bú huì yīnwèi diǎn tài duō ér chī bu wán, yǒuxiào jiǎnshǎole shíwù làngfèi.\n★ 餐厅提供“小份菜”主要是为了：\n[py] Cāntīng tígōng “xiǎofèncài” zhǔyào shì wèile:\n## 选项\nA 降低价格\n[py] jiàngdī jiàgé\nB 减少浪费\n[py] jiǎnshǎo làngfèi\nC 吸引儿童\n[py] xīyǐn értóng\nD 节省时间\n[py] jiéshěng shíjiān"
+    },
+    {
+     "id": "q44",
+     "type": "choice",
+     "prompt": "骑自行车上班正成为一种流行的出行方式。它不仅能避免交通拥堵，节省时间，还能锻炼身体，减少空气污染，对环境非常友好。\n★ 骑自行车上班的主要好处不包括：",
+     "options": [
+      {
+       "key": "A",
+       "text": "节省时间"
+      },
+      {
+       "key": "B",
+       "text": "锻炼身体"
+      },
+      {
+       "key": "C",
+       "text": "保护环境"
+      },
+      {
+       "key": "D",
+       "text": "更加安全"
+      }
+     ],
+     "answer": "D",
+     "transcript": "骑自行车上班正成为一种流行的出行方式。它不仅能避免交通拥堵，节省时间，还能锻炼身体，减少空气污染，对环境非常友好。\n[py] Qí zìxíngchē shàngbān zhèng chéngwéi yì zhǒng liúxíng de chūxíng fāngshì. Tā bùjǐn néng bìmiǎn jiāotōng yōngdǔ, jiéshěng shíjiān, hái néng duànliàn shēntǐ, jiǎnshǎo kōngqì wūrǎn, duì huánjìng fēicháng yǒuhǎo.\n★ 骑自行车上班的主要好处不包括：\n[py] Qí zìxíngchē shàngbān de zhǔyào hǎochu bù bāokuò:\n## 选项\nA 节省时间\n[py] jiéshěng shíjiān\nB 锻炼身体\n[py] duànliàn shēntǐ\nC 保护环境\n[py] bǎohù huánjìng\nD 更加安全\n[py] gèngjiā ānquán"
+    },
+    {
+     "id": "q45",
+     "type": "choice",
+     "prompt": "很多人在学习外语时害怕犯错，不敢开口说话。但语言学家认为，犯错是学习过程中自然的一部分，只有通过不断练习和纠正，口语能力才能得到真正提高。\n★ 语言学家认为，学习外语时：",
+     "options": [
+      {
+       "key": "A",
+       "text": "不能犯错"
+      },
+      {
+       "key": "B",
+       "text": "应该少说话"
+      },
+      {
+       "key": "C",
+       "text": "犯错是正常的"
+      },
+      {
+       "key": "D",
+       "text": "只需要背单词"
+      }
+     ],
+     "answer": "C",
+     "transcript": "很多人在学习外语时害怕犯错，不敢开口说话。但语言学家认为，犯错是学习过程中自然的一部分，只有通过不断练习和纠正，口语能力才能得到真正提高。\n[py] Hěn duō rén zài xuéxí wàiyǔ shí hàipà fàncuò, bù gǎn kāikǒu shuōhuà. Dàn yǔyánxuéjiā rènwéi, fàncuò shì xuéxí guòchéng zhōng zìrán de yí bùfen, zhǐyǒu tōngguò búduàn liànxí hé jiūzhèng, kǒuyǔ nénglì cáinéng dédào zhēnzhèng tígāo.\n★ 语言学家认为，学习外语时：\n[py] Yǔyánxuéjiā rènwéi, xuéxí wàiyǔ shí:\n## 选项\nA 不能犯错\n[py] bù néng fàncuò\nB 应该少说话\n[py] yīnggāi shǎo shuōhuà\nC 犯错是正常的\n[py] fàncuò shì zhèngcháng de\nD 只需要背单词\n[py] zhǐ xūyào bèi dāncí"
+    },
+    {
+     "id": "q46",
+     "type": "choice",
+     "prompt": "研究表明，经常与家人朋友交流、分享心情的人，通常更快乐，压力也更小。遇到困难时，他人的支持和鼓励能给我们带来巨大的力量和信心。\n★ 经常与别人交流有什么好处？",
+     "options": [
+      {
+       "key": "A",
+       "text": "减轻压力"
+      },
+      {
+       "key": "B",
+       "text": "学会新技能"
+      },
+      {
+       "key": "C",
+       "text": "变得更聪明"
+      },
+      {
+       "key": "D",
+       "text": "找到好工作"
+      }
+     ],
+     "answer": "A",
+     "transcript": "研究表明，经常与家人朋友交流、分享心情的人，通常更快乐，压力也更小。遇到困难时，他人的支持和鼓励能给我们带来巨大的力量和信心。\n[py] Yánjiū biǎomíng, jīngcháng yǔ jiārén péngyou jiāoliú, fēnxiǎng xīnqíng de rén, tōngcháng gèng kuàilè, yālì yě gèng xiǎo. Yùdào kùnnan shí, tārén de zhīchí hé gǔlì néng gěi wǒmen dàilái jùdà de lìliang hé xìnxīn.\n★ 经常与别人交流有什么好处？\n[py] Jīngcháng yǔ biéren jiāoliú yǒu shénme hǎochu?\n## 选项\nA 减轻压力\n[py] jiǎnqīng yālì\nB 学会新技能\n[py] xuéhuì xīn jìnéng\nC 变得更聪明\n[py] biàn de gèng cōngming\nD 找到好工作\n[py] zhǎodào hǎo gōngzuò"
+    },
+    {
+     "id": "q47",
+     "type": "choice",
+     "prompt": "公共图书馆为市民提供了免费的学习资源和安静的阅读环境。除了借书，很多图书馆还定期举办讲座、展览等活动，是丰富知识、休闲放松的好去处。\n★ 关于公共图书馆，可以知道：",
+     "options": [
+      {
+       "key": "A",
+       "text": "需要收费"
+      },
+      {
+       "key": "B",
+       "text": "只能借书"
+      },
+      {
+       "key": "C",
+       "text": "环境很吵"
+      },
+      {
+       "key": "D",
+       "text": "资源免费"
+      }
+     ],
+     "answer": "D",
+     "transcript": "公共图书馆为市民提供了免费的学习资源和安静的阅读环境。除了借书，很多图书馆还定期举办讲座、展览等活动，是丰富知识、休闲放松的好去处。\n[py] Gōnggòng túshūguǎn wèi shìmín tígōngle miǎnfèi de xuéxí zīyuán hé ānjìng de yuèdú huánjìng. Chúle jiè shū, hěn duō túshūguǎn hái dìngqī jǔbàn jiǎngzuò, zhǎnlǎn děng huódòng, shì fēngfù zhīshi, xiūxián fàngsōng de hǎo qùchù.\n★ 关于公共图书馆，可以知道：\n[py] Guānyú gōnggòng túshūguǎn, kěyǐ zhīdào:\n## 选项\nA 需要收费\n[py] xūyào shōufèi\nB 只能借书\n[py] zhǐnéng jiè shū\nC 环境很吵\n[py] huánjìng hěn chǎo\nD 资源免费\n[py] zīyuán miǎnfèi"
+    },
+    {
+     "id": "q48",
+     "type": "choice",
+     "prompt": "现在很多年轻人喜欢在网上分享生活，比如照片和想法。但专家提醒，网上要注意保护个人信息，不要随便公开住址和电话号码，以免带来麻烦。\n★ 专家提醒在网上不要随便做什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "分享日常生活"
+      },
+      {
+       "key": "B",
+       "text": "上传照片"
+      },
+      {
+       "key": "C",
+       "text": "公开个人信息"
+      },
+      {
+       "key": "D",
+       "text": "上网聊天"
+      }
+     ],
+     "answer": "C",
+     "transcript": "现在很多年轻人喜欢在网上分享生活，比如照片和想法。但专家提醒，网上要注意保护个人信息，不要随便公开住址和电话号码，以免带来麻烦。\n[py] Xiànzài hěn duō niánqīngrén xǐhuan zài wǎngshang fēnxiǎng shēnghuó, bǐrú zhàopiān hé xiǎngfǎ. Dàn zhuānjiā tíxǐng, wǎngshang yào zhùyì bǎohù gèrén xìnxī, búyào suíbiàn gōngkāi zhùzhǐ hé diànhuà hàomǎ, yǐmiǎn dàilái máfan.\n★ 专家提醒在网上不要随便做什么？\n[py] Zhuānjiā tíxǐng zài wǎngshang búyào suíbiàn zuò shénme?\n## 选项\nA 分享日常生活\n[py] fēnxiǎng rìcháng shēnghuó\nB 上传照片\n[py] shàngchuán zhàopiān\nC 公开个人信息\n[py] gōngkāi gèrén xìnxī\nD 上网聊天\n[py] shàngwǎng liáotiān"
+    },
+    {
+     "id": "q49",
+     "type": "choice",
+     "prompt": "遇到不懂的问题时，有些人不好意思请教别人，担心被笑话。其实，主动提出问题、寻求帮助，能更快解决问题，也容易取得进步。老师和同学通常都愿意帮忙。\n★ 遇到不懂的问题时，应该：",
+     "options": [
+      {
+       "key": "A",
+       "text": "假装已经懂了"
+      },
+      {
+       "key": "B",
+       "text": "自己慢慢研究"
+      },
+      {
+       "key": "C",
+       "text": "主动请教别人"
+      },
+      {
+       "key": "D",
+       "text": "忘记这个问题"
+      }
+     ],
+     "answer": "C",
+     "transcript": "遇到不懂的问题时，有些人不好意思请教别人，担心被笑话。其实，主动提出问题、寻求帮助，能更快解决问题，也容易取得进步。老师和同学通常都愿意帮忙。\n[py] Yùdào bù dǒng de wèntí shí, yǒuxiē rén bù hǎoyìsi qǐngjiào biéren, dānxīn bèi xiàohua. Qíshí, zhǔdòng tíchū wèntí, xúnqiú bāngzhù, néng gèng kuài jiějué wèntí, yě róngyì qǔdé jìnbù. Lǎoshī hé tóngxué tōngcháng dōu yuànyì bāngmáng.\n★ 遇到不懂的问题时，应该：\n[py] Yùdào bù dǒng de wèntí shí, yīnggāi:\n## 选项\nA 假装已经懂了\n[py] jiǎzhuāng yǐjīng dǒng le\nB 自己慢慢研究\n[py] zìjǐ mànmàn yánjiū\nC 主动请教别人\n[py] zhǔdòng qǐngjiào biéren\nD 忘记这个问题\n[py] wàngjì zhège wèntí"
+    },
+    {
+     "id": "q50",
+     "type": "choice",
+     "prompt": "在家做饭时，要注意生熟食物分开处理和存放，避免交叉污染。食物要彻底加热，尤其是肉类和海产品，这样能有效预防肠胃疾病。\n★ 关于在家做饭的食品安全，可以知道什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "生熟可以放一起"
+      },
+      {
+       "key": "B",
+       "text": "肉类不用彻底加热"
+      },
+      {
+       "key": "C",
+       "text": "能预防肠胃疾病"
+      },
+      {
+       "key": "D",
+       "text": "只注意蔬菜就行"
+      }
+     ],
+     "answer": "C",
+     "transcript": "在家做饭时，要注意生熟食物分开处理和存放，避免交叉污染。食物要彻底加热，尤其是肉类和海产品，这样能有效预防肠胃疾病。\n[py] Zài jiā zuòfàn shí, yào zhùyì shēng shúshí wù fēnkāi chǔlǐ hé cúnfàng, bìmiǎn jiāochā wūrǎn. Shíwù yào chèdǐ jiārè, yóuqí shì ròulèi hé hǎichǎnpǐn, zhèyàng néng yǒuxiào yùfáng chángwèi jíbìng.\n★ 关于在家做饭的食品安全，可以知道什么？\n[py] Guānyú zài jiā zuòfàn de shípǐn ānquán, kěyǐ zhīdào shénme?\n## 选项\nA 生熟可以放一起\n[py] shēngshú kěyǐ fàng yìqǐ\nB 肉类不用彻底加热\n[py] ròulèi búyòng chèdǐ jiārè\nC 能预防肠胃疾病\n[py] néng yùfáng chángwèi jíbìng\nD 只注意蔬菜就行\n[py] zhǐ zhùyì shūcài jiù xíng"
+    }
+   ]
+  },
+  {
+   "id": "d51",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 51–52",
+   "skill": "doc",
+   "instruction": "阅读短文，选择正确答案。",
+   "passage": "很多城市开始进行垃圾分类，目的是更好地使用东西。居民需要把垃圾分成不同的类别，比如可以再使用的垃圾和厨房垃圾。了解分类方法以后，可以在家里准备不同的垃圾桶，慢慢养成好习惯。正确分类还能减少环境污染。",
+   "transcript": "很多城市开始进行垃圾分类，目的是更好地使用东西。居民需要把垃圾分成不同的类别，比如可以再使用的垃圾和厨房垃圾。了解分类方法以后，可以在家里准备不同的垃圾桶，慢慢养成好习惯。正确分类还能减少环境污染。\n[py] Hěn duō chéngshì kāishǐ jìnxíng lājī fēnlèi, mùdì shì gèng hǎo de shǐyòng dōngxi. Jūmín xūyào bǎ lājī fēnchéng bùtóng de lèibié, bǐrú kěyǐ zài shǐyòng de lājī hé chúfáng lājī. Liǎojiě fēnlèi fāngfǎ yǐhòu, kěyǐ zài jiāli zhǔnbèi bùtóng de lājītǒng, mànmàn yǎngchéng hǎo xíguàn. Zhèngquè fēnlèi hái néng jiǎnshǎo huánjìng wūrǎn.",
+   "questions": [
+    {
+     "id": "q51",
+     "type": "choice",
+     "prompt": "这段话主要讲什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "垃圾处理方法"
+      },
+      {
+       "key": "B",
+       "text": "城市环保问题"
+      },
+      {
+       "key": "C",
+       "text": "垃圾分类习惯"
+      },
+      {
+       "key": "D",
+       "text": "保护自然环境"
+      }
+     ],
+     "answer": "C",
+     "transcript": "这段话主要讲什么？\n[py] Zhè duàn huà zhǔyào jiǎng shénme?\n## 选项\nA 垃圾处理方法\n[py] lājī chǔlǐ fāngfǎ\nB 城市环保问题\n[py] chéngshì huánbǎo wèntí\nC 垃圾分类习惯\n[py] lājī fēnlèi xíguàn\nD 保护自然环境\n[py] bǎohù zìrán huánjìng"
+    },
+    {
+     "id": "q52",
+     "type": "choice",
+     "prompt": "为了做好垃圾分类，可以怎么做？",
+     "options": [
+      {
+       "key": "A",
+       "text": "买新垃圾桶"
+      },
+      {
+       "key": "B",
+       "text": "准备不同桶"
+      },
+      {
+       "key": "C",
+       "text": "减少倒垃圾"
+      },
+      {
+       "key": "D",
+       "text": "丢到一个桶"
+      }
+     ],
+     "answer": "B",
+     "transcript": "为了做好垃圾分类，可以怎么做？\n[py] Wèile zuòhǎo lājī fēnlèi, kěyǐ zěnme zuò?\n## 选项\nA 买新垃圾桶\n[py] mǎi xīn lājītǒng\nB 准备不同桶\n[py] zhǔnbèi bùtóng tǒng\nC 减少倒垃圾\n[py] jiǎnshǎo dào lājī\nD 丢到一个桶\n[py] diūdào yí ge tǒng"
+    }
+   ]
+  },
+  {
+   "id": "d53",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 53–54",
+   "skill": "doc",
+   "instruction": "阅读短文，选择正确答案。",
+   "passage": "很多人觉得时间不够用，其实可以试试每天早晨写下最重要的三件事。工作时关掉不必要的手机通知，专心完成当前的任务。把大的工作分成几个小部分，每完成一部分就休息一下。晚上再看看当天做过的事情，并为第二天做好简单的安排。",
+   "transcript": "很多人觉得时间不够用，其实可以试试每天早晨写下最重要的三件事。工作时关掉不必要的手机通知，专心完成当前的任务。把大的工作分成几个小部分，每完成一部分就休息一下。晚上再看看当天做过的事情，并为第二天做好简单的安排。\n[py] Hěn duō rén juéde shíjiān bú gòu yòng, qíshí kěyǐ shìshi měi tiān zǎochén xiěxià zuì zhòngyào de sān jiàn shì. Gōngzuò shí guāndiào bú bìyào de shǒujī tōngzhī, zhuānxīn wánchéng dāngqián de rènwù. Bǎ dà de gōngzuò fēnchéng jǐ ge xiǎo bùfen, měi wánchéng yí bùfen jiù xiūxi yíxià. Wǎnshang zài kànkan dàngtiān zuòguo de shìqing, bìng wèi dì-èr tiān zuòhǎo jiǎndān de ānpái.",
+   "questions": [
+    {
+     "id": "q53",
+     "type": "choice",
+     "prompt": "作者建议早上做什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "写下重要事情"
+      },
+      {
+       "key": "B",
+       "text": "查看手机消息"
+      },
+      {
+       "key": "C",
+       "text": "处理简单工作"
+      },
+      {
+       "key": "D",
+       "text": "安排娱乐时间"
+      }
+     ],
+     "answer": "A",
+     "transcript": "作者建议早上做什么？\n[py] Zuòzhě jiànyì zǎoshang zuò shénme?\n## 选项\nA 写下重要事情\n[py] xiěxià zhòngyào shìqing\nB 查看手机消息\n[py] chákàn shǒujī xiāoxi\nC 处理简单工作\n[py] chǔlǐ jiǎndān gōngzuò\nD 安排娱乐时间\n[py] ānpái yúlè shíjiān"
+    },
+    {
+     "id": "q54",
+     "type": "choice",
+     "prompt": "晚上做这些事情的目的是什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "放松身体"
+      },
+      {
+       "key": "B",
+       "text": "总结当天"
+      },
+      {
+       "key": "C",
+       "text": "提高速度"
+      },
+      {
+       "key": "D",
+       "text": "完成任务"
+      }
+     ],
+     "answer": "B",
+     "transcript": "晚上做这些事情的目的是什么？\n[py] Wǎnshang zuò zhèxiē shìqing de mùdì shì shénme?\n## 选项\nA 放松身体\n[py] fàngsōng shēntǐ\nB 总结当天\n[py] zǒngjié dàngtiān\nC 提高速度\n[py] tígāo sùdù\nD 完成任务\n[py] wánchéng rènwù"
+    }
+   ]
+  },
+  {
+   "id": "d55",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 55–56",
+   "skill": "doc",
+   "instruction": "阅读短文，选择正确答案。",
+   "passage": "参加志愿活动是帮助社会、增加个人经验的一种好方法。你可以根据自己的能力和兴趣选择不同的活动，比如教学生、照顾小动物，或者参加环保活动。这样的经历不但能帮助别人，还能认识一些有共同兴趣的朋友，让生活更有意义。",
+   "transcript": "参加志愿活动是帮助社会、增加个人经验的一种好方法。你可以根据自己的能力和兴趣选择不同的活动，比如教学生、照顾小动物，或者参加环保活动。这样的经历不但能帮助别人，还能认识一些有共同兴趣的朋友，让生活更有意义。\n[py] Cānjiā zhìyuàn huódòng shì bāngzhù shèhuì, zēngjiā gèrén jīngyàn de yì zhǒng hǎo fāngfǎ. Nǐ kěyǐ gēnjù zìjǐ de nénglì hé xìngqù xuǎnzé bùtóng de huódòng, bǐrú jiāo xuésheng, zhàogù xiǎo dòngwù, huòzhě cānjiā huánbǎo huódòng. Zhèyàng de jīnglì búdàn néng bāngzhù biéren, hái néng rènshi yìxiē yǒu gòngtóng xìngqù de péngyou, ràng shēnghuó gèng yǒu yìyì.",
+   "questions": [
+    {
+     "id": "q55",
+     "type": "choice",
+     "prompt": "这段话主要介绍什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "志愿活动"
+      },
+      {
+       "key": "B",
+       "text": "学习方法"
+      },
+      {
+       "key": "C",
+       "text": "工作经验"
+      },
+      {
+       "key": "D",
+       "text": "生活习惯"
+      }
+     ],
+     "answer": "A",
+     "transcript": "这段话主要介绍什么？\n[py] Zhè duàn huà zhǔyào jièshào shénme?\n## 选项\nA 志愿活动\n[py] zhìyuàn huódòng\nB 学习方法\n[py] xuéxí fāngfǎ\nC 工作经验\n[py] gōngzuò jīngyàn\nD 生活习惯\n[py] shēnghuó xíguàn"
+    },
+    {
+     "id": "q56",
+     "type": "choice",
+     "prompt": "参加志愿活动可以得到什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "更多收入"
+      },
+      {
+       "key": "B",
+       "text": "认识新朋友"
+      },
+      {
+       "key": "C",
+       "text": "提高成绩"
+      },
+      {
+       "key": "D",
+       "text": "休息时间"
+      }
+     ],
+     "answer": "B",
+     "transcript": "参加志愿活动可以得到什么？\n[py] Cānjiā zhìyuàn huódòng kěyǐ dédào shénme?\n## 选项\nA 更多收入\n[py] gèng duō shōurù\nB 认识新朋友\n[py] rènshi xīn péngyou\nC 提高成绩\n[py] tígāo chéngjì\nD 休息时间\n[py] xiūxi shíjiān"
+    }
+   ]
+  },
+  {
+   "id": "d57",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 57–58",
+   "skill": "doc",
+   "instruction": "阅读短文，选择正确答案。",
+   "passage": "当你来到一个新的国家或城市生活时，可能会遇到文化差异。建议你保持开放的心态，主动了解当地的风俗习惯。你可以参加本地节日活动，尝试当地食物，并和当地人交流。慢慢地，你会发现自己逐渐适应环境，也可能喜欢上这里的生活。",
+   "transcript": "当你来到一个新的国家或城市生活时，可能会遇到文化差异。建议你保持开放的心态，主动了解当地的风俗习惯。你可以参加本地节日活动，尝试当地食物，并和当地人交流。慢慢地，你会发现自己逐渐适应环境，也可能喜欢上这里的生活。\n[py] Dāng nǐ láidào yí ge xīn de guójiā huò chéngshì shēnghuó shí, kěnéng huì yùdào wénhuà chāyì. Jiànyì nǐ bǎochí kāifàng de xīntài, zhǔdòng liǎojiě dāngdì de fēngsú xíguàn. Nǐ kěyǐ cānjiā běndì jiérì huódòng, chángshì dāngdì shíwù, bìng hé dāngdìrén jiāoliú. Mànmàn de, nǐ huì fāxiàn zìjǐ zhújiàn shìyìng huánjìng, yě kěnéng xǐhuan shang zhèli de shēnghuó.",
+   "questions": [
+    {
+     "id": "q57",
+     "type": "choice",
+     "prompt": "作者建议怎么面对文化差异？",
+     "options": [
+      {
+       "key": "A",
+       "text": "多想问题"
+      },
+      {
+       "key": "B",
+       "text": "不去了解"
+      },
+      {
+       "key": "C",
+       "text": "主动了解"
+      },
+      {
+       "key": "D",
+       "text": "马上放弃"
+      }
+     ],
+     "answer": "C",
+     "transcript": "作者建议怎么面对文化差异？\n[py] Zuòzhě jiànyì zěnme miànduì wénhuà chāyì?\n## 选项\nA 多想问题\n[py] duō xiǎng wèntí\nB 不去了解\n[py] bú qù liǎojiě\nC 主动了解\n[py] zhǔdòng liǎojiě\nD 马上放弃\n[py] mǎshàng fàngqì"
+    },
+    {
+     "id": "q58",
+     "type": "choice",
+     "prompt": "作者认为最后会怎么样？",
+     "options": [
+      {
+       "key": "A",
+       "text": "很难生活"
+      },
+      {
+       "key": "B",
+       "text": "慢慢适应"
+      },
+      {
+       "key": "C",
+       "text": "不会习惯"
+      },
+      {
+       "key": "D",
+       "text": "一直想家"
+      }
+     ],
+     "answer": "B",
+     "transcript": "作者认为最后会怎么样？\n[py] Zuòzhě rènwéi zuìhòu huì zěnmeyàng?\n## 选项\nA 很难生活\n[py] hěn nán shēnghuó\nB 慢慢适应\n[py] mànmàn shìyìng\nC 不会习惯\n[py] bú huì xíguàn\nD 一直想家\n[py] yìzhí xiǎng jiā"
+    }
+   ]
+  },
+  {
+   "id": "d59",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 59–61",
+   "skill": "doc",
+   "instruction": "选择合适的句子填空。",
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "下次怎么做可以避免"
+    },
+    {
+     "key": "B",
+     "text": "真诚地向受影响的人道歉"
+    },
+    {
+     "key": "C",
+     "text": "你就知道该怎么做了"
+    }
+   ],
+   "passage": "每个人都会犯错误，无论是学习还是工作中。犯错误并不可怕，重要的是我们从错误中学到了什么。首先，要承认自己的错误，不要假装它没有发生，（59）＿＿＿＿。然后，冷静地想一想错误的原因是什么，（60）＿＿＿＿。最后，把这次的经验记下来，提醒自己。这样下次再遇到类似情况时，（61）＿＿＿＿。",
+   "transcript": "每个人都会犯错误，无论是学习还是工作中。犯错误并不可怕，重要的是我们从错误中学到了什么。首先，要承认自己的错误，不要假装它没有发生，真诚地向受影响的人道歉。然后，冷静地想一想错误的原因是什么，下次怎么做可以避免。最后，把这次的经验记下来，提醒自己。这样下次再遇到类似情况时，你就知道该怎么做了。\n[py] Měi ge rén dōu huì fàn cuòwù, wúlùnshì xuéxí háishi gōngzuò zhōng. Fàn cuòwù bìng bù kěpà, zhòngyào de shì wǒmen cóng cuòwù zhōng xuédàole shénme. Shǒuxiān, yào chéngrèn zìjǐ de cuòwù, búyào jiǎzhuāng tā méiyǒu fāshēng, zhēnchéng de xiàng shòu yǐngxiǎng de rén dàoqiàn. Ránhòu, lěngjìng de xiǎng yi xiǎng cuòwù de yuányīn shì shénme, xià cì zěnme zuò kěyǐ bìmiǎn. Zuìhòu, bǎ zhè cì de jīngyàn jì xiàlai, tíxǐng zìjǐ. Zhèyàng xià cì zài yùdào lèisì qíngkuàng shí, nǐ jiù zhīdào gāi zěnme zuò le.",
+   "questions": [
+    {
+     "id": "q59",
+     "type": "choice",
+     "prompt": "（59）",
+     "answer": "B"
+    },
+    {
+     "id": "q60",
+     "type": "choice",
+     "prompt": "（60）",
+     "answer": "A"
+    },
+    {
+     "id": "q61",
+     "type": "choice",
+     "prompt": "（61）",
+     "answer": "C"
+    }
+   ]
+  },
+  {
+   "id": "d62",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 62–64",
+   "skill": "doc",
+   "instruction": "选择合适的句子填空。",
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "注意日常生活中的环保行为"
+    },
+    {
+     "key": "B",
+     "text": "可以从身边的小事做起"
+    },
+    {
+     "key": "C",
+     "text": "也能让城市更干净一些"
+    }
+   ],
+   "passage": "环境保护与我们每个人的日常生活都息息相关，改善环境（62）＿＿＿＿。比如，在日常生活中，我们可以多选择乘坐公交车、地铁或骑自行车出行。这样可以减少汽车对空气的影响，（63）＿＿＿＿。在购物时，记得带上可以多次使用的购物袋，少用商店提供的一次性袋子。在家里，也要（64）＿＿＿＿。如果每个人都能长期坚持这些简单的做法，就能让我们的生活环境慢慢变得更好。",
+   "transcript": "环境保护与我们每个人的日常生活都息息相关，改善环境可以从身边的小事做起。比如，在日常生活中，我们可以多选择乘坐公交车、地铁或骑自行车出行。这样可以减少汽车对空气的影响，也能让城市更干净一些。在购物时，记得带上可以多次使用的购物袋，少用商店提供的一次性袋子。在家里，也要注意日常生活中的环保行为。如果每个人都能长期坚持这些简单的做法，就能让我们的生活环境慢慢变得更好。\n[py] Huánjìng bǎohù yǔ wǒmen měi ge rén de rìcháng shēnghuó dōu xīxī xiāngguān, gǎishàn huánjìng kěyǐ cóng shēnbiān de xiǎoshì zuòqǐ. Bǐrú, zài rìcháng shēnghuó zhōng, wǒmen kěyǐ duō xuǎnzé chéngzuò gōngjiāochē, dìtiě huò qí zìxíngchē chūxíng. Zhèyàng kěyǐ jiǎnshǎo qìchē duì kōngqì de yǐngxiǎng, yě néng ràng chéngshì gèng gānjìng yìxiē. Zài gòuwù shí, jìde dàishàng kěyǐ duō cì shǐyòng de gòuwùdài, shǎo yòng shāngdiàn tígōng de yícìxìng dàizi. Zài jiāli, yě yào zhùyì rìcháng shēnghuó zhōng de huánbǎo xíngwéi. Rúguǒ měi ge rén dōu néng chángqī jiānchí zhèxiē jiǎndān de zuòfǎ, jiù néng ràng wǒmen de shēnghuó huánjìng mànmàn biàn de gèng hǎo.",
+   "questions": [
+    {
+     "id": "q62",
+     "type": "choice",
+     "prompt": "（62）",
+     "answer": "B"
+    },
+    {
+     "id": "q63",
+     "type": "choice",
+     "prompt": "（63）",
+     "answer": "C"
+    },
+    {
+     "id": "q64",
+     "type": "choice",
+     "prompt": "（64）",
+     "answer": "A"
+    }
+   ]
+  },
+  {
+   "id": "v65",
+   "part": "写作 第一部分",
+   "title": "写作 第一部分 · 65–69",
+   "skill": "viet",
+   "instruction": "看图，用所给的词写一个句子。",
+   "questions": [
+    {
+     "id": "q65",
+     "type": "text",
+     "prompt": "观众（guānzhòng）",
+     "answer": "",
+     "sampleAnswer": "今天剧院里的观众很多，大家都安静地等着表演开始。\n[py] Jīntiān jùyuàn li de guānzhòng hěn duō, dàjiā dōu ānjìng de děngzhe biǎoyǎn kāishǐ.",
+     "image": "q65.webp",
+     "points": 10,
+     "criteria": "Có dùng từ cho sẵn, dùng đúng nghĩa | 4\nĐúng với tranh | 2\nĐúng ngữ pháp, đúng trật tự từ | 3\nĐúng chữ Hán và dấu câu | 1"
+    },
+    {
+     "id": "q66",
+     "type": "text",
+     "prompt": "快递（kuàidì）",
+     "answer": "",
+     "sampleAnswer": "我上午在网上买的书，下午快递员就送到了，速度真快。\n[py] Wǒ shàngwǔ zài wǎngshang mǎi de shū, xiàwǔ kuàidì yuán jiù sòngdào le, sùdù zhēn kuài.",
+     "image": "q66.webp",
+     "points": 10,
+     "criteria": "Có dùng từ cho sẵn, dùng đúng nghĩa | 4\nĐúng với tranh | 2\nĐúng ngữ pháp, đúng trật tự từ | 3\nĐúng chữ Hán và dấu câu | 1"
+    },
+    {
+     "id": "q67",
+     "type": "text",
+     "prompt": "商量（shāngliang）",
+     "answer": "",
+     "sampleAnswer": "他们在一起商量工作的事情。\n[py] Tāmen zài yìqǐ shāngliang gōngzuò de shìqing.",
+     "image": "q67.webp",
+     "points": 10,
+     "criteria": "Có dùng từ cho sẵn, dùng đúng nghĩa | 4\nĐúng với tranh | 2\nĐúng ngữ pháp, đúng trật tự từ | 3\nĐúng chữ Hán và dấu câu | 1"
+    },
+    {
+     "id": "q68",
+     "type": "text",
+     "prompt": "京剧（jīngjù）",
+     "answer": "",
+     "sampleAnswer": "我对中国传统文化很感兴趣，所以上周去剧院看了一场京剧。\n[py] Wǒ duì Zhōngguó chuántǒng wénhuà hěn gǎn xìngqù, suǒyǐ shàngzhōu qù jùyuàn kànle yì chǎng jīngjù.",
+     "image": "q68.webp",
+     "points": 10,
+     "criteria": "Có dùng từ cho sẵn, dùng đúng nghĩa | 4\nĐúng với tranh | 2\nĐúng ngữ pháp, đúng trật tự từ | 3\nĐúng chữ Hán và dấu câu | 1"
+    },
+    {
+     "id": "q69",
+     "type": "text",
+     "prompt": "批评（pīpíng）",
+     "answer": "",
+     "sampleAnswer": "经理批评他没有认真完成报告，并告诉他下次一定要改正。\n[py] Jīnglǐ pīpíng tā méiyǒu rènzhēn wánchéng bàogào, bìng gàosu tā xià cì yídìng yào gǎizhèng.",
+     "image": "q69.webp",
+     "points": 10,
+     "criteria": "Có dùng từ cho sẵn, dùng đúng nghĩa | 4\nĐúng với tranh | 2\nĐúng ngữ pháp, đúng trật tự từ | 3\nĐúng chữ Hán và dấu câu | 1"
+    }
+   ]
+  },
+  {
+   "id": "v70",
+   "part": "写作 第二部分",
+   "title": "写作 第二部分 · 70",
+   "skill": "viet",
+   "instruction": "写短文，不少于80字。",
+   "questions": [
+    {
+     "id": "q70",
+     "type": "text",
+     "prompt": "请写一篇不少于80字的短文，介绍一下你一次难忘的旅行经历。",
+     "answer": "",
+     "sampleAnswer": "去年暑假，我和家人一起去北京旅行。我们参观了故宫和长城。故宫很大，也很漂亮，我拍了很多照片。长城很长，站在上面可以看到远处的山。虽然爬长城有点儿累，但是很开心。在北京，我们还吃了北京烤鸭。这次旅行让我更了解中国，也让我和家人度过了快乐的时光。\n[py] Qùnián shǔjià, wǒ hé jiārén yìqǐ qù Běijīng lǚxíng. Wǒmen cānguānle Gùgōng hé Chángchéng. Gùgōng hěn dà, yě hěn piàoliang, wǒ pāile hěn duō zhàopiān. Chángchéng hěn cháng, zhàn zài shàngmiàn kěyǐ kàndào yuǎnchù de shān. Suīrán pá Chángchéng yǒudiǎnr lèi, dànshì hěn kāixīn. Zài Běijīng, wǒmen hái chīle Běijīng kǎoyā. Zhè cì lǚxíng ràng wǒ gèng liǎojiě Zhōngguó, yě ràng wǒ hé jiārén dùguòle kuàilè de shíguāng.",
+     "points": 50,
+     "minChars": 80,
+     "criteria": "Đúng đề, đủ 80 chữ trở lên | 15\nÝ rõ ràng, có ví dụ hoặc lý do | 15\nTừ vựng và ngữ pháp | 15\nChữ Hán và dấu câu | 5"
+    }
+   ]
+  }
+ ]
+}

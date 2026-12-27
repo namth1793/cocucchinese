@@ -129,7 +129,7 @@ export function WritingBox({ value, onChange, minChars, readOnly, sampleCount })
         {sampleCount ? ` · Bài mẫu: ${sampleCount} chữ Hán` : ''}
       </div>
       <textarea
-        className="mx-text mx-text-long"
+        className={`mx-text mx-text-long ${minChars ? '' : 'one'}`}
         value={value || ''}
         readOnly={readOnly}
         placeholder="Viết bài bằng chữ Hán…"

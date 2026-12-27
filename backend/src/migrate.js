@@ -726,13 +726,25 @@ async function seedHskk6Exam() {
  * Mỗi đề nạp 1 lần; đề admin đã xoá thì không nạp lại.
  */
 async function seedHsk6Set() {
-  const { cleanSections } = require('./routes/mockExams');
   const guides = require('./data/hskk6Exam1.json').sections.map((s) => s.guide);
-  for (const id of [1, 2, 3, 4, 5].flatMap((n) => [`hsk-6-de-${n}`, `hskk-6-de-${n + 1}`])) {
+  await seedExamFiles('hsk6Set', [1, 2, 3, 4, 5].flatMap((n) => [`hsk-6-de-${n}`, `hskk-6-de-${n + 1}`]), guides);
+}
+
+/** Bộ 10 đề HSK 3 + 10 đề HSK 4 (HSK 3.0) của Bắc Nhã Books, thi như thật: data/hsk34Set/*.json. */
+async function seedHsk34Set() {
+  await seedExamFiles('hsk34Set', [3, 4].flatMap((level) => Array.from({ length: 10 }, (_, i) => `hsk-${level}-de-${i + 1}`)));
+}
+
+async function seedExamFiles(folder, ids, guides = []) {
+  const { cleanSections } = require('./routes/mockExams');
+  const { hasRoom } = require('./services/pageVersions');
+  for (const id of ids) {
     const key = `seed-exam-${id}-v1`;
     if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
+    // Ổ đĩa máy chủ sắp đầy thì chưa nạp, lần khởi động sau thử lại.
+    if (!hasRoom()) { console.error(`[migrate] ${key}: ổ đĩa còn dưới 1 GB, chưa nạp đề`); return; }
     if (!(await db.find('mockExams', id))) {
-      const { stages, sections, ...exam } = JSON.parse(JSON.stringify(require(`./data/hsk6Set/${id}.json`)));
+      const { stages, sections, ...exam } = JSON.parse(JSON.stringify(require(`./data/${folder}/${id}.json`)));
       const dir = path.join(__dirname, '..', 'seed-assets', 'exams', id);
       const save = async (file, mime) => (await storage.saveMedia(fs.readFileSync(path.join(dir, file)), file, mime)).url;
       for (const st of stages || []) {
@@ -743,14 +755,17 @@ async function seedHsk6Set() {
       }
       for (const s of sections) {
         if (s.guideFrom !== undefined) s.guide = guides[s.guideFrom];
+        for (const o of s.sharedOptions || []) {
+          if (o.image) o.imageUrl = await save(o.image, 'image/webp');
+        }
         for (const q of s.questions) {
           if (q.image) q.imageUrl = await save(q.image, 'image/webp');
           if (q.audio) q.audioUrl = await save(q.audio, 'audio/mpeg');
         }
       }
-      const hskk = exam.examLevel.startsWith('hskk');
+      const [skill, level] = exam.examLevel.split('-');
       await db.insert('mockExams', {
-        ...exam, ...(stages ? { stages } : {}), sections: cleanSections(sections), room: hskk ? 'hskk' : 'hsk', hskLabel: hskk ? 'HSKK 6' : 'HSK 6',
+        ...exam, ...(stages ? { stages } : {}), sections: cleanSections(sections), room: skill, hskLabel: `${skill.toUpperCase()} ${level}`,
         kind: 'questions', levelId: null, allowPractice: true, published: true, order: (await db.all('mockExams')).length + 1
       });
     }
@@ -833,4 +848,4 @@ async function renameHsk4Lessons() {
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);
 }
 
-module.exports = { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

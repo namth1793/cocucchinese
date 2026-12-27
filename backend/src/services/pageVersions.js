@@ -84,4 +84,4 @@ async function cleanOldFiles() {
   }
 }
 
-module.exports = { replaceFile, open, cleanOldFiles };
+module.exports = { hasRoom, replaceFile, open, cleanOldFiles };

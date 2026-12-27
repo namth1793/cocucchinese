@@ -70,7 +70,7 @@ export default function StudyText({ text, collapsible = false, noToggles = false
   const first = blocks.findIndex((b) => b.title);
   return (
     <div className="mx-st">
-      {!noToggles && needToggles(blocks) && <Toggles />}
+      {!noToggles && needToggles(blocks) && <Toggles withVi={blocks.some((b) => b.items.some((x) => x.vi))} />}
       {blocks.map((b, i) => (collapsible && b.title ? (
         <details key={i} className="mx-st-box" open={i === first}>
           <summary>{b.title}</summary>
