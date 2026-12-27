@@ -19,7 +19,9 @@ const MORE = fs.readFileSync(path.join(__dirname, 'moreAnswers.client.js'), 'utf
 const FLEX = fs.readFileSync(path.join(__dirname, 'flexAnswer.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Sửa phần Kiểm tra của khuôn Easy Steps (xem lessonTest.client.js).
 const LESSON_TEST = fs.readFileSync(path.join(__dirname, 'lessonTest.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-const TAIL = `\n<script>${FIT}</script>\n<script>${LESSON_TEST}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
+// Phần Luyện nói / Mẫu câu của khuôn bài chủ đề rộng hết màn hình, có trình chiếu (xem speakWide.client.js).
+const WIDE = fs.readFileSync(path.join(__dirname, 'speakWide.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const TAIL = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${LESSON_TEST}</script>\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
 /** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
  * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
 const HOOK = "<script>addEventListener('hashchange',function(){if(window.__hskBeforeTab)window.__hskBeforeTab()})</script>";

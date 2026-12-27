@@ -14,6 +14,22 @@ async function download({ url, sha256 }) {
   return html;
 }
 
+/**
+ * item.replace = { id, version }: sửa trên file người dùng đã tải lên, giữ nguyên trang và bài đang làm dở của học viên.
+ * Trang đã có file mới hơn bản được sửa (hoặc đã bị xoá) thì thôi, không đè lên.
+ */
+async function replaceUploaded(item, page, html) {
+  if (!page || page.version !== item.replace.version) return true;
+  const tmp = path.join(os.tmpdir(), `${page.id}.html`);
+  try {
+    fs.writeFileSync(tmp, html);
+    await require('./pageVersions').replaceFile('htmlPages', page, { path: tmp, size: html.length }, item.fileName);
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+  return true;
+}
+
 /** Thêm file mới vào bài rồi mới ẩn file cũ, nên học viên không lúc nào thấy bài trống. File cũ không bị xoá. */
 async function install(item) {
   const exists = await db.find('lessons', item.lessonId);
@@ -22,6 +38,7 @@ async function install(item) {
   const html = await download(item);
   if (!exists) await db.insert('lessons', { ...item.lesson, published: true });
   const siblings = await db.findWhere('htmlPages', (p) => p.lessonId === item.lessonId);
+  if (item.replace) return replaceUploaded(item, siblings.find((p) => p.id === item.replace.id), html);
   // Khởi động dở dang lần trước: dùng lại trang đã tạo.
   const page = siblings.find((p) => p.seedKey === item.key) || await db.insert('htmlPages', {
     lessonId: item.lessonId, title: item.title, seedKey: item.key, published: false, version: 0,
