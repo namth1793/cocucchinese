@@ -1,0 +1,93 @@
+{
+ "id": "hskk-6-de-6",
+ "title": "HSKK 6 (HSK 3.0) – Đề luyện số 6",
+ "description": "5 câu nói theo đề HSK 6 mới: 听后复述 2 câu, 看图说话 1 câu, 回答问题 2 câu.\nPhần nghe, đọc, viết cùng bộ nằm ở phòng thi HSK 6, đề mô phỏng số 5.",
+ "examLevel": "hskk-6",
+ "durationMinutes": 23,
+ "passPercent": 60,
+ "free": true,
+ "sections": [
+  {
+   "id": "hskk6-6-ql",
+   "title": "第一部分 · 听后复述 (Nghe và thuật lại)",
+   "skill": "noi",
+   "instruction": "Nghe đoạn văn, rồi kể lại bằng lời của mình. Mỗi câu nói tối đa 90 giây.",
+   "guideFrom": 0,
+   "questions": [
+    {
+     "id": "ql1",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s1.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "有个人想去市场给自己买一双鞋。\n[py] Yǒu gèrén xiǎng qù shìchǎng gěi zìjǐ mǎi yìshuāng xié.\n[vi] Có một người muốn ra chợ mua cho mình một đôi giày.\n出门以前，他先在家里用绳子量好了脚的大小。\n[py] Chūmén yǐqián, tā xiān zài jiālǐ yòng shéngzi liàng hǎo le jiǎo de dàxiǎo.\n[vi] Trước khi đi, anh ta ở nhà lấy dây đo sẵn cỡ chân.\n到了市场，他挑好了鞋，一摸口袋，发现忘了带那根绳子。\n[py] Dào le shìchǎng, tā tiāohǎo le xié, yì mō kǒudài, fāxiàn wàng le dài nàgēn shéngzi.\n[vi] Đến chợ, anh ta chọn được giày, sờ túi thì phát hiện quên mang sợi dây.\n他对卖鞋的人说：“对不起，我把尺寸忘在家里了，得回去拿。”\n[py] Tā duì mài xié de rén shuō: “Duìbùqǐ, wǒ bǎ chǐcùn wàng zài jiālǐ le, děi huíqù ná.”\n[vi] Anh ta nói với người bán giày: “Xin lỗi, tôi để quên số đo ở nhà rồi, phải về lấy.”\n等他拿着绳子跑回来，市场已经关门了，鞋也没买到。\n[py] Děng tā ná zhe shéngzi pǎo huílái, shìchǎng yǐjīng guānmén le, xié yě méi mǎi dào.\n[vi] Đến khi anh ta cầm dây chạy lại thì chợ đã đóng cửa, giày cũng không mua được.\n有人问他：“你为什么不用自己的脚试一试呢？”\n[py] Yǒurén wèn tā: “Nǐ wèishénme búyòng zìjǐ de jiǎo shìyíshì ne?”\n[vi] Có người hỏi: “Sao anh không dùng chân mình thử xem?”\n他说：“我宁可相信量好的尺寸，也不相信自己的脚。”\n[py] Tā shuō: “Wǒ nìngkě xiāngxìn liàng hǎo de chǐcùn, yě bù xiāngxìn zìjǐ de jiǎo.”\n[vi] Anh ta nói: “Tôi thà tin số đo đã đo sẵn, chứ không tin chân mình.”",
+     "hints": "人物: người đi mua giày và người bán giày.\n事件: anh ta quên số đo, chạy về nhà lấy, quay lại thì chợ đã đóng cửa.\n原因和结果: chỉ tin số đo, không chịu thử bằng chân nên không mua được giày.\n中心思想: làm việc đừng cứng nhắc, phải dựa vào tình hình thực tế.\n## Ý chính cần kể được\n在家量好脚的尺寸\n到市场发现忘了带\n跑回家去拿，市场关门了\n不用自己的脚试\n道理：不能死板，要看实际情况",
+     "sampleAnswer": "有个人想买一双鞋，就先在家里用绳子量好了脚的尺寸。\n[py] Yǒu gèrén xiǎng mǎi yìshuāng xié, jiù xiān zài jiālǐ yòng shéngzi liàng hǎo le jiǎo de chǐcùn.\n[vi] Có một người muốn mua một đôi giày, bèn ở nhà lấy dây đo sẵn cỡ chân.\n可是到了市场，他才发现忘了带绳子，于是又跑回家去拿。等他回来的时候，市场已经关门了，他没买到鞋。\n[py] Kěshì dào le shìchǎng, tā cái fāxiàn wàng le dài shéngzi, yúshì yòu pǎo huíjiā qù ná. Děng tā huílái de shíhòu, shìchǎng yǐjīng guānmén le, tā méi mǎi dào xié.\n[vi] Nhưng đến chợ, anh ta mới phát hiện quên mang dây, thế là lại chạy về nhà lấy. Khi quay lại thì chợ đã đóng cửa, anh ta không mua được giày.\n别人问他为什么不用脚试一试，他却说，他只相信尺寸，不相信自己的脚。\n[py] Biérén wèn tā wèishénme búyòng jiǎo shìyíshì, tā quèshuō, tā zhǐ xiāngxìn chǐcùn, bù xiāngxìn zìjǐ de jiǎo.\n[vi] Người khác hỏi sao không dùng chân thử, anh ta lại nói mình chỉ tin số đo, không tin chân mình.\n这个故事告诉我们，做事情不能太死板，应该根据实际情况来解决问题。\n[py] Zhège gùshì gàosù wǒmen, zuò shìqíng bùnéng tài sǐbǎn, yīnggāi gēnjù shíjì qíngkuàng lái jiějuéwèntí.\n[vi] Câu chuyện này cho chúng ta biết: làm việc không nên quá cứng nhắc, phải dựa vào tình hình thực tế để giải quyết vấn đề.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "ql2",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s2.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "很多人年初定下计划，比如每天跑步、每天读书，可是不到一个月就放弃了。\n[py] Hěnduō rén niánchū dìngxià jìhuà, bǐrú měitiān pǎobù, měitiān dúshū, kěshì búdào yígèyuè jiù fàngqì le.\n[vi] Nhiều người đầu năm đặt kế hoạch, ví dụ mỗi ngày chạy bộ, mỗi ngày đọc sách, nhưng chưa đến một tháng đã bỏ.\n专家认为，失败的原因不是没有毅力，而是目标定得太大。\n[py] Zhuānjiā rènwéi, shībài de yuányīn búshì méiyǒu yìlì, érshì mùbiāo dìng de tài dà.\n[vi] Chuyên gia cho rằng nguyên nhân thất bại không phải thiếu ý chí mà là đặt mục tiêu quá lớn.\n要养成一个好习惯，可以从很小的事情开始，比如每天只读一页书，只做一个俯卧撑。\n[py] Yào yǎngchéng yígè hǎo xíguàn, kěyǐ cóng hěnxiǎo de shìqíng kāishǐ, bǐrú měitiān zhǐdú yíyè shū, zhǐ zuò yígè fǔwòchēng.\n[vi] Muốn hình thành một thói quen tốt, có thể bắt đầu từ việc rất nhỏ, ví dụ mỗi ngày chỉ đọc một trang sách, chỉ chống đẩy một cái.\n因为太容易了，所以没有理由不做。\n[py] Yīnwèi tài róngyì le, suǒyǐ méiyǒu lǐyóu bú zuò.\n[vi] Vì quá dễ nên không có lý do gì để không làm.\n另外，可以把新习惯跟旧习惯连在一起，例如，刷完牙以后马上背五个生词。\n[py] Lìngwài, kěyǐ bǎ xīn xíguàn gēn jiùxíguàn liánzàiyìqǐ, lìrú, shuā wán yá yǐhòu mǎshàng bèi wǔgè shēngcí.\n[vi] Ngoài ra, có thể gắn thói quen mới với thói quen cũ, ví dụ đánh răng xong thì học ngay năm từ mới.\n如果有一天忘了，也不要责怪自己，第二天接着做就好。\n[py] Rúguǒ yǒu yìtiān wàng le, yě búyào zéguài zìjǐ, dì'èrtiān jiēzhe zuò jiù hǎo.\n[vi] Nếu có hôm nào quên cũng đừng trách mình, hôm sau làm tiếp là được.",
+     "hints": "人物: những người đặt kế hoạch đầu năm và chuyên gia.\n事件: bài nêu cách hình thành thói quen tốt.\n原因和结果: mục tiêu quá lớn nên dễ bỏ; bắt đầu từ việc nhỏ và gắn với thói quen cũ thì dễ giữ.\n中心思想: thói quen tốt bắt đầu từ việc rất nhỏ.\n## Ý chính cần kể được\n很多人的计划很快就放弃了\n原因是目标太大\n从很小的事情开始\n跟旧习惯连在一起\n忘了一天也没关系",
+     "sampleAnswer": "很多人在年初定了计划，但是很快就放弃了。专家说，这不是因为没有毅力，而是因为目标太大。\n[py] Hěnduō rén zài niánchū dìng le jìhuà, dànshì hěnkuài jiù fàngqì le. Zhuānjiā shuō, zhè búshì yīnwèi méiyǒu yìlì, érshì yīnwèi mùbiāo tài dà.\n[vi] Nhiều người đầu năm đặt kế hoạch nhưng rất nhanh đã bỏ. Chuyên gia nói đó không phải vì thiếu ý chí mà vì mục tiêu quá lớn.\n想养成好习惯，应该从小事开始，比如每天只读一页书，这样很容易坚持。\n[py] Xiǎng yǎngchéng hǎo xíguàn, yīnggāi cóng xiǎoshì kāishǐ, bǐrú měitiān zhǐdú yíyè shū, zhèyàng hěn róngyì jiānchí.\n[vi] Muốn hình thành thói quen tốt nên bắt đầu từ việc nhỏ, ví dụ mỗi ngày chỉ đọc một trang sách, như vậy rất dễ duy trì.\n还可以把新习惯和旧习惯连起来，比如刷牙以后背生词。\n[py] Hái kěyǐ bǎ xīn xíguàn hé jiùxíguàn lián qǐlái, bǐrú shuāyá yǐhòu bèi shēngcí.\n[vi] Còn có thể gắn thói quen mới với thói quen cũ, ví dụ đánh răng xong thì học từ mới.\n如果有一天忘了做，不要批评自己，第二天继续就可以了。\n[py] Rúguǒ yǒu yìtiān wàng le zuò, búyào pīpíng zìjǐ, dì'èrtiān jìxù jiù kěyǐ le.\n[vi] Nếu có hôm quên làm thì đừng chỉ trích mình, hôm sau tiếp tục là được.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-6-kt",
+   "title": "第二部分 · 看图说话 (Nhìn tranh kể chuyện)",
+   "skill": "noi",
+   "instruction": "Nhìn 4 tranh, kể thành một câu chuyện hoàn chỉnh. Mỗi câu nói tối đa 2 phút.",
+   "guideFrom": 1,
+   "questions": [
+    {
+     "id": "kt1",
+     "type": "speak",
+     "prompt": "请根据四幅图片讲一个完整的故事。",
+     "image": "tranh.webp",
+     "speakSeconds": 120,
+     "points": 100,
+     "hints": "## Hướng triển khai\nTranh 1: Cậu bé đá bóng trong nhà, lỡ làm vỡ lọ hoa.\nTranh 2: Cậu bé phân vân không biết có nên nói thật không.\nTranh 3: Mẹ về, cậu bé cúi đầu nhận lỗi.\nTranh 4: Hai mẹ con cùng nhau dán lại lọ hoa.\n## Từ khoá nên dùng\n踢球\n[py] tīqiú\n[vi] đá bóng\n花瓶\n[py] huāpíng\n[vi] lọ hoa\n打碎\n[py] dǎsuì\n[vi] đánh vỡ\n碎片\n[py] suìpiàn\n[vi] mảnh vỡ\n犹豫\n[py] yóuyù\n[vi] do dự\n说实话\n[py] shuōshíhuà\n[vi] nói thật\n低着头\n[py] dīzhetóu\n[vi] cúi đầu\n原谅\n[py] yuánliàng\n[vi] tha thứ\n粘\n[py] zhān\n[vi] dán\n诚实\n[py] chéngshí\n[vi] trung thực",
+     "sampleAnswer": "星期六上午，妈妈出门买菜了，小军一个人在家。外面下着雨，不能出去玩儿，他就在客厅里踢起球来。\n[py] Xīngqīliù shàngwǔ, māmā chūmén mǎicài le, Xiǎojūn yígè rén zàijiā. Wàimiàn xiàzheyǔ, bùnéng chūqù wán'ér, tā jiù zài kètīng lǐ tī qǐqiú lái.\n[vi] Sáng thứ Bảy, mẹ ra ngoài mua rau, Tiểu Quân ở nhà một mình. Bên ngoài đang mưa, không ra ngoài chơi được, cậu bèn đá bóng trong phòng khách.\n他踢得正高兴，球忽然飞了出去，正好撞到桌子上的花瓶。“啪”的一声，花瓶掉在地上，打碎了。小军吓坏了，那可是妈妈最喜欢的花瓶！\n[py] Tā tī de zhèng gāoxìng, qiú hūrán fēi le chūqù, zhènghǎo zhuàng dào zhuōzi shàng de huāpíng. “Pā” de yìshēng, huāpíng diào zài dìshàng, dǎsuì le. Xiǎojūn xiàhuài le, nà kěshì māmā zuì xǐhuān de huāpíng!\n[vi] Cậu đang đá vui thì quả bóng bỗng bay ra, đâm trúng lọ hoa trên bàn. “Choang” một tiếng, lọ hoa rơi xuống đất vỡ tan. Tiểu Quân sợ hãi, đó là lọ hoa mẹ thích nhất!\n他看着满地的碎片，心里很乱：要不要说实话呢？如果说是小猫打碎的，妈妈也许不会怪我；可是，撒谎是不对的，小猫也太可怜了。他想来想去，决定告诉妈妈真相。\n[py] Tā kànzhe mǎndì de suìpiàn, xīnlǐ hěn luàn: yào búyào shuōshíhuà ne? Rúguǒshuō shì xiǎomāo dǎsuì de, māmā yěxǔ búhuì guài wǒ; kěshì, sāhuǎng shì búduì de, xiǎomāo yě tài kělián le. Tā xiǎngláixiǎngqù, juédìng gàosù māmā zhēnxiàng.\n[vi] Cậu nhìn những mảnh vỡ đầy sàn, trong lòng rối bời: có nên nói thật không? Nếu nói mèo làm vỡ, có lẽ mẹ sẽ không trách mình; nhưng nói dối là không đúng, mèo con cũng thật tội nghiệp. Cậu nghĩ đi nghĩ lại, quyết định nói cho mẹ biết sự thật.\n妈妈回来以后，小军低着头，小声地说：“妈妈，对不起，花瓶是我踢球的时候打碎的。”他以为妈妈会大发脾气，没想到妈妈先看了看他的手，问：“你没受伤吧？”然后摸着他的头说：“花瓶碎了可以再粘好，但是诚实比花瓶重要得多。”\n[py] Māmā huílái yǐhòu, Xiǎojūn dīzhetóu, xiǎoshēng de shuō: “Māmā, duìbùqǐ, huāpíng shì wǒ tīqiú de shíhòu dǎsuì de.” tā yǐwéi māmā huì dà fāpíqì, méixiǎngdào māmā xiān kàn le kàn tā de shǒu, wèn: “Nǐ méi shòushāng ba?” ránhòu mō zhe tā de tóu shuō: “Huāpíng suì le kěyǐ zài zhān hǎo, dànshì chéngshí bǐ huāpíng zhòngyào de duō.”\n[vi] Mẹ về, Tiểu Quân cúi đầu nói nhỏ: “Mẹ ơi, con xin lỗi, lọ hoa là con đá bóng làm vỡ.” Cậu tưởng mẹ sẽ nổi giận, không ngờ mẹ nhìn tay cậu trước, hỏi: “Con không bị thương chứ?” Rồi mẹ xoa đầu cậu nói: “Lọ hoa vỡ có thể dán lại, nhưng trung thực quan trọng hơn lọ hoa nhiều.”\n下午，母子俩坐在桌子旁边，一片一片地把花瓶粘了起来。虽然上面有很多裂纹，但是小军觉得，它比以前更漂亮了。\n[py] Xiàwǔ, mǔziliǎ zuòzài zhuōzi pángbiān, yípiàn yípiàn de bǎ huāpíng zhān le qǐlái. Suīrán shàngmiàn yǒu hěnduō lièwén, dànshì Xiǎojūn juéde, tā bǐ yǐqián gèng piàoliàng le.\n[vi] Buổi chiều, hai mẹ con ngồi bên bàn, dán lại lọ hoa từng mảnh một. Tuy trên lọ có rất nhiều vết nứt, nhưng Tiểu Quân thấy nó còn đẹp hơn trước.",
+     "criteria": "Kể đúng nội dung, đủ cả 4 tranh | 20\nCó bối cảnh, chi tiết, kết quả và bài học | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-6-hd",
+   "title": "第三部分 · 回答问题 (Trả lời câu hỏi)",
+   "skill": "noi",
+   "instruction": "Đọc câu hỏi, trả lời và nêu lý do. Mỗi câu nói tối đa 2 phút 30 giây.",
+   "guideFrom": 2,
+   "questions": [
+    {
+     "id": "hd4",
+     "type": "speak",
+     "prompt": "朋友找你借钱，你会借给他吗？为什么？",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Bạn bè hỏi vay tiền, bạn có cho vay không? Vì sao?\n## Dàn ý\n开头：看情况\n可以借的情况\n不借的情况\n怎样说才不伤感情\n结尾：总结\n## Mẫu câu nên dùng\n这要看具体情况。\n如果……，我会毫不犹豫地……\n要是……，我就……\n总之，……",
+     "sampleAnswer": "这要看具体情况。\n[py] Zhè yào kàn jùtǐqíngkuàng.\n[vi] Việc này phải xem tình hình cụ thể.\n首先，要看是什么样的朋友。如果是认识多年、一向守信用的好朋友，我会愿意帮忙；如果只是见过一两次面的人，我就会比较小心。\n[py] Shǒuxiān, yào kàn shì shénmeyàng de péngyǒu. Rúguǒ shì rènshí duōnián, yíxiàng shǒuxìnyòng de hǎo péngyǒu, wǒhuì yuànyì bāngmáng; rúguǒ zhǐshì jiàn guò yìliǎngcì miàn de rén, wǒ jiù huì bǐjiào xiǎoxīn.\n[vi] Trước hết phải xem đó là người bạn thế nào. Nếu là bạn tốt quen nhiều năm, luôn giữ chữ tín, tôi sẽ sẵn lòng giúp; nếu chỉ là người mới gặp một hai lần, tôi sẽ thận trọng hơn.\n其次，要看借钱的原因。要是朋友家里有人生病了，或者遇到了急事，我会毫不犹豫地把钱借给他，因为人在最困难的时候，最需要别人帮一把。可是，如果他是为了买最新的手机，或者为了赌博，那我一定会拒绝。\n[py] Qícì, yào kàn jièqián de yuányīn. Yàoshì péngyǒu jiālǐ yǒurén shēngbìng le, huòzhě yùdào le jíshì, wǒhuì háobùyóuyù de bǎ qián jiègěi tā, yīnwèi rén zài zuì kùnnán de shíhòu, zuì xūyào biérén bāng yìbǎ. Kěshì, rúguǒ tā shì wèile mǎi zuìxīn de shǒujī, huòzhě wèile dǔbó, nà wǒ yídìng huì jùjué.\n[vi] Thứ hai, phải xem lý do vay tiền. Nếu nhà bạn có người ốm hoặc gặp việc gấp, tôi sẽ không do dự cho vay, vì lúc khó khăn nhất người ta cần được giúp nhất. Nhưng nếu để mua điện thoại đời mới hoặc để cờ bạc thì tôi nhất định từ chối.\n再次，还要看自己的能力。我只会借出一笔就算收不回来，也不会影响自己生活的钱。这样，即使将来出了问题，也不会伤害我们的友谊。\n[py] Zàicì, háiyào kàn zìjǐ de nénglì. Wǒ zhǐ huì jièchū yìbǐ jiùsuàn shōu bù huílái, yě búhuì yǐngxiǎng zìjǐ shēnghuó de qián. Zhèyàng, jíshǐ jiānglái chū le wèntí, yě búhuì shānghài wǒmen de yǒuyì.\n[vi] Thứ ba, còn phải xem khả năng của mình. Tôi chỉ cho vay khoản tiền mà dù không đòi lại được cũng không ảnh hưởng đến cuộc sống của tôi. Như vậy, sau này dù có vấn đề cũng không làm tổn thương tình bạn.\n拒绝的时候，我会说得诚恳一点儿，比如：“真不好意思，我最近手头也比较紧，不过我可以帮你想想别的办法。”\n[py] Jùjué de shíhòu, wǒhuì shuō de chéngkěn yìdiǎn'ér, bǐrú: “Zhēn bùhǎoyìsī, wǒ zuìjìn shǒutóu yě bǐjiào jǐn, búguò wǒ kěyǐ bāng nǐ xiǎngxiǎng biéde bànfǎ.”\n[vi] Khi từ chối, tôi sẽ nói chân thành một chút, ví dụ: “Thật ngại quá, dạo này mình cũng hơi kẹt, nhưng mình có thể giúp bạn nghĩ cách khác.”\n总之，借钱借出去的不光是钱，还有信任。愿意帮助朋友是好事，但是也要有自己的原则，这样友谊才能长久。\n[py] Zǒngzhī, jièqián jièchūqù de bùguāng shì qián, háiyǒu xìnrèn. Yuànyì bāngzhù péngyǒu shì hǎoshì, dànshì yě yào yǒu zìjǐ de yuánzé, zhèyàng yǒuyì cáinéng chángjiǔ.\n[vi] Tóm lại, cho vay không chỉ là cho vay tiền mà còn là trao niềm tin. Sẵn lòng giúp bạn là điều tốt, nhưng cũng phải có nguyên tắc của mình, như vậy tình bạn mới bền lâu.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "hd5",
+     "type": "speak",
+     "prompt": "有人说“失败比成功更能让人成长”，你同意吗？请说明理由。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Có người nói “Thất bại giúp người ta trưởng thành hơn thành công”, bạn có đồng ý không? Hãy nêu lý do.\n## Dàn ý\n表明态度：同意，但有条件\n失败能让人发现问题\n自己的例子\n成功也有价值\n结尾：总结观点\n## Mẫu câu nên dùng\n我同意这个观点，不过……\n失败本身并不……，重要的是……\n就拿我自己来说吧，……\n当然，成功也……",
+     "sampleAnswer": "我同意这个观点，不过有一个条件，那就是失败以后要认真地思考。\n[py] Wǒ tóngyì zhège guāndiǎn, búguò yǒu yígè tiáojiàn, nà jiùshì shībài yǐhòu yào rènzhēn de sīkǎo.\n[vi] Tôi đồng ý với quan điểm này, nhưng có một điều kiện, đó là sau thất bại phải suy nghĩ nghiêm túc.\n成功的时候，我们往往只顾着高兴，很少去想自己是怎么成功的，有时候甚至只是运气好。而失败会让我们停下来，看清楚自己的问题到底出在哪里。\n[py] Chénggōng de shíhòu, wǒmen wǎngwǎng zhǐgù zhe gāoxìng, hěnshǎo qù xiǎng zìjǐ shì zěnme chénggōng de, yǒushíhòu shènzhì zhǐshì yùnqì hǎo. Ér shībài huì ràng wǒmen tíngxiàlái, kànqīngchǔ zìjǐ de wèntí dàodǐ chū zài nǎlǐ.\n[vi] Khi thành công, chúng ta thường chỉ mải vui, ít khi nghĩ mình thành công nhờ đâu, có khi thậm chí chỉ là may mắn. Còn thất bại khiến chúng ta dừng lại, nhìn rõ vấn đề của mình rốt cuộc nằm ở đâu.\n就拿我自己来说吧，第一次参加汉语演讲比赛，我背熟了稿子，以为一定没问题，结果上台以后忘了一句话，后面就全乱了，难过得哭了一晚上。后来，我把录像看了好几遍，发现自己是在背书，而不是在跟观众说话。\n[py] Jiù ná wǒ zìjǐ láishuō ba, dìyīcì cānjiā Hànyǔ yǎnjiǎngbǐsài, wǒ bèishú le gǎozi, yǐwéi yídìng méi wèntí, jiéguǒ shàngtái yǐhòu wàng le yíjù huà, hòumiàn jiù quán luàn le, nánguò de kū le yì wǎnshàng. Hòulái, wǒ bǎ lùxiàng kàn le hǎojǐbiàn, fāxiànzìjǐ shì zài bèishū, ér búshì zài gēn guānzhòng shuōhuà.\n[vi] Lấy chính tôi làm ví dụ, lần đầu tham gia cuộc thi hùng biện tiếng Trung, tôi học thuộc bài, cứ tưởng chắc chắn ổn, kết quả lên sân khấu quên một câu, phía sau rối hết cả, buồn đến khóc cả đêm. Sau đó tôi xem lại video mấy lần, phát hiện mình đang trả bài chứ không phải đang nói chuyện với khán giả.\n第二年，我不再背稿子，只记住要点，反而得了二等奖。如果没有第一次的失败，我可能永远也不会明白这个道理。\n[py] Dì'èrnián, wǒ búzài bèi gǎozi, zhǐ jìzhù yàodiǎn, fǎn'ér de le èrděngjiǎng. Rúguǒ méiyǒu dìyīcì de shībài, wǒ kěnéng yǒngyuǎn yě búhuì míngbái zhège dàolǐ.\n[vi] Năm thứ hai, tôi không học thuộc bài nữa mà chỉ nhớ ý chính, ngược lại được giải nhì. Nếu không có thất bại lần đầu, có lẽ tôi mãi mãi không hiểu ra điều này.\n当然，成功也很重要，它能给人信心。一个人如果总是失败，从来没有尝过成功的味道，也很难坚持下去。\n[py] Dāngrán, chénggōng yě hěn zhòngyào, tā néng gěi rén xìnxīn. Yígè rén rúguǒ zǒngshì shībài, cónglái méiyǒu cháng guò chénggōng de wèidào, yě hěn nán jiānchíxiàqù.\n[vi] Tất nhiên thành công cũng rất quan trọng, nó cho người ta sự tự tin. Một người nếu cứ thất bại mãi, chưa từng nếm mùi thành công thì cũng khó kiên trì tiếp.\n所以我认为，失败本身并不能让人成长，从失败中学到东西才能让人成长。只要不放弃，就算今天跌倒了，明天也能走得更远。\n[py] Suǒyǐ wǒ rènwéi, shībài běnshēn bìng bùnéng ràng rén chéngzhǎng, cóng shībài zhōngxué dào dōngxī cáinéng ràng rén chéngzhǎng. Zhǐyào bú fàngqì, jiùsuàn jīntiān diēdǎo le, míngtiān yě néng zǒu de gèng yuǎn.\n[vi] Vì vậy tôi cho rằng bản thân thất bại không làm người ta trưởng thành, học được điều gì đó từ thất bại mới làm người ta trưởng thành. Chỉ cần không bỏ cuộc, dù hôm nay vấp ngã, ngày mai vẫn có thể đi xa hơn.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  }
+ ]
+}

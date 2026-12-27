@@ -1,0 +1,93 @@
+{
+ "id": "hskk-6-de-5",
+ "title": "HSKK 6 (HSK 3.0) – Đề luyện số 5",
+ "description": "5 câu nói theo đề HSK 6 mới: 听后复述 2 câu, 看图说话 1 câu, 回答问题 2 câu.\nPhần nghe, đọc, viết cùng bộ nằm ở phòng thi HSK 6, đề mô phỏng số 4.",
+ "examLevel": "hskk-6",
+ "durationMinutes": 23,
+ "passPercent": 60,
+ "free": true,
+ "sections": [
+  {
+   "id": "hskk6-5-ql",
+   "title": "第一部分 · 听后复述 (Nghe và thuật lại)",
+   "skill": "noi",
+   "instruction": "Nghe đoạn văn, rồi kể lại bằng lời của mình. Mỗi câu nói tối đa 90 giây.",
+   "guideFrom": 0,
+   "questions": [
+    {
+     "id": "ql1",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s1.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "一天，农夫的一头老驴不小心掉进了一口枯井里。\n[py] Yìtiān, nóngfū de yìtóu lǎo lǘ bù xiǎoxīn diào jìn le yìkǒu kūjǐng lǐ.\n[vi] Một hôm, con lừa già của bác nông dân sơ ý rơi xuống một cái giếng cạn.\n农夫想了好几个小时，也没有办法把它救出来。\n[py] Nóngfū xiǎng le hǎojǐgè xiǎoshí, yě méiyǒu bànfǎ bǎ tā jiù chūlái.\n[vi] Bác nông dân nghĩ mấy tiếng đồng hồ cũng không có cách nào cứu nó lên.\n他想，驴已经老了，井也早就该填上了，于是请来邻居，一起往井里填土。\n[py] Tā xiǎng, lǘ yǐjīng lǎo le, jǐng yě zǎojiù gāitián shàng le, yúshì qǐnglái línjū, yìqǐ wǎng jǐng lǐ tiántǔ.\n[vi] Bác nghĩ lừa đã già, giếng cũng nên lấp từ lâu rồi, bèn mời hàng xóm đến cùng nhau xúc đất đổ xuống giếng.\n驴明白以后，先是大声地叫，后来却安静了下来。\n[py] Lǘ míngbái yǐhòu, xiānshì dàshēng de jiào, hòulái què ānjìng le xiàlái.\n[vi] Con lừa hiểu ra, lúc đầu kêu rất to, về sau lại im lặng.\n农夫往井里一看，非常吃惊：每当土落在背上，驴就把土抖下去，然后踩在上面，往上站一步。\n[py] Nóngfū wǎng jǐng lǐ yí kàn, fēicháng chījīng: měidāng tǔ luò zài bèishàng, lǘ jiù bǎ tǔ dǒuxiàqù, ránhòu cǎi zài shàngmiàn, wǎng shàng zhàn yíbù.\n[vi] Bác nông dân nhìn xuống giếng thì vô cùng ngạc nhiên: mỗi khi đất rơi lên lưng, lừa lại rũ đất xuống, rồi giẫm lên trên, bước cao thêm một bước.\n就这样，土越填越高，驴很快就走出了井口。\n[py] Jiù zhèyàng, tǔ yuè tián yuè gāo, lǘ hěnkuài jiù zǒuchū le jǐngkǒu.\n[vi] Cứ thế, đất càng lấp càng cao, con lừa nhanh chóng bước ra khỏi miệng giếng.",
+     "hints": "人物: bác nông dân, con lừa già và hàng xóm.\n事件: lừa rơi xuống giếng cạn, mọi người đổ đất lấp giếng.\n原因和结果: lừa rũ đất rồi giẫm lên nên lên cao dần và thoát ra.\n中心思想: biến khó khăn thành bậc thang để đi lên.\n## Ý chính cần kể được\n老驴掉进枯井里\n农夫请邻居来填土\n驴把土抖下去，踩在脚下\n驴走出了井口\n道理：把困难变成台阶",
+     "sampleAnswer": "有一天，农夫的老驴掉进了一口枯井里。农夫想了很久也没有办法救它，就请邻居们来帮忙，打算用土把井填上。\n[py] Yǒu yìtiān, nóngfū de lǎo lǘ diào jìn le yìkǒu kūjǐng lǐ. Nóngfū xiǎng le hěn jiǔ yě méiyǒu bànfǎ jiù tā, jiù qǐng línjūmen lái bāngmáng, dǎsuàn yòng tǔ bǎ jǐng tiánshàng.\n[vi] Một hôm, con lừa già của bác nông dân rơi xuống một cái giếng cạn. Bác nghĩ rất lâu cũng không có cách cứu, bèn nhờ hàng xóm đến giúp, định dùng đất lấp giếng.\n驴刚开始叫得很厉害，后来就安静了。农夫往下一看，发现土落到驴背上时，它就把土抖掉，再踩着土往上站。\n[py] Lǘ gāng kāishǐ jiào de hěn lìhài, hòulái jiù ānjìng le. Nóngfū wǎng xià yí kàn, fāxiàn tǔ luòdào lǘ bèishàng shí, tā jiù bǎ tǔ dǒudiào, zài cǎi zhe tǔ wǎng shàng zhàn.\n[vi] Lừa lúc đầu kêu rất dữ, về sau thì im lặng. Bác nông dân nhìn xuống, thấy khi đất rơi lên lưng, lừa rũ đất đi rồi giẫm lên đất để đứng cao hơn.\n最后，土越来越高，驴自己走出来了。\n[py] Zuìhòu, tǔ yuèláiyuè gāo, lǘ zìjǐ zǒu chūlái le.\n[vi] Cuối cùng đất càng lúc càng cao, lừa tự bước ra ngoài.\n这个故事告诉我们，遇到困难的时候不要放弃，要把困难变成帮助自己上升的台阶。\n[py] Zhège gùshì gàosù wǒmen, yùdàokùnnán de shíhòu búyào fàngqì, yào bǎ kùnnán biànchéng bāngzhù zìjǐ shàngshēng de táijiē.\n[vi] Câu chuyện này cho chúng ta biết: khi gặp khó khăn đừng bỏ cuộc, hãy biến khó khăn thành bậc thang giúp mình đi lên.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "ql2",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s2.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "很多人小时候写过日记，长大以后就放弃了，觉得每天的生活都差不多，没什么可写。\n[py] Hěnduō rén xiǎoshíhòu xiě guò rìjì, zhǎngdà yǐhòu jiù fàngqì le, juéde měitiān de shēnghuó dōu chàbuduō, méishénme kě xiě.\n[vi] Nhiều người hồi nhỏ từng viết nhật ký, lớn lên thì bỏ, cảm thấy ngày nào cũng na ná nhau, chẳng có gì để viết.\n可是心理学家发现，每天花十分钟写日记，对健康很有好处。\n[py] Kěshì xīnlǐxuéjiā fāxiàn, měitiānhuā shífēnzhōng xiěrìjì, duì jiànkāng hěn yǒu hǎochù.\n[vi] Nhưng các nhà tâm lý phát hiện, mỗi ngày dành mười phút viết nhật ký rất có lợi cho sức khỏe.\n把烦恼写在纸上，心里的压力就会减轻，睡觉也会更好。\n[py] Bǎ fánnǎo xiě zài zhǐ shàng, xīnlǐ de yālì jiù huì jiǎnqīng, shuìjiào yě huì gènghǎo.\n[vi] Viết phiền muộn ra giấy thì áp lực trong lòng sẽ giảm, ngủ cũng ngon hơn.\n写日记还能帮助我们看清自己：过一段时间再读，你会发现，当时觉得过不去的事情，其实早就过去了。\n[py] Xiěrìjì hái néng bāngzhù wǒmen kànqīng zìjǐ: guò yíduànshíjiān zàidú, nǐ huì fāxiàn, dāngshí juéde guòbúqù de shìqíng, qíshí zǎojiù guòqù le.\n[vi] Viết nhật ký còn giúp chúng ta nhìn rõ bản thân: một thời gian sau đọc lại, bạn sẽ thấy những chuyện lúc đó tưởng không vượt qua nổi, thật ra đã qua từ lâu.\n刚开始的时候，不必写得很长，每天记下三件让你高兴的小事就可以了。\n[py] Gāng kāishǐ de shíhòu, búbì xiě de hěn cháng, měitiān jìxià sānjiàn ràng nǐ gāoxìng de xiǎoshì jiù kěyǐ le.\n[vi] Lúc mới bắt đầu không cần viết dài, mỗi ngày ghi lại ba việc nhỏ khiến bạn vui là được.",
+     "hints": "人物: những người đã bỏ viết nhật ký và các nhà tâm lý.\n事件: bài nói về lợi ích của việc viết nhật ký mười phút mỗi ngày.\n原因和结果: viết ra thì nhẹ lòng, ngủ ngon, hiểu bản thân hơn.\n中心思想: viết nhật ký tốt cho sức khỏe, bắt đầu từ ba việc vui nhỏ.\n## Ý chính cần kể được\n很多人长大后不写日记了\n每天写十分钟对健康有好处\n减轻压力，帮助睡眠\n看清自己\n从三件高兴的小事开始",
+     "sampleAnswer": "很多人长大以后就不写日记了，因为觉得没什么可写。但是心理学家说，每天用十分钟写日记对身体和心理都有好处。\n[py] Hěnduō rén zhǎngdà yǐhòu jiù bù xiěrìjì le, yīnwèi juéde méishénme kě xiě. Dànshì xīnlǐxuéjiā shuō, měitiān yòng shífēnzhōng xiěrìjì duì shēntǐ hé xīnlǐ dōu yǒu hǎochù.\n[vi] Nhiều người lớn lên thì không viết nhật ký nữa vì thấy chẳng có gì để viết. Nhưng nhà tâm lý nói mỗi ngày dành mười phút viết nhật ký có lợi cho cả thể chất lẫn tinh thần.\n首先，把烦恼写出来，压力会变小，睡得也更好。\n[py] Shǒuxiān, bǎ fánnǎo xiě chūlái, yālì huì biànxiǎo, shuì de yě gènghǎo.\n[vi] Trước hết, viết phiền muộn ra thì áp lực giảm, ngủ cũng ngon hơn.\n其次，写日记能帮助我们了解自己，过一段时间再看，会发现以前的困难已经过去了。\n[py] Qícì, xiěrìjì néng bāngzhù wǒmen liǎojiě zìjǐ, guò yíduànshíjiān zài kàn, huì fāxiàn yǐqián de kùnnán yǐjīng guòqù le.\n[vi] Thứ hai, viết nhật ký giúp ta hiểu bản thân, một thời gian sau xem lại sẽ thấy khó khăn trước kia đã qua rồi.\n刚开始不用写很多，每天写三件开心的小事就行。\n[py] Gāng kāishǐ búyòng xiě hěnduō, měitiān xiě sānjiàn kāixīn de xiǎoshì jiù xíng.\n[vi] Lúc mới bắt đầu không cần viết nhiều, mỗi ngày viết ba việc vui nhỏ là được.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-5-kt",
+   "title": "第二部分 · 看图说话 (Nhìn tranh kể chuyện)",
+   "skill": "noi",
+   "instruction": "Nhìn 4 tranh, kể thành một câu chuyện hoàn chỉnh. Mỗi câu nói tối đa 2 phút.",
+   "guideFrom": 1,
+   "questions": [
+    {
+     "id": "kt1",
+     "type": "speak",
+     "prompt": "请根据四幅图片讲一个完整的故事。",
+     "image": "tranh.webp",
+     "speakSeconds": 120,
+     "points": 100,
+     "hints": "## Hướng triển khai\nTranh 1: Hai vợ chồng đi dạo bờ sông, thấy rác vứt khắp nơi.\nTranh 2: Người vợ dán thông báo mời tình nguyện viên, 9 giờ sáng thứ Bảy.\nTranh 3: Mọi người đeo găng tay, cùng nhau nhặt rác.\nTranh 4: Bờ sông sạch đẹp trở lại, mọi người ngồi dã ngoại vui vẻ.\n## Từ khoá nên dùng\n河边\n[py] hébiān\n[vi] bờ sông\n散步\n[py] sànbù\n[vi] đi dạo\n垃圾\n[py] lājī\n[vi] rác\n皱眉头\n[py] zhòuméitou\n[vi] nhíu mày\n贴海报\n[py] tiēhǎibào\n[vi] dán áp phích\n志愿者\n[py] zhìyuànzhě\n[vi] tình nguyện viên\n手套\n[py] shǒutào\n[vi] găng tay\n捡\n[py] jiǎn\n[vi] nhặt\n焕然一新\n[py] huànrán-yìxīn\n[vi] thay đổi hoàn toàn, mới tinh",
+     "sampleAnswer": "星期三傍晚，小林和妻子吃完饭到河边散步。他们发现，草地上到处都是塑料瓶和食品袋，还有一股难闻的味道。妻子皱起了眉头，说：“以前这里多漂亮啊，现在怎么变成这样了？”\n[py] Xīngqīsān bàngwǎn, Xiǎolín hé qīzǐ chīwánfàn dào hébiān sànbù. Tāmen fāxiàn, cǎodìshàng dàochù dōu shì sùliàopíng hé shípǐndài, háiyǒu yìgǔ nánwén de wèidào. Qīzǐ zhòuqǐ le méitóu, shuō: “Yǐqián zhèlǐ duō piàoliàng a, xiànzài zěnme biànchéng zhèyàng le?”\n[vi] Chiều tối thứ Tư, Tiểu Lâm và vợ ăn cơm xong ra bờ sông đi dạo. Họ thấy trên bãi cỏ khắp nơi là chai nhựa và túi đựng thức ăn, còn có mùi khó chịu. Người vợ nhíu mày nói: “Trước đây chỗ này đẹp biết bao, sao giờ lại thành thế này?”\n回家以后，她左想右想，终于想出了一个好办法。第二天，她画了一张海报，贴在小区的门口，邀请大家周六上午九点一起到河边捡垃圾。\n[py] Huíjiā yǐhòu, tā zuǒ xiǎng yòu xiǎng, zhōngyú xiǎng chū le yígè hǎo bànfǎ. Dì'èrtiān, tā huà le yìzhāng hǎibào, tiē zài xiǎoqū de ménkǒu, yāoqǐng dàjiā zhōuliù shàngwǔ jiǔdiǎn yìqǐ dào hébiān jiǎn lājī.\n[vi] Về nhà, cô nghĩ đi nghĩ lại, cuối cùng nghĩ ra một cách hay. Hôm sau cô vẽ một tấm áp phích dán ở cổng khu nhà, mời mọi người chín giờ sáng thứ Bảy cùng ra bờ sông nhặt rác.\n小林有点儿担心：“会有人来吗？”没想到，到了周六，来了十几位邻居，有老人，有孩子，还有年轻的上班族。\n[py] Xiǎolín yǒudiǎn'ér dānxīn: “Huì yǒurén lái ma?” méixiǎngdào, dào le zhōuliù, lái le shíjǐwèi línjū, yǒu lǎorén, yǒu háizi, háiyǒu niánqīng de shàngbānzú.\n[vi] Tiểu Lâm hơi lo: “Liệu có ai đến không?” Không ngờ đến thứ Bảy, hơn mười người hàng xóm đã tới, có người già, trẻ em, còn có cả dân văn phòng trẻ.\n大家戴上手套，拿着袋子，有的捡瓶子，有的扫树叶，一边干活儿一边聊天。两个小时以后，河边焕然一新。\n[py] Dàjiā dài shàng shǒutào, ná zhe dàizi, yǒu de jiǎn píngzi, yǒu de sǎo shùyè, yìbiān gànhuó'ér yìbiān liáotiān. Liǎnggè xiǎoshí yǐhòu, hébiān huànrányìxīn.\n[vi] Mọi người đeo găng tay, cầm túi, người nhặt chai, người quét lá, vừa làm vừa trò chuyện. Hai tiếng sau, bờ sông thay đổi hoàn toàn.\n从那以后，来这里玩儿的人都会自觉地把垃圾带走。又到了周末，小林和妻子跟邻居们一起坐在草地上野餐，看着清清的河水，心里特别高兴。\n[py] Cóngnàyǐhòu, lái zhèlǐ wán'ér de rén dōu huì zìjué de bǎ lājī dàizǒu. Yòu dào le zhōumò, Xiǎolín hé qīzǐ gēn línjūmen yìqǐ zuòzài cǎodìshàng yěcān, kànzhe qīngqīngde héshuǐ, xīnlǐ tèbié gāoxìng.\n[vi] Từ đó, ai đến đây chơi cũng tự giác mang rác về. Lại đến cuối tuần, vợ chồng Tiểu Lâm cùng hàng xóm ngồi dã ngoại trên bãi cỏ, nhìn dòng sông trong xanh, trong lòng vô cùng vui.\n这件事告诉我们，与其抱怨环境不好，不如自己先动手去改变它。\n[py] Zhèjiàn shì gàosù wǒmen, yǔqí bàoyuàn huánjìng bùhǎo, bùrú zìjǐ xiān dòngshǒu qù gǎibiàn tā.\n[vi] Việc này cho chúng ta biết: thay vì than phiền môi trường không tốt, chi bằng tự mình bắt tay thay đổi nó trước.",
+     "criteria": "Kể đúng nội dung, đủ cả 4 tranh | 20\nCó bối cảnh, chi tiết, kết quả và bài học | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-5-hd",
+   "title": "第三部分 · 回答问题 (Trả lời câu hỏi)",
+   "skill": "noi",
+   "instruction": "Đọc câu hỏi, trả lời và nêu lý do. Mỗi câu nói tối đa 2 phút 30 giây.",
+   "guideFrom": 2,
+   "questions": [
+    {
+     "id": "hd4",
+     "type": "speak",
+     "prompt": "你认为大学生做兼职对学习有什么影响？请谈谈你的看法。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Theo bạn, sinh viên đi làm thêm ảnh hưởng thế nào đến việc học? Hãy nói quan điểm của bạn.\n## Dàn ý\n开头：影响有好有坏\n好处：经验、能力\n坏处：时间、精力\n怎样安排\n结尾：总结\n## Mẫu câu nên dùng\n我认为，做兼职有好处，也有……\n一方面……，另一方面……\n如果……，就会……\n关键是……",
+     "sampleAnswer": "我认为，大学生做兼职对学习有好的影响，也有不好的影响，关键看怎么安排。\n[py] Wǒ rènwéi, dàxuéshēng zuò jiānzhí duì xuéxí yǒu hǎo de yǐngxiǎng, yě yǒu bùhǎo de yǐngxiǎng, guānjiàn kàn zěnme ānpái.\n[vi] Tôi cho rằng sinh viên đi làm thêm có cả ảnh hưởng tốt lẫn không tốt đến việc học, quan trọng là sắp xếp thế nào.\n先说好处。一方面，做兼职能把课本上的知识用到实际中去。比如，我学的是中文，大二的时候在一家培训中心教孩子，为了把一个语法讲清楚，我自己得先弄明白，结果那个学期我的语法课成绩反而提高了。\n[py] Xiān shuō hǎochù. Yìfāngmiàn, zuò jiānzhí néng bǎ kèběnshàng de zhīshí yòngdào shíjì zhōng qù. Bǐrú, wǒ xué de shì Zhōngwén, dà'èr de shíhòu zài yìjiā péixùnzhōngxīn jiào háizi, wèile bǎ yígè yǔfǎ jiǎngqīngchǔ, wǒ zìjǐ děi xiān nòng míngbái, jiéguǒ nàge xuéqī wǒ de yǔfǎ kè chéngjì fǎn'ér tígāo le.\n[vi] Nói về mặt lợi trước. Một mặt, làm thêm giúp đưa kiến thức sách vở vào thực tế. Ví dụ, tôi học tiếng Trung, năm hai dạy trẻ em ở một trung tâm; để giảng rõ một điểm ngữ pháp, chính tôi phải hiểu rõ trước, kết quả là học kỳ đó điểm môn ngữ pháp của tôi lại cao hơn.\n另一方面，工作能锻炼跟人打交道的能力，还能让我们知道挣钱不容易，学会合理地花钱。\n[py] Lìngyìfāngmiàn, gōngzuò néng duànliàn gēn rén dǎjiāodào de nénglì, hái néng ràng wǒmen zhīdào zhèngqián bù róngyì, xuéhuì hélǐ de huāqián.\n[vi] Mặt khác, đi làm rèn được khả năng giao tiếp, còn giúp chúng ta biết kiếm tiền không dễ, học cách tiêu tiền hợp lý.\n再说坏处。有的同学为了多挣钱，每天晚上工作到十一二点，第二天上课就打瞌睡，作业也交不上，这样就得不偿失了。\n[py] Zàishuō huàichù. Yǒu de tóngxué wèile duō zhèngqián, měitiānwǎnshàng gōngzuò dào shíyī'èrdiǎn, dì'èrtiān shàngkè jiù dǎkēshuì, zuòyè yě jiāo bú shàng, zhèyàng jiù debùchángshī le.\n[vi] Tiếp đến là mặt hại. Có bạn vì muốn kiếm nhiều tiền, tối nào cũng làm đến mười một, mười hai giờ, hôm sau lên lớp ngủ gật, bài tập cũng không nộp được, như vậy thì lợi bất cập hại.\n所以，我觉得应该注意三点：第一，时间不要太长，每周最好不超过十个小时；第二，尽量选择跟自己的专业有关系的工作；第三，考试以前要停下来，把精力放在学习上。\n[py] Suǒyǐ, wǒ juéde yīnggāi zhùyì sāndiǎn: dìyī, shíjiān búyào tài cháng, měizhōu zuìhǎo bù chāoguò shígè xiǎoshí; dì'èr, jǐnliàng xuǎnzé gēn zìjǐ de zhuānyè yǒu guānxì de gōngzuò; dìsān, kǎoshì yǐqián yào tíngxiàlái, bǎ jīnglì fàngzài xuéxí shàng.\n[vi] Vì vậy tôi nghĩ nên chú ý ba điều: một là thời gian đừng quá dài, mỗi tuần tốt nhất không quá mười tiếng; hai là cố gắng chọn việc liên quan đến chuyên ngành; ba là trước kỳ thi phải dừng lại, dồn sức cho việc học.\n总之，学习是主要的任务，兼职是一种补充。只要安排得好，两者不但不矛盾，还能互相促进。\n[py] Zǒngzhī, xuéxí shì zhǔyào de rènwù, jiānzhí shì yìzhǒng bǔchōng. Zhǐyào ānpái de hǎo, liǎngzhě búdàn bù máodùn, hái néng hùxiāngcùjìn.\n[vi] Tóm lại, học tập là nhiệm vụ chính, làm thêm là phần bổ sung. Chỉ cần sắp xếp tốt, hai việc không những không mâu thuẫn mà còn hỗ trợ lẫn nhau.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "hd5",
+     "type": "speak",
+     "prompt": "有人说“现代人朋友越来越多，知心朋友却越来越少”，你怎么看？请说明理由。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Có người nói “Người hiện đại ngày càng nhiều bạn, nhưng bạn tri kỷ lại ngày càng ít”, bạn nghĩ sao? Hãy nêu lý do.\n## Dàn ý\n表明态度：基本同意\n原因一：网络上的“朋友”\n原因二：生活节奏快\n怎样交到知心朋友\n结尾：总结观点\n## Mẫu câu nên dùng\n我基本同意这种说法。\n虽然……，真正……的却……\n之所以……，是因为……\n除非……，否则……",
+     "sampleAnswer": "我基本同意这种说法。打开手机，我们的联系人可能有好几百个，但是半夜难过的时候，能打电话的也许只有一两个。\n[py] Wǒ jīběn tóngyì zhèzhǒng shuōfǎ. Dǎkāi shǒujī, wǒmen de liánxìrén kěnéng yǒu hǎojǐbǎigè, dànshì bànyè nánguò de shíhòu, néng dǎdiànhuà de yěxǔ zhǐyǒu yìliǎnggè.\n[vi] Về cơ bản tôi đồng ý với cách nói này. Mở điện thoại ra, danh bạ của chúng ta có thể có mấy trăm người, nhưng nửa đêm buồn bã, người có thể gọi điện có lẽ chỉ một hai người.\n之所以会这样，我觉得有两个原因。第一，网络让认识别人变得太容易了。扫一下二维码，就成了“好友”，可是之后只是在节日里互相发一句祝福，根本谈不上了解。\n[py] Zhīsuǒyǐ huì zhèyàng, wǒ juéde yǒu liǎnggè yuányīn. Dìyī, wǎngluò ràng rènshí biérén biànde tài róngyì le. Sǎo yíxià èrwéimǎ, jiù chéng le “hǎoyǒu”, kěshì zhīhòu zhǐshì zài jiérì lǐ hùxiāng fā yíjù zhùfú, gēnběn tánbúshàng liǎojiě.\n[vi] Sở dĩ như vậy, tôi nghĩ có hai nguyên nhân. Thứ nhất, mạng Internet khiến việc quen biết trở nên quá dễ. Quét mã một cái là thành “bạn bè”, nhưng sau đó chỉ nhắn nhau một câu chúc dịp lễ, hoàn toàn không thể gọi là hiểu nhau.\n第二，现代人的生活节奏太快了，每天忙着上班、加班，好不容易有了空闲，又只想一个人躺着看手机，没有时间也没有精力跟朋友深入地交流。\n[py] Dì'èr, xiàndàirén de shēnghuójiézòu tài kuài le, měitiān máng zhe shàngbān, jiābān, hǎobùróngyì yǒu le kòngxián, yòu zhǐ xiǎng yígè rén tǎng zhe kàn shǒujī, méiyǒu shíjiān yě méiyǒu jīnglì gēn péngyǒu shēnrù de jiāoliú.\n[vi] Thứ hai, nhịp sống của người hiện đại quá nhanh, ngày nào cũng bận đi làm, tăng ca, khó khăn lắm mới rảnh thì lại chỉ muốn nằm một mình xem điện thoại, không có thời gian cũng không có sức để trò chuyện sâu với bạn.\n不过，我并不悲观。知心朋友本来就不需要很多，有两三个就足够了。要得到真正的友谊，自己得先付出。比如，我跟我最好的朋友约好，每个月见一次面，吃饭的时候谁也不看手机，这个习惯我们已经坚持了五年。\n[py] Búguò, wǒ bìng bù bēiguān. Zhīxīnpéngyǒu běnlái jiù bù xūyào hěnduō, yǒu liǎngsāngè jiù zúgòu le. Yào dédào zhēnzhèng de yǒuyì, zìjǐ děi xiān fùchū. Bǐrú, wǒ gēn wǒ zuìhǎo de péngyǒu yuē hǎo, měigè yuè jiàn yícì miàn, chīfàn de shíhòu shuí yě bú kàn shǒujī, zhège xíguàn wǒmen yǐjīng jiānchí le wǔnián.\n[vi] Nhưng tôi không bi quan. Bạn tri kỷ vốn không cần nhiều, có hai ba người là đủ. Muốn có tình bạn thật sự, bản thân phải cho đi trước. Ví dụ, tôi và người bạn thân nhất hẹn nhau mỗi tháng gặp một lần, lúc ăn không ai xem điện thoại, thói quen này chúng tôi đã giữ được năm năm.\n除非自己愿意花时间，否则朋友再多，也只是一串名字。所以，与其不断地认识新的人，不如好好儿珍惜身边的老朋友。\n[py] Chúfēi zìjǐ yuànyì huā shíjiān, fǒuzé péngyǒu zài duō, yě zhǐshì yíchuàn míngzì. Suǒyǐ, yǔqí búduàn de rènshí xīn de rén, bùrú hǎohǎo'ér zhēnxī shēnbiān de lǎopéngyǒu.\n[vi] Trừ khi chính mình chịu bỏ thời gian, nếu không thì bạn nhiều đến mấy cũng chỉ là một dãy tên. Vì vậy, thay vì không ngừng quen người mới, chi bằng trân trọng những người bạn cũ bên cạnh.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  }
+ ]
+}

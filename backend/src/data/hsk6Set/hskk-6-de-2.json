@@ -1,0 +1,93 @@
+{
+ "id": "hskk-6-de-2",
+ "title": "HSKK 6 (HSK 3.0) – Đề luyện số 2",
+ "description": "5 câu nói theo đề HSK 6 mới: 听后复述 2 câu, 看图说话 1 câu, 回答问题 2 câu.\nPhần nghe, đọc, viết cùng bộ nằm ở phòng thi HSK 6, đề mô phỏng số 1.",
+ "examLevel": "hskk-6",
+ "durationMinutes": 23,
+ "passPercent": 60,
+ "free": true,
+ "sections": [
+  {
+   "id": "hskk6-2-ql",
+   "title": "第一部分 · 听后复述 (Nghe và thuật lại)",
+   "skill": "noi",
+   "instruction": "Nghe đoạn văn, rồi kể lại bằng lời của mình. Mỗi câu nói tối đa 90 giây.",
+   "guideFrom": 0,
+   "questions": [
+    {
+     "id": "ql1",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s1.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "有一位老太太，大儿子卖雨伞，小儿子卖布鞋。\n[py] Yǒu yíwèi lǎotàitài, dà'érzi mài yǔsǎn, xiǎo'érzi mài bùxié.\n[vi] Có một bà cụ, con trai cả bán ô, con trai út bán giày vải.\n晴天的时候，她担心大儿子的雨伞卖不出去；下雨的时候，她又担心小儿子的布鞋没人买，所以她每天都不开心。\n[py] Qíngtiān de shíhòu, tā dānxīn dà'érzi de yǔsǎn màibùchūqù; xiàyǔ de shíhòu, tā yòu dānxīn xiǎo'érzi de bùxié méi rén mǎi, suǒyǐ tā měitiān dōu bù kāixīn.\n[vi] Ngày nắng, bà lo ô của con cả không bán được; ngày mưa, bà lại lo giày vải của con út không ai mua, nên ngày nào bà cũng không vui.\n邻居对她说：“您换个想法试试。晴天，小儿子的生意好；雨天，大儿子的生意好，您天天都应该高兴啊！”\n[py] Línjū duì tā shuō: “Nín huàn gè xiǎngfǎ shìshì. Qíngtiān, xiǎo'érzi de shēngyì hǎo; yǔtiān, dà'érzi de shēngyì hǎo, nín tiāntiān dōu yīnggāi gāoxìng a!”\n[vi] Người hàng xóm nói với bà: “Bà thử đổi cách nghĩ xem. Ngày nắng thì con út đắt hàng, ngày mưa thì con cả đắt hàng, ngày nào bà cũng nên vui chứ!”\n老太太一听，觉得很有道理，从此脸上总是带着笑容。\n[py] Lǎotàitài yì tīng, juédehěnyǒu dàolǐ, cóngcǐ liǎnshàng zǒngshì dài zhe xiàoróng.\n[vi] Bà cụ nghe xong thấy rất có lý, từ đó trên mặt lúc nào cũng nở nụ cười.",
+     "hints": "人物: bà cụ, hai người con trai và người hàng xóm.\n事件: bà ngày nào cũng lo, hàng xóm khuyên bà đổi cách nghĩ.\n原因和结果: chỉ nhìn mặt xấu nên buồn, nhìn mặt tốt thì ngày nào cũng vui.\n中心思想: đổi góc nhìn thì tâm trạng sẽ khác.\n## Ý chính cần kể được\n老太太有两个儿子，一个卖伞，一个卖鞋\n晴天担心卖伞的，雨天担心卖鞋的\n邻居劝她换个想法\n老太太从此天天高兴\n道理：换个角度，心情就不同",
+     "sampleAnswer": "从前有一位老太太，她的大儿子卖雨伞，小儿子卖布鞋。\n[py] Cóngqián yǒu yíwèi lǎotàitài, tā de dà'érzi mài yǔsǎn, xiǎo'érzi mài bùxié.\n[vi] Ngày xưa có một bà cụ, con trai cả bán ô, con trai út bán giày vải.\n天气好的时候，她怕雨伞卖不掉；下雨的时候，她又怕布鞋没人买，所以天天发愁。\n[py] Tiānqì hǎo de shíhòu, tā pà yǔsǎn màibúdiào; xiàyǔ de shíhòu, tā yòu pà bùxié méi rén mǎi, suǒyǐ tiāntiān fāchóu.\n[vi] Khi trời đẹp, bà sợ ô không bán được; khi trời mưa, bà lại sợ không ai mua giày vải, nên ngày nào cũng buồn lo.\n后来邻居劝她说，晴天小儿子生意好，雨天大儿子生意好，每天都值得高兴。老太太觉得有道理，从那以后就天天笑眯眯的。\n[py] Hòulái línjū quàn tā shuō, qíngtiān xiǎo'érzi shēngyì hǎo, yǔtiān dà'érzi shēngyì hǎo, měitiān dōu zhídé gāoxìng. Lǎotàitài juéde yǒu dàolǐ, cóngnàyǐhòu jiù tiāntiān xiàomīmī de.\n[vi] Về sau người hàng xóm khuyên bà: ngày nắng con út đắt hàng, ngày mưa con cả đắt hàng, ngày nào cũng đáng vui. Bà cụ thấy có lý, từ đó ngày nào cũng cười tươi.\n这个故事告诉我们，同一件事，换个角度去看，心情就会完全不同。\n[py] Zhège gùshì gàosù wǒmen, tóng yíjiàn shì, huàn gè jiǎodù qù kàn, xīnqíng jiù huì wánquán bùtóng.\n[vi] Câu chuyện này cho chúng ta biết: cùng một việc, đổi góc nhìn thì tâm trạng sẽ hoàn toàn khác.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "ql2",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s2.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "很多人去超市的时候，常常买回一大堆不需要的东西。\n[py] Hěnduō rén qù chāoshì de shíhòu, chángcháng mǎihuí yídàduī bù xūyào de dōngxī.\n[vi] Nhiều người khi đi siêu thị thường mua về cả đống đồ không cần dùng.\n专家建议，出门以前先看看家里缺什么，把要买的东西写在一张纸上。\n[py] Zhuānjiājiànyì, chūmén yǐqián xiān kànkàn jiālǐ quēshénme, bǎ yào mǎi de dōngxī xiě zài yìzhāng zhǐ shàng.\n[vi] Chuyên gia khuyên trước khi ra khỏi nhà nên xem trong nhà thiếu gì, rồi viết những thứ cần mua ra giấy.\n到了超市，只买纸上写好的，买完就走，不要到处逛。\n[py] Dào le chāoshì, zhǐ mǎi zhǐ shàng xiě hǎo de, mǎi wán jiù zǒu, búyào dàochù guàng.\n[vi] Đến siêu thị chỉ mua những thứ đã viết sẵn, mua xong thì về, đừng đi dạo khắp nơi.\n另外，不要在肚子饿的时候去购物，因为人饿的时候，看见什么都想买。\n[py] Lìngwài, búyào zài dùzi'è de shíhòu qù gòuwù, yīnwèi rén è de shíhòu, kànjiàn shénme dōu xiǎng mǎi.\n[vi] Ngoài ra, đừng đi mua sắm lúc đang đói, vì khi đói thì nhìn thấy gì cũng muốn mua.\n这样做，既能省钱，又能减少浪费。\n[py] Zhèyàng zuò, jì néng shěngqián, yòu néng jiǎnshǎo làngfèi.\n[vi] Làm như vậy vừa tiết kiệm tiền, vừa giảm lãng phí.",
+     "hints": "人物: những người đi siêu thị và chuyên gia.\n事件: chuyên gia khuyên cách mua sắm để không mua thừa.\n原因和结果: mua theo cảm hứng nên thừa đồ; viết danh sách, không đi lúc đói thì tiết kiệm.\n中心思想: mua sắm có kế hoạch vừa tiết kiệm vừa đỡ lãng phí.\n## Ý chính cần kể được\n很多人买回不需要的东西\n出门前列出购物单\n只买单子上的东西\n不要饿着肚子购物\n既省钱又减少浪费",
+     "sampleAnswer": "很多人逛超市时会买很多用不着的东西。专家给了几个建议：\n[py] Hěnduō rén guàng chāoshì shíhuì mǎi hěnduō yòngbuzháo de dōngxī. Zhuānjiā gěi le jǐgè jiànyì:\n[vi] Nhiều người khi đi siêu thị mua rất nhiều thứ không dùng đến. Chuyên gia đưa ra vài lời khuyên:\n第一，出门前先看看家里缺什么，把要买的东西写下来；\n[py] Dìyī, chū ménqián xiān kànkàn jiālǐ quēshénme, bǎ yào mǎi de dōngxī xiě xiàlái;\n[vi] thứ nhất, trước khi ra khỏi nhà hãy xem trong nhà thiếu gì, viết những thứ cần mua ra;\n第二，到了超市只买写好的东西，不要到处逛；\n[py] Dì'èr, dào le chāoshì zhǐ mǎi xiě hǎo de dōngxī, búyào dàochù guàng;\n[vi] thứ hai, đến siêu thị chỉ mua những thứ đã viết, đừng đi dạo khắp nơi;\n第三，不要饿着肚子去，因为饿的时候什么都想买。\n[py] Dìsān, búyào èzhedǔzi qù, yīnwèi è de shíhòu shénme dōu xiǎng mǎi.\n[vi] thứ ba, đừng đi lúc bụng đói, vì khi đói thì cái gì cũng muốn mua.\n这样做不仅可以省钱，还可以减少浪费。\n[py] Zhèyàng zuò bùjǐn kěyǐ shěngqián, hái kěyǐ jiǎnshǎo làngfèi.\n[vi] Làm như vậy không những tiết kiệm được tiền mà còn giảm được lãng phí.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-2-kt",
+   "title": "第二部分 · 看图说话 (Nhìn tranh kể chuyện)",
+   "skill": "noi",
+   "instruction": "Nhìn 4 tranh, kể thành một câu chuyện hoàn chỉnh. Mỗi câu nói tối đa 2 phút.",
+   "guideFrom": 1,
+   "questions": [
+    {
+     "id": "kt1",
+     "type": "speak",
+     "prompt": "请根据四幅图片讲一个完整的故事。",
+     "image": "tranh.webp",
+     "speakSeconds": 120,
+     "points": 100,
+     "hints": "## Hướng triển khai\nTranh 1: Đã nửa đêm, cô gái vẫn nằm trên giường xem điện thoại.\nTranh 2: Sáng hôm sau chuông báo thức reo, cô giật mình vì dậy muộn.\nTranh 3: Cô chạy ra bến nhưng xe buýt vừa đi mất.\nTranh 4: Tối hôm đó cô để điện thoại ở xa và đi ngủ sớm.\n## Từ khoá nên dùng\n熬夜\n[py] áoyè\n[vi] thức khuya\n闹钟\n[py] nàozhōng\n[vi] đồng hồ báo thức\n睡过头\n[py] shuìguòtóu\n[vi] ngủ quên\n来不及\n[py] láibují\n[vi] không kịp\n错过\n[py] cuòguò\n[vi] lỡ\n后悔\n[py] hòuhuǐ\n[vi] hối hận\n懒觉\n[py] lǎn jiào\n[vi] ngủ nướng\n下决心\n[py] xiàjuéxīn\n[vi] quyết tâm\n早睡\n[py] zǎoshuì\n[vi] ngủ sớm",
+     "sampleAnswer": "晚上十二点了，小丽还躺在床上玩手机。她本来只想看五分钟，没想到越看越有意思，一直看到凌晨两点才睡。\n[py] Wǎnshàng shí'èrdiǎn le, Xiǎolì hái tǎng zài chuángshàng wán shǒujī. Tā běnlái zhǐ xiǎng kàn wǔfēnzhōng, méixiǎngdào yuè kàn yuè yǒuyìsi, yìzhí kàndào língchén liǎngdiǎn cái shuì.\n[vi] Mười hai giờ đêm rồi mà Tiểu Lệ vẫn nằm trên giường nghịch điện thoại. Cô vốn chỉ định xem năm phút, không ngờ càng xem càng thấy hay, xem mãi đến hai giờ sáng mới ngủ.\n第二天早上，闹钟响了好几遍，小丽都没有听见。等她睁开眼睛一看，已经八点了！她吓了一跳，赶紧穿好衣服，连早饭都没吃就跑出了门。\n[py] Dì'èrtiān zǎoshàng, nàozhōng xiǎng le hǎojǐbiàn, Xiǎolì dōu méiyǒu tīngjiàn. Děng tā zhēngkāiyǎnjīng yí kàn, yǐjīng bādiǎn le! Tā xiàleyítiào, gǎnjǐn chuān hǎo yīfú, lián zǎofàn dōu méi chī jiù pǎo chūlemén.\n[vi] Sáng hôm sau, chuông báo thức reo mấy lần mà Tiểu Lệ không nghe thấy. Đến khi mở mắt ra nhìn thì đã tám giờ! Cô giật mình, vội mặc quần áo, chưa kịp ăn sáng đã chạy ra khỏi nhà.\n可是她刚跑到车站，公共汽车就开走了。小丽一边喘气，一边看着远去的汽车，心里非常后悔。\n[py] Kěshì tā gāngpǎo dào chēzhàn, gōnggòngqìchē jiù kāizǒu le. Xiǎolì yìbiān chuǎnqì, yìbiān kànzhe yuǎnqù de qìchē, xīnlǐ fēicháng hòuhuǐ.\n[vi] Nhưng cô vừa chạy tới bến thì xe buýt đã đi mất. Tiểu Lệ vừa thở hổn hển vừa nhìn chiếc xe xa dần, trong lòng vô cùng hối hận.\n因为迟到，她错过了一个重要的会议，还被经理批评了一顿。\n[py] Yīnwèi chídào, tā cuòguò le yígè zhòngyào de huìyì, hái bèi jīnglǐ pīpíng le yídùn.\n[vi] Vì đến muộn, cô lỡ một cuộc họp quan trọng, còn bị giám đốc phê bình một trận.\n这天晚上，小丽下决心改掉熬夜的坏习惯。她把手机放到离床很远的桌子上，十点就关灯睡觉了。第二天，她早早地起了床，还悠闲地吃了一顿早饭。\n[py] Zhètiān wǎnshàng, Xiǎolì xiàjuéxīn gǎidiào áoyè de huàixíguàn. Tā bǎ shǒujī fàngdào lí chuáng hěn yuǎn de zhuōzi shàng, shídiǎn jiù guāndēng shuìjiào le. Dì'èrtiān, tā zǎozǎo de qǐ le chuáng, hái yōuxiánde chī le yídùn zǎofàn.\n[vi] Tối hôm đó, Tiểu Lệ quyết tâm bỏ thói quen xấu là thức khuya. Cô đặt điện thoại lên chiếc bàn cách xa giường, mười giờ đã tắt đèn đi ngủ. Hôm sau cô dậy từ sớm, còn thong thả ăn một bữa sáng.\n我觉得，手机虽然有意思，但是健康和工作更重要，我们应该学会管理自己的时间。\n[py] Wǒ juéde, shǒujī suīrán yǒuyìsi, dànshì jiànkāng hé gōngzuò gèng zhòngyào, wǒmen yīnggāi xuéhuì guǎnlǐ zìjǐ de shíjiān.\n[vi] Tôi cho rằng điện thoại tuy thú vị, nhưng sức khỏe và công việc quan trọng hơn, chúng ta nên học cách quản lý thời gian của mình.",
+     "criteria": "Kể đúng nội dung, đủ cả 4 tranh | 20\nCó bối cảnh, chi tiết, kết quả và bài học | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-2-hd",
+   "title": "第三部分 · 回答问题 (Trả lời câu hỏi)",
+   "skill": "noi",
+   "instruction": "Đọc câu hỏi, trả lời và nêu lý do. Mỗi câu nói tối đa 2 phút 30 giây.",
+   "guideFrom": 2,
+   "questions": [
+    {
+     "id": "hd4",
+     "type": "speak",
+     "prompt": "你觉得和不同年龄的人一起工作，有什么好处和困难？",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Bạn thấy làm việc cùng người khác độ tuổi có lợi ích và khó khăn gì?\n## Dàn ý\n开头：说出总的看法\n好处：经验和新想法互相补充\n困难：习惯和说话方式不同\n举例：自己或者身边人的经历\n结尾：怎样才能合作得更好\n## Mẫu câu nên dùng\n我认为好处多于困难。\n一方面……，另一方面……\n年轻人……，而年长的人……\n只要……，就……",
+     "sampleAnswer": "我认为，和不同年龄的人一起工作，好处多于困难。\n[py] Wǒ rènwéi, hé bùtóng niánlíng de rén yìqǐ gōngzuò, hǎochù duōyú kùnnán.\n[vi] Tôi cho rằng làm việc cùng người khác độ tuổi thì lợi nhiều hơn khó.\n首先，大家可以互相学习。年纪大的同事经验丰富，遇到突然发生的问题也很冷静；年轻人对新技术比较熟悉，想法也多。如果把两方面的优点结合起来，工作往往会做得更好。\n[py] Shǒuxiān, dàjiā kěyǐ hùxiāngxuéxí. Niánjì dà de tóngshì jīngyànfēngfù, yùdào tūrán fāshēng de wèntí yě hěn lěngjìng; niánqīngrén duì xīn jìshù bǐjiào shúxī, xiǎngfǎ yě duō. Rúguǒ bǎ liǎng fāngmiàn de yōudiǎn jiéhé qǐlái, gōngzuò wǎngwǎng huì zuò de gènghǎo.\n[vi] Trước hết, mọi người có thể học hỏi lẫn nhau. Đồng nghiệp lớn tuổi giàu kinh nghiệm, gặp vấn đề bất ngờ cũng rất bình tĩnh; người trẻ thì quen với công nghệ mới, ý tưởng cũng nhiều. Kết hợp ưu điểm của cả hai thì công việc thường tốt hơn.\n比如，我实习的时候，跟一位五十多岁的老师傅合作，他教我怎么跟客户沟通，我教他用新的软件做表格，我们两个人配合得非常愉快。\n[py] Bǐrú, wǒ shíxí de shíhòu, gēn yíwèi wǔshíduōsuì de lǎoshīfù hézuò, tā jiào wǒ zěnme gēn kèhù gōutōng, wǒ jiào tāyòng xīn de ruǎnjiàn zuò biǎogé, wǒmen liǎnggè rén pèihé de fēicháng yúkuài.\n[vi] Ví dụ, khi đi thực tập, tôi làm cùng một bác thợ hơn năm mươi tuổi. Bác dạy tôi cách trao đổi với khách hàng, tôi dạy bác dùng phần mềm mới để làm bảng tính, hai người phối hợp rất vui vẻ.\n当然，困难也是有的。最常见的是沟通的方式不同，年轻人喜欢发信息，而年长的人觉得打电话或者当面说更清楚。另外，在一些问题上，双方的看法可能差别很大，容易产生误会。\n[py] Dāngrán, kùnnán yě shì yǒu de. Zuì chángjiàn de shì gōutōng de fāngshì bùtóng, niánqīngrén xǐhuān fā xìnxī, ér niánzhǎng de rén juéde dǎdiànhuà huòzhě dāngmiàn shuō gèng qīngchǔ. Lìngwài, zài yìxiē wèntí shàng, shuāngfāng de kànfǎ kěnéng chābié hěndà, róngyì chǎnshēngwùhuì.\n[vi] Tất nhiên cũng có khó khăn. Hay gặp nhất là cách trao đổi khác nhau: người trẻ thích nhắn tin, còn người lớn tuổi thấy gọi điện hoặc nói trực tiếp rõ ràng hơn. Ngoài ra, ở một số vấn đề, quan điểm hai bên có thể khác xa nhau, dễ hiểu lầm.\n我觉得，解决的办法是多听对方的意见，不要因为年龄就先下结论。\n[py] Wǒ juéde, jiějué de bànfǎ shì duō tīng duìfāng de yìjiàn, búyào yīnwèi niánlíng jiù xiān xiàjiélùn.\n[vi] Tôi nghĩ cách giải quyết là lắng nghe ý kiến của nhau nhiều hơn, đừng vì tuổi tác mà vội kết luận.\n只要互相尊重，年龄的差别不但不是障碍，反而会成为团队的优势。\n[py] Zhǐyào hùxiāng zūnzhòng, niánlíng de chābié búdàn búshì zhàng'ài, fǎn'ér huì chéngwéi tuánduì de yōushì.\n[vi] Chỉ cần tôn trọng nhau, chênh lệch tuổi tác không những không phải trở ngại mà còn trở thành thế mạnh của cả nhóm.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "hd5",
+     "type": "speak",
+     "prompt": "有人说“兴趣是最好的老师”，你赞成这个观点吗？请说明理由。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Có người nói “Hứng thú là người thầy tốt nhất”, bạn có tán thành không? Hãy nêu lý do.\n## Dàn ý\n表明态度：基本赞成\n理由：兴趣让人主动学习\n举例：自己学中文的经历\n补充：光有兴趣还不够，要坚持\n结尾：总结观点\n## Mẫu câu nên dùng\n我基本上赞成这个观点。\n对……感兴趣的人，往往……\n拿我自己来说，……\n光有……还不够，还要……",
+     "sampleAnswer": "我基本上赞成这个观点。\n[py] Wǒ jīběnshàng zànchéng zhège guāndiǎn.\n[vi] Về cơ bản tôi tán thành quan điểm này.\n首先，兴趣能让人主动去学习，而不是被别人逼着学。一个对音乐感兴趣的孩子，不用父母催，自己就会天天练习。其次，有了兴趣，遇到困难的时候就不容易放弃。\n[py] Shǒuxiān, xìngqù néng ràng rén zhǔdòng qù xuéxí, ér búshì bèi biérén bī zhe xué. Yígè duì yīnyuè gǎnxìngqù de háizi, búyòng fùmǔ cuī, zìjǐ jiù huì tiāntiān liànxí. Qícì, yǒu le xìngqù, yùdàokùnnán de shíhòu jiù bù róngyì fàngqì.\n[vi] Trước hết, hứng thú khiến người ta chủ động học chứ không phải bị người khác ép. Một đứa trẻ thích âm nhạc thì không cần bố mẹ giục, ngày nào cũng tự tập. Thứ hai, có hứng thú rồi thì gặp khó khăn cũng không dễ bỏ cuộc.\n拿我自己来说，我学中文就是因为喜欢看中国电视剧。刚开始，我一句话都听不懂，但是因为想知道故事的结果，我每天都查生词，不知不觉就学了很多。如果只是为了考试，我可能早就不想学了。\n[py] Ná wǒ zìjǐ láishuō, wǒ xué Zhōngwén jiùshì yīnwèi xǐhuān kàn Zhōngguó diànshìjù. Gāng kāishǐ, wǒ yíjù huà dōu tīngbùdǒng, dànshì yīnwèi xiǎng zhīdào gùshì de jiéguǒ, wǒ měitiān dōu chá shēngcí, bùzhībùjué jiùxué le hěnduō. Rúguǒ zhǐshì wèile kǎoshì, wǒ kěnéng zǎojiù bùxiǎng xué le.\n[vi] Lấy chính tôi làm ví dụ, tôi học tiếng Trung vì thích xem phim truyền hình Trung Quốc. Lúc đầu tôi không hiểu câu nào, nhưng vì muốn biết kết cục câu chuyện nên ngày nào cũng tra từ mới, bất giác học được rất nhiều. Nếu chỉ học để thi, có lẽ tôi đã chán từ lâu.\n不过，我也想补充一点：光有兴趣还不够，还要坚持。很多人对什么都感兴趣，今天学画画，明天学吉他，最后什么也没学好。因为任何一门学问，到了一定的阶段都会变得枯燥，这时候需要的是耐心和努力。\n[py] Búguò, wǒ yě xiǎng bǔchōng yìdiǎn: guāng yǒu xìngqù hái búgòu, háiyào jiānchí. Hěnduō rén duì shénme dōu gǎnxìngqù, jīntiān xué huàhuà, míngtiān xué jítā, zuìhòu shénme yě méi xuéhǎo. Yīnwèi rènhé yìmén xuéwèn, dào le yídìng de jiēduàn dōu huì biànde kūzào, zhèshíhòu xūyào de shì nàixīn hé nǔlì.\n[vi] Tuy nhiên, tôi cũng muốn bổ sung một điểm: chỉ có hứng thú thôi chưa đủ, còn phải kiên trì. Nhiều người cái gì cũng thích, hôm nay học vẽ, mai học ghi-ta, cuối cùng chẳng học được gì đến nơi đến chốn. Bởi môn học nào đến một giai đoạn nhất định cũng trở nên khô khan, lúc đó cần kiên nhẫn và nỗ lực.\n所以我认为，兴趣是最好的老师，它把我们领进门；而坚持就像一位严格的教练，陪我们走到最后。\n[py] Suǒyǐ wǒ rènwéi, xìngqù shì zuìhǎo de lǎoshī, tā bǎ wǒmen lǐng jìnmén; ér jiānchí jiù xiàng yíwèi yángé de jiàoliàn, péi wǒmen zǒu dào zuìhòu.\n[vi] Vì vậy tôi cho rằng hứng thú là người thầy tốt nhất, dẫn chúng ta vào cửa; còn kiên trì giống như một huấn luyện viên nghiêm khắc, đi cùng chúng ta đến cuối đường.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  }
+ ]
+}

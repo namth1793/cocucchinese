@@ -16,8 +16,9 @@ const fmt = (t) => {
 /**
  * Thanh nghe của phần thi: lùi / tiến 5 giây, phát / dừng, tua, tốc độ, nút "Lời nghe" (khi chữa bài).
  * label: chữ bên trái (VD 听力). transcript: lời nghe; chỉ có nút khi được truyền vào.
+ * start / end (giây): chỉ phát 1 đoạn của file dài (đề có 1 file nghe chung cho nhiều bài).
  */
-export function AudioBar({ src, label = '听力', transcript, pinned, onPin }) {
+export function AudioBar({ src, label = '听力', transcript, pinned, onPin, start = 0, end = 0 }) {
   const local = typeof src === 'string' && src.startsWith('blob:');
   const fetched = useAuthMedia(src && !local ? src : null);
   const url = local ? src : fetched;
@@ -33,8 +34,15 @@ export function AudioBar({ src, label = '听力', transcript, pinned, onPin }) {
 
   if (!src) return null;
   const a = ref.current;
-  const toggle = () => { if (!a) return; if (a.paused) a.play(); else a.pause(); };
-  const skip = (d) => { if (a) a.currentTime = Math.max(0, Math.min(a.duration || 0, a.currentTime + d)); };
+  const stop = (el) => (end > start ? Math.min(end, el.duration || end) : el.duration || 0);
+  const seek = (t) => { if (a) a.currentTime = Math.max(start, Math.min(stop(a), t)); };
+  const toggle = () => {
+    if (!a) return;
+    if (!a.paused) { a.pause(); return; }
+    if (a.currentTime < start || a.currentTime >= stop(a) - 0.2) a.currentTime = start;
+    a.play();
+  };
+  const skip = (d) => { if (a) seek(a.currentTime + d); };
 
   return (
     <div className={`mx-abar ${pinned ? 'pinned' : ''}`}>
@@ -49,7 +57,7 @@ export function AudioBar({ src, label = '听力', transcript, pinned, onPin }) {
         <input
           className="mx-abar-seek"
           type="range" min="0" max={dur || 0} step="0.1" value={time}
-          onChange={(e) => { if (a) a.currentTime = Number(e.target.value); setTime(Number(e.target.value)); }}
+          onChange={(e) => { seek(start + Number(e.target.value)); setTime(Number(e.target.value)); }}
         />
         <button type="button" className="mx-abar-pill" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} title="Tốc độ">{speed}×</button>
         {transcript && (
@@ -57,13 +65,17 @@ export function AudioBar({ src, label = '听力', transcript, pinned, onPin }) {
         )}
         {onPin && <button type="button" className={`mx-abar-pill ${pinned ? 'on' : ''}`} onClick={onPin} title="Ghim thanh nghe"><Pin size={14} /></button>}
       </div>
-      {showText && <div className="mx-abar-text">{transcript}</div>}
+      {showText && <div className="mx-abar-text"><StudyText text={transcript} /></div>}
       {url && (
         <audio
           ref={ref} src={url} preload="metadata"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
-          onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-          onLoadedMetadata={(e) => { setDur(e.currentTarget.duration || 0); e.currentTarget.playbackRate = speed; }}
+          onTimeUpdate={(e) => {
+            const el = e.currentTarget;
+            setTime(Math.max(0, el.currentTime - start));
+            if (end > start && el.currentTime >= end && !el.paused) el.pause();
+          }}
+          onLoadedMetadata={(e) => { const el = e.currentTarget; setDur(stop(el) - start); el.playbackRate = speed; if (start) el.currentTime = start; }}
         />
       )}
     </div>
@@ -71,17 +83,19 @@ export function AudioBar({ src, label = '听力', transcript, pinned, onPin }) {
 }
 
 /** Bài đọc dùng chung cho nhiều câu, có nút ghim đầu trang (không phải cuộn lên xuống). */
-export function PassageCard({ section, range, pinned, onPin }) {
+export function PassageCard({ section, range, pinned, onPin, study, children }) {
   if (!section?.passage && !section?.passageImageUrl) return null;
   return (
     <div className={`mx-passage ${pinned ? 'pinned' : ''}`}>
       <div className="mx-passage-head">
         <span><BookOpen size={16} /> Bài đọc{range ? ` · Câu ${range}` : ''}</span>
-        <button type="button" className={`mx-pin ${pinned ? 'on' : ''}`} onClick={onPin}><Pin size={14} /> {pinned ? 'Đang ghim' : 'Ghim'}</button>
+        {onPin && <button type="button" className={`mx-pin ${pinned ? 'on' : ''}`} onClick={onPin}><Pin size={14} /> {pinned ? 'Đang ghim' : 'Ghim'}</button>}
       </div>
       <div className="mx-passage-body">
         {section.passageImageUrl && <MxImage src={section.passageImageUrl} className="mx-passage-img" />}
-        {section.passage && <div className="mx-passage-text">{section.passage}</div>}
+        {section.passage && <div className="mx-passage-text" lang="zh">{section.passage.split('\n').filter((t) => t.trim()).map((t, i) => <p key={i}>{t}</p>)}</div>}
+        {children}
+        {study && <QuestionTranscript text={study} label="Cả bài kèm pinyin, tiếng Việt" />}
       </div>
     </div>
   );
@@ -141,6 +155,7 @@ export function ClipButton({ src, start, end, label = 'Nghe câu này' }) {
     const a = ref.current;
     if (!a) return;
     if (on) { a.pause(); setOn(false); return; }
+    setLeft(end - start);
     a.currentTime = start;
     a.play().then(() => setOn(true)).catch(() => {});
   };
@@ -152,9 +167,11 @@ export function ClipButton({ src, start, end, label = 'Nghe câu này' }) {
       </button>
       {url && (
         <audio
-          ref={ref} src={url} preload="metadata"
+          ref={ref} src={url} preload="none"
+          onLoadedMetadata={(e) => { if (e.currentTarget.currentTime < start) e.currentTarget.currentTime = start; }}
           onTimeUpdate={(e) => {
             const t = e.currentTarget.currentTime;
+            if (t < start - 1) return;
             setLeft(end - t);
             if (t >= end) { e.currentTarget.pause(); setOn(false); }
           }}
@@ -166,12 +183,12 @@ export function ClipButton({ src, start, end, label = 'Nghe câu này' }) {
 }
 
 /** Lời nghe riêng của 1 câu (bấm để mở). */
-export function QuestionTranscript({ text, open: startOpen = false }) {
+export function QuestionTranscript({ text, open: startOpen = false, label = 'Lời nghe câu này' }) {
   const [open, setOpen] = useState(startOpen);
   if (!text) return null;
   return (
     <div className="mx-qtext">
-      <button type="button" className={`mx-abar-pill ${open ? 'on' : ''}`} onClick={() => setOpen((v) => !v)}><ScrollText size={14} /> Lời nghe câu này</button>
+      <button type="button" className={`mx-abar-pill ${open ? 'on' : ''}`} onClick={() => setOpen((v) => !v)}><ScrollText size={14} /> {label}</button>
       {open && <div className="mx-qtext-body"><StudyText text={text} /></div>}
     </div>
   );

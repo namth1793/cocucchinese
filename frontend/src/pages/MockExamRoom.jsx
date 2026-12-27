@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, Star, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, Star, X } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
+import MockQuestion, { OptionBank, SKILL_LABELS } from '../components/MockQuestion';
+import ExamAudio, { unlockExamAudio } from '../components/ExamAudio';
 import ZaloAdminNote from '../components/ZaloAdminNote';
 import DeviceCheck from '../components/DeviceCheck';
 import { levelById } from '../constants/examLevels';
@@ -23,6 +24,8 @@ export const clock = (sec) => {
   return h ? `${h}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}` : `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
 };
 
+const SKILL_CN = { nghe: '听力', doc: '阅读', viet: '书写', noi: '口语' };
+
 /** Danh sách câu bên trái (dùng cả khi làm bài lẫn khi xem lại). */
 export function QuestionNav({ sections, flat, current, onPick, stateOf, open, onClose }) {
   const [collapsed, setCollapsed] = useState({});
@@ -35,11 +38,12 @@ export function QuestionNav({ sections, flat, current, onPick, stateOf, open, on
       <div className="mx-nav-scroll">
         {sections.map((s, si) => {
           const items = flat.filter((f) => f.sectionIndex === si);
+          if (!items.length) return null;
           const isOpen = !collapsed[s.id];
           return (
             <div key={s.id} className="mx-nav-sec">
               <button type="button" onClick={() => setCollapsed((c) => ({ ...c, [s.id]: isOpen }))}>
-                <span>{s.title}<small>{SKILL_LABELS[s.skill] || ''}</small></span>
+                <span>{s.title}{!s.part && <small>{SKILL_LABELS[s.skill] || ''}</small>}</span>
                 {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </button>
               {isOpen && (
@@ -69,6 +73,9 @@ export const flatten = (sections) => {
   return flat;
 };
 
+/** Số thứ tự câu đầu tiên của kỹ năng đang thi. */
+const firstOfStage = (exam, index) => flatten(exam.sections).find((f) => f.section.skill === exam.stages[index].skill)?.index || 0;
+
 /** Màn hình trước khi bắt đầu: thông tin đề, luật thi, nút Bắt đầu / Làm tiếp. */
 function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, guest }) {
   const navigate = useNavigate();
@@ -96,8 +103,8 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
           <div><b>{info.passPercent}%</b><span>điểm đạt</span></div>
         </div>}
         <ul className="mx-intro-sections">
-          {info.sections.map((s) => (
-            <li key={s.id}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.pick && s.pick < s.count ? `${s.pick} câu (rút từ ${s.count} câu)` : `${s.count} câu`}</b></li>
+          {info.sections.map((s, i) => (
+            <li key={s.id} className={info.stages && i > 0 && info.sections[i - 1].skill !== s.skill ? 'mx-new-skill' : ''}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.pick && s.pick < s.count ? `${s.pick} câu (rút từ ${s.count} câu)` : `${s.count} câu`}</b></li>
           ))}
         </ul>
         {!info.locked && info.hasGuide && info.allowPractice && (
@@ -121,6 +128,10 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
           <div className="mx-intro-rules">
             <b>Lưu ý khi thi</b>
             <ul>
+              {info.stages && <>
+                <li><b>Thi lần lượt {info.stages.map((x) => `${SKILL_LABELS[x.skill]} ${x.minutes} phút`).join(' → ')}.</b> Hết giờ phần nào thì tự sang phần sau, không quay lại được.</li>
+                <li>Bài nghe tự phát một lần từ đầu đến cuối, không dừng, không tua lại. Câu hỏi phần nghe 2 và 3 chỉ đọc trong bài nghe, trên màn hình chỉ có đáp án A B C D.</li>
+              </>}
               <li>Đồng hồ bắt đầu chạy khi bấm "Bắt đầu" và không dừng khi thoát ra.</li>
               {guest
                 ? <li>Bạn đang thi thử không cần tài khoản: chấm điểm ngay nhưng điểm không được lưu.</li>
@@ -217,6 +228,7 @@ export default function MockExamRoom() {
   const guest = !user;
   const dirty = useRef(false);
   const submitting = useRef(false);
+  const advancing = useRef(0);
   const latest = useRef({ answers, flags });
   latest.current = { answers, flags };
 
@@ -228,25 +240,29 @@ export default function MockExamRoom() {
   const start = async (restart) => {
     if (info?.kind === 'html') { setHtmlOpen(true); return; }
     if (restart && !window.confirm('Bỏ bài đang làm dở và làm lại từ đầu?')) return;
+    if (info?.stages) unlockExamAudio();
     setBusy(true);
     setStartError('');
     try {
+      let at = 0;
       if (guest) {
         const { data } = await api.post(`/mock-exams/${examId}/guest-start`);
         const offset = new Date(data.serverNow).getTime() - Date.now();
         const startedAt = Date.now() + offset;
-        setSession({ attemptId: null, guest: true, startedAt, endsAt: startedAt + data.exam.durationMinutes * 60 * 1000, offset, exam: data.exam });
+        const first = data.exam.stages?.[0];
+        setSession({ attemptId: null, guest: true, startedAt, endsAt: startedAt + data.exam.durationMinutes * 60 * 1000, offset, exam: data.exam, ...(first ? { stage: { index: 0, endsAt: startedAt + first.minutes * 60 * 1000 } } : {}) });
         setAnswers({});
         setFlags([]);
         setGuestResult(null);
       } else {
         const { data } = await api.post(`/mock-exams/${examId}/start`, { restart });
-        setSession({ attemptId: data.attemptId, endsAt: new Date(data.endsAt).getTime(), offset: new Date(data.serverNow).getTime() - Date.now(), exam: data.exam });
+        setSession({ attemptId: data.attemptId, endsAt: new Date(data.endsAt).getTime(), offset: new Date(data.serverNow).getTime() - Date.now(), exam: data.exam, ...(data.stage ? { stage: { index: data.stage.index, endsAt: new Date(data.stage.endsAt).getTime() } } : {}) });
+        if (data.stage) at = firstOfStage(data.exam, data.stage.index);
         setAnswers(data.answers || {});
         setFlags(data.flags || []);
       }
       submitting.current = false;
-      setCurrent(0);
+      setCurrent(at);
     } catch (e) {
       setStartError(e?.response?.data?.error || 'Không mở được đề, vui lòng thử lại.');
     } finally {
@@ -326,16 +342,49 @@ export default function MockExamRoom() {
     }
   }, [session, navigate, examId]);
 
-  // Đồng hồ: theo giờ máy chủ; hết giờ tự nộp.
+  // Thi như thật: sang kỹ năng tiếp theo (bấm nút hoặc hết giờ). Lưu bài trước rồi mới khoá phần cũ.
+  const stages = session?.exam.stages || null;
+  const stage = session?.stage || null;
+  const lastStage = !stage || stage.index >= stages.length - 1;
+  const nextStage = useCallback(async () => {
+    if (!session?.stage || Date.now() - advancing.current < 3000) return;
+    advancing.current = Date.now();
+    const index = session.stage.index + 1;
+    setBusy(true);
+    try {
+      let next;
+      if (session.guest) {
+        const t = Date.now() + session.offset;
+        const rest = session.exam.stages.slice(index);
+        next = { stage: { index, endsAt: t + rest[0].minutes * 60 * 1000 }, endsAt: t + rest.reduce((n, x) => n + x.minutes, 0) * 60 * 1000 };
+      } else {
+        await save();
+        const { data } = await api.post(`/mock-exams/attempts/${session.attemptId}/stage`, { index });
+        next = { stage: { index: data.stage.index, endsAt: new Date(data.stage.endsAt).getTime() }, endsAt: new Date(data.endsAt).getTime() };
+      }
+      setSession((s) => ({ ...s, ...next }));
+      setCurrent(firstOfStage(session.exam, next.stage.index));
+      setConfirm(null);
+      setNavOpen(false);
+      advancing.current = 0;
+    } catch (e) {
+      setSaveState(e?.response?.data?.error || 'Mất mạng, đang thử lại…');
+    } finally {
+      setBusy(false);
+    }
+  }, [session, save]);
+
+  // Đồng hồ: theo giờ máy chủ; hết giờ tự nộp (hoặc tự sang kỹ năng sau).
   useEffect(() => {
     if (!session) return undefined;
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, [session]);
-  const remaining = session ? (session.endsAt - (now + session.offset)) / 1000 : 0;
+  const remaining = session ? ((stage ? stage.endsAt : session.endsAt) - (now + session.offset)) / 1000 : 0;
   useEffect(() => {
-    if (session && remaining <= 0) submit();
-  }, [session, remaining, submit]);
+    if (!session || remaining > 0) return;
+    if (lastStage) submit(); else nextStage();
+  }, [session, remaining, submit, lastStage, nextStage]);
 
   // Cảnh báo khi đóng tab lúc đang thi.
   useEffect(() => {
@@ -347,6 +396,17 @@ export default function MockExamRoom() {
 
   const sections = session?.exam.sections || [];
   const flat = useMemo(() => flatten(sections), [sections]);
+  const scrollRef = useRef(null);
+  const jump = useRef('');
+  const pageId = stage ? flat[current]?.section.id : '';
+  // Thi như thật: 1 trang = cả bài. Đổi trang thì về đầu trang, bấm số câu thì cuộn đến câu đó.
+  useEffect(() => {
+    if (!pageId || !scrollRef.current) return;
+    const target = jump.current && document.getElementById(`mxq-${jump.current}`);
+    jump.current = '';
+    if (target) target.scrollIntoView({ block: 'nearest' });
+    else [scrollRef.current, ...scrollRef.current.querySelectorAll('.mx-page-col')].forEach((el) => { el.scrollTop = 0; });
+  }, [pageId, current]);
 
   if (loadError) return <div className="mx-intro"><p className="empty-state">{loadError}</p><Link to="/phong-thi">Về danh sách đề</Link></div>;
   if (!info) return <div className="page-loading">Đang tải…</div>;
@@ -364,7 +424,10 @@ export default function MockExamRoom() {
   if (!session) return <Intro info={info} onStart={start} onPractice={() => openPractice(false)} onPresent={() => openPractice(true)} onGuide={() => openPractice(false, true)} busy={busy} error={startError} guest={guest} />;
 
   const item = flat[current];
-  const answeredCount = flat.filter((f) => answers[f.q.id]).length;
+  const skill = stage ? stages[stage.index].skill : '';
+  // Danh sách, số câu đã làm: thi như thật chỉ tính trong kỹ năng đang thi.
+  const open = stage ? flat.filter((f) => f.section.skill === skill) : flat;
+  const answeredCount = open.filter((f) => answers[f.q.id]).length;
   const setAnswer = (qid, v) => {
     dirty.current = true;
     setAnswers((a) => { const n = { ...a }; if (v) n[qid] = v; else delete n[qid]; return n; });
@@ -384,27 +447,39 @@ export default function MockExamRoom() {
   };
   const go = (i) => { setCurrent(Math.max(0, Math.min(flat.length - 1, i))); setNavOpen(false); };
   const exit = async () => { await save(); navigate('/phong-thi'); };
-  const left = flat.length - answeredCount;
+  const left = open.length - answeredCount;
   const secItems = flat.filter((f) => f.sectionIndex === item.sectionIndex);
   const passageRange = secItems.length > 1 ? `${secItems[0].index + 1}–${secItems.at(-1).index + 1}` : '';
   const initial = (user?.name || '?').trim()[0]?.toUpperCase() || '?';
+  const nextName = lastStage ? '' : SKILL_LABELS[stages[stage.index + 1].skill];
+  const finish = () => setConfirm(lastStage ? 'submit' : 'next');
+  const pages = stage ? [...new Set(open.map((f) => f.sectionIndex))] : [];
+  const page = pages.indexOf(item.sectionIndex);
+  const goPage = (n) => go(flat.find((f) => f.sectionIndex === pages[n]).index);
+  const bank = item.section.sharedOptions || [];
+  const hasPassage = !!(item.section.passage || item.section.passageImageUrl);
 
   return (
     <div className="mx-room" style={{ '--mx-scale': scale / 100 }}>
       <div className="mx-bar">
         <button type="button" className="mx-bar-exit" onClick={() => setConfirm('exit')}><LogOut size={15} /> <span>Thoát</span></button>
-        <button type="button" className="mx-bar-list" onClick={() => setNavOpen(true)}><ListChecks size={15} /> {current + 1}/{flat.length}</button>
+        <button type="button" className="mx-bar-list" onClick={() => setNavOpen(true)}><ListChecks size={15} /> {stage ? `${answeredCount}/${open.length}` : `${current + 1}/${flat.length}`}</button>
         <div className="mx-bar-title">{session.exam.title}</div>
         <span className={`mx-timer ${remaining < 300 ? 'low' : ''}`}><Clock size={15} /> {clock(remaining)}</span>
-        <button type="button" className="mx-bar-submit" onClick={() => setConfirm('submit')} disabled={busy}>Nộp bài</button>
+        <button type="button" className="mx-bar-submit" onClick={finish} disabled={busy}>{lastStage ? 'Nộp bài' : `Sang ${nextName}`}</button>
       </div>
+      {stage && (
+        <ol className="mx-stages">
+          {stages.map((x, i) => <li key={x.skill} className={i === stage.index ? 'on' : i < stage.index ? 'done' : ''} aria-current={i === stage.index ? 'step' : undefined}><b lang="zh">{SKILL_CN[x.skill]}</b> {SKILL_LABELS[x.skill]} <span>{x.minutes} phút</span></li>)}
+        </ol>
+      )}
 
       <div className="mx-body">
         <QuestionNav
           sections={sections}
-          flat={flat}
+          flat={open}
           current={current}
-          onPick={go}
+          onPick={(i) => { jump.current = flat[i].q.id; go(i); }}
           open={navOpen}
           onClose={() => setNavOpen(false)}
           stateOf={(f) => ({ cls: answers[f.q.id] ? 'answered' : '', flag: flags.includes(f.q.id) })}
@@ -413,14 +488,48 @@ export default function MockExamRoom() {
         <main className="mx-panel mx-main">
           <div className="mx-instr">
             <div className="mx-instr-text">
-              <Headphones size={17} />
-              <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
+              {(item.section.skill || skill) === 'nghe' ? <Headphones size={17} /> : <BookOpen size={17} />}
+              <span lang={stage ? 'zh' : undefined}>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
             </div>
           </div>
+          {stage && stages[stage.index].audioUrl && (
+            <ExamAudio
+              key={skill}
+              src={stages[stage.index].audioUrl}
+              sections={sections.filter((s) => s.skill === skill)}
+              storeKey={session.guest ? '' : `mx_once_${session.attemptId}`}
+              onSection={(id) => { const f = flat.find((x) => x.section.id === id); if (f) { jump.current = ''; setCurrent(f.index); } }}
+            />
+          )}
           {/* Mỗi phần 1 audio chung: giữ nguyên khi chuyển câu trong cùng phần. */}
           {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} pinned={pinAudio} onPin={() => setPinAudio((v) => !v)} />}
-          <div className="mx-progress"><div style={{ width: `${(answeredCount / flat.length) * 100}%` }} /></div>
-          <div className="mx-q-scroll mx-scale">
+          <div className="mx-progress"><div style={{ width: `${(answeredCount / open.length) * 100}%` }} /></div>
+          {stage ? (
+            <div ref={scrollRef} className={`mx-q-scroll mx-scale mx-page ${hasPassage ? 'two' : ''}`}>
+              {hasPassage && (
+                <div className="mx-page-col">
+                  <PassageCard section={item.section}>{bank.length > 0 && <OptionBank options={bank} />}</PassageCard>
+                </div>
+              )}
+              <div className="mx-page-col">
+                {secItems.map((f) => (
+                  <div key={f.q.id} id={`mxq-${f.q.id}`}>
+                    <MockQuestion
+                      number={f.index + 1}
+                      question={f.q}
+                      section={f.section}
+                      value={answers[f.q.id] || ''}
+                      onChange={(v) => setAnswer(f.q.id, v)}
+                      flagged={flags.includes(f.q.id)}
+                      onFlag={() => toggleFlag(f.q.id)}
+                      onRecorded={recordFor(f.q.id)}
+                      hideBank={hasPassage}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : <div className="mx-q-scroll mx-scale">
             <PassageCard section={item.section} range={passageRange} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} />
             <MockQuestion
               key={item.q.id}
@@ -433,13 +542,20 @@ export default function MockExamRoom() {
               onFlag={() => toggleFlag(item.q.id)}
               onRecorded={recordFor(item.q.id)}
             />
-          </div>
-          <div className="mx-footer">
+          </div>}
+          {stage ? (
+            <div className="mx-footer">
+              <button type="button" onClick={() => goPage(page - 1)} disabled={page === 0}><ChevronLeft size={15} /> Trang trước</button>
+              {page < pages.length - 1
+                ? <button type="button" className="next" onClick={() => goPage(page + 1)}>Trang sau <ChevronRight size={15} /></button>
+                : <button type="button" className="next" onClick={finish}>{lastStage ? 'Nộp bài' : `Sang phần ${nextName}`}</button>}
+            </div>
+          ) : <div className="mx-footer">
             <button type="button" onClick={() => go(current - 1)} disabled={current === 0}><ChevronLeft size={15} /> Câu trước</button>
             {current < flat.length - 1
               ? <button type="button" className="next" onClick={() => go(current + 1)}>Tiếp theo <ChevronRight size={15} /></button>
               : <button type="button" className="next" onClick={() => setConfirm('submit')}>Nộp bài</button>}
-          </div>
+          </div>}
         </main>
 
         <aside className="mx-panel mx-info">
@@ -452,8 +568,8 @@ export default function MockExamRoom() {
             {(user?.email || user?.phone) && <><dt>Liên hệ</dt><dd>{user.email || user.phone}</dd></>}
           </dl>
           <FontButtons scale={scale} change={changeScale} />
-          <div className="mx-info-count">Đã làm <b>{answeredCount}</b>/{flat.length} câu</div>
-          <button type="button" className="mx-submit" onClick={() => setConfirm('submit')} disabled={busy}>Nộp bài</button>
+          <div className="mx-info-count">Đã làm <b>{answeredCount}</b>/{open.length} câu{stage ? ` phần ${SKILL_LABELS[skill]}` : ''}</div>
+          <button type="button" className="mx-submit" onClick={finish} disabled={busy}>{lastStage ? 'Nộp bài' : `Sang phần ${nextName}`}</button>
           <div className="mx-saving">{guest ? 'Thi thử không cần tài khoản · điểm không lưu' : saveState}</div>
         </aside>
       </div>
@@ -461,7 +577,16 @@ export default function MockExamRoom() {
       {confirm && (
         <div className="mx-modal-bg" onClick={() => !busy && setConfirm(null)}>
           <div className="mx-modal" onClick={(e) => e.stopPropagation()}>
-            {confirm === 'submit' ? (
+            {confirm === 'next' ? (
+              <>
+                <h3>Sang phần {nextName}?</h3>
+                <p>{left > 0 ? `Phần ${SKILL_LABELS[skill]} còn ${left} câu chưa làm. ` : ''}Sang phần {nextName} rồi thì không quay lại phần {SKILL_LABELS[skill]} được nữa.</p>
+                <div className="mx-modal-actions">
+                  <button type="button" className="btn-secondary" onClick={() => setConfirm(null)} disabled={busy}>Làm tiếp</button>
+                  <button type="button" className="btn-primary" onClick={nextStage} disabled={busy}>Sang phần {nextName}</button>
+                </div>
+              </>
+            ) : confirm === 'submit' ? (
               <>
                 <h3>Nộp bài?</h3>
                 <p>{left > 0 ? `Bạn còn ${left} câu chưa làm. ` : 'Bạn đã làm hết các câu. '}Sau khi nộp sẽ không sửa được nữa.</p>

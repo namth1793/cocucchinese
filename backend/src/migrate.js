@@ -721,6 +721,45 @@ async function seedHskk6Exam() {
 }
 
 /**
+ * Bộ 5 đề HSK 6 (HSK 3.0) như thi thật + 5 đề HSKK 6 tách từ phần nói của từng đề: data/hsk6Set/*.json,
+ * file nghe và tranh ở seed-assets/exams/<id đề>. Phần "Học cách làm" của đề HSKK lấy lại từ đề HSKK 6 số 1.
+ * Mỗi đề nạp 1 lần; đề admin đã xoá thì không nạp lại.
+ */
+async function seedHsk6Set() {
+  const { cleanSections } = require('./routes/mockExams');
+  const guides = require('./data/hskk6Exam1.json').sections.map((s) => s.guide);
+  for (const id of [1, 2, 3, 4, 5].flatMap((n) => [`hsk-6-de-${n}`, `hskk-6-de-${n + 1}`])) {
+    const key = `seed-exam-${id}-v1`;
+    if ((await db.findWhere('migrations', (m) => m.key === key))[0]) continue;
+    if (!(await db.find('mockExams', id))) {
+      const { stages, sections, ...exam } = JSON.parse(JSON.stringify(require(`./data/hsk6Set/${id}.json`)));
+      const dir = path.join(__dirname, '..', 'seed-assets', 'exams', id);
+      const save = async (file, mime) => (await storage.saveMedia(fs.readFileSync(path.join(dir, file)), file, mime)).url;
+      for (const st of stages || []) {
+        if (!st.audio) continue;
+        st.audioUrl = await save(st.audio, 'audio/mpeg');
+        delete st.audio;
+        sections.filter((s) => s.skill === st.skill).forEach((s) => { s.audioUrl = st.audioUrl; });
+      }
+      for (const s of sections) {
+        if (s.guideFrom !== undefined) s.guide = guides[s.guideFrom];
+        for (const q of s.questions) {
+          if (q.image) q.imageUrl = await save(q.image, 'image/webp');
+          if (q.audio) q.audioUrl = await save(q.audio, 'audio/mpeg');
+        }
+      }
+      const hskk = exam.examLevel.startsWith('hskk');
+      await db.insert('mockExams', {
+        ...exam, ...(stages ? { stages } : {}), sections: cleanSections(sections), room: hskk ? 'hskk' : 'hsk', hskLabel: hskk ? 'HSKK 6' : 'HSK 6',
+        kind: 'questions', levelId: null, allowPractice: true, published: true, order: (await db.all('mockExams')).length + 1
+      });
+    }
+    await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+    console.log(`[migrate] ${key}: đã thêm "${id}"`);
+  }
+}
+
+/**
  * HSK 4 bài 11 đến 20: đổi tên từ tên bài sách 2.0 / tên file sang tên bài sách 3.0, viết lại mô tả (data/hsk4Lessons.js).
  * Khoá chưa có bài 10 nên bài 11 đang mang số 10: đặt lại số theo tên bài, chừa trống số 10. Bài 4 sửa lại đúng tên trong sách.
  * Chạy 1 lần; bài admin đã tự đổi tên thì giữ nguyên. Id bài và file bên trong không đổi nên học viên không mất bài.
@@ -766,4 +805,4 @@ async function renameHsk4Lessons() {
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);
 }
 
-module.exports = { renameHsk4Lessons, seedHskk6Exam, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { renameHsk4Lessons, seedHskk6Exam, seedHsk6Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

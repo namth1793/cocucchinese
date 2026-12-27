@@ -32,6 +32,9 @@ const { levelById, levelOf } = require('../utils/examLevels');
  *              order, sections: [{ id, title, skill, instruction, audioUrl, sharedOptions, questions }] }
  * question:  { id, type: 'choice'|'judge'|'text', prompt, imageUrl, audioUrl, options: [{ key, text, imageUrl }],
  *              answer, explanation, points }
+ * Đề thi như thật (exam.stages): [{ skill, minutes, audioUrl }] thi lần lượt từng kỹ năng, mỗi kỹ năng có giờ
+ * riêng, sang phần sau thì không quay lại; audioUrl của phần Nghe phát 1 lần từ đầu đến cuối. Khi đó mỗi section
+ * là 1 bài (1 đoạn nghe / 1 bài đọc), section.part là tên phần thi để gộp lại lúc hiện danh sách và tính điểm.
  */
 const router = express.Router();
 const staffOnly = requireRole('admin', 'teacher');
@@ -78,8 +81,7 @@ function cleanQuestion(q) {
     explanation: str(q && q.explanation, 4000),
     points: Number.isFinite(points) && points > 0 ? Math.min(points, 100) : 1,
     // Nghe từng câu: đoạn [audioStart, audioEnd] (giây) trong file nghe của phần + lời nghe riêng của câu.
-    ...(Number.isFinite(Number(q && q.audioStart)) && Number(q && q.audioEnd) > Number(q && q.audioStart) && q.audioStart !== '' && q.audioStart !== null
-      ? { audioStart: Math.max(0, Number(q.audioStart)), audioEnd: Number(q.audioEnd) } : {}),
+    ...cleanClip(q),
     transcript: str(q && q.transcript, 6000),
     ...(type === 'speak' ? { speakSeconds: clampInt(q && q.speakSeconds, 5, 300, 30), prepSeconds: clampInt(q && q.prepSeconds, 0, 600, 0) } : {}),
     // Bài viết / bài nói: số chữ tối thiểu, bài mẫu, gợi ý làm bài, tiêu chí chấm (hiện khi chữa bài).
@@ -92,9 +94,21 @@ function cleanQuestion(q) {
   };
 }
 
+/** Đoạn [audioStart, audioEnd] (giây) trong file nghe chung. */
+const cleanClip = (x) => (Number.isFinite(Number(x && x.audioStart)) && Number(x && x.audioEnd) > Number(x && x.audioStart) && x.audioStart !== '' && x.audioStart !== null
+  ? { audioStart: Math.max(0, Number(x.audioStart)), audioEnd: Number(x.audioEnd) } : {});
+
+function cleanStages(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : []).slice(0, SKILLS.length).filter((x) => x && SKILLS.includes(x.skill) && !seen.has(x.skill) && seen.add(x.skill))
+    .map((x) => ({ skill: x.skill, minutes: clampInt(x.minutes, 1, 300, 30), audioUrl: url(x.audioUrl) }));
+}
+
 function cleanSections(list) {
-  return (Array.isArray(list) ? list : []).slice(0, 20).map((s, i) => ({
+  return (Array.isArray(list) ? list : []).slice(0, 40).map((s, i) => ({
     id: str(s && s.id, 40) || newId(),
+    ...(str(s && s.part, 100) ? { part: str(s.part, 100) } : {}),
+    ...cleanClip(s),
     title: str(s && s.title, 200) || `Phần ${i + 1}`,
     skill: SKILLS.includes(s && s.skill) ? s.skill : 'nghe',
     instruction: str(s && s.instruction, 2000),
@@ -139,6 +153,7 @@ function cleanExam(body, partial = false) {
   if (has('published')) out.published = body.published === true;
   if (has('order') && body.order !== undefined && body.order !== '') out.order = Number(body.order) || 0;
   if (has('sections')) out.sections = cleanSections(body.sections);
+  if (body.stages !== undefined) out.stages = cleanStages(body.stages);
   return out;
 }
 
@@ -167,6 +182,51 @@ function onlyDrawn(exam, ids) {
 }
 
 const isHtml = (exam) => exam.kind === 'html';
+/** Các phần thi để hiện danh sách: gộp các bài cùng tên phần (section.part). */
+function partsOf(sections) {
+  const out = [];
+  (sections || []).forEach((s) => {
+    const last = out.at(-1);
+    if (s.part && last && last.part === s.part) { last.items.push(s); return; }
+    out.push({ part: s.part || '', items: [s] });
+  });
+  return out;
+}
+
+// ---------- Thi như thật: lần lượt từng kỹ năng, mỗi kỹ năng có giờ riêng ----------
+const stagesOf = (exam) => (exam && Array.isArray(exam.stages) ? exam.stages.filter((x) => (exam.sections || []).some((s) => s.skill === x.skill)) : []);
+const MINUTE = 60 * 1000;
+
+/** Kỹ năng đang thi tại thời điểm now: { index, startedAt (ms), endsAt (ms) }; hết giờ kỹ năng trước thì tự sang kỹ năng sau. */
+function stageAt(exam, saved, now) {
+  const stages = stagesOf(exam);
+  if (!stages.length || !saved) return null;
+  let index = Math.min(saved.index, stages.length - 1);
+  let startedAt = new Date(saved.startedAt).getTime();
+  while (index < stages.length - 1 && now >= startedAt + stages[index].minutes * MINUTE) {
+    startedAt += stages[index].minutes * MINUTE;
+    index += 1;
+  }
+  return { index, startedAt, endsAt: startedAt + stages[index].minutes * MINUTE };
+}
+const stageJson = (st) => (st ? { index: st.index, endsAt: new Date(st.endsAt).toISOString() } : null);
+const stageRecord = (st) => ({ index: st.index, startedAt: new Date(st.startedAt).toISOString() });
+/** Giờ kết thúc cả bài khi đang ở kỹ năng st. */
+const examEnd = (exam, st) => new Date(st.endsAt + stagesOf(exam).slice(st.index + 1).reduce((n, x) => n + x.minutes * MINUTE, 0)).toISOString();
+
+/** Kỹ năng đã qua thì khoá đáp án: giữ bản đã lưu, bỏ phần gửi lên. */
+function keepClosed(exam, attempt, answers) {
+  const stages = stagesOf(exam);
+  if (!stages.length || !attempt.stage) return answers;
+  const closed = new Set(stages.slice(0, attempt.stage.index).map((x) => x.skill));
+  const out = { ...answers };
+  const old = attempt.answers || {};
+  exam.sections.filter((s) => closed.has(s.skill)).forEach((s) => s.questions.forEach(({ id }) => {
+    if (old[id]) out[id] = old[id]; else delete out[id];
+  }));
+  return out;
+}
+
 /** Đề làm được chưa: đề câu hỏi cần ít nhất 1 câu, đề HTML cần đã tải file. */
 const hasContent = (exam) => (isHtml(exam) ? !!exam.fileKey : questionCount(exam) > 0);
 
@@ -183,7 +243,11 @@ function summary(exam, extra = {}) {
     allowPractice: exam.allowPractice !== false,
     questionCount: questionCount(exam), timedCount: timedCount(exam),
     hasGuide: (exam.sections || []).some((s) => s.guide),
-    sections: (exam.sections || []).map((s) => ({ id: s.id, title: s.title, skill: s.skill, count: (s.questions || []).length, pick: s.pick || 0 })),
+    ...(stagesOf(exam).length ? { stages: stagesOf(exam) } : {}),
+    sections: partsOf(exam.sections).map(({ part, items }) => ({
+      id: items[0].id, title: part || items[0].title, skill: items[0].skill, pick: items[0].pick || 0,
+      count: items.reduce((n, s) => n + (s.questions || []).length, 0)
+    })),
     updatedAt: exam.updatedAt || exam.createdAt,
     ...extra
   };
@@ -191,14 +255,21 @@ function summary(exam, extra = {}) {
 
 /** Đề cho học viên đang làm: bỏ đáp án và lời giải. */
 function forStudent(exam) {
+  // Thi như thật: phần nghe chỉ phát file chung 1 lần, không gửi mốc từng câu.
+  const once = new Set(stagesOf(exam).filter((x) => x.audioUrl).map((x) => x.skill));
   return {
     ...summary(exam),
     sections: (exam.sections || []).map((s) => ({
-      id: s.id, title: s.title, skill: s.skill, instruction: s.instruction, audioUrl: s.audioUrl,
+      id: s.id, title: s.title, skill: s.skill, instruction: s.instruction, audioUrl: once.has(s.skill) ? '' : s.audioUrl,
+      ...(s.part ? { part: s.part } : {}), ...cleanClip(s),
       passage: s.passage || '', passageImageUrl: s.passageImageUrl || '',
       sharedOptions: s.sharedOptions || [],
       // Lúc thi: bỏ đáp án, lời giải, bài mẫu, gợi ý, tiêu chí chấm (chỉ hiện khi chữa bài / sau khi nộp).
-      questions: (s.questions || []).map(({ answer, explanation, sampleAnswer, hints, criteria, transcript, ...q }) => q)
+      questions: (s.questions || []).map(({ answer, explanation, sampleAnswer, hints, criteria, transcript, ...q }) => {
+        if (!once.has(s.skill)) return q;
+        const { audioStart, audioEnd, ...rest } = q;
+        return rest;
+      })
     }))
   };
 }
@@ -226,7 +297,7 @@ function textMatches(q, given) {
 /** Chấm 1 lượt thi. Câu tự luận không có đáp án mẫu: chờ giáo viên chấm, không tính vào tổng. */
 function grade(exam, answers, manual = {}) {
   const results = {};
-  const sections = (exam.sections || []).map((s) => {
+  const each = (exam.sections || []).map((s) => {
     let raw = 0; let rawMax = 0; let correct = 0; let total = 0; let pending = 0;
     (s.questions || []).forEach((q) => {
       const given = typeof answers[q.id] === 'string' ? answers[q.id].slice(0, 2000) : '';
@@ -255,7 +326,13 @@ function grade(exam, answers, manual = {}) {
       if (ok) { raw += q.points || 1; correct += 1; }
       results[q.id] = { given, correct: ok };
     });
-    return { id: s.id, title: s.title, skill: s.skill, correct, total, pending, raw, rawMax, scaled: rawMax ? Math.round((raw / rawMax) * 100) : 0 };
+    return { id: s.id, title: s.title, part: s.part || '', skill: s.skill, correct, total, pending, raw, rawMax, scaled: rawMax ? Math.round((raw / rawMax) * 100) : 0 };
+  });
+  const sections = partsOf(each).map(({ part, items }) => {
+    const { part: _, ...sum } = items[0];
+    if (!part) return sum;
+    ['correct', 'total', 'pending', 'raw', 'rawMax'].forEach((k) => { sum[k] = items.reduce((n, x) => n + x[k], 0); });
+    return { ...sum, title: part, scaled: sum.rawMax ? Math.round((sum.raw / sum.rawMax) * 100) : 0 };
   });
   // Điểm như HSK thật: mỗi KỸ NĂNG (Nghe / Đọc / Viết / Nói) quy về thang 100, dù chia thành nhiều phần.
   const skills = [];
@@ -338,7 +415,8 @@ router.put('/attempts/:attemptId/answers', requireAuth, asyncHandler(async (req,
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || attempt.userId !== req.user.id) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
   if (attempt.status !== 'doing') return res.status(400).json({ error: 'Bài thi đã nộp' });
-  const answers = cleanAnswers(req.body.answers);
+  let answers = cleanAnswers(req.body.answers);
+  if (attempt.stage) answers = keepClosed(await db.find('mockExams', attempt.examId), attempt, answers);
   await db.update('mockExamAttempts', attempt.id, { answers, flags: cleanFlags(req.body.flags) });
   res.json({ ok: true });
 }));
@@ -354,6 +432,22 @@ function cleanAnswers(input) {
 }
 const cleanFlags = (input) => (Array.isArray(input) ? input.filter((x) => typeof x === 'string').slice(0, 1000).map((x) => x.slice(0, 40)) : []);
 
+// Thi như thật: hết giờ hoặc bấm sang kỹ năng tiếp theo (index). Không quay lại được.
+router.post('/attempts/:attemptId/stage', requireAuth, asyncHandler(async (req, res) => {
+  const attempt = await db.find('mockExamAttempts', req.params.attemptId);
+  if (!attempt || attempt.userId !== req.user.id) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
+  if (attempt.status !== 'doing') return res.status(400).json({ error: 'Bài thi đã nộp' });
+  const exam = await db.find('mockExams', attempt.examId);
+  const now = Date.now();
+  let st = stageAt(exam, attempt.stage, now);
+  if (!st) return res.status(400).json({ error: 'Đề này không chia giờ theo kỹ năng' });
+  const want = clampInt(req.body && req.body.index, 0, 10, st.index);
+  if (want === st.index + 1 && want < stagesOf(exam).length) st = stageAt(exam, { index: want, startedAt: now }, now);
+  const endsAt = examEnd(exam, st);
+  await db.update('mockExamAttempts', attempt.id, { stage: stageRecord(st), endsAt });
+  res.json({ stage: stageJson(st), endsAt, serverNow: new Date().toISOString() });
+}));
+
 router.post('/attempts/:attemptId/submit', requireAuth, asyncHandler(async (req, res) => {
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || attempt.userId !== req.user.id) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
@@ -362,7 +456,7 @@ router.post('/attempts/:attemptId/submit', requireAuth, asyncHandler(async (req,
   if (!exam) return res.status(404).json({ error: 'Đề thi đã bị xoá' });
   // Hết giờ: chỉ nhận đáp án gửi kèm nếu còn trong thời gian ân hạn, không thì dùng bản tự lưu cuối cùng.
   const late = Date.now() > new Date(attempt.endsAt).getTime() + GRACE_MS;
-  const answers = late ? (attempt.answers || {}) : { ...(attempt.answers || {}), ...cleanAnswers(req.body.answers) };
+  const answers = late ? (attempt.answers || {}) : keepClosed(exam, attempt, { ...(attempt.answers || {}), ...cleanAnswers(req.body.answers) });
   const g = grade(exam, answers, attempt.manual || {});
   const submittedAt = new Date().toISOString();
   const timeSpent = Math.max(0, Math.round((Math.min(Date.now(), new Date(attempt.endsAt).getTime()) - new Date(attempt.startedAt).getTime()) / 1000));
@@ -411,15 +505,17 @@ const UPLOAD_ROOT = process.env.UPLOAD_DIR || require('path').join(__dirname, '.
 const examMediaFiles = (exam) => {
   const set = new Set();
   const add = (u) => { if (typeof u === 'string' && u.startsWith(MEDIA_PREFIX)) set.add(u.slice(MEDIA_PREFIX.length)); };
+  (exam.stages || []).forEach((x) => add(x.audioUrl));
   (exam.sections || []).forEach((s) => {
     add(s.audioUrl);
+    add(s.passageImageUrl);
     (s.sharedOptions || []).forEach((o) => add(o.imageUrl));
     (s.questions || []).forEach((q) => { add(q.imageUrl); add(q.audioUrl); (q.options || []).forEach((o) => add(o.imageUrl)); });
   });
   return set;
 };
 const guestUrls = (exam, value) => JSON.parse(JSON.stringify(value), (k, v) => (
-  typeof v === 'string' && (k === 'imageUrl' || k === 'audioUrl') && v.startsWith(MEDIA_PREFIX)
+  typeof v === 'string' && (k === 'imageUrl' || k === 'audioUrl' || k === 'passageImageUrl') && v.startsWith(MEDIA_PREFIX)
     ? `/api/mock-exams/${exam.id}/media/${encodeURIComponent(v.slice(MEDIA_PREFIX.length))}` : v));
 
 router.get('/:id/media/:name', asyncHandler(async (req, res) => {
@@ -447,6 +543,7 @@ router.post('/:id/guest-submit', guestLimit, asyncHandler(async (req, res) => {
     id: null, guest: true, examId: exam.id, examTitle: exam.title, status: 'done', submittedAt: new Date().toISOString(),
     timeSpent: Number.isFinite(spent) && spent > 0 ? Math.min(Math.round(spent), 36000) : 0,
     score: g.score, max: g.max, passed: g.passed, sections: g.sections, skills: g.skills, results: g.results,
+    pendingCount: g.sections.reduce((n, x) => n + (x.pending || 0), 0),
     exam: guestUrls(exam, { ...summary(exam), sections: exam.sections || [] })
   });
 }));
@@ -545,14 +642,21 @@ router.post('/:id/start', requireAuth, asyncHandler(async (req, res) => {
     await db.remove('mockExamAttempts', attempt.id);
     attempt = null;
   }
+  let st = null;
   if (!attempt) {
+    st = stageAt(exam, { index: 0, startedAt: now }, now);
     attempt = await db.insert('mockExamAttempts', {
       examId: exam.id, userId: req.user.id, status: 'doing', answers: {}, flags: [], questionIds: drawQuestions(exam),
-      startedAt: new Date(now).toISOString(), endsAt: new Date(now + (exam.durationMinutes || 40) * 60 * 1000).toISOString()
+      startedAt: new Date(now).toISOString(), endsAt: st ? examEnd(exam, st) : new Date(now + (exam.durationMinutes || 40) * 60 * 1000).toISOString(),
+      ...(st ? { stage: stageRecord(st) } : {})
     });
+  } else if (attempt.stage) {
+    st = stageAt(exam, attempt.stage, now);
+    if (st && st.index !== attempt.stage.index) await db.update('mockExamAttempts', attempt.id, { stage: stageRecord(st) });
   }
   res.json({
     attemptId: attempt.id, startedAt: attempt.startedAt, endsAt: attempt.endsAt, serverNow: new Date().toISOString(),
+    ...(st ? { stage: stageJson(st) } : {}),
     answers: attempt.answers || {}, flags: attempt.flags || [], exam: forStudent(onlyDrawn(exam, attempt.questionIds))
   });
 }));
@@ -822,3 +926,6 @@ module.exports.grade = grade;
 module.exports.cleanSections = cleanSections;
 module.exports.drawQuestions = drawQuestions;
 module.exports.onlyDrawn = onlyDrawn;
+module.exports.stageAt = stageAt;
+module.exports.keepClosed = keepClosed;
+module.exports.forStudent = forStudent;

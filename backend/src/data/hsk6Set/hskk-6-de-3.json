@@ -1,0 +1,93 @@
+{
+ "id": "hskk-6-de-3",
+ "title": "HSKK 6 (HSK 3.0) – Đề luyện số 3",
+ "description": "5 câu nói theo đề HSK 6 mới: 听后复述 2 câu, 看图说话 1 câu, 回答问题 2 câu.\nPhần nghe, đọc, viết cùng bộ nằm ở phòng thi HSK 6, đề mô phỏng số 2.",
+ "examLevel": "hskk-6",
+ "durationMinutes": 23,
+ "passPercent": 60,
+ "free": true,
+ "sections": [
+  {
+   "id": "hskk6-3-ql",
+   "title": "第一部分 · 听后复述 (Nghe và thuật lại)",
+   "skill": "noi",
+   "instruction": "Nghe đoạn văn, rồi kể lại bằng lời của mình. Mỗi câu nói tối đa 90 giây.",
+   "guideFrom": 0,
+   "questions": [
+    {
+     "id": "ql1",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s1.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "有人经过一个工地，看见三个工人正在砌墙，就问他们在做什么。\n[py] Yǒurén jīngguò yígè gōngdì, kànjiàn sāngè gōngrén zhèngzài qìqiáng, jiù wèn tāmen zài zuò shénme.\n[vi] Có người đi ngang qua một công trường, thấy ba người thợ đang xây tường, liền hỏi họ đang làm gì.\n第一个人没好气地说：“你没看见吗？我在砌墙。”\n[py] Dìyígè rén méihǎoqì de shuō: “Nǐ méi kànjiàn ma? Wǒ zài qìqiáng.”\n[vi] Người thứ nhất nói giọng cáu kỉnh: “Anh không thấy à? Tôi đang xây tường.”\n第二个人说：“我在盖一座大楼。”\n[py] Dì'èrgè rén shuō: “Wǒ zài gài yízuò dàlóu.”\n[vi] Người thứ hai nói: “Tôi đang xây một tòa nhà lớn.”\n第三个人笑着说：“我在建设一座新的城市。”\n[py] Dìsāngè rén xiào zhe shuō: “Wǒ zài jiànshè yízuò xīn de chéngshì.”\n[vi] Người thứ ba cười nói: “Tôi đang xây dựng một thành phố mới.”\n十年以后，第一个人还在工地上砌墙，第二个人成了工程师，而第三个人成了前两个人的老板。\n[py] Shínián yǐhòu, dìyígè rén hái zài gōngdì shàng qìqiáng, dì'èrgè rén chéng le gōngchéngshī, ér dìsāngè rén chéng le qián liǎnggè rén de lǎobǎn.\n[vi] Mười năm sau, người thứ nhất vẫn xây tường ở công trường, người thứ hai trở thành kỹ sư, còn người thứ ba trở thành ông chủ của hai người kia.",
+     "hints": "人物: người qua đường và ba người thợ xây.\n事件: cùng một câu hỏi, ba người trả lời khác nhau.\n原因和结果: cách nghĩ về công việc khác nhau nên mười năm sau kết quả khác nhau.\n中心思想: thái độ quyết định tương lai.\n## Ý chính cần kể được\n有人问三个砌墙的工人在做什么\n第一个说在砌墙，很不耐烦\n第二个说在盖大楼\n第三个说在建设城市\n十年后三个人的结果不同\n道理：态度决定未来",
+     "sampleAnswer": "有一个人经过工地，问三个砌墙的工人在做什么。\n[py] Yǒu yígè rén jīngguò gōngdì, wèn sāngè qìqiáng de gōngrén zài zuò shénme.\n[vi] Có một người đi qua công trường, hỏi ba người thợ đang xây tường là họ đang làm gì.\n第一个人很不高兴，说自己在砌墙；第二个人说自己在盖一座大楼；第三个人笑着说，他在建设一座新的城市。\n[py] Dìyígè rén hěn bù gāoxìng, shuō zìjǐ zài qìqiáng; dì'èrgè rén shuō zìjǐ zài gài yízuò dàlóu; dìsāngè rén xiào zhe shuō, tā zài jiànshè yízuò xīn de chéngshì.\n[vi] Người thứ nhất rất khó chịu, nói mình đang xây tường; người thứ hai nói mình đang xây một tòa nhà lớn; người thứ ba cười nói mình đang xây dựng một thành phố mới.\n十年以后，第一个人还是工人，第二个人当上了工程师，第三个人成了他们的老板。\n[py] Shínián yǐhòu, dìyígè rén háishì gōngrén, dì'èrgè rén dāng shàng le gōngchéngshī, dìsāngè rén chéng le tāmen de lǎobǎn.\n[vi] Mười năm sau, người thứ nhất vẫn là thợ, người thứ hai làm kỹ sư, người thứ ba trở thành ông chủ của họ.\n这个故事告诉我们，对工作的态度不同，将来的结果也会不同。\n[py] Zhège gùshì gàosù wǒmen, duì gōngzuò de tàidù bùtóng, jiānglái de jiéguǒ yě huì bùtóng.\n[vi] Câu chuyện này cho chúng ta biết: thái độ với công việc khác nhau thì kết quả sau này cũng khác nhau.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "ql2",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s2.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "第一次见面就能叫出对方的名字，会给人留下很好的印象。\n[py] Dìyīcì jiànmiàn jiù néng jiào chū duìfāng de míngzì, huì gěi rén liúxià hěn hǎo de yìnxiàng.\n[vi] Lần đầu gặp mà gọi được tên đối phương sẽ để lại ấn tượng rất tốt.\n可是很多人刚听完名字，转身就忘了。\n[py] Kěshì hěnduō rén gāng tīng wán míngzì, zhuǎnshēn jiù wàng le.\n[vi] Nhưng nhiều người vừa nghe tên xong, quay đi đã quên.\n有一个简单的办法：听到名字以后，马上重复一遍，比如说“您好，李建国先生”。\n[py] Yǒu yígè jiǎndān de bànfǎ: tīngdào míngzì yǐhòu, mǎshàng chóngfù yíbiàn, bǐrúshuō “nínhǎo, Lǐjiànguó xiānshēng”.\n[vi] Có một cách đơn giản: nghe tên xong thì nhắc lại ngay một lần, ví dụ nói “Chào ông Lý Kiến Quốc”.\n聊天的时候再用上两三次，告别时也叫一次对方的名字。\n[py] Liáotiān de shíhòu zài yòng shàng liǎngsāncì, gàobié shí yě jiào yícì duìfāng de míngzì.\n[vi] Khi trò chuyện dùng thêm hai ba lần, lúc tạm biệt cũng gọi tên đối phương một lần.\n另外，还可以把名字和对方的特点联系起来，这样就更不容易忘记了。\n[py] Lìngwài, hái kěyǐ bǎ míngzì hé duìfāng de tèdiǎn liánxì qǐlái, zhèyàng jiù gèng bù róngyì wàngjì le.\n[vi] Ngoài ra, còn có thể gắn cái tên với đặc điểm của người đó, như vậy càng khó quên.",
+     "hints": "人物: những người hay quên tên người mới gặp.\n事件: bài nêu cách nhớ tên trong lần gặp đầu.\n原因和结果: nghe xong không dùng thì quên; nhắc lại nhiều lần và gắn với đặc điểm thì nhớ lâu.\n中心思想: nhớ tên là cách để lại ấn tượng tốt.\n## Ý chính cần kể được\n记住名字能给人好印象\n很多人听完就忘\n听到后马上重复一遍\n聊天和告别时多用几次\n把名字和特点联系起来",
+     "sampleAnswer": "能叫出别人的名字，会给人留下好印象，但是很多人听完名字很快就忘了。怎么办呢？\n[py] Néng jiào chū biérén de míngzì, huì gěi rén liúxià hǎo yìnxiàng, dànshì hěnduō rén tīng wán míngzì hěnkuài jiù wàng le. Zěnmebàn ne?\n[vi] Gọi được tên người khác sẽ để lại ấn tượng tốt, nhưng nhiều người nghe tên xong rất nhanh đã quên. Làm thế nào đây?\n第一，听到名字后马上重复一遍；\n[py] Dìyī, tīngdào míngzì hòu mǎshàng chóngfù yíbiàn;\n[vi] Thứ nhất, nghe tên xong thì nhắc lại ngay một lần;\n第二，聊天的时候用上两三次，告别的时候再叫一次；\n[py] Dì'èr, liáotiān de shíhòu yòng shàng liǎngsāncì, gàobié de shíhòu zài jiào yícì;\n[vi] thứ hai, khi trò chuyện dùng hai ba lần, lúc tạm biệt gọi thêm lần nữa;\n第三，把名字和这个人的特点联系在一起。\n[py] Dìsān, bǎ míngzì hé zhège rén de tèdiǎn liánxì zài yìqǐ.\n[vi] thứ ba, gắn cái tên với đặc điểm của người đó.\n这样就能记得更牢了。\n[py] Zhèyàng jiù néng jìde gèng láo le.\n[vi] Như vậy sẽ nhớ chắc hơn.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-3-kt",
+   "title": "第二部分 · 看图说话 (Nhìn tranh kể chuyện)",
+   "skill": "noi",
+   "instruction": "Nhìn 4 tranh, kể thành một câu chuyện hoàn chỉnh. Mỗi câu nói tối đa 2 phút.",
+   "guideFrom": 1,
+   "questions": [
+    {
+     "id": "kt1",
+     "type": "speak",
+     "prompt": "请根据四幅图片讲一个完整的故事。",
+     "image": "tranh.webp",
+     "speakSeconds": 120,
+     "points": 100,
+     "hints": "## Hướng triển khai\nTranh 1: Chàng trai đi qua công viên, thấy một chiếc ví trên ghế đá.\nTranh 2: Anh đứng cạnh ghế đợi người mất ví, trời đã xế chiều.\nTranh 3: Một cụ già hớt hải chạy đến, anh trả lại ví cho cụ.\nTranh 4: Cụ lấy tiền cảm ơn nhưng anh xua tay từ chối.\n## Từ khoá nên dùng\n公园\n[py] gōngyuán\n[vi] công viên\n长椅\n[py] zhǎngyǐ\n[vi] ghế dài\n钱包\n[py] qiánbāo\n[vi] ví tiền\n失主\n[py] shīzhǔ\n[vi] người đánh mất\n着急\n[py] zháojí\n[vi] sốt ruột\n归还\n[py] guīhuán\n[vi] trả lại\n感激\n[py] gǎnjī\n[vi] cảm kích\n谢绝\n[py] xièjué\n[vi] từ chối khéo\n拾金不昧\n[py] shíjīnbùmèi\n[vi] nhặt được của rơi trả lại",
+     "sampleAnswer": "一天下午，小张背着书包从公园里经过，忽然发现长椅上有一个棕色的钱包。他打开一看，里面有不少现金，还有几张银行卡。\n[py] Yìtiān xiàwǔ, Xiǎozhāng bēizhe shūbāo cóng gōngyuán lǐ jīngguò, hūrán fāxiàn chángyǐ shàng yǒu yígè zōngsè de qiánbāo. Tā dǎkāi yí kàn, lǐmiàn yǒu bùshǎo xiànjīn, háiyǒu jǐzhāng yínhángkǎ.\n[vi] Một buổi chiều, Tiểu Trương đeo ba lô đi qua công viên, bỗng thấy trên ghế dài có một chiếc ví màu nâu. Cậu mở ra xem, bên trong có không ít tiền mặt và mấy tấm thẻ ngân hàng.\n小张心想：丢钱包的人现在一定很着急。于是，他没有离开，而是站在长椅旁边等失主回来。\n[py] Xiǎozhāng xīnxiǎng: diū qiánbāo de rén xiànzài yídìng hěnzháojí. Yúshì, tā méiyǒu líkāi, érshì zhàn zài chángyǐ pángbiān děng shīzhǔ huílái.\n[vi] Tiểu Trương nghĩ: người mất ví lúc này chắc chắn rất sốt ruột. Thế là cậu không đi mà đứng cạnh ghế đợi người mất quay lại.\n一个小时过去了，两个小时过去了，太阳都快下山了，还是没有人来。小张又累又饿，但他还是决定再等一会儿。\n[py] Yígè xiǎoshí guòqù le, liǎnggè xiǎoshí guòqù le, tàiyáng dōu kuài xiàshān le, háishì méiyǒu rén lái. Xiǎozhāng yòu lèi yòu è, dàn tā háishì juédìng zài děng yíhuì'er.\n[vi] Một tiếng trôi qua, rồi hai tiếng trôi qua, mặt trời sắp lặn mà vẫn không có ai đến. Tiểu Trương vừa mệt vừa đói, nhưng vẫn quyết định đợi thêm một lát.\n六点半的时候，一位老人满头大汗地跑了过来，一边跑一边低头寻找。小张走上前去，问清楚钱包的颜色和里面的东西，然后把钱包还给了老人。\n[py] Liùdiǎnbàn de shíhòu, yíwèi lǎorén mǎntóudàhán de pǎo le guòlái, yìbiān pǎo yìbiān dītóu xúnzhǎo. Xiǎozhāng zǒushàng qiánqù, wèn qīngchǔ qiánbāo de yánsè hé lǐmiàn de dōngxī, ránhòu bǎ qiánbāo huángěi le lǎorén.\n[vi] Sáu giờ rưỡi, một cụ già mồ hôi nhễ nhại chạy tới, vừa chạy vừa cúi đầu tìm. Tiểu Trương bước tới, hỏi rõ màu ví và đồ bên trong rồi trả ví lại cho cụ.\n老人激动得不知道说什么好，从钱包里拿出几张钱要感谢他。小张连忙摆摆手，笑着说：“这是我应该做的。”\n[py] Lǎorén jīdòng de bù zhīdào shuō shénme hǎo, cóng qiánbāo lǐ náchū jǐzhāng qián yào gǎnxiè tā. Xiǎozhāng liánmáng bǎibǎishǒu, xiào zhe shuō: “Zhè shì wǒ yīnggāi zuò de.”\n[vi] Cụ xúc động không biết nói gì, lấy mấy tờ tiền trong ví ra để cảm ơn. Tiểu Trương vội xua tay, cười nói: “Đây là việc cháu nên làm ạ.”\n回家的路上，小张虽然很累，心里却特别高兴。我觉得，诚实和善良是用钱买不到的。\n[py] Huíjiā de lùshàng, Xiǎozhāng suīrán hěn lèi, xīnlǐ què tèbié gāoxìng. Wǒ juéde, chéngshí hé shànliáng shì yòngqián mǎibúdào de.\n[vi] Trên đường về, Tiểu Trương tuy mệt nhưng trong lòng vô cùng vui. Tôi nghĩ sự trung thực và lòng tốt là thứ không thể mua bằng tiền.",
+     "criteria": "Kể đúng nội dung, đủ cả 4 tranh | 20\nCó bối cảnh, chi tiết, kết quả và bài học | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-3-hd",
+   "title": "第三部分 · 回答问题 (Trả lời câu hỏi)",
+   "skill": "noi",
+   "instruction": "Đọc câu hỏi, trả lời và nêu lý do. Mỗi câu nói tối đa 2 phút 30 giây.",
+   "guideFrom": 2,
+   "questions": [
+    {
+     "id": "hd4",
+     "type": "speak",
+     "prompt": "遇到困难的时候，你一般会找谁帮忙，还是自己解决？为什么？",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Khi gặp khó khăn, bạn thường nhờ ai giúp hay tự giải quyết? Vì sao?\n## Dàn ý\n开头：说明自己的习惯\n先自己想办法，好处是什么\n什么时候需要请别人帮忙\n举一个具体的例子\n结尾：总结自己的看法\n## Mẫu câu nên dùng\n一般来说，我会先……\n如果……，我就……\n有一次，……\n向别人求助并不……",
+     "sampleAnswer": "遇到困难的时候，一般来说，我会先自己想办法，实在解决不了，再请别人帮忙。\n[py] Yùdàokùnnán de shíhòu, yìbānláishuō, wǒhuì xiān zìjǐ xiǎng bànfǎ, shízài jiějuébùliǎo, zài qǐng biérén bāngmáng.\n[vi] Khi gặp khó khăn, thường thì tôi tự tìm cách trước, thật sự không giải quyết được mới nhờ người khác giúp.\n先自己解决，是因为在这个过程中能学到很多东西。比如，有一次我的电脑突然开不了机，我没有马上送去修，而是在网上查资料，一步一步地试，最后居然修好了。从那以后，再遇到类似的问题，我就不害怕了。\n[py] Xiān zìjǐ jiějué, shìyīnwèi zài zhège guòchéng zhōngnéng xuédào hěnduō dōngxī. Bǐrú, yǒu yícì wǒ de diànnǎo tūrán kāi bùliǎo jī, wǒ méiyǒu mǎshàng sòng qù xiū, érshì zài wǎngshàng cházīliào, yíbù yíbù de shì, zuìhòu jūrán xiūhǎo le. Cóngnàyǐhòu, zài yùdào lèisì de wèntí, wǒ jiù bú hàipà le.\n[vi] Tự giải quyết trước là vì trong quá trình đó học được rất nhiều. Ví dụ, có lần máy tính của tôi bỗng không bật lên được, tôi không mang đi sửa ngay mà tra tài liệu trên mạng, thử từng bước một, cuối cùng lại sửa được. Từ đó gặp vấn đề tương tự, tôi không sợ nữa.\n不过，我也不会什么事情都一个人扛着。如果是跟学习有关的问题，我会去问老师或者成绩好的同学；如果是心情不好，我会给妈妈打电话，或者约好朋友出来喝杯咖啡。把心里的话说出来，压力就减轻了一半。\n[py] Búguò, wǒ yě búhuì shénme shìqíng dōu yígè rén kángzhe. Rúguǒ shì gēn xuéxí yǒuguān de wèntí, wǒhuì qù wèn lǎoshī huòzhě chéngjì hǎo de tóngxué; rúguǒ shì xīnqíng bùhǎo, wǒhuì gěi māmā dǎdiànhuà, huòzhě yuē hǎo péngyǒu chūlái hēbēi kāfēi. Bǎ xīnlǐ dehuà shuō chūlái, yālì jiù jiǎnqīng le yíbàn.\n[vi] Nhưng tôi cũng không ôm mọi việc một mình. Nếu là chuyện học hành, tôi sẽ hỏi thầy cô hoặc bạn học giỏi; nếu tâm trạng không vui, tôi gọi điện cho mẹ hoặc rủ bạn thân đi uống cà phê. Nói ra được điều trong lòng thì áp lực đã giảm một nửa.\n我觉得，向别人求助并不丢脸，关键是要先想清楚自己需要什么样的帮助。能自己解决的，就靠自己；解决不了的，就大方地开口。\n[py] Wǒ juéde, xiàng biérén qiúzhù bìng bù diūliǎn, guānjiàn shì yào xiān xiǎng qīngchǔ zìjǐ xūyào shénmeyàng de bāngzhù. Néng zìjǐ jiějué de, jiù kào zìjǐ; jiějuébùliǎo de, jiù dàfāng de kāikǒu.\n[vi] Tôi cho rằng nhờ người khác giúp không có gì xấu hổ, quan trọng là phải nghĩ rõ mình cần giúp gì. Việc tự làm được thì dựa vào mình, việc không làm được thì cứ thoải mái mở lời.\n将来朋友遇到困难，我也会同样去帮助他们。\n[py] Jiānglái péngyǒu yùdàokùnnán, wǒ yě huì tóngyàng qù bāngzhù tāmen.\n[vi] Sau này bạn bè gặp khó khăn, tôi cũng sẽ giúp lại họ như vậy.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "hd5",
+     "type": "speak",
+     "prompt": "有人说“大城市的机会更多，年轻人应该去大城市发展”，你赞成这个观点吗？请说明理由。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Có người nói “Thành phố lớn nhiều cơ hội hơn, người trẻ nên đến thành phố lớn lập nghiệp”, bạn có tán thành không? Hãy nêu lý do.\n## Dàn ý\n表明态度：部分赞成\n大城市的好处：机会多、眼界开阔\n大城市的问题：房租高、压力大\n小城市也在发展\n结尾：根据自己的情况选择\n## Mẫu câu nên dùng\n这个观点有一定的道理，但是……\n从……的角度来看，……\n并不是每个人都……\n最重要的是……",
+     "sampleAnswer": "这个观点有一定的道理，但是我并不完全赞成。\n[py] Zhège guāndiǎn yǒu yídìng de dàolǐ, dànshì wǒ bìng bù wánquán zànchéng.\n[vi] Quan điểm này có phần đúng, nhưng tôi không hoàn toàn tán thành.\n大城市的好处很明显：公司多，行业全，年轻人可以接触到最新的技术和各种各样的人，眼界会更开阔。我表哥大学毕业以后去了大城市，几年之内换了两次工作，能力提高得很快。\n[py] Dàchéngshì de hǎochù hěn míngxiǎn: gōngsī duō, hángyè quán, niánqīngrén kěyǐ jiēchù dào zuìxīn de jìshù hé gèzhǒnggèyàng de rén, yǎnjiè huì gèng kāikuò. Wǒ biǎogē dàxuébìyè yǐhòu qù le dàchéngshì, jǐnián zhīnèi huàn le liǎngcì gōngzuò, nénglì tígāo de hěnkuài.\n[vi] Cái lợi của thành phố lớn rất rõ: nhiều công ty, đủ ngành nghề, người trẻ được tiếp xúc với công nghệ mới nhất và đủ kiểu người, tầm nhìn sẽ rộng hơn. Anh họ tôi tốt nghiệp đại học xong lên thành phố lớn, trong vài năm đổi hai công việc, năng lực tiến bộ rất nhanh.\n可是，大城市的生活压力也很大。房租要花掉工资的三分之一，每天上下班要挤两个小时地铁，很多人连休息的时间都没有。\n[py] Kěshì, dàchéngshì de shēnghuó yālì yě hěndà. Fángzū yào huādiào gōngzī de sānfēnzhīyī, měitiān shàngxiàbān yào jǐ liǎnggè xiǎoshí dìtiě, hěnduō rén lián xiūxī de shíjiān dōu méiyǒu.\n[vi] Nhưng áp lực cuộc sống ở thành phố lớn cũng rất lớn. Tiền thuê nhà mất một phần ba lương, mỗi ngày đi làm về phải chen tàu điện hai tiếng, nhiều người đến thời gian nghỉ ngơi cũng không có.\n另外，现在小城市的发展也很快，有了网络，很多工作在哪儿都可以做。我有一个同学回到家乡，在网上卖当地的水果，收入不比在大城市低，还能天天陪着父母。\n[py] Lìngwài, xiànzài xiǎo chéngshì de fāzhǎn yě hěnkuài, yǒu le wǎngluò, hěnduō gōngzuò zài nǎ'ér dōu kěyǐ zuò. Wǒ yǒu yígè tóngxué huídào jiāxiāng, zài wǎngshàng mài dāngdì de shuǐguǒ, shōurù bù bǐ zài dàchéngshì dī, hái néng tiāntiān péi zhe fùmǔ.\n[vi] Ngoài ra, hiện nay thành phố nhỏ cũng phát triển rất nhanh, có mạng Internet thì nhiều việc làm ở đâu cũng được. Tôi có một người bạn học về quê bán trái cây địa phương trên mạng, thu nhập không thấp hơn ở thành phố lớn mà còn được ở bên bố mẹ mỗi ngày.\n所以我认为，并不是每个人都适合去大城市。喜欢挑战的人可以去闯一闯，喜欢安稳的人留在家乡也很好。\n[py] Suǒyǐ wǒ rènwéi, bìng búshì měigè rén dōu shìhé qù dàchéngshì. Xǐhuān tiǎozhàn de rén kěyǐ qù chuǎng yi chuǎng, xǐhuān ānwěn de rén liúzài jiāxiāng yě hěn hǎo.\n[vi] Vì vậy tôi cho rằng không phải ai cũng hợp với thành phố lớn. Người thích thử thách có thể đi thử sức, người thích ổn định ở lại quê cũng rất tốt.\n最重要的是，要清楚自己想过什么样的生活，然后做出适合自己的选择。\n[py] Zuì zhòngyào de shì, yào qīngchǔ zìjǐ xiǎng guò shénmeyàng de shēnghuó, ránhòu zuòchū shìhé zìjǐ de xuǎnzé.\n[vi] Quan trọng nhất là biết rõ mình muốn sống thế nào, rồi đưa ra lựa chọn phù hợp với mình.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  }
+ ]
+}

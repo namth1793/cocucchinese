@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, Clock, FileQuestion, Headphones, Lock, MonitorPlay
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
+import { AudioBar, PassageCard } from '../components/MockTools';
 import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
@@ -238,7 +239,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
           <div style={{ color: 'var(--ink-soft)', fontSize: 15, fontWeight: 700 }}>TỔNG ĐIỂM</div>
           <div className="mx-score-num">{data.score}<small>/{data.max}</small></div>
           {data.max === 0 || data.pendingCount > 0
-            ? <span className="mx-verdict" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>CÒN {data.pendingCount} CÂU CHỜ CHẤM</span>
+            ? <span className="mx-verdict" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>{guest ? `CHƯA TÍNH ${data.pendingCount} CÂU TỰ LUẬN` : `CÒN ${data.pendingCount} CÂU CHỜ CHẤM`}</span>
             : <span className={`mx-verdict ${data.passed ? 'pass' : 'fail'}`}>{data.passed ? 'ĐẠT' : 'CHƯA ĐẠT'}</span>}
           <div className="mx-score-sub">Làm trong {minutes} · nộp lúc {formatTime(data.submittedAt)}</div>
           <div className="mx-intro-actions" style={{ marginTop: 14 }}>
@@ -320,7 +321,10 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                 {(i === 0 || shown[i - 1].sectionIndex !== f.sectionIndex) && (
                   <>
                     <h3 className="mx-review-sec">{f.section.title}{f.section.instruction ? ` · ${f.section.instruction}` : ''}</h3>
-                    {f.section.audioUrl && <div style={{ margin: '8px 0' }}><MxAudio src={f.section.audioUrl} /></div>}
+                    {f.section.audioUrl && (f.section.audioEnd
+                      ? <AudioBar src={f.section.audioUrl} start={f.section.audioStart} end={f.section.audioEnd} transcript={f.section.transcript} />
+                      : <div style={{ margin: '8px 0' }}><MxAudio src={f.section.audioUrl} /></div>)}
+                    <PassageCard section={f.section} study={f.section.audioUrl ? '' : f.section.transcript} />
                   </>
                 )}
                 <MockQuestion
