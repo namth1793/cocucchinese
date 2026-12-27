@@ -55,5 +55,14 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/3c9be3db2786b85be01b0c4ca87d664c4d57775b/lesson-files/chu-de-thoi-tiet-v2.html.gz',
     sha256: '2c271bc10a7f8a4c221aade4b891ade2237b1d2b90b6dde2537784de6116ba66',
     hide: []
+  },
+  {
+    key: 'chu-de-thoi-tiet-pinyin-video-v1',
+    lessonId: '4249514b-0479-456c-bf47-7e5cefd02a25',
+    replace: { id: '592c1506-7186-4fbe-8865-e13abbb4c513', version: 2 },
+    fileName: 'HSK360 Thoi tiet (video co pinyin).html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/3c66ec39fed0d17e60d8b2564014b36e441b67a7/lesson-files/chu-de-thoi-tiet-v3.html.gz',
+    sha256: '917e27a4b259ccad79e972ac2367f0a0f05811395e9a5e84361890daa9f5a633',
+    hide: []
   }
 ];
