@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Headphones, Pause, Pin, Play, RotateCcw, RotateCw, ScrollText, Square } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
 import { MxImage } from './MockQuestion';
+import StudyText from './StudyText';
 
 /** Số chữ Hán trong 1 đoạn (bài viết HSK tính theo chữ Hán). */
 export const countHan = (s) => (String(s || '').match(/[\u3400-\u9fff]/g) || []).length;
@@ -171,7 +172,7 @@ export function QuestionTranscript({ text, open: startOpen = false }) {
   return (
     <div className="mx-qtext">
       <button type="button" className={`mx-abar-pill ${open ? 'on' : ''}`} onClick={() => setOpen((v) => !v)}><ScrollText size={14} /> Lời nghe câu này</button>
-      {open && <div className="mx-qtext-body">{text}</div>}
+      {open && <div className="mx-qtext-body"><StudyText text={text} /></div>}
     </div>
   );
 }
