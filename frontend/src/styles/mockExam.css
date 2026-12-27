@@ -621,6 +621,14 @@
 
 /* ---------- Ôn đề trước khi thi ---------- */
 .mx-level-card.is-off:hover { transform: none; border-color: var(--line); }
+.mx-prep-group { margin: 0 0 24px; }
+.mx-prep-group h2 { margin: 0 0 10px; font-size: 20px; }
+@media (min-width: 900px) { .mx-prep-group .mx-level-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) {
+  .mx-prep-group .mx-level-grid { grid-template-columns: 1fr 1fr; }
+  .mx-prep-group .mx-level-card { padding: 12px; gap: 10px; }
+  .mx-prep-group .mx-level-badge { width: 42px; height: 42px; font-size: 20px; }
+}
 .mx-prep-h1 { margin: 4px 0 14px; font-size: 26px; font-family: var(--font-display); }
 .mx-prep-link { margin: 0 0 16px; font-size: 16px; color: var(--ink-soft); }
 .mx-prep-link a { display: inline-block; padding: 8px 0; font-weight: 700; color: #1D4ED8; text-decoration: underline; }

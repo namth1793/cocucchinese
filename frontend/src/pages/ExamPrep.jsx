@@ -15,25 +15,33 @@ export function useReviewExams() {
   return { items, error };
 }
 
+const GROUPS = [{ name: 'HSK', room: 'hsk' }, { name: 'HSKK (thi nói)', room: 'hskk' }];
+// HSKK từ cấp 3 mới có đề: không hiện "Sắp có" cho HSKK 1, 2.
+const NO_EXAM = ['hskk-1', 'hskk-2'];
+
 /** Ô "Ôn đề trước khi thi" ở trang chọn phòng: chọn cấp để ôn. Cấp chưa có file thì không bấm được. */
 export function PrepLevels({ items, error }) {
   if (!items) return <p className="empty-state">{error || 'Đang tải…'}</p>;
-  return (
-    <div className="mx-level-grid">
-      {EXAM_LEVELS.map((l) => {
-        const count = items.filter((e) => e.examLevel === l.id).length;
-        const body = (
-          <>
-            <span className="mx-level-badge">{l.id.slice(-1)}</span>
-            <div><b>Ôn {l.label}</b><em>{count ? `${count} đề` : 'Sắp có'}</em></div>
-          </>
-        );
-        return count
-          ? <Link key={l.id} to={`/phong-thi/on/${l.id}`} className="mx-level-card">{body}</Link>
-          : <div key={l.id} className="mx-level-card empty is-off">{body}</div>;
-      })}
-    </div>
-  );
+  return GROUPS.map((g) => (
+    <section key={g.room} className="mx-prep-group">
+      <h2>{g.name}</h2>
+      <div className="mx-level-grid">
+        {EXAM_LEVELS.filter((l) => l.room === g.room).map((l) => {
+          const count = items.filter((e) => e.examLevel === l.id).length;
+          if (!count && NO_EXAM.includes(l.id)) return null;
+          const body = (
+            <>
+              <span className="mx-level-badge">{l.id.slice(-1)}</span>
+              <div><b>Ôn {l.label}</b><em>{count ? `${count} đề` : 'Sắp có'}</em></div>
+            </>
+          );
+          return count
+            ? <Link key={l.id} to={`/phong-thi/on/${l.id}`} className="mx-level-card">{body}</Link>
+            : <div key={l.id} className="mx-level-card empty is-off">{body}</div>;
+        })}
+      </div>
+    </section>
+  ));
 }
 
 /** /phong-thi/on/:levelId = các file ôn đề của 1 cấp; bấm vào đề là mở đúng file HTML gốc. */
