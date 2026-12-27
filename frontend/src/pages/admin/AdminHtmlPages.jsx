@@ -34,7 +34,7 @@ function HtmlPageRow({ page, index, total, lessonId, onMove, onChanged, onError 
     e.target.value = '';
     if (!file) return;
     if (!isHtml(file)) { onError('Chỉ nhận file .html hoặc .htm'); return; }
-    if (!window.confirm(`Thay nội dung "${page.title}" bằng file "${file.name}"? Học viên sẽ thấy bản mới ngay.`)) return;
+    if (!window.confirm(`Thay nội dung "${page.title}" bằng file "${file.name}"? Học viên thấy bản mới ngay; ai đang làm dở thì được làm nốt bản cũ.`)) return;
     setBusy(true);
     try {
       const fd = new FormData();
@@ -49,7 +49,7 @@ function HtmlPageRow({ page, index, total, lessonId, onMove, onChanged, onError 
   };
 
   const remove = async () => {
-    if (!window.confirm(`Xoá bài học HTML "${page.title}"? File sẽ bị xoá vĩnh viễn.`)) return;
+    if (!window.confirm(`Xoá bài học HTML "${page.title}"? File và bài làm dở của học viên sẽ bị xoá vĩnh viễn.\n\nChỉ muốn cập nhật bài thì bấm Huỷ rồi dùng nút "Thay file".`)) return;
     await api.delete(`/html-pages/${page.id}`);
     onChanged();
   };

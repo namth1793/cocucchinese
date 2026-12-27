@@ -13,6 +13,7 @@ const { JWT_SECRET } = require('../middleware/auth');
 const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { streamHtml } = require('../utils/resultCapture');
+const pageVersions = require('../services/pageVersions');
 const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
@@ -764,14 +765,11 @@ router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file')
   if (!isHtmlFile(req.file)) { cleanup(); return res.status(400).json({ error: 'Chỉ nhận file .html hoặc .htm' }); }
   try {
     const name = Buffer.from(req.file.originalname, 'latin1').toString('utf8');
-    const { key } = await storage.saveHtmlPage(exam.id, req.file.path, name);
     // File đầu tiên của đề: hiện luôn cho học viên. Thay file sau này thì giữ nguyên ẩn / hiện như admin đã đặt.
-    const updated = await db.update('mockExams', exam.id, {
-      kind: 'html', fileKey: key, originalName: name, size: req.file.size, version: (exam.version || 0) + 1,
-      ...(exam.fileKey ? {} : { published: true })
+    const updated = await pageVersions.replaceFile('mockExams', exam, req.file, name, {
+      kind: 'html', ...(exam.fileKey ? {} : { published: true })
     });
     if (!exam.fileKey) await publishIntro(updated);
-    if (exam.fileKey) await storage.deleteHtmlPage(exam.id, exam.fileKey).catch((e) => console.error('Xoá file đề cũ lỗi:', e.message));
     await db.logActivity(req.user.id, 'upload_mock_exam_html', { examId: exam.id, name });
     res.json({ ...summary(updated), sections: updated.sections || [] });
   } catch (e) {
@@ -814,9 +812,9 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const frontend = (process.env.FRONTEND_URL || '').split(',').map((x) => x.trim()).filter(Boolean);
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
-  const file = await storage.openHtmlPage(exam.id, exam.fileKey);
+  const file = await pageVersions.open(exam, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
-  return streamHtml(res, file);
+  return streamHtml(res, file.stream, file.head);
 }));
 
 module.exports = router;

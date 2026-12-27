@@ -11,6 +11,7 @@ const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
 const frameState = require('../services/frameState');
+const pageVersions = require('../services/pageVersions');
 const { limitOf, lockExamSet } = require('../utils/examSetLock');
 const { exposeState } = require('../utils/exposeState');
 const seoWriter = require('../services/lessonSeoWriter');
@@ -51,16 +52,7 @@ async function canManagePage(user, page) {
 }
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.createdAt).localeCompare(String(b.createdAt));
 
-/** Ghi file HTML mới cho trang, xoá phiên bản cũ sau khi lưu thành công. */
-async function storeFile(page, file) {
-  const { key } = await storage.saveHtmlPage(page.id, file.path, file.originalname);
-  const updated = await db.update('htmlPages', page.id, {
-    fileKey: key, originalName: file.originalname, size: file.size,
-    version: (page.version || 0) + 1, fileUpdatedAt: new Date().toISOString()
-  });
-  if (page.fileKey) await storage.deleteHtmlPage(page.id, page.fileKey).catch((e) => console.error('Xoá file HTML cũ lỗi:', e.message));
-  return updated;
-}
+const storeFile = (page, file) => pageVersions.replaceFile('htmlPages', page, file, file.originalname);
 
 // Danh sách trang HTML của 1 bài học. Học viên: chỉ bài thuộc khoá đã được cấp quyền, chỉ trang đã xuất bản.
 router.get('/', optionalAuth, asyncHandler(async (req, res) => {
@@ -114,7 +106,7 @@ router.post('/', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncH
   }
 }));
 
-// Thay file HTML (giữ nguyên tiêu đề/thứ tự, học viên thấy ngay bản mới).
+// Thay file HTML (giữ nguyên tiêu đề/thứ tự, học viên thấy ngay bản mới, ai đang làm dở thì làm nốt bản cũ).
 router.post('/:id/file', requireAuth, staffOnly, sourceFileUpload.single('file'), asyncHandler(async (req, res) => {
   const cleanup = () => req.file && fs.unlink(req.file.path, () => {});
   const page = await db.find('htmlPages', req.params.id);
@@ -211,7 +203,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   res.removeHeader('X-Frame-Options');
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
   // Nối script nhận điểm (như bài kiểm tra) để điểm bài làm trong file được ghi vào "Kết quả cuối bài".
-  const file = await storage.openHtmlPage(page.id, page.fileKey);
+  const file = await pageVersions.open(page, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
   // Học viên đã đăng nhập: chèn kho lưu dữ liệu của chính họ vào đầu file để tiến độ/điểm file tự ghi không mất.
   let head = '';
@@ -220,15 +212,15 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   }
   const locked = await examSetLimit(user, page);
   if (locked) {
-    const set = lockExamSet(await readAll(file), locked);
+    const set = lockExamSet(await readAll(file.stream), locked);
     // Không nhận ra khuôn file thì không gửi, để đề khoá không lọt ra ngoài.
     if (!set) {
       console.error(`[exam-set] Không khoá được từng đề trong file ${page.id}: khuôn file lạ.`);
       return res.status(403).send('Bộ đề này cần mở khoá. Vui lòng liên hệ Zalo 0971782882.');
     }
-    return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')])), head + set.head);
+    return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')])), head + file.head + set.head);
   }
-  return streamHtml(res, exposeState(file), head);
+  return streamHtml(res, exposeState(file.stream), head + file.head);
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).
