@@ -17,7 +17,7 @@ const pageVersions = require('../services/pageVersions');
 const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
-const { hasTeach, teachOf } = require('../services/examTeach');
+const { hasTeach, teachOf, strategyOf } = require('../services/examTeach');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -245,6 +245,7 @@ function summary(exam, extra = {}) {
     questionCount: questionCount(exam), timedCount: timedCount(exam),
     hasGuide: (exam.sections || []).some((s) => s.guide),
     hasTeach: hasTeach(exam),
+    hasStrategy: !!strategyOf(exam),
     ...(stagesOf(exam).length ? { stages: stagesOf(exam) } : {}),
     sections: partsOf(exam.sections).map(({ part, items }) => ({
       id: items[0].id, title: part || items[0].title, skill: items[0].skill, pick: items[0].pick || 0,
@@ -567,6 +568,13 @@ router.get('/:id/practice', optionalAuth, practiceExam, (req, res) => {
   const full = { ...summary(req.exam), sections: req.exam.sections || [] };
   res.json({ exam: req.user ? full : guestUrls(req.exam, full) });
 });
+// Mẹo làm bài và chiến lược từng phần, học trước khi thi.
+router.get('/:id/strategy', optionalAuth, practiceExam, (req, res) => {
+  const guide = strategyOf(req.exam);
+  if (!guide) return res.status(404).json({ error: 'Đề này chưa có bài mẹo làm bài.' });
+  return res.json(guide);
+});
+
 // Chữa đề: từ mới, ngữ pháp, giải thích từng đáp án. Tải riêng, chỉ khi chữa bài / trình chiếu / xem lại bài đã nộp.
 router.get('/:id/teach', optionalAuth, practiceExam, (req, res) => {
   const teach = teachOf(req.exam);

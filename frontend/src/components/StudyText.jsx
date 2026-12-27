@@ -120,5 +120,5 @@ export function SelfRubric({ id, items }) {
   const key = `mx_self_${id}`;
   const [parts, setParts] = useState(() => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } });
   const change = (p) => { setParts(p); try { localStorage.setItem(key, JSON.stringify(p)); } catch { /* chế độ riêng tư */ } };
-  return <Rubric items={items} parts={parts} onChange={change} title="Tự chấm bài nói của bạn" />;
+  return <Rubric items={items} parts={parts} onChange={change} title="Tự chấm bài của bạn" />;
 }

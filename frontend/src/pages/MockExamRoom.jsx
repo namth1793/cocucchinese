@@ -14,6 +14,7 @@ import { API_BASE, sandboxFor } from './HtmlLesson';
 import MockPractice from './MockPractice';
 import MockPresent from './MockPresent';
 import MockGuide from './MockGuide';
+import ExamStrategy from './ExamStrategy';
 import { AudioBar, FontButtons, PassageCard, useFontScale } from '../components/MockTools';
 import '../styles/mockExam.css';
 
@@ -110,6 +111,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
           ))}
         </ul>
         {withLesson && <p className="mx-intro-learn">Chưa biết cách làm? <Link to={`/lessons/${info.lessonId}`}>Học hướng dẫn trước</Link></p>}
+        {info.hasStrategy && !info.locked && info.allowPractice && <p className="mx-intro-learn">Chưa biết cách làm? <Link to="?buoc=hoc">Học mẹo và chiến lược trước</Link></p>}
         {!withLesson && !info.locked && info.hasGuide && info.allowPractice && (
           <ol className="mx-steps">
             <li><div><b>1. Học cách làm</b><p>Công thức, mẫu câu, từ vựng và bài mẫu cho từng phần.</p></div><button type="button" className="btn-primary" onClick={onGuide} disabled={busy}>Bắt đầu học</button></li>
@@ -294,7 +296,7 @@ export default function MockExamRoom() {
   const step = params.get('buoc');
   useEffect(() => {
     if (!info || info.locked || info.kind === 'html' || !info.allowPractice) return;
-    if (step === 'hoc' && info.hasGuide) openPractice(false, true);
+    if (step === 'hoc' && (info.hasGuide || info.hasStrategy)) openPractice(false, true);
     else if (step === 'luyen') openPractice();
     else if (step === 'chieu') openPractice(true);
   }, [info, step]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -426,7 +428,8 @@ export default function MockExamRoom() {
   }
   // Mở từ bài học thì thoát ra về lại bài học.
   const backToLesson = step && info.lessonId ? () => navigate(`/lessons/${info.lessonId}`) : null;
-  if (['hoc', 'luyen', 'chieu'].includes(step) && !stepDone && !info.locked && info.allowPractice && info.kind !== 'html' && (step !== 'hoc' || info.hasGuide)) return <div className="page-loading">Đang tải…</div>;
+  if (['hoc', 'luyen', 'chieu'].includes(step) && !stepDone && !info.locked && info.allowPractice && info.kind !== 'html' && (step !== 'hoc' || info.hasGuide || info.hasStrategy)) return <div className="page-loading">Đang tải…</div>;
+  if (practice && guide && info.hasStrategy) return <ExamStrategy exam={practice} onExit={() => { setGuide(false); setPractice(null); navigate(`/phong-thi/${info.id}`, { replace: true }); }} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
   if (practice && guide) return <MockGuide exam={practice} backLabel={backToLesson ? 'Về bài học' : 'Về trang đề'} onExit={backToLesson || (() => { setGuide(false); setPractice(null); })} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
   if (practice && present) return <MockPresent exam={practice} onExit={(step === 'chieu' && backToLesson) || (() => { setPresent(false); setPractice(null); })} />;
   if (practice) return <MockPractice exam={practice} onExit={backToLesson || (() => navigate('/phong-thi'))} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} startAt={practiceFrom} />;

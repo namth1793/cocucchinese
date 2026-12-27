@@ -70,6 +70,16 @@ export default function LevelLessons() {
         </div>
       )}
 
+      {(level?.examGuides || []).map((g) => (
+        <Link to={`/phong-thi/${g.examId}?buoc=hoc`} key={g.examId} className="lesson-row">
+          <span className="lesson-row-num"><FileText size={19} /></span>
+          <div className="lesson-row-main">
+            <div className="lesson-row-title">{g.title}</div>
+            <div className="lesson-row-desc">{g.description}</div>
+          </div>
+        </Link>
+      ))}
+
       {lessons.filter((l) => !level?.examOnly || l.examId).map((lesson, i) => (
         <Link to={lesson.htmlOnly ? `/lessons/${lesson.id}/html` : `/lessons/${lesson.id}`} key={lesson.id} className="lesson-row">
           <span className="lesson-row-num">{String(level?.examOnly ? i + 1 : lesson.order).padStart(2, '0')}</span>

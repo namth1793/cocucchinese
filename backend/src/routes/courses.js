@@ -7,6 +7,7 @@ const { isWorkbook, workbookParentId } = require('../utils/workbooks');
 const { testKind } = require('../utils/testKinds');
 const { limitOf } = require('../utils/examSetLock');
 const { isGrammar, slugOf, readyFilter } = require('../utils/grammarFolders');
+const { courseGuides } = require('../services/examTeach');
 
 const router = express.Router();
 
@@ -147,6 +148,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
     ...(await publicCourse(level)),
     roadmap: lessons,
     workbooks,
+    examGuides: courseGuides(level.code),
     tests: tests.sort(access.lessonSort).map((t) => ({ id: t.id, title: t.title, kind: testKind(t) })),
     stats: { words: words.length, grammarPoints: grammarPoints.length, sentences: sentences.length }
   });

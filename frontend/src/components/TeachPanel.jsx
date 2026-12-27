@@ -17,11 +17,14 @@ export function useTeach(exam) {
   return teach;
 }
 
-/** Bài viết mẫu kèm pinyin và bản dịch nếu phần chữa đề có. */
+/** Bài viết mẫu, lời nghe kèm pinyin và bản dịch nếu phần chữa đề có. */
 export const withSample = (q, teach) => {
-  const sample = teach?.questions?.[q.id]?.sample;
-  return sample ? { ...q, sampleAnswer: sample } : q;
+  const { sample, transcript } = teach?.questions?.[q.id] || {};
+  return sample || transcript ? { ...q, sampleAnswer: sample || q.sampleAnswer, transcript: transcript || q.transcript } : q;
 };
+
+/** Bài đọc của phần kèm bản dịch nếu phần chữa đề có. */
+export const sectionText = (section, teach) => teach?.sections?.[section.id]?.transcript || section.transcript;
 
 function Words({ words }) {
   return (
@@ -128,7 +131,7 @@ export default function TeachPanel({ teach, question, section, open, inReview = 
   if (!teach) return null;
   const { words = [], grammar = [] } = item?.words ? item : (teach.sections[section.id] || {});
   const tabs = [
-    open && item && ['explain', question.type === 'text' ? 'Dịch đề' : 'Giải thích'],
+    open && item && ['explain', question.type === 'text' && !item.why ? 'Dịch đề' : 'Giải thích'],
     words.length > 0 && ['words', `Từ mới (${words.length})`],
     grammar.length > 0 && ['grammar', 'Ngữ pháp'],
     !inReview && ['exam', 'Cả đề']

@@ -42,3 +42,25 @@ for (const level of [3, 4]) for (let n = 1; n <= 10; n += 1) {
     ['"answer"', 'sampleAnswer', 'transcript', '[py]'].forEach((k) => assert.ok(!sent.includes(k), k));
   });
 }
+
+const { teachOf, hasTeach, strategyOf, courseGuides } = require('../src/services/examTeach');
+
+test('HSK 3 đề 1: câu nào cũng có giải thích, từ mới, ngữ pháp, bản dịch; bài mẹo có đủ 8 dạng bài', () => {
+  const exam = { ...require('../src/data/hsk34Set/hsk-3-de-1.json') };
+  exam.sections = cleanSections(exam.sections);
+  const t = teachOf(exam);
+  exam.sections.forEach((s) => s.questions.forEach((q) => {
+    const x = t.questions[q.id];
+    assert.ok(x && x.question !== '' && x.words.length >= 3 && x.grammar.length, q.id);
+    assert.strictEqual((x.transcript || x.sample).split('\n').filter((l) => l.startsWith('[py]')).length, (x.transcript || x.sample).split('\n').filter((l) => l.startsWith('[vi]')).length, q.id);
+    if (q.type === 'text') return;
+    assert.deepStrictEqual(x.options.map((o) => o.key), (q.options.length ? q.options : s.sharedOptions).map((o) => o.key), q.id);
+  }));
+  assert.ok(t.grammar.length === 6 && t.compare.length === 5);
+  const g = strategyOf(exam);
+  assert.strictEqual(g.tabs.length, 9);
+  g.tabs.slice(1).forEach((x) => assert.ok(t.questions[x.first] && x.text.includes('## Làm thử'), x.id));
+  assert.strictEqual(courseGuides('HSK3')[0].examId, exam.id);
+  assert.ok(!hasTeach({ id: 'hsk-3-de-2' }) && !strategyOf({ id: 'hsk-3-de-2' }));
+  assert.ok(!JSON.stringify(forStudent(exam)).includes('Vì sao'));
+});

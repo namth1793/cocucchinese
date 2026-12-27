@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LogOut, MonitorPlay, Pause, Pin, Play, Repeat, Star, Timer, Trash2 } from 'lucide-react';
 import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
 import { AudioBar, FontButtons, PassageCard, useFontScale, useStopwatch } from '../components/MockTools';
-import TeachPanel, { useTeach, withSample } from '../components/TeachPanel';
+import TeachPanel, { sectionText, useTeach, withSample } from '../components/TeachPanel';
 import StudyText from '../components/StudyText';
 import { flatten } from './MockExamRoom';
 
@@ -97,7 +97,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
               onPin={() => setPinAudio((v) => !v)}
             />
           )}
-          <PassageCard section={item.section} range={range} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} study={isOpen && !item.section.audioUrl ? item.section.transcript : ''} />
+          <PassageCard section={item.section} range={range} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} study={isOpen && !item.section.audioUrl ? sectionText(item.section, teach) : ''} />
           <div className="mx-panel mx-practice-q">
             <div className="mx-practice-q-head">
               <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>

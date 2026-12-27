@@ -5,7 +5,7 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
 import { AudioBar, PassageCard } from '../components/MockTools';
-import TeachPanel, { WholeExam, useTeach, withSample } from '../components/TeachPanel';
+import TeachPanel, { WholeExam, sectionText, useTeach, withSample } from '../components/TeachPanel';
 import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
@@ -327,7 +327,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
                     {f.section.audioUrl && (f.section.audioEnd
                       ? <AudioBar src={f.section.audioUrl} start={f.section.audioStart} end={f.section.audioEnd} transcript={f.section.transcript} />
                       : <div style={{ margin: '8px 0' }}><MxAudio src={f.section.audioUrl} /></div>)}
-                    <PassageCard section={f.section} study={f.section.audioUrl ? '' : f.section.transcript} />
+                    <PassageCard section={f.section} study={f.section.audioUrl ? '' : sectionText(f.section, teach)} />
                   </>
                 )}
                 <MockQuestion

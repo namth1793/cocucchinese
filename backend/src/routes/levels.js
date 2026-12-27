@@ -6,6 +6,7 @@ const { mediaUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { isGrammar, readyFilter } = require('../utils/grammarFolders');
 const asyncHandler = require('../utils/asyncHandler');
+const { courseGuides } = require('../services/examTeach');
 
 const router = express.Router();
 
@@ -97,7 +98,7 @@ router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
   const item = await db.find('levels', req.params.id);
   if (!item) return res.status(404).json({ error: 'Không tìm thấy' });
   if (!(await access.canAccessLevel(req.user, item.id))) return access.deny(res);
-  res.json(item);
+  res.json({ ...item, examGuides: courseGuides(item.code) });
 }));
 
 router.post('/', requireAuth, requireRole('admin'), asyncHandler(async (req, res) => {
