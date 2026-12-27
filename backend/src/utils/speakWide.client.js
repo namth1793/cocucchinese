@@ -69,9 +69,12 @@
   new MutationObserver(addButton).observe(view, { childList: true });
   addButton();
 
+  // Báo cho trang web bên ngoài ẩn các thanh của nó (iPhone không cho file trong khung mở toàn màn hình).
+  function tell(on) { try { window.parent.postMessage({ hsk360: 'present', on: on }, '*'); } catch (e) { /* mở file trực tiếp */ } }
   var open = openGp, close = closeGp, root = document.documentElement;
   window.openGp = function () {
     open.apply(this, arguments);
+    tell(true);
     var x = document.getElementById('gpx');
     if (x) x.onclick = window.closeGp;
     if (!root.requestFullscreen || document.fullscreenElement) return;
@@ -79,8 +82,9 @@
   };
   window.closeGp = function () {
     close.apply(this, arguments);
+    tell(false);
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
   };
   // Phím Esc của trình duyệt chỉ thoát toàn màn hình: đóng luôn phần trình chiếu.
-  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) close(); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) { close(); tell(false); } });
 })();

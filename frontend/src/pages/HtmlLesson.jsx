@@ -187,6 +187,17 @@ export default function HtmlLessonViewer() {
     return () => window.removeEventListener('message', onMessage);
   }, [pageId, user]);
 
+  // Bài học bật trình chiếu: ẩn các thanh của web để bài chiếm trọn màn hình.
+  const [presenting, setPresenting] = useState(false);
+  useEffect(() => {
+    setPresenting(false);
+    const onMessage = (e) => {
+      if (iframeRef.current && e.source === iframeRef.current.contentWindow && e.data?.hsk360 === 'present') setPresenting(!!e.data.on);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [src]);
+
   useEffect(() => {
     let alive = true;
     api.get('/html-pages', { params: { lessonId } }).then(async (res) => {
@@ -224,7 +235,7 @@ export default function HtmlLessonViewer() {
   const next = index >= 0 && index < pages.length - 1 ? pages[index + 1] : null;
 
   return (
-    <div className="html-viewer">
+    <div className={`html-viewer${presenting ? ' is-presenting' : ''}`}>
       <div className="html-viewer-bar">
         <button type="button" className="html-viewer-back" onClick={() => guard.leaveTo(`/lessons/${lessonId}`)}>
           <ArrowLeft size={16} /> <span>Về bài học</span>
