@@ -2,6 +2,7 @@
  * File bài học HTML nạp sẵn vào web (services/lessonFiles.js), mỗi mục chạy 1 lần.
  * File nặng ~10 MB nên không nằm trong kho code: `url` trỏ tới một commit cố định, tải về lúc khởi động
  * và chỉ nhận khi đúng `sha256` (tính trên file đã giải nén). `hide`: id các file cũ của bài cần ẩn.
+ * `replace`: thay file của trang có sẵn, chỉ khi trang còn đúng `version` đó.
  * `lesson`: thông tin để tạo bài học khi bài chưa có.
  */
 const BOYA = require('./boyaLessons');
@@ -44,6 +45,15 @@ module.exports = [
     fileName: 'ChuDe_MauSac_BaiHocTuongTac.html',
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/495505b725f439fcbf0a97fa238794b41d4b9468/lesson-files/chu-de-mau-sac.html.gz',
     sha256: '9209c7ee809d66741c41a368495d0a710d1d81b1cdc14e0129d4f877eadce0e7',
+    hide: []
+  },
+  {
+    key: 'chu-de-thoi-tiet-hoi-thoai-v1',
+    lessonId: '4249514b-0479-456c-bf47-7e5cefd02a25',
+    replace: { id: '592c1506-7186-4fbe-8865-e13abbb4c513', version: 1 },
+    fileName: 'HSK360 Thoi tiet (2 hoi thoai).html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/3c9be3db2786b85be01b0c4ca87d664c4d57775b/lesson-files/chu-de-thoi-tiet-v2.html.gz',
+    sha256: '2c271bc10a7f8a4c221aade4b891ade2237b1d2b90b6dde2537784de6116ba66',
     hide: []
   }
 ];
