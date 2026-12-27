@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../api/client';
 
-const GROUP_LABEL = { hsk_hskk: 'HSK & HSKK', boya: 'Giáo trình Boyal', kids: 'Tiếng Trung trẻ em', conversation: 'Tiếng Trung giao tiếp' };
+const GROUP_LABEL = { hsk_hskk: 'HSK & HSKK', boya: 'Giáo trình Boyal', kids: 'Tiếng Trung trẻ em', conversation: 'Tiếng Trung giao tiếp', vietnamese: 'Tiếng Việt cho người nước ngoài' };
 
 /**
  * Hộp chọn khoá học mở cho 1 học sinh (giáo viên / admin).

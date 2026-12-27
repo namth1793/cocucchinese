@@ -17,6 +17,8 @@ async function publicCourse(level) {
   return {
     id: level.id, code: level.code, name: level.name, type: level.type,
     category: level.category, group: level.group || '',
+    // Nhóm admin chọn cho menu; trống = web tự xếp (frontend/src/constants/menuGroups.js).
+    menuGroup: level.menuGroup || '',
     // Thư mục ngữ pháp xem ở /ngu-phap/<slug>, khoá thường thì để trống.
     grammarSlug: isGrammar(level) ? slugOf(level) : '',
     coverUrl: level.coverUrl || null,

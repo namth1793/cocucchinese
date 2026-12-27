@@ -563,6 +563,8 @@ function autoCover(lessonId, { force = false } = {}) {
     const page = await openLessonPage(lesson.id);
     if (!page) return null;
     const level = await db.find('levels', lesson.levelId);
+    // Mẫu bìa vẽ sẵn dành cho bài tiếng Trung: bài dạy tiếng Việt chỉ vẽ khi admin bấm nút.
+    if (!force && level && level.type === 'VIET') return lesson;
     const parentId = level ? workbookParentId(level, await db.all('levels')) : null;
     const workbook = !!parentId;
     const words = workbook ? await textbookWords(lesson, parentId) : [];

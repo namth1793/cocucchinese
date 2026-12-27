@@ -21,7 +21,8 @@ const TYPE_PLACEMENT = {
   KIDS: { category: 'kids', group: '' },
   CONVO: { category: 'conversation', group: '' },
   BOYA: { category: 'boya', group: '' },
-  GRAMMAR: { category: 'grammar', group: '' }
+  GRAMMAR: { category: 'grammar', group: '' },
+  VIET: { category: 'vietnamese', group: '' }
 };
 
 function withPlacement(body) {

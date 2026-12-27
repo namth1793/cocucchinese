@@ -8,7 +8,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { SmartLink, softCase, telHref, usePublicSite } from '../utils/publicSite';
 import SocialIcon, { SOCIAL_KEYS } from './SocialIcon';
-import { COURSE_CATEGORIES } from '../constants/courseCategories';
+import { CourseAccordion, CourseMega, menuGroups } from './CourseMenu';
 
 function Socials({ contact, className }) {
   const items = SOCIAL_KEYS.filter((s) => contact?.[s.key]);
@@ -24,35 +24,12 @@ function Socials({ contact, className }) {
   );
 }
 
-/**
- * Mọi khoá đang hiện công khai (catalog), chia theo danh mục giống sidebar. Khoá chưa có học phí
- * vẫn hiện kèm nhãn "Sắp mở" và dẫn về /courses vì trang chi tiết chỉ mở cho khoá đang bán.
- */
-function courseGroups(courses, grammar) {
-  const known = new Set(COURSE_CATEGORIES.map((c) => c.key));
-  const toItem = (c) => ({ id: c.id, label: c.name, to: c.forSale ? `/courses/${c.id}` : '/courses', soon: !c.forSale });
-  const groups = COURSE_CATEGORIES.map((cat) => {
-    const groupOrder = (cat.groups || []).map((g) => g.key);
-    const rank = (c) => { const i = groupOrder.indexOf(c.group); return i < 0 ? groupOrder.length : i; };
-    const items = (courses || []).filter((c) => c.category === cat.key)
-      .map((c, i) => ({ c, i }))
-      .sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i)
-      .map(({ c }) => toItem(c));
-    return { key: cat.key, label: cat.label, items };
-  });
-  const others = (courses || []).filter((c) => !known.has(c.category)).map(toItem);
-  groups.push({ key: 'other', label: 'Khoá học khác', items: others });
-  // Thư mục ngữ pháp có trang riêng, chỉ hiện khi đã có bài.
-  groups.push({ key: 'grammar-folders', label: 'Ngữ pháp theo HSK', items: (grammar || []).map((g) => ({ id: g.id, label: g.name, to: `/ngu-phap/${g.slug}` })) });
-  return groups.filter((g) => g.items.length);
-}
-
 /** Danh sách mục menu - mục nào trang chủ chưa có nội dung (giảng viên, video...) thì ẩn luôn. */
 function buildNav(content, catalog, library, posts, rooms) {
   return [
     { label: 'Trang chủ', to: '/' },
     { label: 'Giới thiệu', to: '#gioi-thieu' },
-    { label: 'Khoá học', to: '/courses', groups: courseGroups(catalog?.courses, catalog?.grammar) },
+    { label: 'Khoá học', to: '/courses', groups: menuGroups(catalog) },
     catalog?.grammar?.length ? { label: 'Ngữ pháp', to: '/ngu-phap' } : null,
     { label: 'Gia sư', to: '/gia-su-tieng-trung' },
     content?.teachers?.length ? { label: 'Giảng viên', to: '#giang-vien' } : null,
@@ -216,23 +193,7 @@ export default function PublicLayout() {
                 <SmartLink to={item.to} className={isActive(item) ? 'active' : ''}>
                   {item.label}{item.groups && <ChevronDown size={14} />}
                 </SmartLink>
-                {item.groups && (
-                  <div className="site-submenu site-mega">
-                    <div className="site-mega-cols">
-                      {item.groups.map((g) => (
-                        <div key={g.key} className="site-mega-col">
-                          <span className="site-mega-title">{g.label}</span>
-                          <ul>
-                            {g.items.map((c) => (
-                              <li key={c.id}><Link to={c.to}>{c.label}{c.soon && <em className="site-soon">Sắp mở</em>}</Link></li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                    <Link to="/courses" className="site-mega-all">Tất cả khoá học <ChevronRight size={14} /></Link>
-                  </div>
-                )}
+                {item.groups && <CourseMega groups={item.groups} />}
               </li>
             ))}
           </ul>
@@ -254,18 +215,7 @@ export default function PublicLayout() {
             {nav.map((item) => (
               <li key={item.label}>
                 <SmartLink to={item.to} onClick={() => setDrawer(false)}>{item.label}</SmartLink>
-                {item.groups && item.groups.map((g) => (
-                  <div key={g.key} className="site-drawer-group">
-                    <span className="site-mega-title">{g.label}</span>
-                    <ul>
-                      {g.items.map((c) => (
-                        <li key={c.id}>
-                          <Link to={c.to} onClick={() => setDrawer(false)}>{c.label}{c.soon && <em className="site-soon">Sắp mở</em>}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                {item.groups && <CourseAccordion groups={item.groups} onNavigate={() => setDrawer(false)} />}
               </li>
             ))}
             {user && !isStaff && <li><Link to="/results">Kết quả bài làm</Link></li>}

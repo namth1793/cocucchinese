@@ -298,6 +298,8 @@ async function lessonFacts(lesson) {
  */
 async function writeDraft(lesson, title = lesson.title) {
   const level = await db.find('levels', lesson.levelId);
+  // Bài dạy tiếng Việt: mẫu câu ở đây toàn nói về học tiếng Trung, để admin tự viết.
+  if (level && level.type === 'VIET') return null;
   const { facts, hasHtml } = await lessonFacts(lesson);
   const t = parseTitle(title);
   if (!hasHtml || (!facts.vocab.length && !t.zh && !t.vi)) return null;

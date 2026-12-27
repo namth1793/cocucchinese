@@ -594,6 +594,22 @@ async function seedBoyaCourses() {
   console.log(`[migrate] ${key}: tạo ${added} mục sách Boyal`);
 }
 
+/** Tạo 1 mục sách trống cho nhóm "Tiếng Việt cho người nước ngoài", admin đổi tên và up bài. Chạy 1 lần. */
+async function seedVietnameseCourse() {
+  const key = 'vietnamese-course-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const id = 'b0ba4000-0000-4000-8000-000000000001';
+  if (!(await db.find('levels', id))) {
+    await db.insert('levels', {
+      id, code: 'TV1', name: 'Tiếng Việt cơ bản', type: 'VIET', category: 'vietnamese', group: '', order: 201,
+      description: 'Học tiếng Việt từ đầu dành cho người nước ngoài: phát âm, từ vựng và mẫu câu dùng hằng ngày.'
+    });
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đã tạo mục sách tiếng Việt`);
+}
+
 /**
  * Chủ web chọn ghi tên sách là "Boyal" (tên in trên bìa là Boya): đổi các mục, bài học, bài viết, chuyên mục và ảnh bìa
  * đã có trên web. Đường dẫn bài viết giữ nguyên. Chạy 1 lần, sau khi các file bài học đã nạp xong.
@@ -750,4 +766,4 @@ async function renameHsk4Lessons() {
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);
 }
 
-module.exports = { renameHsk4Lessons, seedHskk6Exam, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { renameHsk4Lessons, seedHskk6Exam, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
