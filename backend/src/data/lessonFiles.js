@@ -64,5 +64,14 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/3c66ec39fed0d17e60d8b2564014b36e441b67a7/lesson-files/chu-de-thoi-tiet-v3.html.gz',
     sha256: '917e27a4b259ccad79e972ac2367f0a0f05811395e9a5e84361890daa9f5a633',
     hide: []
+  },
+  {
+    key: 'chu-de-thoi-tiet-video-hoi-thoai-v1',
+    lessonId: '4249514b-0479-456c-bf47-7e5cefd02a25',
+    replace: { id: '592c1506-7186-4fbe-8865-e13abbb4c513', version: 3 },
+    fileName: 'HSK360 Thoi tiet (6 video).html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/4286ba8c18f23a676e408dd316325ae437404679/lesson-files/chu-de-thoi-tiet-v4.html.gz',
+    sha256: '95a1f73ef6928086a125e351ceea0499dc1a53aa6c125bf356f67492d0a856c3',
+    hide: []
   }
 ];
