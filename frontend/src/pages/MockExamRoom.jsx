@@ -428,13 +428,15 @@ export default function MockExamRoom() {
       </div>
     );
   }
-  // Mở từ bài học thì thoát ra về lại bài học.
-  const backToLesson = step && info.lessonId ? () => navigate(`/lessons/${info.lessonId}`) : null;
+  // Mở từ trang ôn đề (?tu=on) thì thoát ra về lại trang ôn của cấp đó, mở từ bài học thì về lại bài học.
+  const backToPrep = params.get('tu') === 'on' && levelById(info?.examLevel) ? () => navigate(`/phong-thi/on/${info.examLevel}`) : null;
+  const goBack = backToPrep || (step && info.lessonId ? () => navigate(`/lessons/${info.lessonId}`) : null);
+  const backLabel = backToPrep ? 'Về trang ôn đề' : goBack ? 'Về bài học' : 'Về trang đề';
   if (['hoc', 'luyen', 'chieu'].includes(step) && !stepDone && !info.locked && info.allowPractice && info.kind !== 'html' && (step !== 'hoc' || info.hasGuide || info.hasStrategy)) return <div className="page-loading">Đang tải…</div>;
-  if (practice && guide && info.hasStrategy) return <ExamStrategy exam={practice} onExit={() => { setGuide(false); setPractice(null); navigate(`/phong-thi/${info.id}`, { replace: true }); }} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
-  if (practice && guide) return <MockGuide exam={practice} backLabel={backToLesson ? 'Về bài học' : 'Về trang đề'} onExit={backToLesson || (() => { setGuide(false); setPractice(null); })} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
-  if (practice && present) return <MockPresent exam={practice} onExit={(step === 'chieu' && backToLesson) || (() => { setPresent(false); setPractice(null); })} />;
-  if (practice) return <MockPractice exam={practice} onExit={backToLesson || (() => navigate('/phong-thi'))} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} startAt={practiceFrom} />;
+  if (practice && guide && info.hasStrategy) return <ExamStrategy exam={practice} onBack={backToPrep || undefined} backLabel={backLabel} onExit={() => { setGuide(false); setPractice(null); navigate(`/phong-thi/${info.id}`, { replace: true }); }} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
+  if (practice && guide) return <MockGuide exam={practice} backLabel={backLabel} onExit={goBack || (() => { setGuide(false); setPractice(null); })} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
+  if (practice && present) return <MockPresent exam={practice} onExit={(step === 'chieu' && goBack) || (() => { setPresent(false); setPractice(null); })} />;
+  if (practice) return <MockPractice exam={practice} onExit={goBack || (() => navigate('/phong-thi'))} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} startAt={practiceFrom} />;
   if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
   if (!session) return <Intro info={info} onStart={start} onPractice={() => openPractice(false)} onPresent={() => openPractice(true)} onGuide={() => openPractice(false, true)} busy={busy} error={startError} guest={guest} />;
 

@@ -62,6 +62,7 @@ const ExamViewer = lazy(() => import('./pages/ExamViewer'));
 const GrammarFolders = lazy(() => import('./pages/GrammarFolders'));
 const MockExams = lazy(() => import('./pages/MockExams'));
 const MockExamResult = lazy(() => import('./pages/MockExams').then((m) => ({ default: m.MockExamResult })));
+const ExamPrep = lazy(() => import('./pages/ExamPrep'));
 const MockExamRoom = lazy(() => import('./pages/MockExamRoom'));
 const AdminMockExams = lazy(() => import('./pages/admin/AdminMockExams'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -171,6 +172,7 @@ export default function App() {
       <Route element={<LessonShell />}>
         <Route path="/phong-thi" element={<MockExams />} />
         <Route path="/phong-thi/cap/:levelId" element={<MockExams />} />
+        <Route path="/phong-thi/on/:levelId" element={<ExamPrep />} />
         <Route path="/ngu-phap" element={<GrammarFolders />} />
         <Route path="/ngu-phap/:slug" element={<GrammarFolders />} />
       </Route>
