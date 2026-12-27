@@ -4,7 +4,7 @@ const TOPIC = (id, text) => `<a href="/lessons/${id}">${text}</a>`;
 const lessons = [
   {
     n: 1, id: 'ccd73263-0a68-457f-81a9-d16134b9d9ed', page: '769a31a2-a90c-4837-956a-401b420c383d',
-    hz: '拼音', vi: 'Pinyin cơ bản', big: '拼',
+    hz: '拼音', vi: 'Pinyin tiếng Trung cho người mới bắt đầu', short: 'Pinyin cơ bản', big: '拼',
     desc: 'Easy Steps to Chinese 1 bài 1 dạy pinyin cơ bản: 6 nguyên âm, 23 phụ âm, 4 thanh điệu, cách đặt dấu và 12 từ đầu tiên, có bài tập kèm đáp án.',
     lead: 'dạy pinyin (拼音), cách ghi âm tiếng Trung bằng chữ cái La-tinh. Học xong bài này, bé nhìn chữ có pinyin là tự đọc được, chưa cần biết mặt chữ Hán. Ba thứ cần nhớ là nguyên âm, phụ âm và thanh điệu.',
     vocab: ['爸爸|bàba|bố', '妈妈|māma|mẹ', '爷爷|yéye|ông nội', '弟弟|dìdi|em trai', '叔叔|shūshu|chú', '姑姑|gūgu|cô (chị, em gái của bố)', '鼻子|bízi|mũi', '李子|lǐzi|quả mận', '沙子|shāzi|cát', '喇叭|lǎba|kèn, loa', '笛子|dízi|sáo', '狮子|shīzi|sư tử'],
@@ -33,7 +33,7 @@ const lessons = [
   },
   {
     n: 2, page: 'a25e34ef-aecd-4f0e-8ba0-e49be3a85aab',
-    hz: '拼音、数字', vi: 'Pinyin và số đếm', big: '十',
+    hz: '拼音、数字', vi: 'Số đếm tiếng Trung và pinyin', short: 'Pinyin và số đếm', big: '十',
     desc: 'Easy Steps to Chinese 1 bài 2: bảng vận mẫu ghép, quy tắc đặt dấu thanh, thứ tự nét chữ Hán và số đếm từ 1 đến 99, có bài tập kèm đáp án.',
     lead: 'học tiếp pinyin (拼音) và bắt đầu đếm số (数字). Bài có ba việc: đọc các vần ghép như ai, ao, ang; biết dấu thanh đặt ở đâu; viết và đọc số từ 1 đến 99.',
     vocab: ['一|yī|một', '二|èr|hai', '三|sān|ba', '四|sì|bốn', '五|wǔ|năm', '六|liù|sáu', '七|qī|bảy', '八|bā|tám', '九|jiǔ|chín', '十|shí|mười', '十一|shíyī|mười một', '十九|shíjiǔ|mười chín', '二十|èrshí|hai mươi', '二十五|èrshíwǔ|hai mươi lăm', '九十九|jiǔshíjiǔ|chín mươi chín'],
@@ -63,7 +63,7 @@ const lessons = [
   },
   {
     n: 3, page: '3791df1f-c367-421a-9c79-65701004620d',
-    hz: '问候', vi: 'Chào hỏi', big: '好',
+    hz: '问候', vi: 'Chào hỏi tiếng Trung cơ bản', short: 'Chào hỏi', big: '好',
     desc: 'Easy Steps to Chinese 1 bài 3 dạy bé chào hỏi, hỏi tên và tự giới thiệu tên bằng tiếng Trung. Có từ vựng, 3 mẫu câu, hội thoại và bài tập có đáp án.',
     lead: 'tên là 问候, nghĩa là chào hỏi. Đây là bài đầu tiên bé nói được thành câu: chào người lớn, chào bạn, hỏi tên và nói tên mình.',
     vocab: ['您好|nín hǎo|xin chào (lễ phép)', '你好|nǐ hǎo|xin chào', '再见|zàijiàn|tạm biệt', '我|wǒ|tôi, em, con', '你|nǐ|bạn', '叫|jiào|tên là', '什么|shénme|gì', '名字|míngzi|tên', '大|dà|to', '小|xiǎo|nhỏ', '月|yuè|trăng, tháng', '生|shēng|sinh ra'],
@@ -89,7 +89,7 @@ const lessons = [
   },
   {
     n: 4, id: 'd6cc45e1-6f61-4278-9442-01f603857ae9', page: 'e33ef6b4-a6e0-425d-b2e4-8226b4070b96',
-    hz: '日期', vi: 'Ngày tháng', big: '月',
+    hz: '日期', vi: 'Thứ ngày tháng tiếng Trung', short: 'Ngày tháng', big: '月',
     desc: 'Easy Steps to Chinese 1 bài 4: cách nói ngày tháng, thứ trong tuần và năm bằng tiếng Trung, hỏi hôm nay thứ mấy, có hội thoại và bài tập kèm đáp án.',
     lead: 'tên là 日期, nghĩa là ngày tháng. Bé học nói hôm nay là thứ mấy, ngày bao nhiêu, tháng mấy, năm nào. Cần thuộc số đếm ở bài 2 trước, vì tháng và thứ đều ghép từ số.',
     vocab: ['今天|jīntiān|hôm nay', '昨天|zuótiān|hôm qua', '明天|míngtiān|ngày mai', '今年|jīnnián|năm nay', '年|nián|năm', '月|yuè|tháng', '号|hào|ngày (trong tháng)', '日|rì|ngày, mặt trời', '星期|xīngqī|tuần, thứ', '星期一|xīngqīyī|thứ Hai', '星期天|xīngqītiān|Chủ nhật', '几|jǐ|mấy', '是|shì|là'],
@@ -116,7 +116,7 @@ const lessons = [
   },
   {
     n: 5, page: '24a09139-6a24-41c9-a26e-3cc245ba26b3',
-    hz: '年龄', vi: 'Tuổi tác', big: '岁',
+    hz: '年龄', vi: 'Cách hỏi tuổi tiếng Trung', short: 'Tuổi tác', big: '岁',
     desc: 'Easy Steps to Chinese 1 bài 5: cách hỏi tuổi bằng 几岁 và 多大, nói năm sinh và ngày sinh nhật bằng tiếng Trung, có hội thoại và bài tập kèm đáp án.',
     lead: 'tên là 年龄, nghĩa là tuổi tác. Bài dạy hỏi tuổi, nói tuổi, nói năm sinh và sinh nhật. Điều dễ sai nhất là hỏi em bé và hỏi người lớn phải dùng hai câu khác nhau.',
     vocab: ['岁|suì|tuổi', '几岁|jǐ suì|mấy tuổi', '多大|duō dà|bao nhiêu tuổi', '出生|chūshēng|sinh ra', '生日|shēngrì|sinh nhật', '在|zài|ở, vào (thời điểm)', '的|de|của', '他|tā|anh ấy, bạn ấy (nam)', '她|tā|cô ấy, bạn ấy (nữ)', '了|le|rồi (cuối câu)', '王|Wáng|họ Vương'],
@@ -143,7 +143,7 @@ const lessons = [
   },
   {
     n: 6, page: '9c8f2e6d-60ed-46aa-91c1-01042ccf77cf',
-    hz: '电话号码', vi: 'Số điện thoại', big: '话',
+    hz: '电话号码', vi: 'Cách đọc số điện thoại tiếng Trung', short: 'Số điện thoại', big: '话',
     desc: 'Easy Steps to Chinese 1 bài 6: hỏi và đọc số điện thoại bằng tiếng Trung, vì sao số 1 đọc là yāo, hỏi bạn sống ở đâu, có bài tập kèm đáp án.',
     lead: 'tên là 电话号码, nghĩa là số điện thoại. Bài dạy hai việc bé cần khi kết bạn: xin số điện thoại và hỏi nhà bạn ở đâu.',
     vocab: ['电话|diànhuà|điện thoại', '号码|hàomǎ|số, mã số', '多少|duōshao|bao nhiêu', '家|jiā|nhà, gia đình', '住|zhù|sống, ở', '哪儿|nǎr|ở đâu', '少|shǎo|ít', '话|huà|lời nói', '北京|Běijīng|Bắc Kinh'],
@@ -169,7 +169,7 @@ const lessons = [
   },
   {
     n: 7, id: 'd350479a-0fb4-47bd-bb51-6d4f6875d1ae', page: '3f2189d1-e452-4390-817a-537a2ae7a8b7',
-    hz: '家庭成员', vi: 'Thành viên gia đình', big: '家',
+    hz: '家庭成员', vi: 'Từ vựng gia đình tiếng Trung', short: 'Thành viên gia đình', big: '家',
     desc: 'Easy Steps to Chinese 1 bài 7: gọi tên người trong gia đình bằng tiếng Trung, hỏi nhà có mấy người, dùng 这, 那, 谁, có bài tập kèm đáp án.',
     lead: 'tên là 家庭成员, nghĩa là các thành viên trong gia đình. Học xong, bé cầm ảnh gia đình là giới thiệu được: nhà mấy người, gồm những ai, người này là ai.',
     vocab: ['爸爸|bàba|bố', '妈妈|māma|mẹ', '哥哥|gēge|anh trai', '姐姐|jiějie|chị gái', '弟弟|dìdi|em trai', '妹妹|mèimei|em gái', '有|yǒu|có', '口|kǒu|miệng; lượng từ đếm người trong nhà', '人|rén|người', '和|hé|và', '谁|shuí|ai', '这|zhè|này, đây', '那|nà|kia, đó', '个|gè|cái, người (lượng từ chung)'],
@@ -197,7 +197,7 @@ const lessons = [
   },
   {
     n: 8, page: '8391918f-f93b-4804-ab5a-beee6261b51d',
-    hz: '自我介绍', vi: 'Tự giới thiệu', big: '我',
+    hz: '自我介绍', vi: 'Giới thiệu bản thân tiếng Trung', short: 'Tự giới thiệu', big: '我',
     desc: 'Easy Steps to Chinese 1 bài 8: cách giới thiệu bản thân bằng tiếng Trung gồm tên, tuổi, lớp, nơi ở, quốc tịch, có đoạn mẫu và bài tập kèm đáp án.',
     lead: 'tên là 自我介绍, nghĩa là tự giới thiệu. Bài gom lại những gì đã học từ bài 3 đến bài 7 thành một đoạn nói trọn vẹn: tên, tuổi, sinh nhật, lớp, nơi ở và mình là người nước nào.',
     vocab: ['没有|méiyǒu|không có', '兄弟姐妹|xiōngdìjiěmèi|anh chị em', '学生|xuésheng|học sinh', '小学生|xiǎoxuésheng|học sinh tiểu học', '中学生|zhōngxuéshēng|học sinh cấp 2, cấp 3', '年级|niánjí|lớp (khối)', '上|shàng|đi (học), lên', '吗|ma|không? (từ để hỏi)', '呢|ne|còn ... thì sao?', '不|bù|không', '一半|yíbàn|một nửa', '中国人|Zhōngguórén|người Trung Quốc', '美国人|Měiguórén|người Mỹ', '香港|Xiānggǎng|Hồng Kông'],
@@ -225,7 +225,7 @@ const lessons = [
   },
   {
     n: 9, page: '775b8814-8a6a-4831-97cb-b315358e9d65',
-    hz: '职业', vi: 'Nghề nghiệp', big: '工',
+    hz: '职业', vi: 'Nghề nghiệp tiếng Trung', short: 'Nghề nghiệp', big: '工',
     desc: 'Easy Steps to Chinese 1 bài 9: nói về nghề nghiệp của bố mẹ bằng tiếng Trung, hỏi làm nghề gì, dùng 也 đúng chỗ, có hội thoại và bài tập có đáp án.',
     lead: 'tên là 职业, nghĩa là nghề nghiệp. Bé học nói bố mẹ làm nghề gì, có đi làm không, và cách dùng chữ 也 (cũng) mà người Việt rất hay đặt sai chỗ.',
     vocab: ['工作|gōngzuò|làm việc, công việc', '做|zuò|làm', '老师|lǎoshī|giáo viên', '律师|lǜshī|luật sư', '商人|shāngrén|thương nhân', '秘书|mìshū|thư ký', '也|yě|cũng', '我们|wǒmen|chúng tôi, chúng ta', '一家人|yì jiā rén|cả nhà', '独生子|dúshēngzǐ|con trai một', '独生女|dúshēngnǚ|con gái một', '上海|Shànghǎi|Thượng Hải'],
@@ -252,7 +252,7 @@ const lessons = [
   },
   {
     n: 10, id: 'd14b72c6-2a83-408c-bc0e-6e0f481ac66f', page: '1645f048-4c42-48a2-92f4-c9e501fa4320',
-    hz: '时间', vi: 'Giờ và phút', big: '时',
+    hz: '时间', vi: 'Cách nói giờ trong tiếng Trung', short: 'Giờ và phút', big: '时',
     desc: 'Easy Steps to Chinese 1 bài 10: cách nói giờ trong tiếng Trung, giờ rưỡi, giờ kém, 15 phút với 刻, hỏi mấy giờ rồi, có bài tập kèm đáp án.',
     lead: 'tên là 时间, nghĩa là thời gian. Bài dạy xem đồng hồ và nói giờ: giờ đúng, giờ lẻ, rưỡi, kém. Chỉ cần thêm vài chữ vào số đếm đã học.',
     vocab: ['现在|xiànzài|bây giờ', '点|diǎn|giờ', '分|fēn|phút', '半|bàn|rưỡi, một nửa', '一刻|yí kè|15 phút', '三刻|sān kè|45 phút', '两|liǎng|hai (khi nói giờ, đếm đồ)', '零|líng|số không, lẻ', '差|chà|kém, thiếu', '表|biǎo|đồng hồ đeo tay'],
@@ -279,7 +279,7 @@ const lessons = [
   },
   {
     n: 11, page: 'bc7f70c1-0a47-44a6-b584-84bc16837e2d',
-    hz: '日常起居', vi: 'Sinh hoạt hằng ngày', big: '早',
+    hz: '日常起居', vi: 'Hoạt động hàng ngày bằng tiếng Trung', short: 'Sinh hoạt hằng ngày', big: '早',
     desc: 'Easy Steps to Chinese 1 bài 11: kể một ngày của bé bằng tiếng Trung từ thức dậy, ăn sáng, đi học đến đi ngủ, kèm giờ giấc và bài tập có đáp án.',
     lead: 'tên là 日常起居, nghĩa là sinh hoạt hằng ngày. Bé ghép giờ đã học ở bài 10 với các việc như thức dậy, ăn sáng, vào học để kể một ngày của mình.',
     vocab: ['早上|zǎoshang|sáng sớm', '上午|shàngwǔ|buổi sáng', '中午|zhōngwǔ|buổi trưa', '下午|xiàwǔ|buổi chiều', '晚上|wǎnshang|buổi tối', '起床|qǐchuáng|thức dậy', '吃早饭|chī zǎofàn|ăn sáng', '去|qù|đi', '上学|shàngxué|đi học', '上课|shàngkè|vào học', '放学|fàngxué|tan học', '睡觉|shuìjiào|đi ngủ'],
@@ -306,7 +306,7 @@ const lessons = [
   },
   {
     n: 12, page: '592a6929-c9a1-4826-8a4b-960a96336297',
-    hz: '交通工具', vi: 'Phương tiện giao thông', big: '车',
+    hz: '交通工具', vi: 'Phương tiện giao thông tiếng Trung', short: 'Phương tiện giao thông', big: '车',
     desc: 'Easy Steps to Chinese 1 bài 12: tên các phương tiện giao thông bằng tiếng Trung, hỏi đi học bằng gì với 怎么, phân biệt 坐 và 开, bài tập có đáp án.',
     lead: 'tên là 交通工具, nghĩa là phương tiện giao thông. Bé học nói mình đi học bằng gì, bố mẹ đi làm bằng gì, và chọn đúng 坐 (ngồi) hay 开 (lái).',
     vocab: ['开车|kāichē|lái xe', '走路|zǒulù|đi bộ', '坐|zuò|ngồi, đi (xe, tàu)', '校车|xiàochē|xe đưa đón học sinh', '火车|huǒchē|tàu hoả', '出租车|chūzūchē|taxi', '公共汽车|gōnggòng qìchē|xe buýt', '汽车|qìchē|ô tô', '地铁|dìtiě|tàu điện ngầm', '上班|shàngbān|đi làm', '每天|měitiān|mỗi ngày', '怎么|zěnme|như thế nào, bằng cách nào'],
@@ -333,7 +333,7 @@ const lessons = [
   },
   {
     n: 13, id: '74f1cebb-eec3-4cb3-a3ea-ce10b90a808f', page: '21d009c2-9431-4fb9-97e9-115dd1c6d48a',
-    hz: '颜色', vi: 'Màu sắc', big: '色',
+    hz: '颜色', vi: 'Màu sắc tiếng Trung', short: 'Màu sắc', big: '色',
     desc: 'Easy Steps to Chinese 1 bài 13 颜色: 11 màu trong bài, nói mình thích và không thích màu gì, phân biệt 喜欢 và 不喜欢, có bài tập kèm đáp án.',
     lead: 'tên là 颜色. Trọng tâm của bài là nói mình thích hay không thích một màu, nên ngoài tên màu, bé cần nắm chắc 喜欢 và 不喜欢.',
     vocab: ['喜欢|xǐhuan|thích', '颜色|yánsè|màu sắc', '黑色|hēisè|màu đen', '白色|báisè|màu trắng', '黄色|huángsè|màu vàng', '蓝色|lánsè|màu xanh dương', '红色|hóngsè|màu đỏ', '粉红色|fěnhóngsè|màu hồng', '橙色|chéngsè|màu cam', '紫色|zǐsè|màu tím', '棕色|zōngsè|màu nâu', '绿色|lǜsè|màu xanh lá', '灰色|huīsè|màu xám'],
@@ -359,7 +359,7 @@ const lessons = [
   },
   {
     n: 14, page: '9b1a1ad0-17ba-494f-bdaf-4d624171f7a5',
-    hz: '穿着', vi: 'Quần áo, trang phục', big: '衣',
+    hz: '穿着', vi: 'Từ vựng quần áo tiếng Trung', short: 'Quần áo, trang phục', big: '衣',
     desc: 'Easy Steps to Chinese 1 bài 14: tên quần áo bằng tiếng Trung, cách dùng 穿, tả màu áo với 的, hỏi thích mặc gì, có hội thoại và bài tập có đáp án.',
     lead: 'tên là 穿着, nghĩa là cách ăn mặc. Bé học tên áo, quần, váy, rồi ghép với màu sắc ở bài 13 để tả bộ đồ mình đang mặc.',
     vocab: ['穿|chuān|mặc', '衣服|yīfu|quần áo', '衬衫|chènshān|áo sơ mi', '汗衫|hànshān|áo thun', '毛衣|máoyī|áo len', '外套|wàitào|áo khoác', '校服|xiàofú|đồng phục', '裙子|qúnzi|váy', '牛仔裤|niúzǎikù|quần bò', '长裤|chángkù|quần dài', '短裤|duǎnkù|quần soóc', '长|cháng|dài', '短|duǎn|ngắn'],
@@ -385,7 +385,7 @@ const lessons = [
   },
   {
     n: 15, page: '61983794-b178-435f-8361-aa18fb5dfed7',
-    hz: '人体部位', vi: 'Các bộ phận cơ thể', big: '手',
+    hz: '人体部位', vi: 'Các bộ phận cơ thể tiếng Trung', short: 'Các bộ phận cơ thể', big: '手',
     desc: 'Easy Steps to Chinese 1 bài 15: các bộ phận cơ thể bằng tiếng Trung, cách tả ngoại hình với 长得, mắt to mũi cao tóc dài, có bài tập kèm đáp án.',
     lead: 'tên là 人体部位, nghĩa là các bộ phận cơ thể. Bài cuối của sách dạy gọi tên mắt, mũi, miệng, tay, chân, rồi dùng chúng để tả một người trông như thế nào.',
     vocab: ['眼睛|yǎnjing|mắt', '耳朵|ěrduo|tai', '鼻子|bízi|mũi', '嘴巴|zuǐba|miệng', '头|tóu|đầu', '头发|tóufa|tóc', '手|shǒu|tay', '腿|tuǐ|chân (đùi, cẳng chân)', '脚|jiǎo|bàn chân', '高|gāo|cao', '矮|ǎi|thấp', '长得|zhǎng de|trông (cao, thấp, đẹp...)', '什么样|shénme yàng|như thế nào'],

@@ -41,23 +41,29 @@ function article(book, l) {
   ].join('\n');
 }
 
-/** Tên và phần giới thiệu của bài học trên web. */
+/** Tên và phần giới thiệu của bài học trên web. `vi` là cụm từ người Việt hay gõ trên Google, `short` là tên ngắn trên ảnh bìa bài viết. */
 const lessonText = (book, l) => ({
-  title: `Bài ${l.n}: ${l.hz} - ${l.vi}`,
+  title: `Bài ${l.n}: ${l.vi} - ${l.hz}`,
   description: l.desc,
   content: `${l.desc}\n\nMột số từ trong bài: ${l.vocab.slice(0, 8).map((r) => { const [h, py, v] = r.split('|'); return `${h} (${py}) ${v}`; }).join(', ')}.`
 });
 const pageTitle = (book, l) => `${book.short} bài ${l.n}: ${l.vi} ${l.hz}`;
+
+/** Cụm từ hay tìm đứng trước; dài quá 60 chữ thì gọi tên sách ngắn, tránh bị Google cắt. */
+const seoTitle = (book, l, name) => {
+  const full = `${l.vi} - ${name}`;
+  return full.length <= 60 ? full : `${l.vi} - ${book.short} bài ${l.n}`;
+};
 
 const posts = (book) => book.lessons.map((l) => {
   const name = `${book.name} bài ${l.n}`;
   return {
     slug: book.slug(l.n), cover: `${book.slug(l.n)}.jpg`, category: book.series, order: l.n,
     title: `${name}: ${l.vi} (${l.hz}) - từ vựng, mẫu câu, bài tập`,
-    seoTitle: `${name}: ${l.artVi || l.vi} ${l.hz.replace(/（.）/g, '')}`,
-    description: l.desc, focusKeyword: name, coverAlt: `${name}: ${l.hz}, ${l.vi.toLowerCase()}`,
+    seoTitle: seoTitle(book, l, name),
+    description: l.desc, focusKeyword: name, coverAlt: `${name}: ${l.hz}, ${l.short.toLowerCase()}`,
     content: article(book, l),
-    art: { badge: `${book.name} · Unit ${Math.ceil(l.n / 3)}`, title: [`Bài ${l.n}`, l.artVi || l.vi], sub: 'Từ vựng · Mẫu câu · Bài tập', hanzi: l.big }
+    art: { badge: `${book.name} · Unit ${Math.ceil(l.n / 3)}`, title: [`Bài ${l.n}`, l.short], sub: 'Từ vựng · Mẫu câu · Bài tập', hanzi: l.big }
   };
 });
 

@@ -150,9 +150,46 @@ async function splitEasySteps() {
   console.log(`[migrate] ${key}: Easy Steps 1 có ${counts[0]} bài riêng, Easy Steps 2 có ${counts[1]} bài riêng`);
 }
 
+/**
+ * Đặt tên khoá đúng tên sách và tên bài theo cụm từ người Việt hay tìm trên Google (data/easySteps1.js, 2). Chạy 1 lần.
+ * Chỉ đổi chữ: id bài, file, tiến độ và điểm của học viên không đụng tới.
+ */
+async function renameEasySteps() {
+  const key = 'easy-steps-rename-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { fields } = require('../routes/posts');
+  const { posts } = require('../data/easyStepsKit');
+  const backup = [];
+  for (const no of [1, 2]) {
+    const book = require(`../data/easySteps${no}`);
+    const level = await db.find('levels', book.courseId);
+    if (!level) continue;
+    backup.push({ id: level.id, name: level.name, code: level.code });
+    await db.update('levels', level.id, { name: book.name, code: book.short });
+    for (const l of book.lessons) {
+      const lesson = await db.find('lessons', l.id);
+      if (!lesson) continue;
+      const { title } = lessonText(book, l);
+      backup.push({ id: l.id, title: lesson.title });
+      await db.update('lessons', l.id, { title, ...(lesson.autoSeo ? { autoSeo: { ...lesson.autoSeo, title } } : {}) });
+      const page = await db.find('htmlPages', l.page);
+      if (!page || page.lessonId !== l.id) continue;
+      await db.update('htmlPages', page.id, { title: pageTitle(book, l) });
+      await moveResults(page, { id: l.id, title }, pageTitle(book, l));
+    }
+    // Bài viết vừa đăng ở lần tách bài: chỉ thay tên bài, lấy lại nội dung dựng từ cùng dữ liệu.
+    for (const p of posts(book)) {
+      const post = (await db.findWhere('posts', (x) => x.slug === p.slug))[0];
+      if (post) await db.update('posts', post.id, { title: p.title, seoTitle: p.seoTitle, coverAlt: p.coverAlt, content: fields({ content: p.content }).content });
+    }
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString(), backup });
+  console.log(`[migrate] ${key}: xong`);
+}
+
 /** Vẽ lại ảnh bìa theo tên bài mới (ảnh admin tự tải lên được giữ). Chạy nền sau khi máy chủ mở cổng, 1 lần. */
 async function redrawSplitCovers() {
-  const key = 'easy-steps-split-covers-v1';
+  const key = 'easy-steps-split-covers-v2';
   const ran = await db.findWhere('migrations', (m) => m.key === key || m.key === 'easy-steps-split-v1');
   if (!ran.length || ran.some((m) => m.key === key)) return;
   const covers = require('./lessonCover');
@@ -163,4 +200,4 @@ async function redrawSplitCovers() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { splitEasySteps, redrawSplitCovers };
+module.exports = { splitEasySteps, renameEasySteps, redrawSplitCovers };
