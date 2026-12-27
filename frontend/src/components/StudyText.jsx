@@ -36,13 +36,14 @@ const toggle = (k) => {
 const subscribe = (f) => { listeners.add(f); return () => listeners.delete(f); };
 const useShow = (k) => useSyncExternalStore(subscribe, () => state[k]);
 
-export function Toggles() {
+/** withVi = false: nội dung chỉ có pinyin thì không hiện nút tiếng Việt. */
+export function Toggles({ withVi = true }) {
   const py = useShow('py');
   const vi = useShow('vi');
   return (
     <div className="mx-st-toggles">
       <button type="button" className={py ? 'on' : ''} aria-pressed={py} onClick={() => toggle('py')}>{py ? 'Ẩn pinyin' : 'Hiện pinyin'}</button>
-      <button type="button" className={vi ? 'on' : ''} aria-pressed={vi} onClick={() => toggle('vi')}>{vi ? 'Ẩn tiếng Việt' : 'Hiện tiếng Việt'}</button>
+      {withVi && <button type="button" className={vi ? 'on' : ''} aria-pressed={vi} onClick={() => toggle('vi')}>{vi ? 'Ẩn tiếng Việt' : 'Hiện tiếng Việt'}</button>}
     </div>
   );
 }
