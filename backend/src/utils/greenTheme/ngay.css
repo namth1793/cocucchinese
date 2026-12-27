@@ -1,6 +1,5 @@
 /* YCT 1 Bài 9 "Ngày tháng": thân bài đã xanh, chỉ còn thanh đầu trang và khung đỏ. */
 html:root{--peach:#EAF6FF;--peach2:#D3E0EF;--mint:#CFEBD6}
-html body .topbar{background:rgba(206,235,252,.95);color:#233B5D}
 html body .topbar .stp{background:#fff;border-color:#D3E0EF}
 html body .topbar .hb{border:2px solid #D3E0EF;color:#233B5D}
 html body .hb.on,html body .sbtn,html body .sbtn.red,html body .say,html body .wsel button.on{background:#2E9E44;border-color:#237A34;color:#fff}

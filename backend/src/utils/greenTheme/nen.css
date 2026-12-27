@@ -1,0 +1,8 @@
+/* Nền chung của MỌI bài học: trời xanh có mây ở đầu trang, đồi xanh lá và vàng ở chân trang, thanh đầu trang màu trời.
+ * Nền tối (body.dark) của các bộ đề giữ nguyên. Lúc in không có nền. */
+@media screen{
+html:root{background:none}
+html body:not(.dark){background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed;min-height:100vh}
+html body:not(.dark)::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60px 26px at 82% 9%,#fff 98%,transparent),radial-gradient(90px 34px at 88% 12%,#fff 98%,transparent),radial-gradient(50px 22px at 74% 13%,#fff 98%,transparent),radial-gradient(60% 18% at 8% 108%,#8BD66E 98%,transparent),radial-gradient(55% 16% at 60% 112%,#6CC653 98%,transparent),radial-gradient(40% 12% at 100% 106%,#F6D85A 98%,transparent)}
+html body:not(.dark) .topbar,html body:not(.dark) #top,html body:not(.dark) .hdr{background:rgba(206,235,252,.92);color:#233B5D}
+}

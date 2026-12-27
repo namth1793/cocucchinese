@@ -3,12 +3,12 @@ const assert = require('node:assert');
 const { Readable } = require('stream');
 const { exposeState } = require('../src/utils/exposeState');
 
-async function through(text, size) {
+async function through(text, size, page) {
   const buf = Buffer.from(text);
   const parts = [];
   for (let i = 0; i < buf.length; i += size) parts.push(buf.subarray(i, i + size));
   const out = [];
-  for await (const c of exposeState(Readable.from(parts))) out.push(c);
+  for await (const c of exposeState(Readable.from(parts), page)) out.push(c);
   return Buffer.concat(out).toString('utf8');
 }
 
@@ -33,10 +33,22 @@ test('file HSK 4 hiện tên bài theo giáo trình 3.0, phần bài khoá sách
   for (const size of [61, 5000, 1e6]) assert.strictEqual(await through(src, size), want);
 });
 
-test('khuôn nền cam đào đổi sang nền xanh, riêng HSK 1 giữ màu cũ', async () => {
-  const page = (title) => `<head><title>${title}</title><style>:root{\n--bg:#fdefe4;--surface:#ffffff}</style></head><body>学</body>`;
-  for (const title of ['Ôn tập HSK 3 Bài 2', 'Ôn tập YCT 1', 'HSK 4 上 · Bài 1', 'Ôn tập HSK 10']) {
-    assert.match(await through(page(title), 40), /<\/title><style>[^<]*html:root\{--bg:#EAF6FF/);
+test('mọi bài có nền trời mây, đồi xanh; khuôn nền cam đào đổi thêm nút xanh, kể cả HSK 1', async () => {
+  const page = (title, bg) => `<head><title>${title}</title><style>:root{\n--bg:${bg}}</style></head><body>学</body>`;
+  for (const title of ['Ôn tập HSK 3 Bài 2', 'Ôn tập YCT 1', 'HSK 4 上 · Bài 1', 'Ôn tập HSK 1 · Bài 2']) {
+    assert.match(await through(page(title, '#fdefe4'), 40), /<\/title><style>[^<]*#8BD66E[^<]*html:root\{--bg:#EAF6FF/);
   }
-  for (const title of ['Ôn tập HSK 1 · Bài 2', 'Ôn tập Bài 4']) assert.strictEqual(await through(page(title), 40), page(title));
+  const other = await through(page('Bài mới tải lên', '#a00'), 40);
+  assert.match(other, /<\/title><style>[^<]*#8BD66E/);
+  assert.doesNotMatch(other, /--bg:#EAF6FF/);
+  const price = page('HSK360 · Đăng ký & thanh toán khóa HSK1–HSK4', '#fff');
+  assert.strictEqual(await through(price, 40), price);
+});
+
+test('file HSK1 2.0 hiện tại giữ nguyên màu, bản tải lên sau thì theo nền chung', async () => {
+  const src = '<head><title>Ôn tập Bài 1</title><style>:root{\n--bg:#fdefe4}</style></head>';
+  const id = 'b0be1a43-a2f2-49bc-aa40-0e8e237fb0c4';
+  assert.strictEqual(await through(src, 40, { id, version: 1 }), src);
+  assert.match(await through(src, 40, { id, version: 2 }), /#8BD66E/);
+  assert.match(await through(src, 40, { id: 'bai-moi', version: 0 }), /#8BD66E/);
 });

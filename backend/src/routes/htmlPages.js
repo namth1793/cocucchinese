@@ -218,9 +218,9 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
       console.error(`[exam-set] Không khoá được từng đề trong file ${page.id}: khuôn file lạ.`);
       return res.status(403).send('Bộ đề này cần mở khoá. Vui lòng liên hệ Zalo 0971782882.');
     }
-    return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')])), head + file.head + set.head);
+    return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')]), page), head + file.head + set.head);
   }
-  return streamHtml(res, exposeState(file.stream), head + file.head);
+  return streamHtml(res, exposeState(file.stream, page), head + file.head);
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).

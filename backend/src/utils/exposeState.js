@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Transform, pipeline } = require('stream');
-const { greenTheme } = require('./greenTheme');
+const { greenTheme, keepsOwnLook } = require('./greenTheme');
 
 /**
  * Các chỗ sửa nhỏ trong file HTML lúc gửi đi. File gốc trên ổ đĩa không bị sửa.
@@ -16,7 +16,7 @@ const { greenTheme } = require('./greenTheme');
  * 4. Tên cũ của trung tâm (BRAND) còn trong nhiều file: đổi hết thành HSK360. Mẫu dài đứng trước mẫu ngắn.
  * 5. Khuôn "Sách bài tập" HSK 4 màu đỏ: đổi bảng màu sang xanh như các bài khác (xem workbookTheme.css).
  * 6. Tên bài ở đầu file HSK 4 đổi theo giáo trình 3.0 (HSK4_NAMES). Phần "Bài khóa sách (2.0)" và "Bài giảng" giữ nguyên.
- * 7. Khuôn màu cam đào, đỏ, trắng: đổi sang nền xanh (greenTheme.js).
+ * 7. Nền trời mây, đồi xanh cho mọi bài; khuôn màu cam đào, đỏ, trắng đổi sang xanh (greenTheme.js).
  */
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
 const EDITS = [
@@ -126,7 +126,7 @@ function renameHsk4(html) {
       (m, old, words) => `<h1>Bài ${no} · ${zh} — ${vi}</h1><p><span class="py">${py}</span>${words} (${old})`);
 }
 /** Giữ lại đoạn đầu file để sửa tên bài và bảng màu, phần sau cho chảy qua. */
-function fixHead() {
+function fixHead(page) {
   let head = Buffer.alloc(0);
   let done = false;
   const flushHead = () => {
@@ -134,7 +134,7 @@ function fixHead() {
     // Chỉ đọc đến chữ trọn vẹn cuối cùng: cắt ở dấu ">" để không bẻ đôi ký tự nhiều byte.
     const cut = head.lastIndexOf('>') + 1;
     const html = head.toString('utf8', 0, cut);
-    const theme = greenTheme(html);
+    const theme = keepsOwnLook(page) ? '' : greenTheme(html);
     let fixed = renameHsk4(html);
     if (fixed === null && !theme) return head;
     fixed = fixed === null ? html : fixed;
@@ -151,8 +151,9 @@ function fixHead() {
   });
 }
 
-function exposeState(source) {
-  const steps = [fixHead(), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
+/** page: bản ghi của file bài học (mã, phiên bản), để biết file nào giữ nguyên màu. */
+function exposeState(source, page) {
+  const steps = [fixHead(page), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];
