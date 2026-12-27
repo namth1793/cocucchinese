@@ -225,7 +225,7 @@ export default function MockQuestion({ number, question, section, value, onChang
           {review.correct === false && q.answer && typeof review.points !== 'number' && (
             <> · Đáp án đúng: <b>{q.type === 'judge' ? (q.answer === 'true' ? '✓ Đúng' : '✗ Sai') : q.answer.split('|')[0]}</b></>
           )}
-          {q.transcript && <QuestionTranscript text={q.transcript} />}
+          {q.transcript && <QuestionTranscript text={q.transcript} label={section?.skill && section.skill !== 'nghe' ? 'Câu này kèm pinyin' : undefined} />}
           {q.explanation && <div className="mx-analysis"><div className="mx-note-title">🔎 Phân tích đáp án</div><span style={{ whiteSpace: 'pre-wrap' }}>{q.explanation}</span></div>}
           {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div><StudyText text={q.hints} /></div>}
           {rubric.length > 0 && (review.practice ? <SelfRubric id={q.id} items={rubric} /> : !gradeSlot && <Rubric items={rubric} parts={review.parts} />)}

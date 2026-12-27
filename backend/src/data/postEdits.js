@@ -35,5 +35,20 @@ module.exports = [
     before: 'hiện đi theo 20 bài của sách cũ, mỗi bài ghép thêm từ, ngữ pháp và bài khoá của phần 3.0.',
     replace: 'đặt tên bài theo sách 3.0. Mỗi bài có bài khoá, từ mới của phần 3.0 và cả phần bài cùng số trong sách cũ.'
   },
+  {
+    key: 'post-edit-cau-truc-link-bo-de', slug: 'cau-truc-de-thi-hsk-3-0',
+    before: '<h2>Làm quen với đề trước ngày thi</h2>',
+    add: '<p>Làm thử đề đúng cấu trúc này: <a href="/bai-viet/de-thi-hsk-3-0">tổng hợp đề thi HSK 3.0</a>, <a href="/bai-viet/de-thi-hsk-3">10 đề HSK 3</a>, <a href="/bai-viet/de-thi-hsk-4">10 đề HSK 4</a>, có file nghe và đáp án.</p>\n\n'
+  },
+  {
+    key: 'post-edit-meo-hsk-3-link-bo-de', slug: 'meo-thi-hsk-3',
+    before: '<h2>Ôn tiếp ở đâu?</h2>',
+    add: '<p>Áp dụng ngay các mẹo trên vào <a href="/bai-viet/de-thi-hsk-3">10 đề thi HSK 3 có đáp án</a>, làm trên web, tính giờ từng phần.</p>\n\n'
+  },
+  {
+    key: 'post-edit-nghe-hsk-3-link-bo-de', slug: 'luyen-nghe-hsk-3',
+    before: '<h2>Làm tiếp</h2>',
+    add: '<p>Muốn nghe trọn 30 câu như khi thi, bạn mở <a href="/bai-viet/de-thi-hsk-3">bộ đề thi HSK 3 mới có file nghe</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];

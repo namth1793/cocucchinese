@@ -133,7 +133,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
             <ul>
               {info.stages && <>
                 <li><b>Thi lần lượt {info.stages.map((x) => `${SKILL_LABELS[x.skill]} ${x.minutes} phút`).join(' → ')}.</b> Hết giờ phần nào thì tự sang phần sau, không quay lại được.</li>
-                <li>Bài nghe tự phát một lần từ đầu đến cuối, không dừng, không tua lại. Câu hỏi phần nghe 2 và 3 chỉ đọc trong bài nghe, trên màn hình chỉ có đáp án A B C D.</li>
+                <li>Bài nghe tự phát một lần từ đầu đến cuối, không dừng, không tua lại. Câu hỏi phần lớn chỉ đọc trong bài nghe, trên màn hình chỉ có tranh hoặc đáp án.</li>
               </>}
               <li>Đồng hồ bắt đầu chạy khi bấm "Bắt đầu" và không dừng khi thoát ra.</li>
               {guest
@@ -515,11 +515,13 @@ export default function MockExamRoom() {
           {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} pinned={pinAudio} onPin={() => setPinAudio((v) => !v)} />}
           <div className="mx-progress"><div style={{ width: `${(answeredCount / open.length) * 100}%` }} /></div>
           {stage ? (
-            <div ref={scrollRef} className={`mx-q-scroll mx-scale mx-page ${hasPassage ? 'two' : ''}`}>
-              {hasPassage && (
+            <div ref={scrollRef} className={`mx-q-scroll mx-scale mx-page ${hasPassage || bank.length ? 'two' : ''}`}>
+              {hasPassage ? (
                 <div className="mx-page-col">
                   <PassageCard section={item.section}>{bank.length > 0 && <OptionBank options={bank} />}</PassageCard>
                 </div>
+              ) : bank.length > 0 && (
+                <div className="mx-page-col mx-bank-col"><OptionBank options={bank} /></div>
               )}
               <div className="mx-page-col">
                 {secItems.map((f) => (
@@ -533,7 +535,7 @@ export default function MockExamRoom() {
                       flagged={flags.includes(f.q.id)}
                       onFlag={() => toggleFlag(f.q.id)}
                       onRecorded={recordFor(f.q.id)}
-                      hideBank={hasPassage}
+                      hideBank
                     />
                   </div>
                 ))}

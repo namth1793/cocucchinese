@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -161,6 +161,7 @@ async function start() {
   await lockExamSets().catch((e) => console.error('[migrate] khoá bộ đề lỗi:', e.message));
   await seedHskk6Exam().catch((e) => console.error('[migrate] nạp đề HSKK 6 lỗi:', e.message));
   await seedHsk6Set().catch((e) => console.error('[migrate] nạp bộ đề HSK 6 lỗi:', e.message));
+  await seedHsk34Set().catch((e) => console.error('[migrate] nạp bộ đề HSK 3, HSK 4 lỗi:', e.message));
   await seedHskk6Lessons().catch((e) => console.error('[migrate] tạo bài hướng dẫn HSKK 6 lỗi:', e.message));
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
   // Mail báo điểm + nhắc học khi nghỉ 3 ngày.

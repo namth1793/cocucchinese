@@ -525,6 +525,19 @@
 .mx-bank.list > div + div { border-top: 1px solid var(--line); }
 .mx-bank.list span { font-weight: 800; font-size: 19px; color: var(--ink); }
 .mx-passage .mx-bank { margin: 14px 0 4px; }
+/* Bộ tranh / từ / câu A–F dùng chung cả trang: hiện 1 lần, màn hẹp thì ghim ở trên khi cuộn. */
+.mx-bank-col .mx-bank { margin: 0; background: var(--surface); }
+.mx-bank-col .mx-bank:not(.list) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mx-bank-col .mx-bank:not(.list) > div { border-bottom: 1px solid var(--line); }
+.mx-bank-col .mx-bank img { max-height: none; width: 100%; }
+.mx-page.two .mx-keys { flex-wrap: nowrap; gap: 6px; }
+.mx-page.two .mx-keys .mx-opt { flex: 1 1 0; min-width: 0; max-width: 56px; padding-left: 0; padding-right: 0; justify-content: center; }
+.mx-text-long.one { min-height: 110px; }
+@media (max-width: 1279px) {
+  .mx-bank-col { position: sticky; top: 0; z-index: 3; margin-bottom: 14px; max-height: 42vh; overflow-y: auto; background: var(--surface); }
+  .mx-bank-col .mx-bank:not(.list) > div { padding: 4px; }
+  .mx-bank-col .mx-bank img { max-height: 17vh; }
+}
 @media (min-width: 1280px) {
   .mx-page.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; overflow: hidden; }
   .mx-page.two .mx-page-col { min-height: 0; overflow-y: auto; }
