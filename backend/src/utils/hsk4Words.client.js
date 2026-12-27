@@ -1,49 +1,49 @@
 /* Chạy BÊN TRONG file HTML bài học (nối vào cuối file - xem resultCapture.js).
  * Khuôn HSK 4, thẻ từ mới: ngay dưới chữ to có thêm chữ nhỏ chạy từng nét theo thứ tự viết, hết chữ này tới chữ kia
  * rồi lặp lại. Chỉ chạy khi thẻ đang ở trên màn hình; chạm vào thì chạy lại từ đầu.
- * Cuối thẻ có thêm từ đồng nghĩa và từ hay nhầm (dữ liệu: backend/src/data/wordNotes/hsk4-<số bài>.json).
- * Mới bật cho các bài trong LESSONS. */
+ * Cuối thẻ có thêm từ đồng nghĩa và cách phân biệt (dữ liệu: backend/src/data/wordNotes/hsk4-<số bài>.json).
+ * Chữ chạy nét có ở mọi bài của khuôn; từ đồng nghĩa chỉ có ở các bài trong NOTES. */
 (function () {
-  var LESSONS = [1];
+  var NOTES = [1];
   var no = (/^HSK4 · Bài (\d+) · /.exec(document.title) || [])[1];
   var view = document.getElementById('view'), lt = document.querySelector('.hdr .lt');
-  if (!window.__hskShow || !view || !lt || LESSONS.indexOf(Number(no)) < 0 || lt.textContent.indexOf('từ bổ sung HSK4 3.0') < 0) return;
-  notes();
+  if (!window.__hskShow || !view || !lt || !no || lt.textContent.indexOf('từ bổ sung HSK4 3.0') < 0) return;
+  if (NOTES.indexOf(Number(no)) >= 0) notes();
   if (!Element.prototype.animate || !window.IntersectionObserver || window.__hskStrokes) return;
   window.__hskStrokes = true;
 
-  /** Từ đồng nghĩa, từ hay nhầm ở cuối mỗi thẻ từ. */
+  /** Từ đồng nghĩa và cách phân biệt ở cuối mỗi thẻ từ. */
   function notes() {
     if (window.__hskNotes) return;
     window.__hskNotes = true;
-    fetch('/api/word-notes/hsk4-' + no).then(function (r) {
+    fetch('/api/word-notes/hsk4-' + no + '?v=2').then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (list) {
       var st = document.createElement('style');
       st.textContent = '.hsknote{margin:.45rem 0 0;padding:.45rem .7rem;border-radius:.7rem;background:#F1F9F4;border:1px solid #CFE8D7;font-size:.92rem;line-height:1.55}'
-        + '.hsknote b{color:#1F7A34;font-size:.85rem}.hsknote.w b{color:#9A5B00}'
-        + '.hsknote.w{background:#FFF8E6;border-color:#F2DDA6}.hsknote .hz{font-size:1.25em;color:var(--navy)}.hsknote i{font-style:normal;white-space:nowrap;color:#C00000;font-weight:600}';
+        + '.hsknote b{color:#1F7A34;font-size:.85rem}.hsknote .hz{font-size:1.25em;color:var(--navy)}'
+        + '.hsknote i{font-style:normal;white-space:nowrap;color:#C00000;font-weight:600}.hsknote div{margin-top:.15rem}';
       document.head.appendChild(st);
       var put = function (to, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; to.appendChild(e); };
-      var block = function (to, cls, label, rows, gap) {
-        if (!rows || !rows.length) return;
-        var d = document.createElement('div');
-        d.className = 'hsknote' + cls;
-        put(d, 'b', '', label + ' ');
-        rows.forEach(function (r, i) {
+      var note = function (n) {
+        var d = document.createElement('div'), how = document.createElement('div');
+        d.className = 'hsknote';
+        put(d, 'b', '', '🔁 Đồng nghĩa: ');
+        n.dn.forEach(function (r, i) {
           if (i) d.appendChild(document.createTextNode(' · '));
           put(d, 'span', 'hz', r[0]); d.appendChild(document.createTextNode(' '));
-          put(d, 'i', '', r[1]); d.appendChild(document.createTextNode(gap + r[2]));
+          put(d, 'i', '', r[1]); d.appendChild(document.createTextNode(' ' + r[2]));
         });
-        to.appendChild(d);
+        put(how, 'b', '', 'Phân biệt: ');
+        how.appendChild(document.createTextNode(n.pb));
+        d.appendChild(how);
+        return d;
       };
       var fill = function () {
         [].forEach.call(view.querySelectorAll('.vc'), function (card) {
           var ex = card.querySelector('.ex'), n = ex && list[ex.getAttribute('data-k')];
-          if (!n || card.querySelector('.hsknote')) return;
-          block(ex.parentNode, '', '🔁 Đồng nghĩa:', n.dn, ' ');
-          block(ex.parentNode, ' w', '⚠️ Dễ nhầm:', n.nl, ': ');
+          if (n && !card.querySelector('.hsknote')) ex.parentNode.appendChild(note(n));
         });
       };
       new MutationObserver(fill).observe(view, { childList: true });
