@@ -465,6 +465,38 @@ async function retitleExamLessons() {
 }
 
 /**
+ * Viết lại 3 bài ôn thi vào 10 chuyên, thi THPT và phần giới thiệu ở 3 bộ đề, 2 khoá (data/examPrepV2.js). Chạy 1 lần;
+ * chỗ nào quản trị đã sửa khác bản cũ thì giữ nguyên.
+ */
+async function rewriteExamPrep() {
+  const { key, posts, lessons, courses } = require('./data/examPrepV2');
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { fields } = require('./routes/posts');
+  const { hash } = require('./services/lessonSeoWriter');
+  const { posts: old } = require('./data/dailyPosts/2026-12-26-3');
+  const skipped = [];
+  for (const { slug, content, ...meta } of posts) {
+    const post = (await db.findWhere('posts', (p) => p.slug === slug))[0];
+    const before = fields({ content: old.find((p) => p.slug === slug).content }).content;
+    if (post && post.content === before) await db.update('posts', post.id, { ...meta, content: fields({ content }).content });
+    else skipped.push(slug);
+  }
+  for (const { id, from, content } of lessons) {
+    const lesson = await db.find('lessons', id);
+    if (lesson && lesson.content === from) {
+      await db.update('lessons', id, { content, autoSeo: { ...lesson.autoSeo, content: hash(content) } });
+    } else skipped.push(id);
+  }
+  for (const { id, from, description } of courses) {
+    const course = await db.find('levels', id);
+    if (course && course.description === from) await db.update('levels', id, { description });
+    else skipped.push(id);
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: xong${skipped.length ? `, bỏ qua ${skipped.join(', ')}` : ''}`);
+}
+
+/**
  * Đề "HSK2 ĐỀ SỐ 1" (nội dung là đề HSK 2) bị xếp nhầm vào phòng HSK 3 -> chuyển về phòng HSK 2. Chạy 1 lần;
  * admin đã tự đổi phòng hoặc đổi tên đề thì giữ nguyên.
  */
@@ -627,4 +659,4 @@ async function renameInHtml(page) {
   }
 }
 
-module.exports = { renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

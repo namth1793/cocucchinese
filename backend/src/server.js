@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -163,7 +163,8 @@ async function start() {
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
     .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message))
     .then(renameDeLesson).catch((e) => console.error('[migrate] đổi tên bài 的 地 得 lỗi:', e.message))
-    .then(retitleExamLessons).catch((e) => console.error('[migrate] đổi tên bộ đề thi vào 10, THPT lỗi:', e.message));
+    .then(retitleExamLessons).catch((e) => console.error('[migrate] đổi tên bộ đề thi vào 10, THPT lỗi:', e.message))
+    .then(rewriteExamPrep).catch((e) => console.error('[migrate] viết lại bài ôn thi vào 10, THPT lỗi:', e.message));
 }
 
 start();
