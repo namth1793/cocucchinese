@@ -25,5 +25,10 @@ module.exports = [
     before: '<a href="/lessons/30079c81-730a-48ca-8f0c-6a0321023bd6">bài 4: <span lang="zh">我有两个孩子</span></a>',
     replace: '<a href="/bai-viet/hsk-1-bai-4">bài 4: <span lang="zh">我有两个孩子</span></a>'
   },
+  {
+    key: 'post-edit-giao-trinh-hsk-4-bai-11-20', slug: 'giao-trinh-hsk-4',
+    before: '<h2>Khác gì giáo trình chuẩn HSK 4 cũ?</h2>',
+    add: `<p>Học thử từng bài của tập 2, có từ vựng, ngữ pháp và bài tập kèm đáp án: ${require('./hsk4Lessons').lessons.map((l) => `<a href="/bai-viet/hsk-4-bai-${l.n}">bài ${l.n}</a>`).join(', ')}.</p>\n\n`
+  },
   ...require('./boyaBookEdits')
 ];
