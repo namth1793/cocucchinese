@@ -1,0 +1,2254 @@
+{
+ "id": "hsk-6-de-5",
+ "title": "HSK 6 (HSK 3.0) – Đề mô phỏng số 5",
+ "description": "82 câu, đúng cấu trúc và thời gian của đề HSK 6 mới: 听力 40 câu, 阅读 40 câu, 书写 2 bài.\nPhần nói (口语) nằm ở phòng thi HSKK 6, đề luyện số 6.",
+ "examLevel": "hsk-6",
+ "durationMinutes": 115,
+ "passPercent": 60,
+ "free": true,
+ "stages": [
+  {
+   "skill": "nghe",
+   "minutes": 30,
+   "audio": "nghe.mp3"
+  },
+  {
+   "skill": "doc",
+   "minutes": 40
+  },
+  {
+   "skill": "viet",
+   "minutes": 45
+  }
+ ],
+ "sections": [
+  {
+   "id": "l5-1",
+   "part": "听力 第一部分",
+   "title": "听力 第一部分 · 1–8",
+   "skill": "nghe",
+   "instruction": "请选出与所听内容一致的一项。",
+   "audioStart": 13.06,
+   "questions": [
+    {
+     "id": "q1",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "果子的总数增加了"
+      },
+      {
+       "key": "B",
+       "text": "猴子们只看到了眼前"
+      },
+      {
+       "key": "C",
+       "text": "养猴的人非常富有"
+      },
+      {
+       "key": "D",
+       "text": "猴子们不喜欢吃果子"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“总数一个也没有增加”: bầy khỉ chỉ thấy cái lợi trước mắt.",
+     "audioStart": 20.9,
+     "audioEnd": 45.12,
+     "transcript": "古时候，有个人养了一大群猴子。\n[py] Gǔshíhòu, yǒu gèrén yǎng le yídàqún hóuzi.\n[vi] Thời xưa, có một người nuôi một đàn khỉ lớn.\n因为粮食不够了，他对猴子们说：“以后早上给你们三个果子，晚上给四个。”\n[py] Yīnwèi liángshí búgòu le, tā duì hóuzi men shuō: “Yǐhòu zǎoshàng gěi nǐmen sāngè guǒzi, wǎnshàng gěi sìgè.”\n[vi] Vì lương thực không đủ, ông nói với bầy khỉ: “Sau này buổi sáng cho các ngươi ba quả, buổi tối cho bốn quả.”\n猴子们听了，气得又蹦又跳。\n[py] Hóuzi men tīng le, qì de yòu bèng yòu tiào.\n[vi] Bầy khỉ nghe xong, tức đến nhảy chồm chồm.\n他马上改口说：“那么早上四个，晚上三个，怎么样？”\n[py] Tā mǎshàng gǎikǒushuō: “Nàme zǎoshàng sìgè, wǎnshàng sāngè, zěnmeyàng?”\n[vi] Ông lập tức đổi lời: “Vậy sáng bốn quả, tối ba quả, được không?”\n猴子们高兴极了。\n[py] Hóuzi men gāoxìng jíle.\n[vi] Bầy khỉ vui mừng hết sức.\n其实，总数一个也没有增加。\n[py] Qíshí, zǒngshù yígè yě méiyǒu zēngjiā.\n[vi] Thực ra, tổng số không hề tăng thêm quả nào."
+    },
+    {
+     "id": "q2",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "小盘子能让人少吃"
+      },
+      {
+       "key": "B",
+       "text": "大盘子的菜更好吃"
+      },
+      {
+       "key": "C",
+       "text": "吃饭时应该闭上眼睛"
+      },
+      {
+       "key": "D",
+       "text": "眼睛不好的人吃得少"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Đĩa nhỏ trông đầy nên “更容易满足”, nhờ đó ăn ít hơn.",
+     "audioStart": 56.11,
+     "audioEnd": 81.3,
+     "transcript": "想少吃一点儿，不妨先换个小盘子。\n[py] Xiǎng shǎo chī yìdiǎn'ér, bùfáng xiān huàn gè xiǎopánzi.\n[vi] Muốn ăn ít đi, chi bằng thử đổi đĩa nhỏ trước.\n研究人员发现，同样多的饭菜，放在大盘子里显得很少，人们会不知不觉地多盛一些；放在小盘子里就显得很满，吃完以后心理上更容易满足。\n[py] Yánjiū rényuán fāxiàn, tóngyàng duō de fàncài, fàngzài dà pánzi lǐ xiǎnde hěnshǎo, rénmen huì bùzhībùjué de duō chéng yìxiē; fàngzài xiǎopánzi lǐ jiù xiǎnde hěn mǎn, chī wán yǐhòu xīnlǐ shàng gèng róngyì mǎnzú.\n[vi] Các nhà nghiên cứu phát hiện, cùng lượng thức ăn, đặt trong đĩa lớn trông rất ít, người ta vô thức lấy thêm; đặt trong đĩa nhỏ lại trông rất đầy, ăn xong về tâm lý dễ thỏa mãn hơn.\n可见，我们吃多少，不光由肚子决定，也受眼睛的影响。\n[py] Kějiàn, wǒmen chī duōshǎo, bùguāng yóu dǔzi juédìng, yě shòu yǎnjīng de yǐngxiǎng.\n[vi] Có thể thấy, chúng ta ăn bao nhiêu không chỉ do cái bụng quyết định mà còn chịu ảnh hưởng của đôi mắt."
+    },
+    {
+     "id": "q3",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "泡脚时间越长越好"
+      },
+      {
+       "key": "B",
+       "text": "水的温度越高越好"
+      },
+      {
+       "key": "C",
+       "text": "饭后不要马上泡脚"
+      },
+      {
+       "key": "D",
+       "text": "泡脚会让人睡不着"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“刚吃完饭不宜马上泡，最好等一个小时”.",
+     "audioStart": 92.28,
+     "audioEnd": 118.73,
+     "transcript": "睡前用热水泡泡脚，能促进血液循环，让人放松下来，睡得更香。\n[py] Shuìqiányòng rèshuǐ pàopào jiǎo, néng cùjìn xuèyèxúnhuán, ràng rén fàngsōng xiàlái, shuì de gèng xiāng.\n[vi] Trước khi ngủ ngâm chân nước nóng giúp thúc đẩy tuần hoàn máu, làm người ta thả lỏng, ngủ ngon hơn.\n不过，泡脚也有讲究。\n[py] Búguò, pào jiǎo yě yǒu jiǎngjiū.\n[vi] Tuy nhiên, ngâm chân cũng có quy tắc.\n水温四十度左右最合适，时间不要超过二十分钟。\n[py] Shuǐwēn sìshídù zuǒyòu zuìhéshì, shíjiān búyào chāoguò èrshífēnzhōng.\n[vi] Nhiệt độ nước khoảng 40 độ là hợp nhất, thời gian đừng quá hai mươi phút.\n刚吃完饭不宜马上泡，最好等一个小时。\n[py] Gāng chīwánfàn bùyí mǎshàng pào, zuìhǎo děng yígè xiǎoshí.\n[vi] Vừa ăn xong không nên ngâm ngay, tốt nhất chờ một tiếng.\n有糖尿病的人对温度不敏感，容易被烫伤，要特别小心。\n[py] Yǒu tángniàobìng de rén duì wēndù bù mǐngǎn, róngyì bèi tàngshāng, yào tèbié xiǎoxīn.\n[vi] Người bị tiểu đường không nhạy với nhiệt độ, dễ bị bỏng, cần đặc biệt cẩn thận."
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "老马钓到了三条大鱼"
+      },
+      {
+       "key": "B",
+       "text": "老马的太太喜欢钓鱼"
+      },
+      {
+       "key": "C",
+       "text": "鱼店老板不愿意卖鱼"
+      },
+      {
+       "key": "D",
+       "text": "老马的鱼是买来的"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Ông không câu được con nào nên vào tiệm mua.",
+     "audioStart": 129.72,
+     "audioEnd": 156.55,
+     "transcript": "老马钓了一天鱼，一条也没钓到。\n[py] Lǎomǎ diào le yìtiān yú, yìtiáo yě méi diàodào.\n[vi] Lão Mã câu cá cả ngày mà không được con nào.\n回家的路上，他走进一家鱼店，对老板说：“请你站在那边，把三条大鱼扔给我。”\n[py] Huíjiā de lùshàng, tā zǒujìn yìjiā yú diàn, duì lǎobǎn shuō: “Qǐng nǐ zhàn zài nàbiān, bǎ sāntiáo dàyú rēnggěi wǒ.”\n[vi] Trên đường về, ông vào một tiệm cá, nói với chủ quán: “Anh đứng bên kia, ném ba con cá to cho tôi.”\n老板觉得奇怪：“为什么要扔呢？”\n[py] Lǎobǎn juéde qíguài: “Wèishénme yào rēng ne?”\n[vi] Chủ quán thấy lạ: “Sao phải ném?”\n老马回答：“这样，我回家就可以跟太太说，这三条鱼都是我亲手接住的。\n[py] Lǎomǎ huídá: “Zhèyàng, wǒ huíjiā jiù kěyǐ gēn tàitài shuō, zhèsāntiáo yú dōu shì wǒ qīnshǒu jiēzhù de.\n[vi] Lão Mã đáp: “Như thế, về nhà tôi có thể nói với bà xã, ba con cá này đều do chính tay tôi bắt được.\n我虽然不会钓鱼，但是从来不撒谎。”\n[py] Wǒ suīrán búhuì diàoyú, dànshì cóngláibù sāhuǎng.”\n[vi] Tôi tuy không biết câu cá nhưng chưa bao giờ nói dối.”"
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "双肩包是在服务台丢的"
+      },
+      {
+       "key": "B",
+       "text": "包里只有一台电脑"
+      },
+      {
+       "key": "C",
+       "text": "领包的时候要说明物品特点"
+      },
+      {
+       "key": "D",
+       "text": "服务台二十四小时有人"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“领取的时候，需要说明包里物品的特点”.",
+     "audioStart": 167.54,
+     "audioEnd": 193.74,
+     "transcript": "各位旅客请注意。\n[py] Gèwèi lǚkè qǐng zhùyì.\n[vi] Xin quý khách chú ý.\n有旅客在二号候车室的座位上捡到一个黑色双肩包，包里有一台笔记本电脑、一本护照和一件外套。\n[py] Yǒu lǚkè zài èrhào hòuchēshì de zuòwèi shàng jiǎn dào yígè hēisè shuāngjiānbāo, bāo lǐ yǒu yìtái bǐjìběndiànnǎo, yìběn hùzhào hé yíjiàn wàitào.\n[vi] Có hành khách nhặt được một ba lô màu đen trên ghế ở phòng chờ số 2, trong có một máy tính xách tay, một hộ chiếu và một áo khoác.\n请失主带上身份证件，到一楼的服务台领取。\n[py] Qǐng shīzhǔ dàishàng shēnfènzhèngjiàn, dào yìlóu de fúwùtái lǐngqǔ.\n[vi] Mời người mất mang giấy tờ tùy thân đến quầy phục vụ tầng một để nhận.\n领取的时候，需要说明包里物品的特点。\n[py] Lǐngqǔ de shíhòu, xūyào shuōmíng bāo lǐ wùpǐn de tèdiǎn.\n[vi] Khi nhận cần nói rõ đặc điểm đồ vật trong túi.\n服务台的工作时间是早上六点到晚上十一点。\n[py] Fúwùtái de gōngzuò shíjiān shì zǎoshàng liùdiǎn dào wǎnshàng shíyìdiǎn.\n[vi] Giờ làm việc của quầy từ 6 giờ sáng đến 11 giờ đêm."
+    },
+    {
+     "id": "q6",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "迟到的学生越来越多"
+      },
+      {
+       "key": "B",
+       "text": "学校的大钟经常出问题"
+      },
+      {
+       "key": "C",
+       "text": "学校取消了下午的课"
+      },
+      {
+       "key": "D",
+       "text": "孩子们学会了自己管理时间"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Các em tự xem giờ, và “迟到的学生反而比过去少了”.",
+     "audioStart": 204.72,
+     "audioEnd": 229.14,
+     "transcript": "本市实验小学最近取消了上下课的铃声。\n[py] Běnshì shíyàn xiǎoxué zuìjìn qǔxiāo le shàng xiàkè de língshēng.\n[vi] Trường tiểu học Thực nghiệm của thành phố gần đây đã bỏ chuông vào lớp và tan lớp.\n校长介绍，过去学生听见铃声才往教室跑，既紧张又不安全。\n[py] Xiàozhǎng jièshào, guòqù xuéshēng tīngjiàn língshēng cái wǎng jiàoshì pǎo, jì jǐnzhāng yòu bù ānquán.\n[vi] Hiệu trưởng cho biết, trước đây học sinh nghe chuông mới chạy về lớp, vừa căng thẳng vừa không an toàn.\n现在，每层楼都挂着大钟，孩子们自己看时间，提前两分钟回到座位上。\n[py] Xiànzài, měi cénglóu dōu guà zhe dàzhōng, háizi men zìjǐ kàn shíjiān, tíqián liǎngfēnzhōng huídào zuòwèi shàng.\n[vi] Giờ mỗi tầng đều treo đồng hồ lớn, các em tự xem giờ, về chỗ trước hai phút.\n刚开始总有人迟到，一个月以后，迟到的学生反而比过去少了。\n[py] Gāng kāishǐ zǒng yǒurén chídào, yígèyuè yǐhòu, chídào de xuéshēng fǎn'ér bǐ guòqù shǎo le.\n[vi] Lúc đầu luôn có người đi muộn, một tháng sau, học sinh đi muộn trái lại ít hơn trước."
+    },
+    {
+     "id": "q7",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "变色龙用颜色表达心情"
+      },
+      {
+       "key": "B",
+       "text": "变色龙生气时变成绿色"
+      },
+      {
+       "key": "C",
+       "text": "变色龙的眼睛看不远"
+      },
+      {
+       "key": "D",
+       "text": "变色龙不受温度影响"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“它变色更多是为了表达心情”.",
+     "audioStart": 240.13,
+     "audioEnd": 268.85,
+     "transcript": "很多人以为，变色龙改变颜色是为了躲避敌人。\n[py] Hěnduō rén yǐwéi, biànsèlóng gǎibiàn yánsè shì wèile duǒbì dírén.\n[vi] Nhiều người tưởng tắc kè hoa đổi màu để trốn kẻ thù.\n科学家发现，它变色更多是为了表达心情。\n[py] Kēxuéjiā fāxiàn, tā biànsè gèng duō shì wèile biǎodá xīnqíng.\n[vi] Các nhà khoa học phát hiện, nó đổi màu phần nhiều là để thể hiện tâm trạng.\n平静的时候，它是绿色的；生气或者打架的时候，颜色会变得又红又亮。\n[py] Píngjìng de shíhòu, tā shì lǜsè de; shēngqì huòzhě dǎjià de shíhòu, yánsè huì biànde yòu hóng yòu liàng.\n[vi] Lúc bình tĩnh nó màu xanh lá; lúc tức giận hoặc đánh nhau, màu sẽ trở nên vừa đỏ vừa sáng.\n温度也有影响，天冷时它的颜色变深，好多吸收一些热量。\n[py] Wēndù yě yǒu yǐngxiǎng, tiānlěng shí tā de yánsè biàn shēn, hǎoduō xīshōu yìxiē rèliàng.\n[vi] Nhiệt độ cũng có ảnh hưởng, trời lạnh màu của nó đậm lên để hấp thụ thêm nhiệt.\n另外，它的两只眼睛可以同时看不同的方向。\n[py] Lìngwài, tā de liǎngzhǐ yǎnjīng kěyǐ tóngshí kàn bùtóng de fāngxiàng.\n[vi] Ngoài ra, hai mắt của nó có thể cùng lúc nhìn hai hướng khác nhau."
+    },
+    {
+     "id": "q8",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "梯田的历史不到一百年"
+      },
+      {
+       "key": "B",
+       "text": "冬天的梯田吸引很多摄影者"
+      },
+      {
+       "key": "C",
+       "text": "村庄位于山顶的森林里"
+      },
+      {
+       "key": "D",
+       "text": "梯田建在平坦的地方"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“每年冬天，田里灌满了水……吸引了大批摄影爱好者”.",
+     "audioStart": 279.84,
+     "audioEnd": 306.53,
+     "transcript": "云南的哈尼梯田已经有一千三百多年的历史。\n[py] Yúnnán de hāní tītián yǐjīng yǒu yìqiānsānbǎiduōnián de lìshǐ.\n[vi] Ruộng bậc thang Hà Nhì ở Vân Nam đã có hơn 1.300 năm lịch sử.\n哈尼族人在陡峭的山坡上开出一层层水田，最多的有三千多级，像登天的楼梯。\n[py] Hānízú rén zài dǒuqiào de shānpō shàng kāichū yìcéngcéng shuǐtián, zuì duō de yǒu sānqiānduō jí, xiàng dēngtiān de lóutī.\n[vi] Người Hà Nhì khai khẩn từng tầng ruộng nước trên sườn núi dốc, nơi nhiều nhất có hơn 3.000 bậc, như cầu thang lên trời.\n山顶的森林储存雨水，水先流过村庄，再流进梯田，最后汇入山下的河。\n[py] Shāndǐng de sēnlín chǔcún yǔshuǐ, shuǐ xiān liúguò cūnzhuāng, zài liújìn tītián, zuìhòu huìrù shānxià de hé.\n[vi] Rừng trên đỉnh núi trữ nước mưa, nước chảy qua làng trước, rồi vào ruộng bậc thang, cuối cùng đổ vào con sông dưới núi.\n每年冬天，田里灌满了水，像无数面镜子，吸引了大批摄影爱好者。\n[py] Měinián dōngtiān, tiánlǐ guànmǎn le shuǐ, xiàng wúshùmiàn jìngzi, xīyǐn le dàpī shèyǐng àihàozhě.\n[vi] Mỗi mùa đông, ruộng đầy nước, như vô số tấm gương, thu hút đông đảo người yêu nhiếp ảnh."
+    }
+   ],
+   "audioEnd": 317.52
+  },
+  {
+   "id": "l5-9",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 9–11",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 324.67,
+   "questions": [
+    {
+     "id": "q9",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "骑的毛驴受惊了"
+      },
+      {
+       "key": "B",
+       "text": "想向韩愈请教"
+      },
+      {
+       "key": "C",
+       "text": "专心思考诗句"
+      },
+      {
+       "key": "D",
+       "text": "没听到路人的提醒"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 贾岛为什么闯进了官员的队伍？\nÔng mải làm động tác đẩy, gõ nên “全然没有留意到迎面而来的仪仗队”.",
+     "audioStart": 400.54,
+     "audioEnd": 405.48
+    },
+    {
+     "id": "q10",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "邀请他去家中"
+      },
+      {
+       "key": "B",
+       "text": "与他一起思考"
+      },
+      {
+       "key": "C",
+       "text": "对他作出惩罚"
+      },
+      {
+       "key": "D",
+       "text": "劝他放弃写诗"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 韩愈了解情况以后有什么反应？\n“非但没有怪罪，反而饶有兴致地停下来与贾岛一同琢磨”.",
+     "audioStart": 416.07,
+     "audioEnd": 421.27
+    },
+    {
+     "id": "q11",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "更符合生活实际"
+      },
+      {
+       "key": "B",
+       "text": "读起来更加顺口"
+      },
+      {
+       "key": "C",
+       "text": "动作比推更有力"
+      },
+      {
+       "key": "D",
+       "text": "用声音突出安静"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 韩愈认为“敲”字更好的理由是什么？\n“忽有一声轻响，更能衬托出环境的幽静”.",
+     "audioStart": 431.86,
+     "audioEnd": 437.77
+    }
+   ],
+   "transcript": "唐代诗人贾岛以作诗严谨著称，为了斟酌一个字，常常数日寝食不安。\n[py] Tángdài shīrén Jiǎdǎo yǐ zuòshī yánjǐn zhùchēng, wèile zhēnzhuó yígè zì, chángcháng shùrì qǐnshíbù'ān.\n[vi] Nhà thơ đời Đường Giả Đảo nổi tiếng nghiêm cẩn khi làm thơ, để cân nhắc một chữ thường mấy ngày ăn ngủ không yên.\n一天，他骑着毛驴走在京城的大街上，忽然得到两句诗：“鸟宿池边树，僧推月下门。”\n[py] Yìtiān, tā qí zhe máolǘ zǒu zài jīngchéng de dàjiē shàng, hūrán dédào liǎngjùshī: “Niǎo sù chíbiān shù, sēng tuī yuè xià mén.”\n[vi] Một hôm, ông cưỡi lừa đi trên phố kinh thành, bỗng nghĩ ra hai câu thơ: “Chim đậu cây bên ao, sư đẩy cửa dưới trăng.”\n仔细推想之后，他又觉得，将“推”字换成“敲”字或许更为传神，一时难以取舍。\n[py] Zǐxì tuīxiǎng zhīhòu, tā yòu juéde, jiāng “tuī” zì huànchéng “qiāo” zì huòxǔ gèngwéi chuánshén, yìshí nányǐ qǔshě.\n[vi] Suy nghĩ kỹ, ông lại thấy đổi chữ “đẩy” thành chữ “gõ” có lẽ có hồn hơn, nhất thời khó chọn.\n于是，他旁若无人地坐在驴背上，一会儿伸手做推门的动作，一会儿又做敲门的动作，全然没有留意到迎面而来的仪仗队，竟一头闯了进去。\n[py] Yúshì, tā pángruòwúrén de zuòzài lǘ bèishàng, yíhuì'er shēnshǒu zuò tuīmén de dòngzuò, yíhuì'er yòu zuò qiāomén de dòngzuò, quánrán méiyǒu liúyìdào yíngmiàn'érlái de yízhàngduì, jìng yìtóu chuǎng le jìnqù.\n[vi] Thế là ông ngồi trên lưng lừa như chốn không người, lúc đưa tay làm động tác đẩy cửa, lúc lại làm động tác gõ cửa, hoàn toàn không để ý đoàn nghi trượng đi tới trước mặt, đâm sầm vào.\n按照当时的规定，冲撞官员的队伍是要受到惩罚的。\n[py] Ànzhào dāngshí de guīdìng, chōngzhuàng guānyuán de duìwǔ shì yào shòudào chéngfá de.\n[vi] Theo quy định thời đó, xông vào đoàn của quan là phải bị phạt.\n碰巧的是，这位官员正是大文学家韩愈。\n[py] Pèngqiǎo de shì, zhèwèi guānyuán zhèngshì dà wénxuéjiā Hányù.\n[vi] Tình cờ vị quan này chính là đại văn hào Hàn Dũ.\n他问明缘由，非但没有怪罪，反而饶有兴致地停下来与贾岛一同琢磨。\n[py] Tā wènmíng yuányóu, fēidàn méiyǒu guàizuì, fǎn'ér ráoyǒuxìngzhì de tíngxiàlái yǔ Jiǎdǎo yìtóng zuómo.\n[vi] Ông hỏi rõ nguyên do, không những không trách tội mà còn hào hứng dừng lại cùng Giả Đảo nghiền ngẫm.\n良久，韩愈说道：“还是‘敲’字更佳。夜深人静之时，忽有一声轻响，更能衬托出环境的幽静。”\n[py] Liángjiǔ, Hányù shuōdào: “Háishì ‘qiāo’ zì gèngjiā. Yèshēnrénjìng zhī shí, hū yǒu yìshēng qīng xiǎng, gèng néng chèntuōchū huánjìng de yōujìng.”\n[vi] Hồi lâu, Hàn Dũ nói: “Vẫn là chữ ‘gõ’ hay hơn. Lúc đêm khuya thanh vắng, bỗng có một tiếng động nhẹ, càng làm nổi bật sự tĩnh mịch.”\n贾岛心服口服，两人从此结为好友。\n[py] Jiǎdǎo xīnfúkǒufú, liǎng rén cóngcǐ jiéwéi hǎoyǒu.\n[vi] Giả Đảo tâm phục khẩu phục, hai người từ đó kết làm bạn tốt.\n“推敲”一词也由此诞生，用来比喻反复斟酌、仔细琢磨。\n[py] “Tuīqiāo” yì cí yě yóucǐ dànshēng, yònglái bǐyù fǎnfù zhēnzhuó, zǐxì zuómo.\n[vi] Từ “thôi xao” (đẩy gõ) cũng từ đó ra đời, dùng để ví việc cân nhắc nhiều lần, nghiền ngẫm kỹ lưỡng.",
+   "audioEnd": 448.35
+  },
+  {
+   "id": "l5-12",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 12–14",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 448.35,
+   "questions": [
+    {
+     "id": "q12",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "邮递员送错了地址"
+      },
+      {
+       "key": "B",
+       "text": "已经知道了信的意思"
+      },
+      {
+       "key": "C",
+       "text": "确实没有钱付邮费"
+      },
+      {
+       "key": "D",
+       "text": "不认识寄信的人"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 姑娘为什么把信退了回去？\nChỉ nhìn vòng tròn trên phong bì là biết anh trai bình an.",
+     "audioStart": 527.32,
+     "audioEnd": 532.85
+    },
+    {
+     "id": "q13",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "取消了所有的邮费"
+      },
+      {
+       "key": "B",
+       "text": "由收信人自愿付费"
+      },
+      {
+       "key": "C",
+       "text": "按照路程远近来收费"
+      },
+      {
+       "key": "D",
+       "text": "由寄信人预付统一费用"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 希尔的改革方案有什么特点？\n“由寄信人预先付费，不论路途远近，统一收取低廉的费用”.",
+     "audioStart": 543.44,
+     "audioEnd": 549.34
+    },
+    {
+     "id": "q14",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "信件数量大幅增加"
+      },
+      {
+       "key": "B",
+       "text": "邮递员的收入减少"
+      },
+      {
+       "key": "C",
+       "text": "寄信的时间变长了"
+      },
+      {
+       "key": "D",
+       "text": "信封变得更加美观"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 邮票发行以后带来了什么变化？\n“全国的信件数量便翻了一番”.",
+     "audioStart": 559.93,
+     "audioEnd": 565.79
+    }
+   ],
+   "transcript": "在邮票问世之前，寄信的费用是由收信人承担的，而且按照路程远近计算，价格相当昂贵。\n[py] Zài yóupiào wènshì zhīqián, jìxìn de fèiyòng shì yóu shōuxìnrén chéngdān de, érqiě ànzhào lùchéng yuǎnjìn jìsuàn, jiàgé xiāngdāng ángguì.\n[vi] Trước khi tem ra đời, phí gửi thư do người nhận chịu, hơn nữa tính theo quãng đường xa gần, giá khá đắt.\n相传有一次，英国人罗兰·希尔在乡间散步，目睹一位邮递员将信交给一位姑娘。\n[py] Xiāngchuán yǒu yícì, Yīngguó rén luólán · Xī'ěr zài xiāngjiān sànbù, mùdǔ yíwèi yóudìyuán jiāng xìn jiāogěi yíwèi gūniáng.\n[vi] Tương truyền có lần, Rowland Hill người Anh dạo chơi ở vùng quê, tận mắt thấy một bưu tá đưa thư cho một cô gái.\n姑娘接过来匆匆扫了一眼信封，便原封不动地退了回去，声称自己付不起邮费。\n[py] Gūniáng jiēguò lái cōngcōng sǎo le yìyǎn xìnfēng, biàn yuánfēngbúdòng de tuì le huíqù, shēngchēng zìjǐ fù bù qǐ yóufèi.\n[vi] Cô gái nhận lấy, liếc vội phong bì rồi trả lại nguyên vẹn, nói mình không trả nổi bưu phí.\n希尔于心不忍，替她付了钱。\n[py] Xī'ěr yúxīnbùrěn, tì tā fù le qián.\n[vi] Hill không nỡ lòng, trả tiền thay cô.\n待邮递员走远后，姑娘才坦白道：“先生，您不必破费，信封里其实什么也没有。我和哥哥事先约定，倘若信封上画着圆圈，就表示他在外一切平安。”\n[py] Dài yóudìyuán zǒu yuǎn hòu, gūniáng cái tǎnbái dào: “Xiānshēng, nín búbì pòfèi, xìnfēng lǐ qíshí shénme yě méiyǒu. Wǒ hé gēgē shìxiān yuēdìng, tǎngruò xìnfēng shàng huà zhe yuánquān, jiù biǎoshì tā zàiwài yíqiè píng'ān.”\n[vi] Đợi bưu tá đi xa, cô gái mới thú thật: “Thưa ông, ông không cần tốn kém, trong phong bì thật ra chẳng có gì. Tôi và anh trai hẹn trước, nếu trên phong bì vẽ vòng tròn tức là anh ấy ở ngoài mọi sự bình an.”\n这番话令希尔陷入沉思：制度存在漏洞，人们自然会设法逃避付费。\n[py] Zhèfānhuà lìng Xī'ěr xiànrù chénsī: zhìdù cúnzài lòudòng, rénmen zìrán huì shèfǎ táobì fùfèi.\n[vi] Lời này khiến Hill trầm ngâm: chế độ có lỗ hổng, người ta tự nhiên sẽ tìm cách trốn trả phí.\n他随后提出了一套改革方案，主张由寄信人预先付费，不论路途远近，统一收取低廉的费用，并在信封上贴一小张纸片作为凭证。\n[py] Tā suíhòu tíchū le yítào gǎigéfāng'àn, zhǔzhāng yóu jìxìnrén yùxiān fùfèi, búlùn lùtú yuǎnjìn, tǒngyì shōuqǔ dīlián de fèiyòng, bìng zài xìnfēng shàng tiē yì Xiǎozhāng zhǐpiàn zuòwéi píngzhèng.\n[vi] Sau đó ông đưa ra một phương án cải cách, chủ trương người gửi trả trước, bất kể đường xa gần, thu thống nhất mức phí rẻ, và dán một mảnh giấy nhỏ lên phong bì làm bằng chứng.\n一八四〇年，世界上首枚邮票在英国正式发行，因底色为黑色而得名“黑便士”。\n[py] Yībā sì 〇 nián, shìjiè shàng shǒuméi yóupiào zài Yīngguó zhèngshì fāxíng, yīn dǐsè wèi hēisè ér demíng “hēi biànshì”.\n[vi] Năm 1840, con tem đầu tiên trên thế giới chính thức phát hành ở Anh, vì nền màu đen nên có tên “Penny Black”.\n此后短短一年间，全国的信件数量便翻了一番。\n[py] Cǐhòu duǎnduǎn yì niánjiān, quánguó de xìnjiàn shùliàng biàn fānleyìfān.\n[vi] Chỉ trong một năm ngắn ngủi sau đó, số thư từ cả nước đã tăng gấp đôi.",
+   "audioEnd": 576.38
+  },
+  {
+   "id": "l5-15",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 15–17",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 576.38,
+   "questions": [
+    {
+     "id": "q15",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "能够分辨更多气味"
+      },
+      {
+       "key": "B",
+       "text": "体积比较小巧"
+      },
+      {
+       "key": "C",
+       "text": "可在有毒环境中工作"
+      },
+      {
+       "key": "D",
+       "text": "价格非常便宜"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 与人的鼻子相比，电子鼻的优势是什么？\nMũi người “无法胜任有毒环境中的检测工作”, còn nhà máy hóa chất dùng mũi điện tử đo khí độc.",
+     "audioStart": 647.79,
+     "audioEnd": 654.75
+    },
+    {
+     "id": "q16",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "与数据库的样本对比"
+      },
+      {
+       "key": "B",
+       "text": "依靠动物进行辨认"
+      },
+      {
+       "key": "C",
+       "text": "根据气体的颜色变化"
+      },
+      {
+       "key": "D",
+       "text": "由专业人员来分析"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 电子鼻怎样判断气味的来源？\n“与数据库中的样本加以比对，便可迅速判断气味的来源”.",
+     "audioStart": 665.34,
+     "audioEnd": 671.4
+    },
+    {
+     "id": "q17",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "可以使病人恢复嗅觉"
+      },
+      {
+       "key": "B",
+       "text": "能通过呼气发现疾病"
+      },
+      {
+       "key": "C",
+       "text": "能够代替医生做手术"
+      },
+      {
+       "key": "D",
+       "text": "可以治疗呼吸道疾病"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 医学界为什么对电子鼻寄予厚望？\n“某些疾病会使患者呼出的气体成分发生细微的变化”.",
+     "audioStart": 681.98,
+     "audioEnd": 688.13
+    }
+   ],
+   "transcript": "人类的鼻子能够分辨成千上万种气味，但它会疲劳，会因感冒而失灵，更无法胜任有毒环境中的检测工作。\n[py] Rénlèi de bízi nénggòu fēnbiàn chéngqiānshàngwàn zhǒng qìwèi, dàn tā huì píláo, huì yīn gǎnmào ér shīlíng, gèng wúfǎ shèngrèn yǒudú huánjìng zhōng de jiǎncè gōngzuò.\n[vi] Mũi người có thể phân biệt hàng nghìn hàng vạn mùi, nhưng nó biết mệt, bị trục trặc vì cảm cúm, càng không đảm đương được việc kiểm tra trong môi trường độc hại.\n为了弥补这些不足，科学家研制出了“电子鼻”。\n[py] Wèile míbǔ zhèxiē bùzú, kēxuéjiā yánzhì chū le “diànzibí”.\n[vi] Để bù những thiếu sót này, các nhà khoa học đã chế tạo ra “mũi điện tử”.\n它由一组灵敏度各异的传感器构成，每个传感器对特定气体作出不同的反应，计算机再将这些信号组合成一幅独特的“气味指纹”，与数据库中的样本加以比对，便可迅速判断气味的来源。\n[py] Tā yóu yìzǔ língmǐndù gèyì de chuángǎnqì gòuchéng, měigè chuángǎnqì duì tèdìng qìtǐ zuòchū bùtóng de fǎnyìng, jìsuànjī zài jiāng zhèxiē xìnhào zǔhéchéng yìfú dútè de “qìwèi zhǐwén”, yǔ shùjùkù zhōng de yàngběn jiāyǐ bǐduì, biàn kě xùnsù pànduàn qìwèi de láiyuán.\n[vi] Nó gồm một nhóm cảm biến có độ nhạy khác nhau, mỗi cảm biến phản ứng khác nhau với khí nhất định, máy tính lại ghép các tín hiệu này thành một “dấu vân tay mùi” riêng, đối chiếu với mẫu trong cơ sở dữ liệu là nhanh chóng xác định được nguồn mùi.\n目前，这项技术已在多个领域崭露头角：食品企业用它检验肉类是否变质，海关用它搜寻违禁物品，化工厂则用它监测毒气，一旦发生泄漏，几秒之内便能发出警报。\n[py] Mùqián, zhèxiàng jìshù yǐ zài duōgè lǐngyù zhǎnlùtóujiǎo: shípǐn qǐyè yòng tā jiǎnyàn ròulèi shìfǒu biànzhì, hǎiguān yòng tā sōuxún wéijìnwùpǐn, huàgōngchǎng zé yòng tā jiāncè dúqì, yídàn fāshēng xièlòu, jǐmiǎo zhīnèi biàn néng fāchū jǐngbào.\n[vi] Hiện nay, công nghệ này đã bộc lộ tài năng ở nhiều lĩnh vực: doanh nghiệp thực phẩm dùng nó kiểm tra thịt có biến chất không, hải quan dùng nó tìm hàng cấm, nhà máy hóa chất dùng nó giám sát khí độc, hễ rò rỉ là vài giây sau phát cảnh báo.\n医学界对它更是寄予厚望，因为某些疾病会使患者呼出的气体成分发生细微的变化。\n[py] Yīxuéjiè duì tā gèngshì jìyǔhòuwàng, yīnwèi mǒuxiē jíbìng huì shǐ huànzhě hūchū de qìtǐ chéngfèn fāshēng xìwēi de biànhuà.\n[vi] Giới y học càng đặt nhiều kỳ vọng vào nó, vì một số bệnh khiến thành phần khí thở ra của người bệnh thay đổi nhỏ.\n也许不久的将来，人们只需对着仪器吹一口气，就能完成疾病的早期筛查。\n[py] Yěxǔ bùjiǔ de jiānglái, rénmen zhǐ xū duì zhe yíqì chuī yìkǒuqì, jiù néng wánchéng jíbìng de zǎoqī shāichá.\n[vi] Có lẽ trong tương lai không xa, chỉ cần thổi một hơi vào máy là hoàn thành sàng lọc sớm bệnh tật.\n不过，与训练有素的警犬相比，电子鼻的灵敏度仍有不小的差距。\n[py] Búguò, yǔ xùnliànyǒusù de jǐngquǎn xiāngbǐ, diànzibí de língmǐndù réng yǒu bùxiǎo de chājù.\n[vi] Tuy nhiên, so với chó nghiệp vụ được huấn luyện bài bản, độ nhạy của mũi điện tử vẫn còn khoảng cách không nhỏ.",
+   "audioEnd": 698.72
+  },
+  {
+   "id": "l5-18",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 18–21",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 698.72,
+   "questions": [
+    {
+     "id": "q18",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "居民的寿命都很长"
+      },
+      {
+       "key": "B",
+       "text": "城墙使用龟壳做装饰"
+      },
+      {
+       "key": "C",
+       "text": "城的外形像一只乌龟"
+      },
+      {
+       "key": "D",
+       "text": "城里饲养了许多乌龟"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 平遥为什么又被称为“龟城”？\n“整座城的轮廓酷似一只乌龟”.",
+     "audioStart": 772.52,
+     "audioEnd": 778.07
+    },
+    {
+     "id": "q19",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "古城的城墙不够坚固"
+      },
+      {
+       "key": "B",
+       "text": "商人携带白银不安全"
+      },
+      {
+       "key": "C",
+       "text": "居民的人数过于稀少"
+      },
+      {
+       "key": "D",
+       "text": "百姓买不起生活用品"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 票号的出现解决了什么问题？\n“须随身携带大量白银，既笨重不便，又极易遭遇抢劫”.",
+     "audioStart": 788.66,
+     "audioEnd": 794.45
+    },
+    {
+     "id": "q20",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "只为熟悉的商人服务"
+      },
+      {
+       "key": "B",
+       "text": "请官员在票上签名"
+      },
+      {
+       "key": "C",
+       "text": "把白银藏在城墙里"
+      },
+      {
+       "key": "D",
+       "text": "使用汉字密码并常更换"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 票号怎样防止别人伪造汇票？\n“将汉字编成密码，并定期更换”.",
+     "audioStart": 805.04,
+     "audioEnd": 810.94
+    },
+    {
+     "id": "q21",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "每年都在扩大面积"
+      },
+      {
+       "key": "B",
+       "text": "票号至今仍在营业"
+      },
+      {
+       "key": "C",
+       "text": "现在仍有居民生活"
+      },
+      {
+       "key": "D",
+       "text": "城墙得到重新修建"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 说话人为什么说平遥是“活着的城市”？\n“如今，城内仍居住着两万余名居民”.",
+     "audioStart": 821.53,
+     "audioEnd": 828.35
+    }
+   ],
+   "transcript": "步入山西平遥古城，恍如穿越到了明清时代。\n[py] Bùrù Shānxī Píngyáo gǔchéng, huǎngrú chuānyuè dào le míngqīng shídài.\n[vi] Bước vào cổ thành Bình Dao Sơn Tây, ngỡ như xuyên về thời Minh Thanh.\n古城现存的城墙始建于六百多年前，从高空俯瞰，整座城的轮廓酷似一只乌龟：南门为头，北门为尾，东西四座城门犹如四条腿，因而素有“龟城”之称。\n[py] Gǔchéng xiàncún de chéngqiáng shǐjiàn yú liùbǎiduōnián qián, cóng gāokōng fǔkàn, zhěngzuò chéng de lúnkuò kùsì yìzhī wūguī: nánmén wèi tóu, běimén wèi wěi, dōngxī sìzuò chéngmén yóurú sìtiáo tuǐ, yīn'ér sùyǒu “guī chéng” zhī chēng.\n[vi] Tường thành còn lại của cổ thành được xây từ hơn sáu trăm năm trước, từ trên cao nhìn xuống, đường nét cả thành giống hệt một con rùa: cổng nam là đầu, cổng bắc là đuôi, bốn cổng đông tây như bốn chân, vì thế từ lâu có tên “thành rùa”.\n乌龟寿命漫长，在传统文化中象征着长寿，百姓借此寄托了对城池永固的期盼。\n[py] Wūguī shòumìng màncháng, zài chuántǒng wénhuà zhōng xiàngzhēng zhe chángshòu, bǎixìng jiècǐ jìtuō le duì chéngchí yǒnggù de qīpàn.\n[vi] Rùa có tuổi thọ dài, trong văn hóa truyền thống tượng trưng cho trường thọ, người dân mượn đó gửi gắm mong ước thành trì vững bền mãi.\n然而，真正令平遥名扬天下的，是票号，即中国古代的银行。\n[py] Rán'ér, zhēnzhèng lìng Píngyáo míngyángtiānxià de, shì piàohào, jí Zhōngguó gǔdài de yínháng.\n[vi] Thế nhưng, thứ thật sự khiến Bình Dao nổi danh thiên hạ là phiếu hiệu, tức ngân hàng thời xưa của Trung Quốc.\n昔日商人外出经商，须随身携带大量白银，既笨重不便，又极易遭遇抢劫。\n[py] Xīrì shāngrén wàichū jīngshāng, xū suíshēnxiédài dàliàng báiyín, jì bènzhòng búbiàn, yòu jíyì zāoyù qiǎngjié.\n[vi] Ngày xưa thương nhân đi buôn xa phải mang theo lượng lớn bạc trắng, vừa nặng nề bất tiện vừa rất dễ gặp cướp.\n一八二三年，全国首家票号“日升昌”在此诞生，商人只需存入银两，换取一纸汇票，抵达目的地后便可凭票兑现。\n[py] Yībā èrsānnián, quánguó shǒujiā piàohào “Rìshēngchāng” zài cǐ dànshēng, shāngrén zhǐ xū cúnrù yínliǎng, huànqǔ yìzhǐ huìpiào, dǐdá mùdìdì hòu biàn kě píngpiào duìxiàn.\n[vi] Năm 1823, phiếu hiệu đầu tiên cả nước “Nhật Thăng Xương” ra đời ở đây, thương nhân chỉ cần gửi bạc vào, đổi lấy một tờ hối phiếu, đến nơi là có thể dựa vào phiếu để rút tiền.\n为防止他人伪造，票号将汉字编成密码，并定期更换，经营近百年从未出现差错。\n[py] Wèi fángzhǐ tārén wěizào, piàohào jiāng hànzì biānchéng mìmǎ, bìng dìngqī gēnghuàn, jīngyíng jìn bǎinián cóngwèi chūxiàn chācuò.\n[vi] Để ngăn người khác làm giả, phiếu hiệu dùng chữ Hán soạn thành mật mã và định kỳ thay đổi, kinh doanh gần trăm năm chưa từng sai sót.\n如今，城内仍居住着两万余名居民，古城因此不仅是一处遗址，更是一座活着的城市。\n[py] Rújīn, chéngnèi réng jūzhù zhe liǎngwànyúmíng jūmín, gǔchéng yīncǐ bùjǐn shì yíchù yízhǐ, gèngshì yízuò huózhe de chéngshì.\n[vi] Ngày nay, trong thành vẫn có hơn hai vạn cư dân sinh sống, vì thế cổ thành không chỉ là một di chỉ mà còn là một thành phố đang sống.",
+   "audioEnd": 838.94
+  },
+  {
+   "id": "l5-22",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 22–25",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 838.94,
+   "questions": [
+    {
+     "id": "q22",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "依靠红蓝两色的灯"
+      },
+      {
+       "key": "B",
+       "text": "利用镜子反射阳光"
+      },
+      {
+       "key": "C",
+       "text": "定期搬到室外晒太阳"
+      },
+      {
+       "key": "D",
+       "text": "通过巨大的玻璃窗"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 垂直农场里的植物怎样获得光照？\n“红蓝两色的灯光取代了太阳”.",
+     "audioStart": 916.1,
+     "audioEnd": 922.53
+    },
+    {
+     "id": "q23",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "蔬菜的生长速度快"
+      },
+      {
+       "key": "B",
+       "text": "水中加入了药物"
+      },
+      {
+       "key": "C",
+       "text": "使用了特殊的种子"
+      },
+      {
+       "key": "D",
+       "text": "害虫无法进入室内"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 为什么不需要使用农药？\n“由于害虫无机可乘，完全不必喷洒农药”.",
+     "audioStart": 933.12,
+     "audioEnd": 938.72
+    },
+    {
+     "id": "q24",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "供应不受季节影响"
+      },
+      {
+       "key": "B",
+       "text": "蔬菜的味道更浓"
+      },
+      {
+       "key": "C",
+       "text": "不需要任何电力"
+      },
+      {
+       "key": "D",
+       "text": "种植成本非常低"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 这种种植方式有什么优点？\n“它不受气候与季节的制约，全年均可稳定供应”.",
+     "audioStart": 949.3,
+     "audioEnd": 955.13
+    },
+    {
+     "id": "q25",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "根部不能浸泡在水中"
+      },
+      {
+       "key": "B",
+       "text": "楼房的高度不够"
+      },
+      {
+       "key": "C",
+       "text": "需要大量的农药"
+      },
+      {
+       "key": "D",
+       "text": "生长周期长且价值低"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 粮食作物为什么不适合在楼里种植？\n“因生长周期长、经济价值低”.",
+     "audioStart": 965.72,
+     "audioEnd": 972.15
+    }
+   ],
+   "transcript": "没有阳光，也没有土壤，蔬菜照样能够茁壮成长，这听上去似乎有些不可思议。\n[py] Méiyǒu yángguāng, yě méiyǒu tǔrǎng, shūcài zhàoyàng nénggòu zhuózhuàngchéngzhǎng, zhè tīng shàngqù sìhū yǒuxiē bùkěsīyì.\n[vi] Không có ánh nắng, cũng không có đất, rau vẫn có thể lớn khỏe mạnh, điều này nghe có vẻ khó tin.\n然而在上海的一座高楼内，几十层种植架从地面一直延伸至天花板，密密麻麻地种满了生菜和草莓，这便是所谓的“垂直农场”。\n[py] Rán'ér zài Shànghǎi de yízuò gāolóu nèi, jǐshícéng zhòngzhí jià cóng dìmiàn yìzhí yánshēn zhì tiānhuābǎn, mìmìmámá de zhǒng mǎn le shēngcài hé cǎoméi, zhè biànshì suǒwèi de “chuízhí nóngchǎng”.\n[vi] Thế nhưng trong một tòa nhà cao ở Thượng Hải, mấy chục tầng giá trồng kéo từ mặt đất lên tận trần, trồng san sát xà lách và dâu tây, đó chính là cái gọi là “nông trại thẳng đứng”.\n在这里，红蓝两色的灯光取代了太阳，植物的根部浸泡在营养液中，温度、湿度乃至二氧化碳的浓度均由计算机精确调控。\n[py] Zài zhèlǐ, hónglán liǎng sè de dēngguāng qǔdài le tàiyáng, zhíwù de gēnbù jìnpào zài yíngyǎngyè zhōng, wēndù, shīdù nǎizhì èryǎnghuàtàn de nóngdù jūn yóu jìsuànjī jīngquè tiáokòng.\n[vi] Ở đây, ánh đèn hai màu đỏ lam thay thế mặt trời, rễ cây ngâm trong dung dịch dinh dưỡng, nhiệt độ, độ ẩm cho đến nồng độ CO2 đều do máy tính điều khiển chính xác.\n这种栽培方式的用水量仅为传统农田的百分之五，而且由于害虫无机可乘，完全不必喷洒农药。\n[py] Zhèzhǒng zāipéi fāngshì de yòngshuǐliàng jǐn wèi chuántǒng nóngtián de bǎifēnzhīwǔ, érqiě yóuyú hàichóng wújīkěchéng, wánquán búbì pēnsǎ nóngyào.\n[vi] Cách trồng này chỉ dùng nước bằng 5% đồng ruộng truyền thống, hơn nữa vì sâu bọ không có cơ hội xâm nhập nên hoàn toàn không cần phun thuốc trừ sâu.\n更可贵的是，它不受气候与季节的制约，全年均可稳定供应，清晨采摘的蔬菜，中午便能端上附近居民的餐桌，大大缩短了运输距离。\n[py] Gèng kěguì de shì, tā bú shòu qìhòu yǔ jìjié de zhìyuē, quán niánjūn kě wěndìng gōngyìng, qīngchén cǎizhāi de shūcài, zhōngwǔ biàn néng duān shàng fùjìn jūmín de cānzhuō, dàdàsuōduǎn le yùnshū jùlí.\n[vi] Đáng quý hơn, nó không bị khí hậu và mùa vụ chi phối, quanh năm cung cấp ổn định, rau hái sáng sớm, trưa đã lên bàn ăn của cư dân gần đó, rút ngắn đáng kể quãng đường vận chuyển.\n不过，垂直农场的发展仍面临瓶颈。\n[py] Búguò, chuízhí nóngchǎng de fāzhǎn réng miànlín píngjǐng.\n[vi] Tuy nhiên, sự phát triển của nông trại thẳng đứng vẫn gặp nút thắt.\n灯光与空调耗电惊人，致使蔬菜的售价比普通产品高出两三倍；至于小麦、水稻等粮食作物，因生长周期长、经济价值低，目前尚不适合在室内大规模种植。\n[py] Dēngguāng yǔ kōngtiáo hàodiàn jīngrén, zhìshǐ shūcài de shòujià bǐ pǔtōng chǎnpǐn gāochū liǎngsānbèi; zhìyú xiǎomài, shuǐdào děng liángshízuòwù, yīn shēngzhǎng zhōuqīcháng, jīngjì jiàzhí dī, mùqián shàng bú shìhé zài shìnèi dàguīmó zhòngzhí.\n[vi] Đèn và điều hòa ngốn điện kinh người, khiến giá rau cao hơn sản phẩm thường hai ba lần; còn cây lương thực như lúa mì, lúa nước, do chu kỳ sinh trưởng dài, giá trị kinh tế thấp, hiện chưa thích hợp trồng quy mô lớn trong nhà.",
+   "audioEnd": 982.73
+  },
+  {
+   "id": "l5-26",
+   "part": "听力 第二部分",
+   "title": "听力 第二部分 · 26–28",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 982.73,
+   "questions": [
+    {
+     "id": "q26",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "适度紧张有一定好处"
+      },
+      {
+       "key": "B",
+       "text": "只会出现在新人身上"
+      },
+      {
+       "key": "C",
+       "text": "应该把它完全消除"
+      },
+      {
+       "key": "D",
+       "text": "是缺乏能力的表现"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 说话人怎样看待登台前的紧张？\n“适度的紧张并非坏事……甚至有助于集中注意力”.",
+     "audioStart": 1052.04,
+     "audioEnd": 1058.59
+    },
+    {
+     "id": "q27",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "观众只记得开头的内容"
+      },
+      {
+       "key": "B",
+       "text": "可以节省准备的时间"
+      },
+      {
+       "key": "C",
+       "text": "开场顺利有利于后面的发挥"
+      },
+      {
+       "key": "D",
+       "text": "开头的内容通常最难"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 为什么要重点练习开头的三句话？\n“开场一旦顺利，后面便会渐入佳境”.",
+     "audioStart": 1069.17,
+     "audioEnd": 1075.74
+    },
+    {
+     "id": "q28",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "积极的暗示能改善表现"
+      },
+      {
+       "key": "B",
+       "text": "反复练习能克服焦虑"
+      },
+      {
+       "key": "C",
+       "text": "兴奋会影响演讲效果"
+      },
+      {
+       "key": "D",
+       "text": "友善的观众十分重要"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 哈佛大学的实验说明什么？\nNgười tự nói “我很兴奋” thì tự tin và thuyết phục hơn.",
+     "audioStart": 1086.33,
+     "audioEnd": 1092.26
+    }
+   ],
+   "transcript": "一登台便心跳加速，手心冒汗，大脑一片空白，相信不少人都有过类似的体验。\n[py] Yì dēngtái biàn xīntiào jiāsù, shǒuxīn màohàn, dànǎo yípiànkòngbái, xiāngxìn bùshǎo rén dōu yǒu guò lèisì de tǐyàn.\n[vi] Vừa lên sân khấu là tim đập nhanh, tay đổ mồ hôi, đầu óc trống rỗng, chắc nhiều người từng có trải nghiệm tương tự.\n其实，适度的紧张并非坏事，它意味着你对此事足够重视，甚至有助于集中注意力，就连身经百战的演员登台前也难免忐忑。\n[py] Qíshí, shìdù de jǐnzhāng bìngfēi huàishì, tā yìwèizhe nǐ duì cǐshì zúgòu zhòngshì, shènzhì yǒuzhùyú jízhōng zhùyìlì, jiù lián shēnjīngbǎizhàn de yǎnyuán dēngtái qián yě nánmiǎn tǎntè.\n[vi] Thật ra, căng thẳng vừa phải không phải chuyện xấu, nó có nghĩa là bạn đủ coi trọng việc này, thậm chí giúp tập trung chú ý, đến diễn viên dày dạn trước khi lên sân khấu cũng khó tránh hồi hộp.\n那么，如何将紧张控制在合理的范围内呢？\n[py] Nàme, rúhé jiāng jǐnzhāng kòngzhì zài hélǐ de fànwéi nèi ne?\n[vi] Vậy làm sao kiểm soát sự căng thẳng trong phạm vi hợp lý?\n首先，准备务必充分，尤其是开头的三句话，应当练到脱口而出的程度，因为开场一旦顺利，后面便会渐入佳境。\n[py] Shǒuxiān, zhǔnbèi wùbì chōngfèn, yóuqí shì kāitóu de sānjùhuà, yīngdāng liàn dào tuōkǒu'érchū de chéngdù, yīnwèi kāichǎng yídàn shùnlì, hòumiàn biàn huì jiànrùjiājìng.\n[vi] Trước hết, chuẩn bị nhất định phải đầy đủ, nhất là ba câu mở đầu, nên luyện đến mức bật ra khỏi miệng, vì một khi mở màn suôn sẻ thì phía sau sẽ càng lúc càng hay.\n其次，不要反复告诫自己“别紧张”，这样反而会强化焦虑，不妨换一种说法：“我很兴奋。”\n[py] Qícì, búyào fǎnfù gàojiè zìjǐ “bié jǐnzhāng”, zhèyàng fǎn'ér huì qiánghuà jiāolǜ, bùfáng huàn yìzhǒng shuōfǎ: “Wǒ hěn xīngfèn.”\n[vi] Thứ hai, đừng nhắc đi nhắc lại mình “đừng căng thẳng”, như vậy trái lại làm tăng lo âu, chi bằng đổi cách nói: “Tôi rất hào hứng.”\n哈佛大学的一项实验证实，采用后一种暗示的人，演讲时表现得更加自信，也更具说服力。\n[py] Hāfódàxué de yíxiàng shíyàn zhèngshí, cǎiyòng hòu yìzhǒng ànshì de rén, yǎnjiǎngshí biǎoxiàn de gèngjiā zìxìn, yě gèngjù shuōfúlì.\n[vi] Một thí nghiệm của Đại học Harvard chứng thực, người dùng cách ám thị sau khi diễn thuyết tỏ ra tự tin hơn, cũng có sức thuyết phục hơn.\n最后，在观众席中寻找两三张友善的面孔，把演讲当作与他们聊天。\n[py] Zuìhòu, zài guānzhòngxí zhōng xúnzhǎo liǎngsānzhāng yǒushàn de miànkǒng, bǎ yǎnjiǎng dàngzuò yǔ tāmen liáotiān.\n[vi] Cuối cùng, tìm hai ba gương mặt thân thiện trong hàng ghế khán giả, coi bài nói như đang trò chuyện với họ.\n请记住，观众是为内容而来，并非专程来挑剔你的失误。\n[py] Qǐng jìzhù, guānzhòng shì wèi nèiróng ér lái, bìngfēi zhuānchénglái tiāotī nǐ de shīwù.\n[vi] Hãy nhớ, khán giả đến vì nội dung, không phải cất công đến để bắt bẻ sai sót của bạn.",
+   "audioEnd": 1102.85
+  },
+  {
+   "id": "l5-29",
+   "part": "听力 第三部分",
+   "title": "听力 第三部分 · 29–32",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 1110.37,
+   "questions": [
+    {
+     "id": "q29",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "希望改变现状"
+      },
+      {
+       "key": "B",
+       "text": "享受这种自由"
+      },
+      {
+       "key": "C",
+       "text": "认为很不公平"
+      },
+      {
+       "key": "D",
+       "text": "感到十分遗憾"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 男的对“无人认得自己”持什么态度？\n“恰恰相反，我倒觉得十分自在”.",
+     "audioStart": 1234.6,
+     "audioEnd": 1240.9
+    },
+    {
+     "id": "q30",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "拥有动听的嗓音"
+      },
+      {
+       "key": "B",
+       "text": "熟悉录音的设备"
+      },
+      {
+       "key": "C",
+       "text": "掌握多种方言"
+      },
+      {
+       "key": "D",
+       "text": "具备表演的能力"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 男的认为配音演员最关键的能力是什么？\n“声音仅仅是工具，关键在于表演”.",
+     "audioStart": 1251.49,
+     "audioEnd": 1258.2
+    },
+    {
+     "id": "q31",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "制作的成本仍然很高"
+      },
+      {
+       "key": "B",
+       "text": "难以表达复杂的情感"
+      },
+      {
+       "key": "C",
+       "text": "声音听起来不够清楚"
+      },
+      {
+       "key": "D",
+       "text": "完全不会影响这一行"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 关于人工智能配音，男的有什么看法？\n“其中包含的克制与挣扎，机器目前还无法领会”.",
+     "audioStart": 1268.79,
+     "audioEnd": 1276.05
+    },
+    {
+     "id": "q32",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "多与录音师交流"
+      },
+      {
+       "key": "B",
+       "text": "多练习发音技巧"
+      },
+      {
+       "key": "C",
+       "text": "到生活中去观察"
+      },
+      {
+       "key": "D",
+       "text": "少接受媒体采访"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 男的建议年轻人怎么做？\n“多去菜市场，多乘公共汽车……生活才是最好的老师”.",
+     "audioStart": 1286.64,
+     "audioEnd": 1292.36
+    }
+   ],
+   "transcript": "女：夏老师，您的声音家喻户晓，但走在街上却几乎无人认得，您会不会感到遗憾？\n[py] Xià lǎoshī, nín de shēngyīn jiāyùhùxiǎo, dàn zǒu zài jiēshàng què jīhū wúrén rènde, nín huì búhuì gǎndàoyíhàn?\n[vi] Thầy Hạ, giọng của thầy nhà nhà đều biết, nhưng đi trên phố gần như không ai nhận ra, thầy có thấy tiếc không?\n男：恰恰相反，我倒觉得十分自在，可以挤地铁，可以蹲在路边吃面。有趣的是，上个月我打车，刚报完地址，司机猛然回头问：“您是不是动画片里那只老虎？”那一瞬间的满足，比要签名、求合影强多了。\n[py] Qiàqiàxiāngfǎn, wǒ dào juéde shífēn zì zài, kěyǐ jǐ dìtiě, kěyǐ dūn zài lùbiān chī miàn. Yǒuqù de shì, shànggèyuè wǒ dǎchē, gāng bào wán dìzhǐ, sījī měngrán huítóu wèn: “Nín shìbúshì dònghuàpiàn lǐ nà zhǐ lǎohǔ?” nà yíshùnjiān de mǎnzú, bǐ yào qiānmíng, qiú héyǐng qiáng duō le.\n[vi] Hoàn toàn ngược lại, tôi thấy rất thoải mái, có thể chen tàu điện, có thể ngồi xổm ven đường ăn mì. Thú vị là tháng trước tôi gọi xe, vừa nói xong địa chỉ, tài xế bỗng quay phắt lại hỏi: “Anh có phải con hổ trong phim hoạt hình không?” Sự thỏa mãn trong khoảnh khắc đó hơn hẳn việc được xin chữ ký, chụp ảnh chung.\n女：外界普遍认为，只要嗓音动听，就能胜任配音工作。\n[py] Wàijiè pǔbiànrènwéi, zhǐyào sǎngyīn dòngtīng, jiù néng shèngrèn pèiyīn gōngzuò.\n[vi] Bên ngoài nhìn chung cho rằng chỉ cần giọng hay là làm được lồng tiếng.\n男：这是一种误解。声音仅仅是工具，关键在于表演。角色奔跑，我就得真的气喘吁吁；角色吃东西，我就往嘴里塞面包。有一回配一场生离死别的戏，录完之后，我独自在录音棚里坐了半个钟头才缓过神来。如果自己都不信，观众怎么可能相信呢？\n[py] Zhè shì yìzhǒng wùjiě. Shēngyīn jǐnjǐn shì gōngjù, guānjiànzàiyú biǎoyǎn. Juésè bēnpǎo, wǒ jiù děi zhēnde qìchuǎnxūxū; juésè chī dōngxī, wǒ jiù wǎng zuǐlǐsāi miànbāo. Yǒu yìhuí pèi yìcháng shēnglísǐbié de xì, lù wán zhīhòu, wǒ dúzì zài lùyīnpéng lǐ zuò le bàngè zhōngtóu cái huǎn guò shén lái. Rúguǒ zìjǐ dōu bú xìn, guānzhòng zěnme kěnéng xiāngxìn ne?\n[vi] Đó là hiểu lầm. Giọng nói chỉ là công cụ, mấu chốt ở diễn xuất. Nhân vật chạy, tôi phải thật sự thở hổn hển; nhân vật ăn, tôi nhét bánh mì vào miệng. Có lần lồng một cảnh sinh ly tử biệt, thu xong, tôi ngồi một mình trong phòng thu nửa tiếng mới định thần lại. Nếu chính mình còn không tin thì khán giả sao tin được?\n女：嗓子可以说是您的饭碗，平时如何保养？\n[py] Sǎngzi kěyǐ shuō shì nín de fànwǎn, píngshí rúhé bǎoyǎng?\n[vi] Cổ họng có thể nói là chén cơm của thầy, bình thường thầy giữ gìn thế nào?\n男：烟酒不沾，辛辣的食物也尽量避免，但最要紧的是保证睡眠。头天晚上没休息好，第二天的声音就像蒙上了一层灰，经验丰富的录音师一听便知。\n[py] Yānjiǔbùzhān, xīnlà de shíwù yě jǐnliàngbìmiǎn, dàn zuì yàojǐn de shì bǎozhèng shuìmián. Tóutiān wǎnshàng méi xiūxī hǎo, dì'èrtiān de shēngyīn jiù xiàng méng shàng le yìcéng huī, jīngyànfēngfù de lùyīnshī yì tīng biàn zhī.\n[vi] Không đụng rượu thuốc, đồ cay cũng cố tránh, nhưng quan trọng nhất là bảo đảm giấc ngủ. Tối trước nghỉ không tốt, hôm sau giọng như phủ một lớp bụi, kỹ thuật viên thu âm nhiều kinh nghiệm vừa nghe là biết.\n女：人工智能已能逼真地模仿人声，您是否有危机感？\n[py] Réngōngzhìnéng yǐ néng bīzhēn de mófǎng rénshēng, nín shìfǒu yǒu wēijīgǎn?\n[vi] Trí tuệ nhân tạo đã có thể bắt chước giọng người như thật, thầy có cảm giác khủng hoảng không?\n男：说毫不担忧是自欺欺人。诸如车站广播、产品广告之类，机器做得又快又省钱，业内已有不少同行因此转行。然而，一个人强忍悲痛说出的那句“我没事”，其中包含的克制与挣扎，机器目前还无法领会。技术越发达，真实的情感反而越珍贵。\n[py] Shuō háobù dānyōu shì zìqīqīrén. Zhūrú chēzhàn guǎngbō, chǎnpǐn guǎnggào zhīlèi, jīqì zuò de yòu kuài yòu shěngqián, yènèi yǐyǒu bùshǎo tóngháng yīncǐ zhuǎnháng. Rán'ér, yígè rén qiángrěn bēitòng shuōchū de nà jù “wǒ méishì”, qízhōng bāohán de kèzhì yǔ zhēngzhá, jīqì mùqián hái wúfǎ lǐnghuì. Jìshù yuè fādá, zhēnshí de qínggǎn fǎn'ér yuè zhēnguì.\n[vi] Nói không lo chút nào là tự lừa mình. Những thứ như phát thanh nhà ga, quảng cáo sản phẩm, máy làm vừa nhanh vừa rẻ, trong ngành đã có nhiều đồng nghiệp vì thế chuyển nghề. Thế nhưng, một người nén đau thương nói câu “tôi không sao”, sự kiềm chế và giằng xé chứa trong đó, máy hiện chưa lĩnh hội được. Công nghệ càng phát triển, tình cảm chân thật trái lại càng quý.\n女：对有意入行的年轻人，您有什么忠告？\n[py] Duì yǒuyì rùháng de niánqīngrén, nín yǒu shénme zhōnggào?\n[vi] Với người trẻ có ý định vào nghề, thầy có lời khuyên gì?\n男：不要整天关在录音棚里练发音技巧，多去菜市场，多乘公共汽车，留心听听普通人如何说话、争吵、开玩笑。生活才是最好的老师。\n[py] Búyào zhěngtiān guān zài lùyīnpéng lǐ liàn fāyīn jìqiǎo, duō qù càishìchǎng, duō chéng gōnggòngqìchē, liúxīn tīngtīng pǔtōngrén rúhé shuōhuà, zhēngchǎo, kāiwánxiào. Shēnghuó cái shì zuìhǎo de lǎoshī.\n[vi] Đừng suốt ngày nhốt mình trong phòng thu luyện kỹ thuật phát âm, hãy đến chợ nhiều hơn, đi xe buýt nhiều hơn, để ý nghe người bình thường nói chuyện, cãi nhau, đùa giỡn ra sao. Cuộc sống mới là người thầy tốt nhất.",
+   "audioEnd": 1302.95
+  },
+  {
+   "id": "l5-33",
+   "part": "听力 第三部分",
+   "title": "听力 第三部分 · 33–36",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 1302.95,
+   "questions": [
+    {
+     "id": "q33",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "奶奶因抢救不及时去世"
+      },
+      {
+       "key": "B",
+       "text": "家乡的待遇十分优厚"
+      },
+      {
+       "key": "C",
+       "text": "父母要求她回到家乡"
+      },
+      {
+       "key": "D",
+       "text": "大医院的工作压力太大"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 女的为什么立志当乡村医生？\nBà nội phát bệnh, bệnh viện quá xa nên không kịp cứu.",
+     "audioStart": 1430.57,
+     "audioEnd": 1436.82
+    },
+    {
+     "id": "q34",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "她拿到了医生资格证书以后"
+      },
+      {
+       "key": "B",
+       "text": "她学会了熬制草药以后"
+      },
+      {
+       "key": "C",
+       "text": "她救了被鱼刺卡住的孩子以后"
+      },
+      {
+       "key": "D",
+       "text": "她请来省城的专家以后"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 村民们是从什么时候开始信任女的的？\n“转折点出现在第三个月，有个孩子被鱼刺卡住了喉咙”.",
+     "audioStart": 1447.41,
+     "audioEnd": 1454.28
+    },
+    {
+     "id": "q35",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "诊所不再需要购买设备"
+      },
+      {
+       "key": "B",
+       "text": "医生不必再上门看病"
+      },
+      {
+       "key": "C",
+       "text": "村民可以学习医学知识"
+      },
+      {
+       "key": "D",
+       "text": "病人不必长途奔波就医"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 远程视频给当地带来了什么好处？\n“省城的专家可以同步会诊，病人无须长途奔波”.",
+     "audioStart": 1464.87,
+     "audioEnd": 1471.43
+    },
+    {
+     "id": "q36",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "家人的理解与支持"
+      },
+      {
+       "key": "B",
+       "text": "村民们的真诚与热情"
+      },
+      {
+       "key": "C",
+       "text": "省城专家的不断鼓励"
+      },
+      {
+       "key": "D",
+       "text": "越来越高的个人收入"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 是什么让女的一直坚持下来？\n“看到他们的笑脸，所有的疲惫便一扫而光了”.",
+     "audioStart": 1482.01,
+     "audioEnd": 1488.24
+    }
+   ],
+   "transcript": "男：章医生，您以优异的成绩毕业于医学院，原本可以留在省城的大医院，是什么促使您回到了偏远的家乡？\n[py] Zhāng yīshēng, nín yǐ yōuyì de chéngjì bìyè yú yīxuéyuàn, yuánběn kěyǐ liúzài shěngchéng de dà yīyuàn, shì shénme cùshǐ nín huídào le piānyuǎn de jiāxiāng?\n[vi] Bác sĩ Chương, chị tốt nghiệp trường y với thành tích xuất sắc, vốn có thể ở lại bệnh viện lớn trên tỉnh, điều gì thúc đẩy chị trở về quê xa xôi?\n女：源于一段童年的经历。我十岁那年，奶奶深夜突发心脏病，最近的医院也在四十公里之外，车刚开到半路，人就不行了。医生后来说，倘若早送来二十分钟，完全有可能抢救过来。从那天起，我便立志学医，而且要当一名守在村民身边的医生。\n[py] Yuányú yíduàn tóngnián de jīnglì. Wǒ shísuì nànián, nǎinǎi shēnyè tūfā xīnzàngbìng, zuìjìn de yīyuàn yě zài sìshígōnglǐ zhīwài, chē gāng kāi dào bànlù, rén jiù bùxíng le. Yīshēng hòulái shuō, tǎngruò zǎo sònglái èrshífēnzhōng, wánquán yǒu kěnéng qiǎngjiù guòlái. Cóng nàtiān qǐ, wǒ biàn lìzhì xuéyī, érqiě yào dāng yìmíng shǒu zài cūnmín shēnbiān de yīshēng.\n[vi] Bắt nguồn từ một trải nghiệm thuở nhỏ. Năm tôi mười tuổi, bà nội đêm khuya đột ngột lên cơn tim, bệnh viện gần nhất cũng cách 40 km, xe mới đi nửa đường thì bà không qua khỏi. Sau này bác sĩ nói, nếu đưa đến sớm hơn hai mươi phút thì hoàn toàn có thể cứu được. Từ hôm đó tôi lập chí học y, và phải làm một bác sĩ túc trực bên dân làng.\n男：您一个人要负责多少村民的健康？\n[py] Nín yígè rén yào fùzé duōshǎo cūnmín de jiànkāng?\n[vi] Một mình chị phụ trách sức khỏe của bao nhiêu dân làng?\n女：三个行政村，共计一千八百余人。谁患有高血压，谁对哪种药物过敏，都装在我脑子里。村里留守老人居多，行动不便，即便遇上大雪封山，我也得背着药箱步行上门，有时出一趟诊就要花去大半天。\n[py] Sāngè xíngzhèngcūn, gòngjì yìqiānbābǎiyú rén. Shuí huànyǒu gāoxuèyā, shuí duì nǎzhǒng yàowù guòmǐn, dōu zhuāng zài wǒ nǎozilǐ. Cūnlǐ liúshǒu lǎorén jūduō, xíngdòngbúbiàn, jíbiàn yùshàng dàxuě fēngshān, wǒ yě děi bēizhe yàoxiāng bùxíng shàngmén, yǒushí chū yítàng zhěn jiùyào huā qù dàbàntiān.\n[vi] Ba thôn hành chính, tổng cộng hơn 1800 người. Ai bị cao huyết áp, ai dị ứng thuốc nào, đều nằm trong đầu tôi. Trong làng đa phần là người già ở lại, đi đứng bất tiện, dù gặp tuyết lớn phong tỏa núi tôi cũng phải đeo hộp thuốc đi bộ đến tận nhà, có khi một chuyến khám mất hơn nửa ngày.\n男：万事开头难，村民起初就信任您吗？\n[py] Wànshìkāitóunán, cūnmín qǐchū jiù xìnrèn nín ma?\n[vi] Vạn sự khởi đầu nan, ban đầu dân làng đã tin chị chưa?\n女：完全不信，嫌我太年轻，宁可喝自家熬的草药。转折点出现在第三个月，有个孩子被鱼刺卡住了喉咙，憋得满脸发紫，家长吓得手足无措，我用两分钟把刺取了出来。消息传开，第二天诊所门前便排起了长队。所以说，信任不是靠证书换来的，而是一点一滴积累起来的。\n[py] Wánquán bú xìn, xián wǒ tài niánqīng, nìngkě hē zìjiā áo de cǎoyào. Zhuǎnzhédiǎn chūxiàn zài dìsāngè yuè, yǒu gè háizi bèi yúcì kǎzhù le hóulóng, biē de mǎnliǎn fāzǐ, jiāzhǎng xià de shǒuzúwúcuò, wǒ yòng liǎngfēnzhōng bǎ cì qǔ le chūlái. Xiāoxī chuánkāi, dì'èrtiān zhěnsuǒ ménqián biàn páiqǐ le chángduì. Suǒyǐ shuō, xìnrèn búshì kào zhèngshū huànlái de, érshì yìdiǎnyìdī jīlěi qǐlái de.\n[vi] Hoàn toàn không, chê tôi quá trẻ, thà uống thảo dược nhà tự sắc. Bước ngoặt đến vào tháng thứ ba, có đứa trẻ bị hóc xương cá, nghẹn tím cả mặt, bố mẹ sợ luống cuống tay chân, tôi mất hai phút lấy xương ra. Tin lan đi, hôm sau trước cửa phòng khám đã xếp hàng dài. Cho nên nói, lòng tin không phải đổi bằng chứng chỉ mà tích lũy từng chút một.\n男：目前面临的最大困难是什么？\n[py] Mùqián miànlín de zuìdà kùnnán shì shénme?\n[vi] Khó khăn lớn nhất hiện nay là gì?\n女：设备简陋，碰到疑难病症心里没有把握。所幸近两年情况大有改观，通过远程视频，省城的专家可以同步会诊，病人无须长途奔波，既省钱又不耽误病情。\n[py] Shèbèijiǎnlòu, pèngdào yínánbìngzhèng xīnlǐ méiyǒu bǎwò. Suǒxìng jìnliǎngnián qíngkuàng dà yǒu gǎiguān, tōngguò yuǎnchéng shìpín, shěngchéng de zhuānjiā kěyǐ tóngbù huìzhěn, bìngrén wúxū chángtú bēnbō, jì shěngqián yòu bù dānwù bìngqíng.\n[vi] Thiết bị đơn sơ, gặp bệnh khó thì trong lòng không chắc chắn. May mà hai năm nay tình hình cải thiện nhiều, qua video từ xa, chuyên gia trên tỉnh có thể hội chẩn cùng lúc, bệnh nhân không phải đi lại đường dài, vừa đỡ tiền vừa không lỡ bệnh tình.\n男：您可曾后悔过当初的选择？\n[py] Nín kě zēng hòuhuǐ guò dāngchū de xuǎnzé?\n[vi] Có bao giờ chị hối hận về lựa chọn hồi đó không?\n女：筋疲力尽的时候也动摇过，心想要是留在城里会是另一番光景。可每次出诊，家家户户都抢着往我包里塞鸡蛋、塞水果，拦都拦不住。看到他们的笑脸，所有的疲惫便一扫而光了。\n[py] Jīnpílìjìn de shíhòu yě dòngyáo guò, xīnxiǎng yàoshì liúzài chénglǐ huì shì lìngyìfān guāngjǐng. Kě měicì chūzhěn, jiājiāhùhù dōu qiǎng zhe wǎng wǒ bāo lǐ sāi jīdàn, sāi shuǐguǒ, lán dōu lánbúzhù. Kàndào tāmen de xiàoliǎn, suǒyǒu de píbèi biàn yìsǎo'érguāng le.\n[vi] Lúc kiệt sức cũng từng dao động, nghĩ nếu ở lại thành phố thì sẽ là cảnh khác. Nhưng mỗi lần đi khám, nhà nào cũng tranh nhau nhét trứng gà, hoa quả vào túi tôi, cản cũng không được. Nhìn nụ cười của họ, mọi mệt mỏi đều tan biến.",
+   "audioEnd": 1498.83
+  },
+  {
+   "id": "l5-37",
+   "part": "听力 第三部分",
+   "title": "听力 第三部分 · 37–40",
+   "skill": "nghe",
+   "instruction": "请选出正确答案。",
+   "audioStart": 1498.83,
+   "questions": [
+    {
+     "id": "q37",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "有新的队员前来陪伴"
+      },
+      {
+       "key": "B",
+       "text": "养了几只可爱的动物"
+      },
+      {
+       "key": "C",
+       "text": "女儿经常进山看望他"
+      },
+      {
+       "key": "D",
+       "text": "学会了辨认各种鸟类"
+      }
+     ],
+     "answer": "D",
+     "explanation": "Câu hỏi trong bài nghe: 男的后来为什么不再觉得孤独？\n“认识的鸟越多，日子就越有滋味”.",
+     "audioStart": 1673.45,
+     "audioEnd": 1679.85
+    },
+    {
+     "id": "q38",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "村民主动送来了食物"
+      },
+      {
+       "key": "B",
+       "text": "拍到了多年不见的金钱豹"
+      },
+      {
+       "key": "C",
+       "text": "得到了一架先进的无人机"
+      },
+      {
+       "key": "D",
+       "text": "山里的溪水变得清澈了"
+      }
+     ],
+     "answer": "B",
+     "explanation": "Câu hỏi trong bài nghe: 最令男的振奋的是什么事？\n“红外相机拍到了一只金钱豹，这是当地三十年来首次发现它的踪迹”.",
+     "audioStart": 1690.44,
+     "audioEnd": 1696.56
+    },
+    {
+     "id": "q39",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "从捕鸟者变为保护者"
+      },
+      {
+       "key": "B",
+       "text": "不再允许外人进山"
+      },
+      {
+       "key": "C",
+       "text": "更加反对护林工作"
+      },
+      {
+       "key": "D",
+       "text": "开始大量种植果树"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Câu hỏi trong bài nghe: 附近村民的态度有什么变化？\n“有几个当年捕过鸟的，如今反倒加入了我们的巡护队”.",
+     "audioStart": 1707.15,
+     "audioEnd": 1713.49
+    },
+    {
+     "id": "q40",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "想继续研究植物"
+      },
+      {
+       "key": "B",
+       "text": "打算开一家照相馆"
+      },
+      {
+       "key": "C",
+       "text": "难以适应城里的生活"
+      },
+      {
+       "key": "D",
+       "text": "准备到南方去旅行"
+      }
+     ],
+     "answer": "C",
+     "explanation": "Câu hỏi trong bài nghe: 关于退休以后，可以知道男的：\n“听不见鸟叫，我反而睡不着”.",
+     "audioStart": 1724.08,
+     "audioEnd": 1730.36
+    }
+   ],
+   "transcript": "女：尹师傅，您在这片山林里坚守了整整二十七年，能描述一下您平凡的一天吗？\n[py] Yǐn shīfù, nín zài zhè piànshān línlǐ jiānshǒu le zhěngzhěng èrshíqīnián, néng miáoshù yíxià nín píngfán de yìtiān ma?\n[vi] Bác Doãn, bác bám trụ khu rừng này tròn 27 năm, bác có thể tả một ngày bình thường của mình không?\n男：清晨六点进山，徒步巡查二十余公里，留意有无火灾隐患，有没有人偷偷砍伐树木、捕捉动物。冬春两季气候干燥，一个烟头就可能酿成大祸，夜里我也不敢睡得太沉，听到一点儿动静便会惊醒。\n[py] Qīngchén liùdiǎn jìnshān, túbù xúnchá èrshíyú gōnglǐ, liúyì yǒuwú huǒzāi yǐnhuàn, yǒuméiyǒu rén tōutōu kǎnfá shùmù, bǔzhuō dòngwù. Dōngchūn liǎngjì qìhòu gānzào, yígè yāntóu jiù kěnéng niàngchéng dàhuò, yèlǐ wǒ yě bùgǎn shuì de tàichén, tīngdào yìdiǎn'ér dòngjìng biàn huì jīngxǐng.\n[vi] Sáu giờ sáng vào núi, đi bộ tuần tra hơn 20 km, để ý xem có nguy cơ cháy không, có ai lén chặt cây, bắt động vật không. Hai mùa đông xuân khí hậu khô hanh, một đầu mẩu thuốc cũng có thể gây họa lớn, ban đêm tôi cũng không dám ngủ quá say, nghe tiếng động nhỏ là giật mình tỉnh dậy.\n女：长年独自守在深山，不觉得孤独吗？\n[py] Chángnián dúzì shǒu zài shēnshān, bù juéde gūdú ma?\n[vi] Quanh năm một mình giữ rừng sâu, bác không thấy cô độc sao?\n男：头两年简直难以忍受，有时一连三天说不上一句话，憋得慌了，我就对着大树自言自语。后来我开始学着辨认鸟类，认识的鸟越多，日子就越有滋味。哪只先从南方飞回来，哪只今年孵出了幼鸟，我心里都一清二楚，它们就像我的老邻居。\n[py] Tóu liǎngnián jiǎnzhí nányǐrěnshòu, yǒushí yìlián sāntiān shuōbúshàng yíjù huà, biē de huāng le, wǒ jiù duì zhe dàshù zìyánzìyǔ. Hòulái wǒ kāishǐ xué zhe biànrèn niǎolèi, rènshí de niǎo yuè duō, rìzi jiù yuè yǒu zīwèi. Nǎ zhǐ xiān cóng nánfāng fēihuílái, nǎ zhǐ jīnnián fūchū le yòuniǎo, wǒ xīnlǐ dōu yìqīng'èrchǔ, tāmen jiù xiàng wǒ de lǎo línjū.\n[vi] Hai năm đầu quả thật khó chịu nổi, có khi liền ba ngày không nói được câu nào, bí bách quá tôi tự nói chuyện với cây. Sau này tôi bắt đầu học nhận biết các loài chim, biết càng nhiều chim, ngày tháng càng có ý vị. Con nào từ phương Nam bay về trước, con nào năm nay ấp nở chim non, tôi đều rõ mồn một, chúng như hàng xóm cũ của tôi.\n女：这些年来，森林发生了哪些变化？\n[py] Zhèxiēniánlái, sēnlín fāshēng le nǎxiē biànhuà?\n[vi] Những năm qua, khu rừng có những thay đổi gì?\n男：可以用翻天覆地来形容。我刚来时，由于过度砍伐，半座山都是光秃秃的，一下雨泥沙就往下冲；如今满山苍翠，溪水也变清了。最令我振奋的是前年，红外相机拍到了一只金钱豹，这是当地三十年来首次发现它的踪迹。那天夜里，我捧着照片看了一遍又一遍，激动得彻夜未眠。\n[py] Kěyǐ yòng fāntiānfùdì lái xíngróng. Wǒ gāngláishí, yóuyú guòdù kǎnfá, bànzuò shān dōu shì guāngtūtū de, yí xiàyǔ níshā jiù wǎng xià chōng; rújīn mǎnshān cāngcuì, xīshuǐ yě biànqīng le. Zuì lìng wǒ zhènfèn de shì qiánnián, hóngwài xiàngjī pāi dào le yìzhī jīnqiánbào, zhè shì dāngdì sānshínián lái shǒucì fāxiàn tā de zōngjì. Nàtiān yèlǐ, wǒ pěng zhe zhàopiān kàn le yíbiàn yòu yíbiàn, jīdòng de chèyèwèimián.\n[vi] Có thể dùng từ long trời lở đất để tả. Lúc tôi mới đến, do chặt phá quá mức, nửa quả núi trọc lóc, hễ mưa là bùn cát trôi xuống; giờ cả núi xanh rờn, nước suối cũng trong lại. Phấn khởi nhất là năm kia, máy ảnh hồng ngoại chụp được một con báo hoa mai, đây là lần đầu tiên sau ba mươi năm địa phương phát hiện dấu vết của nó. Đêm hôm đó, tôi ôm tấm ảnh xem đi xem lại, xúc động thức trắng đêm.\n女：遇到偷猎者时，您如何应对？\n[py] Yùdào tōulièzhě shí, nín rúhé yìngduì?\n[vi] Khi gặp kẻ săn trộm, bác đối phó thế nào?\n男：过去势单力薄，只能大声呵斥，把他们吓跑。现在配备了无人机，可以在空中取证，直接移交警方。更重要的是，附近村民的观念也逐渐转变了，有几个当年捕过鸟的，如今反倒加入了我们的巡护队。他们熟悉地形，比我还能干。\n[py] Guòqù shìdānlìbó, zhǐnéng dàshēng hēchì, bǎ tāmen xiàpǎo. Xiànzài pèibèi liǎo wúrénjī, kěyǐ zài kōngzhōng qǔzhèng, zhíjiē yíjiāo jǐngfāng. Gèng zhòngyào de shì, fùjìn cūnmín de guānniàn yě zhújiàn zhuǎnbiàn le, yǒu jǐgè dāngnián bǔ guò niǎo de, rújīn fǎndào jiārù le wǒmen de xúnhù duì. Tāmen shúxī dìxíng, bǐ wǒ hái nénggàn.\n[vi] Trước đây đơn thương độc mã, chỉ biết quát to dọa họ chạy. Giờ được trang bị máy bay không người lái, có thể lấy chứng cứ từ trên không, giao thẳng cho cảnh sát. Quan trọng hơn, quan niệm của dân làng gần đó cũng dần thay đổi, có mấy người năm xưa từng bắt chim, giờ lại gia nhập đội tuần tra của chúng tôi. Họ thuộc địa hình, còn giỏi hơn tôi.\n女：听说您明年就要退休了，今后有何打算？\n[py] Tīngshuō nín míngnián jiùyào tuìxiū le, jīnhòu yǒu hé dǎsuàn?\n[vi] Nghe nói sang năm bác nghỉ hưu, sau này bác có dự định gì?\n男：女儿一再劝我搬到城里安享晚年。我说，小住几日尚可，时间一长恐怕不行。听不见鸟叫，我反而睡不着。\n[py] Nǚ'ér yízài quàn wǒ bān dào chénglǐ ānxiǎngwǎnnián. Wǒ shuō, xiǎo zhù jǐrì shàngkě, shíjiān yì cháng kǒngpà bùxíng. Tīngbújiàn niǎojiào, wǒ fǎn'ér shuìbùzháo.\n[vi] Con gái cứ khuyên tôi dọn vào thành phố an hưởng tuổi già. Tôi bảo, ở chơi mấy hôm thì được, lâu e là không xong. Không nghe tiếng chim, tôi trái lại không ngủ được.",
+   "audioEnd": 1740.94
+  },
+  {
+   "id": "r5-41",
+   "part": "阅读 第一部分",
+   "title": "阅读 第一部分 · 41–45",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "中国人使用筷子的历史已逾三千年。一双看似简单的筷子，夹、挑、拌、搅，功能齐全，运用起来十分（41）＿＿＿＿。有研究指出，使用筷子需要牵动手指、手腕乃至肩部的三十多个关节，因而对大脑的发育颇有益处。\n筷子还承载着丰富的文化内涵。传统的筷子一头方、一头圆，（42）＿＿＿＿着天圆地方；标准长度为七寸六分，代表人的七情六欲。婚礼上赠送筷子，则（43）＿＿＿＿了成双成对、永不分离的美好祝愿。\n与此同时，使用筷子也有诸多规矩：切忌用筷子指点他人，不可将其竖直插在米饭中，更不能在盘中翻来翻去、挑挑拣拣，否则会被视为缺乏（44）＿＿＿＿。近年来，出于卫生的考虑，公筷得到了大力（45）＿＿＿＿，越来越多的家庭养成了用公用筷子夹菜的习惯。",
+   "transcript": "中国人使用筷子的历史已逾三千年。一双看似简单的筷子，夹、挑、拌、搅，功能齐全，运用起来十分灵活。有研究指出，使用筷子需要牵动手指、手腕乃至肩部的三十多个关节，因而对大脑的发育颇有益处。\n[py] Zhōngguó rén shǐyòng kuàizi de lìshǐ yǐ yú sānqiānnián. Yìshuāng kànshì jiǎndān de kuàizi, jiā, tiāo, bàn, jiǎo, gōngnéngqíquán, yùnyòng qǐlái shífēn línghuó. Yǒu yánjiū zhǐchū, shǐyòng kuàizi xūyào qiāndòng shǒuzhǐ, shǒuwàn nǎizhì jiānbù de sānshíduōgè guānjié, yīn'ér duì dànǎo de fāyù pǒ yǒu yìchù.\n[vi] Lịch sử người Trung Quốc dùng đũa đã hơn ba nghìn năm. Một đôi đũa tưởng như đơn giản, gắp, gẩy, trộn, khuấy, đủ mọi chức năng, dùng rất linh hoạt. Có nghiên cứu chỉ ra, dùng đũa cần huy động hơn ba mươi khớp ở ngón tay, cổ tay cho đến vai, vì thế khá có ích cho sự phát triển của não.\n筷子还承载着丰富的文化内涵。传统的筷子一头方、一头圆，象征着天圆地方；标准长度为七寸六分，代表人的七情六欲。婚礼上赠送筷子，则寄托了成双成对、永不分离的美好祝愿。\n[py] Kuàizi hái chéngzài zhe fēngfù de wénhuà nèihán. Chuántǒng de kuàizi yìtóu fāng, yìtóu yuán, xiàngzhēng zhe tiānyuándìfāng; biāozhǔn chángdù wèi qīcùn liùfēn, dàibiǎorén de qīqíngliùyù. Hūnlǐ shàng zèngsòng kuàizi, zé jìtuō le chéngshuāngchéngduì, yǒngbùfēnlí de měihǎo zhùyuàn.\n[vi] Đũa còn mang nội hàm văn hóa phong phú. Đũa truyền thống một đầu vuông, một đầu tròn, tượng trưng trời tròn đất vuông; độ dài chuẩn là bảy tấc sáu phân, đại diện cho thất tình lục dục của con người. Tặng đũa trong đám cưới thì gửi gắm lời chúc tốt đẹp có đôi có cặp, mãi không chia lìa.\n与此同时，使用筷子也有诸多规矩：切忌用筷子指点他人，不可将其竖直插在米饭中，更不能在盘中翻来翻去、挑挑拣拣，否则会被视为缺乏教养。近年来，出于卫生的考虑，公筷得到了大力提倡，越来越多的家庭养成了用公用筷子夹菜的习惯。\n[py] Yǔcǐtóngshí, shǐyòng kuàizi yě yǒu zhūduō guījǔ: qièjì yòng kuàizi zhǐdiǎn tārén, bùkě jiāng qí shùzhí chā zài mǐfàn zhōng, gèng bùnéng zài pánzhōng fānláifānqù, tiāotiāojiǎnjiǎn, fǒuzé huì bèi shìwéi quēfájiàoyǎng. Jìnniánlái, chūyú wèishēng de kǎolǜ, gōngkuài dédào le dàlìtíchàng, yuèláiyuè duō de jiātíng yǎngchéng le yòng gōngyòng kuàizi jiācài de xíguàn.\n[vi] Đồng thời, dùng đũa cũng có nhiều quy tắc: tối kỵ dùng đũa chỉ trỏ người khác, không được cắm thẳng đứng trong bát cơm, càng không được bới qua bới lại kén chọn trong đĩa, nếu không sẽ bị coi là thiếu giáo dục. Những năm gần đây, vì cân nhắc vệ sinh, đũa chung được ra sức đề xướng, ngày càng nhiều gia đình hình thành thói quen dùng đũa chung để gắp thức ăn.",
+   "questions": [
+    {
+     "id": "q41",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "灵活"
+      },
+      {
+       "key": "B",
+       "text": "活跃"
+      },
+      {
+       "key": "C",
+       "text": "敏捷"
+      },
+      {
+       "key": "D",
+       "text": "灵敏"
+      }
+     ],
+     "answer": "A",
+     "explanation": "运用灵活 = dùng linh hoạt. 活跃 tả không khí, hoạt động; 灵敏 tả giác quan, máy đo; 敏捷 tả động tác người nhanh nhẹn."
+    },
+    {
+     "id": "q42",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "形容"
+      },
+      {
+       "key": "B",
+       "text": "体现"
+      },
+      {
+       "key": "C",
+       "text": "特征"
+      },
+      {
+       "key": "D",
+       "text": "象征"
+      }
+     ],
+     "answer": "D",
+     "explanation": "象征着 = tượng trưng cho. 特征 là danh từ (đặc trưng); 体现 là thể hiện; 形容 là miêu tả."
+    },
+    {
+     "id": "q43",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "寄托"
+      },
+      {
+       "key": "B",
+       "text": "寄存"
+      },
+      {
+       "key": "C",
+       "text": "依靠"
+      },
+      {
+       "key": "D",
+       "text": "委托"
+      }
+     ],
+     "answer": "A",
+     "explanation": "寄托祝愿 = gửi gắm lời chúc. 寄存 là gửi đồ, 委托 là ủy thác việc, 依靠 là dựa vào."
+    },
+    {
+     "id": "q44",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "培养"
+      },
+      {
+       "key": "B",
+       "text": "教育"
+      },
+      {
+       "key": "C",
+       "text": "教训"
+      },
+      {
+       "key": "D",
+       "text": "教养"
+      }
+     ],
+     "answer": "D",
+     "explanation": "缺乏教养 = thiếu giáo dục, thiếu phép tắc. 教训 là bài học, 教育 là nền/việc giáo dục, 培养 là động từ bồi dưỡng."
+    },
+    {
+     "id": "q45",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "提升"
+      },
+      {
+       "key": "B",
+       "text": "提倡"
+      },
+      {
+       "key": "C",
+       "text": "提醒"
+      },
+      {
+       "key": "D",
+       "text": "提示"
+      }
+     ],
+     "answer": "B",
+     "explanation": "大力提倡 = ra sức đề xướng. 提升 là nâng cao, 提醒 và 提示 là nhắc nhở."
+    }
+   ]
+  },
+  {
+   "id": "r5-46",
+   "part": "阅读 第一部分",
+   "title": "阅读 第一部分 · 46–50",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "天色刚刚破晓，街道两侧便已挤满了加油的市民。随着一声枪响，两万余名跑者如潮水般向前涌去。近年来，马拉松在中国持续升温，每年（46）＿＿＿＿的赛事多达数百场，参赛者既有朝气蓬勃的大学生，也有年过八旬的老人。\n对举办城市而言，马拉松犹如一张流动的名片。赛道串联起沿途的标志性建筑与自然风光，借助电视转播，城市的（47）＿＿＿＿得以广泛传播；而参赛者的食宿与购物，也为当地创造了（48）＿＿＿＿的收入。\n然而，四十二公里的路程对体能是极为严峻的考验，因准备不足而中途晕倒甚至危及生命的事例时有发生。医生告诫，参赛前至少应进行半年以上的系统训练，并接受全面体检；途中一旦出现胸痛、头晕等（49）＿＿＿＿，应当立即停下，切勿逞强。毕竟，终点永远在那里，而健康一旦（50）＿＿＿＿，便难以挽回。",
+   "transcript": "天色刚刚破晓，街道两侧便已挤满了加油的市民。随着一声枪响，两万余名跑者如潮水般向前涌去。近年来，马拉松在中国持续升温，每年举办的赛事多达数百场，参赛者既有朝气蓬勃的大学生，也有年过八旬的老人。\n[py] Tiānsè gānggāng pòxiǎo, jiēdào liǎngcè biàn yǐ jǐmǎn le jiāyóu de shìmín. Suízhe yìshēng qiāngxiǎng, liǎngwànyúmíng pǎo zhě rú cháoshuǐbān xiàngqián yǒngqù. Jìnniánlái, mǎlāsōng zài Zhōngguó chíxù shēngwēn, měinián jǔbàn de sàishì duōdá shùbǎi chǎng, cānsàizhě jìyǒu zhāoqìpéngbó de dàxuéshēng, yě yǒu nián guò bāxún de lǎorén.\n[vi] Trời vừa hửng sáng, hai bên đường đã chật kín người dân cổ vũ. Theo một tiếng súng lệnh, hơn hai vạn người chạy như nước triều dâng về phía trước. Những năm gần đây, marathon ở Trung Quốc không ngừng tăng nhiệt, mỗi năm tổ chức tới mấy trăm giải, người tham gia vừa có sinh viên tràn đầy sức sống vừa có cụ già ngoài 80.\n对举办城市而言，马拉松犹如一张流动的名片。赛道串联起沿途的标志性建筑与自然风光，借助电视转播，城市的形象得以广泛传播；而参赛者的食宿与购物，也为当地创造了可观的收入。\n[py] Duì jǔbàn chéngshì éryán, mǎlāsōng yóurú yìzhāng liúdòng de míngpiàn. Sàidào chuànlián qǐ yántú de biāozhìxìng jiànzhù yǔ zìránfēngguāng, jièzhù diànshìzhuǎnbō, chéngshì de xíngxiàng déyǐ guǎngfànchuánbō; ér cānsàizhě de shísù yǔ gòuwù, yě wèi dāngdì chuàngzào le kěguān de shōurù.\n[vi] Với thành phố đăng cai, marathon như một tấm danh thiếp di động. Đường chạy nối liền các công trình tiêu biểu và phong cảnh thiên nhiên dọc đường, nhờ truyền hình phát sóng, hình ảnh thành phố được lan truyền rộng rãi; còn việc ăn ở, mua sắm của người tham gia cũng tạo ra thu nhập đáng kể cho địa phương.\n然而，四十二公里的路程对体能是极为严峻的考验，因准备不足而中途晕倒甚至危及生命的事例时有发生。医生告诫，参赛前至少应进行半年以上的系统训练，并接受全面体检；途中一旦出现胸痛、头晕等症状，应当立即停下，切勿逞强。毕竟，终点永远在那里，而健康一旦失去，便难以挽回。\n[py] Rán'ér, sìshí'èr gōnglǐ de lùchéng duì tǐnéng shì jíwéi yánjùn de kǎoyàn, yīn zhǔnbèi bùzú ér zhōngtú yūndǎo shènzhì wēijí shēngmìng de shìlì shíyǒufāshēng. Yīshēng gàojiè, cānsài qián zhìshǎo yīng jìnxíng bànnián yǐshàng de xìtǒng xùnliàn, bìng jiēshòu quánmiàn tǐjiǎn; túzhōng yídàn chūxiàn xiōngtòng, tóuyūn děng zhèngzhuàng, yīngdāng lìjí tíngxià, qièwù chěngqiáng. Bìjìng, zhōngdiǎn yǒngyuǎn zài nàlǐ, ér jiànkāng yídàn shīqù, biàn nányǐ wǎnhuí.\n[vi] Thế nhưng, quãng đường 42 km là thử thách vô cùng khắc nghiệt với thể lực, trường hợp vì chuẩn bị không đủ mà ngất giữa đường thậm chí nguy hiểm tính mạng thỉnh thoảng xảy ra. Bác sĩ khuyến cáo, trước khi thi ít nhất nên tập luyện có hệ thống trên nửa năm và khám sức khỏe toàn diện; dọc đường hễ xuất hiện triệu chứng như đau ngực, chóng mặt thì phải dừng ngay, chớ cố quá. Suy cho cùng, đích đến luôn ở đó, còn sức khỏe một khi mất đi thì khó lấy lại.",
+   "questions": [
+    {
+     "id": "q46",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "推举"
+      },
+      {
+       "key": "B",
+       "text": "举动"
+      },
+      {
+       "key": "C",
+       "text": "举办"
+      },
+      {
+       "key": "D",
+       "text": "举手"
+      }
+     ],
+     "answer": "C",
+     "explanation": "举办赛事 = tổ chức giải đấu. 举动 là cử chỉ, 推举 là tiến cử, 举手 là giơ tay."
+    },
+    {
+     "id": "q47",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "印象"
+      },
+      {
+       "key": "B",
+       "text": "形象"
+      },
+      {
+       "key": "C",
+       "text": "对象"
+      },
+      {
+       "key": "D",
+       "text": "形状"
+      }
+     ],
+     "answer": "B",
+     "explanation": "城市的形象 = hình ảnh thành phố. 形状 là hình dạng, 对象 là đối tượng, 印象 là ấn tượng trong đầu người khác."
+    },
+    {
+     "id": "q48",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "直观"
+      },
+      {
+       "key": "B",
+       "text": "乐观"
+      },
+      {
+       "key": "C",
+       "text": "可观"
+      },
+      {
+       "key": "D",
+       "text": "客观"
+      }
+     ],
+     "answer": "C",
+     "explanation": "可观的收入 = thu nhập đáng kể. 客观 là khách quan, 直观 là trực quan, 乐观 là lạc quan."
+    },
+    {
+     "id": "q49",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "现状"
+      },
+      {
+       "key": "B",
+       "text": "症状"
+      },
+      {
+       "key": "C",
+       "text": "状况"
+      },
+      {
+       "key": "D",
+       "text": "情形"
+      }
+     ],
+     "answer": "B",
+     "explanation": "胸痛、头晕等症状 = triệu chứng bệnh. 状况, 现状, 情形 chỉ tình hình nói chung."
+    },
+    {
+     "id": "q50",
+     "type": "choice",
+     "prompt": "",
+     "options": [
+      {
+       "key": "A",
+       "text": "遗漏"
+      },
+      {
+       "key": "B",
+       "text": "遗失"
+      },
+      {
+       "key": "C",
+       "text": "失去"
+      },
+      {
+       "key": "D",
+       "text": "错过"
+      }
+     ],
+     "answer": "C",
+     "explanation": "失去健康 = mất sức khỏe. 遗失 là đánh rơi đồ, 错过 là bỏ lỡ cơ hội, 遗漏 là bỏ sót."
+    }
+   ]
+  },
+  {
+   "id": "r5-51",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 51–55",
+   "skill": "doc",
+   "instruction": "请选择合适的句子填空。",
+   "passage": "河水是淡的，海水却又咸又苦，（51）＿＿＿＿？\n原来，雨水降落到地面之后，在流经岩石与土壤的过程中，会将其中的盐分一点一滴地溶解出来，（52）＿＿＿＿。河水中的盐分含量极低，人的舌头根本尝不出来；然而江河日夜奔流，亿万年来从未停歇，（53）＿＿＿＿。\n在阳光的照射下，海水不断蒸发，化作水汽升入高空，（54）＿＿＿＿。水汽凝结成雨，重新落回陆地，又将新的盐分带入海洋，如此循环往复，海水便越来越咸。此外，海底火山喷发所释放的物质，也是盐分的重要来源之一。\n值得一提的是，各海域的咸度并不一致。红海地处热带，蒸发旺盛而降雨稀少，（55）＿＿＿＿；波罗的海气温较低，又有众多河流注入，咸度仅为前者的几分之一，部分海域的水甚至可以直接饮用。",
+   "transcript": "河水是淡的，海水却又咸又苦，这其中究竟有何奥秘？\n[py] Héshuǐ shì dàn de, hǎishuǐ què yòu xián yòu kǔ, zhè qízhōng jiūjìng yǒu hé àomì?\n[vi] Nước sông thì nhạt, nước biển lại vừa mặn vừa đắng, rốt cuộc trong đó có bí ẩn gì?\n原来，雨水降落到地面之后，在流经岩石与土壤的过程中，会将其中的盐分一点一滴地溶解出来，继而随江河一路奔向大海。河水中的盐分含量极低，人的舌头根本尝不出来；然而江河日夜奔流，亿万年来从未停歇，注入海洋的盐分便相当可观了。\n[py] Yuánlái, yǔshuǐ jiàngluò dào dìmiàn zhīhòu, zài liújīng yánshí yǔ tǔrǎng de guòchéng zhōng, huì jiāng qízhōng de yánfèn yìdiǎnyìdī de róngjiě chūlái, jì'ér suí jiānghé yílù bēnxiàng dàhǎi. Héshuǐ zhōng de yánfèn hánliàng jí dī, rén de shétou gēnběn cháng bù chūlái; rán'ér jiānghé rìyè bēnliú, yìwànnián lái cóngwèi tíngxiē, zhùrù hǎiyáng de yánfèn biàn xiāngdāngkěguān le.\n[vi] Thì ra, nước mưa rơi xuống mặt đất, trong quá trình chảy qua đá và đất sẽ hòa tan từng chút muối trong đó, rồi theo sông ngòi một mạch đổ ra biển lớn. Hàm lượng muối trong nước sông cực thấp, lưỡi người hoàn toàn không nếm ra; thế nhưng sông ngòi ngày đêm tuôn chảy, hàng trăm triệu năm chưa từng ngừng, lượng muối đổ vào đại dương trở nên khá đáng kể.\n在阳光的照射下，海水不断蒸发，化作水汽升入高空，盐分却无法随之离开。水汽凝结成雨，重新落回陆地，又将新的盐分带入海洋，如此循环往复，海水便越来越咸。此外，海底火山喷发所释放的物质，也是盐分的重要来源之一。\n[py] Zài yángguāng de zhàoshè xià, hǎishuǐ búduàn zhēngfā, huàzuò shuǐqì shēngrù gāokōng, yánfèn què wúfǎ suízhī líkāi. Shuǐqì níngjié chéng yǔ, chóngxīn luò huí lùdì, yòu jiāng xīn de yánfèn dàirù hǎiyáng, rúcǐ xúnhuánwǎngfù, hǎishuǐ biàn yuèláiyuè xián. Cǐwài, hǎidǐ huǒshān pēnfā suǒ shìfàng de wùzhì, yě shì yánfèn de zhòngyào láiyuán zhīyī.\n[vi] Dưới ánh nắng chiếu, nước biển không ngừng bốc hơi, hóa thành hơi nước bay lên cao, còn muối lại không thể theo đó rời đi. Hơi nước ngưng thành mưa, rơi lại xuống đất liền, lại đưa muối mới vào biển, tuần hoàn lặp đi lặp lại như vậy, nước biển ngày càng mặn. Ngoài ra, vật chất giải phóng khi núi lửa dưới đáy biển phun trào cũng là một trong những nguồn muối quan trọng.\n值得一提的是，各海域的咸度并不一致。红海地处热带，蒸发旺盛而降雨稀少，因此成为世界上最咸的海之一；波罗的海气温较低，又有众多河流注入，咸度仅为前者的几分之一，部分海域的水甚至可以直接饮用。\n[py] Zhídéyìtídeshì, gè hǎiyù de xiándù bìng bù yízhì. Hónghǎi dìchǔ rèdài, zhēngfā wàngshèng ér jiàngyǔ xīshǎo, yīncǐ chéngwéi shìjiè shàng zuì xián de hǎi zhīyī; Bōluódìhǎi qìwēn jiào dī, yòu yǒu zhòngduō héliú zhùrù, xiándù jǐn wèi qiánzhě de jǐfēn zhīyī, bùfèn hǎiyù de shuǐ shènzhì kěyǐ zhíjiē yǐnyòng.\n[vi] Đáng nhắc tới là độ mặn các vùng biển không như nhau. Biển Đỏ nằm ở vùng nhiệt đới, bốc hơi mạnh mà mưa ít, vì thế trở thành một trong những biển mặn nhất thế giới; biển Baltic nhiệt độ khá thấp, lại có nhiều sông đổ vào, độ mặn chỉ bằng một phần mấy của biển trước, nước ở một số vùng thậm chí có thể uống trực tiếp.",
+   "questions": [
+    {
+     "id": "q51",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "E",
+     "explanation": "Câu hỏi mở bài, kết thúc bằng dấu hỏi; đoạn sau “原来” là câu trả lời."
+    },
+    {
+     "id": "q52",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "A",
+     "explanation": "会将盐分溶解出来，继而……: hai bước nối tiếp, muối theo sông ra biển."
+    },
+    {
+     "id": "q53",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "F",
+     "explanation": "含量极低……然而……从未停歇: ít nhưng tích lũy lâu thành nhiều."
+    },
+    {
+     "id": "q54",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "B",
+     "explanation": "Hơi nước bay lên, còn muối ở lại nên nước ngày càng mặn."
+    },
+    {
+     "id": "q55",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "D",
+     "explanation": "Bốc hơi mạnh, mưa ít dẫn tới rất mặn, đối lập với biển Baltic."
+    }
+   ],
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "继而随江河一路奔向大海"
+    },
+    {
+     "key": "B",
+     "text": "盐分却无法随之离开"
+    },
+    {
+     "key": "C",
+     "text": "于是沿海居民开始大量捕鱼"
+    },
+    {
+     "key": "D",
+     "text": "因此成为世界上最咸的海之一"
+    },
+    {
+     "key": "E",
+     "text": "这其中究竟有何奥秘"
+    },
+    {
+     "key": "F",
+     "text": "注入海洋的盐分便相当可观了"
+    }
+   ]
+  },
+  {
+   "id": "r5-56",
+   "part": "阅读 第二部分",
+   "title": "阅读 第二部分 · 56–60",
+   "skill": "doc",
+   "instruction": "请选择合适的句子填空。",
+   "passage": "战国时期，赵国有两位举足轻重的大臣：蔺相如与廉颇。蔺相如凭借过人的胆识，多次在强大的秦国面前维护了国家的尊严，（56）＿＿＿＿，官位甚至在廉颇之上。\n廉颇是一位战功赫赫的将军，（57）＿＿＿＿：“我出生入死，攻城无数；他不过耍耍嘴皮子，凭什么位居我之上？倘若让我遇见，定要当众羞辱他一番！”此话传到蔺相如耳中，（58）＿＿＿＿，不仅称病不去上朝，就连在路上远远望见廉颇的马车，也立即吩咐车夫绕道而行。\n门客们大惑不解，认为他过于懦弱。蔺相如反问道：“诸位以为，廉将军与秦王相比，谁更可怕？秦王我尚且不惧，又怎会惧怕廉将军？（59）＿＿＿＿，正是因为有我们二人在。倘若我们内斗不休，国家必将陷入危难。我只是把国事放在首位，把私怨抛在脑后罢了。”\n廉颇得知后，（60）＿＿＿＿。他当即脱去上衣，背负荆条，亲自登门谢罪。蔺相如连忙将他扶起，两人从此成为生死之交，齐心保卫赵国。",
+   "transcript": "战国时期，赵国有两位举足轻重的大臣：蔺相如与廉颇。蔺相如凭借过人的胆识，多次在强大的秦国面前维护了国家的尊严，因而深受赵王器重，官位甚至在廉颇之上。\n[py] Zhànguóshíqī, Zhàoguó yǒu liǎngwèi jǔzúqīngzhòng de dàchén: Lìnxiāngrú yǔ Liánpǒ. Lìnxiāngrú píngjiè guòrén de dǎnshí, duōcì zài qiángdà de Qínguó miànqián wéihù le guójiā de zūnyán, yīn'ér shēnshòu zhào wáng qìzhòng, guānwèi shènzhì zài Liánpǒ zhīshàng.\n[vi] Thời Chiến Quốc, nước Triệu có hai đại thần có vai trò quan trọng: Lạn Tương Như và Liêm Pha. Lạn Tương Như nhờ gan dạ và kiến thức hơn người, nhiều lần giữ gìn tôn nghiêm đất nước trước nước Tần hùng mạnh, vì thế rất được vua Triệu coi trọng, chức quan thậm chí trên cả Liêm Pha.\n廉颇是一位战功赫赫的将军，对此愤愤不平：“我出生入死，攻城无数；他不过耍耍嘴皮子，凭什么位居我之上？倘若让我遇见，定要当众羞辱他一番！”此话传到蔺相如耳中，他便处处避让，不仅称病不去上朝，就连在路上远远望见廉颇的马车，也立即吩咐车夫绕道而行。\n[py] Liánpǒ shì yíwèi zhàngōng hèhède jiāngjūn, duìcǐ fènfènbùpíng: “Wǒ chūshēngrùsǐ, gōngchéng wúshù; tā búguò shuǎ shuǎzuǐpízi, píng shénme wèijū wǒ zhīshàng? Tǎngruò ràng wǒ yùjiàn, dìng yào dāngzhòng xiūrǔ tā yìfān!” cǐhuà chuándào Lìnxiāngrú ěr zhōng, tā biàn chùchù bìràng, bùjǐn chēngbìng bú qù shàngcháo, jiù lián zài lùshàng yuǎnyuǎn wàngjiàn Liánpǒ de mǎchē, yě lìjí fēnfù chēfū ràodào'érxíng.\n[vi] Liêm Pha là vị tướng quân chiến công hiển hách, rất bất bình về việc này: “Ta vào sinh ra tử, đánh thành vô số; hắn chẳng qua múa mép, dựa vào đâu mà ở trên ta? Nếu để ta gặp, nhất định làm nhục hắn trước mặt mọi người một phen!” Lời này truyền đến tai Lạn Tương Như, ông liền nhường tránh khắp nơi, không những cáo bệnh không lên triều, mà đến thấy xe ngựa của Liêm Pha từ xa trên đường cũng lập tức sai phu xe đi vòng.\n门客们大惑不解，认为他过于懦弱。蔺相如反问道：“诸位以为，廉将军与秦王相比，谁更可怕？秦王我尚且不惧，又怎会惧怕廉将军？秦国之所以不敢进犯，正是因为有我们二人在。倘若我们内斗不休，国家必将陷入危难。我只是把国事放在首位，把私怨抛在脑后罢了。”\n[py] Ménkè men dàhuòbùjiě, rènwéi tā guòyú nuòruò. Lìnxiāngrú fǎn wèndào: “Zhūwèi yǐwéi, lián jiāngjūn yǔ Qínwáng xiàngbǐ, shuí gèng kěpà? Qínwáng wǒ shàngqiě bú jù, yòu zěn huì jùpà lián jiāngjūn? Qínguó zhīsuǒyǐ bùgǎn jìnfàn, zhèngshì yīnwèi yǒu wǒmen èrrén zài. Tǎngruò wǒmen nèidòu bùxiū, guójiā bìjiāng xiànrù wēinàn. Wǒ zhǐshì bǎ guóshì fàngzàishǒuwèi, bǎ sīyuàn pāo zài nǎo hòu bàle.”\n[vi] Các môn khách rất khó hiểu, cho rằng ông quá nhu nhược. Lạn Tương Như hỏi lại: “Theo các vị, Liêm tướng quân so với vua Tần, ai đáng sợ hơn? Vua Tần ta còn chẳng sợ, sao lại sợ Liêm tướng quân? Nước Tần sở dĩ không dám xâm phạm, chính là vì có hai chúng ta. Nếu chúng ta đấu đá không ngừng, đất nước ắt rơi vào nguy nan. Ta chỉ đặt việc nước lên hàng đầu, gạt thù riêng ra sau đầu mà thôi.”\n廉颇得知后，羞愧得无地自容。他当即脱去上衣，背负荆条，亲自登门谢罪。蔺相如连忙将他扶起，两人从此成为生死之交，齐心保卫赵国。\n[py] Liánpǒ dézhī hòu, xiūkuì de wúdìzìróng. Tā dāngjí tuōqù shàngyī, bēifù jīngtiáo, qīnzì dēngmén xièzuì. Lìnxiāngrú liánmáng jiāng tā fúqǐ, liǎng rén cóngcǐ chéngwéi shēngsǐzhījiāo, qíxīn bǎowèi Zhàoguó.\n[vi] Liêm Pha biết được, xấu hổ không có chỗ chui. Ông lập tức cởi áo, vác roi gai, đích thân đến nhà tạ tội. Lạn Tương Như vội đỡ ông dậy, hai người từ đó trở thành bạn sống chết có nhau, đồng lòng bảo vệ nước Triệu.",
+   "questions": [
+    {
+     "id": "q56",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "C",
+     "explanation": "凭借……，因而……: công lao dẫn tới được vua coi trọng, chức cao."
+    },
+    {
+     "id": "q57",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "D",
+     "explanation": "Lời nói sau dấu hai chấm thể hiện sự tức giận, không phục."
+    },
+    {
+     "id": "q58",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "E",
+     "explanation": "Các ví dụ sau (cáo bệnh, đi vòng) đều là né tránh."
+    },
+    {
+     "id": "q59",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "F",
+     "explanation": "之所以……，正是因为……: cấu trúc nêu kết quả trước, nguyên nhân sau."
+    },
+    {
+     "id": "q60",
+     "type": "choice",
+     "prompt": "",
+     "options": [],
+     "answer": "B",
+     "explanation": "Sau khi hiểu ra, ông đến nhà tạ tội, nên câu này nói sự xấu hổ."
+    }
+   ],
+   "sharedOptions": [
+    {
+     "key": "A",
+     "text": "最终被赵王赶出了都城"
+    },
+    {
+     "key": "B",
+     "text": "羞愧得无地自容"
+    },
+    {
+     "key": "C",
+     "text": "因而深受赵王器重"
+    },
+    {
+     "key": "D",
+     "text": "对此愤愤不平"
+    },
+    {
+     "key": "E",
+     "text": "他便处处避让"
+    },
+    {
+     "key": "F",
+     "text": "秦国之所以不敢进犯"
+    }
+   ]
+  },
+  {
+   "id": "r5-61",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 61–64",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "晚上七点半，博物馆的大门依然敞开。昏黄的灯光下，沉睡千年的雕像仿佛苏醒过来，孩子们手持手电筒，兴致勃勃地寻找着隐藏在展厅各处的线索。近年来，“博物馆奇妙夜”已成为许多城市的热门活动，门票往往一经放出便被抢购一空。\n夜间开放的初衷，是为了满足上班族的文化需求。他们平日无暇参观，周末又不得不忍受人山人海，与其说是欣赏文物，不如说是观看他人的后脑勺。相比之下，夜场实行限流，观众得以从容不迫地驻足细看。更重要的是，夜场绝非白天的简单重复：有的博物馆邀请演员身着古装，娓娓道来文物背后的故事；有的用复原的古代乐器现场演奏，令人恍如隔世；还有的允许孩子们带着睡袋，在恐龙骨架下度过一个难忘的夜晚。\n当然，凡事有利必有弊。延长开放意味着照明、空调、安保等各项支出随之增加，工作人员也要轮班加班。更棘手的问题在于文物保护：书画、丝织品对光线极为敏感，照射时间过长会导致褪色，而这种损害是不可逆转的。因此，不少博物馆采取分区轮流开放的方式，并将灯光调至最低限度，在满足观众与保护文物之间寻求平衡。\n一位馆长的话颇具代表性：“我们期待市民下班之后，除了商场和影院，还能想到来博物馆坐坐。哪怕只记住了一件文物的故事，这个夜晚也没有虚度。”",
+   "transcript": "晚上七点半，博物馆的大门依然敞开。昏黄的灯光下，沉睡千年的雕像仿佛苏醒过来，孩子们手持手电筒，兴致勃勃地寻找着隐藏在展厅各处的线索。近年来，“博物馆奇妙夜”已成为许多城市的热门活动，门票往往一经放出便被抢购一空。\n[py] Wǎnshàng qīdiǎn bàn, bówùguǎn de dàmén yīrán chǎngkāi. Hūnhuáng de dēngguāng xià, chénshuì qiānnián de diāoxiàng fǎngfú sūxǐngguòlái, háizi men shǒuchí shǒudiàntǒng, xìngzhìbóbó de xúnzhǎo zhe yǐncáng zài zhǎntīng gèchù de xiànsuǒ. Jìnniánlái, “bówùguǎn qímiào yè” yǐ chéngwéi xǔduō chéngshì de rèmén huódòng, ménpiào wǎngwǎng yìjīng fàngchū biàn bèi qiǎnggòuyìkōng.\n[vi] 7 giờ rưỡi tối, cửa lớn bảo tàng vẫn rộng mở. Dưới ánh đèn vàng mờ, những bức tượng ngủ say nghìn năm dường như tỉnh lại, bọn trẻ tay cầm đèn pin, hào hứng tìm manh mối giấu khắp phòng trưng bày. Những năm gần đây, “đêm kỳ diệu ở bảo tàng” đã thành hoạt động ăn khách ở nhiều thành phố, vé thường vừa mở bán đã bị mua hết sạch.\n夜间开放的初衷，是为了满足上班族的文化需求。他们平日无暇参观，周末又不得不忍受人山人海，与其说是欣赏文物，不如说是观看他人的后脑勺。相比之下，夜场实行限流，观众得以从容不迫地驻足细看。更重要的是，夜场绝非白天的简单重复：有的博物馆邀请演员身着古装，娓娓道来文物背后的故事；有的用复原的古代乐器现场演奏，令人恍如隔世；还有的允许孩子们带着睡袋，在恐龙骨架下度过一个难忘的夜晚。\n[py] Yèjiān kāifàng de chūzhōng, shì wèile mǎnzú shàngbānzú de wénhuà xūqiú. Tāmen píngrì wúxiá cānguān, zhōumò yòu bùdébù rěnshòu rénshānrénhǎi, yǔqíshuōshì xīnshǎng wénwù, bùrúshuōshì guānkàn tārén de hòunǎosháo. Xiāngbǐzhīxià, yèchǎng shíxíng xiànliú, guānzhòng déyǐ cóngróngbúpò de zhùzú xìkàn. Gèng zhòngyào de shì, yèchǎng juéfēi báitiān de jiǎndān chóngfù: yǒu de bówùguǎn yāoqǐng yǎnyuán shēnzhe gǔzhuāng, wěiwěidàolái wénwù bèihòu de gùshì; yǒu de yòng fùyuán de gǔdài yuèqì xiànchǎng yǎnzòu, lìngrén huǎngrúgéshì; háiyǒu de yǔnxǔ háizi men dài zhe shuìdài, zài kǒnglóng gǔjià xià dùguò yígè nánwàng de yèwǎn.\n[vi] Ý định ban đầu của việc mở cửa ban đêm là đáp ứng nhu cầu văn hóa của dân văn phòng. Ngày thường họ không rảnh tham quan, cuối tuần lại phải chịu cảnh biển người, nói là ngắm hiện vật chẳng bằng nói là ngắm gáy người khác. So ra, buổi tối giới hạn lượng người, khán giả có thể ung dung dừng chân xem kỹ. Quan trọng hơn, buổi tối tuyệt không phải lặp lại đơn giản ban ngày: có bảo tàng mời diễn viên mặc cổ trang, thủ thỉ kể câu chuyện đằng sau hiện vật; có nơi dùng nhạc cụ cổ phục chế biểu diễn tại chỗ, khiến người ta ngỡ như cách một đời; có nơi cho phép trẻ mang túi ngủ, trải qua một đêm khó quên dưới bộ xương khủng long.\n当然，凡事有利必有弊。延长开放意味着照明、空调、安保等各项支出随之增加，工作人员也要轮班加班。更棘手的问题在于文物保护：书画、丝织品对光线极为敏感，照射时间过长会导致褪色，而这种损害是不可逆转的。因此，不少博物馆采取分区轮流开放的方式，并将灯光调至最低限度，在满足观众与保护文物之间寻求平衡。\n[py] Dāngrán, fánshì yǒulì bì yǒu bì. Yáncháng kāifàng yìwèizhe zhàomíng, kōngtiáo, ānbǎo děng gèxiàng zhīchū suízhī zēngjiā, gōngzuòrényuán yě yào lúnbān jiābān. Gèng jíshǒu de wèntí zàiyú wénwùbǎohù: shūhuà, sīzhīpǐn duì guāngxiàn jíwéi mǐngǎn, zhàoshè shíjiān guòcháng huì dǎozhì tuìshǎi, ér zhèzhǒng sǔnhài shì bùkěnìzhuǎn de. Yīncǐ, bùshǎo bówùguǎn cǎiqǔ fēnqū lúnliú kāifàng de fāngshì, bìng jiāng dēngguāng diàozhì zuìdī xiàndù, zài mǎnzú guānzhòng yǔ bǎohù wénwù zhījiān xúnqiú pínghéng.\n[vi] Tất nhiên, việc gì có lợi ắt có hại. Kéo dài giờ mở cửa có nghĩa là các khoản chi như chiếu sáng, điều hòa, an ninh theo đó tăng lên, nhân viên cũng phải thay ca làm thêm. Vấn đề nan giải hơn nằm ở bảo vệ hiện vật: thư họa, hàng dệt tơ cực kỳ nhạy cảm với ánh sáng, chiếu quá lâu sẽ phai màu, mà tổn hại này không thể đảo ngược. Vì vậy, nhiều bảo tàng áp dụng cách mở luân phiên theo khu, đồng thời chỉnh đèn xuống mức thấp nhất, tìm cân bằng giữa đáp ứng khán giả và bảo vệ hiện vật.\n一位馆长的话颇具代表性：“我们期待市民下班之后，除了商场和影院，还能想到来博物馆坐坐。哪怕只记住了一件文物的故事，这个夜晚也没有虚度。”\n[py] Yíwèi guǎnzhǎng dehuà pǒjù dàibiǎoxìng: “Wǒmen qīdài shìmín xiàbān zhīhòu, chúle shāngchǎng hé yǐngyuàn, hái néng xiǎngdào lái bówùguǎn zuòzuò. Nǎpà zhǐ jìzhù le yíjiàn wénwù de gùshì, zhège yèwǎn yě méiyǒu xūdù.”\n[vi] Lời của một giám đốc bảo tàng khá tiêu biểu: “Chúng tôi mong người dân sau giờ làm, ngoài trung tâm thương mại và rạp phim, còn nghĩ tới việc đến bảo tàng ngồi một lát. Dù chỉ nhớ được câu chuyện của một hiện vật, đêm đó cũng không trôi qua uổng phí.”",
+   "questions": [
+    {
+     "id": "q61",
+     "type": "choice",
+     "prompt": "“观看他人的后脑勺”说明周末的博物馆：",
+     "options": [
+      {
+       "key": "A",
+       "text": "观众不遵守秩序"
+      },
+      {
+       "key": "B",
+       "text": "光线条件比较差"
+      },
+      {
+       "key": "C",
+       "text": "展出的内容太少"
+      },
+      {
+       "key": "D",
+       "text": "参观的人数过多"
+      }
+     ],
+     "answer": "D",
+     "explanation": "“周末又不得不忍受人山人海”."
+    },
+    {
+     "id": "q62",
+     "type": "choice",
+     "prompt": "与白天相比，博物馆的夜场：",
+     "options": [
+      {
+       "key": "A",
+       "text": "活动的形式更加丰富"
+      },
+      {
+       "key": "B",
+       "text": "门票的价格更便宜"
+      },
+      {
+       "key": "C",
+       "text": "不限制参观的人数"
+      },
+      {
+       "key": "D",
+       "text": "只向孩子们开放"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“夜场绝非白天的简单重复”; có diễn viên, nhạc cổ, ngủ đêm."
+    },
+    {
+     "id": "q63",
+     "type": "choice",
+     "prompt": "一些博物馆采取分区轮流开放，是为了：",
+     "options": [
+      {
+       "key": "A",
+       "text": "方便演员进行表演"
+      },
+      {
+       "key": "B",
+       "text": "吸引观众多次参观"
+      },
+      {
+       "key": "C",
+       "text": "节省工作人员的工资"
+      },
+      {
+       "key": "D",
+       "text": "避免文物受到光的损害"
+      }
+     ],
+     "answer": "D",
+     "explanation": "“书画、丝织品对光线极为敏感，照射时间过长会导致褪色”."
+    },
+    {
+     "id": "q64",
+     "type": "choice",
+     "prompt": "那位馆长希望博物馆能够：",
+     "options": [
+      {
+       "key": "A",
+       "text": "融入市民的日常生活"
+      },
+      {
+       "key": "B",
+       "text": "代替商场和电影院"
+      },
+      {
+       "key": "C",
+       "text": "增加夜间的门票收入"
+      },
+      {
+       "key": "D",
+       "text": "举办更多的学术活动"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“除了商场和影院，还能想到来博物馆坐坐”."
+    }
+   ]
+  },
+  {
+   "id": "r5-65",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 65–68",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "不少人吃火锅时，一面涕泪横流、连声喊辣，一面却又欲罢不能。小小的辣椒，何以具有如此大的魔力？\n首先需要澄清的是，从科学的角度来说，辣并不属于味觉。人的舌头所能感知的基本味道只有酸、甜、苦、咸、鲜五种，而辣实质上是一种痛觉。辣椒中含有辣椒素，它会刺激口腔内感受高温的神经，使大脑误以为口腔正在被灼烧。于是，人体便启动降温机制，出汗、流泪、面红耳赤等反应随之而来。\n既然是疼痛，人们为何仍乐在其中呢？奥妙在于，大脑“受骗”之后，会释放出一种令人愉悦的物质以减轻痛苦。然而口腔实际上并未受伤，疼痛转瞬即逝，留下的唯有快感。心理学家将其称为“良性自虐”，与乘坐过山车如出一辙：明知并无真正的危险，却能从恐惧中获得刺激与满足。至于如何解辣，喝水无异于火上浇油，因为辣椒素不溶于水，反而会被带到口腔的各个角落；牛奶则是上佳之选，其中的蛋白质能够包裹辣椒素并将其带走。\n适量食用辣椒，能够增进食欲、促进血液循环，寒冷潮湿地区的居民尤其偏爱它，也正是这个缘故。但凡事过犹不及，肠胃功能较弱者以及嗓子发炎的人，还是敬而远之为妙。",
+   "transcript": "不少人吃火锅时，一面涕泪横流、连声喊辣，一面却又欲罢不能。小小的辣椒，何以具有如此大的魔力？\n[py] Bùshǎo rén chīhuǒguō shí, yímiàn tìlèi héngliú, liánshēng hǎn là, yímiàn què yòu yùbàbùnéng. Xiǎoxiǎode làjiāo, héyǐ jùyǒu rúcǐ dà de mólì?\n[vi] Nhiều người khi ăn lẩu, một mặt nước mắt nước mũi giàn giụa, luôn miệng kêu cay, một mặt lại không dừng được. Quả ớt nhỏ bé, vì đâu có ma lực lớn đến thế?\n首先需要澄清的是，从科学的角度来说，辣并不属于味觉。人的舌头所能感知的基本味道只有酸、甜、苦、咸、鲜五种，而辣实质上是一种痛觉。辣椒中含有辣椒素，它会刺激口腔内感受高温的神经，使大脑误以为口腔正在被灼烧。于是，人体便启动降温机制，出汗、流泪、面红耳赤等反应随之而来。\n[py] Shǒuxiān xūyào chéngqīng de shì, cóng kēxué de jiǎodù láishuō, là bìng bù shǔyú wèijué. Rén de shétou suǒ néng gǎnzhī de jīběn wèidào zhǐyǒu suān, tián, kǔ, xián, xiān wǔzhǒng, ér là shízhì shàng shì yìzhǒng tòngjué. Làjiāo zhōng hányǒu làjiāosù, tā huì cìjī kǒuqiāng nèi gǎnshòu gāowēn de shénjīng, shǐ dànǎo wùyǐwéi kǒuqiāng zhèngzài bèi zhuóshāo. Yúshì, réntǐ biàn qǐdòng jiàngwēn jīzhì, chūhàn, liúlèi, miànhóng'ěrchì děng fǎnyìng suízhī'érlái.\n[vi] Trước hết cần làm rõ, xét từ góc độ khoa học, cay không thuộc vị giác. Vị cơ bản lưỡi người cảm nhận được chỉ có năm loại chua, ngọt, đắng, mặn, umami, còn cay thực chất là một cảm giác đau. Trong ớt có capsaicin, nó kích thích dây thần kinh cảm nhận nhiệt độ cao trong khoang miệng, khiến não tưởng nhầm khoang miệng đang bị thiêu đốt. Thế là cơ thể khởi động cơ chế hạ nhiệt, các phản ứng như đổ mồ hôi, chảy nước mắt, đỏ mặt tía tai theo đó mà đến.\n既然是疼痛，人们为何仍乐在其中呢？奥妙在于，大脑“受骗”之后，会释放出一种令人愉悦的物质以减轻痛苦。然而口腔实际上并未受伤，疼痛转瞬即逝，留下的唯有快感。心理学家将其称为“良性自虐”，与乘坐过山车如出一辙：明知并无真正的危险，却能从恐惧中获得刺激与满足。至于如何解辣，喝水无异于火上浇油，因为辣椒素不溶于水，反而会被带到口腔的各个角落；牛奶则是上佳之选，其中的蛋白质能够包裹辣椒素并将其带走。\n[py] Jìrán shì téngtòng, rénmen wèihé réng lèzàiqízhōng ne? Àomiào zàiyú, dànǎo “shòupiàn” zhīhòu, huì shìfàngchū yìzhǒng lìngrén yúyuè de wùzhì yǐ jiǎnqīng tòngkǔ. Rán'ér kǒuqiāng shíjìshàng bìngwèi shòushāng, téngtòng zhuǎnshùnjíshì, liúxià de wéiyǒu kuàigǎn. Xīnlǐxuéjiā jiāng qí chēngwéi “liángxìng zìnüè”, yǔ chéngzuò guòshānchē rúchūyìzhé: míngzhī bìng wú zhēnzhèng de wēixiǎn, què néng cóng kǒngjù zhōng huòdé cìjī yǔ mǎnzú. Zhìyú rúhé jiě là, hēshuǐ wúyìyú huǒshàngjiāoyóu, yīnwèi làjiāosù bù róngyú shuǐ, fǎn'ér huì bèi dàidào kǒuqiāng de gègè jiǎoluò; niúnǎi zé shì shàngjiā zhī xuǎn, qízhōng de dànbáizhì nénggòu bāoguǒ làjiāosù bìng jiāng qí dàizǒu.\n[vi] Đã là đau đớn, vì sao người ta vẫn vui thích? Điều kỳ diệu ở chỗ, não “bị lừa” xong sẽ tiết ra một chất gây khoan khoái để giảm đau. Thế nhưng khoang miệng thực ra không bị thương, cơn đau thoáng qua là hết, thứ còn lại chỉ có khoái cảm. Các nhà tâm lý gọi đó là “tự ngược lành tính”, giống hệt như đi tàu lượn: biết rõ không có nguy hiểm thật, lại có được kích thích và thỏa mãn từ nỗi sợ. Còn làm sao giải cay, uống nước chẳng khác nào đổ thêm dầu vào lửa, vì capsaicin không tan trong nước, trái lại bị đưa đến mọi ngóc ngách trong miệng; sữa là lựa chọn tuyệt vời, protein trong đó bọc được capsaicin và mang nó đi.\n适量食用辣椒，能够增进食欲、促进血液循环，寒冷潮湿地区的居民尤其偏爱它，也正是这个缘故。但凡事过犹不及，肠胃功能较弱者以及嗓子发炎的人，还是敬而远之为妙。\n[py] Shìliàng shíyòng làjiāo, nénggòu zēngjìn shíyù, cùjìn xuèyèxúnhuán, hánlěng cháoshī dìqū de jūmín yóuqí piān'ài tā, yě zhèngshì zhège yuángù. Dàn fánshì guòyóubùjí, chángwèi gōngnéng jiào ruòzhě yǐjí sǎngzi fāyán de rén, háishì jìng'éryuǎnzhī wèi miào.\n[vi] Ăn ớt vừa phải có thể tăng cảm giác thèm ăn, thúc đẩy tuần hoàn máu, cư dân vùng lạnh ẩm đặc biệt chuộng nó cũng chính vì lẽ đó. Nhưng việc gì quá cũng không tốt, người có chức năng dạ dày ruột yếu và người bị viêm họng tốt hơn hết là tránh xa.",
+   "questions": [
+    {
+     "id": "q65",
+     "type": "choice",
+     "prompt": "第二段中“误以为口腔正在被灼烧”说明：",
+     "options": [
+      {
+       "key": "A",
+       "text": "舌头无法分辨出基本味道"
+      },
+      {
+       "key": "B",
+       "text": "辣椒素刺激了感受高温的神经"
+      },
+      {
+       "key": "C",
+       "text": "火锅的温度实在太高"
+      },
+      {
+       "key": "D",
+       "text": "口腔受到了严重的伤害"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“它会刺激口腔内感受高温的神经”."
+    },
+    {
+     "id": "q66",
+     "type": "choice",
+     "prompt": "作者提到过山车，是为了说明吃辣：",
+     "options": [
+      {
+       "key": "A",
+       "text": "对心脏有一定的危险"
+      },
+      {
+       "key": "B",
+       "text": "需要很大的勇气和耐心"
+      },
+      {
+       "key": "C",
+       "text": "能从安全的刺激中得到快乐"
+      },
+      {
+       "key": "D",
+       "text": "会让人产生恐惧心理"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“明知并无真正的危险，却能从恐惧中获得刺激与满足”."
+    },
+    {
+     "id": "q67",
+     "type": "choice",
+     "prompt": "被辣到时喝牛奶有效，原因是：",
+     "options": [
+      {
+       "key": "A",
+       "text": "辣椒素能溶于水"
+      },
+      {
+       "key": "B",
+       "text": "蛋白质能带走辣椒素"
+      },
+      {
+       "key": "C",
+       "text": "牛奶的温度比水低"
+      },
+      {
+       "key": "D",
+       "text": "牛奶能让嘴巴变甜"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“其中的蛋白质能够包裹辣椒素并将其带走”."
+    },
+    {
+     "id": "q68",
+     "type": "choice",
+     "prompt": "根据最后一段，哪些人不宜吃辣？",
+     "options": [
+      {
+       "key": "A",
+       "text": "食欲不好的人"
+      },
+      {
+       "key": "B",
+       "text": "血压偏低的人"
+      },
+      {
+       "key": "C",
+       "text": "嗓子发炎的人"
+      },
+      {
+       "key": "D",
+       "text": "生活在寒冷地区的人"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“肠胃功能较弱者以及嗓子发炎的人，还是敬而远之为妙”."
+    }
+   ]
+  },
+  {
+   "id": "r5-69",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 69–72",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "苏州城西有一座名叫镇湖的小镇，全镇人口不过两万余人，其中却有八千多名绣娘。她们凭借手中的一根绣花针，成就了中国四大名绣之一——苏绣。\n苏绣已有两千余年的历史。苏州气候温和，盛产丝绸，姑娘们自幼便随母亲学习刺绣，素有“家家养蚕，户户刺绣”之说。苏绣最显著的特点在于一个“细”字：一根寻常的丝线，绣娘能将其劈成十六份、三十二份，乃至六十四份，细得几乎难以用肉眼分辨。单是绣一只猫的眼睛，就要用到二十余种颜色的丝线，层层叠加，方能使其炯炯有神，仿佛会随着观者的脚步转动。\n最令人叹为观止的当属“双面绣”。在同一块透明的薄纱上，正面是一只白猫，反面却是一条黄狗，两面针脚同样平整，丝毫找不到线头。完成这样一件神奇的作品，往往要耗费一两年的时间，稍有差错便须从头再来，对绣娘的耐心是极大的考验。\n一位从艺四十年的老艺人坦言，她曾一度忧心这门手艺后继无人，不料近年来涌入了一批大学生。他们大胆创新，将苏绣融入手表、耳环乃至运动鞋的设计，还通过网络直播展示刺绣的过程，吸引了大量海外网友。对于机器绣品的冲击，老艺人显得十分从容：“机器一天能绣上百件，我一年只能完成一件。可是机器绣出来的猫，眼睛里没有光。”",
+   "transcript": "苏州城西有一座名叫镇湖的小镇，全镇人口不过两万余人，其中却有八千多名绣娘。她们凭借手中的一根绣花针，成就了中国四大名绣之一——苏绣。\n[py] Sūzhōu chéngxī yǒu yízuò míngjiào zhèn hú de xiǎozhèn, quánzhèn rénkǒu búguò liǎngwànyú rén, qízhōng què yǒu bāqiānduōmíng xiù niáng. Tāmen píngjiè shǒuzhōng de yìgēn xiùhuāzhēn, chéngjiù le Zhōngguó sìdà míng xiù zhīyī – – sūxiù.\n[vi] Phía tây thành Tô Châu có một trấn nhỏ tên là Trấn Hồ, dân số cả trấn chỉ hơn hai vạn, trong đó lại có hơn tám nghìn thợ thêu. Họ nhờ một cây kim thêu trong tay, làm nên một trong tứ đại danh thêu Trung Quốc: Tô thêu.\n苏绣已有两千余年的历史。苏州气候温和，盛产丝绸，姑娘们自幼便随母亲学习刺绣，素有“家家养蚕，户户刺绣”之说。苏绣最显著的特点在于一个“细”字：一根寻常的丝线，绣娘能将其劈成十六份、三十二份，乃至六十四份，细得几乎难以用肉眼分辨。单是绣一只猫的眼睛，就要用到二十余种颜色的丝线，层层叠加，方能使其炯炯有神，仿佛会随着观者的脚步转动。\n[py] Sūxiù yǐyǒu liǎngqiānyúnián de lìshǐ. Sūzhōu qìhòu wēnhé, shèngchǎn sīchóu, gūniáng men zìyòu biàn suí mǔqīn xuéxí cìxiù, sùyǒu “jiājiā yǎngcán, hùhù cìxiù” zhī shuō. Sūxiù zuì xiǎnzhù de tèdiǎn zàiyú yígè “xì” zì: yìgēn xúncháng de sīxiàn, xiù niáng néng jiāng qí pǐchéng shíliù fèn, sānshí'èr fèn, nǎizhì liùshísì fèn, xì de jīhū nányǐ yòng ròuyǎn fēnbiàn. Dān shì xiù yìzhī māo de yǎnjīng, jiùyào yòngdào èrshíyúzhǒng yánsè de sīxiàn, céngcéng diéjiā, fāng néng shǐ qí jiǒngjiǒngyǒushén, fǎngfú huì suízhe guānzhě de jiǎobù zhuǎndòng.\n[vi] Tô thêu đã có lịch sử hơn hai nghìn năm. Tô Châu khí hậu ôn hòa, sản xuất nhiều tơ lụa, các cô gái từ nhỏ đã theo mẹ học thêu, từ lâu có câu “nhà nhà nuôi tằm, hộ hộ thêu thùa”. Đặc điểm rõ nhất của Tô thêu nằm ở một chữ “tế”: một sợi tơ bình thường, thợ thêu có thể tách thành 16, 32, thậm chí 64 phần, mảnh đến mức gần như mắt thường khó phân biệt. Chỉ riêng thêu mắt một con mèo đã phải dùng hơn hai mươi loại chỉ màu, chồng lớp lên nhau mới khiến nó sáng quắc có thần, như thể chuyển động theo bước chân người xem.\n最令人叹为观止的当属“双面绣”。在同一块透明的薄纱上，正面是一只白猫，反面却是一条黄狗，两面针脚同样平整，丝毫找不到线头。完成这样一件神奇的作品，往往要耗费一两年的时间，稍有差错便须从头再来，对绣娘的耐心是极大的考验。\n[py] Zuì lìngrén tànwéiguānzhǐ dí dàng shǔ “shuāngmiànxiù”. Zài tóng yíkuài tòumíng de báoshā shàng, zhèngmiàn shì yìzhī báimāo, fǎnmiàn quèshì yìtiáo huáng gǒu, liǎngmiànzhēn jiǎo tóngyàng píngzhěng, sīháo zhǎo búdào xiàntóu. Wánchéng zhèyàng yíjiàn shénqí de zuòpǐn, wǎngwǎng yào hàofèi yìliǎngnián de shíjiān, shāo yǒu chācuò biàn xū cóngtóuzàilái, duì xiù niáng de nàixīn shì jídà de kǎoyàn.\n[vi] Khiến người ta trầm trồ nhất phải kể đến “thêu hai mặt”. Trên cùng một tấm sa mỏng trong suốt, mặt phải là con mèo trắng, mặt trái lại là con chó vàng, đường kim hai mặt đều phẳng phiu như nhau, tuyệt không tìm thấy đầu chỉ. Hoàn thành một tác phẩm kỳ diệu như vậy thường tốn một hai năm, hơi sai sót là phải làm lại từ đầu, là thử thách cực lớn với sự kiên nhẫn của thợ thêu.\n一位从艺四十年的老艺人坦言，她曾一度忧心这门手艺后继无人，不料近年来涌入了一批大学生。他们大胆创新，将苏绣融入手表、耳环乃至运动鞋的设计，还通过网络直播展示刺绣的过程，吸引了大量海外网友。对于机器绣品的冲击，老艺人显得十分从容：“机器一天能绣上百件，我一年只能完成一件。可是机器绣出来的猫，眼睛里没有光。”\n[py] Yíwèi cóng yì sìshínián de lǎo yìrén tǎnyán, tā céngyídù yōuxīn zhè mén shǒuyì hòujìwúrén, búliào jìnniánlái yǒngrù le yìpī dàxuéshēng. Tāmen dàdǎn chuàngxīn, jiāng sūxiù róngrù shǒubiǎo, ěrhuán nǎizhì yùndòngxié de shèjì, hái tōngguò wǎngluò zhíbō zhǎnshì cìxiù de guòchéng, xīyǐn le dàliàng hǎiwài wǎngyǒu. Duìyú jīqì xiùpǐn de chōngjī, lǎo yìrén xiǎnde shífēn cóngróng: “Jīqì yìtiān néng xiù shàng bǎijiàn, wǒ yìnián zhǐnéng wánchéng yíjiàn. Kěshì jīqì xiù chūlái de māo, yǎnjīng lǐ méiyǒu guāng.”\n[vi] Một nghệ nhân già theo nghề bốn mươi năm thẳng thắn nói, bà từng có lúc lo nghề này không người kế tục, chẳng ngờ mấy năm nay ùa vào một lớp sinh viên. Họ mạnh dạn đổi mới, đưa Tô thêu vào thiết kế đồng hồ, khuyên tai cho đến giày thể thao, còn qua phát trực tiếp trên mạng trình diễn quá trình thêu, thu hút nhiều cư dân mạng nước ngoài. Trước cú sốc của hàng thêu máy, nghệ nhân già tỏ ra rất ung dung: “Máy một ngày thêu được cả trăm bức, tôi một năm chỉ xong một bức. Nhưng con mèo máy thêu ra, trong mắt không có ánh sáng.”",
+   "questions": [
+    {
+     "id": "q69",
+     "type": "choice",
+     "prompt": "第二段用猫的眼睛作例子，是为了说明苏绣：",
+     "options": [
+      {
+       "key": "A",
+       "text": "做工十分精细"
+      },
+      {
+       "key": "B",
+       "text": "价格极其昂贵"
+      },
+      {
+       "key": "C",
+       "text": "历史相当悠久"
+      },
+      {
+       "key": "D",
+       "text": "题材非常广泛"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“苏绣最显著的特点在于一个‘细’字”."
+    },
+    {
+     "id": "q70",
+     "type": "choice",
+     "prompt": "关于“双面绣”，下列哪项正确？",
+     "options": [
+      {
+       "key": "A",
+       "text": "使用的布料又厚又硬"
+      },
+      {
+       "key": "B",
+       "text": "绣错了可以随时修改"
+      },
+      {
+       "key": "C",
+       "text": "只需几天就能绣完"
+      },
+      {
+       "key": "D",
+       "text": "两面可以是不同的图案"
+      }
+     ],
+     "answer": "D",
+     "explanation": "“正面是一只白猫，反面却是一条黄狗”."
+    },
+    {
+     "id": "q71",
+     "type": "choice",
+     "prompt": "大学生们为苏绣带来了什么？",
+     "options": [
+      {
+       "key": "A",
+       "text": "新的设计和传播方式"
+      },
+      {
+       "key": "B",
+       "text": "先进的刺绣机器"
+      },
+      {
+       "key": "C",
+       "text": "稳定的国内市场"
+      },
+      {
+       "key": "D",
+       "text": "更加便宜的丝线"
+      }
+     ],
+     "answer": "A",
+     "explanation": "Đưa thêu vào đồng hồ, khuyên tai, giày và phát trực tiếp trên mạng."
+    },
+    {
+     "id": "q72",
+     "type": "choice",
+     "prompt": "老艺人最后的话表明，她认为机器绣品：",
+     "options": [
+      {
+       "key": "A",
+       "text": "颜色不够鲜艳"
+      },
+      {
+       "key": "B",
+       "text": "缺乏生命和情感"
+      },
+      {
+       "key": "C",
+       "text": "迟早会取代手工"
+      },
+      {
+       "key": "D",
+       "text": "制作的速度太慢"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“可是机器绣出来的猫，眼睛里没有光”."
+    }
+   ]
+  },
+  {
+   "id": "r5-73",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 73–76",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "夏夜的草丛间，点点绿光忽明忽暗，宛如散落人间的星辰，那便是萤火虫。在许多人的童年记忆里，都少不了它们飞舞的身影。\n萤火虫的腹部含有一种特殊的物质，与氧气结合后便会发光。普通灯泡发光时，大部分能量都以热量的形式白白散失；而萤火虫几乎能将全部能量转化为光，触摸上去毫无灼热之感，因而被称为“冷光”。科学家由此得到启发，研制出了不会产生高温的照明设备，可在充满易燃气体的矿井中安全使用。\n对萤火虫而言，发光并非为了美观，而是一种求偶的语言。雄虫在空中飞行，依照固定的节奏闪烁；停在草叶上的雌虫识别出同类的信号后，便以闪光作答。不同种类的萤火虫各有一套“密码”，彼此互不干扰。令人惊讶的是，有一类雌虫十分狡猾，竟能模仿其他种类的信号，将满怀期待的雄虫诱骗过来，然后一口吞食。\n遗憾的是，如今城市里已难觅萤火虫的踪影。它们对环境的要求极为苛刻，水质污染、草地减少以及农药的滥用，都会使其丧失生存的条件；彻夜通明的路灯和广告牌，更令它们无法辨认彼此的信号。雪上加霜的是，一些商家大肆捕捉野生萤火虫，运到公园举办所谓的“放飞”活动，殊不知，离开原生环境的萤火虫大多活不过三天。专家呼吁：倘若真心喜爱它们，就请熄灭手中的灯，到田野中静静地观赏，而不是将这份美丽装进瓶子里。",
+   "transcript": "夏夜的草丛间，点点绿光忽明忽暗，宛如散落人间的星辰，那便是萤火虫。在许多人的童年记忆里，都少不了它们飞舞的身影。\n[py] Xiàyè de cǎocóng jiān, diǎndiǎn lǜguāng hūmínghū'àn, wǎnrú sànluò rénjiān de xīngchén, nà biànshì yínghuǒchóng. Zài xǔduō rén de tóngnián jìyìlǐ, dōu shàobùliǎo tāmen fēiwǔ de shēnyǐng.\n[vi] Giữa bụi cỏ đêm hè, những đốm sáng xanh lúc tỏ lúc mờ, tựa như sao trời rơi vãi xuống nhân gian, đó chính là đom đóm. Trong ký ức tuổi thơ của nhiều người, không thể thiếu bóng dáng bay lượn của chúng.\n萤火虫的腹部含有一种特殊的物质，与氧气结合后便会发光。普通灯泡发光时，大部分能量都以热量的形式白白散失；而萤火虫几乎能将全部能量转化为光，触摸上去毫无灼热之感，因而被称为“冷光”。科学家由此得到启发，研制出了不会产生高温的照明设备，可在充满易燃气体的矿井中安全使用。\n[py] Yínghuǒchóng de fùbù hányǒu yìzhǒng tèshū de wùzhì, yǔ yǎngqì jiéhé hòu biàn huì fāguāng. Pǔtōng dēngpào fāguāng shí, dàbùfèn néngliàng dōu yǐ rèliàng de xíngshì báibái sànshī; ér yínghuǒchóng jīhū néng jiāng quánbù néngliàng zhuǎnhuà wèi guāng, chùmō shàngqù háowú zhuórè zhī gǎn, yīn'ér bèi chēngwéi “lěngguāng”. Kēxuéjiā yóucǐ dédào qǐfā, yánzhì chū le búhuì chǎnshēng gāowēn de zhàomíngshèbèi, kě zài chōngmǎn yìrán qìtǐ de kuàngjǐng zhōng ānquán shǐyòng.\n[vi] Bụng đom đóm chứa một chất đặc biệt, kết hợp với oxy sẽ phát sáng. Bóng đèn thường khi phát sáng, phần lớn năng lượng thất thoát uổng phí dưới dạng nhiệt; còn đom đóm gần như chuyển được toàn bộ năng lượng thành ánh sáng, sờ vào không hề thấy nóng, vì thế được gọi là “ánh sáng lạnh”. Các nhà khoa học từ đó được gợi mở, chế tạo ra thiết bị chiếu sáng không sinh nhiệt cao, có thể dùng an toàn trong hầm mỏ đầy khí dễ cháy.\n对萤火虫而言，发光并非为了美观，而是一种求偶的语言。雄虫在空中飞行，依照固定的节奏闪烁；停在草叶上的雌虫识别出同类的信号后，便以闪光作答。不同种类的萤火虫各有一套“密码”，彼此互不干扰。令人惊讶的是，有一类雌虫十分狡猾，竟能模仿其他种类的信号，将满怀期待的雄虫诱骗过来，然后一口吞食。\n[py] Duì yínghuǒchóng éryán, fāguāng bìngfēi wèile měiguān, érshì yìzhǒng qiú'ǒu de yǔyán. Xióng chóng zài kōngzhōng fēixíng, yīzhào gùdìng de jiézòu shǎnshuò; tíng zài cǎoyè shàng de cí chóng shíbié chū tónglèi de xìnhào hòu, biàn yǐ shǎnguāng zuòdá. Bùtóng zhǒnglèi de yínghuǒchóng gè yǒu yítào “mìmǎ”, bǐcǐ hùbú gànrǎo. Lìngrén jīngyà de shì, yǒu yílèi cí chóng shífēn jiǎohuá, jìng néng mófǎng qítā zhǒnglèi de xìnhào, jiāng mǎnhuái qīdài de xióng chóng yòupiàn guòlái, ránhòu yìkǒu tūnshí.\n[vi] Với đom đóm, phát sáng không phải vì đẹp, mà là một ngôn ngữ tìm bạn tình. Con đực bay trên không, nhấp nháy theo nhịp cố định; con cái đậu trên lá cỏ nhận ra tín hiệu đồng loại liền đáp lại bằng ánh chớp. Các loài đom đóm khác nhau có “mật mã” riêng, không quấy nhiễu nhau. Đáng ngạc nhiên là có một loại đom đóm cái rất xảo quyệt, lại biết bắt chước tín hiệu của loài khác, dụ con đực đang tràn trề hy vọng đến rồi nuốt chửng.\n遗憾的是，如今城市里已难觅萤火虫的踪影。它们对环境的要求极为苛刻，水质污染、草地减少以及农药的滥用，都会使其丧失生存的条件；彻夜通明的路灯和广告牌，更令它们无法辨认彼此的信号。雪上加霜的是，一些商家大肆捕捉野生萤火虫，运到公园举办所谓的“放飞”活动，殊不知，离开原生环境的萤火虫大多活不过三天。专家呼吁：倘若真心喜爱它们，就请熄灭手中的灯，到田野中静静地观赏，而不是将这份美丽装进瓶子里。\n[py] Yíhàn de shì, rújīn chéngshì lǐ yǐ nánmì yínghuǒchóng de zōngyǐng. Tāmen duì huánjìng de yāoqiú jíwéi kēkè, shuǐzhì wūrǎn, cǎodì jiǎnshǎo yǐjí nóngyào de lànyòng, dōu huì shǐ qí sàngshī shēngcún de tiáojiàn; chèyè tōngmíng de lùdēng hé guǎnggàopái, gèng lìng tāmen wúfǎ biànrèn bǐcǐ de xìnhào. Xuěshàngjiāshuāng de shì, yìxiē shāngjiā dàsì bǔzhuō yěshēng yínghuǒchóng, yùndào gōngyuán jǔbàn suǒwèi de “fàngfēi” huódòng, shūbùzhī, líkāi yuánshēng huánjìng de yínghuǒchóng dàduō huó búguò sāntiān. Zhuānjiā hūyù: tǎngruò zhēnxīn xǐ'ài tāmen, jiù qǐng xīmiè shǒuzhōng de dēng, dào tiányě zhōng jìngjìngde guānshǎng, ér búshì jiāng zhèfèn měilì zhuāngjìn píngzi lǐ.\n[vi] Đáng tiếc, ngày nay trong thành phố đã khó tìm thấy bóng dáng đom đóm. Yêu cầu của chúng với môi trường cực kỳ khắt khe, ô nhiễm nước, đồng cỏ giảm và lạm dụng thuốc trừ sâu đều khiến chúng mất điều kiện sinh tồn; đèn đường và biển quảng cáo sáng trưng suốt đêm càng khiến chúng không nhận ra tín hiệu của nhau. Họa vô đơn chí, một số nhà kinh doanh ra sức bắt đom đóm hoang dã, chở đến công viên tổ chức cái gọi là hoạt động “thả bay”, nào ngờ đom đóm rời môi trường gốc phần lớn không sống quá ba ngày. Chuyên gia kêu gọi: nếu thật lòng yêu thích chúng, xin hãy tắt đèn trong tay, ra đồng lặng lẽ ngắm nhìn, chứ đừng nhốt vẻ đẹp ấy vào lọ.",
+   "questions": [
+    {
+     "id": "q73",
+     "type": "choice",
+     "prompt": "与普通灯泡相比，萤火虫的光有什么特点？",
+     "options": [
+      {
+       "key": "A",
+       "text": "颜色不断变化"
+      },
+      {
+       "key": "B",
+       "text": "亮度要高得多"
+      },
+      {
+       "key": "C",
+       "text": "几乎不产生热量"
+      },
+      {
+       "key": "D",
+       "text": "持续的时间更长"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“几乎能将全部能量转化为光，触摸上去毫无灼热之感”."
+    },
+    {
+     "id": "q74",
+     "type": "choice",
+     "prompt": "某些雌虫模仿其他种类的信号，目的是：",
+     "options": [
+      {
+       "key": "A",
+       "text": "寻找合适的伴侣"
+      },
+      {
+       "key": "B",
+       "text": "赶走附近的敌人"
+      },
+      {
+       "key": "C",
+       "text": "警告同伴有危险"
+      },
+      {
+       "key": "D",
+       "text": "诱捕并吃掉雄虫"
+      }
+     ],
+     "answer": "D",
+     "explanation": "“将满怀期待的雄虫诱骗过来，然后一口吞食”."
+    },
+    {
+     "id": "q75",
+     "type": "choice",
+     "prompt": "城市里的灯光对萤火虫有什么影响？",
+     "options": [
+      {
+       "key": "A",
+       "text": "使它们无法看清彼此的信号"
+      },
+      {
+       "key": "B",
+       "text": "吸引它们飞进居民的家中"
+      },
+      {
+       "key": "C",
+       "text": "帮助它们在夜间找到食物"
+      },
+      {
+       "key": "D",
+       "text": "让它们的寿命逐渐延长"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“彻夜通明的路灯和广告牌，更令它们无法辨认彼此的信号”."
+    },
+    {
+     "id": "q76",
+     "type": "choice",
+     "prompt": "作者对“放飞”萤火虫的活动持什么态度？",
+     "options": [
+      {
+       "key": "A",
+       "text": "怀疑，因为数量不够多"
+      },
+      {
+       "key": "B",
+       "text": "反对，因为伤害了它们"
+      },
+      {
+       "key": "C",
+       "text": "理解，因为可增加收入"
+      },
+      {
+       "key": "D",
+       "text": "支持，因为能教育儿童"
+      }
+     ],
+     "answer": "B",
+     "explanation": "“离开原生环境的萤火虫大多活不过三天” và tác giả gọi việc bắt là 大肆."
+    }
+   ]
+  },
+  {
+   "id": "r5-77",
+   "part": "阅读 第三部分",
+   "title": "阅读 第三部分 · 77–80",
+   "skill": "doc",
+   "instruction": "请选出正确答案。",
+   "passage": "中国人初次相识，常常会礼貌地询问：“您贵姓？”据统计，历史上出现过的姓氏超过两万个，至今仍在使用的约有六千个。其中，王、李、张、刘、陈五大姓的人口总和便超过四亿。\n从字形来看，“姓”由“女”和“生”两部分组成，这一结构透露出远古社会的信息。在母系氏族时期，子女只知其母而不知其父，自然跟随母亲的姓氏，因此“姜”“姚”等古老的姓都带有“女”字旁。随着男性在生产劳动中的地位日益上升，姓氏才逐渐改为由父亲传承，并延续至今。\n姓氏的来源可谓五花八门。有的取自国名，如“宋”“赵”；有的取自职业，如制作陶器者姓“陶”，掌管史书者姓“史”；还有的取自居住的方位，住在城东的便以“东郭”为姓。此外，古代帝王为了表彰功臣，时常将自己的姓氏赐予他们，唐代许多将领因此改姓“李”，这在当时被视为莫大的荣耀。\n宋代有人编写了《百家姓》一书，四字一句，朗朗上口，成为流传千年的儿童启蒙读物。书中将“赵”置于首位，并非因为姓赵的人最多，而是由于当时的皇帝姓赵。时至今日，子女随父姓或随母姓均无不可，有的父母干脆将双方的姓氏合二为一。一个小小的姓氏，犹如一条无形的纽带，将今天的我们与数千年前的祖先紧紧地联系在了一起。",
+   "transcript": "中国人初次相识，常常会礼貌地询问：“您贵姓？”据统计，历史上出现过的姓氏超过两万个，至今仍在使用的约有六千个。其中，王、李、张、刘、陈五大姓的人口总和便超过四亿。\n[py] Zhōngguó rén chūcì xiāngshí, chángcháng huì lǐmào de xúnwèn: “Nín guìxìng?” jùtǒngjì, lìshǐ shàng chūxiàn guò de xìngshì chāoguò liǎngwàngè, zhìjīn réng zài shǐyòng de yuē yǒu liùqiāngè. Qízhōng, wáng, lǐ, zhāng, liú, chén wǔdà xìng de rénkǒu zǒnghé biàn chāoguò sìyì.\n[vi] Người Trung Quốc mới quen nhau thường lịch sự hỏi: “Ngài họ gì ạ?” Theo thống kê, họ từng xuất hiện trong lịch sử vượt quá hai vạn, đến nay vẫn dùng khoảng sáu nghìn. Trong đó, tổng dân số năm họ lớn Vương, Lý, Trương, Lưu, Trần đã vượt 400 triệu.\n从字形来看，“姓”由“女”和“生”两部分组成，这一结构透露出远古社会的信息。在母系氏族时期，子女只知其母而不知其父，自然跟随母亲的姓氏，因此“姜”“姚”等古老的姓都带有“女”字旁。随着男性在生产劳动中的地位日益上升，姓氏才逐渐改为由父亲传承，并延续至今。\n[py] Cóng zìxíng láikàn, “xìng” yóu “nǚ” hé “shēng” liǎng bùfèn zǔchéng, zhè yì jiégòu tòulù chū yuǎngǔ shèhuì de xìnxī. Zài mǔxì shìzú shíqī, zǐnǚ zhǐ zhī qí mǔ ér bùzhī qífù, zìrán gēnsuí mǔqīn de xìngshì, yīncǐ “jiāng” “yáo” děng gǔlǎo de xìng dōu dàiyǒu “nǚ” zìpáng. Suízhe nánxìng zài shēngchǎn láodòng zhōng de dìwèi rìyì shàngshēng, xìngshì cái zhújiàn gǎiwéi yóu fùqīn chuánchéng, bìng yánxù zhìjīn.\n[vi] Xét về hình chữ, “tính” gồm hai phần “nữ” và “sinh”, cấu trúc này hé lộ thông tin về xã hội viễn cổ. Thời thị tộc mẫu hệ, con cái chỉ biết mẹ mà không biết cha, tự nhiên theo họ mẹ, vì vậy những họ cổ xưa như “Khương”, “Diêu” đều có bộ “nữ”. Khi địa vị của nam giới trong lao động sản xuất ngày càng tăng, họ mới dần đổi sang do cha truyền lại, kéo dài đến nay.\n姓氏的来源可谓五花八门。有的取自国名，如“宋”“赵”；有的取自职业，如制作陶器者姓“陶”，掌管史书者姓“史”；还有的取自居住的方位，住在城东的便以“东郭”为姓。此外，古代帝王为了表彰功臣，时常将自己的姓氏赐予他们，唐代许多将领因此改姓“李”，这在当时被视为莫大的荣耀。\n[py] Xìngshì de láiyuán kěwèi wǔhuābāmén. Yǒu de qǔzì guómíng, rú “sòng” “zhào”; yǒu de qǔzì zhíyè, rú zhìzuò táoqì zhě xìng “táo”, zhǎngguǎn shǐshū zhě xìng “shǐ”; háiyǒu de qǔzì jūzhù de fāngwèi, zhù zài chéngdōng de biàn yǐ “Dōngguō” wèi xìng. Cǐwài, gǔdài dìwáng wèile biǎozhāng gōngchén, shícháng jiāng zìjǐ de xìngshì cìyǔ tāmen, tángdài xǔduō jiànglǐng yīncǐ gǎixìng “lǐ”, zhè zài dāngshí bèi shìwéi mòdà de róngyào.\n[vi] Nguồn gốc của họ có thể nói là muôn hình vạn trạng. Có họ lấy từ tên nước như “Tống”, “Triệu”; có họ lấy từ nghề nghiệp, như người làm đồ gốm họ “Đào”, người cai quản sử sách họ “Sử”; có họ lấy từ phương hướng nơi ở, ở phía đông thành thì lấy “Đông Quách” làm họ. Ngoài ra, đế vương thời xưa để biểu dương công thần thường ban họ của mình cho họ, nhiều tướng lĩnh đời Đường vì thế đổi sang họ “Lý”, thời đó được coi là vinh dự to lớn.\n宋代有人编写了《百家姓》一书，四字一句，朗朗上口，成为流传千年的儿童启蒙读物。书中将“赵”置于首位，并非因为姓赵的人最多，而是由于当时的皇帝姓赵。时至今日，子女随父姓或随母姓均无不可，有的父母干脆将双方的姓氏合二为一。一个小小的姓氏，犹如一条无形的纽带，将今天的我们与数千年前的祖先紧紧地联系在了一起。\n[py] Sòngdài yǒurén biānxiě le «bǎijiāxìng» yì shū, sì zì yíjù, lǎnglǎngshàngkǒu, chéngwéi liúchuán qiānnián de értóng qǐméng dúwù. Shū zhōngjiāng “zhào” zhìyú shǒuwèi, bìngfēi yīnwèi xìng zhào de rén zuì duō, érshì yóuyú dāngshí de huángdì xìng zhào. Shízhìjīnrì, zǐnǚ suí fù xìng huò suí mǔ xìng jūn wú bùkě, yǒu de fùmǔ gāncuì jiāng shuāngfāng de xìngshì hé'èrwéiyī. Yígè xiǎoxiǎode xìngshì, yóurú yìtiáo wúxíng de niǔdài, jiāng jīntiān de wǒmen yǔ shùqiānnián qián de zǔxiān jǐnjǐn de liánxì zài le yìqǐ.\n[vi] Đời Tống có người soạn cuốn “Bách gia tính”, bốn chữ một câu, đọc lên trôi chảy, trở thành sách vỡ lòng cho trẻ lưu truyền nghìn năm. Trong sách đặt họ “Triệu” ở đầu, không phải vì người họ Triệu đông nhất, mà vì hoàng đế khi đó họ Triệu. Đến ngày nay, con cái theo họ cha hay họ mẹ đều được, có bố mẹ dứt khoát gộp họ của hai bên làm một. Một chữ họ nhỏ bé như sợi dây vô hình, gắn chặt chúng ta hôm nay với tổ tiên mấy nghìn năm trước.",
+   "questions": [
+    {
+     "id": "q77",
+     "type": "choice",
+     "prompt": "“姜”“姚”等姓带有“女”字旁，是因为：",
+     "options": [
+      {
+       "key": "A",
+       "text": "古人最初随母亲的姓"
+      },
+      {
+       "key": "B",
+       "text": "居住地的女性较多"
+      },
+      {
+       "key": "C",
+       "text": "来自女皇帝的赐予"
+      },
+      {
+       "key": "D",
+       "text": "只有女性才能使用"
+      }
+     ],
+     "answer": "A",
+     "explanation": "“在母系氏族时期，子女只知其母而不知其父，自然跟随母亲的姓氏”."
+    },
+    {
+     "id": "q78",
+     "type": "choice",
+     "prompt": "“史”这个姓的来源属于：",
+     "options": [
+      {
+       "key": "A",
+       "text": "居住的方位"
+      },
+      {
+       "key": "B",
+       "text": "国家的名称"
+      },
+      {
+       "key": "C",
+       "text": "从事的职业"
+      },
+      {
+       "key": "D",
+       "text": "帝王的赐予"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“掌管史书者姓‘史’” thuộc nhóm lấy từ nghề nghiệp."
+    },
+    {
+     "id": "q79",
+     "type": "choice",
+     "prompt": "《百家姓》把“赵”放在第一位，是因为：",
+     "options": [
+      {
+       "key": "A",
+       "text": "姓赵的人口最多"
+      },
+      {
+       "key": "B",
+       "text": "作者本人姓赵"
+      },
+      {
+       "key": "C",
+       "text": "“赵”字最容易写"
+      },
+      {
+       "key": "D",
+       "text": "当时的皇帝姓赵"
+      }
+     ],
+     "answer": "D",
+     "explanation": "“而是由于当时的皇帝姓赵”."
+    },
+    {
+     "id": "q80",
+     "type": "choice",
+     "prompt": "最后一段把姓氏比作“纽带”，是想说明它：",
+     "options": [
+      {
+       "key": "A",
+       "text": "使家庭成员更平等"
+      },
+      {
+       "key": "B",
+       "text": "限制了人们的自由"
+      },
+      {
+       "key": "C",
+       "text": "连接着后人与祖先"
+      },
+      {
+       "key": "D",
+       "text": "让学习变得更容易"
+      }
+     ],
+     "answer": "C",
+     "explanation": "“将今天的我们与数千年前的祖先紧紧地联系在了一起”."
+    }
+   ]
+  },
+  {
+   "id": "w5-81",
+   "part": "书写 第一部分",
+   "title": "书写 第一部分 · 81",
+   "skill": "viet",
+   "instruction": "应用文写作",
+   "questions": [
+    {
+     "id": "q81",
+     "type": "text",
+     "prompt": "你的中国朋友刘洋住在云南昆明。你打算今年暑假去云南旅行一个星期，请给他写一封电子邮件，告诉他你的计划，并向他询问当地的天气、交通和住宿情况，请他给你一些建议。字数不少于150字。",
+     "answer": "",
+     "points": 40,
+     "minChars": 150,
+     "sampleAnswer": "刘洋：\n[py] Liúyáng:\n你好！好久没联系了，最近工作忙吗？\n[py] Nǐhǎo! Hǎojiǔméi liánxì le, zuìjìn gōngzuò máng ma?\n告诉你一个好消息：我打算今年七月中旬去云南旅行，大概玩儿一个星期。这是我第一次去中国的西南部，心里又激动又有点儿紧张，想向你请教几个问题。\n[py] Gàosù nǐ yígè hǎoxiāoxī: wǒ dǎsuàn jīnnián qīyuè zhōngxún qù Yúnnán lǚxíng, dàgài wán'ér yígè xīngqī. Zhè shì wǒ dìyīcì qù Zhōngguó de xīnánbù, xīnlǐ yòu jīdòng yòu yǒudiǎn'ér jǐnzhāng, xiǎng xiàng nǐ qǐngjiào jǐgè wèntí.\n第一，听说昆明四季如春，但是七月常常下雨，我需要带厚衣服和雨伞吗？第二，我想先在昆明玩儿两天，然后去大理和丽江，坐高铁方便，还是坐长途汽车方便？车票要提前多长时间买？第三，住宿方面，你觉得住酒店好，还是住当地人开的民宿好？我的预算是每天三百块左右。\n[py] Dìyī, tīngshuō Kūnmíng sìjìrúchūn, dànshì qīyuè chángcháng xiàyǔ, wǒ xūyào dài hòu yīfú hé yǔsǎn ma? Dì'èr, wǒ xiǎng xiān zài Kūnmíng wán'ér liǎngtiān, ránhòu qù dàlǐ hé Lìjiāng, zuò gāotiě fāngbiàn, háishì zuò chángtúqìchē fāngbiàn? Chēpiào yào tíqián duōchángshíjiān mǎi? Dìsān, zhùsù fāngmiàn, nǐ juéde zhù jiǔdiàn hǎo, háishì zhù dāngdìrén kāi de mínsù hǎo? Wǒ de yùsuàn shì měitiān sānbǎikuài zuǒyòu.\n另外，如果你有特别推荐的小吃和景点，也请告诉我。要是你有空儿，我们一起吃顿饭吧，我给你带了越南的咖啡！\n[py] Lìngwài, rúguǒ nǐ yǒu tèbié tuījiàn de xiǎochī hé jǐngdiǎn, yě qǐng gàosù wǒ. Yàoshì nǐ yǒu kòng'er, wǒmen yìqǐ chī dùnfàn ba, wǒ gěi nǐ dài le Yuènán de kāfēi!\n谢谢你，盼复。\n[py] Xièxiè nǐ, pànfù.\n祝工作顺利！\n[py] Zhù gōngzuò shùnlì!\n明海\n[py] Mínghǎi\n5月20日\n[py] 5 yuè 20 rì",
+     "hints": "## Cần có trong bài\nCó lời chào và hỏi thăm\nNói rõ thời gian, mục đích chuyến đi\nHỏi đủ ba ý: thời tiết, giao thông, chỗ ở\nNhờ bạn gợi ý và ngỏ ý gặp mặt\nLời cảm ơn, lời chúc, tên\n## Mẫu câu nên dùng\n好久不见，最近怎么样？\n我打算……\n想向你请教几个问题\n另外，……\n盼复",
+     "criteria": "Đúng thể loại, đúng bố cục | 20\nĐủ các ý đề yêu cầu, ít nhất 150 chữ | 30\nTừ vựng và ngữ pháp | 25\nCâu văn mạch lạc, lời lẽ phù hợp | 15\nChữ Hán và dấu câu | 10"
+    }
+   ]
+  },
+  {
+   "id": "w5-82",
+   "part": "书写 第二部分",
+   "title": "书写 第二部分 · 82",
+   "skill": "viet",
+   "instruction": "话题作文",
+   "questions": [
+    {
+     "id": "q82",
+     "type": "text",
+     "prompt": "在现代社会，有人认为“快”才能抓住机会，也有人认为“慢”才能享受生活。你怎么看待“快”与“慢”？请结合自己的经历，说明在什么情况下应该快，什么情况下应该慢，字数不少于300字。",
+     "answer": "",
+     "points": 60,
+     "minChars": 300,
+     "sampleAnswer": "有人说，这是一个“快”的时代，走得慢就会被淘汰；也有人说，生活应该慢下来，否则就看不到路上的风景。在我看来，快和慢并不矛盾，重要的是知道什么时候该快，什么时候该慢。\n[py] Yǒurén shuō, zhè shì yígè “kuài” de shídài, zǒudemàn jiù huì bèi táotài; yě yǒurén shuō, shēnghuó yīnggāi mànxiàlái, fǒuzé jiù kànbúdào lùshàng de fēngjǐng. Zàiwǒkànlái, kuài hé màn bìngbùmáodùn, zhòngyào de shì zhīdào shénme shíhòu gāi kuài, shénme shíhòu gāi màn.\n面对机会和责任的时候，应该快。上大学时，学校招聘去中国交流的学生，名额只有五个。很多同学还在犹豫，我当天晚上就写好了申请材料，第二天一早交了上去，结果幸运地被选中了。如果当时我也慢慢考虑，这个机会可能就属于别人了。同样，答应别人的事情，也应该尽快完成，这是对别人的尊重。\n[py] Miànduì jīhuì hé zérèn de shíhòu, yīnggāi kuài. Shàng dàxué shí, xuéxiào zhāopìn qù Zhōngguó jiāoliú de xuéshēng, míng'é zhǐyǒu wǔgè. Hěnduō tóngxué hái zài yóuyù, wǒ dàngtiān wǎnshàng jiù xiě hǎo le shēnqǐngcáiliào, dì'èrtiān yìzǎo jiāo le shàngqù, jiéguǒ xìngyùnde bèi xuǎnzhōng le. Rúguǒ dāngshí wǒ yě mànmàn kǎolǜ, zhège jīhuì kěnéng jiù shǔyú biérén le. Tóngyàng, dāyìng biérén de shìqíng, yě yīnggāi jǐnkuài wánchéng, zhè shì duì biérén de zūnzhòng.\n可是，学习和与家人相处的时候，应该慢。我刚学汉语时，为了尽快通过考试，一天背一百个生词，结果一个月以后忘掉了大半。后来，我每天只学二十个，用它们造句、写日记，反而记得更牢。至于家人，就更不能赶时间了。陪奶奶吃饭时，她说话很慢，常常重复同样的故事，但是我知道，这样的时光是有限的。\n[py] Kěshì, xuéxí hé yǔ jiārén xiāngchǔ de shíhòu, yīnggāi màn. Wǒ gāng xué Hànyǔ shí, wèile jǐnkuài tōngguò kǎoshì, yìtiān bèi yìbǎigè shēngcí, jiéguǒ yígèyuè yǐhòu wàngdiào le dàbàn. Hòulái, wǒ měitiān zhǐ xué èrshígè, yòng tāmen zàojù, xiěrìjì, fǎn'ér jìde gèng láo. Zhìyú jiārén, jiù gèng bùnéng gǎnshíjiān le. Péi nǎinǎi chīfàn shí, tā shuōhuà hěnmàn, chángcháng chóngfù tóngyàng de gùshì, dànshì wǒ zhīdào, zhèyàng de shíguāng shì yǒuxiàn de.\n我的标准很简单：能用努力换来的，就快一点儿；需要用心感受的，就慢一点儿。就算周围的人都在奔跑，我们也可以有自己的节奏。该快的时候不犹豫，该慢的时候不着急，这样的人生才既有成绩，又有味道。\n[py] Wǒ de biāozhǔn hěn jiǎndān: néng yòng nǔlì huànlái de, jiù kuài yìdiǎn'ér; xūyào yòngxīn gǎnshòu de, jiù màn yìdiǎn'ér. Jiùsuàn zhōuwéi de rén dōu zài bēnpǎo, wǒmen yě kěyǐ yǒu zìjǐ de jiézòu. Gāi kuài de shíhòu bù yóuyù, gāi màn de shíhòu bù zháojí, zhèyàng de rénshēng cái jìyǒu chéngjì, yòu yǒu wèidào.",
+     "hints": "## Cần có trong bài\nNêu quan điểm: nhanh và chậm đều cần\nKhi nào nên nhanh, có ví dụ\nKhi nào nên chậm, có trải nghiệm bản thân\nĐưa ra tiêu chuẩn của riêng mình\nKết bài ngắn gọn\n## Mẫu câu nên dùng\n在我看来，……和……并不矛盾\n该快的时候……，该慢的时候……\n我自己就有过这样的经历\n我的标准是……",
+     "criteria": "Đúng đề, nêu rõ quan điểm | 20\nLý lẽ, ví dụ thuyết phục, ít nhất 300 chữ | 30\nTừ vựng và ngữ pháp | 25\nBố cục và liên kết các đoạn | 15\nChữ Hán và dấu câu | 10"
+    }
+   ]
+  }
+ ]
+}

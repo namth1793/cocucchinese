@@ -1,0 +1,93 @@
+{
+ "id": "hskk-6-de-4",
+ "title": "HSKK 6 (HSK 3.0) – Đề luyện số 4",
+ "description": "5 câu nói theo đề HSK 6 mới: 听后复述 2 câu, 看图说话 1 câu, 回答问题 2 câu.\nPhần nghe, đọc, viết cùng bộ nằm ở phòng thi HSK 6, đề mô phỏng số 3.",
+ "examLevel": "hskk-6",
+ "durationMinutes": 23,
+ "passPercent": 60,
+ "free": true,
+ "sections": [
+  {
+   "id": "hskk6-4-ql",
+   "title": "第一部分 · 听后复述 (Nghe và thuật lại)",
+   "skill": "noi",
+   "instruction": "Nghe đoạn văn, rồi kể lại bằng lời của mình. Mỗi câu nói tối đa 90 giây.",
+   "guideFrom": 0,
+   "questions": [
+    {
+     "id": "ql1",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s1.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "有两座山，山上各住着一个和尚，他们每天都到山下的同一条河边挑水。\n[py] Yǒu liǎngzuò shān, shānshàng gè zhù zhe yígè héshàng, tāmen měitiān dōu dào shānxià de tóng yìtiáo hébiān tiāoshuǐ.\n[vi] Có hai ngọn núi, trên mỗi ngọn núi có một nhà sư, ngày nào họ cũng xuống gánh nước ở cùng một con sông dưới chân núi.\n五年过去了，有一天，左边山上的和尚没有来，一个月过去了，他还是没有来。\n[py] Wǔnián guòqù le, yǒu yìtiān, zuǒbiān shānshàng de héshàng méiyǒu lái, yígèyuè guòqù le, tā háishì méiyǒu lái.\n[vi] Năm năm trôi qua, một hôm, nhà sư ở núi bên trái không đến; một tháng trôi qua, ông vẫn không đến.\n右边的和尚以为他生病了，就上山去看他。\n[py] Yòubiān de héshàng yǐwéi tā shēngbìng le, jiù shàngshān qù kàn tā.\n[vi] Nhà sư bên phải tưởng ông bị ốm, liền lên núi thăm.\n没想到，他正在院子里打拳，精神很好。他指着一口井说：“五年来，我每天挑完水都会抽时间挖这口井，现在挖出水了，再也不用下山了。”\n[py] Méixiǎngdào, tā zhèngzài yuànzi lǐ dǎquán, jīngshén hěn hǎo. Tā zhǐzhe yìkǒu jǐng shuō: “Wǔnián lái, wǒ měitiān tiāo wán shuǐ dōu huì chōushíjiān wā zhè kǒu jǐng, xiànzài wāchū shuǐ le, zàiyě búyòng xiàshān le.”\n[vi] Không ngờ ông đang tập quyền trong sân, tinh thần rất tốt. Ông chỉ vào một cái giếng nói: “Năm năm nay, ngày nào gánh nước xong tôi cũng dành thời gian đào cái giếng này, giờ đã có nước rồi, không cần xuống núi nữa.”",
+     "hints": "人物: hai nhà sư ở hai ngọn núi.\n事件: một nhà sư bỗng không xuống gánh nước, người kia lên thăm mới biết ông đã đào được giếng.\n原因和结果: mỗi ngày đào một ít suốt năm năm nên không phải gánh nước nữa.\n中心思想: mỗi ngày bỏ thêm chút công sức để chuẩn bị cho tương lai.\n## Ý chính cần kể được\n两个和尚每天到河边挑水\n有一天左边的和尚不来了\n右边的和尚去看他\n他五年来每天抽时间挖井\n道理：为将来早做准备",
+     "sampleAnswer": "有两个和尚住在两座山上，每天都到同一条河边挑水。\n[py] Yǒu liǎnggè héshàng zhù zài liǎngzuò shānshàng, měitiān dōu dào tóng yìtiáo hébiān tiāoshuǐ.\n[vi] Có hai nhà sư sống trên hai ngọn núi, ngày nào cũng đến cùng một con sông gánh nước.\n五年后的一天，左边的和尚突然不来了，过了一个月还是没有来。\n[py] Wǔnián hòu de yìtiān, zuǒbiān de héshàng tūrán bù lái le, guò le yígèyuè háishì méiyǒu lái.\n[vi] Một ngày của năm năm sau, nhà sư bên trái bỗng không đến nữa, qua một tháng vẫn không thấy.\n右边的和尚担心他生病，就上山去看他，却发现他身体很好，正在打拳。\n[py] Yòubiān de héshàng dānxīn tā shēngbìng, jiù shàngshān qù kàn tā, què fāxiàn tā shēntǐ hěn hǎo, zhèngzài dǎquán.\n[vi] Nhà sư bên phải lo ông bị ốm, liền lên núi thăm, lại thấy ông rất khỏe, đang tập quyền.\n原来，五年来他每天挑完水都抽出时间挖井，现在井里有水了，就不用下山了。\n[py] Yuánlái, wǔnián lái tā měitiān tiāo wán shuǐ dōu chōuchū shíjiān wājǐng, xiànzài jǐng lǐ yǒu shuǐ le, jiù búyòng xiàshān le.\n[vi] Hóa ra suốt năm năm, ngày nào gánh nước xong ông cũng dành thời gian đào giếng, giờ giếng có nước nên không cần xuống núi nữa.\n这个故事告诉我们，平时要多花一点儿时间，为将来做好准备。\n[py] Zhège gùshì gàosù wǒmen, píngshí yào duō huā yìdiǎn'ér shíjiān, wèi jiānglái zuòhǎo zhǔnbèi.\n[vi] Câu chuyện này cho chúng ta biết: ngày thường nên bỏ thêm chút thời gian để chuẩn bị cho tương lai.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "ql2",
+     "type": "speak",
+     "prompt": "听录音，然后用自己的话复述内容。",
+     "audio": "s2.mp3",
+     "speakSeconds": 90,
+     "points": 100,
+     "transcript": "很多人不好意思拒绝别人，结果自己累得要命，心里还不高兴。\n[py] Hěnduō rén bùhǎoyìsī jùjué biérén, jiéguǒ zìjǐ lèide yàomìng, xīnlǐ hái bù gāoxìng.\n[vi] Nhiều người ngại từ chối người khác, kết quả là mình mệt muốn chết mà trong lòng còn không vui.\n其实，拒绝也有方法。\n[py] Qíshí, jùjué yě yǒu fāngfǎ.\n[vi] Thật ra, từ chối cũng có phương pháp.\n首先，要认真听完对方的请求，不要马上说“不行”。\n[py] Shǒuxiān, yào rènzhēn tīng wán duìfāng de qǐngqiú, búyào mǎshàng shuō “bùxíng”.\n[vi] Trước hết, phải nghe hết lời nhờ của đối phương một cách chăm chú, đừng nói “không được” ngay.\n然后，简单地说明自己的理由，态度要温和，但是意思要清楚，不要说“我再看看吧”这样的话，让对方白白等待。\n[py] Ránhòu, jiǎndān de shuōmíng zìjǐ de lǐyóu, tàidù yào wēnhé, dànshì yìsi yào qīngchǔ, búyào shuō “wǒ zài kànkàn ba” zhèyàngdehuà, ràng duìfāng báibái děngdài.\n[vi] Sau đó nói ngắn gọn lý do của mình, thái độ ôn hòa nhưng ý phải rõ ràng, đừng nói kiểu “để tôi xem đã” khiến đối phương chờ đợi vô ích.\n最后，如果可能，可以给对方提供别的建议。\n[py] Zuìhòu, rúguǒ kěnéng, kěyǐ gěi duìfāng tígōng biéde jiànyì.\n[vi] Cuối cùng, nếu có thể, hãy đưa ra cho đối phương gợi ý khác.\n真正的朋友，不会因为你拒绝了一次就离开你。\n[py] Zhēnzhèng de péngyǒu, búhuì yīnwèi nǐ jùjué le yícì jiù líkāi nǐ.\n[vi] Bạn bè thật sự sẽ không vì bạn từ chối một lần mà rời xa bạn.",
+     "hints": "人物: những người ngại từ chối.\n事件: bài nêu ba bước từ chối cho khéo.\n原因和结果: không dám từ chối thì mệt và không vui; nói rõ ràng, ôn hòa thì vẫn giữ được bạn.\n中心思想: biết từ chối đúng cách không làm mất tình bạn.\n## Ý chính cần kể được\n很多人不好意思拒绝\n先认真听完请求\n态度温和，意思清楚\n提供别的建议\n真正的朋友不会因此离开",
+     "sampleAnswer": "很多人不会拒绝别人，最后自己又累又不开心。\n[py] Hěnduō rén búhuì jùjué biérén, zuìhòu zìjǐ yòu lèi yòu bù kāixīn.\n[vi] Nhiều người không biết từ chối, cuối cùng mình vừa mệt vừa không vui.\n拒绝别人时可以这样做：先认真听完对方的话，不要马上说不行；\n[py] Jùjué biérén shí kěyǐ zhèyàng zuò: xiān rènzhēn tīng wán duìfāng dehuà, búyào mǎshàng shuō bùxíng;\n[vi] Khi từ chối có thể làm thế này: trước tiên chăm chú nghe hết lời đối phương, đừng nói không ngay;\n然后用温和的态度说明理由，但是意思要清楚，不能让对方白等；\n[py] Ránhòu yòng wēnhé de tàidù shuōmíng lǐyóu, dànshì yìsi yào qīngchǔ, bùnéng ràng duìfāng bái děng;\n[vi] sau đó dùng thái độ ôn hòa nói rõ lý do, nhưng ý phải rõ ràng, không để đối phương chờ uổng công;\n最后，可以给他提一个别的建议。\n[py] Zuìhòu, kěyǐ gěi tā tí yígè biéde jiànyì.\n[vi] cuối cùng, có thể đưa ra cho họ một gợi ý khác.\n真正的朋友，是不会因为你拒绝一次就离开你的。\n[py] Zhēnzhèng de péngyǒu, shì búhuì yīnwèi nǐ jùjué yícì jiù líkāi nǐ de.\n[vi] Bạn bè thật sự sẽ không vì bạn từ chối một lần mà rời xa bạn.",
+     "criteria": "Kể đúng và đủ các ý chính của bài nghe | 20\nRõ trình tự, nguyên nhân, kết quả và ý nghĩa | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-4-kt",
+   "title": "第二部分 · 看图说话 (Nhìn tranh kể chuyện)",
+   "skill": "noi",
+   "instruction": "Nhìn 4 tranh, kể thành một câu chuyện hoàn chỉnh. Mỗi câu nói tối đa 2 phút.",
+   "guideFrom": 1,
+   "questions": [
+    {
+     "id": "kt1",
+     "type": "speak",
+     "prompt": "请根据四幅图片讲一个完整的故事。",
+     "image": "tranh.webp",
+     "speakSeconds": 120,
+     "points": 100,
+     "hints": "## Hướng triển khai\nTranh 1: Cô bé thấy một chú mèo mắc kẹt trên cây cao, kêu mãi.\nTranh 2: Cô bé gọi điện thoại, xe cứu hỏa nhanh chóng đến nơi.\nTranh 3: Lính cứu hỏa trèo thang, bế chú mèo xuống.\nTranh 4: Bà cụ chủ của mèo đến, mọi người đều vui mừng.\n## Từ khoá nên dùng\n困\n[py] kùn\n[vi] mắc kẹt\n发抖\n[py] fādǒu\n[vi] run rẩy\n打电话求助\n[py] dǎdiànhuàqiúzhù\n[vi] gọi điện cầu cứu\n消防员\n[py] xiāofángyuán\n[vi] lính cứu hỏa\n梯子\n[py] tīzi\n[vi] cái thang\n爬\n[py] pá\n[vi] trèo\n小心翼翼\n[py] xiǎoxīn-yìyì\n[vi] hết sức cẩn thận\n主人\n[py] zhǔrén\n[vi] chủ nhân\n连声道谢\n[py] liánshēngdàoxiè\n[vi] cảm ơn rối rít",
+     "sampleAnswer": "一个星期天的下午，小女孩儿玲玲在公园里玩儿，忽然听见头顶上传来“喵、喵”的叫声。她抬头一看，原来有一只橘黄色的小猫被困在了高高的树上，下不来了，吓得全身发抖。\n[py] Yígè xīngqītiān de xiàwǔ, xiǎo nǚhái'ér Línglíng zài gōngyuán lǐ wán'ér, hūrán tīngjiàn tóudǐng shàng chuánlái “miāo, miāo” de jiàoshēng. Tā táitóu yí kàn, yuánlái yǒu yìzhī júhuángsè de xiǎomāo bèikùn zài le gāogāode shùshàng, xiàbùlái le, xià de quánshēn fādǒu.\n[vi] Một chiều Chủ nhật, cô bé Linh Linh chơi trong công viên, bỗng nghe trên đầu có tiếng kêu “meo, meo”. Em ngẩng lên nhìn, hóa ra một chú mèo vàng cam bị mắc kẹt trên cây cao, không xuống được, sợ đến run cả người.\n玲玲想帮它，可是树太高，她怎么也够不着。这时，她想起老师说过，遇到危险不要自己冒险，要找大人帮忙，于是她拿出手机，打电话求助。\n[py] Línglíng xiǎng bāng tā, kěshì shù tài gāo, tā zěnme yě gòubùzháo. Zhèshí, tā xiǎngqǐ lǎoshī shuō guò, yùdào wēixiǎn búyào zìjǐ màoxiǎn, yào zhǎo dàrén bāngmáng, yúshì tā náchū shǒujī, dǎdiànhuà qiúzhù.\n[vi] Linh Linh muốn giúp chú mèo, nhưng cây quá cao, em với thế nào cũng không tới. Lúc này em nhớ lời cô giáo dặn: gặp nguy hiểm đừng tự mình mạo hiểm, phải tìm người lớn giúp. Thế là em lấy điện thoại ra gọi cầu cứu.\n没过多久，一辆红色的消防车就开来了。消防员叔叔架好梯子，一步一步地爬上去，小心翼翼地把小猫抱了下来。玲玲高兴得又跳又拍手。\n[py] Mòguòduōjiǔ, yíliàng hóngsè de xiāofángchē jiù kāilái le. Xiāofángyuán shūshū jià hǎo tīzi, yíbù yíbù de páshàngqù, xiǎoxīnyìyì de bǎ xiǎomāo bào le xiàlái. Línglíng gāoxìng de yòu tiào yòu pāishǒu.\n[vi] Chẳng bao lâu sau, một chiếc xe cứu hỏa màu đỏ chạy tới. Chú lính cứu hỏa dựng thang, trèo lên từng bước, hết sức cẩn thận bế chú mèo xuống. Linh Linh vui đến mức vừa nhảy vừa vỗ tay.\n这时，一位老奶奶急急忙忙地跑了过来，原来她是小猫的主人，已经找了整整一个上午。她接过小猫，连声道谢。\n[py] Zhèshí, yíwèi lǎonǎinǎi jíjímángmáng de pǎo le guòlái, yuánlái tā shì xiǎomāo de zhǔrén, yǐjīng zhǎo le zhěngzhěng yígè shàngwǔ. Tā jiēguò xiǎomāo, liánshēng dàoxiè.\n[vi] Lúc này, một bà cụ vội vã chạy tới, hóa ra bà là chủ của chú mèo, đã tìm suốt cả buổi sáng. Bà đón lấy chú mèo, cảm ơn rối rít.\n老奶奶夸玲玲又善良又聪明，玲玲不好意思地笑了。\n[py] Lǎonǎinǎi kuā Línglíng yòu shànliáng yòu cōngmíng, Línglíng bùhǎoyìsī de xiào le.\n[vi] Bà khen Linh Linh vừa tốt bụng vừa thông minh, em ngượng ngùng cười.\n这件事让我明白，帮助别人不但需要爱心，还需要正确的方法。\n[py] Zhèjiàn shì ràng wǒ míngbái, bāngzhù biérén búdàn xūyào àixīn, hái xūyào zhèngquè de fāngfǎ.\n[vi] Việc này khiến tôi hiểu rằng giúp người khác không chỉ cần tấm lòng mà còn cần phương pháp đúng.",
+     "criteria": "Kể đúng nội dung, đủ cả 4 tranh | 20\nCó bối cảnh, chi tiết, kết quả và bài học | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  },
+  {
+   "id": "hskk6-4-hd",
+   "title": "第三部分 · 回答问题 (Trả lời câu hỏi)",
+   "skill": "noi",
+   "instruction": "Đọc câu hỏi, trả lời và nêu lý do. Mỗi câu nói tối đa 2 phút 30 giây.",
+   "guideFrom": 2,
+   "questions": [
+    {
+     "id": "hd4",
+     "type": "speak",
+     "prompt": "你更喜欢一个人旅行，还是和朋友一起旅行？为什么？",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Bạn thích đi du lịch một mình hay đi cùng bạn bè hơn? Vì sao?\n## Dàn ý\n开头：直接说出选择\n理由一：时间和路线的安排\n理由二：路上的感受\n另一种方式的优点\n结尾：总结\n## Mẫu câu nên dùng\n比起……，我更喜欢……\n最大的好处是……\n虽然……，但是……\n这要看……",
+     "sampleAnswer": "比起一个人旅行，我更喜欢和朋友一起去。\n[py] Bǐqǐ yígè rén lǚxíng, wǒ gèng xǐhuān hé péngyǒu yìqǐ qù.\n[vi] So với đi du lịch một mình, tôi thích đi cùng bạn bè hơn.\n首先，和朋友一起旅行更安全，也更省钱。到了一个陌生的地方，万一生病了或者丢了东西，身边有人可以帮忙，心里就不会那么慌。住房间、打车的费用也可以几个人分担。\n[py] Shǒuxiān, hé péngyǒu yìqǐ lǚxíng gèng ānquán, yě gèng shěngqián. Dào le yígè mòshēng de dìfāng, wànyì shēngbìng le huòzhě diū le dōngxī, shēnbiān yǒurén kěyǐ bāngmáng, xīnlǐ jiù búhuì nàme huāng. Zhù fángjiān, dǎchē de fèiyòng yě kěyǐ jǐgè rén fēndān.\n[vi] Trước hết, đi cùng bạn vừa an toàn hơn vừa tiết kiệm hơn. Đến một nơi xa lạ, lỡ bị ốm hay mất đồ, bên cạnh có người giúp thì trong lòng sẽ đỡ hoang mang. Tiền phòng, tiền xe cũng có thể chia nhau.\n其次，快乐是需要分享的。去年夏天，我和两个朋友去山上看日出，凌晨三点就起床了，又冷又困，一路上互相开玩笑、互相鼓励，太阳出来的那一刻，我们激动得抱在一起。如果当时只有我一个人，可能走到一半就回去了。\n[py] Qícì, kuàilè shì xūyào fēnxiǎng de. Qùnián xiàtiān, wǒ hé liǎnggè péngyǒu qù shānshàng kàn rìchū, língchén sāndiǎn jiù qǐchuáng le, yòu lěng yòu kùn, yílùshàng hùxiāng kāiwánxiào, hùxiāng gǔlì, tàiyáng chūlái de nàyíkè, wǒmen jīdòng de bào zài yìqǐ. Rúguǒ dāngshí zhǐyǒu wǒ yígè rén, kěnéng zǒu dào yíbàn jiù huíqù le.\n[vi] Thứ hai, niềm vui cần được chia sẻ. Mùa hè năm ngoái, tôi và hai người bạn lên núi ngắm bình minh, ba giờ sáng đã dậy, vừa lạnh vừa buồn ngủ, dọc đường đùa nhau, động viên nhau, khoảnh khắc mặt trời mọc chúng tôi xúc động ôm chầm lấy nhau. Nếu lúc đó chỉ có mình tôi, có lẽ đi nửa đường đã quay về.\n当然，一个人旅行也有它的好处，想去哪儿就去哪儿，不用跟别人商量，还有时间安静地思考。而和朋友一起，有时会因为吃什么、去哪儿产生不同的意见。不过，我觉得学会听别人的想法，本身也是旅行的收获。\n[py] Dāngrán, yígè rén lǚxíng yě yǒu tā de hǎochù, xiǎng qù nǎ'ér jiù qù nǎ'ér, búyòng gēn biérén shāngliáng, háiyǒu shíjiān ānjìng de sīkǎo. Ér hé péngyǒu yìqǐ, yǒushí huì yīnwèi chī shénme, qù nǎ'ér chǎnshēng bùtóng de yìjiàn. Búguò, wǒ juéde xuéhuì tīng biérén de xiǎngfǎ, běnshēn yě shì lǚxíng de shōuhuò.\n[vi] Tất nhiên đi một mình cũng có cái hay: muốn đi đâu thì đi, không phải bàn với ai, còn có thời gian yên tĩnh suy nghĩ. Còn đi cùng bạn, đôi khi sẽ bất đồng vì ăn gì, đi đâu. Nhưng tôi thấy học cách lắng nghe ý kiến người khác cũng là một thu hoạch của chuyến đi.\n所以，对我来说，旅行中最重要的不是去哪儿，而是和谁一起去。\n[py] Suǒyǐ, duì wǒ láishuō, lǚxíng zhōng zuì zhòngyào de búshì qù nǎ'ér, érshì hé shuí yìqǐ qù.\n[vi] Vì vậy, với tôi, điều quan trọng nhất khi đi du lịch không phải đi đâu mà là đi cùng ai.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    },
+    {
+     "id": "hd5",
+     "type": "speak",
+     "prompt": "有人说“年轻人应该先努力存钱，再享受生活”，你赞成这个观点吗？请说明理由。",
+     "speakSeconds": 150,
+     "points": 100,
+     "hints": "Đề hỏi: Có người nói “Người trẻ nên cố gắng tiết kiệm tiền trước, rồi mới hưởng thụ cuộc sống”, bạn có tán thành không? Hãy nêu lý do.\n## Dàn ý\n表明态度：不完全赞成\n存钱的重要性\n享受生活不等于乱花钱\n举例说明怎样平衡\n结尾：总结观点\n## Mẫu câu nên dùng\n我不完全赞成这个观点。\n存钱固然重要，但是……\n并不等于……\n在……和……之间找到平衡",
+     "sampleAnswer": "我不完全赞成这个观点。\n[py] Wǒ bù wánquán zànchéng zhège guāndiǎn.\n[vi] Tôi không hoàn toàn tán thành quan điểm này.\n存钱固然重要，因为生活中常常会有意想不到的事情，比如生病、换工作，手里有一些钱，遇到问题的时候就不会太紧张。但是，如果为了存钱，年轻的时候什么都不敢做，我觉得也很可惜。\n[py] Cúnqián gùrán zhòngyào, yīnwèi shēnghuó zhōng chángcháng huì yǒu yìxiǎngbúdào de shìqíng, bǐrú shēngbìng, huàn gōngzuò, shǒulǐ yǒu yìxiē qián, yùdào wèntí de shíhòu jiù búhuì tàijǐnzhāng. Dànshì, rúguǒ wèile cúnqián, niánqīng de shíhòu shénme dōu bùgǎn zuò, wǒ juéde yě hěn kěxī.\n[vi] Tiết kiệm đúng là quan trọng, vì cuộc sống thường có những việc bất ngờ như ốm đau, đổi việc; trong tay có chút tiền thì gặp chuyện sẽ không quá căng thẳng. Nhưng nếu vì tiết kiệm mà lúc trẻ chẳng dám làm gì, tôi thấy cũng rất đáng tiếc.\n有些事情是需要在合适的年龄去做的。二十岁背着包去旅行，和六十岁坐着大巴去旅行，感受完全不一样。\n[py] Yǒuxiē shìqíng shì xūyào zài héshì de niánlíng qù zuò de. Èrshísuì bēizhe bāo qù lǚxíng, hé liùshísuì zuò zhe dàbā qù lǚxíng, gǎnshòu wánquán bù yíyàng.\n[vi] Có những việc cần làm ở độ tuổi thích hợp. Hai mươi tuổi đeo ba lô đi du lịch và sáu mươi tuổi ngồi xe khách đi du lịch, cảm nhận hoàn toàn khác nhau.\n另外，享受生活并不等于乱花钱。周末和朋友去公园野餐，学一门乐器，读一本好书，花不了多少钱，却能让人很快乐。\n[py] Lìngwài, xiǎngshòu shēnghuó bìngbùděngyú luànhuāqián. Zhōumò hé péngyǒu qù gōngyuán yěcān, xué yìmén yuèqì, dú yìběn hǎoshū, huā bùliǎo duōshǎoqián, què néng ràng rén hěn kuàilè.\n[vi] Ngoài ra, hưởng thụ cuộc sống không có nghĩa là tiêu tiền bừa bãi. Cuối tuần cùng bạn bè đi dã ngoại ở công viên, học một nhạc cụ, đọc một cuốn sách hay, chẳng tốn bao nhiêu tiền mà lại rất vui.\n我自己的做法是，每个月拿到工资以后，先把百分之三十存起来，剩下的钱除了吃饭和房租，留出一小部分做自己喜欢的事，比如看电影、学画画。这样，我既有存款，又不觉得生活枯燥。\n[py] Wǒ zìjǐ de zuòfǎ shì, měigè yuè nádào gōngzī yǐhòu, xiān bǎ bǎifēnzhīsānshí cún qǐlái, shèngxià de qián chúle chīfàn hé fángzū, liúchū yìxiǎobùfèn zuò zìjǐ xǐhuān de shì, bǐrú kàn diànyǐng, xué huàhuà. Zhèyàng, wǒ jìyǒu cúnkuǎn, yòu bù juéde shēnghuó kūzào.\n[vi] Cách của tôi là mỗi tháng nhận lương xong thì để dành ba mươi phần trăm trước, phần còn lại ngoài tiền ăn và tiền nhà thì chừa một phần nhỏ làm việc mình thích, như xem phim, học vẽ. Như vậy tôi vừa có tiền tiết kiệm, vừa không thấy cuộc sống tẻ nhạt.\n所以我认为，存钱和享受生活并不矛盾，关键是要有计划，在今天的快乐和明天的安全之间找到平衡。\n[py] Suǒyǐ wǒ rènwéi, cúnqián hé xiǎngshòu shēnghuó bìngbùmáodùn, guānjiàn shì yào yǒu jìhuà, zài jīntiān de kuàilè hé míngtiān de ānquán zhījiān zhǎodào pínghéng.\n[vi] Vì vậy tôi cho rằng tiết kiệm và hưởng thụ cuộc sống không mâu thuẫn, mấu chốt là phải có kế hoạch, tìm được cân bằng giữa niềm vui hôm nay và sự an toàn của ngày mai.",
+     "criteria": "Trả lời đúng trọng tâm câu hỏi | 20\nQuan điểm rõ ràng, có lập luận | 25\nTừ vựng và ngữ pháp phong phú | 20\nLiên kết câu và diễn đạt mạch lạc | 20\nPhát âm, ngữ điệu và độ trôi chảy | 15"
+    }
+   ]
+  }
+ ]
+}

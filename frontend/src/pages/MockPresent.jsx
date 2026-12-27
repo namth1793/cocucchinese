@@ -90,8 +90,8 @@ export default function MockPresent({ exam, onExit }) {
 
       <div className="mx-present-body">
         <div className="mx-present-sec">{SKILL_CN[item.section.skill]} · {item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</div>
-        {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} label="Nghe cả bài" transcript={open ? item.section.transcript : ''} />}
-        <PassageCard section={item.section} range={range} pinned={false} onPin={() => {}} />
+        {item.section.audioUrl && <AudioBar key={item.section.id} src={item.section.audioUrl} label="Nghe cả bài" transcript={open ? item.section.transcript : ''} start={item.section.audioStart} end={item.section.audioEnd} />}
+        <PassageCard section={item.section} range={range} pinned={false} study={open && !item.section.audioUrl ? item.section.transcript : ''} />
         <div className="mx-scale mx-present-q">
           <MockQuestion
             key={q.id}

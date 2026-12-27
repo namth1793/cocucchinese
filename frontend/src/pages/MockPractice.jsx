@@ -89,11 +89,13 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
               src={item.section.audioUrl}
               label={SKILL_CN[item.section.skill] || '听力'}
               transcript={item.section.transcript}
+              start={item.section.audioStart}
+              end={item.section.audioEnd}
               pinned={pinAudio}
               onPin={() => setPinAudio((v) => !v)}
             />
           )}
-          <PassageCard section={item.section} range={range} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} />
+          <PassageCard section={item.section} range={range} pinned={pinPassage} onPin={() => setPinPassage((v) => !v)} study={isOpen && !item.section.audioUrl ? item.section.transcript : ''} />
           <div className="mx-panel mx-practice-q">
             <div className="mx-practice-q-head">
               <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
@@ -133,7 +135,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, st
             {skills.map((g) => (
               <div key={g.skill}>
                 <div className="mx-grid-skill">{SKILL_CN[g.skill]} <b>{SKILL_LABELS[g.skill]}</b></div>
-                <div className="mx-grid">
+                <div className="mx-numgrid">
                   {g.items.map((f) => (
                     <button key={f.q.id} type="button" className={`mx-cell ${cellClass(f)}`} onClick={() => go(f.index)}>
                       {f.index + 1}

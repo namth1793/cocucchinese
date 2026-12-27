@@ -115,11 +115,26 @@ export function SpeakRecorder({ value, onRecorded, seconds = 30, disabled }) {
 export const SKILL_LABELS = { nghe: 'Nghe', doc: 'Đọc', viet: 'Viết', noi: 'Nói' };
 const JUDGE = [{ key: 'true', text: '✓ Đúng' }, { key: 'false', text: '✗ Sai' }];
 
+/** Bộ đáp án dùng chung A–F của phần: từ ngắn xếp ô, câu dài xếp từng dòng. */
+export function OptionBank({ options }) {
+  return (
+    <div className={`mx-bank ${options.some((o) => (o.text || '').length > 8) ? 'list' : ''}`}>
+      {options.map((o) => (
+        <div key={o.key}>
+          {o.imageUrl ? <MxImage src={o.imageUrl} /> : null}
+          {o.text && <p lang="zh">{o.text}</p>}
+          <span>{o.key}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /**
  * 1 câu hỏi trong phòng thi. Khi review (sau khi nộp) truyền result = { given, correct } và
  * question có answer/explanation: tô xanh đáp án đúng, tô cam lựa chọn sai.
  */
-export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review, onRecorded, gradeSlot, showClip }) {
+export default function MockQuestion({ number, question, section, value, onChange, flagged, onFlag, review, onRecorded, gradeSlot, showClip, hideBank }) {
   const q = question;
   const options = q.type === 'judge' ? JUDGE
     : (q.options && q.options.length ? q.options : (section?.sharedOptions || []));
@@ -150,17 +165,7 @@ export default function MockQuestion({ number, question, section, value, onChang
       <MxImage src={q.imageUrl} className="mx-q-img" />
       {q.prompt && <p className="mx-q-prompt">{q.prompt}</p>}
 
-      {useBank && (
-        <div className="mx-bank">
-          {options.map((o) => (
-            <div key={o.key}>
-              {o.imageUrl ? <MxImage src={o.imageUrl} /> : null}
-              {o.text && <p>{o.text}</p>}
-              <span>{o.key}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {useBank && !hideBank && <OptionBank options={options} />}
 
       {q.type === 'speak' ? (
         review ? (
@@ -196,7 +201,7 @@ export default function MockQuestion({ number, question, section, value, onChang
           ))}
         </div>
       ) : (
-        <div className={q.type === 'judge' ? 'mx-judge' : `mx-opts ${withImg ? 'with-img' : ''}`}>
+        <div className={q.type === 'judge' ? 'mx-judge' : `mx-opts ${withImg ? 'with-img' : options.every((o) => (o.text || '').length <= 6) ? 'short' : ''}`}>
           {options.map((o) => (
             <button key={o.key} type="button" className={`mx-opt ${stateOf(o.key)}`} onClick={() => pick(o.key)} disabled={!!review}>
               {q.type !== 'judge' && <span className="mx-opt-key">{o.key}</span>}
@@ -221,7 +226,7 @@ export default function MockQuestion({ number, question, section, value, onChang
             <> · Đáp án đúng: <b>{q.type === 'judge' ? (q.answer === 'true' ? '✓ Đúng' : '✗ Sai') : q.answer.split('|')[0]}</b></>
           )}
           {q.transcript && <QuestionTranscript text={q.transcript} />}
-          {q.explanation && <div className="mx-analysis"><div className="mx-note-title">🔎 Phân tích đáp án</div>{q.explanation}</div>}
+          {q.explanation && <div className="mx-analysis"><div className="mx-note-title">🔎 Phân tích đáp án</div><span style={{ whiteSpace: 'pre-wrap' }}>{q.explanation}</span></div>}
           {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div><StudyText text={q.hints} /></div>}
           {rubric.length > 0 && (review.practice ? <SelfRubric id={q.id} items={rubric} /> : !gradeSlot && <Rubric items={rubric} parts={review.parts} />)}
           {q.criteria && !rubric.length && <div className="mx-note-block"><div className="mx-note-title">📋 Tiêu chí chấm điểm</div>{q.criteria}</div>}
