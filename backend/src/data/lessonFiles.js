@@ -73,5 +73,95 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/4286ba8c18f23a676e408dd316325ae437404679/lesson-files/chu-de-thoi-tiet-v4.html.gz',
     sha256: '95a1f73ef6928086a125e351ceea0499dc1a53aa6c125bf356f67492d0a856c3',
     hide: []
+  },
+  {
+    key: 'bo-logo-thoi-tiet-v1',
+    lessonId: '4249514b-0479-456c-bf47-7e5cefd02a25',
+    replace: { id: '592c1506-7186-4fbe-8865-e13abbb4c513', version: 4 },
+    fileName: 'HSK360 thoi-tiet.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-thoi-tiet.html.gz',
+    sha256: '6a4993f58b086f9943b3d8a3b9956cb08f2031c180ca3c160483ef5ca310d025',
+    hide: []
+  },
+  {
+    key: 'bo-logo-yct2-bai-2-v1',
+    lessonId: '0892df60-1cd1-48b0-adef-7477c88e0c2f',
+    replace: { id: 'e6bfd615-78cf-49b8-8f4d-e14c1f148b6d', version: 1 },
+    fileName: 'HSK360 yct2-bai-2.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-yct2-bai-2.html.gz',
+    sha256: '224087df01a8c4323ad3c325741dd969d5233e16da20288634300f1c843ae2ca',
+    hide: []
+  },
+  {
+    key: 'bo-logo-yct2-bai-5-v1',
+    lessonId: '2827a520-34b4-45a5-96d4-14f94cd4b9f7',
+    replace: { id: '0cca2f6f-4bf0-4496-aecb-2b470c377194', version: 1 },
+    fileName: 'HSK360 yct2-bai-5.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-yct2-bai-5.html.gz',
+    sha256: '8a719db66e613184fe6f8ce49b85e8825eec103aedd62e1c283cc38cfd438ae8',
+    hide: []
+  },
+  {
+    key: 'bo-logo-gia-dinh-v1',
+    lessonId: '4ec9dd27-72f1-4d06-a8c6-a0c267464b83',
+    replace: { id: 'b5a571f2-d3a5-44eb-8c30-a50aa5d9e4d3', version: 1 },
+    fileName: 'HSK360 gia-dinh.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-gia-dinh.html.gz',
+    sha256: '9f61e72c40a3bcb52355dbbd34e57ad505f4d3623928955a7ca6042ee6b66840',
+    hide: []
+  },
+  {
+    key: 'bo-logo-con-vat-v1',
+    lessonId: 'b37b95c9-0d6c-4cb3-85c7-3353c436de5c',
+    replace: { id: '828dada5-0542-4098-9e6a-9fc94881f0d3', version: 1 },
+    fileName: 'HSK360 con-vat.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-con-vat.html.gz',
+    sha256: 'df270ece36c355cf6c36208109860d7c2448d8db646648f33a4009c376dbb1d5',
+    hide: []
+  },
+  {
+    key: 'bo-logo-dia-diem-v1',
+    lessonId: '0dcf9253-9b0d-48e3-ab15-aab014c43505',
+    replace: { id: 'b76dd56b-46c3-4220-95cf-75f1b0d3d438', version: 1 },
+    fileName: 'HSK360 dia-diem.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-dia-diem.html.gz',
+    sha256: 'f542f32cc8e7218e239bbd65b536b9429a93d901ad895f8c27424e84e01e37d0',
+    hide: []
+  },
+  {
+    key: 'bo-logo-yct1-bai-8-v1',
+    lessonId: '739fc305-af49-4e11-af53-f2e4f32f6677',
+    replace: { id: '8de80dc3-7cef-4b8e-8aaf-22f4e484e256', version: 1 },
+    fileName: 'HSK360 yct1-bai-8.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-yct1-bai-8.html.gz',
+    sha256: '220639711f954ca1acb6efb7ef8f233645d08daa52eef198f10dd5e30b1bf474',
+    hide: []
+  },
+  {
+    key: 'bo-logo-hsk1-bai-7-v1',
+    lessonId: '0449e4a5-8a45-46c2-9dd5-652eca79aed9',
+    replace: { id: 'bf52066f-49e6-457b-9de5-a2791acb7e40', version: 1 },
+    fileName: 'HSK360 hsk1-bai-7.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-hsk1-bai-7.html.gz',
+    sha256: 'b2224821caf32a1d63fa1b6130301ecbf0b6b9bee2eaa16aead15f8366c68532',
+    hide: []
+  },
+  {
+    key: 'bo-logo-do-vat-gia-dinh-v1',
+    lessonId: 'aee162fe-8486-4b15-9333-824e4ee34fdf',
+    replace: { id: 'fa1ea99f-e9bc-4d5d-88fd-f1e90e05a52c', version: 1 },
+    fileName: 'HSK360 do-vat-gia-dinh.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-do-vat-gia-dinh.html.gz',
+    sha256: 'c7c34bf7a1dd314e1f4f0a8e92ad90335cc659c29449f93adb590a4aff12b347',
+    hide: []
+  },
+  {
+    key: 'bo-logo-do-an-do-uong-v1',
+    lessonId: 'c0384a5d-e200-4887-aa25-68a5f2affea4',
+    replace: { id: '014462c8-38f7-4955-965b-e1b4f9125fdb', version: 8 },
+    fileName: 'HSK360 do-an-do-uong.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/abd027572617066f6719cd7898ad41d0f378d57f/lesson-files/bo-logo-do-an-do-uong.html.gz',
+    sha256: 'fea725b863554810151c43662e4de0fd2724418af0a5a1f6daa4ee1931560264',
+    hide: []
   }
 ];
