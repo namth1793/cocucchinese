@@ -143,7 +143,7 @@ export default function TeachPanel({ teach, question, section, open, inReview = 
       </div>
       {active && (
         <div className="mx-teach-body">
-          {(active === 'grammar' || active === 'exam' || (active === 'words' && words.some((w) => w.examples))) && <Toggles />}
+          {(active === 'grammar' || active === 'exam' || (active === 'words' && words.some((w) => w.examples))) && <Toggles withVi={active !== 'grammar'} />}
           {active === 'explain' && <Explain item={item} question={question} section={section} />}
           {active === 'words' && <Words words={words} />}
           {active === 'grammar' && <Grammar items={grammar} />}
