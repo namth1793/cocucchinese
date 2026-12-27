@@ -30,5 +30,20 @@ module.exports = [
     sha256: '27ff2e73e2877baa0cf5fe58cf1dfc445a4d41fbd000ca0a7d5885d69cd69038',
     hide: ['58f18032-80ff-49b1-b6ba-8887526072e9']
   },
-  ...[20, 21, 22, 23, 24, 25].map(boya)
+  ...[20, 21, 22, 23, 24, 25].map(boya),
+  {
+    key: 'chu-de-mau-sac-v1',
+    lessonId: 'cd000000-0000-4000-8000-000000000014',
+    lesson: {
+      id: 'cd000000-0000-4000-8000-000000000014', levelId: '4f5d3cd7-2655-42d4-8c25-aa316c8a5f8c', order: 14,
+      title: 'Học tiếng trung chủ đề màu sắc',
+      description: 'Học tiếng Trung chủ đề màu sắc: 12 tên màu có tiếng đọc, cách hỏi bạn thích màu gì, nói đồ vật màu gì, chơi pha màu và làm bài kiểm tra chấm điểm.',
+      content: 'Học tiếng Trung chủ đề màu sắc giúp bạn gọi tên 12 màu, hỏi và trả lời "bạn thích màu gì" và tả đồ vật theo màu.\n\nTrong bài có:\n• Tên các màu và câu mẫu có tiếng đọc, thẻ ghi nhớ\n• Quy tắc nói màu đậm, màu nhạt, pha màu\n• Luyện đọc bằng micro, 20 câu luyện tập và trò chơi\n• Bài kiểm tra nghe chọn chữ Hán và đánh máy pinyin'
+    },
+    title: 'Học tiếng Trung chủ đề màu sắc',
+    fileName: 'ChuDe_MauSac_BaiHocTuongTac.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/495505b725f439fcbf0a97fa238794b41d4b9468/lesson-files/chu-de-mau-sac.html.gz',
+    sha256: '9209c7ee809d66741c41a368495d0a710d1d81b1cdc14e0129d4f877eadce0e7',
+    hide: []
+  }
 ];
