@@ -4,7 +4,7 @@ const TOPIC = (id, text) => `<a href="/lessons/${id}">${text}</a>`;
 const lessons = [
   {
     n: 1, id: 'c0e48d63-af28-4ef3-87da-bb419306a5e2', page: '65b09064-8a84-4276-b92c-61947e03bc50',
-    hz: '国家、语言', vi: 'Quốc gia, ngôn ngữ', big: '国',
+    hz: '国家、语言', vi: 'Tên các nước bằng tiếng Trung', short: 'Quốc gia, ngôn ngữ', big: '国',
     desc: 'Easy Steps to Chinese 2 bài 1: tên quốc gia và ngôn ngữ bằng tiếng Trung, nói đã từng đi đâu với 过, biết nói tiếng gì với 会, có bài tập và đáp án.',
     lead: 'tên là 国家、语言, nghĩa là quốc gia và ngôn ngữ. Bé học kể mình đã từng đến nước nào, biết nói tiếng gì và ở nhà nói chuyện với ai bằng tiếng gì.',
     vocab: ['国家|guójiā|quốc gia', '英国|Yīngguó|nước Anh', '法国|Fǎguó|nước Pháp', '日本|Rìběn|Nhật Bản', '去过|qùguo|đã từng đến', '会|huì|biết (làm gì)', '说|shuō|nói', '语言|yǔyán|ngôn ngữ', '汉语|Hànyǔ|tiếng Trung', '英语|Yīngyǔ|tiếng Anh', '日语|Rìyǔ|tiếng Nhật', '广东话|Guǎngdōnghuà|tiếng Quảng Đông', '一点儿|yìdiǎnr|một chút', '跟|gēn|với, cùng', '学校|xuéxiào|trường học', '朋友|péngyou|bạn bè', '很多|hěn duō|rất nhiều'],
@@ -31,7 +31,7 @@ const lessons = [
   },
   {
     n: 2, page: '18c8158b-0157-41af-a6c6-a28d8b3acf2d',
-    hz: '科目', vi: 'Môn học ở trường', big: '课',
+    hz: '科目', vi: 'Các môn học bằng tiếng Trung', short: 'Môn học ở trường', big: '课',
     desc: 'Easy Steps to Chinese 2 bài 2: tên các môn học bằng tiếng Trung, hỏi học mấy môn với 门, thích học môn nào, dùng 有的...有的..., bài tập có đáp án.',
     lead: 'tên là 科目, nghĩa là các môn học. Bé học tên 13 môn ở trường, nói mình học mấy môn, thích môn nào và không thích môn nào.',
     vocab: ['数学|shùxué|toán', '科学|kēxué|khoa học', '历史|lìshǐ|lịch sử', '地理|dìlǐ|địa lý', '体育|tǐyù|thể dục', '美术|měishù|mỹ thuật', '音乐|yīnyuè|âm nhạc', '电脑|diànnǎo|máy tính, tin học', '戏剧|xìjù|kịch', '物理|wùlǐ|vật lý', '化学|huàxué|hoá học', '生物|shēngwù|sinh học', '门|mén|môn (lượng từ)', '有的|yǒude|có người, có cái', '还|hái|còn'],
@@ -57,7 +57,7 @@ const lessons = [
   },
   {
     n: 3, page: 'bc5f207d-8a53-4c81-88dd-ab85a13edf71',
-    hz: '打电话', vi: 'Gọi điện thoại', big: '喂',
+    hz: '打电话', vi: 'Gọi điện thoại tiếng Trung', short: 'Gọi điện thoại', big: '喂',
     desc: 'Easy Steps to Chinese 2 bài 3: mẫu câu gọi điện thoại bằng tiếng Trung, xin gặp ai, nhờ chờ máy, báo gọi nhầm số, hẹn gọi lại, có bài tập và đáp án.',
     lead: 'tên là 打电话, nghĩa là gọi điện thoại. Bài dạy trọn một cuộc gọi: chào, xin gặp ai, nhờ chờ máy, gọi nhầm thì xin lỗi, người ta đi vắng thì hẹn gọi lại.',
     vocab: ['打电话|dǎ diànhuà|gọi điện thoại', '喂|wéi|a lô', '在家|zàijiā|ở nhà', '请问|qǐngwèn|xin hỏi', '哪一位|nǎ yí wèi|vị nào, ai', '等一等|děng yi děng|đợi một chút', '先生|xiānsheng|ông, anh', '小姐|xiǎojie|cô', '打错|dǎcuò|gọi nhầm', '对不起|duìbuqǐ|xin lỗi', '没关系|méi guānxi|không sao', '谢谢|xièxie|cảm ơn', '不客气|bú kèqi|đừng khách sáo', '回来|huílai|trở về', '知道|zhīdao|biết', '一会儿|yíhuìr|một lát'],
@@ -84,7 +84,7 @@ const lessons = [
   },
   {
     n: 4, id: '7df99889-2f12-4e0f-b1c3-324995ee9dab', page: 'ce597601-fcb6-42c3-95d0-f2718727b774',
-    hz: '天气', vi: 'Thời tiết', big: '雨',
+    hz: '天气', vi: 'Thời tiết tiếng Trung', short: 'Thời tiết', big: '雨',
     desc: 'Easy Steps to Chinese 2 bài 4: nói về thời tiết bằng tiếng Trung, nắng mưa gió tuyết, nhiệt độ bao nhiêu độ, hỏi trời thế nào, có bài tập và đáp án.',
     lead: 'tên là 天气, nghĩa là thời tiết. Học xong, bé nghe hiểu và tự nói được một bản tin thời tiết ngắn: trời nắng hay mưa, bao nhiêu độ, mai có bão không.',
     vocab: ['天气|tiānqì|thời tiết', '怎么样|zěnmeyàng|thế nào', '晴天|qíngtiān|trời nắng', '阴天|yīntiān|trời âm u', '多云|duōyún|nhiều mây', '小雨|xiǎoyǔ|mưa nhỏ', '风|fēng|gió', '刮风|guāfēng|nổi gió', '下雪|xiàxuě|tuyết rơi', '台风|táifēng|bão', '气温|qìwēn|nhiệt độ', '度|dù|độ', '零下|língxià|âm (dưới 0 độ)', '左右|zuǒyòu|khoảng', '到|dào|đến'],
@@ -112,7 +112,7 @@ const lessons = [
   },
   {
     n: 5, page: 'f063bb8a-e8db-4417-bf8a-3af22def9442',
-    hz: '季节', vi: 'Các mùa trong năm', big: '春',
+    hz: '季节', vi: 'Các mùa trong năm bằng tiếng Trung', short: 'Các mùa trong năm', big: '春',
     desc: 'Easy Steps to Chinese 2 bài 5: bốn mùa bằng tiếng Trung, tả khí hậu từng mùa, dùng 最, 常常, 有时候, 以上, 以下, có bài tập kèm đáp án.',
     lead: 'tên là 季节, nghĩa là mùa. Từ thời tiết của một ngày ở bài 4, bé nói rộng ra cả mùa: mùa nào nóng, mùa nào lạnh, hay mưa hay nắng, cao nhất bao nhiêu độ.',
     vocab: ['春天|chūntiān|mùa xuân', '夏天|xiàtiān|mùa hè', '秋天|qiūtiān|mùa thu', '冬天|dōngtiān|mùa đông', '冷|lěng|lạnh', '热|rè|nóng', '下雨|xiàyǔ|mưa', '有时候|yǒu shíhou|có lúc', '常常|chángcháng|thường', '经常|jīngcháng|thường xuyên', '最|zuì|nhất', '最高|zuìgāo|cao nhất', '最低|zuìdī|thấp nhất', '以上|yǐshàng|trở lên', '以下|yǐxià|trở xuống'],
@@ -139,7 +139,7 @@ const lessons = [
   },
   {
     n: 6, page: '2d4d0633-9d55-411e-bbeb-94dfe6792c56',
-    hz: '生病', vi: 'Bị ốm, đi khám bệnh', big: '病',
+    hz: '生病', vi: 'Đi khám bệnh bằng tiếng Trung', short: 'Bị ốm, đi khám bệnh', big: '病',
     desc: 'Easy Steps to Chinese 2 bài 6: nói mình bị ốm bằng tiếng Trung, sốt, ho, đau đầu, đau họng, trả lời bác sĩ khi đi khám, có bài tập và đáp án.',
     lead: 'tên là 生病, nghĩa là bị ốm. Bé học nói mình đau ở đâu, có sốt không, hiểu lời bác sĩ dặn. Bài này rất đáng học nếu nhà bạn sắp đi du lịch Trung Quốc.',
     vocab: ['生病|shēngbìng|bị ốm', '发烧|fāshāo|sốt', '咳嗽|késou|ho', '头痛|tóutòng|đau đầu', '嗓子疼|sǎngzi téng|đau họng', '感冒|gǎnmào|cảm', '舒服|shūfu|khoẻ, dễ chịu', '不舒服|bù shūfu|khó chịu trong người', '医生|yīshēng|bác sĩ', '看医生|kàn yīshēng|đi khám bác sĩ', '带|dài|đưa, dẫn', '休息|xiūxi|nghỉ ngơi', '想|xiǎng|muốn', '要|yào|cần, phải', '不要|búyào|đừng'],
@@ -167,8 +167,7 @@ const lessons = [
   },
   {
     n: 7, id: '374d3b01-f016-4293-b04d-67ad0691b941', page: '0eb4cfc7-e5cd-479a-8e19-3af65989f1c9',
-    hz: '爱好（一）', vi: 'Sở thích: âm nhạc, đọc sách, vẽ', big: '琴',
-    artVi: 'Sở thích: nhạc, sách',
+    hz: '爱好（一）：音乐', vi: 'Sở thích bằng tiếng Trung: Âm nhạc', short: 'Sở thích: âm nhạc', big: '琴',
     desc: 'Easy Steps to Chinese 2 bài 7: nói về sở thích bằng tiếng Trung, chơi đàn, nghe nhạc, đọc sách, vẽ tranh, mẫu 一边...一边..., bài tập có đáp án.',
     lead: 'tên là 爱好, nghĩa là sở thích. Đây là bài đầu trong ba bài về sở thích, nói về âm nhạc, đọc sách và vẽ tranh, kèm mẫu câu "vừa làm việc này vừa làm việc kia".',
     vocab: ['爱好|àihào|sở thích', '弹钢琴|tán gāngqín|chơi đàn piano', '唱歌|chànggē|hát', '听音乐|tīng yīnyuè|nghe nhạc', '读书|dúshū|đọc sách', '小说|xiǎoshuō|tiểu thuyết', '杂志|zázhì|tạp chí', '画画儿|huà huàr|vẽ tranh', '国画儿|guóhuàr|tranh Trung Quốc', '油画儿|yóuhuàr|tranh sơn dầu', '水彩画儿|shuǐcǎihuàr|tranh màu nước', '小时|xiǎoshí|tiếng, giờ đồng hồ', '都|dōu|đều', '正在|zhèngzài|đang', '一边……一边……|yìbiān … yìbiān …|vừa ... vừa ...'],
@@ -195,8 +194,7 @@ const lessons = [
   },
   {
     n: 8, page: 'bff472ff-247b-4afb-a6bc-c456627e4617',
-    hz: '爱好（二）', vi: 'Sở thích: thể thao, phim ảnh', big: '球',
-    artVi: 'Sở thích: thể thao',
+    hz: '爱好（二）：运动', vi: 'Sở thích bằng tiếng Trung: Thể thao', short: 'Sở thích: thể thao', big: '球',
     desc: 'Easy Steps to Chinese 2 bài 8: nói về thể thao bằng tiếng Trung, chạy bộ, bơi, chơi tennis, xem tivi, xem phim, dùng 跟...一起, có bài tập và đáp án.',
     lead: 'tên là 爱好, phần 2, nói về thể thao và xem phim. Bé học kể cả nhà thích môn gì, chơi cùng ai, và nối hai ý trái nhau bằng 但是 (nhưng).',
     vocab: ['运动|yùndòng|thể thao, vận động', '跑步|pǎobù|chạy bộ', '游泳|yóuyǒng|bơi', '网球|wǎngqiú|quần vợt', '打网球|dǎ wǎngqiú|chơi quần vợt', '一起|yìqǐ|cùng nhau', '电视|diànshì|tivi', '节目|jiémù|chương trình', '电影|diànyǐng|phim', '周末|zhōumò|cuối tuần', '但是|dànshì|nhưng', '不太|bú tài|không ... lắm', '差不多|chàbuduō|gần như'],
@@ -223,8 +221,7 @@ const lessons = [
   },
   {
     n: 9, page: 'b72013cc-f45e-4793-b32f-16c66ce878e5',
-    hz: '爱好（三）：舞蹈', vi: 'Sở thích: nhảy múa, rủ bạn đi chơi', big: '舞',
-    artVi: 'Sở thích: nhảy múa',
+    hz: '爱好（三）：舞蹈', vi: 'Sở thích bằng tiếng Trung: Nhảy múa', short: 'Sở thích: nhảy múa', big: '舞',
     desc: 'Easy Steps to Chinese 2 bài 9: nói về nhảy múa, chơi đàn, rủ bạn đi chơi bóng rổ bằng tiếng Trung, mẫu 除了...以外, 从...开始, bài tập có đáp án.',
     lead: 'tên là 爱好（三）：舞蹈, phần cuối về sở thích. Bé kể mình học múa, học đàn từ mấy tuổi, rồi gọi điện rủ bạn đi chơi và hẹn giờ gặp.',
     vocab: ['舞蹈|wǔdǎo|múa, khiêu vũ', '跳舞|tiàowǔ|nhảy múa', '小提琴|xiǎotíqín|đàn vi-ô-lông', '拉小提琴|lā xiǎotíqín|kéo vi-ô-lông', '从|cóng|từ', '开始|kāishǐ|bắt đầu', '除了……以外|chúle … yǐwài|ngoài ... ra', '作业|zuòyè|bài tập về nhà', '做作业|zuò zuòyè|làm bài tập', '玩|wán|chơi', '电脑游戏|diànnǎo yóuxì|trò chơi máy tính', '打篮球|dǎ lánqiú|chơi bóng rổ', '球场|qiúchǎng|sân bóng', '什么时候|shénme shíhou|khi nào', '可以|kěyǐ|có thể, được', '吧|ba|nhé, đi (rủ)'],
@@ -251,7 +248,7 @@ const lessons = [
   },
   {
     n: 10, id: '78a523c9-caf2-4d7b-b6ae-d4858bda75f7', page: '04c719d2-c7b2-48b3-a1a2-55a29f7e1765',
-    hz: '蔬菜、水果', vi: 'Rau củ và hoa quả', big: '果',
+    hz: '蔬菜、水果', vi: 'Từ vựng rau củ quả tiếng Trung', short: 'Rau củ và hoa quả', big: '果',
     desc: 'Easy Steps to Chinese 2 bài 10: tên rau củ và hoa quả bằng tiếng Trung, nói thích ăn gì, dùng 等等, 可是, 应该 và lượng từ 种, bài tập có đáp án.',
     lead: 'tên là 蔬菜、水果, nghĩa là rau và hoa quả. Bé học gọi tên các loại quen thuộc trong bếp, nói mình thích hay không thích, và nói điều nên làm với 应该.',
     vocab: ['蔬菜|shūcài|rau', '黄瓜|huángguā|dưa chuột', '西红柿|xīhóngshì|cà chua', '土豆|tǔdòu|khoai tây', '菜花儿|càihuār|súp lơ', '生菜|shēngcài|xà lách', '水果|shuǐguǒ|hoa quả', '苹果|píngguǒ|táo', '香蕉|xiāngjiāo|chuối', '橘子|júzi|quýt', '西瓜|xīguā|dưa hấu', '梨|lí|lê', '非常|fēicháng|vô cùng', '可是|kěshì|nhưng', '应该|yīnggāi|nên', '等等|děngděng|vân vân', '这些|zhèxiē|những ... này', '种|zhǒng|loại'],
@@ -279,7 +276,7 @@ const lessons = [
   },
   {
     n: 11, page: 'e6ad49a3-94f8-4d8e-a551-033a42e1e585',
-    hz: '一日三餐', vi: 'Ba bữa ăn trong ngày', big: '饭',
+    hz: '一日三餐', vi: 'Các bữa ăn tiếng Trung', short: 'Ba bữa ăn trong ngày', big: '饭',
     desc: 'Easy Steps to Chinese 2 bài 11: nói về ba bữa ăn bằng tiếng Trung, tên món ăn và đồ uống, phân biệt 还是 và 或者, có hội thoại và bài tập kèm đáp án.',
     lead: 'tên là 一日三餐, nghĩa là ba bữa trong ngày. Bé học kể bữa sáng, trưa, tối ăn gì, uống gì. Điểm khó nhất là 还是 và 或者: tiếng Việt đều là "hay", tiếng Trung lại chia làm hai.',
     vocab: ['早餐|zǎocān|bữa sáng', '午饭|wǔfàn|bữa trưa', '晚饭|wǎnfàn|bữa tối', '中餐|zhōngcān|món Trung', '西餐|xīcān|món Tây', '快餐|kuàicān|đồ ăn nhanh', '粥|zhōu|cháo', '面条|miàntiáo|mì sợi', '炒面|chǎomiàn|mì xào', '包子|bāozi|bánh bao', '米饭|mǐfàn|cơm', '炒菜|chǎocài|món xào', '汉堡包|hànbǎobāo|hamburger', '比萨饼|bǐsàbǐng|pizza', '饮料|yǐnliào|đồ uống', '可乐|kělè|cô-ca', '还是|háishi|hay là (câu hỏi)', '或者|huòzhě|hoặc (câu kể)', '一般|yìbān|thường'],
@@ -307,7 +304,7 @@ const lessons = [
   },
   {
     n: 12, page: 'f811a2ca-bbb6-429e-a9f8-0d4435f45faf',
-    hz: '外出就餐', vi: 'Mua sắm và đi ăn ngoài', big: '钱',
+    hz: '外出就餐', vi: 'Đi ăn nhà hàng bằng tiếng Trung', short: 'Mua sắm và đi ăn ngoài', big: '钱',
     desc: 'Easy Steps to Chinese 2 bài 12: hỏi giá, mua hoa quả, trả tiền và nói về đi ăn nhà hàng bằng tiếng Trung, phân biệt 买 và 卖, bài tập có đáp án.',
     lead: 'tên là 外出就餐, nghĩa là đi ăn ngoài. Bài có hai phần: hỏi giá và trả tiền khi mua hoa quả, rồi nói về việc cả nhà đi nhà hàng bao lâu một lần, tốn bao nhiêu.',
     vocab: ['买|mǎi|mua', '卖|mài|bán', '钱|qián|tiền', '块|kuài|đồng (khi nói)', '元|yuán|đồng (khi viết)', '毛|máo|hào (khi nói)', '角|jiǎo|hào (khi viết)', '分|fēn|xu', '斤|jīn|cân Trung Quốc (nửa ki-lô)', '一共|yígòng|tổng cộng', '用|yòng|dùng', '人民币|rénmínbì|nhân dân tệ', '次|cì|lần', '特别|tèbié|đặc biệt', '好吃|hǎochī|ngon', '大概|dàgài|khoảng', '花|huā|tiêu (tiền)', '百|bǎi|trăm', '贵|guì|đắt'],
@@ -335,7 +332,7 @@ const lessons = [
   },
   {
     n: 13, id: '18b9ce5e-3263-4b9b-9c6a-6896fcb32970', page: '6a13b312-5c3b-40aa-b6d7-d45d71a72770',
-    hz: '房子', vi: 'Ngôi nhà và các phòng', big: '房',
+    hz: '房子', vi: 'Các phòng trong nhà tiếng Trung', short: 'Ngôi nhà và các phòng', big: '房',
     desc: 'Easy Steps to Chinese 2 bài 13: tên các phòng trong nhà bằng tiếng Trung, tả nhà mấy tầng mấy phòng, dùng 间, 层, 楼上, 楼下, bài tập có đáp án.',
     lead: 'tên là 房子, nghĩa là ngôi nhà. Bé học tên các phòng và tả nhà mình: có mấy tầng, trên gác có gì, dưới nhà có gì, có vườn hay chỗ để xe không.',
     vocab: ['房子|fángzi|ngôi nhà', '房间|fángjiān|phòng', '客厅|kètīng|phòng khách', '餐厅|cāntīng|phòng ăn, nhà hàng', '厨房|chúfáng|nhà bếp', '卧室|wòshì|phòng ngủ', '书房|shūfáng|phòng đọc sách', '浴室|yùshì|phòng tắm', '洗手间|xǐshǒujiān|nhà vệ sinh', '楼上|lóushàng|trên gác', '楼下|lóuxià|dưới nhà', '层|céng|tầng', '间|jiān|gian (đếm phòng)', '花园|huāyuán|vườn hoa', '车库|chēkù|nhà để xe', '停|tíng|đỗ, dừng', '辆|liàng|chiếc (đếm xe)', '洋房|yángfáng|nhà kiểu Tây'],
@@ -361,7 +358,7 @@ const lessons = [
   },
   {
     n: 14, page: 'f2ac9dcb-fac0-4fcd-b19d-32a96ceb67d2',
-    hz: '家具', vi: 'Đồ đạc trong nhà', big: '桌',
+    hz: '家具', vi: 'Đồ dùng trong nhà tiếng Trung', short: 'Đồ đạc trong nhà', big: '桌',
     desc: 'Easy Steps to Chinese 2 bài 14: tên đồ đạc trong nhà bằng tiếng Trung, phân biệt lượng từ 张, 把, 个, hỏi trong phòng có gì, có bài tập và đáp án.',
     lead: 'tên là 家具, nghĩa là đồ đạc trong nhà. Bé tả được trong phòng khách, bếp, phòng ngủ có những gì, và dùng đúng lượng từ cho bàn, ghế, giường.',
     vocab: ['沙发|shāfā|ghế sô pha', '茶几|chájī|bàn trà', '电视柜|diànshìguì|kệ tivi', '空调|kōngtiáo|điều hoà', '冰箱|bīngxiāng|tủ lạnh', '洗衣机|xǐyījī|máy giặt', '烤箱|kǎoxiāng|lò nướng', '电炉|diànlú|bếp điện', '床|chuáng|giường', '书桌|shūzhuō|bàn học', '椅子|yǐzi|ghế', '衣柜|yīguì|tủ quần áo', '书架|shūjià|giá sách', '里面|lǐmiàn|bên trong', '张|zhāng|cái (vật có mặt phẳng)', '把|bǎ|cái (vật có chỗ cầm)'],
@@ -389,7 +386,7 @@ const lessons = [
   },
   {
     n: 15, page: '34992688-1e61-46b2-9dde-8b6aa7cbbd78',
-    hz: '社区', vi: 'Khu phố và cách đi lại', big: '路',
+    hz: '社区', vi: 'Địa điểm quanh nhà bằng tiếng Trung', short: 'Khu phố và cách đi lại', big: '路',
     desc: 'Easy Steps to Chinese 2 bài 15: tả khu phố quanh nhà bằng tiếng Trung, xa hay gần với 离, chỉ cách đi với 先...然后..., có bài tập kèm đáp án.',
     lead: 'tên là 社区, nghĩa là khu dân cư quanh nhà. Bài cuối của quyển 2 dạy nói gần nhà có cửa hàng gì, cách nhà bao xa, đi đến đó bằng gì và mất bao lâu.',
     vocab: ['附近|fùjìn|gần đây, lân cận', '超市|chāoshì|siêu thị', '文具店|wénjùdiàn|cửa hàng văn phòng phẩm', '家具店|jiājùdiàn|cửa hàng nội thất', '花店|huādiàn|tiệm hoa', '电影院|diànyǐngyuàn|rạp chiếu phim', '火车站|huǒchēzhàn|ga tàu hoả', '机场|jīchǎng|sân bay', '马路|mǎlù|đường lớn', '对面|duìmiàn|đối diện', '离|lí|cách', '远|yuǎn|xa', '近|jìn|gần', '挺|tǐng|khá', '船|chuán|thuyền, tàu thuỷ', '先……然后……|xiān … ránhòu …|trước tiên ... sau đó ...', '大约|dàyuē|khoảng', '时间|shíjiān|thời gian'],
