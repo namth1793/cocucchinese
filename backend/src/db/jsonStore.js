@@ -114,6 +114,12 @@ async function remove(collection, id) {
   return true;
 }
 
+/** Đọc toàn bộ dữ liệu (cùng chữ ký với postgresStore.snapshot). */
+async function* snapshot() {
+  const db = ensureLoaded();
+  for (const collection of COLLECTIONS) for (const item of [...db[collection]]) yield [collection, item];
+}
+
 async function logActivity(userId, type, meta) {
   return insert('activityLogs', { userId, type, meta: meta || {} });
 }
@@ -158,7 +164,7 @@ async function upsertSlideProgress(userId, slideId, page, percent) {
 
 module.exports = {
   mode: 'json', COLLECTIONS, ensureSchema,
-  all, find, findWhere, insert, update, remove,
+  all, find, findWhere, insert, update, remove, snapshot,
   logActivity, getOrCreateProgress, recordResult,
   upsertFlashcard, upsertSlideProgress
 };

@@ -136,6 +136,17 @@ Cùng nguyên tắc "chọn engine theo biến môi trường, không đổi cod
 
 Không cần đổi `DATABASE_URL` để "tắt" Postgres quay lại JSON - chỉ cần xoá/comment biến này trong `.env`, backend sẽ tự dùng lại `db.json` (lưu ý: dữ liệu ghi vào Postgres sau khi chuyển sẽ **không** tự động đồng bộ ngược lại file JSON).
 
+## Sao lưu toàn bộ dữ liệu
+
+Trang `/admin/backup` (**Tải toàn bộ dữ liệu**), chỉ quản trị chính, phải nhập lại mật khẩu. Tải về các file zip:
+
+- `...-du-lieu.zip`: `data/db.json` (mọi collection, bỏ phiên đăng nhập) + `DOC-TRUOC.txt`.
+- `...-file-N-tren-M.zip`: thư mục `uploads/`, chia mỗi phần khoảng 500 MB (`BACKUP_PART_SIZE`, tính bằng byte) vì Railway ngắt lượt tải quá 15 phút.
+
+Không gồm biến môi trường, và không gồm file trên R2 nếu đang dùng R2.
+
+**Khôi phục sang máy chủ mới:** giải nén mọi phần vào 1 thư mục, chép `uploads/` vào nơi `UPLOAD_DIR` trỏ tới, rồi chạy trên PostgreSQL trống, **trước** khi khởi động backend lần đầu (backend tự nạp dữ liệu mẫu nếu thấy DB trống): `DATABASE_URL=... DATA_DIR=<thư mục data> npm run migrate:postgres`.
+
 ## Phạm vi đã triển khai theo mức ưu tiên
 
 - **P0 – Bắt buộc**: tài khoản học sinh/giáo viên/admin, cấu trúc HSK/YCT → Bài, từ vựng, audio (Web Speech API 🔊), bài tập chấm đúng/sai + lưu lỗi sai, tiến độ, PPT/PDF bảo mật. ✅

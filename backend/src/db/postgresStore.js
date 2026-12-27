@@ -155,6 +155,26 @@ async function remove(collection, id) {
   return rowCount > 0;
 }
 
+/** Đọc toàn bộ dữ liệu tại 1 thời điểm, từng ít bản ghi một để không đầy RAM (services/siteBackup.js). */
+async function* snapshot() {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    for (const collection of COLLECTIONS) {
+      let last = 0;
+      for (;;) {
+        const { rows } = await client.query(`SELECT seq, data FROM ${table(collection)} WHERE seq > $1 ORDER BY seq ASC LIMIT 50`, [last]);
+        if (!rows.length) break;
+        last = rows[rows.length - 1].seq;
+        for (const r of rows) yield [collection, r.data];
+      }
+    }
+  } finally {
+    await client.query('ROLLBACK').catch(() => {});
+    client.release();
+  }
+}
+
 async function logActivity(userId, type, meta) {
   return insert('activityLogs', { userId, type, meta: meta || {} });
 }
@@ -199,7 +219,7 @@ async function upsertSlideProgress(userId, slideId, page, percent) {
 
 module.exports = {
   mode: 'postgres', COLLECTIONS, ensureSchema, pool,
-  all, find, findWhere, insert, update, remove,
+  all, find, findWhere, insert, update, remove, snapshot,
   logActivity, getOrCreateProgress, recordResult,
   upsertFlashcard, upsertSlideProgress
 };
