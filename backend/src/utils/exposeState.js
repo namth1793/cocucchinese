@@ -14,6 +14,7 @@ const { Transform, pipeline } = require('stream');
  * 3. Đề vào 10 CNN, đề 1 câu 58, đáp án C: chữ 会 bị gõ nhầm thành chữ Hàn.
  * 4. Tên cũ của trung tâm (BRAND) còn trong nhiều file: đổi hết thành HSK360. Mẫu dài đứng trước mẫu ngắn.
  * 5. Khuôn "Sách bài tập" HSK 4 màu đỏ: đổi bảng màu sang xanh như các bài khác (xem workbookTheme.css).
+ * 6. Tên bài ở đầu file HSK 4 đổi theo giáo trình 3.0 (HSK4_NAMES). Phần "Bài khóa sách (2.0)" và "Bài giảng" giữ nguyên.
  */
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
 const EDITS = [
@@ -24,6 +25,27 @@ const EDITS = [
   [':root{--red:#b3201a;--red2:#d32b25;--bar1:#bd1d1d;--bar2:#e0332e;--navy:#14284b;--cream:#fbf1ea;--line:#ecd9ce;--ink:#2a2118;--mute:#6f6258;',
     `${WORKBOOK_THEME}:root{--red:#23863A;--red2:#2E9E44;--bar1:#1F7A34;--bar2:#2E9E44;--navy:#233B5D;--cream:#E9F6ED;--line:#CFE3D8;--ink:#2B3A55;--mute:#5F6D83;`]
 ].map((pair) => pair.map((s) => Buffer.from(s)));
+const HSK4_NAMES = {
+  1: ['我们来中国学习了', 'Wǒmen lái Zhōngguó xuéxí le', 'Chúng tôi đến Trung Quốc để học tập'],
+  2: ['租到了合适的房子', 'Zūdào le héshì de fángzi', 'Tôi đã thuê được một căn nhà phù hợp'],
+  3: ['手机扫一下', 'Shǒujī sǎo yíxià', 'Chỉ cần quét bằng điện thoại là được'],
+  4: ['很高兴能帮到你', 'Hěn gāoxìng néng bāngdào nǐ', 'Tôi rất vui vì có thể giúp bạn'],
+  5: ['“不怕辣”和“怕不辣”', '“Bú pà là” hé “pà bú là”', '“Không sợ cay” và “sợ không cay”'],
+  6: ['我陪你去看病', 'Wǒ péi nǐ qù kànbìng', 'Tôi sẽ đi cùng bạn đi khám bệnh'],
+  7: ['在工作中学习', 'Zài gōngzuò zhōng xuéxí', 'Học hỏi trong công việc'],
+  8: ['该放松时就放松', 'Gāi fàngsōng shí jiù fàngsōng', 'Hãy thư giãn khi đến lúc cần thư giãn'],
+  9: ['遇见你，刚刚好', 'Yùjiàn nǐ, gānggāng hǎo', 'Gặp được bạn, đúng lúc và thật hoàn hảo'],
+  11: ['活到老学到老', 'Huó dào lǎo xué dào lǎo', 'Sống đến già, học đến già'],
+  12: ['幸福的家庭', 'Xìngfú de jiātíng', 'Gia đình hạnh phúc'],
+  13: ['美好的日子', 'Měihǎo de rìzi', 'Những ngày tươi đẹp'],
+  14: ['合适才买', 'Héshì cái mǎi', 'Phù hợp mới mua'],
+  15: ['我去应聘了', 'Wǒ qù yìngpìn le', 'Tôi đi xin việc'],
+  16: ['计划赶不上变化', 'Jìhuà gǎn bu shàng biànhuà', 'Kế hoạch không theo kịp thay đổi'],
+  17: ['运动让我更健康', 'Yùndòng ràng wǒ gèng jiànkāng', 'Vận động giúp tôi khoẻ hơn'],
+  18: ['科技改变生活', 'Kējì gǎibiàn shēnghuó', 'Công nghệ thay đổi cuộc sống'],
+  19: ['他们都很棒', 'Tāmen dōu hěn bàng', 'Họ đều rất giỏi'],
+  20: ['看不完也读不完', 'Kàn bu wán yě dú bu wán', 'Xem không hết, đọc không xuể']
+};
 const BRAND = [
   ['Tiếng Trung Chinese · HSK360', 'HSK360'],
   ['Tiếng Trung Chinese Royal', 'HSK360'],
@@ -90,8 +112,40 @@ function replaceFirst([find, replacement]) {
   });
 }
 
+const HEAD_MAX = 64 * 1024; // tên bài nằm trong khoảng 25 KB đầu file
+function renameHsk4(html) {
+  const no = (html.match(/<title>HSK4 · Bài (\d+) · [^<]* · HSK360<\/title>/) || [])[1];
+  if (!HSK4_NAMES[no] || !html.includes(' · HSK4 sách 2.0 + từ bổ sung HSK4 3.0</small>')) return null;
+  const [zh, py, vi] = HSK4_NAMES[no];
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>HSK4 · Bài ${no} · ${zh} · HSK360</title>`)
+    .replace(/(<div class="lt">Bài \d+ · )[^<]*(<small>).*?( · HSK4 sách 2\.0)/, `$1${zh}$2${vi}$3`)
+    .replace(/<h1>Bài \d+ · (.*?) — [^<]*<\/h1><p><span class="py">[^<]*<\/span>( · \d+ từ sách 2\.0)/,
+      (m, old, words) => `<h1>Bài ${no} · ${zh} — ${vi}</h1><p><span class="py">${py}</span>${words} (${old})`);
+}
+/** Giữ lại đoạn đầu file để sửa tên bài, phần sau cho chảy qua. */
+function hsk4Names() {
+  let head = Buffer.alloc(0);
+  let done = false;
+  const flushHead = () => {
+    done = true;
+    // Chỉ đọc đến chữ trọn vẹn cuối cùng: cắt ở dấu ">" để không bẻ đôi ký tự nhiều byte.
+    const cut = head.lastIndexOf('>') + 1;
+    const renamed = renameHsk4(head.toString('utf8', 0, cut));
+    return renamed === null ? head : Buffer.concat([Buffer.from(renamed), head.subarray(cut)]);
+  };
+  return new Transform({
+    transform(chunk, enc, cb) {
+      if (done) { cb(null, chunk); return; }
+      head = Buffer.concat([head, chunk]);
+      if (head.length < HEAD_MAX) cb(); else cb(null, flushHead());
+    },
+    flush(cb) { if (done) cb(); else cb(null, flushHead()); }
+  });
+}
+
 function exposeState(source) {
-  const steps = [...EDITS.map(replaceFirst), replaceAll(BRAND)];
+  const steps = [hsk4Names(), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];

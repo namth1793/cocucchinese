@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const router = express.Router();
 const DATA_DIR = path.join(__dirname, '..', '..', 'node_modules', 'hanzi-writer-data');
@@ -8,6 +9,26 @@ const DATA_DIR = path.join(__dirname, '..', '..', 'node_modules', 'hanzi-writer-
 // Phục vụ dữ liệu thứ tự nét (gói hanzi-writer-data) qua chính backend thay vì
 // để trình duyệt gọi thẳng ra CDN jsdelivr — hoạt động cả khi máy không có
 // Internet hoặc mạng công ty/trường học chặn CDN ngoài.
+// Nét của nhiều chữ trong một lần gọi (?chars=爱情结婚): thẻ từ mới của một bài có hơn 100 chữ, gọi từng chữ thì cả lớp
+// chung một wifi sẽ chạm giới hạn tần suất. Chữ không có dữ liệu thì bỏ qua.
+router.get('/', async (req, res) => {
+  const chars = [...new Set(String(req.query.chars || '').match(/\p{Script=Han}/gu) || [])].slice(0, 400);
+  const found = {};
+  await Promise.all(chars.map(async (c) => {
+    try {
+      const { strokes, medians } = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, `${c}.json`), 'utf-8'));
+      found[c] = { s: strokes, m: medians };
+    } catch { /* không có dữ liệu nét */ }
+  }));
+  const body = Buffer.from(JSON.stringify(found));
+  res.set({ 'Cache-Control': 'public, max-age=604800', 'Access-Control-Allow-Origin': '*', Vary: 'Accept-Encoding' }).type('application/json');
+  if (!/\bgzip\b/.test(req.get('Accept-Encoding') || '')) return res.send(body);
+  return zlib.gzip(body, (err, zipped) => {
+    if (err) res.send(body);
+    else res.set('Content-Encoding', 'gzip').send(zipped);
+  });
+});
+
 router.get('/:char', (req, res) => {
   const filePath = path.join(DATA_DIR, `${req.params.char}.json`);
   if (!filePath.startsWith(DATA_DIR + path.sep)) {
