@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, Star, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Headphones, ListChecks, Lock, LogOut, MonitorPlay, Star, X } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { OptionBank, SKILL_LABELS } from '../components/MockQuestion';
@@ -105,6 +105,12 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
           <div><b>{info.durationMinutes}'</b><span>thời gian</span></div>
           <div><b>{info.passPercent}%</b><span>điểm đạt</span></div>
         </div>}
+        {info.kind !== 'html' && info.allowPractice && !withLesson && !info.locked && (
+          <div className="mx-intro-teach">
+            <div><b>Dạy trên lớp?</b><p>Chiếu từng câu chữ to, bấm hiện đáp án{info.hasTeach ? ', từ mới, ngữ pháp và giải thích' : ''}. Không tính giờ.</p></div>
+            <button type="button" className="btn-primary" onClick={onPresent} disabled={busy}><MonitorPlay size={18} /> Trình chiếu</button>
+          </div>
+        )}
         <ul className="mx-intro-sections">
           {info.sections.map((s, i) => (
             <li key={s.id} className={info.stages && i > 0 && info.sections[i - 1].skill !== s.skill ? 'mx-new-skill' : ''}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.pick && s.pick < s.count ? `${s.pick} câu (rút từ ${s.count} câu)` : `${s.count} câu`}</b></li>
@@ -162,9 +168,6 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
             {info.kind !== 'html' && info.allowPractice && !info.hasGuide && (
               <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
-            {info.kind !== 'html' && info.allowPractice && !withLesson && (
-              <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>{info.hasTeach ? 'Giáo viên chữa đề (trình chiếu)' : 'Trình chiếu (dạy trên lớp)'}</button>
-            )}
           </div>
         )}
         {!info.locked && !devReady && <p style={{ fontSize: 15, color: 'var(--gold)', margin: '10px 0 0', fontWeight: 600 }}>Kiểm tra thiết bị xong thì nút vào thi sẽ sáng.</p>}
@@ -172,7 +175,6 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
         {!info.locked && info.kind !== 'html' && info.allowPractice && !info.hasGuide && (
           <p style={{ fontSize: 15, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
             <b>Thi thử:</b> có đồng hồ, nộp bài mới xem điểm. <b>Chữa bài:</b> làm từng câu, xem đáp án và lời giải ngay, không lưu điểm.
-            {info.hasTeach && <> <b>Giáo viên chữa đề:</b> chiếu từng câu lên màn hình lớp. Câu nào cũng có từ mới, ngữ pháp và giải thích từng đáp án.</>}
           </p>
         )}
       </div>

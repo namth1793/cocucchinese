@@ -610,3 +610,11 @@
   .mx-present-dots { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
   .mx-present-dots button { flex: 0 0 44px; height: 44px; font-size: 16px; }
 }
+
+/* Trang đề: lối vào trình chiếu cho giáo viên */
+.mx-intro-teach { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; margin: 0 0 16px; padding: 14px 16px; border: 1px solid #BBF7D0; border-radius: 14px; background: #F0FDF4; }
+.mx-intro-teach p { margin: 2px 0 0; font-size: 15px; color: var(--ink-soft); }
+.mx-intro-teach .btn-primary { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 560px) { .mx-intro-teach { flex-direction: column; align-items: stretch; } .mx-intro-teach .btn-primary { justify-content: center; } }
+/* Trình chiếu: chừa chỗ cho từ cho sẵn và đáp án dưới tranh */
+@media (min-width: 641px) { .mx-present .mx-q-img { max-height: 34vh; } }
