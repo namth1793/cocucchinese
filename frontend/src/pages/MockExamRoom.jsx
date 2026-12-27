@@ -150,10 +150,10 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
             )}
           </div>
         )}
-        {!info.locked && !devReady && <p style={{ fontSize: 13, color: 'var(--gold)', margin: '10px 0 0', fontWeight: 600 }}>Kiểm tra thiết bị xong thì nút vào thi sẽ sáng.</p>}
-        {info.introSlug && <p style={{ fontSize: 13, margin: '10px 0 0' }}><Link to={`/bai-viet/${info.introSlug}`}>Đọc hướng dẫn làm đề này</Link></p>}
+        {!info.locked && !devReady && <p style={{ fontSize: 15, color: 'var(--gold)', margin: '10px 0 0', fontWeight: 600 }}>Kiểm tra thiết bị xong thì nút vào thi sẽ sáng.</p>}
+        {info.introSlug && <p style={{ fontSize: 15, margin: '10px 0 0' }}><Link to={`/bai-viet/${info.introSlug}`}>Đọc hướng dẫn làm đề này</Link></p>}
         {!info.locked && info.kind !== 'html' && info.allowPractice && !info.hasGuide && (
-          <p style={{ fontSize: 13, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
+          <p style={{ fontSize: 15, color: 'var(--ink-soft)', margin: '12px 0 0' }}>
             <b>Thi thử:</b> có đồng hồ, nộp bài mới xem điểm. <b>Chữa bài:</b> làm từng câu, xem đáp án và lời giải ngay, không lưu điểm.
           </p>
         )}

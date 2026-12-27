@@ -174,7 +174,7 @@ function GradeBox({ q, r, value, onChange }) {
       <input type="number" min="0" max={max} step="0.5" placeholder={`0–${max}`} value={value.points} onChange={(e) => onChange({ ...value, points: e.target.value, parts: undefined })} />
       <span>/ {max} điểm</span>
       <input type="text" placeholder="Nhận xét cho học viên (không bắt buộc)" value={value.comment} onChange={(e) => onChange({ ...value, comment: e.target.value })} />
-      {r.by === 'ai' && <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>(đang là điểm AI, sửa để ghi đè)</span>}
+      {r.by === 'ai' && <span style={{ fontSize: 15, color: 'var(--ink-soft)' }}>(đang là điểm AI, sửa để ghi đè)</span>}
     </div>
   );
 }
@@ -235,7 +235,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
       <h1 style={{ margin: '8px 0 16px', fontSize: 22 }}>{data.examTitle}</h1>
       <div className="mx-result-head">
         <div className="mx-score">
-          <div style={{ color: 'var(--ink-soft)', fontSize: 13, fontWeight: 700 }}>TỔNG ĐIỂM</div>
+          <div style={{ color: 'var(--ink-soft)', fontSize: 15, fontWeight: 700 }}>TỔNG ĐIỂM</div>
           <div className="mx-score-num">{data.score}<small>/{data.max}</small></div>
           {data.max === 0 || data.pendingCount > 0
             ? <span className="mx-verdict" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>CÒN {data.pendingCount} CÂU CHỜ CHẤM</span>
