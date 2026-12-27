@@ -9,10 +9,13 @@ const { Transform, pipeline } = require('stream');
  * 2. File bài học HSK2 có mục "Bài giảng" khoá mật khẩu, nhưng dòng cuối file gọi vPres() vô điều kiện: file tải xong
  *    là khung nhập mật khẩu đè lên bài học sinh đang làm (mạng chậm thì đang làm dở mới bị).
  *    Chỉ gọi khi đang mở đúng mục "Bài giảng".
+ * 3. Đề vào 10 CNN, đề 1 câu 58, đáp án C: chữ 会 bị gõ nhầm thành chữ Hàn.
  */
 const EDITS = [
   ["var st={mode:'practice',page:0,", "var st=window.__hskSt={mode:'practice',page:0,"],
-  ['\nvPres();</script>', "\nif(S.main==='pres')vPres();</script>"]
+  ['\nvPres();</script>', "\nif(S.main==='pres')vPres();</script>"],
+  // \uD68C là chữ Hàn trông giống 会.
+  ['王老师去开\uD68C坐飞机', '王老师去开会坐飞机']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
 /** Thay chỗ xuất hiện đầu tiên của `find` khi dữ liệu chảy qua. */
