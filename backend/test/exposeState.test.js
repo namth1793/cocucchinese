@@ -3,6 +3,8 @@ const assert = require('node:assert');
 const { Readable } = require('stream');
 const { exposeState } = require('../src/utils/exposeState');
 
+// Nền chung chèn sau <title> ở mọi bài: bỏ ra khi so phần còn lại của file.
+const noTheme = (html) => html.replace(/(<\/title>)<style>\/\* Nền chung[^<]*<\/style>/, '$1');
 async function through(text, size, page) {
   const buf = Buffer.from(text);
   const parts = [];
@@ -17,7 +19,7 @@ test('đổi tên cũ của trung tâm thành HSK360 dù chữ bị cắt giữa
     + '<i>Tiếng Trung Chinese · HSK360 · hsk360.com.vn</i>Chinese<b>Royal</b> tiếng Trung Chinese New Year Tiếng Trung Chinese';
   const want = '<title>Bài 5 · HSK360</title><b>HSK360</b>HSK360 · Dạy tận tâm'
     + '<i>HSK360 · hsk360.com.vn</i>HSK<b>360</b> tiếng Trung Chinese New Year HSK360';
-  for (const size of [1, 7, 33, 64, 5000]) assert.strictEqual(await through(src, size), want);
+  for (const size of [1, 7, 33, 64, 5000]) assert.strictEqual(noTheme(await through(src, size)), want);
 });
 
 test('file không có gì cần sửa thì giữ nguyên từng byte', async () => {
@@ -30,7 +32,7 @@ test('file HSK 4 hiện tên bài theo giáo trình 3.0, phần bài khoá sách
     + `<h1>Bài 1 · ${zh} — ${vi}</h1><p><span class="py">${py}</span> · 40 từ sách 2.0${old} · 16 từ</p><b>课文 · 简单的爱情</b>${'<i>学</i>'.repeat(9000)}`;
   const src = page('简单的爱情', 'Tình yêu giản đơn', 'Jiǎndān de àiqíng', '');
   const want = page('我们来中国学习了', 'Chúng tôi đến Trung Quốc để học tập', 'Wǒmen lái Zhōngguó xuéxí le', ' (简单的爱情)');
-  for (const size of [61, 5000, 1e6]) assert.strictEqual(await through(src, size), want);
+  for (const size of [61, 5000, 1e6]) assert.strictEqual(noTheme(await through(src, size)), want);
 });
 
 test('mọi bài có nền trời mây, đồi xanh; khuôn nền cam đào đổi thêm nút xanh, kể cả HSK 1', async () => {
@@ -41,8 +43,8 @@ test('mọi bài có nền trời mây, đồi xanh; khuôn nền cam đào đ�
   const other = await through(page('Bài mới tải lên', '#a00'), 40);
   assert.match(other, /<\/title><style>[^<]*#8BD66E/);
   assert.doesNotMatch(other, /--bg:#EAF6FF/);
-  const price = page('HSK360 · Đăng ký & thanh toán khóa HSK1–HSK4', '#fff');
-  assert.strictEqual(await through(price, 40), price);
+  const price = await through(page('Tiếng Trung Chinese · Đăng ký & thanh toán khóa HSK1–HSK4', '#fff'), 40);
+  assert.strictEqual(price, page('HSK360 · Đăng ký & thanh toán khóa HSK1–HSK4', '#fff'));
 });
 
 test('file HSK1 2.0 hiện tại giữ nguyên màu, bản tải lên sau thì theo nền chung', async () => {
