@@ -122,7 +122,11 @@ const COURSE_TABS = [
 /** Khoá chỉ gồm các bộ đề đăng dạng bài học (Đề thi viết CNN, Đề thi đại học D4): nhận theo tên khoá "Đề thi ...". */
 const isPaperSet = (course) => !course.examOnly && !(course.workbooks || []).length && /^đề thi/i.test(String(course.name || '').normalize('NFC').trim());
 
-const guidesOf = (course) => (course.roadmap || []).filter((l) => l.examId);
+// Bài hướng dẫn: bài học gắn với đề (lesson.examId) và bài "Mẹo làm bài" mở thẳng ở trang đề (examGuides).
+const guidesOf = (course) => [
+  ...(course.roadmap || []).filter((l) => l.examId),
+  ...(course.examGuides || []).map((g) => ({ ...g, id: g.examId, free: true, href: `/phong-thi/${g.examId}?buoc=hoc` }))
+];
 
 /**
  * Khoá luyện đề (examOnly): chỉ Đề thi mẫu + Đề thi thật, thêm Hướng dẫn khi có. Khoá bộ đề (isPaperSet): chỉ Đề thi, thêm mục khác khi có bài.
@@ -135,7 +139,7 @@ function tabsFor(course) {
       .map((t) => (t.key === 'giao-trinh' ? { ...t, label: 'Đề thi', icon: ClipboardList } : t));
   }
   if (course.examOnly) return COURSE_TABS.filter((t) => t.testKind === 'sample' || t.testKind === 'real' || (t.key === 'huong-dan' && guidesOf(course).length));
-  return COURSE_TABS.filter((t) => t.key !== 'huong-dan' && (!t.testKind || t.testKind === 'test' || kinds.has(t.testKind)));
+  return COURSE_TABS.filter((t) => (t.key !== 'huong-dan' || course.examGuides?.length) && (!t.testKind || t.testKind === 'test' || kinds.has(t.testKind)));
 }
 
 /** Bài tạo từ ô "Up file HTML" của cấp độ (htmlOnly): mở thẳng file HTML. */
@@ -164,7 +168,7 @@ function Roadmap({ lessons, fullAccess, courseCover, renumber = false }) {
         );
         return (
           <li key={l.id} className={open ? 'is-open' : ''}>
-            {open ? <Link to={lessonHref(l)} className="pub-roadmap-link">{body}</Link> : body}
+            {open ? <Link to={l.href || lessonHref(l)} className="pub-roadmap-link">{body}</Link> : body}
           </li>
         );
       })}

@@ -1,0 +1,90 @@
+{
+ "title": "Mẹo làm bài và chiến lược thi HSK 3",
+ "description": "Học trước khi làm đề: cách làm 8 dạng bài Nghe, Đọc, Viết, chia thời gian, bẫy hay gặp và câu làm thử có đáp án.",
+ "course": "HSK3",
+ "exams": [
+  "hsk-3-de-1"
+ ],
+ "tabs": [
+  {
+   "id": "chung",
+   "label": "Tổng quan",
+   "sub": "Chiến lược",
+   "title": "Chiến lược chung cho đề HSK 3",
+   "lead": "Đề có 70 câu: Nghe 30, Đọc 30, Viết 10. Học xong phần này rồi hãy vào làm đề.",
+   "text": "## Học theo thứ tự nào?\n1. Đọc phần Tổng quan này trước để biết cách chia thời gian.\n2. Mỗi dạng bài học một phần: cách làm, bẫy, từ khóa, câu làm thử.\n3. Luyện các câu cùng dạng trong đề, chưa tính giờ.\n4. Cuối cùng mới bấm Thi thử, làm trọn đề không dừng.\n## Chia thời gian trong phòng thi\nNghe 26 phút: máy phát liên tục. Chọn xong câu này thì mắt chuyển ngay sang đáp án câu sau.\nĐọc 30 phút: ghép câu 7 phút, điền từ 8 phút, đoạn văn 12 phút, soát lại 3 phút.\nViết 20 phút: viết chữ 4 phút, đặt câu 13 phút, soát lại 3 phút.\nHết giờ phần nào thì phần đó khóa lại, không quay về sửa được.\n## Bốn nguyên tắc lấy điểm\n1. Không bỏ trống. Loại được một đáp án là đã nên chọn.\n2. Câu khó quá 1 phút thì đánh dấu sao, đi tiếp, còn giờ mới quay lại.\n3. Chọn theo điều bài nói, không chọn theo điều mình nghĩ là hợp lý.\n4. Đáp án có chữ giống hệt trong bài chưa chắc đúng. Hãy xem nó trả lời đúng câu hỏi chưa.\n## Từ hỏi phải nhận ra ngay\n什么\n[py] shénme\n[vi] cái gì\n谁\n[py] shuí\n[vi] ai\n哪儿\n[py] nǎr\n[vi] ở đâu\n什么时候\n[py] shénme shíhou\n[vi] khi nào\n怎么\n[py] zěnme\n[vi] thế nào, bằng cách nào\n为什么\n[py] wèishénme\n[vi] vì sao\n多长时间\n[py] duō cháng shíjiān\n[vi] bao lâu\n怎么样\n[py] zěnmeyàng\n[vi] thế nào (tính chất)\n可以知道什么\n[py] kěyǐ zhīdào shénme\n[vi] có thể biết điều gì\n## Sau khi làm đề\nMở phần Chữa bài, xem lại từng câu sai và ghi một dòng: sai vì thiếu từ, nghe sót, hay hết giờ.\nLỗi nào xuất hiện từ 3 lần trở lên thì ôn đúng phần đó trước khi làm đề mới."
+  },
+  {
+   "id": "nghe1",
+   "label": "Nghe 1",
+   "sub": "Câu 1-10",
+   "title": "Nghe 1: nghe hội thoại, chọn tranh",
+   "lead": "Hai nhóm, mỗi nhóm 5 câu. Mỗi tranh chỉ dùng một lần. Nhóm đầu có 6 tranh, trong đó một tranh đã dùng cho câu ví dụ.",
+   "first": "q1",
+   "text": "## Các bước làm\n1. Trước khi nghe: nhìn lướt các tranh, gọi tên mỗi tranh bằng một từ tiếng Trung.\n2. Loại ngay tranh của câu ví dụ.\n3. Nghe lần một: bắt danh từ và động từ chính, chọn tranh.\n4. Nghe lần hai: kiểm tra lại, rồi nhìn tiếp các tranh còn lại.\n5. Đến câu cuối nhóm chỉ còn một tranh: dùng nó để kiểm tra lại các câu trước.\n## Mẹo\nNghe ra người nói đang làm gì, ở đâu, cầm gì. Không cần hiểu hết câu.\nTừ khóa có thể nằm ở câu thứ hai. Nghe xong cả hai người rồi hãy chốt.\nHai tranh giống nhau thì tìm điểm khác: một người hay hai người, trong nhà hay ngoài trời, vui hay mệt.\n## Bẫy hay gặp\nHai tranh có cùng đồ vật: người đang gọi điện và cái điện thoại hết pin.\nNgười nói nhắc hai thứ nhưng chỉ chọn một: hỏi trà hay cà phê, đáp án là thứ người kia chọn.\n## Từ hay ra trong tranh\n打电话\n[py] dǎ diànhuà\n[vi] gọi điện thoại\n下雨\n[py] xiàyǔ\n[vi] trời mưa\n生病\n[py] shēngbìng\n[vi] bị ốm\n买东西\n[py] mǎi dōngxi\n[vi] mua đồ\n开会\n[py] kāihuì\n[vi] họp\n做饭\n[py] zuòfàn\n[vi] nấu ăn\n坐飞机\n[py] zuò fēijī\n[vi] đi máy bay\n看电影\n[py] kàn diànyǐng\n[vi] xem phim\n## Làm thử\nTranh A: người đang nấu ăn. Tranh B: người đứng đợi xe buýt. Tranh C: người chạy bộ.\n女：你怎么还没到家？\n[py] Nǚ: Nǐ zěnme hái méi dào jiā?\n[vi] Nữ: Sao anh vẫn chưa về đến nhà?\n男：公共汽车还没来，我已经等了二十分钟了。\n[py] Nán: Gōnggòngqìchē hái méi lái, wǒ yǐjīng děng le èrshí fēnzhōng le.\n[vi] Nam: Xe buýt vẫn chưa đến, anh đợi hai mươi phút rồi.\n## Đáp án câu làm thử\nChọn B. Nghe được 公共汽车 (xe buýt) và 等 (đợi) là đủ. Từ 家 (nhà) trong câu đầu dễ làm bạn nghĩ tới tranh A."
+  },
+  {
+   "id": "nghe2",
+   "label": "Nghe 2",
+   "sub": "Câu 11-20",
+   "title": "Nghe 2: nghe hội thoại, chọn A, B, C",
+   "lead": "Câu 11-15 là hội thoại 2 lượt, câu 16-20 dài hơn, 4 lượt. Câu hỏi chỉ đọc trong bài nghe, không hiện trên màn hình.",
+   "first": "q11",
+   "text": "## Các bước làm\n1. Đọc lướt 3 đáp án trước khi máy phát, đoán câu hỏi.\n2. Ba đáp án là giờ thì nghe giờ, là nơi chốn thì nghe nơi chốn, là việc làm thì nghe ai làm gì.\n3. Khi nghe, đáp án nào được nhắc tới thì để ý, chưa chọn vội.\n4. Nghe câu hỏi sau chữ 问, rồi mới chốt.\n## Mẹo\nCâu hỏi hỏi người nam hay người nữ? Hai người thường nói hai điều khác nhau.\nSau 但是, 可是, 不过 thường là ý quan trọng.\nHội thoại 4 lượt hay hỏi câu chung “可以知道什么”: dò từng đáp án xem câu nào khớp với bài.\n## Bẫy hay gặp\nĐáp án có nghe thấy trong bài nhưng thuộc về người khác, hoặc thời gian khác.\nNgười nói đổi ý: lúc đầu định đi xe buýt, sau cùng lại đi taxi.\nCâu hỏi về ngày thường, bài lại nhắc thêm cuối tuần.\n## Từ đồng nghĩa hay đổi giữa bài và đáp án\n平时\n[py] píngshí\n[vi] ngày thường\n一般\n[py] yìbān\n[vi] thường, nói chung\n有意思\n[py] yǒu yìsi\n[vi] thú vị\n很有趣\n[py] hěn yǒuqù\n[vi] rất thú vị\n不远\n[py] bù yuǎn\n[vi] không xa\n很近\n[py] hěn jìn\n[vi] rất gần\n## Làm thử\n男：我们坐地铁去机场吧。\n[py] Nán: Wǒmen zuò dìtiě qù jīchǎng ba.\n[vi] Nam: Mình đi tàu điện ngầm ra sân bay đi.\n女：东西太多了，还是打车吧。\n[py] Nǚ: Dōngxi tài duō le, háishi dǎchē ba.\n[vi] Nữ: Nhiều đồ quá, hay là gọi taxi đi.\n男：好，我现在就叫车。\n[py] Nán: Hǎo, wǒ xiànzài jiù jiào chē.\n[vi] Nam: Được, anh gọi xe ngay.\n问：他们打算怎么去机场？\n[py] Wèn: Tāmen dǎsuàn zěnme qù jīchǎng?\n[vi] Hỏi: Họ định đến sân bay bằng cách nào?\nA 坐地铁\nB 坐出租车\nC 坐公共汽车\n## Đáp án câu làm thử\nChọn B. 打车 = 坐出租车 (đi taxi). 地铁 có trong bài nhưng cô gái đã đổi sang cách khác, và anh ấy đồng ý."
+  },
+  {
+   "id": "nghe3",
+   "label": "Nghe 3",
+   "sub": "Câu 21-30",
+   "title": "Nghe 3: nghe đoạn ngắn, chọn A, B, C",
+   "lead": "Một người kể 3 đến 5 câu, sau đó là một câu hỏi.",
+   "first": "q21",
+   "text": "## Các bước làm\n1. Đọc 3 đáp án trước, đoán chủ đề: nghề nghiệp, thời tiết, sở thích, kế hoạch.\n2. Nghe câu đầu để biết đoạn nói về ai, việc gì.\n3. Nghe tiếp, gắn mỗi đáp án với chỗ nó được nhắc tới.\n4. Nghe câu hỏi, chọn đáp án đúng người, đúng thời gian.\n## Mẹo\nNếu đoạn có nhiều mốc thời gian (早上, 下午, 晚上), đếm trên đầu ngón tay để nhớ việc nào đi với mốc nào.\nCâu hỏi hay dùng lại đúng một từ trong đoạn, như 喜欢, 希望, 打算. Nghe thấy từ đó thì nhớ ngay phần đứng sau.\nĐáp án thường ở câu cuối khi đoạn nói về mong muốn, kế hoạch.\n## Bẫy hay gặp\nHai mùa, hai người, hai nơi cùng xuất hiện: mùa đông lạnh, mùa xuân đẹp. Phải nghe kỹ câu hỏi hỏi cái nào.\n有时候 (thỉnh thoảng) không phải là việc thường làm nhất.\n## Từ nối cần nghe ra\n然后\n[py] ránhòu\n[vi] sau đó\n以后\n[py] yǐhòu\n[vi] sau khi, về sau\n因为\n[py] yīnwèi\n[vi] bởi vì\n但是\n[py] dànshì\n[vi] nhưng\n特别\n[py] tèbié\n[vi] đặc biệt\n最后\n[py] zuìhòu\n[vi] cuối cùng\n## Làm thử\n我哥哥以前是司机，每天都很累。去年他开了一家小饭店，生意很好。他说，虽然还是很忙，但是比以前快乐多了。\n[py] Wǒ gēge yǐqián shì sījī, měitiān dōu hěn lèi. Qùnián tā kāi le yìjiā xiǎo fàndiàn, shēngyì hěn hǎo. Tā shuō, suīrán háishi hěn máng, dànshì bǐ yǐqián kuàilè duō le.\n[vi] Anh trai tôi trước đây là lái xe, ngày nào cũng rất mệt. Năm ngoái anh mở một quán ăn nhỏ, làm ăn rất tốt. Anh nói tuy vẫn bận nhưng vui hơn trước nhiều.\n问：哥哥现在做什么？\n[py] Wèn: Gēge xiànzài zuò shénme?\n[vi] Hỏi: Anh trai hiện giờ làm gì?\nA 当司机\nB 开饭店\nC 当老师\n## Đáp án câu làm thử\nChọn B. 司机 (lái xe) là việc trước đây (以前). Câu hỏi hỏi hiện giờ (现在)."
+  },
+  {
+   "id": "doc1",
+   "label": "Đọc 1",
+   "sub": "Câu 31-40",
+   "title": "Đọc 1: ghép hai câu đi với nhau",
+   "lead": "Hai nhóm, mỗi nhóm 5 câu. Mỗi câu A-F chỉ dùng một lần. Nhóm đầu có thêm một câu đã dùng làm ví dụ.",
+   "first": "q31",
+   "text": "## Các bước làm\n1. Đọc hết các câu A-F một lượt, tìm từ khóa của mỗi câu.\n2. Làm cặp dễ trước: câu hỏi với câu trả lời, 因为 với 所以.\n3. Dùng rồi thì ghi nhớ là đã loại, còn lại càng ít càng dễ.\n4. Hai câu cuối còn phân vân thì ghép thử cả hai cách, đọc liền xem cách nào xuôi.\n## Bốn dấu hiệu ghép câu\nHỏi và đáp: 为什么 đi với 因为, 吗 đi với có hoặc không.\nTừ thay thế: 他, 这, 那里, 这样 nhắc lại điều vừa nói.\nCùng chủ đề: máy bay với tàu cao tốc, bơi với nước.\nTừ nối đứng đầu câu: 所以, 但是, 特别是, 因为 chắc chắn là câu sau.\n## Bẫy hay gặp\nHai câu có một từ giống nhau nhưng ý không nối được. Phải đọc cả hai câu liền nhau.\nHai câu A-F cùng nói về đi lại: xem câu gốc nhắc phương tiện nào.\n## Mẫu câu nên thuộc\n因为下雨，所以我们没去公园。\n[py] Yīnwèi xiàyǔ, suǒyǐ wǒmen méi qù gōngyuán.\n[vi] Vì trời mưa nên chúng tôi không ra công viên.\n虽然很贵，但是质量很好。\n[py] Suīrán hěn guì, dànshì zhìliàng hěn hǎo.\n[vi] Tuy đắt nhưng chất lượng rất tốt.\n先吃饭，然后去看电影。\n[py] Xiān chīfàn, ránhòu qù kàn diànyǐng.\n[vi] Ăn cơm trước, sau đó đi xem phim.\n## Làm thử\nGhép câu 1, 2 với A, B, C:\n1. 你昨天怎么没来上课？\n[py] 1. Nǐ zuótiān zěnme méi lái shàngkè?\n[vi] Sao hôm qua bạn không đi học?\n2. 这个菜太辣了。\n[py] 2. Zhège cài tài là le.\n[vi] Món này cay quá.\nA 我给你换一个不辣的吧。\n[py] A Wǒ gěi nǐ huàn yí ge bú là de ba.\n[vi] Để tôi đổi cho bạn món không cay nhé.\nB 我感冒了，在家休息了一天。\n[py] B Wǒ gǎnmào le, zàijiā xiūxi le yìtiān.\n[vi] Tôi bị cảm, nghỉ ở nhà một ngày.\nC 他每天都去跑步。\n[py] C Tā měitiān dōu qù pǎobù.\n[vi] Ngày nào anh ấy cũng đi chạy bộ.\n## Đáp án câu làm thử\n1 chọn B: 怎么没来 hỏi lý do, 感冒了 là lý do.\n2 chọn A: 辣 (cay) đi với 不辣的 (loại không cay)."
+  },
+  {
+   "id": "doc2",
+   "label": "Đọc 2",
+   "sub": "Câu 41-50",
+   "title": "Đọc 2: chọn từ điền chỗ trống",
+   "lead": "Câu 41-45 là câu đơn, 46-50 là hội thoại. Mỗi nhóm có 6 từ, một từ đã dùng cho câu ví dụ.",
+   "first": "q41",
+   "text": "## Các bước làm\n1. Nhìn 6 từ, xếp loại: động từ, tính từ, phó từ, danh từ.\n2. Nhìn trước và sau chỗ trống để biết cần loại từ nào.\n3. Trong các từ cùng loại, chọn từ hợp nghĩa.\n4. Điền xong đọc lại cả câu một lần.\n## Nhìn vị trí đoán loại từ\nSau 很, 太, 非常 là tính từ: 很(方便).\nTrước động từ là phó từ: (已经)吃了, (总是)迟到.\nSau 一个, 这种 là danh từ: 一个(机会).\nSau 不, 想, 可以 thường là động từ: 想(参加).\nSau động từ + 得 / 不 là kết quả: 看不(清楚).\n## Mẹo\nCó 了 ở cuối thì nghĩ tới 已经.\nCó 对 ở trước thì nghĩ tới 感兴趣, 来说, 很好.\nHội thoại thì đọc cả câu B: gợi ý hay nằm ở câu trả lời.\nCâu 但 hoặc 但是 thường cho cặp trái nghĩa: 容易 với 难.\n## Bẫy hay gặp\nTừ hợp nghĩa nhưng sai loại từ. Kiểm tra loại từ trước, nghĩa sau.\nMột từ có vẻ hợp với hai câu: để đó, làm câu chắc chắn trước.\n## Làm thử\nChọn 突然, 新鲜 hoặc 参加\n1. 这些水果很（　），是今天早上买的。\n[py] 1. Zhèxiē shuǐguǒ hěn ____, shì jīntiān zǎoshang mǎi de.\n[vi] Mấy loại hoa quả này rất ___, mua sáng nay.\n2. 刚才还是晴天，现在（　）下雨了。\n[py] 2. Gāngcái háishi qíngtiān, xiànzài ____ xiàyǔ le.\n[vi] Vừa nãy trời còn nắng, giờ ___ mưa.\n3. 你想（　）星期六的比赛吗？\n[py] 3. Nǐ xiǎng ____ xīngqīliù de bǐsài ma?\n[vi] Bạn muốn ___ cuộc thi thứ bảy không?\n## Đáp án câu làm thử\n1. 新鲜 (tươi): sau 很 cần tính từ.\n2. 突然 (đột nhiên): trước động từ 下雨 cần phó từ.\n3. 参加 (tham gia): sau 想 cần động từ."
+  },
+  {
+   "id": "doc3",
+   "label": "Đọc 3",
+   "sub": "Câu 51-60",
+   "title": "Đọc 3: đọc đoạn văn, chọn A, B, C",
+   "lead": "Câu 51-56 mỗi đoạn một câu hỏi, 57-60 mỗi đoạn hai câu hỏi.",
+   "first": "q51",
+   "text": "## Các bước làm\n1. Đọc câu hỏi trước, câu có dấu ★.\n2. Tìm từ khóa: hỏi ai, ở đâu, khi nào, vì sao, hay hỏi điều không đúng.\n3. Đọc đoạn, dừng ở chỗ có từ khóa, đọc kỹ câu đó và câu sau nó.\n4. Đọc 3 đáp án, loại câu bài không nhắc và câu trái ý.\n## Mẹo theo loại câu hỏi\nHỏi 在哪儿: tìm chữ 在, 去.\nHỏi 什么时候: tìm giờ, ngày, mùa.\nHỏi 为什么: tìm 因为, 所以, 为了.\nHỏi 怎么了, 怎么样: bài có thể không nói thẳng, phải suy ra.\nHỏi 哪句话正确: dò từng đáp án với bài, đây là loại tốn giờ nhất.\n## Bẫy hay gặp\nCâu hỏi có chữ 不, 没: hỏi điều KHÔNG làm được. Khoanh chữ này trước khi đọc đáp án.\nĐúng nơi nhưng sai việc: cùng đi Thượng Hải nhưng du lịch khác với công tác.\nĐáp án đúng một nửa, sai một nửa.\n## Cách nói khác, nghĩa giống\n最适合\n[py] zuì shìhé\n[vi] thích hợp nhất\n最好的时间\n[py] zuìhǎo de shíjiān\n[vi] thời gian tốt nhất\n不能开机\n[py] bùnéng kāijī\n[vi] không mở được máy\n坏了\n[py] huài le\n[vi] hỏng rồi\n免费\n[py] miǎnfèi\n[vi] miễn phí\n不要钱\n[py] búyào qián\n[vi] không mất tiền\n## Làm thử\n图书馆周一到周五早上八点开门，晚上九点关门。周末下午五点就关门了，请大家注意时间。\n[py] Túshūguǎn zhōuyī dào zhōuwǔ zǎoshang bādiǎn kāimén, wǎnshang jiǔdiǎn guānmén. Zhōumò xiàwǔ wǔdiǎn jiù guānmén le, qǐng dàjiā zhùyì shíjiān.\n[vi] Thư viện từ thứ hai đến thứ sáu mở cửa tám giờ sáng, đóng cửa chín giờ tối. Cuối tuần năm giờ chiều đã đóng cửa, mời mọi người chú ý thời gian.\n★ 图书馆星期六几点关门？\n[py] ★ Túshūguǎn xīngqīliù jǐdiǎn guānmén?\n[vi] Thứ bảy thư viện mấy giờ đóng cửa?\nA 早上八点\nB 下午五点\nC 晚上九点\n## Đáp án câu làm thử\nChọn B. 星期六 (thứ bảy) là 周末 (cuối tuần), nên đóng cửa lúc năm giờ chiều. C là giờ của ngày thường."
+  },
+  {
+   "id": "viet1",
+   "label": "Viết 1",
+   "sub": "Câu 61-65",
+   "title": "Viết 1: nhìn pinyin, viết chữ Hán",
+   "lead": "5 câu, mỗi câu thiếu một chỗ, có sẵn pinyin.",
+   "first": "q61",
+   "text": "## Các bước làm\n1. Đọc cả câu, đoán nghĩa của chỗ trống.\n2. Đọc pinyin, để ý thanh điệu.\n3. Nghĩ các chữ cùng âm, chọn chữ hợp nghĩa.\n4. Viết xong đọc lại cả câu.\n## Mẹo\nThi trên máy: gõ pinyin rồi chọn chữ. Đừng lấy chữ đầu tiên máy gợi ý, phải nhìn kỹ.\nThi trên giấy: nhớ chữ theo bộ. Chữ có 氵 liên quan tới nước, 饣 tới ăn, 扌 tới tay, 讠 tới lời nói.\nQuên chữ thì bỏ qua, làm câu sau rồi quay lại. Có khi chữ đó nằm ở câu khác trong đề.\n## Các cặp cùng âm hay nhầm\n在\n[py] zài\n[vi] ở, đang (zài)\n再\n[py] zài\n[vi] lại, nữa (zài)\n做\n[py] zuò\n[vi] làm (zuò)\n坐\n[py] zuò\n[vi] ngồi, đi (xe) (zuò)\n买\n[py] mǎi\n[vi] mua (mǎi)\n卖\n[py] mài\n[vi] bán (mài)\n常\n[py] cháng\n[vi] thường (cháng)\n长\n[py] cháng\n[vi] dài (cháng)\n他\n[py] tā\n[vi] anh ấy (tā)\n她\n[py] tā\n[vi] cô ấy (tā)\n## Làm thử\n1. 我（ zuò ）公共汽车去学校。\n[py] 1. Wǒ zuò gōnggòng qìchē qù xuéxiào.\n[vi] Tôi đi xe buýt đến trường.\n2. 请你（ zài ）说一遍。\n[py] 2. Qǐng nǐ zài shuō yí biàn.\n[vi] Bạn nói lại một lần nữa nhé.\n## Đáp án câu làm thử\n1. 坐: đi phương tiện thì dùng 坐, không dùng 做.\n2. 再: “lại một lần nữa”, không dùng 在."
+  },
+  {
+   "id": "viet2",
+   "label": "Viết 2",
+   "sub": "Câu 66-70",
+   "title": "Viết 2: nhìn tranh, dùng từ cho sẵn đặt câu",
+   "lead": "5 câu, mỗi câu một tranh và một từ bắt buộc phải có trong câu.",
+   "first": "q66",
+   "text": "## Các bước làm\n1. Xem từ cho sẵn là danh từ, động từ hay tính từ.\n2. Nhìn tranh: ai, ở đâu, đang làm gì.\n3. Viết câu đơn giản trước: ai + đang + làm gì.\n4. Còn giờ thì thêm thời gian, nơi chốn hoặc cảm xúc.\n5. Soát: có từ cho sẵn chưa, có dấu chấm câu chưa.\n## Ba khung câu dùng cho hầu hết tranh\nKhung 1, từ là động từ: ai + 正在 + động từ\n他正在打扫房间。\n[py] Tā zhèngzài dǎsǎo fángjiān.\n[vi] Anh ấy đang dọn phòng.\nKhung 2, từ là danh từ: ai + động từ + từ cho sẵn\n妈妈给我买了一条裙子。\n[py] Māma gěi wǒ mǎi le yìtiáo qúnzi.\n[vi] Mẹ mua cho tôi một chiếc váy.\nKhung 3, từ là tính từ: ai / cái gì + 很 + tính từ\n这个房间很干净。\n[py] Zhège fángjiān hěn gānjìng.\n[vi] Căn phòng này rất sạch.\n## Nâng câu lên một bậc\nThêm thời gian: 每天早上, 周末, 昨天下午.\nThêm lý do: 因为……，所以…….\nThêm cảm xúc: 我觉得很高兴, 大家都很喜欢.\n他每天早上都打扫房间，所以房间很干净。\n[py] Tā měitiān zǎoshang dōu dǎsǎo fángjiān, suǒyǐ fángjiān hěn gānjìng.\n[vi] Sáng nào anh ấy cũng dọn phòng nên phòng rất sạch.\n## Lỗi hay mất điểm\nQuên dùng từ cho sẵn, hoặc đổi sang từ khác.\nQuên lượng từ: viết 一书 là sai, phải là 一本书.\nĐể thời gian ở cuối câu như tiếng Việt: 我去学校明天 là sai, phải là 我明天去学校.\nCâu dài mà sai không bằng câu ngắn mà đúng.\n## Làm thử\nTranh: một bác sĩ đang khám cho em bé. Từ cho sẵn: 检查 (jiǎnchá, kiểm tra, khám).\nViết một câu của bạn trước, rồi mở phần dưới để so.\n## Câu tham khảo\n医生正在给孩子检查身体。\n[py] Yīshēng zhèngzài gěi háizi jiǎnchá shēntǐ.\n[vi] Bác sĩ đang khám sức khỏe cho em bé.\n孩子发烧了，医生给他检查了一下。\n[py] Háizi fāshāo le, yīshēng gěi tā jiǎnchá le yíxià.\n[vi] Em bé bị sốt, bác sĩ đã khám cho em."
+  }
+ ]
+}
