@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BookOpen, ChevronRight, Trophy } from 'lucide-react';
+import { BookOpen, ChevronRight, Mic, MonitorPlay, Timer, Trophy } from 'lucide-react';
 import api from '../api/client';
 import { assetUrl } from '../utils/assetUrl';
 import { LESSON_MODULES } from '../constants/lessonModules';
@@ -52,6 +52,24 @@ function RelatedArticles({ lessonId }) {
   );
 }
 
+/** Bài hướng dẫn của 1 đề trong phòng thi (lesson.examId): học, luyện, trình chiếu ở đây; thi thử sang trang đề. */
+const EXAM_STEPS = [
+  { q: '?buoc=hoc', icon: BookOpen, label: 'Học cách làm', sub: 'Công thức, từ vựng và bài mẫu từng phần' },
+  { q: '?buoc=luyen', icon: Mic, label: 'Luyện từng câu', sub: 'Ghi âm, nghe lại, xem gợi ý, không tính giờ' },
+  { q: '?buoc=chieu', icon: MonitorPlay, label: 'Trình chiếu', sub: 'Giáo viên mở từng câu trên lớp' },
+  { q: '', icon: Timer, label: 'Thi thử tính giờ', sub: 'Học xong rồi vào phòng thi làm đề' }
+];
+
+function ExamSteps({ examId }) {
+  return EXAM_STEPS.map((s) => (
+    <Link to={`/phong-thi/${examId}${s.q}`} key={s.label} className="module-row module-row-cta">
+      <span className="module-row-icon"><s.icon size={22} /></span>
+      <span className="module-row-body"><span className="module-row-label">{s.label}</span><span className="module-row-sub">{s.sub}</span></span>
+      <ChevronRight size={22} className="module-row-chevron" />
+    </Link>
+  ));
+}
+
 export default function LessonHome() {
   const { lessonId } = useParams();
   const [data, setData] = useState(null);
@@ -62,6 +80,9 @@ export default function LessonHome() {
   // Khách chưa đăng nhập (học thử, hoặc khoá mở toàn bộ OPEN_ACCESS) không vào được /levels (cần đăng nhập)
   // -> quay về trang giới thiệu khoá, nơi có đủ danh sách bài.
   const toCoursePage = trial || !user;
+
+  // Từ trang đề hoặc bài khác sang: luôn xem từ đầu trang.
+  useEffect(() => { window.scrollTo(0, 0); }, [lessonId]);
 
   useEffect(() => {
     api.get(`/lessons/${lessonId}/full`).then((res) => setData(res.data));
@@ -92,6 +113,7 @@ export default function LessonHome() {
 
       {lesson?.videoUrl && <VideoRow lessonId={lessonId} watched={state?.parts.find((p) => p.kind === 'video')?.watched} step />}
       <div className="module-list" style={{ marginTop: 18 }}>
+        {lesson?.examId && <ExamSteps examId={lesson.examId} />}
         {modules.map((m) => {
           const Icon = m.icon;
           const path = m.key === 'html' ? htmlTarget : m.path;
@@ -106,7 +128,7 @@ export default function LessonHome() {
             </Link>
           );
         })}
-        {data && modules.length === 0 && !lesson?.videoUrl && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
+        {data && modules.length === 0 && !lesson?.videoUrl && !lesson?.examId && <p className="empty-state">Bài này chưa có bài học tương tác.</p>}
       </div>
 
       {lesson?.coverUrl && <img className="lesson-cover" src={assetUrl(lesson.coverUrl)} alt={`Ảnh bìa ${lesson.title}`} />}

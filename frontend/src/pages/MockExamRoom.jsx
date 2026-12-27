@@ -84,6 +84,8 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
   const skills = info.sections.map((s) => s.skill);
   const needMic = info.room === 'hskk' || skills.includes('noi');
   const needHeadphone = needMic || info.kind === 'html' || skills.includes('nghe');
+  // Đề có bài hướng dẫn trong khoá học: học, luyện, trình chiếu ở bài đó, trang đề chỉ để thi.
+  const withLesson = !!info.lessonId;
   const [devReady, setDevReady] = useState(!needHeadphone && !needMic);
   return (
     <div className="mx-intro">
@@ -107,7 +109,8 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
             <li key={s.id} className={info.stages && i > 0 && info.sections[i - 1].skill !== s.skill ? 'mx-new-skill' : ''}><span>{s.title} · {SKILL_LABELS[s.skill] || ''}</span><b>{s.pick && s.pick < s.count ? `${s.pick} câu (rút từ ${s.count} câu)` : `${s.count} câu`}</b></li>
           ))}
         </ul>
-        {!info.locked && info.hasGuide && info.allowPractice && (
+        {withLesson && <p className="mx-intro-learn">Chưa biết cách làm? <Link to={`/lessons/${info.lessonId}`}>Học hướng dẫn trước</Link></p>}
+        {!withLesson && !info.locked && info.hasGuide && info.allowPractice && (
           <ol className="mx-steps">
             <li><div><b>1. Học cách làm</b><p>Công thức, mẫu câu, từ vựng và bài mẫu cho từng phần.</p></div><button type="button" className="btn-primary" onClick={onGuide} disabled={busy}>Bắt đầu học</button></li>
             <li><div><b>2. Luyện từng câu</b><p>Không tính giờ. Ghi âm, nghe lại, xem gợi ý và tự chấm.</p></div><button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Luyện nói</button></li>
@@ -136,6 +139,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
               {guest
                 ? <li>Bạn đang thi thử không cần tài khoản: chấm điểm ngay nhưng điểm không được lưu.</li>
                 : <li>Bài làm tự lưu. Hết giờ hệ thống tự nộp bài.</li>}
+              {withLesson && info.hasGuide && <li>Thi thử không có gợi ý, nộp bài mới xem bài mẫu.{info.timedCount < info.questionCount ? ' Mỗi lần thi rút câu khác nhau.' : ''}</li>}
               <li>Phần nghe: bật loa hoặc đeo tai nghe trước khi bắt đầu.</li>
               {info.room === 'hskk' && <li>Phần nói: cho phép trình duyệt dùng micro, nói rõ ràng. Bạn nghe lại được giọng mình và thu lại trước khi nộp.</li>}
             </ul>
@@ -156,7 +160,7 @@ function Intro({ info, onStart, onPractice, onPresent, onGuide, busy, error, gue
             {info.kind !== 'html' && info.allowPractice && !info.hasGuide && (
               <button type="button" className="btn-secondary" onClick={onPractice} disabled={busy}>Chữa bài (không tính giờ)</button>
             )}
-            {info.kind !== 'html' && info.allowPractice && (
+            {info.kind !== 'html' && info.allowPractice && !withLesson && (
               <button type="button" className="btn-secondary" onClick={onPresent} disabled={busy}>{info.hasTeach ? 'Giáo viên chữa đề (trình chiếu)' : 'Trình chiếu (dạy trên lớp)'}</button>
             )}
           </div>
@@ -221,6 +225,7 @@ export default function MockExamRoom() {
   const [practice, setPractice] = useState(null);
   const [present, setPresent] = useState(false);
   const [guide, setGuide] = useState(false);
+  const [stepDone, setStepDone] = useState(false);
   const [practiceFrom, setPracticeFrom] = useState(0);
   const [params] = useSearchParams();
   const [pinAudio, setPinAudio] = useState(true);
@@ -282,16 +287,16 @@ export default function MockExamRoom() {
       setPractice(data.exam);
     } catch (e) {
       setStartError(e?.response?.data?.error || 'Không mở được chế độ chữa bài.');
-    } finally { setBusy(false); }
+    } finally { setBusy(false); setStepDone(true); }
   };
 
-  // Link gửi lớp: ?buoc=hoc mở thẳng phần học, ?buoc=luyen mở thẳng phần luyện, ?buoc=chua mở thẳng màn chữa đề trình chiếu.
+  // Link gửi lớp và link trong bài học: ?buoc=hoc mở thẳng phần học, ?buoc=luyen phần luyện, ?buoc=chieu trình chiếu.
   const step = params.get('buoc');
   useEffect(() => {
     if (!info || info.locked || info.kind === 'html' || !info.allowPractice) return;
     if (step === 'hoc' && info.hasGuide) openPractice(false, true);
     else if (step === 'luyen') openPractice();
-    else if (step === 'chua') openPractice(true);
+    else if (step === 'chieu') openPractice(true);
   }, [info, step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = useCallback(async () => {
@@ -419,9 +424,12 @@ export default function MockExamRoom() {
       </div>
     );
   }
-  if (practice && guide) return <MockGuide exam={practice} onExit={() => { setGuide(false); setPractice(null); }} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
-  if (practice && present) return <MockPresent exam={practice} onExit={() => { setPresent(false); setPractice(null); }} />;
-  if (practice) return <MockPractice exam={practice} onExit={() => navigate('/phong-thi')} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} startAt={practiceFrom} />;
+  // Mở từ bài học thì thoát ra về lại bài học.
+  const backToLesson = step && info.lessonId ? () => navigate(`/lessons/${info.lessonId}`) : null;
+  if (['hoc', 'luyen', 'chieu'].includes(step) && !stepDone && !info.locked && info.allowPractice && info.kind !== 'html' && (step !== 'hoc' || info.hasGuide)) return <div className="page-loading">Đang tải…</div>;
+  if (practice && guide) return <MockGuide exam={practice} backLabel={backToLesson ? 'Về bài học' : 'Về trang đề'} onExit={backToLesson || (() => { setGuide(false); setPractice(null); })} onPractice={(i) => { setPracticeFrom(i); setGuide(false); }} />;
+  if (practice && present) return <MockPresent exam={practice} onExit={(step === 'chieu' && backToLesson) || (() => { setPresent(false); setPractice(null); })} />;
+  if (practice) return <MockPractice exam={practice} onExit={backToLesson || (() => navigate('/phong-thi'))} onSwitchMode={() => setPractice(null)} onPresent={() => setPresent(true)} startAt={practiceFrom} />;
   if (htmlOpen) return <HtmlExam info={info} onExit={() => setHtmlOpen(false)} />;
   if (!session) return <Intro info={info} onStart={start} onPractice={() => openPractice(false)} onPresent={() => openPractice(true)} onGuide={() => openPractice(false, true)} busy={busy} error={startError} guest={guest} />;
 

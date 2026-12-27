@@ -70,9 +70,9 @@ export default function LevelLessons() {
         </div>
       )}
 
-      {!level?.examOnly && lessons.map((lesson) => (
+      {lessons.filter((l) => !level?.examOnly || l.examId).map((lesson, i) => (
         <Link to={lesson.htmlOnly ? `/lessons/${lesson.id}/html` : `/lessons/${lesson.id}`} key={lesson.id} className="lesson-row">
-          <span className="lesson-row-num">{String(lesson.order).padStart(2, '0')}</span>
+          <span className="lesson-row-num">{String(level?.examOnly ? i + 1 : lesson.order).padStart(2, '0')}</span>
           {withCovers && <LessonThumb lesson={lesson} courseCover={level?.coverUrl} />}
           <div className="lesson-row-main">
             <div className="lesson-row-title">{lesson.title}</div>
