@@ -265,6 +265,7 @@ export default function HtmlLessonViewer() {
           className="html-viewer-frame"
         />
       )}
+      <p className="html-viewer-brand"><b>HSK360</b> · Dạy tận tâm, học thực chiến</p>
       {progress?.done && (
         <div className="result-notice is-saved" role="status">
           <span className="lesson-done-note">Bạn đã học xong bài này <Cups count={progress.cups} /> <Link to="/lo-trinh">Xem lộ trình</Link></span>
