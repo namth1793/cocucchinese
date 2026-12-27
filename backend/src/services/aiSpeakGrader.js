@@ -55,11 +55,16 @@ Với dạng nghe và nhắc lại: so với câu mẫu, nhắc đúng càng nhi
 Không nói gì / lạc đề hoàn toàn: 0 điểm.
 Trả về JSON đúng dạng: {"points": số từ 0 đến điểm tối đa (cho phép .5), "comment": "nhận xét ngắn 1-3 câu bằng tiếng Việt, chỉ ra lỗi cụ thể và gợi ý câu đúng bằng chữ Hán"}`;
 
+/** Bỏ các dòng pinyin / bản dịch đi kèm chữ Hán. */
+const plain = (text) => String(text).split('\n').filter((l) => !/^\[(py|vi)\]/.test(l)).join('\n');
+
 async function judge({ question, section, transcript, maxPoints, image }) {
   const lines = [
     `Phần thi: ${section.title}${section.instruction ? ` - yêu cầu: ${section.instruction}` : ''}`,
     question.prompt ? `Đề / câu hỏi: ${question.prompt}` : '',
     question.answer ? `Câu mẫu / nội dung cần nói: ${question.answer}` : '',
+    question.transcript ? `Bài nghe học viên phải thuật lại: ${plain(question.transcript)}` : '',
+    question.criteria ? `Tiêu chí chấm (số sau dấu | là điểm tối đa): ${question.criteria}` : '',
     question.explanation ? `Gợi ý chấm của giáo viên: ${question.explanation}` : '',
     image ? 'Kèm theo là bức tranh học viên phải nhìn để nói.' : '',
     `Thời gian nói tối đa: ${question.speakSeconds || 30} giây. Điểm tối đa: ${maxPoints}.`,

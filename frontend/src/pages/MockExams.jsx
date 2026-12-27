@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, Clock, FileQuestion, Headphones, Lock, MonitorPlay
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MockQuestion, { MxAudio, SKILL_LABELS } from '../components/MockQuestion';
+import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
 import { EXAM_LEVELS, levelById } from '../constants/examLevels';
@@ -21,7 +22,7 @@ function ExamCard({ e, user }) {
       </div>
       <h3>{e.title}</h3>
       <div className="mx-card-meta">
-        {e.kind === 'html' ? <span><FileQuestion size={14} /> Đề tương tác</span> : <span><FileQuestion size={14} /> {e.questionCount} câu</span>}
+        {e.kind === 'html' ? <span><FileQuestion size={14} /> Đề tương tác</span> : <span><FileQuestion size={14} /> {e.timedCount ?? e.questionCount} câu</span>}
         {e.kind !== 'html' && <span><Clock size={14} /> {e.durationMinutes} phút</span>}
       </div>
       <div className="mx-card-meta">{e.kind === 'html' ? (e.description || '').slice(0, 80) : e.sections.map((s) => SKILL_LABELS[s.skill]).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div>
@@ -162,13 +163,18 @@ export function MockExamResult() {
 /** Ô chấm điểm của giáo viên dưới 1 câu nói / câu viết. */
 function GradeBox({ q, r, value, onChange }) {
   const max = q.points || 1;
+  const rubric = parseRubric(q.criteria);
+  // Phiếu tiêu chí có tổng khác điểm tối đa của câu thì quy đổi về điểm của câu.
+  const full = rubric.reduce((n, x) => n + x.max, 0);
+  const setParts = (parts) => onChange({ ...value, parts, points: parts.some((n) => n !== null) ? String(Math.round((parts.reduce((n, x) => n + (x || 0), 0) / full) * max * 2) / 2) : '' });
   return (
     <div className="mx-grade">
+      {rubric.length > 0 && <div style={{ flexBasis: '100%' }}><Rubric items={rubric} parts={value.parts} onChange={setParts} /></div>}
       <b>Chấm:</b>
-      <input type="number" min="0" max={max} step="0.5" placeholder={`0–${max}`} value={value.points} onChange={(e) => onChange({ ...value, points: e.target.value })} />
+      <input type="number" min="0" max={max} step="0.5" placeholder={`0–${max}`} value={value.points} onChange={(e) => onChange({ ...value, points: e.target.value, parts: undefined })} />
       <span>/ {max} điểm</span>
       <input type="text" placeholder="Nhận xét cho học viên (không bắt buộc)" value={value.comment} onChange={(e) => onChange({ ...value, comment: e.target.value })} />
-      {r.by === 'ai' && <span style={{ fontSize: 12, color: 'var(--ink-soft)' }}>(đang là điểm AI, sửa để ghi đè)</span>}
+      {r.by === 'ai' && <span style={{ fontSize: 15, color: 'var(--ink-soft)' }}>(đang là điểm AI, sửa để ghi đè)</span>}
     </div>
   );
 }
@@ -186,7 +192,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
     const m = {};
     flatten(data?.exam?.sections || []).forEach((f) => {
       const r = data.results?.[f.q.id];
-      if (needsGrade(f.q)) m[f.q.id] = { points: typeof r?.points === 'number' ? String(r.points) : '', comment: r?.comment || '' };
+      if (needsGrade(f.q)) m[f.q.id] = { points: typeof r?.points === 'number' ? String(r.points) : '', comment: r?.comment || '', parts: r?.parts };
     });
     setMarks(m);
   }, [data]);
@@ -229,7 +235,7 @@ export function ResultView({ data, history = [], guest = false, onRetry, onUpdat
       <h1 style={{ margin: '8px 0 16px', fontSize: 22 }}>{data.examTitle}</h1>
       <div className="mx-result-head">
         <div className="mx-score">
-          <div style={{ color: 'var(--ink-soft)', fontSize: 13, fontWeight: 700 }}>TỔNG ĐIỂM</div>
+          <div style={{ color: 'var(--ink-soft)', fontSize: 15, fontWeight: 700 }}>TỔNG ĐIỂM</div>
           <div className="mx-score-num">{data.score}<small>/{data.max}</small></div>
           {data.max === 0 || data.pendingCount > 0
             ? <span className="mx-verdict" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>CÒN {data.pendingCount} CÂU CHỜ CHẤM</span>

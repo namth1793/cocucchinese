@@ -144,7 +144,9 @@ export function HtmlLessonList() {
 
 /** Xem 1 bài học HTML toàn màn hình, có chuyển nhanh sang phần trước/sau. */
 export default function HtmlLessonViewer() {
-  const { lessonId, pageId } = useParams();
+  const { lessonId: urlLessonId, pageId } = useParams();
+  const [moved, setMoved] = useState(null); // link cũ mà file đã chuyển sang bài khác: { pageId, lessonId }
+  const lessonId = moved?.pageId === pageId ? moved.lessonId : urlLessonId;
   const [pages, setPages] = useState([]);
   const [src, setSrc] = useState('');
   const [error, setError] = useState('');
@@ -186,8 +188,20 @@ export default function HtmlLessonViewer() {
   }, [pageId, user]);
 
   useEffect(() => {
-    api.get('/html-pages', { params: { lessonId } }).then((res) => setPages(res.data)).catch(() => {});
-  }, [lessonId]);
+    let alive = true;
+    api.get('/html-pages', { params: { lessonId } }).then(async (res) => {
+      if (!alive) return;
+      setPages(res.data);
+      if (res.data.some((p) => p.id === pageId)) return;
+      // Link cũ, file đã chuyển sang bài khác: đổi địa chỉ sang bài đang giữ file. Không dùng navigate vì
+      // LessonGate sẽ kiểm tra lại quyền và mở lại khung, học sinh phải tải bài 2 lần.
+      const { data: page } = await api.get(`/html-pages/${pageId}`);
+      if (!alive || !page.lessonId || page.lessonId === lessonId) return;
+      window.history.replaceState(window.history.state, '', `/lessons/${page.lessonId}/html/${pageId}`);
+      setMoved({ pageId, lessonId: page.lessonId });
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, [lessonId, pageId]);
 
   // Ghi nhận khung bài học vừa tạo để nhận dữ liệu file tự lưu (xem listenBridge).
   useEffect(() => {

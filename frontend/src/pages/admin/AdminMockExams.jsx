@@ -143,7 +143,7 @@ function QuestionEditor({ q, number, section, onChange, onRemove, onMove, onCopy
         <div className="mx-ed-grid" style={{ marginTop: 8 }}>
           {q.type === 'text' && <label>Số chữ Hán tối thiểu<input type="number" min="0" value={q.minChars || 0} onChange={(e) => set({ minChars: e.target.value })} /></label>}
           <label>Gợi ý làm bài<textarea value={q.hints || ''} onChange={(e) => set({ hints: e.target.value })} /></label>
-          <label>Tiêu chí chấm điểm<textarea value={q.criteria || ''} onChange={(e) => set({ criteria: e.target.value })} /></label>
+          <label>Tiêu chí chấm điểm (viết "Tên | 20" mỗi dòng để thành phiếu chấm)<textarea value={q.criteria || ''} onChange={(e) => set({ criteria: e.target.value })} /></label>
           <label>Bài mẫu tham khảo<textarea value={q.sampleAnswer || ''} onChange={(e) => set({ sampleAnswer: e.target.value })} style={{ fontFamily: 'var(--font-cn)' }} /></label>
         </div>
       ) : null}
@@ -185,6 +185,12 @@ function SectionEditor({ s, index, total, onChange, onRemove, onMove, needImage 
       </div>
       <label style={{ marginTop: 8 }}>Yêu cầu của phần (VD: 听短语，选出正确的图片)
         <input type="text" value={s.instruction} onChange={(e) => set({ instruction: e.target.value })} />
+      </label>
+      <label style={{ marginTop: 8 }}>Hướng dẫn cách làm phần này (hiện ở "Học cách làm"). Dòng "## " là tiêu đề, "[py] " là pinyin và "[vi] " là tiếng Việt của dòng ngay trên; bài mẫu và gợi ý cũng viết được như vậy
+        <textarea value={s.guide || ''} onChange={(e) => set({ guide: e.target.value })} style={{ minHeight: s.guide ? 140 : 44 }} />
+      </label>
+      <label style={{ marginTop: 8 }}>Thi thử lấy ngẫu nhiên mấy câu của phần (0 = lấy hết)
+        <input type="number" min="0" max={s.questions.length} value={s.pick || 0} onChange={(e) => set({ pick: Number(e.target.value) || 0 })} />
       </label>
       <div style={{ marginTop: 8 }}>Audio chung của phần: <MediaPick kind="audio" value={s.audioUrl} onChange={(url) => set({ audioUrl: url })} /></div>
       {s.audioUrl && (

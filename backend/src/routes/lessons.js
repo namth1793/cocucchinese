@@ -93,7 +93,9 @@ router.get('/:id/access', optionalAuth, asyncHandler(async (req, res) => {
 // bài, mô tả ngắn, tên khoá và ảnh bìa - cùng mức với lộ trình đã công khai ở GET /api/courses/:id.
 // Bài ẩn (published=false) hoặc thuộc khoá không công khai trả 404 như không tồn tại.
 router.get('/:id/meta', asyncHandler(async (req, res) => {
-  const lesson = await db.find('lessons', req.params.id);
+  // Link /lessons/:id/html/:pageId đã gửi học sinh mà file nay thuộc bài khác (vd. Unit tách thành từng bài): trả bài đang giữ file.
+  const page = req.query.page ? await db.find('htmlPages', String(req.query.page)) : null;
+  const lesson = await db.find('lessons', page?.lessonId || req.params.id);
   const level = lesson ? await db.find('levels', lesson.levelId) : null;
   const ready = await readyFilter(level ? [level] : []);
   if (!lesson || lesson.published === false || !level || !access.isOpenCourse(level) || !ready(lesson)) {

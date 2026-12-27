@@ -103,6 +103,9 @@ function cleanSections(list) {
     passage: str(s && s.passage, 20000),
     passageImageUrl: url(s && s.passageImageUrl),
     transcript: str(s && s.transcript, 30000),
+    // Hướng dẫn cách làm phần này (màn "Học cách làm"). pick: thi tính giờ lấy ngẫu nhiên mấy câu (0 = tất cả).
+    guide: str(s && s.guide, 20000),
+    pick: clampInt(s && s.pick, 0, 200, 0),
     sharedOptions: cleanOptions(s && s.sharedOptions),
     questions: (Array.isArray(s && s.questions) ? s.questions : []).slice(0, 200).map(cleanQuestion)
   }));
@@ -140,6 +143,29 @@ function cleanExam(body, partial = false) {
 }
 
 const questionCount = (exam) => (exam.sections || []).reduce((n, s) => n + (s.questions || []).length, 0);
+/** Số câu của 1 lượt thi tính giờ (phần có pick chỉ lấy ngẫu nhiên từng đó câu). */
+const timedCount = (exam) => (exam.sections || []).reduce((n, s) => { const all = (s.questions || []).length; return n + (s.pick ? Math.min(s.pick, all) : all); }, 0);
+
+/** Rút câu cho 1 lượt thi. Trả danh sách id câu, hoặc null nếu đề không rút câu. */
+function drawQuestions(exam) {
+  if (timedCount(exam) === questionCount(exam)) return null;
+  return (exam.sections || []).flatMap((s) => {
+    const ids = (s.questions || []).map((q) => q.id);
+    if (!s.pick || s.pick >= ids.length) return ids;
+    const pool = [...ids];
+    const chosen = new Set(Array.from({ length: s.pick }, () => pool.splice(crypto.randomInt(pool.length), 1)[0]));
+    return ids.filter((id) => chosen.has(id));
+  });
+}
+
+/** Đề chỉ còn các câu đã rút cho lượt thi (ids rỗng = giữ nguyên đề). */
+function onlyDrawn(exam, ids) {
+  if (!exam || !Array.isArray(ids) || !ids.length) return exam;
+  const keep = new Set(ids);
+  const sections = (exam.sections || []).map((s) => ({ ...s, questions: (s.questions || []).filter((q) => keep.has(q.id)) })).filter((s) => s.questions.length);
+  return sections.length ? { ...exam, sections } : exam;
+}
+
 const isHtml = (exam) => exam.kind === 'html';
 /** Đề làm được chưa: đề câu hỏi cần ít nhất 1 câu, đề HTML cần đã tải file. */
 const hasContent = (exam) => (isHtml(exam) ? !!exam.fileKey : questionCount(exam) > 0);
@@ -155,8 +181,9 @@ function summary(exam, extra = {}) {
     levelId: exam.levelId || null, durationMinutes: exam.durationMinutes || 40, passPercent: exam.passPercent ?? 60,
     free: exam.free === true, published: exam.published === true, order: exam.order ?? 0,
     allowPractice: exam.allowPractice !== false,
-    questionCount: questionCount(exam),
-    sections: (exam.sections || []).map((s) => ({ id: s.id, title: s.title, skill: s.skill, count: (s.questions || []).length })),
+    questionCount: questionCount(exam), timedCount: timedCount(exam),
+    hasGuide: (exam.sections || []).some((s) => s.guide),
+    sections: (exam.sections || []).map((s) => ({ id: s.id, title: s.title, skill: s.skill, count: (s.questions || []).length, pick: s.pick || 0 })),
     updatedAt: exam.updatedAt || exam.createdAt,
     ...extra
   };
@@ -213,7 +240,7 @@ function grade(exam, answers, manual = {}) {
           rawMax += max;
           raw += pts;
           if (pts >= max / 2) correct += 1;
-          results[q.id] = { given, correct: pts >= max / 2, points: pts, max, comment: m.comment || '', by: m.by || 'teacher', transcript: m.transcript || '' };
+          results[q.id] = { given, correct: pts >= max / 2, points: pts, max, comment: m.comment || '', by: m.by || 'teacher', transcript: m.transcript || '', ...(m.parts ? { parts: m.parts } : {}) };
         } else {
           pending += 1;
           results[q.id] = { given, correct: null, max: q.points || 1 };
@@ -295,7 +322,7 @@ router.get('/attempts/:attemptId', requireAuth, asyncHandler(async (req, res) =>
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || (attempt.userId !== req.user.id && !access.isStaff(req.user))) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
   if (attempt.status !== 'done') return res.status(400).json({ error: 'Bài thi chưa nộp' });
-  const exam = await db.find('mockExams', attempt.examId);
+  const exam = onlyDrawn(await db.find('mockExams', attempt.examId), attempt.questionIds);
   const user = attempt.userId === req.user.id ? req.user : await db.find('users', attempt.userId);
   res.json({
     ...presentAttempt(attempt, exam),
@@ -331,7 +358,7 @@ router.post('/attempts/:attemptId/submit', requireAuth, asyncHandler(async (req,
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || attempt.userId !== req.user.id) return res.status(404).json({ error: 'Không tìm thấy bài thi' });
   if (attempt.status === 'done') return res.json(presentAttempt(attempt));
-  const exam = await db.find('mockExams', attempt.examId);
+  const exam = onlyDrawn(await db.find('mockExams', attempt.examId), attempt.questionIds);
   if (!exam) return res.status(404).json({ error: 'Đề thi đã bị xoá' });
   // Hết giờ: chỉ nhận đáp án gửi kèm nếu còn trong thời gian ân hạn, không thì dùng bản tự lưu cuối cùng.
   const late = Date.now() > new Date(attempt.endsAt).getTime() + GRACE_MS;
@@ -406,12 +433,14 @@ router.get('/:id/media/:name', asyncHandler(async (req, res) => {
 router.post('/:id/guest-start', guestLimit, asyncHandler(async (req, res) => {
   const exam = await freeExam(req.params.id);
   if (!exam) return res.status(403).json({ error: 'Đăng nhập để làm đề thi này.', code: 'LOGIN_REQUIRED' });
-  res.json({ exam: guestUrls(exam, forStudent(exam)), serverNow: new Date().toISOString() });
+  res.json({ exam: guestUrls(exam, forStudent(onlyDrawn(exam, drawQuestions(exam)))), serverNow: new Date().toISOString() });
 }));
 
 router.post('/:id/guest-submit', guestLimit, asyncHandler(async (req, res) => {
-  const exam = await freeExam(req.params.id);
-  if (!exam) return res.status(403).json({ error: 'Đăng nhập để làm đề thi này.', code: 'LOGIN_REQUIRED' });
+  const found = await freeExam(req.params.id);
+  if (!found) return res.status(403).json({ error: 'Đăng nhập để làm đề thi này.', code: 'LOGIN_REQUIRED' });
+  const ids = Array.isArray(req.body.questionIds) ? req.body.questionIds.filter((x) => typeof x === 'string').slice(0, 1000) : null;
+  const exam = onlyDrawn(found, ids);
   const g = grade(exam, cleanAnswers(req.body.answers));
   const spent = Number(req.body.timeSpent);
   res.json({
@@ -505,7 +534,7 @@ router.post('/:id/start', requireAuth, asyncHandler(async (req, res) => {
   let attempt = (await db.findWhere('mockExamAttempts', (a) => a.userId === req.user.id && a.examId === exam.id && a.status === 'doing'))[0];
   // Lượt cũ đã quá giờ mà chưa nộp: tự nộp bằng bản đã lưu, rồi mở lượt mới nếu người dùng muốn làm lại.
   if (attempt && now > new Date(attempt.endsAt).getTime() + GRACE_MS) {
-    const g = grade(exam, attempt.answers || {});
+    const g = grade(onlyDrawn(exam, attempt.questionIds), attempt.answers || {});
     await db.update('mockExamAttempts', attempt.id, {
       status: 'done', results: g.results, sections: g.sections, skills: g.skills, score: g.score, max: g.max, passed: g.passed,
       submittedAt: attempt.endsAt, timeSpent: (exam.durationMinutes || 40) * 60, examTitle: exam.title
@@ -518,13 +547,13 @@ router.post('/:id/start', requireAuth, asyncHandler(async (req, res) => {
   }
   if (!attempt) {
     attempt = await db.insert('mockExamAttempts', {
-      examId: exam.id, userId: req.user.id, status: 'doing', answers: {}, flags: [],
+      examId: exam.id, userId: req.user.id, status: 'doing', answers: {}, flags: [], questionIds: drawQuestions(exam),
       startedAt: new Date(now).toISOString(), endsAt: new Date(now + (exam.durationMinutes || 40) * 60 * 1000).toISOString()
     });
   }
   res.json({
     attemptId: attempt.id, startedAt: attempt.startedAt, endsAt: attempt.endsAt, serverNow: new Date().toISOString(),
-    answers: attempt.answers || {}, flags: attempt.flags || [], exam: forStudent(exam)
+    answers: attempt.answers || {}, flags: attempt.flags || [], exam: forStudent(onlyDrawn(exam, attempt.questionIds))
   });
 }));
 
@@ -658,18 +687,21 @@ router.post('/attempts/:attemptId/recording', requireAuth, sourceFileUpload.sing
   }
 }));
 
+/** Điểm từng tiêu chí trong phiếu chấm (ô chưa chấm = null). */
+const cleanParts = (list) => (Array.isArray(list) && list.some((n) => Number.isFinite(n)) ? list.slice(0, 12).map((n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null)) : null);
+
 // Giáo viên chấm câu nói / câu viết: { scores: { [qid]: { points, comment } } } -> tính lại tổng điểm.
 router.put('/attempts/:attemptId/grade', requireAuth, staffOnly, asyncHandler(async (req, res) => {
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || attempt.status !== 'done') return res.status(404).json({ error: 'Không tìm thấy bài đã nộp' });
-  const exam = await db.find('mockExams', attempt.examId);
+  const exam = onlyDrawn(await db.find('mockExams', attempt.examId), attempt.questionIds);
   if (!exam) return res.status(404).json({ error: 'Đề thi đã bị xoá' });
   const manual = { ...(attempt.manual || {}) };
   const input = req.body && typeof req.body.scores === 'object' ? req.body.scores : {};
   Object.keys(input).slice(0, 500).forEach((qid) => {
     const v = input[qid];
     const n = v && v.points !== '' && v.points !== null ? Number(v.points) : NaN;
-    if (Number.isFinite(n)) manual[String(qid).slice(0, 40)] = { points: n, comment: str(v.comment, 1000), by: 'teacher', at: new Date().toISOString() };
+    if (Number.isFinite(n)) manual[String(qid).slice(0, 40)] = { points: n, comment: str(v.comment, 1000), by: 'teacher', at: new Date().toISOString(), ...(cleanParts(v.parts) ? { parts: cleanParts(v.parts) } : {}) };
     else delete manual[qid];
   });
   const g = grade(exam, attempt.answers || {}, manual);
@@ -686,7 +718,7 @@ router.post('/attempts/:attemptId/ai-grade', requireAuth, staffOnly, asyncHandle
   if (!aiGrader.isConfigured()) return res.status(400).json({ error: 'Chưa cài AI chấm: cần đặt OPENAI_API_KEY trên máy chủ (Railway).' });
   const attempt = await db.find('mockExamAttempts', req.params.attemptId);
   if (!attempt || attempt.status !== 'done') return res.status(404).json({ error: 'Không tìm thấy bài đã nộp' });
-  const exam = await db.find('mockExams', attempt.examId);
+  const exam = onlyDrawn(await db.find('mockExams', attempt.examId), attempt.questionIds);
   if (!exam) return res.status(404).json({ error: 'Đề thi đã bị xoá' });
   const manual = { ...(attempt.manual || {}) };
   const only = typeof req.body?.questionId === 'string' ? req.body.questionId : null;
@@ -788,3 +820,5 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
 module.exports = router;
 module.exports.grade = grade;
 module.exports.cleanSections = cleanSections;
+module.exports.drawQuestions = drawQuestions;
+module.exports.onlyDrawn = onlyDrawn;

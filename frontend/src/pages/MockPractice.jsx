@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Lightbulb, LogOut, MonitorPlay, Pause, Pin, Play, Repeat, Star, Timer, Trash2 } from 'lucide-react';
 import MockQuestion, { SKILL_LABELS } from '../components/MockQuestion';
 import { AudioBar, FontButtons, PassageCard, useFontScale, useStopwatch } from '../components/MockTools';
+import StudyText from '../components/StudyText';
 import { flatten } from './MockExamRoom';
 
 const SKILL_CN = { nghe: '听力', doc: '阅读', viet: '书写', noi: '口语' };
@@ -20,7 +21,7 @@ export function checkOne(q, given) {
  * Chế độ chữa bài: không tính giờ, không lưu điểm. Học viên làm từng câu, bấm "Đáp án" để xem đáp án
  * và lời giải của câu đó, hoặc "Hiện tất cả đáp án". Lưới số câu bên phải: đã làm / chưa làm / đánh dấu.
  */
-export default function MockPractice({ exam, onExit, onSwitchMode, onPresent }) {
+export default function MockPractice({ exam, onExit, onSwitchMode, onPresent, startAt = 0 }) {
   const flat = useMemo(() => flatten(exam.sections || []), [exam]);
   const storeKey = `mx_practice_${exam.id}`;
   const saved = useMemo(() => { try { return JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch { return {}; } }, [storeKey]);
@@ -28,7 +29,8 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent }) 
   const [flags, setFlags] = useState(saved.flags || []);
   const [revealed, setRevealed] = useState({});
   const [showAll, setShowAll] = useState(false);
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(startAt);
+  const [hintFor, setHintFor] = useState('');
   const [pinAudio, setPinAudio] = useState(true);
   const [pinPassage, setPinPassage] = useState(true);
   const [scale, changeScale] = useFontScale();
@@ -95,8 +97,9 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent }) 
           <div className="mx-panel mx-practice-q">
             <div className="mx-practice-q-head">
               <span>{item.section.title}{item.section.instruction ? ` · ${item.section.instruction}` : ''}</span>
+              {q.hints && !isOpen && <button type="button" className={`mx-answer-btn ${hintFor === q.id ? 'on' : ''}`} onClick={() => setHintFor((v) => (v === q.id ? '' : q.id))}>Gợi ý</button>}
               <button type="button" className={`mx-answer-btn ${isOpen ? 'on' : ''}`} onClick={() => setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))} disabled={showAll}>
-                {isOpen ? 'Ẩn đáp án' : 'Đáp án'}
+                {q.type === 'speak' ? (isOpen ? 'Ẩn bài mẫu' : 'Bài mẫu') : (isOpen ? 'Ẩn đáp án' : 'Đáp án')}
               </button>
             </div>
             <div className="mx-scale">
@@ -113,6 +116,7 @@ export default function MockPractice({ exam, onExit, onSwitchMode, onPresent }) 
                 onRecorded={async (blob) => setAnswer(URL.createObjectURL(blob))}
                 showClip
               />
+              {hintFor === q.id && !isOpen && <div className="mx-note-block"><StudyText text={q.hints} /></div>}
             </div>
             <div className="mx-footer">
               <button type="button" onClick={() => go(current - 1)} disabled={current === 0}><ChevronLeft size={15} /> Quay lại</button>

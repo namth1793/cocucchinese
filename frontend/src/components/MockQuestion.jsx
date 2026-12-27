@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, RotateCcw, Square, Star } from 'lucide-react';
 import useAuthMedia from '../utils/useAuthMedia';
 import { ClipButton, QuestionTranscript, WritingBox, countHan } from './MockTools';
+import StudyText, { Rubric, SelfRubric, parseRubric } from './StudyText';
 
 /** Ảnh / audio của đề: file trên máy chủ cần đăng nhập nên tải qua useAuthMedia. */
 export function MxImage({ src, className, alt = '' }) {
@@ -125,6 +126,7 @@ export default function MockQuestion({ number, question, section, value, onChang
   const useBank = q.type === 'choice' && !(q.options && q.options.length) && options.length > 0;
   const withImg = !useBank && options.some((o) => o.imageUrl);
   const given = review ? review.given : value;
+  const rubric = review ? parseRubric(q.criteria) : [];
 
   const stateOf = (key) => {
     if (!review) return given === key ? 'selected' : '';
@@ -136,7 +138,7 @@ export default function MockQuestion({ number, question, section, value, onChang
   const pick = (key) => { if (!review && onChange) onChange(given === key ? '' : key); };
 
   return (
-    <div className="mx-q">
+    <div className={`mx-q ${q.type === 'speak' ? 'mx-speakq' : ''}`}>
       <span className="mx-q-badge">Câu {number}</span>
       {onFlag && !review && (
         <button type="button" className={`mx-q-flag ${flagged ? 'on' : ''}`} onClick={onFlag} title="Đánh dấu để xem lại">
@@ -220,9 +222,10 @@ export default function MockQuestion({ number, question, section, value, onChang
           )}
           {q.transcript && <QuestionTranscript text={q.transcript} />}
           {q.explanation && <div className="mx-analysis"><div className="mx-note-title">🔎 Phân tích đáp án</div>{q.explanation}</div>}
-          {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div>{q.hints}</div>}
-          {q.criteria && <div className="mx-note-block"><div className="mx-note-title">📋 Tiêu chí chấm điểm</div>{q.criteria}</div>}
-          {q.sampleAnswer && <div className="mx-note-block sample"><div className="mx-note-title">📝 Bài mẫu tham khảo ({countHan(q.sampleAnswer)} chữ Hán)</div>{q.sampleAnswer}</div>}
+          {q.hints && <div className="mx-note-block"><div className="mx-note-title">💡 Gợi ý làm bài</div><StudyText text={q.hints} /></div>}
+          {rubric.length > 0 && (review.practice ? <SelfRubric id={q.id} items={rubric} /> : !gradeSlot && <Rubric items={rubric} parts={review.parts} />)}
+          {q.criteria && !rubric.length && <div className="mx-note-block"><div className="mx-note-title">📋 Tiêu chí chấm điểm</div>{q.criteria}</div>}
+          {q.sampleAnswer && <div className="mx-note-block sample"><div className="mx-note-title">📝 Bài mẫu tham khảo ({countHan(q.sampleAnswer)} chữ Hán)</div><StudyText text={q.sampleAnswer} /></div>}
           {gradeSlot}
         </div>
       )}

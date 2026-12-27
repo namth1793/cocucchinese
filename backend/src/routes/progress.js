@@ -164,6 +164,10 @@ router.get('/streak', requireAuth, asyncHandler(async (req, res) => {
  * nên mở nhiều tab hay gửi dồn cũng không thổi phồng được số giờ.
  */
 const MAX_PING_SECONDS = 90;
+/** File thuộc bài trên địa chỉ, hoặc đã được chuyển sang bài khác lúc học viên đang mở (tab cũ vẫn gửi bài cũ). */
+const sameOrMoved = async (req, page) => !!page && (page.lessonId === req.params.lessonId
+  || (!!page.lessonId && access.canAccessLesson(req.user, page.lessonId)));
+
 router.post('/:lessonId/ping', requireAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {
   const now = Date.now();
   const date = dateKey(new Date(now));
@@ -182,8 +186,8 @@ router.post('/:lessonId/ping', requireAuth, access.requireLessonAccess(), asyncH
   const pageId = String((req.body && req.body.timedPageId) || '');
   if (pageId && add) {
     const page = await db.find('htmlPages', pageId);
-    if (page && page.lessonId === lessonId) {
-      const prog = await db.getOrCreateProgress(req.user.id, lessonId);
+    if (await sameOrMoved(req, page)) {
+      const prog = await db.getOrCreateProgress(req.user.id, page.lessonId);
       const pageSeconds = prog.pageSeconds || {};
       await db.update('progress', prog.id, { pageSeconds: { ...pageSeconds, [pageId]: (pageSeconds[pageId] || 0) + add } });
     }
@@ -308,11 +312,11 @@ router.post('/:lessonId/complete-module', optionalAuth, access.requireLessonAcce
 router.post('/:lessonId/html-result', optionalAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {
   if (!req.user) return res.json(guestProgress(req.params.lessonId));
   const page = await db.find('htmlPages', String(req.body.htmlPageId || ''));
-  if (!page || page.lessonId !== req.params.lessonId) return res.status(404).json({ error: 'Không tìm thấy bài học' });
+  if (!(await sameOrMoved(req, page))) return res.status(404).json({ error: 'Không tìm thấy bài học' });
   const { score, max } = req.body;
   const ok = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
   if (!ok(score) || !ok(max) || max <= 0 || score > max) return res.status(400).json({ error: 'Điểm không hợp lệ' });
-  const prog = await db.getOrCreateProgress(req.user.id, req.params.lessonId);
+  const prog = await db.getOrCreateProgress(req.user.id, page.lessonId);
   const html = (prog.modules && prog.modules.html) || {};
   const percent = Math.round((score / max) * 100);
   const before = (html.pages && html.pages[page.id]) || {};
@@ -328,7 +332,7 @@ router.post('/:lessonId/html-result', optionalAuth, access.requireLessonAccess()
   }
   const pages = { ...html.pages, [page.id]: { ...before, score, max, percent, at: new Date().toISOString(), ...roadmapPart } };
   await db.update('progress', prog.id, { modules: { ...prog.modules, html: { pages } } });
-  res.json(await roadmap.lessonForUser(req.user.id, req.params.lessonId));
+  res.json(await roadmap.lessonForUser(req.user.id, page.lessonId));
 }));
 
 router.get('/:lessonId', optionalAuth, access.requireLessonAccess(), asyncHandler(async (req, res) => {

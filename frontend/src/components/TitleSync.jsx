@@ -22,11 +22,11 @@ const cache = new Map();
 
 async function titleFor(pathname) {
   if (FIXED[pathname.replace(/\/+$/, '')]) return FIXED[pathname.replace(/\/+$/, '')];
-  let m = pathname.match(/^\/lessons\/([^/]+)/);
+  let m = pathname.match(/^\/lessons\/([^/]+)(?:\/html\/([^/]+))?/);
   if (m) {
-    const key = 'l:' + m[1];
+    const key = `l:${m[1]}:${m[2] || ''}`;
     if (!cache.has(key)) {
-      cache.set(key, api.get(`/lessons/${encodeURIComponent(m[1])}/meta`)
+      cache.set(key, api.get(`/lessons/${encodeURIComponent(m[1])}/meta`, { params: m[2] ? { page: m[2] } : {} })
         .then(({ data }) => `${data.title} | ${data.courseName ? data.courseName + ' – ' : ''}HSK 360`)
         .catch(() => DEFAULT_TITLE));
     }

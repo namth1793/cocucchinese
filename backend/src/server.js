@@ -10,7 +10,7 @@ const morgan = require('morgan');
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const { seedIfEmpty } = require('./seed');
-const { lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { seedHskk6Exam, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -140,6 +140,8 @@ async function start() {
     await shrinkLevelCovers().catch((e) => console.error('[migrate] thu nhỏ ảnh bìa khoá lỗi:', e.message));
     await fixMisplacedExam().catch((e) => console.error('[migrate] chuyển phòng đề thi lỗi:', e.message));
     await moveCnnWriting().catch((e) => console.error('[migrate] chuyển bài luyện viết CNN lỗi:', e.message));
+    // Trước khi nạp bài viết: các bài viết Easy Steps link tới từng bài đã tách.
+    await require('./services/splitUnits').splitEasySteps().catch((e) => console.error('[migrate] tách bài Easy Steps lỗi:', e.message));
     await seedGrammarFolders().catch((e) => console.error('[migrate] tạo thư mục ngữ pháp lỗi:', e.message));
     await seedWorkbooks().catch((e) => console.error('[migrate] tạo sách bài tập HSK 4, 5 lỗi:', e.message));
     await seedBoyaCourses().catch((e) => console.error('[migrate] tạo mục sách Boyal lỗi:', e.message));
@@ -147,12 +149,14 @@ async function start() {
     await seedTutoringPosts().catch((e) => console.error('[migrate] nạp bài viết gia sư lỗi:', e.message));
     await seedTutoringAreaPosts().catch((e) => console.error('[migrate] nạp bài gia sư theo khu vực lỗi:', e.message));
     await seedDailyPosts().catch((e) => console.error('[migrate] nạp bài viết hằng ngày lỗi:', e.message));
+    await require('./services/splitUnits').renameEasySteps().catch((e) => console.error('[migrate] đổi tên bài Easy Steps lỗi:', e.message));
     await applyPostEdits().catch((e) => console.error('[migrate] chèn thêm đoạn vào bài viết lỗi:', e.message));
   } catch (e) {
     console.error('Khởi động thất bại (không thể chuẩn bị dữ liệu):', e);
     process.exit(1);
   }
   await lockExamSets().catch((e) => console.error('[migrate] khoá bộ đề lỗi:', e.message));
+  await seedHskk6Exam().catch((e) => console.error('[migrate] nạp đề HSKK 6 lỗi:', e.message));
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
   // Mail báo điểm + nhắc học khi nghỉ 3 ngày.
   require('./services/notifier').start();
@@ -167,6 +171,7 @@ async function start() {
     .then(renameBoyal).catch((e) => console.error('[migrate] đổi tên sách Boyal lỗi:', e.message));
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
     .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message))
+    .then(require('./services/splitUnits').redrawSplitCovers).catch((e) => console.error('[migrate] ảnh bìa Easy Steps lỗi:', e.message))
     .then(renameDeLesson).catch((e) => console.error('[migrate] đổi tên bài 的 地 得 lỗi:', e.message))
     .then(retitleExamLessons).catch((e) => console.error('[migrate] đổi tên bộ đề thi vào 10, THPT lỗi:', e.message))
     .then(rewriteExamPrep).catch((e) => console.error('[migrate] viết lại bài ôn thi vào 10, THPT lỗi:', e.message));
