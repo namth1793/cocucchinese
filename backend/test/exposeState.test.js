@@ -24,3 +24,11 @@ test('file không có gì cần sửa thì giữ nguyên từng byte', async () 
   const src = '<p>学汉语 · tiếng Trung</p>'.repeat(300);
   for (const size of [1, 50, 4096]) assert.strictEqual(await through(src, size), src);
 });
+
+test('file HSK 4 hiện tên bài theo giáo trình 3.0, phần bài khoá sách 2.0 giữ nguyên', async () => {
+  const page = (zh, vi, py, old) => `<title>HSK4 · Bài 1 · ${zh} · HSK360</title><div class="lt">Bài 1 · ${zh}<small>${vi} · HSK4 sách 2.0 + từ bổ sung HSK4 3.0</small></div>`
+    + `<h1>Bài 1 · ${zh} — ${vi}</h1><p><span class="py">${py}</span> · 40 từ sách 2.0${old} · 16 từ</p><b>课文 · 简单的爱情</b>${'<i>学</i>'.repeat(9000)}`;
+  const src = page('简单的爱情', 'Tình yêu giản đơn', 'Jiǎndān de àiqíng', '');
+  const want = page('我们来中国学习了', 'Chúng tôi đến Trung Quốc để học tập', 'Wǒmen lái Zhōngguó xuéxí le', ' (简单的爱情)');
+  for (const size of [61, 5000, 1e6]) assert.strictEqual(await through(src, size), want);
+});
