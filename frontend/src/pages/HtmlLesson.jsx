@@ -254,7 +254,7 @@ export default function HtmlLessonViewer() {
               <button type="button" disabled={!next} onClick={() => guard.leaveTo(`/lessons/${lessonId}/html/${next.id}`)} title="Phần sau"><ChevronRight size={18} /></button>
             </>
           )}
-          <button type="button" onClick={() => guard.leave(() => setReloadKey((k) => k + 1))} title="Tải lại"><RotateCw size={16} /></button>
+          <button type="button" className="html-viewer-reload" onClick={() => guard.leave(() => setReloadKey((k) => k + 1))} title="Tải lại"><RotateCw size={16} /></button>
         </div>
         <ResultActions saver={saver} />
       </div>
@@ -276,7 +276,6 @@ export default function HtmlLessonViewer() {
           className="html-viewer-frame"
         />
       )}
-      <p className="html-viewer-brand"><b>HSK360</b> · Dạy tận tâm, học thực chiến</p>
       {progress?.done && (
         <div className="result-notice is-saved" role="status">
           <span className="lesson-done-note">Bạn đã học xong bài này <Cups count={progress.cups} /> <Link to="/lo-trinh">Xem lộ trình</Link></span>

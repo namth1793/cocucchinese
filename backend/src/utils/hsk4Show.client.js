@@ -3,12 +3,12 @@
  *  1. Khi trình chiếu, mỗi lần chỉ hiện MỘT mục (một từ, một bài khoá, một điểm ngữ pháp, một câu hỏi), cỡ chữ tự
  *     phóng vừa màn hình; có thanh ◀ ▶ (hoặc phím mũi tên), bắt đầu từ mục đang đọc. Mục dài thì ▶ cuộn tiếp.
  *  2. Nút nổi "Trình chiếu", "拼音" không còn che chữ: 拼音 lên thanh đầu trang.
- *  3. Điện thoại: thanh đầu trang gọn còn một dòng, XP xuống phần giới thiệu.
+ *  3. Điện thoại: thanh đầu trang gọn còn một dòng: menu, tên bài, 拼音 (các nút khác ẩn ở phoneTidy.client.js).
  * Dùng chính các thẻ của file (không chép ra bản khác) nên nút nghe, câu hỏi, chấm điểm vẫn chạy như thường. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var view = $('view'), pm = $('pm'), pm2 = $('pm2'), fab = $('fab'), subs = $('subtabs'), tabs = $('maintabs');
-  var hdr = document.querySelector('.hdr'), hero = document.querySelector('.hero');
+  var hdr = document.querySelector('.hdr');
   if (window.__hskShow || !view || !pm || !pm2 || !fab || !subs || !tabs || !hdr) return;
   window.__hskShow = true;
 
@@ -18,12 +18,10 @@
   css.textContent = 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}'
     + '#pm2{display:none!important}'
     + '.hdr #fab{position:static;font-size:.85rem;padding:.3rem .6rem;border-radius:.8rem}'
-    + '.hskinfo{display:flex;gap:.5rem;margin:0 0 .6rem}'
     + '@media(max-width:700px){'
     + '.hdr{flex-wrap:nowrap;gap:.35rem;padding:.4rem .6rem}'
     + '.hdr .lt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}.hdr .lt small{display:none}'
     + '.hdr .ib,.hdr #fab{flex:none;padding:.3rem .5rem;font-size:.85rem}'
-    + 'body:not(.present) #pm{font-size:0}body:not(.present) #pm::before{content:"📽 Chiếu";font-size:.85rem}'
     + '.wrap{padding:.6rem .7rem 3rem}.hero h1{font-size:1.2rem;line-height:1.4}.hero p{font-size:.85rem;margin-bottom:.5rem}'
     + '.card{padding:.9rem .85rem;border-radius:1.1rem}'
     // Thẻ từ mới: chữ Hán lên trên, ví dụ rộng hết thẻ.
@@ -54,16 +52,6 @@
   document.head.appendChild(css);
 
   hdr.appendChild(fab);
-  // XP, sao: màn hình hẹp thì chuyển xuống phần giới thiệu, màn hình rộng thì để ở thanh đầu trang.
-  var pills = [].slice.call(hdr.querySelectorAll('.pill')), info = document.createElement('div');
-  info.className = 'hskinfo';
-  var narrow = window.matchMedia('(max-width:700px)');
-  function placePills() {
-    if (narrow.matches && hero) { pills.forEach(function (p) { info.appendChild(p); }); hero.appendChild(info); }
-    else { pills.forEach(function (p) { hdr.insertBefore(p, pm); }); if (info.parentNode) info.parentNode.removeChild(info); }
-  }
-  placePills();
-  if (narrow.addEventListener) narrow.addEventListener('change', placePills);
 
   var bar = document.createElement('div');
   bar.className = 'hsksbar';

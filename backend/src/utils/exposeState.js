@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Transform, pipeline } = require('stream');
+const { greenTheme } = require('./greenTheme');
 
 /**
  * Các chỗ sửa nhỏ trong file HTML lúc gửi đi. File gốc trên ổ đĩa không bị sửa.
@@ -15,6 +16,7 @@ const { Transform, pipeline } = require('stream');
  * 4. Tên cũ của trung tâm (BRAND) còn trong nhiều file: đổi hết thành HSK360. Mẫu dài đứng trước mẫu ngắn.
  * 5. Khuôn "Sách bài tập" HSK 4 màu đỏ: đổi bảng màu sang xanh như các bài khác (xem workbookTheme.css).
  * 6. Tên bài ở đầu file HSK 4 đổi theo giáo trình 3.0 (HSK4_NAMES). Phần "Bài khóa sách (2.0)" và "Bài giảng" giữ nguyên.
+ * 7. Khuôn màu cam đào, đỏ, trắng: đổi sang nền xanh (greenTheme.js).
  */
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
 const EDITS = [
@@ -123,16 +125,21 @@ function renameHsk4(html) {
     .replace(/<h1>Bài \d+ · (.*?) — [^<]*<\/h1><p><span class="py">[^<]*<\/span>( · \d+ từ sách 2\.0)/,
       (m, old, words) => `<h1>Bài ${no} · ${zh} — ${vi}</h1><p><span class="py">${py}</span>${words} (${old})`);
 }
-/** Giữ lại đoạn đầu file để sửa tên bài, phần sau cho chảy qua. */
-function hsk4Names() {
+/** Giữ lại đoạn đầu file để sửa tên bài và bảng màu, phần sau cho chảy qua. */
+function fixHead() {
   let head = Buffer.alloc(0);
   let done = false;
   const flushHead = () => {
     done = true;
     // Chỉ đọc đến chữ trọn vẹn cuối cùng: cắt ở dấu ">" để không bẻ đôi ký tự nhiều byte.
     const cut = head.lastIndexOf('>') + 1;
-    const renamed = renameHsk4(head.toString('utf8', 0, cut));
-    return renamed === null ? head : Buffer.concat([Buffer.from(renamed), head.subarray(cut)]);
+    const html = head.toString('utf8', 0, cut);
+    const theme = greenTheme(html);
+    let fixed = renameHsk4(html);
+    if (fixed === null && !theme) return head;
+    fixed = fixed === null ? html : fixed;
+    if (theme) fixed = fixed.replace('</title>', () => `</title>${theme}`);
+    return Buffer.concat([Buffer.from(fixed), head.subarray(cut)]);
   };
   return new Transform({
     transform(chunk, enc, cb) {
@@ -145,7 +152,7 @@ function hsk4Names() {
 }
 
 function exposeState(source) {
-  const steps = [hsk4Names(), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
+  const steps = [fixHead(), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];

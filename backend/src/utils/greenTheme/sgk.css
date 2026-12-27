@@ -1,0 +1,23 @@
+/* Khuôn "SGK" nền cam đào (HSK 3, HSK 4 2.0, YCT 1, Easy Steps 2) -> nền trời, nút xanh lá như các bài mới. */
+html:root{--bg:#EAF6FF;--surface:#fff;--surface2:#F7FBFF;--ink:#2B3A55;--mute:#5F6D83;--navy:#233B5D;--navy-d:#1A2D48;--red:#C00000;--red-d:#900000;
+--gold:#8CCFA0;--gold-d:#2E7D43;--gold-l:#E9F6ED;--line:#D7E6F2;--band:#fff;--band-ink:#2B3A55;--band-h:#233B5D;--topbar:#CEEBFC;--topbar-ink:#233B5D;--on-gold:#233B5D;
+--shadow:0 4px 0 #D3E6F5}
+html body{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60px 26px at 82% 9%,#fff 98%,transparent),radial-gradient(90px 34px at 88% 12%,#fff 98%,transparent),radial-gradient(60% 18% at 8% 108%,#8BD66E 98%,transparent),radial-gradient(55% 16% at 60% 112%,#6CC653 98%,transparent),radial-gradient(40% 12% at 100% 106%,#F6D85A 98%,transparent)}
+html body #top{background:rgba(206,235,252,.95);box-shadow:0 1px 0 #BFDDF0}
+html body #drawer{background:rgba(255,255,255,.75);border-right:2px solid #D3E6F5}
+html body #drawer .it.on,html body .tab.on,html body .grp.on,html body .lnav button.on,html body .gchip.on,html body .chip.on{background:#2E9E44;border-color:#237A34;color:#fff;box-shadow:0 4px 0 #237A34}
+html body .tab,html body .grp,html body .lnav button{background:#fff;border:2px solid #D3E0EF;color:#233B5D;box-shadow:0 3px 0 #D3E0EF}
+html body .lnav{background:rgba(255,255,255,.6);border:2px solid #E3ECF6}
+html body .band{border:2px solid #E3ECF6;box-shadow:0 4px 0 #D3E6F5}
+html body .sec{border:2px solid #E3ECF6;box-shadow:0 4px 0 #D3E6F5}
+html body .btn.red,html body #top .present{background:#2E9E44}
+html body .btn.red:hover{background:#237A34}
+html body #pyfab{background:#fff;color:#C00000;border:2px solid #D3E0EF}
+html body .hcard .bn,html body .drow.b .spk,html body #show .spk2.b{background:#2E9E44}
+html body #show{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body #show .sh .ttl{color:#233B5D}
+html body #gate{background:linear-gradient(#BFE4FB,#DDF1FF 55%,#F4FAFF) fixed}
+html body #gate .gtitle,html body #gate .gsub{color:#233B5D}
+html body #gate input{border-color:#D3E0EF}
+html body #gate .btn.red{background:#2E9E44}
