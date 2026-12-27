@@ -682,4 +682,26 @@ async function lockExamSets() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/** Đề HSKK 6 (HSK 3.0) kèm phần học cách làm: data/hskk6Exam1.json + tranh, giọng đọc ở seed-assets/exams/hskk-6-de-1. Chạy 1 lần. */
+async function seedHskk6Exam() {
+  const key = 'hskk6-exam-1-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const { cleanSections } = require('./routes/mockExams');
+  const data = JSON.parse(JSON.stringify(require('./data/hskk6Exam1.json')));
+  if (!(await db.find('mockExams', data.id))) {
+    const dir = path.join(__dirname, '..', 'seed-assets', 'exams', data.id);
+    const save = async (file, mime) => (await storage.saveMedia(fs.readFileSync(path.join(dir, file)), file, mime)).url;
+    for (const q of data.sections.flatMap((s) => s.questions)) {
+      if (q.image) q.imageUrl = await save(q.image, 'image/webp');
+      if (q.audio) q.audioUrl = await save(q.audio, 'audio/mpeg');
+    }
+    await db.insert('mockExams', {
+      ...data, sections: cleanSections(data.sections), room: 'hskk', hskLabel: 'HSKK 6', kind: 'questions', levelId: null,
+      allowPractice: true, published: true, order: (await db.all('mockExams')).length + 1
+    });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đã thêm đề HSKK 6`);
+}
+
+module.exports = { seedHskk6Exam, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
