@@ -6,6 +6,7 @@ import { SeoBox, SeoFields } from '../../components/GooglePreview';
 import AdminLessons from './AdminLessons';
 import AdminExamPapers from './AdminExamPapers';
 import LevelHtmlUploader from './LevelHtmlUploader';
+import { MENU_GROUP_OPTIONS } from '../../constants/menuGroups';
 import { LEVEL_TYPE_OPTIONS } from '../../constants/courseCategories';
 import CoverEditor from '../../components/CoverEditor';
 
@@ -27,7 +28,7 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
   }, [level]);
   const [form, setForm] = useState({
     workbookOf: '',
-    code: level.code, name: level.name, type: level.type, order: level.order ?? 1,
+    code: level.code, name: level.name, type: level.type, menuGroup: level.menuGroup || '', order: level.order ?? 1,
     price: typeof level.price === 'number' ? level.price : '',
     duration: level.duration || '', audience: level.audience || '', description: level.description || '',
     seoTitle: level.seoTitle || '', seoDescription: level.seoDescription || '',
@@ -74,6 +75,14 @@ function EditLevelForm({ level, onSaved, onCancel, onCoverChanged }) {
           {LEVEL_TYPE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         <span style={{ fontSize: 12, color: 'var(--muted)' }}>Sidebar sẽ tự sắp xếp cấp độ vào đúng mục/nhóm con dựa theo Loại đã chọn.</span>
+      </div>
+      <div className="form-field">
+        <label>Nhóm trên menu</label>
+        <select value={form.menuGroup} onChange={(e) => setForm({ ...form, menuGroup: e.target.value })}>
+          <option value="">Tự động theo tên và loại</option>
+          {MENU_GROUP_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+        <small className="lib-muted">Menu và trang Khoá học xếp sách vào nhóm này. Sách nhiều tập (cùng tên, khác số tập) tự gộp thành 1 dòng.</small>
       </div>
       <div className="form-field">
         <label>Thứ tự trong nhóm</label>

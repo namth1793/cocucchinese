@@ -188,7 +188,7 @@ export default function AdminCrud({ title, endpoint, fields, filterKey, filterOp
                 </div>
               ) : fld.type === 'select' || fld.type === 'boolean' ? (
                 <select value={form[fld.name] ?? ''} onChange={(e) => setForm({ ...form, [fld.name]: e.target.value })} required={fld.required}>
-                  <option value="">-- Chọn --</option>
+                  <option value="">{fld.emptyLabel || '-- Chọn --'}</option>
                   {(fld.type === 'boolean' ? [{ value: 'true', label: 'Có' }, { value: 'false', label: 'Không' }] : fld.options).map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
                   ))}
