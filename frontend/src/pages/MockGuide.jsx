@@ -26,7 +26,7 @@ function GuideCard({ f }) {
 }
 
 /** Bước 1 "Học cách làm": mỗi phần thi 1 tab, trên là hướng dẫn, dưới là các câu kèm bài mẫu. */
-export default function MockGuide({ exam, onExit, onPractice }) {
+export default function MockGuide({ exam, onExit, onPractice, backLabel = 'Về trang đề' }) {
   const [tab, setTab] = useState(0);
   const flat = flatten(exam.sections);
   const section = exam.sections[tab];
@@ -34,7 +34,7 @@ export default function MockGuide({ exam, onExit, onPractice }) {
   const go = (i) => { setTab(i); window.scrollTo(0, 0); };
   return (
     <div className="mx-guide mx-scope">
-      <button type="button" className="btn-secondary" onClick={onExit}><ArrowLeft size={15} /> Về trang đề</button>
+      <button type="button" className="btn-secondary" onClick={onExit}><ArrowLeft size={15} /> {backLabel}</button>
       <h1>Học cách làm · {exam.title}</h1>
       <div className="mx-guide-tabs" role="tablist">
         {exam.sections.map((s, i) => (

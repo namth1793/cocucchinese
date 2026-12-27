@@ -104,7 +104,7 @@ router.get('/:id/meta', asyncHandler(async (req, res) => {
   const [words, grammarPoints, siblings, posts] = await Promise.all([
     db.findWhere('words', (w) => w.lessonId === lesson.id),
     db.findWhere('grammarPoints', (g) => g.lessonId === lesson.id),
-    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false && ready(l)),
+    db.findWhere('lessons', (l) => l.levelId === level.id && l.published !== false && ready(l) && (level.examOnly !== true || !lesson.examId || !!l.examId)),
     // Bài viết đã đăng có link tới bài học này -> trang bài học link ngược lại.
     db.findWhere('posts', (p) => p.status === 'published' && String(p.content || '').includes(`/lessons/${lesson.id}`))
   ]);

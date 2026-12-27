@@ -483,7 +483,10 @@ router.get('/:id', optionalAuth, asyncHandler(async (req, res) => {
   const level = exam.levelId ? await db.find('levels', exam.levelId) : null;
   const doing = req.user ? (await db.findWhere('mockExamAttempts', (a) => a.userId === req.user.id && a.examId === exam.id && a.status === 'doing'))[0] : null;
   const intro = exam.introPostId ? await db.find('posts', exam.introPostId) : null;
+  // Bài học hướng dẫn của đề (lesson.examId): trang đề chỉ để 1 dòng link, không bày bài mẫu trước khi thi.
+  const lesson = (await db.findWhere('lessons', (l) => l.examId === exam.id && l.published !== false))[0];
   res.json(summary(exam, {
+    lessonId: lesson ? lesson.id : null,
     courseName: level ? level.name : '',
     introSlug: intro && intro.status === 'published' ? intro.slug : null,
     locked: !(await canTake(req.user, exam)),
