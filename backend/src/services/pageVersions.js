@@ -54,7 +54,7 @@ async function replaceFile(collection, item, file, originalName, extra = {}) {
 
 /**
  * Mở file để gửi cho học viên. query.ban = số phiên bản cũ muốn mở lại, query.moi = bỏ bài dở, làm bản mới.
- * Trả về { stream, head }; head là đoạn script chèn đầu file, SAU kho lưu dữ liệu của học viên.
+ * Trả về { stream, version, head }; head là đoạn script chèn đầu file, SAU kho lưu dữ liệu của học viên.
  */
 async function open(item, user, query) {
   const old = item.oldFiles || [];
@@ -71,7 +71,7 @@ async function open(item, user, query) {
     fresh: query.moi === '1',
     staff: access.isStaff(user) // người soạn bài luôn thấy bản vừa tải lên
   };
-  return { stream, head: `<script>${CLIENT.replace('var info = __INFO__;', () => `var info = ${JSON.stringify(info)};`)}</script>` };
+  return { stream, version, head: `<script>${CLIENT.replace('var info = __INFO__;', () => `var info = ${JSON.stringify(info)};`)}</script>` };
 }
 
 /** Dọn bản cũ quá hạn của mọi bài (gọi khi máy chủ khởi động và mỗi ngày). */

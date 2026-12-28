@@ -1,0 +1,6 @@
+/* Chữ và màu của bài mẫu "Bổ ngữ kết quả" cho bài ngữ pháp tải lên (xem grammarLayout.js). */
+html body{--lp:#2E9E44!important;--ls:#E6F5EA!important;--la:#E9A91C!important}
+html body .hz,html body .ty{font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+html body .opts[data-abc="1"]{counter-reset:abc}
+html body .opts[data-abc="1"]>button{counter-increment:abc}
+html body .opts[data-abc="1"]>button::before{content:counter(abc,upper-alpha);display:inline-block;width:1.6em;height:1.6em;margin-right:.5em;border-radius:50%;background:#233B5D;color:#fff;font:700 .8rem/1.6em "Be Vietnam Pro",system-ui,sans-serif;text-align:center;vertical-align:middle}
