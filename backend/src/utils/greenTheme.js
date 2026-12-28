@@ -15,6 +15,7 @@ const THEMES = [
   { css: css('ngay'), match: (title) => title.startsWith('HSK360 · Ngày tháng · Giờ') },
   { css: css('motngay'), match: (title, head) => title.startsWith('MỘT NGÀY CỦA TÔI') && head.includes('html,body{background:#fff') },
   { css: css('kiemtra'), match: (title) => /^HSK360 \| (Ôn tập tương tác|Bài kiểm tra 45 phút)/.test(title) },
+  { css: css('sbt3'), match: (title, head) => /--red:\s*#C0201A;[^}]*--brown:\s*#9B3A2A/.test(head) },
   { css: css('dethi'), match: (title, head) => head.includes('.sky{position:fixed') }
 ];
 // Trang bảng giá và đăng ký, không phải bài học (tên trung tâm ở đầu có thể là tên cũ, lúc này chưa đổi).

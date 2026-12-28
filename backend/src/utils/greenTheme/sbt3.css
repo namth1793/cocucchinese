@@ -1,0 +1,13 @@
+/* "Sách bài tập" HSK 3 vốn màu đỏ nâu: đổi bảng màu sang xanh, thanh đầu trang màu trời như các bài khác. */
+@media screen{
+html:root{--red:#23863A;--red2:#2E9E44;--brown:#1F7A34;--navy:#233B5D;--navy2:#2F5486;--cream:#E9F6ED;--ink:#2B3A55;--muted:#5F6D83;--line:#CFE3D8}
+html body>header,html body header{background:rgba(206,235,252,.94);border-bottom:2px solid #D3E6F5;box-shadow:none}
+html body .navbar{background:rgba(255,255,255,.7);border-top:0}
+html body .sechd{background:linear-gradient(90deg,#1F7A34,#2E9E44)}
+html body .tb.submit:hover{background:#1F7A34}
+html body .bank{background:#F6FBF8}
+html body .w .py,html body .ttl .tpy{color:#C00000}
+html body .chev,html body .wave{display:none}
+html body .bnav{background:none}
+html body .card{box-shadow:0 4px 0 #D3E6F5}
+}
