@@ -18,7 +18,7 @@ const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
 const { hasTeach, teachOf, strategyOf } = require('../services/examTeach');
-const { reviewKit, reviewPool, FIT } = require('../services/reviewKit');
+const { reviewKit, reviewPool, FIT, oldMedia } = require('../services/reviewKit');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -590,6 +590,13 @@ router.get('/:id/teach', optionalAuth, practiceExam, (req, res) => {
   return res.json(teach);
 });
 
+// Tranh, tiếng của đề khuôn cũ có phần thêm (services/reviewKit.js).
+router.get('/review-media/:paper/:file', (req, res) => {
+  const file = oldMedia(req.params.paper, req.params.file);
+  if (!file) return res.status(404).end();
+  return res.sendFile(file, { maxAge: '7d' });
+});
+
 // Câu cùng dạng ở các đề khác, cho nút "Luyện thêm 5 câu" trong file "Ôn đề trước khi thi".
 router.get('/:id/review-pool', asyncHandler(async (req, res) => {
   const pool = await reviewPool(req.params.id, { freeExam, publicUrls: guestUrls });
@@ -957,7 +964,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   const file = await pageVersions.open(exam, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
   const kit = await reviewKit(exam, file.stream, { freeExam, publicUrls: guestUrls });
-  return streamHtml(res, kit ? kit.stream : file.stream, file.head, { asIs: isReviewOnly(exam), tail: (isReviewOnly(exam) ? FIT : '') + (kit ? kit.tail : '') });
+  return streamHtml(res, kit ? kit.stream : file.stream, file.head, { asIs: isReviewOnly(exam) || Boolean(kit), tail: (isReviewOnly(exam) || kit ? FIT : '') + (kit ? kit.tail : '') });
 }));
 
 module.exports = router;
