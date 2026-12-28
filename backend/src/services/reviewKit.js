@@ -8,16 +8,19 @@ const { teachOf } = require('./examTeach');
  * Phần thêm cho file "Ôn đề trước khi thi" (khuôn đề HSK 3, HSK 4 của Bắc Nhã Books), chèn lúc gửi đi, file gốc không bị sửa:
  * kết quả có số câu đúng / sai / bỏ qua, nghe riêng từng câu, đáp án và giải thích ngay dưới câu, làm lại câu sai,
  * luyện thêm 5 câu cùng dạng lấy từ các đề khác cùng cấp (utils/reviewExtra.client.js), logo ở góc phải phía trên.
- * Muốn bật cho đề khác: soạn data/hsk34Set/teach/<đề phòng thi>.json rồi thêm 1 dòng ở KITS.
- * edits: chỗ gõ nhầm trong file của riêng đề đó.
+ * Lời giải, từ mới lấy ở data/hsk34Set/teach/<đề phòng thi>.json; đề chưa có file đó thì chỉ có đáp án, lời nghe, phiên âm.
+ * EDITS: chỗ gõ nhầm trong file của riêng một đề.
  */
-const KITS = {
-  'on-hsk3-de2': {
-    paper: 'hsk-3-de-2',
-    edits: [['（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huángěi túshūguǎn."}, blank:"hái"', '（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huán gěi túshūguǎn."}, blank:"huán"']]
-  }
+const PAPERS = 10;
+const LEVELS = ['hsk-3', 'hsk-4'];
+const EDITS = {
+  'on-hsk3-de2': [['（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huángěi túshūguǎn."}, blank:"hái"', '（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huán gěi túshūguǎn."}, blank:"huán"']]
 };
-const POOL_SIZE = 10;
+const idsOf = (level) => Array.from({ length: PAPERS }, (_, i) => `${level}-de-${i + 1}`);
+const KITS = Object.fromEntries(LEVELS.flatMap((level) => idsOf(level).map((paper) => {
+  const id = `on-${paper.replace(/^hsk-/, 'hsk').replace('de-', 'de')}`;
+  return [id, { level, paper, edits: EDITS[id] || [] }];
+})));
 
 const LOGO = `data:image/webp;base64,${fs.readFileSync(path.join(__dirname, '..', 'utils', 'reviewLogo.webp')).toString('base64')}`;
 const CLIENT = fs.readFileSync(path.join(__dirname, '..', 'utils', 'reviewExtra.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
@@ -42,11 +45,20 @@ function slimExam(exam) {
     title: (exam.title.match(/số \d+/) || [''])[0],
     sections: exam.sections.map((s) => ({
       id: s.id, skill: s.skill, part: s.part || s.title, audio: s.audioUrl || '', passage: s.passage || '',
-      study: (teach.sections[s.id] || {}).transcript || '', bank: slimOptions(s.sharedOptions),
-      qs: s.questions.map((q) => ({
-        id: q.id, type: q.type, prompt: q.prompt, img: q.imageUrl || '', options: slimOptions(q.options), answer: q.answer, sample: q.sampleAnswer || '',
-        from: q.audioStart, to: q.audioEnd, script: q.transcript || '', ...(teach.questions[q.id] ? { teach: teach.questions[q.id] } : {})
-      }))
+      study: (teach.sections[s.id] || {}).transcript || s.transcript || '', bank: slimOptions(s.sharedOptions),
+      qs: s.questions.map((q, i) => {
+        // Nhiều câu hỏi chung một đoạn nghe: câu sau nghe và xem lại cả đoạn, không chỉ mỗi câu hỏi.
+        const shared = i > 0 && /^问：/.test(q.transcript || '') ? s.questions[0] : null;
+        const lead = (x) => String(x || '').split(/\n(?=问：)/)[0];
+        const t = teach.questions[q.id];
+        const first = shared && teach.questions[shared.id];
+        return {
+          id: q.id, type: q.type, prompt: q.prompt, img: q.imageUrl || '', options: slimOptions(q.options), answer: q.answer, sample: q.sampleAnswer || '',
+          from: shared ? shared.audioStart : q.audioStart, to: q.audioEnd, script: shared ? `${lead(shared.transcript)}\n${q.transcript}` : q.transcript || '',
+          ...(q.minChars ? { long: true } : {}),
+          ...(t ? { teach: first && t.transcript ? { ...t, transcript: `${lead(first.transcript)}\n${t.transcript}` } : t } : {})
+        };
+      })
     }))
   };
 }
@@ -63,12 +75,10 @@ const kitOf = (exam) => (exam.reviewOnly && KITS[exam.id]) || null;
 async function reviewKit(exam, stream, { freeExam, publicUrls }) {
   const kit = kitOf(exam);
   if (!kit) return null;
-  const level = kit.paper.replace(/\d+$/, '');
-  const ids = Array.from({ length: POOL_SIZE }, (_, i) => `${level}${i + 1}`);
-  const exams = (await Promise.all(ids.map(freeExam))).filter(Boolean).map((e) => slimExam(publicUrls(e, e)));
-  const paper = exams.find((e) => e.id === kit.paper);
-  if (!paper) return null; // đề phòng thi bị khoá hoặc đã xoá: file chạy như bản gốc
-  const data = JSON.stringify({ paper, pool: exams.filter((e) => e !== paper), logo: LOGO }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const source = await freeExam(kit.paper);
+  if (!source) return null; // đề phòng thi bị khoá hoặc đã xoá: file chạy như bản gốc
+  const paper = slimExam(publicUrls(source, source));
+  const data = JSON.stringify({ level: kit.level, paper, pool: `/api/mock-exams/${kit.paper}/review-pool`, logo: LOGO }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   let out = stream;
   for (const pair of [...kit.edits, [START, `\n${HOOKS}${START}`]]) {
     const step = replaceFirst(pair.map((s) => Buffer.from(s)));
@@ -77,6 +87,14 @@ async function reviewKit(exam, stream, { freeExam, publicUrls }) {
   }
   out.on('close', () => stream.destroy());
   return { stream: out, tail: `\n<script>window.__hskKit=${data};</script>\n<script>${CLIENT}</script>` };
+}
+
+/** Các đề khác cùng cấp để luyện thêm câu cùng dạng. null: không phải đề có phần luyện. */
+async function reviewPool(paperId, { freeExam, publicUrls }) {
+  const level = LEVELS.find((l) => idsOf(l).includes(paperId));
+  if (!level) return null;
+  const list = await Promise.all(idsOf(level).filter((id) => id !== paperId).map(freeExam));
+  return list.filter(Boolean).map((e) => slimExam(publicUrls(e, e)));
 }
 
 /** Sửa phiên âm câu 64 đề HSK 3 số 2 trong phòng thi: 还 nghĩa là "trả" đọc huán, đề gốc in nhầm hái. Chạy 1 lần. */
@@ -91,4 +109,4 @@ async function fixPinyin() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { reviewKit, FIT, kitOf, slimExam, fixPinyin, KITS, START };
+module.exports = { reviewKit, reviewPool, FIT, kitOf, slimExam, fixPinyin, KITS, START };
