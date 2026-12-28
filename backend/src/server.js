@@ -174,7 +174,8 @@ async function start() {
   cleanOld();
   setInterval(cleanOld, 24 * 3600 * 1000).unref();
   // File bài học nạp sẵn: tải ở nền, lỗi đã được ghi log bên trong.
-  require('./services/lessonFiles').installLessonFiles()
+  require('./services/hsk1Swap').swapHsk1Files()
+    .then(() => require('./services/lessonFiles').installLessonFiles())
     .then(renameBoyal).catch((e) => console.error('[migrate] đổi tên sách Boyal lỗi:', e.message));
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
     .then(fillLessonCovers).then(redrawLessonCovers).catch((e) => console.error('[migrate] ảnh bìa bài học lỗi:', e.message))

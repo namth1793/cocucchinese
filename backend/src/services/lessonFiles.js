@@ -98,4 +98,4 @@ async function installLessonFiles(items = [...require('../data/lessonFiles'), ..
   }
 }
 
-module.exports = { installLessonFiles };
+module.exports = { installLessonFiles, download };
