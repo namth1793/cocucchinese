@@ -298,5 +298,23 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/aa724b6f4b2304b123dac5188697ee3a17385d94/lesson-files/luong-tu.html.gz',
     sha256: '4ed7c3df51d1d7fb375ce6ef80d55281ed90912516d675fac519d897dd476650',
     hide: []
+  },
+  {
+    key: 'ngu-phap-zhe-thay-the-v1',
+    lessonId: 'cf09bc54-3322-4815-a3ba-75af10a1f201',
+    replace: { id: '955522bd-69ab-42ed-92e8-584af52b6df2', version: 1 },
+    fileName: 'HSK360 Ngữ pháp 着.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/0c9274b49301b6a68a2106d02c9e26e083c94956/lesson-files/ngu-phap-zhe.html.gz',
+    sha256: '354c337517fec49017f5d93c781d8f71d417306b583eab184e392bffa17afbdc',
+    hide: []
+  },
+  {
+    key: 'ngu-phap-so-sanh-bi-thay-the-v1',
+    lessonId: '0f5e42bd-79f8-4c09-a6d3-9dae4e63e01e',
+    replace: { id: '908a4296-a4b2-47ff-9553-300be274cf32', version: 1 },
+    fileName: 'HSK360 So sánh 比.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/0c9274b49301b6a68a2106d02c9e26e083c94956/lesson-files/so-sanh-bi.html.gz',
+    sha256: '53f06827c55d23d2b56b5e7201ad505b73a949f7c9b92ebe4fd7b65c9a06942d',
+    hide: []
   }
 ];
