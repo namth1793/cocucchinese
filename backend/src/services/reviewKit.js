@@ -5,13 +5,14 @@ const { replaceFirst } = require('../utils/exposeState');
 const { teachOf } = require('./examTeach');
 
 /**
- * Phần thêm cho file "Ôn đề trước khi thi" (khuôn đề HSK 3, HSK 4 của Bắc Nhã Books), chèn lúc gửi đi, file gốc không bị sửa:
+ * Phần thêm cho file "Ôn đề trước khi thi" (khuôn đề HSK 3, HSK 4 của Bắc Nhã Books, bộ HSK 6), chèn lúc gửi đi, file gốc không bị sửa:
  * kết quả có số câu đúng / sai / bỏ qua, nghe riêng từng câu, đáp án và giải thích ngay dưới câu, làm lại câu sai,
  * luyện thêm 5 câu cùng dạng lấy từ các đề khác cùng cấp (utils/reviewExtra.client.js), logo ở góc phải phía trên.
  * Lời giải, từ mới lấy ở data/hsk34Set/teach/<đề phòng thi>.json; đề chưa có file đó thì chỉ có đáp án, lời nghe, phiên âm.
  * EDITS: chỗ gõ nhầm trong file của riêng một đề.
  */
-const PAPERS = 10;
+// Số đề phòng thi của từng cấp có phần luyện thêm.
+const PAPERS = { 'hsk-3': 10, 'hsk-4': 10, 'hsk-6': 5 };
 // Đề làm theo khuôn cũ (2 đề HSK 1, 1 đề HSK 3), mở được cả ở phòng thi. Câu hỏi, lời giải, tranh, tiếng để sẵn ở data/reviewOld/<paper>.
 const OLD_DIR = path.join(__dirname, '..', 'data', 'reviewOld');
 const OLD = {
@@ -20,11 +21,11 @@ const OLD = {
   // Câu 64 thiếu lượng từ: "吃了一（fāng）便面".
   '983a725e-6baa-41c4-bb27-ca973aca5fc0': { level: 'hsk-3', paper: 'hsk-3-on-cu', edits: [['"before":"今天午饭我只吃了一"', '"before":"今天午饭我只吃了一包"']] }
 };
-const LEVELS = ['hsk-3', 'hsk-4'];
+const LEVELS = Object.keys(PAPERS);
 const EDITS = {
   'on-hsk3-de2': [['（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huángěi túshūguǎn."}, blank:"hái"', '（　）给图书馆。", py:"Qǐng bǎ zhè běn shū huán gěi túshūguǎn."}, blank:"huán"']]
 };
-const idsOf = (level) => Array.from({ length: PAPERS }, (_, i) => `${level}-de-${i + 1}`);
+const idsOf = (level) => Array.from({ length: PAPERS[level] }, (_, i) => `${level}-de-${i + 1}`);
 const KITS = Object.fromEntries(LEVELS.flatMap((level) => idsOf(level).map((paper) => {
   const id = `on-${paper.replace(/^hsk-/, 'hsk').replace('de-', 'de')}`;
   return [id, { level, paper, edits: EDITS[id] || [] }];
@@ -55,16 +56,37 @@ showResults=(function(o){return function(a){o(a);if(__hx.onResult)__hx.onResult(
 updatePresentation=(function(o){return function(){o();if(presenting&&__hx.onPresent)__hx.onPresent(presentAnswerShown)}})(updatePresentation);
 `;
 
+// File HSK 6 là cả một bộ học (từ mới, luyện tập, kiểm tra): phần thêm chỉ gắn vào mục Thi thử, nơi làm liền 80 câu.
+const START_HSK6 = "\ndocument.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&PRES)togglePres(false)});\n";
+const HOOKS_HSK6 = `
+var __hx=window.__hskExam={app:true,answers:{},NUMS:Array.from({length:80},function(_,i){return i+1}),CONFIG:{maxScore:200,passScore:120},
+  key:function(n){return "ABCDEF".charAt(exQ(n).a)},isRight:function(n){return EX.a[n]===exQ(n).a},given:function(n){return EX.a[n]!=null},
+  score:function(){return (exSc(1,40)+exSc(41,80))*2.5},submitted:function(){return EX.ph===3&&S.main==="test"&&S.sub==="exam"},
+  used:function(){return (EX.u||0)+2400-Math.max(0,EX.t)},pause:function(){stopAudio();if(EA)EA.pause()},onAudio:function(){},
+  reset:function(){$("#exre").onclick()},copy:function(){$("#excp").onclick()},
+  groups:function(){return D.L.concat(D.R).map(function(g){return {id:g.id,from:g.n,to:g.n+g.q.length-1}})}};
+exRead=(function(o){return function(){EX.u=1800-Math.max(0,EX.t);o()}})(exRead);
+vExam=(function(o){return function(){o();if(EX.ph===3&&__hx.onResult)__hx.onResult()}})(vExam);
+`;
+const STARTS = {
+  'hsk-1': [START_HSK1, `\n${HOOKS_HSK1}${START_HSK1}`],
+  'hsk-3': [START, `\n${HOOKS}${START}`],
+  'hsk-4': [START, `\n${HOOKS}${START}`],
+  'hsk-6': [START_HSK6, `${START_HSK6}${HOOKS_HSK6}`]
+};
+
 const slimOptions = (list) => (list || []).map((o) => ({ k: o.key, t: o.text || '', ...(o.imageUrl ? { img: o.imageUrl } : {}) }));
 /** Đề phòng thi rút gọn cho phần luyện: dạng bài theo số thứ tự câu, giống nhau ở mọi đề cùng cấp. */
 function slimExam(exam) {
   const teach = teachOf(exam) || { sections: {}, questions: {} };
+  const whole = (exam.stages || []).find((x) => x.skill === 'nghe'); // HSK 6: cả phần nghe chung một file
   return {
     id: exam.id,
     title: (exam.title.match(/số \d+/) || [''])[0],
     sections: exam.sections.map((s) => ({
-      id: s.id, skill: s.skill, part: s.part || s.title, audio: s.audioUrl || '', passage: s.passage || '',
+      id: s.id, skill: s.skill, part: s.part || s.title, audio: s.audioUrl || (s.skill === 'nghe' && whole && whole.audioUrl) || '', passage: s.passage || '',
       study: (teach.sections[s.id] || {}).transcript || s.transcript || '', bank: slimOptions(s.sharedOptions),
+      ...(teach.sections[s.id] && teach.sections[s.id].words ? { teach: { words: teach.sections[s.id].words, grammar: teach.sections[s.id].grammar } } : {}),
       qs: s.questions.map((q, i) => {
         // Nhiều câu hỏi chung một đoạn nghe: câu sau nghe và xem lại cả đoạn, không chỉ mỗi câu hỏi.
         const shared = i > 0 && /^问：/.test(q.transcript || '') ? s.questions[0] : null;
@@ -73,7 +95,7 @@ function slimExam(exam) {
         const first = shared && teach.questions[shared.id];
         return {
           id: q.id, type: q.type, prompt: q.prompt, img: q.imageUrl || '', options: slimOptions(q.options), answer: q.answer, sample: q.sampleAnswer || '',
-          from: shared ? shared.audioStart : q.audioStart, to: q.audioEnd, script: shared ? `${lead(shared.transcript)}\n${q.transcript}` : q.transcript || '',
+          from: shared ? shared.audioStart : s.transcript && s.audioStart != null ? s.audioStart : q.audioStart, to: q.audioEnd, script: shared ? `${lead(shared.transcript)}\n${q.transcript}` : q.transcript || '',
           ...(q.minChars ? { long: true } : {}),
           ...(t ? { teach: first && t.transcript ? { ...t, transcript: `${lead(first.transcript)}\n${t.transcript}` } : t } : {})
         };
@@ -110,7 +132,7 @@ async function reviewKit(exam, stream, { freeExam, publicUrls }) {
   }
   const data = JSON.stringify({ level: kit.level, paper, pool: `/api/mock-exams/${kit.paper}/review-pool`, logo: LOGO }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   let out = stream;
-  for (const pair of [...(kit.edits || []), ...(OLD[exam.id] ? [[START_HSK1, `\n${HOOKS_HSK1}${START_HSK1}`]] : [[START, `\n${HOOKS}${START}`]])]) {
+  for (const pair of [...(kit.edits || []), STARTS[kit.level]]) {
     const step = replaceFirst(pair.map((s) => Buffer.from(s)));
     out.on('error', (e) => step.destroy(e));
     out = out.pipe(step);

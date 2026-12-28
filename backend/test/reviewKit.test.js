@@ -6,14 +6,14 @@ const path = require('node:path');
 const { KITS, OLD, START, slimExam, oldPaper, oldMedia, reviewPool } = require('../src/services/reviewKit');
 const items = require('../src/data/reviewFiles');
 
-const dir = path.join(__dirname, '../src/data/hsk34Set');
+const dirOf = (kit) => path.join(__dirname, '../src/data', kit.level === 'hsk-6' ? 'hsk6Set' : 'hsk34Set');
 
 test('đề ôn có phần thêm: có file gốc và đề phòng thi cùng nội dung', () => {
   Object.entries(KITS).forEach(([id, kit]) => {
     assert.ok(items.some((i) => i.exam.id === id), id);
-    assert.ok(fs.existsSync(path.join(dir, `${kit.paper}.json`)), kit.paper);
+    assert.ok(fs.existsSync(path.join(dirOf(kit), `${kit.paper}.json`)), kit.paper);
   });
-  assert.equal(Object.keys(KITS).length, 20);
+  assert.equal(Object.keys(KITS).length, 25);
   assert.match(START, /renderAll\(\)/);
 });
 
@@ -59,5 +59,20 @@ test('đề khuôn cũ lấy câu luyện thêm từ đề khác cùng cấp', a
   assert.deepEqual((await reviewPool('hsk-1-on-1', none)).map((e) => e.id), ['hsk-1-on-2']);
   const all = { freeExam: async (id) => ({ id, title: 'số 1', sections: [] }), publicUrls: (e) => e };
   assert.equal((await reviewPool('hsk-3-on-cu', all)).length, 10);
-  assert.equal(await reviewPool('hsk-6-de-1', none), null);
+  assert.equal(await reviewPool('hsk-5-de-1', none), null);
+});
+
+test('HSK 6: mỗi câu trắc nghiệm có lời giải, câu nghe nghe được từ đầu bài', () => {
+  [1, 2, 3, 4, 5].forEach((n) => {
+    const raw = require(`../src/data/hsk6Set/hsk-6-de-${n}.json`);
+    const paper = slimExam({ ...raw, stages: [{ skill: 'nghe', audioUrl: '/nghe.mp3' }] });
+    const qs = paper.sections.filter((s) => s.skill !== 'viet').flatMap((s) => s.qs.map((q) => ({ s, q })));
+    assert.equal(qs.length, 80);
+    qs.forEach(({ s, q }) => {
+      assert.ok(q.teach && q.teach.options, `${paper.id} ${q.id}`);
+      assert.ok((q.teach.words || s.teach.words).length, `${paper.id} ${q.id}`);
+      assert.ok((q.options.length ? q.options : s.bank).some((o) => o.k === q.answer), `${paper.id} ${q.id}`);
+      if (s.skill === 'nghe') assert.ok(s.audio && q.to - q.from > 15, `${paper.id} ${q.id}`);
+    });
+  });
 });
