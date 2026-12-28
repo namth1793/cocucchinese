@@ -162,6 +162,7 @@ async function start() {
   await seedHskk6Exam().catch((e) => console.error('[migrate] nạp đề HSKK 6 lỗi:', e.message));
   await seedHsk6Set().catch((e) => console.error('[migrate] nạp bộ đề HSK 6 lỗi:', e.message));
   await seedHsk34Set().catch((e) => console.error('[migrate] nạp bộ đề HSK 3, HSK 4 lỗi:', e.message));
+  await require('./services/reviewKit').fixPinyin().catch((e) => console.error('[migrate] sửa phiên âm đề HSK 3 số 2 lỗi:', e.message));
   await seedHskk6Lessons().catch((e) => console.error('[migrate] tạo bài hướng dẫn HSKK 6 lỗi:', e.message));
   app.listen(PORT, () => console.log(`Backend học tiếng Trung chạy tại http://localhost:${PORT}`));
   // Mail báo điểm + nhắc học khi nghỉ 3 ngày.

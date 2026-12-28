@@ -1237,7 +1237,7 @@
     {
      "id": "q64",
      "type": "text",
-     "prompt": "请把这本书（ hái ）给图书馆。",
+     "prompt": "请把这本书（ huán ）给图书馆。",
      "answer": "还",
      "points": 10,
      "transcript": "请把这本书还给图书馆。\n[py] Qǐng bǎ zhè běn shū huángěi túshūguǎn."
