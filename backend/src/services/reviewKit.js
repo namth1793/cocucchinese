@@ -51,6 +51,9 @@ function slimExam(exam) {
   };
 }
 
+/** Khuôn đề HSK 3, HSK 4: màn hình 401-1080px (iPhone Pro, Plus, Pro Max, iPad) cột đề nở theo nội dung nên tràn mép phải. */
+const FIT = '\n<style>@media(max-width:1080px){.layout:has(>.sheet){grid-template-columns:minmax(0,1fr)}.write-input{min-width:0}}</style>';
+
 const kitOf = (exam) => (exam.reviewOnly && KITS[exam.id]) || null;
 
 /**
@@ -88,4 +91,4 @@ async function fixPinyin() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { reviewKit, kitOf, slimExam, fixPinyin, KITS, START };
+module.exports = { reviewKit, FIT, kitOf, slimExam, fixPinyin, KITS, START };
