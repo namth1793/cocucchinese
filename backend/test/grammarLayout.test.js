@@ -2,16 +2,15 @@ const test = require('node:test');
 const assert = require('node:assert');
 const vm = require('node:vm');
 const db = require('../src/db');
-const { grammarTail, KEEP, TAIL } = require('../src/utils/grammarLayout');
+const { grammarTail, TAIL } = require('../src/utils/grammarLayout');
 
-test('chỉ bài ngữ pháp tải lên sau này mới xếp theo bài mẫu', async (t) => {
+test('chỉ bài ngữ pháp xếp theo bài mẫu, bản cũ đang làm dở thì giữ nguyên', async (t) => {
   t.mock.method(db, 'find', async (name, id) => (name === 'lessons' ? { id, levelId: id } : { id, type: id === 'np' ? 'GRAMMAR' : 'HSK' }));
-  const [old, version] = Object.entries(KEEP)[0];
   assert.strictEqual(await grammarTail({ id: 'moi', lessonId: 'np' }, 1), TAIL);
   assert.strictEqual(await grammarTail({ id: 'moi', lessonId: 'hsk2' }, 1), '');
   assert.strictEqual(await grammarTail({ id: 'moi', roomId: 'x' }, 1), '');
-  assert.strictEqual(await grammarTail({ id: old, lessonId: 'np' }, version), '');
-  assert.strictEqual(await grammarTail({ id: old, lessonId: 'np' }, version + 1), TAIL);
+  assert.strictEqual(await grammarTail({ id: 'cu', lessonId: 'np', version: 5 }, 5), TAIL);
+  assert.strictEqual(await grammarTail({ id: 'cu', lessonId: 'np', version: 5 }, 4), '');
 });
 
 /** Chạy script với danh sách phần của một file, trả về tên các phần sau khi xếp. */
