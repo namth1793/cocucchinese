@@ -58,6 +58,11 @@
       { id: 'n3', to: 32, trait: 'listen', name: 'Nghe phần 2: đoạn dài nhiều câu hỏi' }, { id: 'd1', to: 42, trait: 'bank', name: 'Đọc phần 1: điền từ' },
       { id: 'd2', to: 58, trait: 'read', name: 'Đọc phần 2: đọc đoạn văn' }, { id: 'd3', to: 64, trait: 'read', name: 'Đọc phần 3: chọn câu điền vào đoạn văn' },
       { id: 'v1', to: 69, trait: 'essay', name: 'Viết phần 1: đặt câu theo tranh' }, { id: 'v2', to: 70, trait: 'essay', name: 'Viết phần 2: viết đoạn văn' }
+    ],
+    'hsk-6': [
+      { id: 'n1', to: 8, trait: 'listen', name: 'Nghe phần 1: đoạn ngắn' }, { id: 'n2', to: 28, trait: 'listen', name: 'Nghe phần 2: đoạn văn' },
+      { id: 'n3', to: 40, trait: 'listen', name: 'Nghe phần 3: phỏng vấn' }, { id: 'd1', to: 50, trait: 'read', name: 'Đọc phần 1: điền từ' },
+      { id: 'd2', to: 60, trait: 'read', name: 'Đọc phần 2: điền câu' }, { id: 'd3', to: 80, trait: 'read', name: 'Đọc phần 3: đọc hiểu' }
     ]
   };
   var FORM = FORMS[KIT.level];
@@ -80,6 +85,7 @@
     exam.sections.forEach(function (sec) {
       sec.qs.forEach(function (q) {
         var n = Number(q.id.slice(1));
+        if (n > FORM[FORM.length - 1].to) return; // HSK 6: hai bài viết không nằm trong phần thi thử của file
         index[exam.id + ':' + n] = { key: exam.id + ':' + n, exam: exam, sec: sec, q: q, n: n, kind: kindOf(n), trait: TRAIT[kindOf(n)] };
       });
     });
@@ -100,7 +106,7 @@
   }
   var mine = function (n) { return index[KIT.paper.id + ':' + n]; };
   // Khuôn cũ: file trên web đã thay bằng đề khác thì lời giải không còn khớp, để file chạy như bản gốc.
-  if (X.key && !X.NUMS.every(function (n) { return X.QREG[n].card && X.key(n) === mine(n).q.answer; })) return;
+  if (X.key && !X.NUMS.every(function (n) { return (X.app || X.QREG[n].card) && mine(n) && X.key(n) === mine(n).q.answer; })) return;
 
   /* ---------- nghe từng câu ---------- */
   var player = new Audio();
@@ -166,8 +172,8 @@
     var o = optionsOf(it).filter(function (x) { return x.k === it.q.answer; })[0];
     return it.q.type === 'text' ? it.q.answer : it.q.answer + (o && o.t ? '. ' + o.t : '');
   }
-  function detail(it) {
-    var t = it.q.teach;
+  /** Từ mới, ngữ pháp để ở câu; bài nhiều câu hỏi của HSK 6 thì để chung cả bài. */
+  function detail(it, t) {
     if (!t) return '';
     var html = '';
     if (t.question) html += '<p><b>' + (it.trait === 'essay' ? 'Đề bài' : it.trait === 'type' || it.trait === 'bank' ? 'Dịch đề bài' : 'Câu hỏi') + ':</b> ' + mixed(t.question) + '</p>';
@@ -187,31 +193,51 @@
     }
     return html;
   }
-  /** Các ô dưới một câu đã có đáp án. */
-  function notes(it, open) {
+  /** Các ô dưới một câu đã có đáp án. own: chỉ phần riêng của câu, phần chung của cả bài đã hiện ở chỗ khác. */
+  function notes(it, open, own) {
     var t = it.q.teach || {};
     var script = lines(t.transcript || it.q.script);
-    var study = lines(it.sec.study);
+    var study = own ? '' : lines(it.sec.study);
     var vi = function (html) { return html.indexOf('rx-vi') >= 0; };
     var sample = lines(t.sample || it.q.sample);
-    return (it.trait === 'listen' ? fold('Lời nghe', script) : '') +
+    return (it.trait === 'listen' ? fold('Lời nghe', script || study) : '') +
       (it.trait === 'read' ? fold(vi(study || script) ? 'Dịch bài đọc' : 'Phiên âm bài đọc', study || script) : '') +
       (it.trait === 'bank' || it.trait === 'type' ? fold(vi(script) ? 'Phiên âm và dịch cả câu' : 'Phiên âm cả câu', script) : '') +
       (it.trait === 'essay' ? fold(it.q.long ? 'Bài mẫu' : 'Câu mẫu', sample, true) : '') +
-      fold('Giải thích, từ mới, ngữ pháp', detail(it), open);
+      fold(it.sec.teach ? 'Giải thích từng đáp án' : 'Giải thích, từ mới, ngữ pháp', detail(it, it.q.teach), open) +
+      (it.sec.teach && !own ? fold('Từ mới, ngữ pháp của bài', detail(it, it.sec.teach)) : '');
   }
 
   /* ---------- trong đề ---------- */
   var state = function (n) {
+    if (X.app) return !X.given(n) ? 'skip' : X.isRight(n) ? 'ok' : 'no';
     var r = X.QREG[n];
     if (r.kind === 'essay') return { T: 'ok', F: 'no', blank: 'skip', wait: 'wait' }[X.essayGrade(n)];
     return !X.answers[n] ? 'skip' : X.isRight(n) ? 'ok' : 'no';
   };
-  X.NUMS.forEach(function (n) {
+  if (!X.app) X.NUMS.forEach(function (n) {
     var html = clipBar(mine(n));
     if (html) X.QREG[n].card.querySelector('.q-head').insertAdjacentHTML('afterend', html);
   });
+  /** HSK 6: màn kết quả vẽ lại từ đầu mỗi lần mở, nên tìm lại ô của từng câu; câu điền chỗ trống không có ô riêng thì tạo. */
+  function appCards() {
+    X.QREG = {};
+    X.groups().forEach(function (g) {
+      var card = document.getElementById('p-' + g.id);
+      var rows = card.querySelectorAll(':scope>.fb');
+      for (var n = g.from; n <= g.to; n++) {
+        var spot = document.getElementById('q' + n);
+        if (!spot) { spot = make('div', 'rx-row'); spot.id = 'q' + n; rows[n - g.from].before(spot); spot.appendChild(rows[n - g.from]); }
+        X.QREG[n] = { card: spot };
+      }
+      var it = mine(g.from);
+      if (!it.sec.teach) return;
+      var box = make('div', 'rx-box rx-whole', fold(it.trait === 'listen' ? 'Lời nghe và dịch cả bài' : 'Phiên âm và dịch bài đọc', lines(it.sec.study)) + fold('Từ mới, ngữ pháp của bài', detail(it, it.sec.teach)));
+      X.QREG[g.from].card.before(box);
+    });
+  }
   function annotate() {
+    if (X.app) appCards();
     X.NUMS.forEach(function (n) {
       if (X.done && !X.done(n)) return;
       var card = X.QREG[n].card;
@@ -219,7 +245,7 @@
       var box = card.querySelector('.rx-box');
       if (!box) {
         box = make('div', 'rx-box');
-        box.innerHTML = notes(mine(n), s !== 'ok');
+        box.innerHTML = notes(mine(n), s !== 'ok', Boolean(X.app && mine(n).sec.teach));
         card.appendChild(box);
       }
       var more = box.querySelector('.rx-more');
@@ -257,9 +283,9 @@
       root = make('div', 'result on rx-sum');
       root.id = 'rxSum';
       watchSummary(root);
-      var old = document.getElementById('result');
+      var old = X.app ? document.querySelector('#view>.res') : document.getElementById('result');
       old.parentNode.insertBefore(root, old);
-      document.body.classList.add('rx-done');
+      if (X.app) old.hidden = true; else document.body.classList.add('rx-done');
     }
     root.innerHTML =
       '<h2>Kết quả làm bài: ' + KIT.level.replace('hsk-', 'HSK ') + ', ' + esc(KIT.paper.title.replace('số', 'đề số')) + '</h2>' +
@@ -267,6 +293,7 @@
         (by.no.length ? '<button type="button" class="btn" data-rx="wrong">Làm lại ' + by.no.length + ' câu sai</button>' : '') +
         (by.skip.length ? '<button type="button" class="btn" data-rx="skip">Làm ' + by.skip.length + ' câu bỏ qua</button>' : '') +
         (worst ? '<button type="button" class="btn" data-rx-kind="' + worst.id + '">Luyện thêm 5 câu dạng sai</button>' : '') +
+        (X.copy ? '<button type="button" class="btn" data-rx="copy">Chép kết quả gửi giáo viên</button>' : '') +
         '<button type="button" class="btn" data-rx="reset">Làm lại từ đầu</button></div>' +
       (by.wait.length ? '<p class="wait-note">Điểm tạm tính: còn ' + by.wait.length + ' câu viết chờ ' + (X.old ? 'thầy cô chấm' : 'em tự chấm') + '. <button type="button" class="btn" data-rx="grade">Chấm ngay</button></p>' : '') +
       '<div class="rx-top"><dl class="rx-facts">' +
@@ -280,10 +307,10 @@
           '<button type="button" class="btn" data-rx-kind="' + k.id + '">Luyện 5 câu</button></div>';
       }).join('') + '</div>' +
       '<details class="rx-fold"><summary>Cách chấm điểm</summary><div class="rx-in">' +
-        '<p>Mỗi phần ' + (KIT.level === 'hsk-1' ? 'Nghe, Đọc' : 'Nghe, Đọc, Viết') + ' tối đa 100 điểm. ' + (X.old ? 'Nghe, Đọc tính theo số câu đúng. Viết: câu 61 đến 65 mỗi câu 5 điểm, câu 66 đến 70 mỗi câu tối đa 15 điểm.'
+        '<p>Mỗi phần ' + (KIT.level === 'hsk-1' || X.app ? 'Nghe, Đọc' : 'Nghe, Đọc, Viết') + ' tối đa 100 điểm. ' + (X.old ? 'Nghe, Đọc tính theo số câu đúng. Viết: câu 61 đến 65 mỗi câu 5 điểm, câu 66 đến 70 mỗi câu tối đa 15 điểm.'
           : 'Điểm của phần bằng số câu đúng chia cho số câu của phần, nhân 100.') + '</p>' +
         '<p>Tổng tối đa ' + X.CONFIG.maxScore + ' điểm, từ ' + X.CONFIG.passScore + ' điểm là đạt. Câu bỏ qua không có điểm, cũng không bị trừ.</p>' +
-        (KIT.level === 'hsk-1' ? '' : X.old ? '<p>Câu 66 đến 70 thầy cô chấm ở bảng bên dưới, điểm sẽ tự cập nhật.</p>' : KIT.level === 'hsk-4' ? '<p>Phần Viết (câu 65 đến 70): em so với câu mẫu, bài mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p>'
+        (KIT.level === 'hsk-1' ? '' : X.app ? '<p>Hai bài viết và phần nói không tính vào điểm này, em luyện ở mục Luyện tập.</p>' : X.old ? '<p>Câu 66 đến 70 thầy cô chấm ở bảng bên dưới, điểm sẽ tự cập nhật.</p>' : KIT.level === 'hsk-4' ? '<p>Phần Viết (câu 65 đến 70): em so với câu mẫu, bài mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p>'
           : '<p>Câu 61 đến 65 phải viết đúng chữ Hán. Câu 66 đến 70 em so với câu mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p>') + '</div></details>';
   }
   X.onResult = function () {
@@ -350,6 +377,16 @@
     var all = Object.keys(index).map(function (k) { return index[k]; }).filter(function (it) { return it.kind === kind && it.exam !== KIT.paper; });
     var fresh = all.filter(function (it) { return !seen[it.key]; });
     if (fresh.length < ROUND) { all.forEach(function (it) { delete seen[it.key]; }); fresh = all; }
+    // HSK 6: một bài có nhiều câu hỏi, lấy trọn bài để chỉ phải nghe hoặc đọc một lần.
+    if (X.app) {
+      var first = fresh[Math.floor(Math.random() * fresh.length)];
+      var from = all.indexOf(all.filter(function (it) { return it.sec === first.sec; })[0]);
+      var set = all.slice(from, from + ROUND);
+      if (set.length < ROUND) set = all.slice(-ROUND);
+      set.forEach(function (it) { seen[it.key] = 1; });
+      try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch (e) { /* bỏ qua */ }
+      return set;
+    }
     var order = fresh.map(function (it) { return { it: it, r: Math.random() - (it.q.teach ? 1 : 0) }; }).sort(function (a, b) { return a.r - b.r; });
     var list = order.slice(0, ROUND).map(function (x) { return x.it; });
     list.forEach(function (it) { seen[it.key] = 1; });
@@ -396,6 +433,7 @@
     if (it.sec.passage) body += '<div class="passage-box"><span class="zh">' + esc(it.sec.passage) + '</span></div>';
     body += bankHtml(it);
     if (q.img) body += '<img class="rx-pic" src="' + esc(q.img) + '" alt="Tranh của câu hỏi">';
+    if (!q.prompt && it.trait === 'read' && it.n <= 60 && X.app) body += '<p class="rx-gap">Chọn đáp án cho chỗ trống (' + it.n + ')</p>';
     if (q.prompt) body += '<div class="q-prompt rx-prompt"><span class="zh">' + esc(q.prompt) + '</span></div>';
     if (q.type === 'text') {
       body += (q.long ? '<textarea class="write-input long" id="rxInput" rows="7" placeholder="Viết ít nhất 80 chữ"></textarea>'
@@ -458,7 +496,8 @@
 
   var items = function (want) { return X.NUMS.filter(function (n) { return state(n) === want; }).map(mine); };
   var ACTS = {
-    answers: function () { X.goTo(X.NUMS[0]); },
+    answers: X.app ? function () { document.getElementById('rxSum').nextElementSibling.nextElementSibling.scrollIntoView({ block: 'start' }); } : function () { X.goTo(X.NUMS[0]); },
+    copy: X.copy,
     wrong: function () { start('Làm lại câu sai', items('no')); },
     skip: function () { start('Làm câu bỏ qua', items('skip')); },
     grade: X.old ? function () { document.getElementById('manualGradeSection').scrollIntoView({ block: 'start' }); } : function () { X.goTo(X.NUMS.filter(function (n) { return state(n) === 'wait'; })[0]); },
@@ -507,35 +546,38 @@
   }, true);
 
   /* ---------- logo, kiểu chữ ---------- */
-  var bar = document.querySelector('.topbar-right');
+  var bar = document.querySelector(X.app ? '.hdr' : '.topbar-right');
   if (bar) bar.insertAdjacentHTML('beforeend', '<span class="rx-logo"><img src="' + KIT.logo + '" alt="HSK360" width="79" height="46"></span>');
 
   /* ---------- điện thoại: thanh nút cuộn theo trang, phiếu trả lời và đồng hồ nằm gọn ở đáy màn hình ---------- */
-  var phone = window.matchMedia('(max-width:640px)');
-  var dock = make('div', 'rx-dock');
-  var docked = [X.old ? 'sheetToggle' : 'fab', 'timer', 'btnPause'].map(function (id) { return document.getElementById(id); });
-  var spots = docked.map(function (e) { var mark = document.createComment(''); e.parentNode.insertBefore(mark, e); return mark; });
-  docked[0].insertBefore(make('span', 'rx-dock-name', 'Phiếu trả lời'), document.getElementById(X.old ? 'sheetToggleCount' : 'fabTxt'));
-  document.body.appendChild(dock);
-  function placeDock() {
-    docked.forEach(function (e, i) { if (phone.matches) dock.appendChild(e); else spots[i].parentNode.insertBefore(e, spots[i]); });
-    document.body.classList.toggle('rx-phone', phone.matches);
-    hideWhole();
+  if (!X.app) phoneDock();
+  function phoneDock() {
+    var phone = window.matchMedia('(max-width:640px)');
+    var dock = make('div', 'rx-dock');
+    var docked = [X.old ? 'sheetToggle' : 'fab', 'timer', 'btnPause'].map(function (id) { return document.getElementById(id); });
+    var spots = docked.map(function (e) { var mark = document.createComment(''); e.parentNode.insertBefore(mark, e); return mark; });
+    docked[0].insertBefore(make('span', 'rx-dock-name', 'Phiếu trả lời'), document.getElementById(X.old ? 'sheetToggleCount' : 'fabTxt'));
+    document.body.appendChild(dock);
+    function placeDock() {
+      docked.forEach(function (e, i) { if (phone.matches) dock.appendChild(e); else spots[i].parentNode.insertBefore(e, spots[i]); });
+      document.body.classList.toggle('rx-phone', phone.matches);
+      hideWhole();
+    }
+    // Qua phần nghe rồi thì cất thanh "Nghe cả bài" cho rộng chỗ đọc, trừ khi đang phát.
+    var firstRead = document.getElementById('q-' + (FORM.filter(function (k) { return k.trait === 'listen'; }).pop().to + 1));
+    var wholeOn = false;
+    X.onAudio(function (e) {
+      wholeOn = true; hideWhole();
+      if (!e.target.rxBound) { e.target.rxBound = true; e.target.addEventListener('pause', function () { wholeOn = false; hideWhole(); }); }
+    });
+    function hideWhole() {
+      var past = firstRead && firstRead.getClientRects().length && firstRead.getBoundingClientRect().top < window.innerHeight * 0.6;
+      document.body.classList.toggle('rx-past', Boolean(phone.matches && past && !wholeOn));
+    }
+    addEventListener('scroll', hideWhole, { passive: true });
+    if (phone.addEventListener) phone.addEventListener('change', placeDock); else phone.addListener(placeDock);
+    placeDock();
   }
-  // Qua phần nghe rồi thì cất thanh "Nghe cả bài" cho rộng chỗ đọc, trừ khi đang phát.
-  var firstRead = document.getElementById('q-' + (FORM.filter(function (k) { return k.trait === 'listen'; }).pop().to + 1));
-  var wholeOn = false;
-  X.onAudio(function (e) {
-    wholeOn = true; hideWhole();
-    if (!e.target.rxBound) { e.target.rxBound = true; e.target.addEventListener('pause', function () { wholeOn = false; hideWhole(); }); }
-  });
-  function hideWhole() {
-    var past = firstRead && firstRead.getClientRects().length && firstRead.getBoundingClientRect().top < window.innerHeight * 0.6;
-    document.body.classList.toggle('rx-past', Boolean(phone.matches && past && !wholeOn));
-  }
-  addEventListener('scroll', hideWhole, { passive: true });
-  if (phone.addEventListener) phone.addEventListener('change', placeDock); else phone.addListener(placeDock);
-  placeDock();
 
   // Khuôn cũ chưa có hai biến này.
   [['--fu', '1'], ['--brand-ink', '#fff']].forEach(function (v) {
@@ -588,5 +630,16 @@
       '.rx-old .qzone{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;max-height:none!important}.rx-old .listening-match-group .qzone .q{width:auto!important;min-width:0!important;max-width:none!important}.rx-old .fixed-task-split{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}.rx-old :is(.fixed-task-reference,.fixed-task-questions){position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;margin-bottom:12px}' +
       '.letters{display:flex!important;flex-wrap:nowrap;gap:6px}.cz-q .letters{flex:1}.letters .letter,.qzone.part-w1 .letters .letter{flex:1 1 0;min-width:0;max-width:56px;width:auto;height:46px}' +
       '.rx-clip{flex-wrap:nowrap;gap:8px;padding:6px 10px 6px 6px}.rx-clip-name{white-space:nowrap}.rx-clip input{flex:1 1 40px;min-width:40px}.rx-time{white-space:nowrap}}'
+  ].join('\n')));
+  // File HSK 6 đặt tên màu, nút khác hẳn: khai báo lại những gì phần thêm cần, chỉ trong các khối của phần thêm.
+  if (X.app) document.head.appendChild(make('style', '', [
+    ':root{--card:#fff;--bg1:#EAF6FF;--field:#F5FAFF;--field2:#F1F7FD;--line2:#D3E0EF;--line:#DDE8F3;--ink2:#5A6880;--ink3:#8A97AB;--brand:#2E9E44;--brand-d:#1F7A34;--ok:#1F7A34;--ok-l:#DFF3E4;--no:#C62828;--no-l:#FDE3E3}',
+    '.rx-sum,.rx-drill,.rx-box{--fu:1.08}.rx-sum{grid-column:1/-1;background:#fff;border:2px solid #E3ECF6;border-radius:1.5rem;padding:1.2rem 1.3rem;box-shadow:0 4px 0 #D3E6F5;min-width:0}.rx-sum h2{color:var(--navy)}#view>.res[hidden]{display:none}',
+    ':is(.rx-sum,.rx-drill,.rx-box) .btn{border:2px solid #D3E0EF;border-bottom-width:4px;background:#fff;color:var(--navy);border-radius:1rem;font:700 1rem/1.3 inherit;font-family:inherit;padding:10px 16px;min-height:44px;cursor:pointer}:is(.rx-sum,.rx-drill) .btn.primary{background:#2E7D32;border-color:#2E7D32;border-bottom-color:#1B5E20;color:#fff}',
+    '.rx-drill .zh,.rx-box .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.rx-py{font-family:"Be Vietnam Pro",Arial,sans-serif}.rx-page .q{border:2px solid #E3ECF6}.rx-page .passage-box{white-space:pre-line;font-size:20px}.rx-gap{font-weight:700;margin:0 0 10px}',
+    '.rx-page .opts{display:grid;gap:10px;margin:0}.rx-page .opts .opt{display:flex;gap:12px;align-items:baseline;width:100%;min-height:48px;font-size:20px;font-weight:500}.opt .L{font-weight:800;color:var(--brand-d)}.rx-page .opt.correct{background:var(--ok-l);border-color:var(--ok)}.rx-page .opt.wrong{background:var(--no-l);border-color:var(--no)}',
+    '.rx-page .letters{display:flex;gap:8px}.rx-page .letter{flex:1 1 0;max-width:64px;height:48px;border:2px solid #D3E0EF;border-radius:12px;background:#fff;font:700 18px inherit;color:var(--ink);cursor:pointer}.rx-page .bank-grid{grid-template-columns:1fr}',
+    '.rx-page .verdict{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700}.verdict.right{background:var(--ok-l);color:var(--ok)}.verdict.wrongv{background:var(--no-l);color:var(--no)}.rx-row{margin-top:10px}.rx-whole{margin:0 0 14px}.rx-in ul{margin-left:0}.hdr .rx-logo{order:3}',
+    '@media(max-width:640px){.exbar{position:sticky!important;top:4px!important;z-index:5;padding:.6rem .9rem}.exbar .btn2{padding:.45rem .8rem}.hdr{position:static;gap:6px 8px;padding:8px 12px}.hdr .lt{font-size:15px;line-height:1.3;min-width:0;flex:1 1 0}.hdr .lt small{display:none}.hdr .rx-logo{order:0}.hdr .rx-logo img{height:30px}.hdr .pill,.hdr>.ib:not(#menu){order:2}.hdr::after{content:"";order:1;flex:0 0 100%}.hero{margin:0!important;padding:8px 0!important}.hero h1{font-size:19px!important;margin:0 0 4px}.hero p{font-size:14px!important;margin:0}.hdr .pill{padding:4px 8px;font-size:13px}.rx-page .opts .opt{font-size:18px}.rx-page .passage-box{font-size:18px}}'
   ].join('\n')));
 }());
