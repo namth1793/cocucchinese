@@ -4,16 +4,16 @@
  * 1. Đưa file 2.0 về đúng trang của khoá HSK1 2.0 như khi bấm "Thay file": ai đang làm dở bản cũ thì làm nốt bản cũ.
  *    Bài làm và điểm học viên đã làm trên file nhầm đi theo.
  * 2. Dựng lại trang 3.0 cũ, đúng id cũ nên link đã gửi vẫn mở được.
- * 3. Ẩn trang nhầm (không xoá).
+ * 3. Bỏ trang nhầm, sau khi file của nó đã nằm ở khoá 2.0.
+ * Ổ đĩa máy chủ còn khoảng 1 GB, dưới mức đó "Thay file" bỏ hết bản cũ của mọi bài: file được dời chỗ thay vì chép thêm.
  * File nào admin đã tự thay, chuyển hoặc xoá trước đó thì không đụng vào.
  */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { pipeline } = require('stream/promises');
+const crypto = require('crypto');
 const db = require('../db');
 const storage = require('../storage');
-const pageVersions = require('./pageVersions');
 
 const FILES = 'https://raw.githubusercontent.com/namth1793/cocucchinese/d501068a30aa1a889d8b8c6d471c8c3d8e7e5d83/lesson-files';
 const ITEMS = [
@@ -76,6 +76,23 @@ async function moveWork(item, page) {
   }
 }
 
+const filePath = (page) => path.join(storage.root, 'html', page.id, page.fileKey);
+const hashOf = async (page) => {
+  const sum = crypto.createHash('sha256');
+  for await (const chunk of fs.createReadStream(filePath(page))) sum.update(chunk);
+  return sum.digest('hex');
+};
+
+/** Bỏ trang nhầm khi trang khoá 2.0 đang giữ đúng file đó, giống từng byte. */
+async function dropWrong(item) {
+  const wrong = await db.find('htmlPages', item.wrong);
+  const page = await db.find('htmlPages', item.page20);
+  if (!wrong || !page || page.movedFrom !== wrong.id || page.version !== 2) return;
+  if (await hashOf(wrong) !== await hashOf(page)) return;
+  await db.remove('htmlPages', wrong.id);
+  await storage.deleteHtmlPage(wrong.id);
+}
+
 async function toBook20(item) {
   const wrong = await db.find('htmlPages', item.wrong);
   if (!wrong || wrong.lessonId !== item.lesson30 || wrong.version !== 1) return null;
@@ -83,11 +100,15 @@ async function toBook20(item) {
   if (!page || page.lessonId !== item.lesson20) return null;
   if (page.movedFrom !== wrong.id) {
     if (page.version !== 1) return null;
-    const file = await storage.openHtmlPage(wrong.id, wrong.fileKey);
-    if (!file) throw new Error('không mở được file 2.0');
-    page = await withTemp(`${page.id}.html`, async (tmp) => {
-      await pipeline(file, fs.createWriteStream(tmp));
-      return pageVersions.replaceFile('htmlPages', page, { path: tmp, size: fs.statSync(tmp).size }, wrong.originalName, { movedFrom: wrong.id });
+    const now = new Date().toISOString();
+    const folder = path.join(storage.root, 'html', page.id);
+    fs.mkdirSync(folder, { recursive: true });
+    // Liên kết cứng: 2 trang dùng chung 1 file trên đĩa cho tới khi bỏ trang nhầm, tắt máy giữa chừng cũng không mất file.
+    fs.rmSync(path.join(folder, wrong.fileKey), { force: true });
+    fs.linkSync(filePath(wrong), path.join(folder, wrong.fileKey));
+    page = await db.update('htmlPages', page.id, {
+      fileKey: wrong.fileKey, originalName: wrong.originalName, size: wrong.size, version: page.version + 1, fileUpdatedAt: now, movedFrom: wrong.id,
+      oldFiles: [{ version: page.version, key: page.fileKey, replacedAt: now }, ...(page.oldFiles || [])]
     });
   }
   await moveWork(item, page);
@@ -110,12 +131,10 @@ async function restore30(item, html) {
 
 async function swap(item, download) {
   if (!(await db.find('lessons', item.lesson30)) || !(await db.find('lessons', item.lesson20))) return false;
-  // Ổ đĩa sắp đầy thì "Thay file" không giữ được bản cũ cho người đang làm dở: để lần khởi động sau.
-  if (!pageVersions.hasRoom()) throw new Error('ổ đĩa còn dưới 1 GB');
   const html = await download(item);
   const wrong = await toBook20(item);
   await restore30(item, html);
-  if (wrong) await db.update('htmlPages', wrong.id, { published: false, title: `(Đã chuyển sang HSK1 2.0) ${wrong.title}` });
+  if (wrong) await dropWrong(item);
   const { autoCoverLater } = require('./lessonCover');
   autoCoverLater(item.lesson30);
   autoCoverLater(item.lesson20);
@@ -123,6 +142,9 @@ async function swap(item, download) {
 }
 
 async function swapHsk1Files(download = (item) => require('./lessonFiles').download({ url: `${FILES}/hsk1-bai${item.no}.html.gz`, sha256: item.sha256 })) {
+  if (storage.mode !== 'local') return;
+  // Lần chạy đầu (28/12) chép bài 5-9 thành 2 bản: bỏ bản thừa trước để có chỗ.
+  for (const item of ITEMS) await dropWrong(item).catch((e) => console.error('[migrate] hsk1-swap dọn bản thừa lỗi:', e.message));
   for (const item of ITEMS) {
     const key = `hsk1-swap-bai${item.no}`;
     try {

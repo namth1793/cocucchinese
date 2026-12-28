@@ -10,8 +10,6 @@ process.env.UPLOAD_DIR = path.join(dir, 'up');
 delete process.env.DATABASE_URL;
 const db = require('../src/db');
 const storage = require('../src/storage');
-const pageVersions = require('../src/services/pageVersions');
-pageVersions.hasRoom = () => true;
 const { swapHsk1Files, ITEMS } = require('../src/services/hsk1Swap');
 
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -36,7 +34,16 @@ test('HSK 1 bài 5-15: file 2.0 về khoá 2.0, file 3.0 cũ trở lại, bài l
     await addPage(it.wrong, it.lesson30, `moi ${it.no}`);
     await addPage(it.page20, it.lesson20, `cu ${it.no}`);
   }
-  const [a, b] = ITEMS;
+  const [a, b, c] = ITEMS;
+  // Bài 7: lần chạy trước đã chép file sang và ẩn trang nhầm, còn bản thừa.
+  await db.insert('migrations', { key: 'hsk1-swap-bai7' });
+  await addPage(c.page30, c.lesson30, 'goc 7');
+  const tmp7 = path.join(dir, 'tmp7.html');
+  fs.writeFileSync(tmp7, 'moi 7');
+  const { key: key7 } = await storage.saveHtmlPage(c.page20, tmp7, 'a.html');
+  const cu7 = (await db.find('htmlPages', c.page20)).fileKey;
+  await db.update('htmlPages', c.page20, { version: 2, movedFrom: c.wrong, fileKey: key7, oldFiles: [{ version: 1, key: cu7 }] });
+  await db.update('htmlPages', c.wrong, { published: false });
   await db.update('htmlPages', b.page20, { version: 2 }); // admin đã tự thay file 2.0 của bài 6
   const resume = `__hsk360_resume:/api/html-pages/${a.wrong}/view`;
   await db.insert('htmlPageStates', { id: `u1_${a.wrong}`, userId: 'u1', htmlPageId: a.wrong, data: { [resume]: '{"v":1,"t":5}', diem: '7' } });
@@ -56,6 +63,8 @@ test('HSK 1 bài 5-15: file 2.0 về khoá 2.0, file 3.0 cũ trở lại, bài l
     assert.equal(await read(visible[visible.length - 1]), `goc ${it.no}`);
     const page = await db.find('htmlPages', it.page20);
     assert.equal(await read(page), it === b ? 'cu 6' : `moi ${it.no}`);
+    assert.equal(!!(await db.find('htmlPages', it.wrong)), it === b);
+    assert.equal(fs.existsSync(path.join(process.env.UPLOAD_DIR, 'html', it.wrong)), it === b);
     if (it !== b) assert.equal(await read({ id: page.id, fileKey: page.oldFiles[0].key }), `cu ${it.no}`);
   }
   const moved = (await db.find('htmlPageStates', `u1_${a.page20}`)).data;

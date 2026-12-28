@@ -171,10 +171,10 @@ async function start() {
   require('./services/tutorBooking').start();
   // Dọn bản cũ của các file HTML đã được thay.
   const cleanOld = () => require('./services/pageVersions').cleanOldFiles().catch((e) => console.error('Dọn file HTML cũ lỗi:', e.message));
-  cleanOld();
   setInterval(cleanOld, 24 * 3600 * 1000).unref();
   // File bài học nạp sẵn: tải ở nền, lỗi đã được ghi log bên trong.
   require('./services/hsk1Swap').swapHsk1Files()
+    .then(cleanOld) // sau khi swapHsk1Files trả lại chỗ trống: ổ đĩa thiếu chỗ thì bản cũ của mọi bài bị bỏ
     .then(() => require('./services/lessonFiles').installLessonFiles())
     .then(renameBoyal).catch((e) => console.error('[migrate] đổi tên sách Boyal lỗi:', e.message));
   fillLessonSeo().then(refreshLessonSeo).catch((e) => console.error('[migrate] viết mô tả bài học lỗi:', e.message))
