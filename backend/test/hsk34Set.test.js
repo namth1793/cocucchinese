@@ -45,8 +45,8 @@ for (const level of [3, 4]) for (let n = 1; n <= 10; n += 1) {
 
 const { teachOf, hasTeach, strategyOf, courseGuides } = require('../src/services/examTeach');
 
-test('HSK 3 đề 1: câu nào cũng có giải thích, từ mới, ngữ pháp, bản dịch; bài mẹo có đủ 8 dạng bài', () => {
-  const exam = { ...require('../src/data/hsk34Set/hsk-3-de-1.json') };
+[1, 2].forEach((no) => test(`HSK 3 đề ${no}: câu nào cũng có giải thích, từ mới, ngữ pháp, bản dịch; bài mẹo có đủ 8 dạng bài`, () => {
+  const exam = { ...require(`../src/data/hsk34Set/hsk-3-de-${no}.json`) };
   exam.sections = cleanSections(exam.sections);
   const t = teachOf(exam);
   exam.sections.forEach((s) => s.questions.forEach((q) => {
@@ -60,7 +60,7 @@ test('HSK 3 đề 1: câu nào cũng có giải thích, từ mới, ngữ pháp,
   const g = strategyOf(exam);
   assert.strictEqual(g.tabs.length, 9);
   g.tabs.slice(1).forEach((x) => assert.ok(t.questions[x.first] && x.text.includes('## Làm thử'), x.id));
-  assert.strictEqual(courseGuides('HSK3')[0].examId, exam.id);
-  assert.ok(!hasTeach({ id: 'hsk-3-de-2' }) && !strategyOf({ id: 'hsk-3-de-2' }));
+  assert.strictEqual(courseGuides('HSK3')[0].examId, 'hsk-3-de-1');
+  assert.ok(!hasTeach({ id: 'hsk-3-de-3' }) && !strategyOf({ id: 'hsk-3-de-3' }));
   assert.ok(!JSON.stringify(forStudent(exam)).includes('Vì sao'));
-});
+}));

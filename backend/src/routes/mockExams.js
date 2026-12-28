@@ -18,6 +18,7 @@ const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
 const { hasTeach, teachOf, strategyOf } = require('../services/examTeach');
+const { reviewKit } = require('../services/reviewKit');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -948,7 +949,8 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
   res.set('Content-Security-Policy', `frame-ancestors 'self' ${frontend.length ? frontend.join(' ') : '*'}`);
   const file = await pageVersions.open(exam, user, req.query);
   if (!file) return res.status(404).send('File không tồn tại.');
-  return streamHtml(res, file.stream, file.head, { asIs: isReviewOnly(exam) });
+  const kit = await reviewKit(exam, file.stream, { freeExam, publicUrls: guestUrls });
+  return streamHtml(res, kit ? kit.stream : file.stream, file.head, { asIs: isReviewOnly(exam), tail: kit ? kit.tail : '' });
 }));
 
 module.exports = router;

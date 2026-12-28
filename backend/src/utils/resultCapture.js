@@ -72,9 +72,10 @@ function openOutput(res) {
 /**
  * Gửi dần (file có thể rất nặng, không giữ hết trong RAM) rồi nối script nhận điểm ở cuối.
  * head: đoạn HTML chèn vào đầu file (vd. kho lưu dữ liệu của học viên), có thể bỏ trống.
+ * tail: đoạn nối vào cuối file, trước phần chấm điểm.
  * asIs: giữ nguyên giao diện của file, chỉ nối phần chấm điểm và giữ bài làm dở.
  */
-function streamHtml(res, stream, head, { asIs = false } = {}) {
+function streamHtml(res, stream, head, { asIs = false, tail = '' } = {}) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
     const out = openOutput(res);
@@ -97,7 +98,7 @@ function streamHtml(res, stream, head, { asIs = false } = {}) {
       if (!out.write(chunk)) { stream.pause(); out.once('drain', () => stream.resume()); }
     });
     stream.on('error', (e) => { console.error('Gửi file bài thi lỗi:', e.message); res.destroy(); resolve(); });
-    stream.on('end', () => { if (pending) flushHead(true); out.end(asIs ? TAIL : LOOK + TAIL); resolve(); });
+    stream.on('end', () => { if (pending) flushHead(true); out.end(tail + (asIs ? TAIL : LOOK + TAIL)); resolve(); });
     res.on('close', () => { stream.destroy(); resolve(); });
   });
 }

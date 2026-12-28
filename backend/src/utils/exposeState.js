@@ -159,4 +159,4 @@ function exposeState(source, page) {
   return steps[steps.length - 1];
 }
 
-module.exports = { exposeState };
+module.exports = { exposeState, replaceFirst };

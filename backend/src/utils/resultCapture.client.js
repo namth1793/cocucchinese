@@ -319,6 +319,9 @@
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('button,a,input[type=button],input[type=submit],[onclick],[role=button],label') : null;
     if (!el) return;
+    // Nút của phần "làm lại câu sai / luyện thêm" (reviewExtra.client.js) không làm lại cả đề,
+    // coi là làm lại thì cùng một kết quả bị ghi hai lần.
+    if (el.closest('.rx-drill,[data-rx]:not([data-rx=reset])')) return;
     var t = (textOf(el) || el.value || '').slice(0, 80);
     if (RESET.test(t)) { lastSent = ''; armedUntil = 0; }
     else if (SUBMIT.test(t) && t.length < 60) armedUntil = Date.now() + 20000;
