@@ -14,6 +14,7 @@ const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
 const { limitOf, lockExamSet } = require('../utils/examSetLock');
 const { exposeState } = require('../utils/exposeState');
+const { grammarTail } = require('../utils/grammarLayout');
 const seoWriter = require('../services/lessonSeoWriter');
 const { autoCoverLater } = require('../services/lessonCover');
 
@@ -220,7 +221,7 @@ router.get('/:id/view', asyncHandler(async (req, res) => {
     }
     return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')]), page), head + file.head + set.head);
   }
-  return streamHtml(res, exposeState(file.stream, page), head + file.head);
+  return streamHtml(res, exposeState(file.stream, page), head + file.head, { tail: await grammarTail(page, file.version) });
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).
