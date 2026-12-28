@@ -262,5 +262,14 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/fbfc3ba47b4433aebf79649d3ba6b6ad6839ebc2/lesson-files/ngu-phap-de-bai25.html.gz',
     sha256: '93db79d605387d5c0acc83c8d4b7c1f840edaabd547ada42787d0d84698b20e2',
     hide: []
+  },
+  {
+    key: 'ngu-phap-de-4-phan-luyen-tap-v1',
+    lessonId: '3fc05412-5620-459a-b123-210df45ab57f',
+    replace: { id: '65266e1b-535c-47ed-b493-9fb567006400', version: 3 },
+    fileName: 'HSK360 Ngữ pháp phân biệt 的 地 得.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/149bac119b659229b23b630b2195502d8a9fc124/lesson-files/ngu-phap-de-4-phan.html.gz',
+    sha256: '2f478ef7a137b152b0499608d4eb234db09f72d44005c337b646156e33304543',
+    hide: []
   }
 ];

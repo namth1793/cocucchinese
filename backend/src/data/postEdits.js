@@ -65,5 +65,10 @@ module.exports = [
     before: '8 dạng luyện tập và 15 câu dịch',
     replace: '14 dạng luyện tập và 15 câu dịch'
   },
+  {
+    key: 'post-edit-de-4-phan-luyen-tap', slug: DE,
+    before: '14 dạng luyện tập và 15 câu dịch',
+    replace: '4 phần luyện tập và 20 câu dịch'
+  },
   ...require('./boyaBookEdits')
 ];

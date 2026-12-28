@@ -873,4 +873,19 @@ async function fixGarbledTitles() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/** Bài 的 地 得: luyện tập rút còn 4 phần, dịch 20 câu, sửa lại lời giới thiệu cho khớp. */
+async function updateDeLessonIntro() {
+  const key = 'lesson-de-4-phan-luyen-tap-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const lesson = await db.find('lessons', '3fc05412-5620-459a-b123-210df45ab57f');
+  const before = '14 dạng luyện tập và 15 câu dịch';
+  if (lesson && String(lesson.content).includes(before)) {
+    const { hash } = require('./services/lessonSeoWriter');
+    const content = lesson.content.replace(before, '4 phần luyện tập và 20 câu dịch');
+    const auto = lesson.autoSeo || {};
+    await db.update('lessons', lesson.id, { content, ...(auto.content === hash(lesson.content) ? { autoSeo: { ...auto, content: hash(content) } } : {}) });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+module.exports = { updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
