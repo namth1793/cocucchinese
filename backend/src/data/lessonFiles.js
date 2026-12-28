@@ -280,5 +280,23 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/1e87cf3f68beec83001b2bf6a8ac9a2e20c7621a/lesson-files/ngu-phap-de-5-phan.html.gz',
     sha256: '4c801fd4ca50c71e0b709c91f99cdbc4419bc2c6948588aafce10984a644bafe',
     hide: []
+  },
+  {
+    key: 'ngu-phap-bo-ngu-xu-huong-thay-the-v1',
+    lessonId: 'c115485d-5067-491e-82d1-f3c074e62200',
+    replace: { id: '44f9047b-9df1-4255-b3f7-4c7b1be413a3', version: 1 },
+    fileName: 'HSK360 Bổ ngữ xu hướng.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/aa724b6f4b2304b123dac5188697ee3a17385d94/lesson-files/bo-ngu-xu-huong.html.gz',
+    sha256: '5931a6dfa21de7583a4f96db3054604504686078d898d38cb4199ec59ae9d879',
+    hide: []
+  },
+  {
+    key: 'ngu-phap-luong-tu-thay-the-v1',
+    lessonId: '6f9e52c6-b895-4fcc-b83f-59e2fca28bfa',
+    replace: { id: 'fa048049-367a-44e6-891b-81ec7805bab8', version: 1 },
+    fileName: 'HSK360 Lượng từ.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/aa724b6f4b2304b123dac5188697ee3a17385d94/lesson-files/luong-tu.html.gz',
+    sha256: '4ed7c3df51d1d7fb375ce6ef80d55281ed90912516d675fac519d897dd476650',
+    hide: []
   }
 ];
