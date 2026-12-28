@@ -1,0 +1,2893 @@
+{
+ "id": "hsk-1-on-1",
+ "title": "số 1",
+ "sections": [
+  {
+   "id": "n1",
+   "skill": "nghe",
+   "part": "Phần 1 · Câu 1–5",
+   "audio": "/api/mock-exams/review-media/hsk-1-on-1/nghe.m4a",
+   "passage": "",
+   "study": "",
+   "bank": [],
+   "qs": [
+    {
+     "id": "q1",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q1-a.webp"
+      },
+      {
+       "k": "B",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q1-b.webp"
+      },
+      {
+       "k": "C",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q1-c.webp"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 84.4,
+     "to": 91.4,
+     "script": "喝茶\n[py] Hē chá\n[vi] Uống trà",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Đang viết bài: không phải 喝"
+       },
+       {
+        "key": "B",
+        "text": "Đang cầm cốc uống: đúng, 喝茶"
+       },
+       {
+        "key": "C",
+        "text": "Đang ăn cơm: đó là 吃饭"
+       }
+      ],
+      "words": [
+       {
+        "zh": "喝",
+        "py": "hē",
+        "vi": "uống"
+       },
+       {
+        "zh": "茶",
+        "py": "chá",
+        "vi": "trà"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "喝 + đồ uống",
+        "use": "Uống gì. Ăn thì dùng 吃.",
+        "example": "我喝茶。\n[py] Wǒ hē chá.\n[vi] Tôi uống trà."
+       }
+      ],
+      "transcript": "喝茶\n[py] Hē chá\n[vi] Uống trà"
+     }
+    },
+    {
+     "id": "q2",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q2-a.webp"
+      },
+      {
+       "k": "B",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q2-b.webp"
+      },
+      {
+       "k": "C",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q2-c.webp"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "from": 104.4,
+     "to": 111.9,
+     "script": "做午饭\n[py] Zuò wǔfàn\n[vi] Nấu bữa trưa",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Ông cụ đọc sách báo: đó là 看书"
+       },
+       {
+        "key": "B",
+        "text": "Chiếc đồng hồ: bẫy, 午 dễ làm ta nghĩ tới giờ giấc"
+       },
+       {
+        "key": "C",
+        "text": "Người đàn ông nấu ăn: đúng, 做午饭"
+       }
+      ],
+      "words": [
+       {
+        "zh": "做",
+        "py": "zuò",
+        "vi": "làm, nấu"
+       },
+       {
+        "zh": "午饭",
+        "py": "wǔfàn",
+        "vi": "bữa trưa"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "做 + 饭",
+        "use": "Nấu cơm, nấu bữa.",
+        "example": "他做午饭。\n[py] Tā zuò wǔfàn.\n[vi] Anh ấy nấu bữa trưa."
+       }
+      ],
+      "transcript": "做午饭\n[py] Zuò wǔfàn\n[vi] Nấu bữa trưa"
+     }
+    },
+    {
+     "id": "q3",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q3-a.webp"
+      },
+      {
+       "k": "B",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q3-b.webp"
+      },
+      {
+       "k": "C",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q3-c.webp"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 125,
+     "to": 134,
+     "script": "两个面包\n[py] Liǎng ge miànbāo\n[vi] Hai cái bánh mì",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Hai cái ghế: đó là 椅子"
+       },
+       {
+        "key": "B",
+        "text": "Hai cái bánh mì: đúng, 两个面包"
+       },
+       {
+        "key": "C",
+        "text": "Hai quả trứng: đó là 鸡蛋"
+       }
+      ],
+      "words": [
+       {
+        "zh": "两",
+        "py": "liǎng",
+        "vi": "hai (đứng trước lượng từ)"
+       },
+       {
+        "zh": "个",
+        "py": "gè",
+        "vi": "cái, chiếc"
+       },
+       {
+        "zh": "面包",
+        "py": "miànbāo",
+        "vi": "bánh mì"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "两 + lượng từ + danh từ",
+        "use": "Đếm hai cái thì dùng 两, không dùng 二.",
+        "example": "两个面包\n[py] Liǎng ge miànbāo\n[vi] Hai cái bánh mì"
+       }
+      ],
+      "transcript": "两个面包\n[py] Liǎng ge miànbāo\n[vi] Hai cái bánh mì"
+     }
+    },
+    {
+     "id": "q4",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q4-a.webp"
+      },
+      {
+       "k": "B",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q4-b.webp"
+      },
+      {
+       "k": "C",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q4-c.webp"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "from": 146.9,
+     "to": 156.8,
+     "script": "在房间学习\n[py] Zài fángjiān xuéxí\n[vi] Học bài ở trong phòng",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Ngồi học bên bàn, có đèn: đúng, 在房间学习"
+       },
+       {
+        "key": "B",
+        "text": "Mấy người ngồi xem cùng nhau: không phải học"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái xem điện thoại: đó là 看手机"
+       }
+      ],
+      "words": [
+       {
+        "zh": "在",
+        "py": "zài",
+        "vi": "ở"
+       },
+       {
+        "zh": "房间",
+        "py": "fángjiān",
+        "vi": "phòng"
+       },
+       {
+        "zh": "学习",
+        "py": "xuéxí",
+        "vi": "học"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "在 + nơi chốn + động từ",
+        "use": "Làm gì ở đâu: nơi chốn đứng trước động từ.",
+        "example": "我在房间学习。\n[py] Wǒ zài fángjiān xuéxí.\n[vi] Tôi học bài ở trong phòng."
+       }
+      ],
+      "transcript": "在房间学习\n[py] Zài fángjiān xuéxí\n[vi] Học bài ở trong phòng"
+     }
+    },
+    {
+     "id": "q5",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q5-a.webp"
+      },
+      {
+       "k": "B",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q5-b.webp"
+      },
+      {
+       "k": "C",
+       "t": "",
+       "img": "/api/mock-exams/review-media/hsk-1-on-1/q5-c.webp"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "from": 169.8,
+     "to": 179.1,
+     "script": "漂亮的衣服\n[py] Piàoliang de yīfu\n[vi] Bộ quần áo đẹp",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Các món ăn: đó là 菜"
+       },
+       {
+        "key": "B",
+        "text": "Đĩa hoa quả: đó là 水果"
+       },
+       {
+        "key": "C",
+        "text": "Chiếc váy: đúng, 漂亮的衣服"
+       }
+      ],
+      "words": [
+       {
+        "zh": "漂亮",
+        "py": "piàoliang",
+        "vi": "đẹp"
+       },
+       {
+        "zh": "衣服",
+        "py": "yīfu",
+        "vi": "quần áo"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "tính từ + 的 + danh từ",
+        "use": "“Cái… như thế nào”.",
+        "example": "漂亮的衣服\n[py] Piàoliang de yīfu\n[vi] Bộ quần áo đẹp"
+       }
+      ],
+      "transcript": "漂亮的衣服\n[py] Piàoliang de yīfu\n[vi] Bộ quần áo đẹp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "skill": "nghe",
+   "part": "Phần 2 · Câu 6–10",
+   "audio": "/api/mock-exams/review-media/hsk-1-on-1/nghe.m4a",
+   "passage": "",
+   "study": "",
+   "bank": [],
+   "qs": [
+    {
+     "id": "q6",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "三月",
+       "py": "sānyuè"
+      },
+      {
+       "k": "B",
+       "t": "五个",
+       "py": "wǔ ge"
+      },
+      {
+       "k": "C",
+       "t": "星期天",
+       "py": "xīngqītiān"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "from": 226.1,
+     "to": 235.5,
+     "script": "今天星期几？\n[py] Jīntiān xīngqī jǐ?\n[vi] Hôm nay thứ mấy?",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Tháng ba: trả lời cho 几月"
+       },
+       {
+        "key": "B",
+        "text": "Năm cái: trả lời cho 几个"
+       },
+       {
+        "key": "C",
+        "text": "Chủ nhật: đúng, hỏi thứ thì trả lời 星期……"
+       }
+      ],
+      "words": [
+       {
+        "zh": "今天",
+        "py": "jīntiān",
+        "vi": "hôm nay"
+       },
+       {
+        "zh": "星期",
+        "py": "xīngqī",
+        "vi": "thứ, tuần"
+       },
+       {
+        "zh": "几",
+        "py": "jǐ",
+        "vi": "mấy"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "星期几",
+        "use": "Hỏi thứ mấy.",
+        "example": "今天星期几？\n[py] Jīntiān xīngqī jǐ?\n[vi] Hôm nay thứ mấy?"
+       }
+      ],
+      "transcript": "今天星期几？\n[py] Jīntiān xīngqī jǐ?\n[vi] Hôm nay thứ mấy?"
+     }
+    },
+    {
+     "id": "q7",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "上课",
+       "py": "shàngkè"
+      },
+      {
+       "k": "B",
+       "t": "书店",
+       "py": "shūdiàn"
+      },
+      {
+       "k": "C",
+       "t": "大学生",
+       "py": "dàxuéshēng"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 248.3,
+     "to": 258.2,
+     "script": "你现在在哪儿？\n[py] Nǐ xiànzài zài nǎr?\n[vi] Bây giờ bạn ở đâu?",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Đi học: là việc làm, không phải nơi chốn"
+       },
+       {
+        "key": "B",
+        "text": "Hiệu sách: đúng, 哪儿 hỏi nơi chốn"
+       },
+       {
+        "key": "C",
+        "text": "Sinh viên: trả lời cho “là ai”"
+       }
+      ],
+      "words": [
+       {
+        "zh": "现在",
+        "py": "xiànzài",
+        "vi": "bây giờ"
+       },
+       {
+        "zh": "在",
+        "py": "zài",
+        "vi": "ở"
+       },
+       {
+        "zh": "哪儿",
+        "py": "nǎr",
+        "vi": "đâu"
+       },
+       {
+        "zh": "书店",
+        "py": "shūdiàn",
+        "vi": "hiệu sách"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "在 + 哪儿",
+        "use": "Hỏi ai, cái gì ở đâu.",
+        "example": "你在哪儿？\n[py] Nǐ zài nǎr?\n[vi] Bạn ở đâu?"
+       }
+      ],
+      "transcript": "你现在在哪儿？\n[py] Nǐ xiànzài zài nǎr?\n[vi] Bây giờ bạn ở đâu?"
+     }
+    },
+    {
+     "id": "q8",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "没有",
+       "py": "méiyǒu"
+      },
+      {
+       "k": "B",
+       "t": "不知道",
+       "py": "bù zhīdào"
+      },
+      {
+       "k": "C",
+       "t": "六点十分",
+       "py": "liù diǎn shí fēn"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "from": 271.1,
+     "to": 281.9,
+     "script": "请问你有时间吗？\n[py] Qǐngwèn nǐ yǒu shíjiān ma?\n[vi] Xin hỏi bạn có thời gian không?",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Không có: đúng, 有……吗 trả lời bằng 有 hoặc 没有"
+       },
+       {
+        "key": "B",
+        "text": "Không biết: không hợp, hỏi về thời gian của chính mình"
+       },
+       {
+        "key": "C",
+        "text": "Sáu giờ mười: bẫy, đó là trả lời cho 几点"
+       }
+      ],
+      "words": [
+       {
+        "zh": "请问",
+        "py": "qǐngwèn",
+        "vi": "xin hỏi"
+       },
+       {
+        "zh": "有",
+        "py": "yǒu",
+        "vi": "có"
+       },
+       {
+        "zh": "时间",
+        "py": "shíjiān",
+        "vi": "thời gian"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "有……吗",
+        "use": "Hỏi “có… không”. Phủ định là 没有.",
+        "example": "你有时间吗？\n[py] Nǐ yǒu shíjiān ma?\n[vi] Bạn có thời gian không?"
+       }
+      ],
+      "transcript": "请问你有时间吗？\n[py] Qǐngwèn nǐ yǒu shíjiān ma?\n[vi] Xin hỏi bạn có thời gian không?"
+     }
+    },
+    {
+     "id": "q9",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "没关系",
+       "py": "méi guānxi"
+      },
+      {
+       "k": "B",
+       "t": "非常好",
+       "py": "fēicháng hǎo"
+      },
+      {
+       "k": "C",
+       "t": "很好看",
+       "py": "hěn hǎokàn"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 294.8,
+     "to": 305,
+     "script": "她的中文怎么样？\n[py] Tā de Zhōngwén zěnmeyàng?\n[vi] Tiếng Trung của cô ấy thế nào?",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Không sao: trả lời cho 对不起"
+       },
+       {
+        "key": "B",
+        "text": "Rất tốt: đúng, 怎么样 hỏi mức độ"
+       },
+       {
+        "key": "C",
+        "text": "Rất đẹp: 好看 dùng cho hình thức, không dùng cho tiếng Trung"
+       }
+      ],
+      "words": [
+       {
+        "zh": "中文",
+        "py": "zhōngwén",
+        "vi": "tiếng Trung"
+       },
+       {
+        "zh": "怎么样",
+        "py": "zěnmeyàng",
+        "vi": "thế nào"
+       },
+       {
+        "zh": "非常",
+        "py": "fēicháng",
+        "vi": "rất"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "……怎么样",
+        "use": "Hỏi cái gì đó thế nào.",
+        "example": "她的中文怎么样？\n[py] Tā de Zhōngwén zěnmeyàng?\n[vi] Tiếng Trung của cô ấy thế nào?"
+       }
+      ],
+      "transcript": "她的中文怎么样？\n[py] Tā de Zhōngwén zěnmeyàng?\n[vi] Tiếng Trung của cô ấy thế nào?"
+     }
+    },
+    {
+     "id": "q10",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "十个",
+       "py": "shí ge"
+      },
+      {
+       "k": "B",
+       "t": "不好吃",
+       "py": "bù hǎochī"
+      },
+      {
+       "k": "C",
+       "t": "在饭店",
+       "py": "zài fàndiàn"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "from": 317.9,
+     "to": 328.6,
+     "script": "你吃几个饺子？\n[py] Nǐ chī jǐ ge jiǎozi?\n[vi] Bạn ăn mấy cái sủi cảo?",
+     "teach": {
+      "options": [
+       {
+        "key": "A",
+        "text": "Mười cái: đúng, 几个 hỏi số lượng"
+       },
+       {
+        "key": "B",
+        "text": "Không ngon: trả lời cho 怎么样"
+       },
+       {
+        "key": "C",
+        "text": "Ở quán ăn: trả lời cho 在哪儿"
+       }
+      ],
+      "words": [
+       {
+        "zh": "吃",
+        "py": "chī",
+        "vi": "ăn"
+       },
+       {
+        "zh": "饺子",
+        "py": "jiǎozi",
+        "vi": "sủi cảo"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "几 + lượng từ",
+        "use": "Hỏi “mấy”, thường cho số nhỏ.",
+        "example": "你吃几个饺子？\n[py] Nǐ chī jǐ ge jiǎozi?\n[vi] Bạn ăn mấy cái sủi cảo?"
+       }
+      ],
+      "transcript": "你吃几个饺子？\n[py] Nǐ chī jǐ ge jiǎozi?\n[vi] Bạn ăn mấy cái sủi cảo?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "skill": "nghe",
+   "part": "Phần 3 · Câu 11–15",
+   "audio": "/api/mock-exams/review-media/hsk-1-on-1/nghe.m4a",
+   "passage": "",
+   "study": "",
+   "bank": [
+    {
+     "k": "A",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-a.webp"
+    },
+    {
+     "k": "B",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-b.webp"
+    },
+    {
+     "k": "C",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-c.webp"
+    },
+    {
+     "k": "D",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-d.webp"
+    },
+    {
+     "k": "E",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-e.webp"
+    },
+    {
+     "k": "F",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/p3-f.webp"
+    }
+   ],
+   "qs": [
+    {
+     "id": "q11",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [],
+     "answer": "B",
+     "sample": "",
+     "from": 381.3,
+     "to": 391.9,
+     "script": "女：请坐！\n[py] Qǐng zuò!\n[vi] Nữ: Mời ngồi!\n男：谢谢！\n[py] Xièxie!\n[vi] Nam: Cảm ơn!",
+     "teach": {
+      "why": "请坐 (mời ngồi) là tranh B: cô gái đưa tay về phía cái ghế.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Người đàn ông đẩy xe hàng trong siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đưa tay mời ngồi vào ghế"
+       },
+       {
+        "key": "C",
+        "text": "Hai người bắt tay (tranh của câu ví dụ)"
+       },
+       {
+        "key": "D",
+        "text": "Bàn làm việc có máy tính"
+       },
+       {
+        "key": "E",
+        "text": "Chiếc đồng hồ"
+       },
+       {
+        "key": "F",
+        "text": "Bát mì"
+       }
+      ],
+      "words": [
+       {
+        "zh": "请",
+        "py": "qǐng",
+        "vi": "mời"
+       },
+       {
+        "zh": "坐",
+        "py": "zuò",
+        "vi": "ngồi"
+       },
+       {
+        "zh": "谢谢",
+        "py": "xièxie",
+        "vi": "cảm ơn"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "请 + động từ",
+        "use": "Mời ai làm gì, lịch sự.",
+        "example": "请坐！\n[py] Qǐng zuò!\n[vi] Mời ngồi!"
+       }
+      ],
+      "transcript": "女：请坐！\n[py] Qǐng zuò!\n[vi] Nữ: Mời ngồi!\n男：谢谢！\n[py] Xièxie!\n[vi] Nam: Cảm ơn!"
+     }
+    },
+    {
+     "id": "q12",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [],
+     "answer": "E",
+     "sample": "",
+     "from": 404.8,
+     "to": 420.1,
+     "script": "男：现在几点？\n[py] Xiànzài jǐ diǎn?\n[vi] Nam: Bây giờ mấy giờ?\n女：四点十分。\n[py] Sì diǎn shí fēn.\n[vi] Nữ: Bốn giờ mười phút.",
+     "teach": {
+      "why": "几点 và 四点十分 đều nói về giờ, chỉ tranh E có đồng hồ.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Người đàn ông đẩy xe hàng trong siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đưa tay mời ngồi vào ghế"
+       },
+       {
+        "key": "C",
+        "text": "Hai người bắt tay (tranh của câu ví dụ)"
+       },
+       {
+        "key": "D",
+        "text": "Bàn làm việc có máy tính"
+       },
+       {
+        "key": "E",
+        "text": "Chiếc đồng hồ"
+       },
+       {
+        "key": "F",
+        "text": "Bát mì"
+       }
+      ],
+      "words": [
+       {
+        "zh": "现在",
+        "py": "xiànzài",
+        "vi": "bây giờ"
+       },
+       {
+        "zh": "点",
+        "py": "diǎn",
+        "vi": "giờ"
+       },
+       {
+        "zh": "分",
+        "py": "fēn",
+        "vi": "phút"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "số + 点 + số + 分",
+        "use": "Nói giờ, phút.",
+        "example": "现在四点十分。\n[py] Xiànzài sì diǎn shí fēn.\n[vi] Bây giờ là bốn giờ mười."
+       }
+      ],
+      "transcript": "男：现在几点？\n[py] Xiànzài jǐ diǎn?\n[vi] Nam: Bây giờ mấy giờ?\n女：四点十分。\n[py] Sì diǎn shí fēn.\n[vi] Nữ: Bốn giờ mười phút."
+     }
+    },
+    {
+     "id": "q13",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [],
+     "answer": "A",
+     "sample": "",
+     "from": 433,
+     "to": 451.3,
+     "script": "女：你在做什么呢？\n[py] Nǐ zài zuò shénme ne?\n[vi] Nữ: Anh đang làm gì đấy?\n男：我在超市买东西呢。\n[py] Wǒ zài chāoshì mǎi dōngxi ne.\n[vi] Nam: Anh đang mua đồ ở siêu thị.",
+     "teach": {
+      "why": "超市 (siêu thị) và 买东西 (mua đồ) là tranh A.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Người đàn ông đẩy xe hàng trong siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đưa tay mời ngồi vào ghế"
+       },
+       {
+        "key": "C",
+        "text": "Hai người bắt tay (tranh của câu ví dụ)"
+       },
+       {
+        "key": "D",
+        "text": "Bàn làm việc có máy tính"
+       },
+       {
+        "key": "E",
+        "text": "Chiếc đồng hồ"
+       },
+       {
+        "key": "F",
+        "text": "Bát mì"
+       }
+      ],
+      "words": [
+       {
+        "zh": "超市",
+        "py": "chāoshì",
+        "vi": "siêu thị"
+       },
+       {
+        "zh": "买",
+        "py": "mǎi",
+        "vi": "mua"
+       },
+       {
+        "zh": "东西",
+        "py": "dōngxi",
+        "vi": "đồ, thứ"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "在……呢",
+        "use": "Việc đang diễn ra.",
+        "example": "我在超市买东西呢。\n[py] Wǒ zài chāoshì mǎi dōngxi ne.\n[vi] Anh đang mua đồ ở siêu thị."
+       }
+      ],
+      "transcript": "女：你在做什么呢？\n[py] Nǐ zài zuò shénme ne?\n[vi] Nữ: Anh đang làm gì đấy?\n男：我在超市买东西呢。\n[py] Wǒ zài chāoshì mǎi dōngxi ne.\n[vi] Nam: Anh đang mua đồ ở siêu thị."
+     }
+    },
+    {
+     "id": "q14",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [],
+     "answer": "F",
+     "sample": "",
+     "from": 464.3,
+     "to": 482.8,
+     "script": "男：你晚上想吃什么？\n[py] Nǐ wǎnshang xiǎng chī shénme?\n[vi] Nam: Buổi tối em muốn ăn gì?\n女：吃面条儿，怎么样？\n[py] Chī miàntiáor, zěnmeyàng?\n[vi] Nữ: Ăn mì, được không?",
+     "teach": {
+      "why": "面条儿 (mì) là tranh F.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Người đàn ông đẩy xe hàng trong siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đưa tay mời ngồi vào ghế"
+       },
+       {
+        "key": "C",
+        "text": "Hai người bắt tay (tranh của câu ví dụ)"
+       },
+       {
+        "key": "D",
+        "text": "Bàn làm việc có máy tính"
+       },
+       {
+        "key": "E",
+        "text": "Chiếc đồng hồ"
+       },
+       {
+        "key": "F",
+        "text": "Bát mì"
+       }
+      ],
+      "words": [
+       {
+        "zh": "晚上",
+        "py": "wǎnshang",
+        "vi": "buổi tối"
+       },
+       {
+        "zh": "想",
+        "py": "xiǎng",
+        "vi": "muốn"
+       },
+       {
+        "zh": "面条儿",
+        "py": "miàntiáor",
+        "vi": "mì"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "……，怎么样",
+        "use": "Nêu ý rồi hỏi người kia thấy sao.",
+        "example": "吃面条儿，怎么样？\n[py] Chī miàntiáor, zěnmeyàng?\n[vi] Ăn mì, được không?"
+       }
+      ],
+      "transcript": "男：你晚上想吃什么？\n[py] Nǐ wǎnshang xiǎng chī shénme?\n[vi] Nam: Buổi tối em muốn ăn gì?\n女：吃面条儿，怎么样？\n[py] Chī miàntiáor, zěnmeyàng?\n[vi] Nữ: Ăn mì, được không?"
+     }
+    },
+    {
+     "id": "q15",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [],
+     "answer": "D",
+     "sample": "",
+     "from": 495.9,
+     "to": 512.3,
+     "script": "男：房间里有电脑吗？\n[py] Fángjiān li yǒu diànnǎo ma?\n[vi] Nam: Trong phòng có máy tính không?\n女：有。\n[py] Yǒu.\n[vi] Nữ: Có.",
+     "teach": {
+      "why": "电脑 (máy tính) là tranh D.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Người đàn ông đẩy xe hàng trong siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đưa tay mời ngồi vào ghế"
+       },
+       {
+        "key": "C",
+        "text": "Hai người bắt tay (tranh của câu ví dụ)"
+       },
+       {
+        "key": "D",
+        "text": "Bàn làm việc có máy tính"
+       },
+       {
+        "key": "E",
+        "text": "Chiếc đồng hồ"
+       },
+       {
+        "key": "F",
+        "text": "Bát mì"
+       }
+      ],
+      "words": [
+       {
+        "zh": "房间",
+        "py": "fángjiān",
+        "vi": "phòng"
+       },
+       {
+        "zh": "里",
+        "py": "lǐ",
+        "vi": "trong"
+       },
+       {
+        "zh": "电脑",
+        "py": "diànnǎo",
+        "vi": "máy tính"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "nơi chốn + 有 + đồ vật",
+        "use": "Ở đâu có cái gì.",
+        "example": "房间里有电脑。\n[py] Fángjiān li yǒu diànnǎo.\n[vi] Trong phòng có máy tính."
+       }
+      ],
+      "transcript": "男：房间里有电脑吗？\n[py] Fángjiān li yǒu diànnǎo ma?\n[vi] Nam: Trong phòng có máy tính không?\n女：有。\n[py] Yǒu.\n[vi] Nữ: Có."
+     }
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "skill": "nghe",
+   "part": "Phần 4 · Câu 16–20",
+   "audio": "/api/mock-exams/review-media/hsk-1-on-1/nghe.m4a",
+   "passage": "",
+   "study": "",
+   "bank": [],
+   "qs": [
+    {
+     "id": "q16",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "很热",
+       "py": "hěn rè"
+      },
+      {
+       "k": "B",
+       "t": "下雪",
+       "py": "xià xuě"
+      },
+      {
+       "k": "C",
+       "t": "下雨",
+       "py": "xià yǔ"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "from": 580.4,
+     "to": 603.1,
+     "script": "今天天气不好，下雨了。\n[py] Jīntiān tiānqì bù hǎo, xiàyǔ le.\n[vi] Hôm nay thời tiết không tốt, mưa rồi.\n问：今天是什么天气？\n[py] Jīntiān shì shénme tiānqì?\n[vi] Hỏi: Hôm nay thời tiết thế nào?",
+     "teach": {
+      "question": "Hôm nay thời tiết thế nào?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Rất nóng: bài không nhắc tới"
+       },
+       {
+        "key": "B",
+        "text": "Có tuyết: bẫy, 下雪 gần giống 下雨"
+       },
+       {
+        "key": "C",
+        "text": "Có mưa: đúng, 下雨了"
+       }
+      ],
+      "words": [
+       {
+        "zh": "天气",
+        "py": "tiānqì",
+        "vi": "thời tiết"
+       },
+       {
+        "zh": "下雨",
+        "py": "xiàyǔ",
+        "vi": "mưa"
+       },
+       {
+        "zh": "下雪",
+        "py": "xiàxuě",
+        "vi": "tuyết rơi"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "câu + 了",
+        "use": "Tình hình mới thay đổi.",
+        "example": "下雨了。\n[py] Xiàyǔ le.\n[vi] Mưa rồi."
+       }
+      ],
+      "transcript": "今天天气不好，下雨了。\n[py] Jīntiān tiānqì bù hǎo, xiàyǔ le.\n[vi] Hôm nay thời tiết không tốt, mưa rồi.\n问：今天是什么天气？\n[py] Jīntiān shì shénme tiānqì?\n[vi] Hỏi: Hôm nay thời tiết thế nào?"
+     }
+    },
+    {
+     "id": "q17",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "做饭",
+       "py": "zuò fàn"
+      },
+      {
+       "k": "B",
+       "t": "学中文",
+       "py": "xué Zhōngwén"
+      },
+      {
+       "k": "C",
+       "t": "去外边玩",
+       "py": "qù wàibian wán"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 616,
+     "to": 644.1,
+     "script": "我今天晚上和同学一起学习中文。\n[py] Wǒ jīntiān wǎnshang hé tóngxué yìqǐ xuéxí Zhōngwén.\n[vi] Tối nay tôi học tiếng Trung cùng bạn học.\n问：说话人今晚做什么？\n[py] Shuōhuàrén jīnwǎn zuò shénme?\n[vi] Hỏi: Tối nay người nói làm gì?",
+     "teach": {
+      "question": "Tối nay người nói làm gì?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Nấu cơm: bài không nhắc tới"
+       },
+       {
+        "key": "B",
+        "text": "Học tiếng Trung: đúng, 学习中文"
+       },
+       {
+        "key": "C",
+        "text": "Ra ngoài chơi: bài không nhắc tới"
+       }
+      ],
+      "words": [
+       {
+        "zh": "同学",
+        "py": "tóngxué",
+        "vi": "bạn học"
+       },
+       {
+        "zh": "一起",
+        "py": "yìqǐ",
+        "vi": "cùng nhau"
+       },
+       {
+        "zh": "学习",
+        "py": "xuéxí",
+        "vi": "học"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "和 + người + 一起 + động từ",
+        "use": "Làm gì cùng với ai.",
+        "example": "我和同学一起学习。\n[py] Wǒ hé tóngxué yìqǐ xuéxí.\n[vi] Tôi học cùng bạn học."
+       }
+      ],
+      "transcript": "我今天晚上和同学一起学习中文。\n[py] Wǒ jīntiān wǎnshang hé tóngxué yìqǐ xuéxí Zhōngwén.\n[vi] Tối nay tôi học tiếng Trung cùng bạn học.\n问：说话人今晚做什么？\n[py] Shuōhuàrén jīnwǎn zuò shénme?\n[vi] Hỏi: Tối nay người nói làm gì?"
+     }
+    },
+    {
+     "id": "q18",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "家",
+       "py": "jiā"
+      },
+      {
+       "k": "B",
+       "t": "医院",
+       "py": "yīyuàn"
+      },
+      {
+       "k": "C",
+       "t": "学校",
+       "py": "xuéxiào"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "from": 656.9,
+     "to": 684.2,
+     "script": "我明天不忙，可以在家里休息。\n[py] Wǒ míngtiān bù máng, kěyǐ zài jiā li xiūxi.\n[vi] Ngày mai tôi không bận, có thể nghỉ ở nhà.\n问：说话人明天在哪里？\n[py] Shuōhuàrén míngtiān zài nǎli?\n[vi] Hỏi: Ngày mai người nói ở đâu?",
+     "teach": {
+      "question": "Ngày mai người nói ở đâu?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Nhà: đúng, 在家里休息"
+       },
+       {
+        "key": "B",
+        "text": "Bệnh viện: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Trường học: bài không nhắc tới"
+       }
+      ],
+      "words": [
+       {
+        "zh": "忙",
+        "py": "máng",
+        "vi": "bận"
+       },
+       {
+        "zh": "可以",
+        "py": "kěyǐ",
+        "vi": "có thể"
+       },
+       {
+        "zh": "休息",
+        "py": "xiūxi",
+        "vi": "nghỉ ngơi"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "可以 + động từ",
+        "use": "Có thể, được phép làm gì.",
+        "example": "我可以在家里休息。\n[py] Wǒ kěyǐ zài jiā li xiūxi.\n[vi] Tôi có thể nghỉ ở nhà."
+       }
+      ],
+      "transcript": "我明天不忙，可以在家里休息。\n[py] Wǒ míngtiān bù máng, kěyǐ zài jiā li xiūxi.\n[vi] Ngày mai tôi không bận, có thể nghỉ ở nhà.\n问：说话人明天在哪里？\n[py] Shuōhuàrén míngtiān zài nǎli?\n[vi] Hỏi: Ngày mai người nói ở đâu?"
+     }
+    },
+    {
+     "id": "q19",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "读书",
+       "py": "dúshū"
+      },
+      {
+       "k": "B",
+       "t": "唱歌",
+       "py": "chàng gē"
+      },
+      {
+       "k": "C",
+       "t": "买衣服",
+       "py": "mǎi yīfu"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "from": 697.2,
+     "to": 722.7,
+     "script": "这件衣服小了，我想买件新的。\n[py] Zhè jiàn yīfu xiǎo le, wǒ xiǎng mǎi jiàn xīn de.\n[vi] Bộ quần áo này chật rồi, tôi muốn mua cái mới.\n问：说话人想做什么？\n[py] Shuōhuàrén xiǎng zuò shénme?\n[vi] Hỏi: Người nói muốn làm gì?",
+     "teach": {
+      "question": "Người nói muốn làm gì?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Đọc sách: bài không nhắc tới"
+       },
+       {
+        "key": "B",
+        "text": "Hát: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Mua quần áo: đúng, 买件新的 là mua cái áo mới"
+       }
+      ],
+      "words": [
+       {
+        "zh": "件",
+        "py": "jiàn",
+        "vi": "chiếc (quần áo)"
+       },
+       {
+        "zh": "小",
+        "py": "xiǎo",
+        "vi": "nhỏ, chật"
+       },
+       {
+        "zh": "新",
+        "py": "xīn",
+        "vi": "mới"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "tính từ + 的",
+        "use": "Nói tắt, bỏ danh từ đã nhắc: 新的 là “cái mới”.",
+        "example": "我想买件新的。\n[py] Wǒ xiǎng mǎi jiàn xīn de.\n[vi] Tôi muốn mua cái mới."
+       }
+      ],
+      "transcript": "这件衣服小了，我想买件新的。\n[py] Zhè jiàn yīfu xiǎo le, wǒ xiǎng mǎi jiàn xīn de.\n[vi] Bộ quần áo này chật rồi, tôi muốn mua cái mới.\n问：说话人想做什么？\n[py] Shuōhuàrén xiǎng zuò shénme?\n[vi] Hỏi: Người nói muốn làm gì?"
+     }
+    },
+    {
+     "id": "q20",
+     "type": "choice",
+     "prompt": "",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "开车",
+       "py": "kāichē"
+      },
+      {
+       "k": "B",
+       "t": "坐火车",
+       "py": "zuò huǒchē"
+      },
+      {
+       "k": "C",
+       "t": "坐飞机",
+       "py": "zuò fēijī"
+      }
+     ],
+     "answer": "B",
+     "sample": "",
+     "from": 735.6,
+     "to": 763.9,
+     "script": "坐飞机太贵了，我坐火车去那儿吧。\n[py] Zuò fēijī tài guì le, wǒ zuò huǒchē qù nàr ba.\n[vi] Đi máy bay đắt quá, tôi đi tàu hỏa đến đó vậy.\n问：说话人怎么去那儿？\n[py] Shuōhuàrén zěnme qù nàr?\n[vi] Hỏi: Người nói đến đó bằng gì?",
+     "teach": {
+      "question": "Người nói đến đó bằng gì?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Lái xe: bài không nhắc tới"
+       },
+       {
+        "key": "B",
+        "text": "Đi tàu hỏa: đúng, 坐火车去"
+       },
+       {
+        "key": "C",
+        "text": "Đi máy bay: bẫy, có nhắc nhưng chê 太贵了"
+       }
+      ],
+      "words": [
+       {
+        "zh": "飞机",
+        "py": "fēijī",
+        "vi": "máy bay"
+       },
+       {
+        "zh": "火车",
+        "py": "huǒchē",
+        "vi": "tàu hỏa"
+       },
+       {
+        "zh": "贵",
+        "py": "guì",
+        "vi": "đắt"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "坐 + phương tiện + 去 + nơi chốn",
+        "use": "Đi đâu bằng gì.",
+        "example": "我坐火车去那儿。\n[py] Wǒ zuò huǒchē qù nàr.\n[vi] Tôi đi tàu hỏa đến đó."
+       }
+      ],
+      "transcript": "坐飞机太贵了，我坐火车去那儿吧。\n[py] Zuò fēijī tài guì le, wǒ zuò huǒchē qù nàr ba.\n[vi] Đi máy bay đắt quá, tôi đi tàu hỏa đến đó vậy.\n问：说话人怎么去那儿？\n[py] Shuōhuàrén zěnme qù nàr?\n[vi] Hỏi: Người nói đến đó bằng gì?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d21",
+   "skill": "doc",
+   "part": "Phần 1 · Câu 21–25",
+   "audio": "",
+   "passage": "",
+   "study": "",
+   "bank": [
+    {
+     "k": "A",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-a.webp"
+    },
+    {
+     "k": "B",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-b.webp"
+    },
+    {
+     "k": "C",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-c.webp"
+    },
+    {
+     "k": "D",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-d.webp"
+    },
+    {
+     "k": "E",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-e.webp"
+    },
+    {
+     "k": "F",
+     "t": "",
+     "img": "/api/mock-exams/review-media/hsk-1-on-1/r1-f.webp"
+    }
+   ],
+   "qs": [
+    {
+     "id": "q21",
+     "type": "choice",
+     "prompt": "我的儿子还没下课。",
+     "img": "",
+     "options": [],
+     "answer": "D",
+     "sample": "",
+     "script": "我的儿子还没下课。\n[py] Wǒ de érzi hái méi xiàkè.\n[vi] Con trai tôi vẫn chưa tan học.",
+     "teach": {
+      "question": "Con trai tôi vẫn chưa tan học.",
+      "why": "还没下课 (chưa tan học) nghĩa là đang ở lớp: tranh D.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Con mèo"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đang ngủ"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái ngồi trước bác sĩ"
+       },
+       {
+        "key": "D",
+        "text": "Học sinh ngồi trong lớp"
+       },
+       {
+        "key": "E",
+        "text": "Cô gái đọc sách (tranh của câu ví dụ)"
+       },
+       {
+        "key": "F",
+        "text": "Người đàn ông làm việc trước máy tính"
+       }
+      ],
+      "words": [
+       {
+        "zh": "儿子",
+        "py": "érzi",
+        "vi": "con trai"
+       },
+       {
+        "zh": "还",
+        "py": "hái",
+        "vi": "vẫn, còn"
+       },
+       {
+        "zh": "下课",
+        "py": "xiàkè",
+        "vi": "tan học"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "还没 + động từ",
+        "use": "Vẫn chưa làm.",
+        "example": "他还没下课。\n[py] Tā hái méi xiàkè.\n[vi] Nó vẫn chưa tan học."
+       }
+      ],
+      "transcript": "我的儿子还没下课。\n[py] Wǒ de érzi hái méi xiàkè.\n[vi] Con trai tôi vẫn chưa tan học."
+     }
+    },
+    {
+     "id": "q22",
+     "type": "choice",
+     "prompt": "她明天去医院看病。",
+     "img": "",
+     "options": [],
+     "answer": "C",
+     "sample": "",
+     "script": "她明天去医院看病。\n[py] Tā míngtiān qù yīyuàn kànbìng.\n[vi] Ngày mai cô ấy đến bệnh viện khám bệnh.",
+     "teach": {
+      "question": "Ngày mai cô ấy đến bệnh viện khám bệnh.",
+      "why": "医院 (bệnh viện) và 看病 (khám bệnh) là tranh C, có bác sĩ.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Con mèo"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đang ngủ"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái ngồi trước bác sĩ"
+       },
+       {
+        "key": "D",
+        "text": "Học sinh ngồi trong lớp"
+       },
+       {
+        "key": "E",
+        "text": "Cô gái đọc sách (tranh của câu ví dụ)"
+       },
+       {
+        "key": "F",
+        "text": "Người đàn ông làm việc trước máy tính"
+       }
+      ],
+      "words": [
+       {
+        "zh": "明天",
+        "py": "míngtiān",
+        "vi": "ngày mai"
+       },
+       {
+        "zh": "医院",
+        "py": "yīyuàn",
+        "vi": "bệnh viện"
+       },
+       {
+        "zh": "看病",
+        "py": "kànbìng",
+        "vi": "khám bệnh"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "去 + nơi chốn + động từ",
+        "use": "Đi đâu để làm gì.",
+        "example": "她去医院看病。\n[py] Tā qù yīyuàn kànbìng.\n[vi] Cô ấy đến bệnh viện khám bệnh."
+       }
+      ],
+      "transcript": "她明天去医院看病。\n[py] Tā míngtiān qù yīyuàn kànbìng.\n[vi] Ngày mai cô ấy đến bệnh viện khám bệnh."
+     }
+    },
+    {
+     "id": "q23",
+     "type": "choice",
+     "prompt": "你的小猫真漂亮！它几岁了？",
+     "img": "",
+     "options": [],
+     "answer": "A",
+     "sample": "",
+     "script": "你的小猫真漂亮！它几岁了？\n[py] Nǐ de xiǎo māo zhēn piàoliang! Tā jǐ suì le?\n[vi] Mèo con của bạn đẹp thật! Nó mấy tuổi rồi?",
+     "teach": {
+      "question": "Mèo con của bạn đẹp thật! Nó mấy tuổi rồi?",
+      "why": "猫 (con mèo) là tranh A.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Con mèo"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đang ngủ"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái ngồi trước bác sĩ"
+       },
+       {
+        "key": "D",
+        "text": "Học sinh ngồi trong lớp"
+       },
+       {
+        "key": "E",
+        "text": "Cô gái đọc sách (tranh của câu ví dụ)"
+       },
+       {
+        "key": "F",
+        "text": "Người đàn ông làm việc trước máy tính"
+       }
+      ],
+      "words": [
+       {
+        "zh": "小猫",
+        "py": "xiǎomāo",
+        "vi": "mèo con"
+       },
+       {
+        "zh": "真",
+        "py": "zhēn",
+        "vi": "thật"
+       },
+       {
+        "zh": "岁",
+        "py": "suì",
+        "vi": "tuổi"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "真 + tính từ",
+        "use": "Khen “… thật”.",
+        "example": "小猫真漂亮！\n[py] Xiǎomāo zhēn piàoliang!\n[vi] Mèo con đẹp thật!"
+       }
+      ],
+      "transcript": "你的小猫真漂亮！它几岁了？\n[py] Nǐ de xiǎo māo zhēn piàoliang! Tā jǐ suì le?\n[vi] Mèo con của bạn đẹp thật! Nó mấy tuổi rồi?"
+     }
+    },
+    {
+     "id": "q24",
+     "type": "choice",
+     "prompt": "妈妈正在睡觉，不要说话。",
+     "img": "",
+     "options": [],
+     "answer": "B",
+     "sample": "",
+     "script": "妈妈正在睡觉，不要说话。\n[py] Māma zhèngzài shuìjiào, búyào shuōhuà.\n[vi] Mẹ đang ngủ, đừng nói chuyện.",
+     "teach": {
+      "question": "Mẹ đang ngủ, đừng nói chuyện.",
+      "why": "正在睡觉 (đang ngủ) là tranh B.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Con mèo"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đang ngủ"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái ngồi trước bác sĩ"
+       },
+       {
+        "key": "D",
+        "text": "Học sinh ngồi trong lớp"
+       },
+       {
+        "key": "E",
+        "text": "Cô gái đọc sách (tranh của câu ví dụ)"
+       },
+       {
+        "key": "F",
+        "text": "Người đàn ông làm việc trước máy tính"
+       }
+      ],
+      "words": [
+       {
+        "zh": "正在",
+        "py": "zhèngzài",
+        "vi": "đang"
+       },
+       {
+        "zh": "睡觉",
+        "py": "shuìjiào",
+        "vi": "ngủ"
+       },
+       {
+        "zh": "不要",
+        "py": "búyào",
+        "vi": "đừng"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "不要 + động từ",
+        "use": "Bảo ai đừng làm gì.",
+        "example": "不要说话。\n[py] Búyào shuōhuà.\n[vi] Đừng nói chuyện."
+       }
+      ],
+      "transcript": "妈妈正在睡觉，不要说话。\n[py] Māma zhèngzài shuìjiào, búyào shuōhuà.\n[vi] Mẹ đang ngủ, đừng nói chuyện."
+     }
+    },
+    {
+     "id": "q25",
+     "type": "choice",
+     "prompt": "朋友在一家公司工作。",
+     "img": "",
+     "options": [],
+     "answer": "F",
+     "sample": "",
+     "script": "朋友在一家公司工作。\n[py] Péngyou zài yì jiā gōngsī gōngzuò.\n[vi] Bạn tôi làm việc ở một công ty.",
+     "teach": {
+      "question": "Bạn tôi làm việc ở một công ty.",
+      "why": "公司 (công ty) và 工作 (làm việc) là tranh F.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Con mèo"
+       },
+       {
+        "key": "B",
+        "text": "Cô gái đang ngủ"
+       },
+       {
+        "key": "C",
+        "text": "Cô gái ngồi trước bác sĩ"
+       },
+       {
+        "key": "D",
+        "text": "Học sinh ngồi trong lớp"
+       },
+       {
+        "key": "E",
+        "text": "Cô gái đọc sách (tranh của câu ví dụ)"
+       },
+       {
+        "key": "F",
+        "text": "Người đàn ông làm việc trước máy tính"
+       }
+      ],
+      "words": [
+       {
+        "zh": "朋友",
+        "py": "péngyou",
+        "vi": "bạn"
+       },
+       {
+        "zh": "家",
+        "py": "jiā",
+        "vi": "(lượng từ) công ty, cửa hàng"
+       },
+       {
+        "zh": "公司",
+        "py": "gōngsī",
+        "vi": "công ty"
+       },
+       {
+        "zh": "工作",
+        "py": "gōngzuò",
+        "vi": "làm việc"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "一家 + 公司",
+        "use": "家 là lượng từ của công ty, cửa hàng.",
+        "example": "他在一家公司工作。\n[py] Tā zài yì jiā gōngsī gōngzuò.\n[vi] Anh ấy làm việc ở một công ty."
+       }
+      ],
+      "transcript": "朋友在一家公司工作。\n[py] Péngyou zài yì jiā gōngsī gōngzuò.\n[vi] Bạn tôi làm việc ở một công ty."
+     }
+    }
+   ]
+  },
+  {
+   "id": "d26",
+   "skill": "doc",
+   "part": "Phần 2 · Câu 26–30",
+   "audio": "",
+   "passage": "",
+   "study": "",
+   "bank": [
+    {
+     "k": "A",
+     "t": "有点儿贵。",
+     "py": "Yǒudiǎnr guì."
+    },
+    {
+     "k": "B",
+     "t": "没有。",
+     "py": "Méiyǒu."
+    },
+    {
+     "k": "C",
+     "t": "20岁。",
+     "py": "Èrshí suì."
+    },
+    {
+     "k": "D",
+     "t": "没事。",
+     "py": "Méishì."
+    },
+    {
+     "k": "E",
+     "t": "对，他是我同学。",
+     "py": "Duì, tā shì wǒ tóngxué."
+    },
+    {
+     "k": "F",
+     "t": "好的，谢谢！",
+     "py": "Hǎo de, xièxie!"
+    }
+   ],
+   "qs": [
+    {
+     "id": "q26",
+     "type": "choice",
+     "prompt": "你认识高先生吧？",
+     "img": "",
+     "options": [],
+     "answer": "E",
+     "sample": "",
+     "script": "你认识高先生吧？\n[py] Nǐ rènshi Gāo xiānsheng ba?\n[vi] Bạn quen ông Cao phải không?\n对，他是我同学。\n[py] Duì, tā shì wǒ tóngxué.\n[vi] Đúng, anh ấy là bạn học của tôi.",
+     "teach": {
+      "question": "Bạn quen ông Cao phải không?",
+      "why": "Hỏi có quen không, đáp 对 (đúng) rồi nói rõ quan hệ: 他是我同学.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Hơi đắt một chút."
+       },
+       {
+        "key": "B",
+        "text": "Không, chưa thấy."
+       },
+       {
+        "key": "C",
+        "text": "20 tuổi."
+       },
+       {
+        "key": "D",
+        "text": "Không sao."
+       },
+       {
+        "key": "E",
+        "text": "Đúng, anh ấy là bạn học của tôi."
+       },
+       {
+        "key": "F",
+        "text": "Vâng, cảm ơn! (câu ví dụ đã dùng)"
+       }
+      ],
+      "words": [
+       {
+        "zh": "认识",
+        "py": "rènshi",
+        "vi": "quen"
+       },
+       {
+        "zh": "先生",
+        "py": "xiānsheng",
+        "vi": "ông, anh"
+       },
+       {
+        "zh": "对",
+        "py": "duì",
+        "vi": "đúng"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "……吧？",
+        "use": "Đoán rồi hỏi lại cho chắc.",
+        "example": "你认识高先生吧？\n[py] Nǐ rènshi Gāo xiānsheng ba?\n[vi] Bạn quen ông Cao phải không?"
+       }
+      ],
+      "transcript": "你认识高先生吧？\n[py] Nǐ rènshi Gāo xiānsheng ba?\n[vi] Bạn quen ông Cao phải không?\n对，他是我同学。\n[py] Duì, tā shì wǒ tóngxué.\n[vi] Đúng, anh ấy là bạn học của tôi."
+     }
+    },
+    {
+     "id": "q27",
+     "type": "choice",
+     "prompt": "真对不起，我来晚了。",
+     "img": "",
+     "options": [],
+     "answer": "D",
+     "sample": "",
+     "script": "真对不起，我来晚了。\n[py] Zhēn duìbuqǐ, wǒ lái wǎn le.\n[vi] Thật xin lỗi, tôi đến muộn rồi.\n没事。\n[py] Méishì.\n[vi] Không sao.",
+     "teach": {
+      "question": "Thật xin lỗi, tôi đến muộn rồi.",
+      "why": "Nghe 对不起 thì đáp 没事 (không sao) hoặc 没关系.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Hơi đắt một chút."
+       },
+       {
+        "key": "B",
+        "text": "Không, chưa thấy."
+       },
+       {
+        "key": "C",
+        "text": "20 tuổi."
+       },
+       {
+        "key": "D",
+        "text": "Không sao."
+       },
+       {
+        "key": "E",
+        "text": "Đúng, anh ấy là bạn học của tôi."
+       },
+       {
+        "key": "F",
+        "text": "Vâng, cảm ơn! (câu ví dụ đã dùng)"
+       }
+      ],
+      "words": [
+       {
+        "zh": "对不起",
+        "py": "duìbuqǐ",
+        "vi": "xin lỗi"
+       },
+       {
+        "zh": "来",
+        "py": "lái",
+        "vi": "đến"
+       },
+       {
+        "zh": "晚",
+        "py": "wǎn",
+        "vi": "muộn"
+       },
+       {
+        "zh": "没事",
+        "py": "méishì",
+        "vi": "không sao"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "động từ + 晚 + 了",
+        "use": "Làm việc gì đó bị muộn.",
+        "example": "我来晚了。\n[py] Wǒ lái wǎn le.\n[vi] Tôi đến muộn rồi."
+       }
+      ],
+      "transcript": "真对不起，我来晚了。\n[py] Zhēn duìbuqǐ, wǒ lái wǎn le.\n[vi] Thật xin lỗi, tôi đến muộn rồi.\n没事。\n[py] Méishì.\n[vi] Không sao."
+     }
+    },
+    {
+     "id": "q28",
+     "type": "choice",
+     "prompt": "你看见谢老师了吗？",
+     "img": "",
+     "options": [],
+     "answer": "B",
+     "sample": "",
+     "script": "你看见谢老师了吗？\n[py] Nǐ kànjiàn Xiè lǎoshī le ma?\n[vi] Bạn có thấy cô Tạ không?\n没有。\n[py] Méiyǒu.\n[vi] Không, chưa thấy.",
+     "teach": {
+      "question": "Bạn có thấy cô Tạ không?",
+      "why": "看见……了吗 trả lời bằng 看见了 hoặc 没有.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Hơi đắt một chút."
+       },
+       {
+        "key": "B",
+        "text": "Không, chưa thấy."
+       },
+       {
+        "key": "C",
+        "text": "20 tuổi."
+       },
+       {
+        "key": "D",
+        "text": "Không sao."
+       },
+       {
+        "key": "E",
+        "text": "Đúng, anh ấy là bạn học của tôi."
+       },
+       {
+        "key": "F",
+        "text": "Vâng, cảm ơn! (câu ví dụ đã dùng)"
+       }
+      ],
+      "words": [
+       {
+        "zh": "看见",
+        "py": "kànjiàn",
+        "vi": "nhìn thấy"
+       },
+       {
+        "zh": "老师",
+        "py": "lǎoshī",
+        "vi": "thầy, cô giáo"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "động từ + 了吗",
+        "use": "Hỏi việc đã xảy ra chưa. Phủ định là 没有.",
+        "example": "你看见老师了吗？\n[py] Nǐ kànjiàn lǎoshī le ma?\n[vi] Bạn có thấy cô giáo không?"
+       }
+      ],
+      "transcript": "你看见谢老师了吗？\n[py] Nǐ kànjiàn Xiè lǎoshī le ma?\n[vi] Bạn có thấy cô Tạ không?\n没有。\n[py] Méiyǒu.\n[vi] Không, chưa thấy."
+     }
+    },
+    {
+     "id": "q29",
+     "type": "choice",
+     "prompt": "那个超市的东西怎么样？",
+     "img": "",
+     "options": [],
+     "answer": "A",
+     "sample": "",
+     "script": "那个超市的东西怎么样？\n[py] Nàge chāoshì de dōngxi zěnmeyàng?\n[vi] Đồ ở siêu thị đó thế nào?\n有点儿贵。\n[py] Yǒudiǎnr guì.\n[vi] Hơi đắt một chút.",
+     "teach": {
+      "question": "Đồ ở siêu thị đó thế nào?",
+      "why": "怎么样 hỏi nhận xét. Nói về đồ trong siêu thị thì 有点儿贵 (hơi đắt) là hợp.",
+      "options": [
+       {
+        "key": "A",
+        "text": "Hơi đắt một chút."
+       },
+       {
+        "key": "B",
+        "text": "Không, chưa thấy."
+       },
+       {
+        "key": "C",
+        "text": "20 tuổi."
+       },
+       {
+        "key": "D",
+        "text": "Không sao."
+       },
+       {
+        "key": "E",
+        "text": "Đúng, anh ấy là bạn học của tôi."
+       },
+       {
+        "key": "F",
+        "text": "Vâng, cảm ơn! (câu ví dụ đã dùng)"
+       }
+      ],
+      "words": [
+       {
+        "zh": "超市",
+        "py": "chāoshì",
+        "vi": "siêu thị"
+       },
+       {
+        "zh": "有点儿",
+        "py": "yǒudiǎnr",
+        "vi": "hơi"
+       },
+       {
+        "zh": "贵",
+        "py": "guì",
+        "vi": "đắt"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "有点儿 + tính từ",
+        "use": "“Hơi…”, thường là điều không vừa ý.",
+        "example": "有点儿贵。\n[py] Yǒudiǎnr guì.\n[vi] Hơi đắt một chút."
+       }
+      ],
+      "transcript": "那个超市的东西怎么样？\n[py] Nàge chāoshì de dōngxi zěnmeyàng?\n[vi] Đồ ở siêu thị đó thế nào?\n有点儿贵。\n[py] Yǒudiǎnr guì.\n[vi] Hơi đắt một chút."
+     }
+    },
+    {
+     "id": "q30",
+     "type": "choice",
+     "prompt": "你姐姐今年多大？",
+     "img": "",
+     "options": [],
+     "answer": "C",
+     "sample": "",
+     "script": "你姐姐今年多大？\n[py] Nǐ jiějie jīnnián duō dà?\n[vi] Chị gái bạn năm nay bao nhiêu tuổi?\n20岁。\n[py] Èrshí suì.\n[vi] 20 tuổi.",
+     "teach": {
+      "question": "Chị gái bạn năm nay bao nhiêu tuổi?",
+      "why": "多大 hỏi tuổi nên chọn câu có 岁 (tuổi).",
+      "options": [
+       {
+        "key": "A",
+        "text": "Hơi đắt một chút."
+       },
+       {
+        "key": "B",
+        "text": "Không, chưa thấy."
+       },
+       {
+        "key": "C",
+        "text": "20 tuổi."
+       },
+       {
+        "key": "D",
+        "text": "Không sao."
+       },
+       {
+        "key": "E",
+        "text": "Đúng, anh ấy là bạn học của tôi."
+       },
+       {
+        "key": "F",
+        "text": "Vâng, cảm ơn! (câu ví dụ đã dùng)"
+       }
+      ],
+      "words": [
+       {
+        "zh": "姐姐",
+        "py": "jiějie",
+        "vi": "chị gái"
+       },
+       {
+        "zh": "今年",
+        "py": "jīnnián",
+        "vi": "năm nay"
+       },
+       {
+        "zh": "多大",
+        "py": "duō dà",
+        "vi": "bao nhiêu tuổi"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "多大",
+        "use": "Hỏi tuổi. Hỏi trẻ em thì dùng 几岁.",
+        "example": "你姐姐多大？\n[py] Nǐ jiějie duō dà?\n[vi] Chị gái bạn bao nhiêu tuổi?"
+       }
+      ],
+      "transcript": "你姐姐今年多大？\n[py] Nǐ jiějie jīnnián duō dà?\n[vi] Chị gái bạn năm nay bao nhiêu tuổi?\n20岁。\n[py] Èrshí suì.\n[vi] 20 tuổi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "d31",
+   "skill": "doc",
+   "part": "Phần 3 · Câu 31–35",
+   "audio": "",
+   "passage": "",
+   "study": "",
+   "bank": [
+    {
+     "k": "A",
+     "t": "问",
+     "py": "wèn"
+    },
+    {
+     "k": "B",
+     "t": "电视",
+     "py": "diànshì"
+    },
+    {
+     "k": "C",
+     "t": "生病",
+     "py": "shēngbìng"
+    },
+    {
+     "k": "D",
+     "t": "叫",
+     "py": "jiào"
+    },
+    {
+     "k": "E",
+     "t": "一下",
+     "py": "yíxià"
+    },
+    {
+     "k": "F",
+     "t": "说话",
+     "py": "shuōhuà"
+    }
+   ],
+   "qs": [
+    {
+     "id": "q31",
+     "type": "choice",
+     "prompt": "他（　）了，今天不能来上班了。",
+     "img": "",
+     "options": [],
+     "answer": "C",
+     "sample": "",
+     "script": "他生病了，今天不能来上班了。\n[py] Tā shēngbìng le, jīntiān bù néng lái shàngbān le.\n[vi] Anh ấy bị ốm rồi, hôm nay không đến làm được.",
+     "teach": {
+      "question": "Anh ấy ___ rồi, hôm nay không đến làm được.",
+      "why": "Vế sau nói không đi làm được, vậy vế trước nêu lý do: 生病 (bị ốm).",
+      "options": [
+       {
+        "key": "A",
+        "text": "hỏi"
+       },
+       {
+        "key": "B",
+        "text": "tivi"
+       },
+       {
+        "key": "C",
+        "text": "bị ốm"
+       },
+       {
+        "key": "D",
+        "text": "gọi, tên là (từ của câu ví dụ)"
+       },
+       {
+        "key": "E",
+        "text": "một chút, một cái"
+       },
+       {
+        "key": "F",
+        "text": "nói chuyện"
+       }
+      ],
+      "words": [
+       {
+        "zh": "生病",
+        "py": "shēngbìng",
+        "vi": "bị ốm"
+       },
+       {
+        "zh": "能",
+        "py": "néng",
+        "vi": "có thể"
+       },
+       {
+        "zh": "上班",
+        "py": "shàngbān",
+        "vi": "đi làm"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "不能 + động từ",
+        "use": "Không thể làm.",
+        "example": "他今天不能来上班。\n[py] Tā jīntiān bù néng lái shàngbān.\n[vi] Hôm nay anh ấy không đến làm được."
+       }
+      ],
+      "transcript": "他生病了，今天不能来上班了。\n[py] Tā shēngbìng le, jīntiān bù néng lái shàngbān le.\n[vi] Anh ấy bị ốm rồi, hôm nay không đến làm được."
+     }
+    },
+    {
+     "id": "q32",
+     "type": "choice",
+     "prompt": "女士，你好！请在这儿写（　）你的手机号。",
+     "img": "",
+     "options": [],
+     "answer": "E",
+     "sample": "",
+     "script": "女士，你好！请在这儿写一下你的手机号。\n[py] Nǚshì, nǐ hǎo! Qǐng zài zhèr xiě yíxià nǐ de shǒujīhào.\n[vi] Chào chị! Mời chị viết số điện thoại của mình vào đây một chút.",
+     "teach": {
+      "question": "Chào chị! Mời chị viết số điện thoại của mình vào đây ___.",
+      "why": "Sau động từ 写 thêm 一下 cho lời nhờ nhẹ nhàng.",
+      "options": [
+       {
+        "key": "A",
+        "text": "hỏi"
+       },
+       {
+        "key": "B",
+        "text": "tivi"
+       },
+       {
+        "key": "C",
+        "text": "bị ốm"
+       },
+       {
+        "key": "D",
+        "text": "gọi, tên là (từ của câu ví dụ)"
+       },
+       {
+        "key": "E",
+        "text": "một chút, một cái"
+       },
+       {
+        "key": "F",
+        "text": "nói chuyện"
+       }
+      ],
+      "words": [
+       {
+        "zh": "女士",
+        "py": "nǚshì",
+        "vi": "chị, bà (lịch sự)"
+       },
+       {
+        "zh": "写",
+        "py": "xiě",
+        "vi": "viết"
+       },
+       {
+        "zh": "手机号",
+        "py": "shǒujīhào",
+        "vi": "số điện thoại"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "động từ + 一下",
+        "use": "Làm một chút, cho lời nhờ nhẹ hơn.",
+        "example": "请写一下。\n[py] Qǐng xiě yíxià.\n[vi] Mời chị viết một chút."
+       }
+      ],
+      "transcript": "女士，你好！请在这儿写一下你的手机号。\n[py] Nǚshì, nǐ hǎo! Qǐng zài zhèr xiě yíxià nǐ de shǒujīhào.\n[vi] Chào chị! Mời chị viết số điện thoại của mình vào đây một chút."
+     }
+    },
+    {
+     "id": "q33",
+     "type": "choice",
+     "prompt": "现在看（　）的人很少了。",
+     "img": "",
+     "options": [],
+     "answer": "B",
+     "sample": "",
+     "script": "现在看电视的人很少了。\n[py] Xiànzài kàn diànshì de rén hěn shǎo le.\n[vi] Bây giờ người xem tivi ít lắm rồi.",
+     "teach": {
+      "question": "Bây giờ người xem ___ ít lắm rồi.",
+      "why": "Sau 看 cần một thứ để xem: 电视 (tivi).",
+      "options": [
+       {
+        "key": "A",
+        "text": "hỏi"
+       },
+       {
+        "key": "B",
+        "text": "tivi"
+       },
+       {
+        "key": "C",
+        "text": "bị ốm"
+       },
+       {
+        "key": "D",
+        "text": "gọi, tên là (từ của câu ví dụ)"
+       },
+       {
+        "key": "E",
+        "text": "một chút, một cái"
+       },
+       {
+        "key": "F",
+        "text": "nói chuyện"
+       }
+      ],
+      "words": [
+       {
+        "zh": "看",
+        "py": "kàn",
+        "vi": "xem"
+       },
+       {
+        "zh": "电视",
+        "py": "diànshì",
+        "vi": "tivi"
+       },
+       {
+        "zh": "少",
+        "py": "shǎo",
+        "vi": "ít"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "động từ + 的人",
+        "use": "“Người làm gì đó”.",
+        "example": "看电视的人很少。\n[py] Kàn diànshì de rén hěn shǎo.\n[vi] Người xem tivi rất ít."
+       }
+      ],
+      "transcript": "现在看电视的人很少了。\n[py] Xiànzài kàn diànshì de rén hěn shǎo le.\n[vi] Bây giờ người xem tivi ít lắm rồi."
+     }
+    },
+    {
+     "id": "q34",
+     "type": "choice",
+     "prompt": "A：你找老师有什么事？\nB：我想（　）他一个问题。",
+     "img": "",
+     "options": [],
+     "answer": "A",
+     "sample": "",
+     "script": "A：你找老师有什么事？\n[py] Nǐ zhǎo lǎoshī yǒu shénme shì?\n[vi] A: Bạn tìm cô giáo có việc gì?\nB：我想问他一个问题。\n[py] Wǒ xiǎng wèn tā yí ge wèntí.\n[vi] B: Em muốn hỏi cô một câu.",
+     "teach": {
+      "question": "A: Bạn tìm cô giáo có việc gì? B: Em muốn ___ cô một câu.",
+      "why": "Đi với 问题 (câu hỏi) là động từ 问 (hỏi).",
+      "options": [
+       {
+        "key": "A",
+        "text": "hỏi"
+       },
+       {
+        "key": "B",
+        "text": "tivi"
+       },
+       {
+        "key": "C",
+        "text": "bị ốm"
+       },
+       {
+        "key": "D",
+        "text": "gọi, tên là (từ của câu ví dụ)"
+       },
+       {
+        "key": "E",
+        "text": "một chút, một cái"
+       },
+       {
+        "key": "F",
+        "text": "nói chuyện"
+       }
+      ],
+      "words": [
+       {
+        "zh": "找",
+        "py": "zhǎo",
+        "vi": "tìm"
+       },
+       {
+        "zh": "事",
+        "py": "shì",
+        "vi": "việc"
+       },
+       {
+        "zh": "问题",
+        "py": "wèntí",
+        "vi": "câu hỏi"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "问 + người + 问题",
+        "use": "Hỏi ai một câu.",
+        "example": "我想问他一个问题。\n[py] Wǒ xiǎng wèn tā yí ge wèntí.\n[vi] Em muốn hỏi thầy một câu."
+       }
+      ],
+      "transcript": "A：你找老师有什么事？\n[py] Nǐ zhǎo lǎoshī yǒu shénme shì?\n[vi] A: Bạn tìm cô giáo có việc gì?\nB：我想问他一个问题。\n[py] Wǒ xiǎng wèn tā yí ge wèntí.\n[vi] B: Em muốn hỏi cô một câu."
+     }
+    },
+    {
+     "id": "q35",
+     "type": "choice",
+     "prompt": "A：你孩子会（　）了吗？\nB：她会叫“妈妈”了。",
+     "img": "",
+     "options": [],
+     "answer": "F",
+     "sample": "",
+     "script": "A：你孩子会说话了吗？\n[py] Nǐ háizi huì shuōhuà le ma?\n[vi] A: Con bạn biết nói chưa?\nB：她会叫“妈妈”了。\n[py] Tā huì jiào “māma” le.\n[vi] B: Cháu biết gọi “mẹ” rồi.",
+     "teach": {
+      "question": "A: Con bạn biết ___ chưa? B: Cháu biết gọi “mẹ” rồi.",
+      "why": "Câu đáp nói bé biết gọi mẹ, vậy câu hỏi là biết 说话 (nói) chưa.",
+      "options": [
+       {
+        "key": "A",
+        "text": "hỏi"
+       },
+       {
+        "key": "B",
+        "text": "tivi"
+       },
+       {
+        "key": "C",
+        "text": "bị ốm"
+       },
+       {
+        "key": "D",
+        "text": "gọi, tên là (từ của câu ví dụ)"
+       },
+       {
+        "key": "E",
+        "text": "một chút, một cái"
+       },
+       {
+        "key": "F",
+        "text": "nói chuyện"
+       }
+      ],
+      "words": [
+       {
+        "zh": "孩子",
+        "py": "háizi",
+        "vi": "con, trẻ con"
+       },
+       {
+        "zh": "会",
+        "py": "huì",
+        "vi": "biết (do học)"
+       },
+       {
+        "zh": "说话",
+        "py": "shuōhuà",
+        "vi": "nói"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "会 + động từ + 了",
+        "use": "Đã biết làm.",
+        "example": "她会说话了。\n[py] Tā huì shuōhuà le.\n[vi] Bé biết nói rồi."
+       }
+      ],
+      "transcript": "A：你孩子会说话了吗？\n[py] Nǐ háizi huì shuōhuà le ma?\n[vi] A: Con bạn biết nói chưa?\nB：她会叫“妈妈”了。\n[py] Tā huì jiào “māma” le.\n[vi] B: Cháu biết gọi “mẹ” rồi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "d36",
+   "skill": "doc",
+   "part": "Phần 4 · Câu 36–40",
+   "audio": "",
+   "passage": "",
+   "study": "",
+   "bank": [],
+   "qs": [
+    {
+     "id": "q36",
+     "type": "choice",
+     "prompt": "下雪了，你多穿一件衣服吧。\n★ 说话人觉得天气怎么样？",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "雨太大",
+       "py": "yǔ tài dà"
+      },
+      {
+       "k": "B",
+       "t": "太热了",
+       "py": "tài rè le"
+      },
+      {
+       "k": "C",
+       "t": "有点儿冷",
+       "py": "yǒudiǎnr lěng"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "script": "下雪了，你多穿一件衣服吧。\n[py] Xià xuě le, nǐ duō chuān yí jiàn yīfu ba.\n[vi] Tuyết rơi rồi, bạn mặc thêm một cái áo đi.\n★ 说话人觉得天气怎么样？\n[py] Shuōhuàrén juéde tiānqì zěnmeyàng?\n[vi] Hỏi: Người nói thấy thời tiết thế nào?",
+     "teach": {
+      "question": "Người nói thấy thời tiết thế nào?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Mưa to quá: sai, bài nói 下雪 (tuyết)"
+       },
+       {
+        "key": "B",
+        "text": "Nóng quá: trái với bài"
+       },
+       {
+        "key": "C",
+        "text": "Hơi lạnh: đúng, 多穿一件衣服 (mặc thêm áo) là vì lạnh"
+       }
+      ],
+      "words": [
+       {
+        "zh": "下雪",
+        "py": "xiàxuě",
+        "vi": "tuyết rơi"
+       },
+       {
+        "zh": "穿",
+        "py": "chuān",
+        "vi": "mặc"
+       },
+       {
+        "zh": "冷",
+        "py": "lěng",
+        "vi": "lạnh"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "多 + động từ + số lượng",
+        "use": "Làm thêm bao nhiêu.",
+        "example": "你多穿一件衣服吧。\n[py] Nǐ duō chuān yí jiàn yīfu ba.\n[vi] Bạn mặc thêm một cái áo đi."
+       }
+      ],
+      "transcript": "下雪了，你多穿一件衣服吧。\n[py] Xià xuě le, nǐ duō chuān yí jiàn yīfu ba.\n[vi] Tuyết rơi rồi, bạn mặc thêm một cái áo đi.\n★ 说话人觉得天气怎么样？\n[py] Shuōhuàrén juéde tiānqì zěnmeyàng?\n[vi] Hỏi: Người nói thấy thời tiết thế nào?"
+     }
+    },
+    {
+     "id": "q37",
+     "type": "choice",
+     "prompt": "今天公司有很多事，他没有时间吃饭。\n★ 我们可以知道什么？",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "他很忙",
+       "py": "tā hěn máng"
+      },
+      {
+       "k": "B",
+       "t": "他生病了",
+       "py": "tā shēngbìng le"
+      },
+      {
+       "k": "C",
+       "t": "他喜欢做饭",
+       "py": "tā xǐhuan zuòfàn"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "script": "今天公司有很多事，他没有时间吃饭。\n[py] Jīntiān gōngsī yǒu hěn duō shì, tā méiyǒu shíjiān chīfàn.\n[vi] Hôm nay công ty có nhiều việc, anh ấy không có thời gian ăn cơm.\n★ 我们可以知道什么？\n[py] Wǒmen kěyǐ zhīdào shénme?\n[vi] Hỏi: Chúng ta có thể biết điều gì?",
+     "teach": {
+      "question": "Chúng ta có thể biết điều gì?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Anh ấy rất bận: đúng, 有很多事，没有时间"
+       },
+       {
+        "key": "B",
+        "text": "Anh ấy bị ốm: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Anh ấy thích nấu ăn: bẫy, bài chỉ có 吃饭"
+       }
+      ],
+      "words": [
+       {
+        "zh": "多",
+        "py": "duō",
+        "vi": "nhiều"
+       },
+       {
+        "zh": "时间",
+        "py": "shíjiān",
+        "vi": "thời gian"
+       },
+       {
+        "zh": "忙",
+        "py": "máng",
+        "vi": "bận"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "没有时间 + động từ",
+        "use": "Không có thời gian làm gì.",
+        "example": "他没有时间吃饭。\n[py] Tā méiyǒu shíjiān chīfàn.\n[vi] Anh ấy không có thời gian ăn cơm."
+       }
+      ],
+      "transcript": "今天公司有很多事，他没有时间吃饭。\n[py] Jīntiān gōngsī yǒu hěn duō shì, tā méiyǒu shíjiān chīfàn.\n[vi] Hôm nay công ty có nhiều việc, anh ấy không có thời gian ăn cơm.\n★ 我们可以知道什么？\n[py] Wǒmen kěyǐ zhīdào shénme?\n[vi] Hỏi: Chúng ta có thể biết điều gì?"
+     }
+    },
+    {
+     "id": "q38",
+     "type": "choice",
+     "prompt": "家里没有水果了，我去买些吧。\n★ 说话人要去哪儿？",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "超市",
+       "py": "chāoshì"
+      },
+      {
+       "k": "B",
+       "t": "朋友家",
+       "py": "péngyou jiā"
+      },
+      {
+       "k": "C",
+       "t": "电影院",
+       "py": "diànyǐngyuàn"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "script": "家里没有水果了，我去买些吧。\n[py] Jiālǐ méiyǒu shuǐguǒ le, wǒ qù mǎi xiē ba.\n[vi] Nhà hết hoa quả rồi, để tôi đi mua một ít.\n★ 说话人要去哪儿？\n[py] Shuōhuàrén yào qù nǎr?\n[vi] Hỏi: Người nói sắp đi đâu?",
+     "teach": {
+      "question": "Người nói sắp đi đâu?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Siêu thị: đúng, mua hoa quả thì đến siêu thị"
+       },
+       {
+        "key": "B",
+        "text": "Nhà bạn: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Rạp chiếu phim: bài không nhắc tới"
+       }
+      ],
+      "words": [
+       {
+        "zh": "水果",
+        "py": "shuǐguǒ",
+        "vi": "hoa quả"
+       },
+       {
+        "zh": "买",
+        "py": "mǎi",
+        "vi": "mua"
+       },
+       {
+        "zh": "些",
+        "py": "xiē",
+        "vi": "một ít"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "没有 + danh từ + 了",
+        "use": "Hết cái gì đó rồi.",
+        "example": "家里没有水果了。\n[py] Jiā li méiyǒu shuǐguǒ le.\n[vi] Nhà hết hoa quả rồi."
+       }
+      ],
+      "transcript": "家里没有水果了，我去买些吧。\n[py] Jiālǐ méiyǒu shuǐguǒ le, wǒ qù mǎi xiē ba.\n[vi] Nhà hết hoa quả rồi, để tôi đi mua một ít.\n★ 说话人要去哪儿？\n[py] Shuōhuàrén yào qù nǎr?\n[vi] Hỏi: Người nói sắp đi đâu?"
+     }
+    },
+    {
+     "id": "q39",
+     "type": "choice",
+     "prompt": "他的女朋友很漂亮，学习也很好。\n★ 他的女朋友怎么样？",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "很好看",
+       "py": "hěn hǎokàn"
+      },
+      {
+       "k": "B",
+       "t": "很少生病",
+       "py": "hěn shǎo shēngbìng"
+      },
+      {
+       "k": "C",
+       "t": "不爱说话",
+       "py": "bú ài shuōhuà"
+      }
+     ],
+     "answer": "A",
+     "sample": "",
+     "script": "他的女朋友很漂亮，学习也很好。\n[py] Tā de nǚpéngyou hěn piàoliang, xuéxí yě hěn hǎo.\n[vi] Bạn gái anh ấy rất đẹp, học cũng rất giỏi.\n★ 他的女朋友怎么样？\n[py] Tā de nǚpéngyou zěnmeyàng?\n[vi] Hỏi: Bạn gái anh ấy thế nào?",
+     "teach": {
+      "question": "Bạn gái anh ấy thế nào?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Rất xinh: đúng, 好看 cùng nghĩa với 漂亮"
+       },
+       {
+        "key": "B",
+        "text": "Ít khi ốm: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Không thích nói chuyện: bài không nhắc tới"
+       }
+      ],
+      "words": [
+       {
+        "zh": "女朋友",
+        "py": "nǚpéngyou",
+        "vi": "bạn gái"
+       },
+       {
+        "zh": "漂亮",
+        "py": "piàoliang",
+        "vi": "đẹp"
+       },
+       {
+        "zh": "也",
+        "py": "yě",
+        "vi": "cũng"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "……，……也……",
+        "use": "“…, … cũng …”.",
+        "example": "她很漂亮，学习也很好。\n[py] Tā hěn piàoliang, xuéxí yě hěn hǎo.\n[vi] Cô ấy đẹp, học cũng giỏi."
+       }
+      ],
+      "transcript": "他的女朋友很漂亮，学习也很好。\n[py] Tā de nǚpéngyou hěn piàoliang, xuéxí yě hěn hǎo.\n[vi] Bạn gái anh ấy rất đẹp, học cũng rất giỏi.\n★ 他的女朋友怎么样？\n[py] Tā de nǚpéngyou zěnmeyàng?\n[vi] Hỏi: Bạn gái anh ấy thế nào?"
+     }
+    },
+    {
+     "id": "q40",
+     "type": "choice",
+     "prompt": "一个杯子八十块？太贵了！有便宜一点儿的吗？\n★ 说话人正在做什么？",
+     "img": "",
+     "options": [
+      {
+       "k": "A",
+       "t": "见朋友",
+       "py": "jiàn péngyou"
+      },
+      {
+       "k": "B",
+       "t": "写汉字",
+       "py": "xiě Hànzì"
+      },
+      {
+       "k": "C",
+       "t": "买东西",
+       "py": "mǎi dōngxi"
+      }
+     ],
+     "answer": "C",
+     "sample": "",
+     "script": "一个杯子八十块？太贵了！有便宜一点儿的吗？\n[py] Yí ge bēizi bāshí kuài? Tài guì le! Yǒu piányi yìdiǎnr de ma?\n[vi] Một cái cốc tám mươi tệ? Đắt quá! Có cái rẻ hơn một chút không?\n★ 说话人正在做什么？\n[py] Shuōhuàrén zhèngzài zuò shénme?\n[vi] Hỏi: Người nói đang làm gì?",
+     "teach": {
+      "question": "Người nói đang làm gì?",
+      "options": [
+       {
+        "key": "A",
+        "text": "Gặp bạn: bài không nhắc tới"
+       },
+       {
+        "key": "B",
+        "text": "Viết chữ Hán: bài không nhắc tới"
+       },
+       {
+        "key": "C",
+        "text": "Mua đồ: đúng, hỏi giá và 有便宜一点儿的吗"
+       }
+      ],
+      "words": [
+       {
+        "zh": "杯子",
+        "py": "bēizi",
+        "vi": "cái cốc"
+       },
+       {
+        "zh": "块",
+        "py": "kuài",
+        "vi": "tệ"
+       },
+       {
+        "zh": "便宜",
+        "py": "piányi",
+        "vi": "rẻ"
+       }
+      ],
+      "grammar": [
+       {
+        "pattern": "tính từ + 一点儿",
+        "use": "“… hơn một chút”.",
+        "example": "有便宜一点儿的吗？\n[py] Yǒu piányi yìdiǎnr de ma?\n[vi] Có cái rẻ hơn một chút không?"
+       }
+      ],
+      "transcript": "一个杯子八十块？太贵了！有便宜一点儿的吗？\n[py] Yí ge bēizi bāshí kuài? Tài guì le! Yǒu piányi yìdiǎnr de ma?\n[vi] Một cái cốc tám mươi tệ? Đắt quá! Có cái rẻ hơn một chút không?\n★ 说话人正在做什么？\n[py] Shuōhuàrén zhèngzài zuò shénme?\n[vi] Hỏi: Người nói đang làm gì?"
+     }
+    }
+   ]
+  }
+ ]
+}
