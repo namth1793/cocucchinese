@@ -848,4 +848,29 @@ async function renameHsk4Lessons() {
   console.log(`[migrate] ${key}: đã đổi tên bài ${renamed.join(', ')}`);
 }
 
-module.exports = { renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/** Tên bị đọc nhầm UTF-8 thành latin1 lúc tải file lên ("Ngá»¯ phÃ¡p"): trả lại tên đúng. Tên đang đúng trả về null. */
+function ungarble(name) {
+  if (typeof name !== 'string' || !/[\u0080-\u00ff]/.test(name) || /[^\u0000-\u00ff]/.test(name)) return null;
+  const fixed = Buffer.from(name, 'latin1').toString('utf8');
+  return fixed.includes('\ufffd') ? null : fixed;
+}
+
+/** Sửa tên các file HTML đã tải lên bị lỗi chữ, và số dạng bài ghi trong giới thiệu bài 的 地 得. Chạy 1 lần. */
+async function fixGarbledTitles() {
+  const key = 'html-page-titles-utf8-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  for (const p of await db.findWhere('htmlPages', (x) => ungarble(x.title) !== null || ungarble(x.originalName) !== null)) {
+    await db.update('htmlPages', p.id, { title: ungarble(p.title) || p.title, originalName: ungarble(p.originalName) || p.originalName });
+    console.log(`[migrate] ${key}: ${p.id} -> ${ungarble(p.title) || p.title}`);
+  }
+  const lesson = await db.find('lessons', '3fc05412-5620-459a-b123-210df45ab57f');
+  if (lesson && String(lesson.content).includes('8 dạng luyện tập')) {
+    const { hash } = require('./services/lessonSeoWriter');
+    const content = lesson.content.replace('8 dạng luyện tập', '14 dạng luyện tập');
+    const auto = lesson.autoSeo || {};
+    await db.update('lessons', lesson.id, { content, ...(auto.content === hash(lesson.content) ? { autoSeo: { ...auto, content: hash(content) } } : {}) });
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+}
+
+module.exports = { fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

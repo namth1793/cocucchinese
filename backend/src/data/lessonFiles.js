@@ -244,5 +244,14 @@ module.exports = [
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/903610eac74ef87ed09776f8a9e1a744f1d1b0ec/lesson-files/ten-hsk360-hsk1-bai-7.html.gz',
     sha256: '394f884827433dcdd3d17035de327e7e70f2f63112d51c703e69ea00ad43a311',
     hide: []
+  },
+  {
+    key: 'ngu-phap-de-trinh-bay-moi-v1',
+    lessonId: '3fc05412-5620-459a-b123-210df45ab57f',
+    replace: { id: '65266e1b-535c-47ed-b493-9fb567006400', version: 1 },
+    fileName: 'HSK360 Ngữ pháp phân biệt 的 地 得.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/ea3fb0f572b6a6b2b255b161ce1ae235b7c06794/lesson-files/ngu-phap-de.html.gz',
+    sha256: '1935a983832eaa86133377e3b0206a856f2088bb12bdeee2c695a26f78561bbb',
+    hide: []
   }
 ];

@@ -18,8 +18,10 @@ const disk = multer.diskStorage({
   }
 });
 
-const mediaUpload = multer({ storage: memory, limits: { fileSize: 15 * 1024 * 1024 } });
-const slideUpload = multer({ storage: memory, limits: { fileSize: 25 * 1024 * 1024 } });
-const sourceFileUpload = multer({ storage: disk, limits: { fileSize: 500 * 1024 * 1024 } });
+// Trình duyệt gửi tên file bằng UTF-8, multer mặc định đọc theo latin1 nên tên tiếng Việt, tiếng Trung bị lỗi chữ.
+const defParamCharset = 'utf8';
+const mediaUpload = multer({ defParamCharset, storage: memory, limits: { fileSize: 15 * 1024 * 1024 } });
+const slideUpload = multer({ defParamCharset, storage: memory, limits: { fileSize: 25 * 1024 * 1024 } });
+const sourceFileUpload = multer({ defParamCharset, storage: disk, limits: { fileSize: 500 * 1024 * 1024 } });
 
 module.exports = { mediaUpload, slideUpload, sourceFileUpload };
