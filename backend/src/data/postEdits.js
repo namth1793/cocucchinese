@@ -60,5 +60,10 @@ module.exports = [
     before: '<h2>Ôn tiếp ở đâu?</h2>',
     add: '<p>Phần viết hay bị bỏ quên nhất: xem <a href="/bai-viet/viet-hsk-3">cách nhìn tranh đặt câu</a> và <a href="/bai-viet/sap-xep-cau-hsk-3">quy tắc trật tự từ kèm 20 câu luyện</a>.</p>\n\n'
   },
+  {
+    key: 'post-edit-de-14-dang-luyen-tap', slug: DE,
+    before: '8 dạng luyện tập và 15 câu dịch',
+    replace: '14 dạng luyện tập và 15 câu dịch'
+  },
   ...require('./boyaBookEdits')
 ];
