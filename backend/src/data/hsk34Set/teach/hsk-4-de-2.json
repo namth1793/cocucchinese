@@ -1,0 +1,3602 @@
+{
+ "sections": {
+  "n1": {
+   "words": [],
+   "grammar": []
+  },
+  "n8": {
+   "words": [],
+   "grammar": []
+  },
+  "n15": {
+   "words": [],
+   "grammar": []
+  },
+  "n20": {
+   "words": [],
+   "grammar": []
+  },
+  "n22": {
+   "words": [],
+   "grammar": []
+  },
+  "n24": {
+   "words": [],
+   "grammar": []
+  },
+  "n26": {
+   "words": [],
+   "grammar": []
+  },
+  "n28": {
+   "words": [],
+   "grammar": []
+  },
+  "n30": {
+   "words": [],
+   "grammar": []
+  },
+  "d33": {
+   "words": [],
+   "grammar": []
+  },
+  "d38": {
+   "words": [],
+   "grammar": []
+  },
+  "d43": {
+   "words": [],
+   "grammar": []
+  },
+  "d51": {
+   "words": [],
+   "grammar": [],
+   "transcript": "大家请注意！为了提升员工的专业技能与团队协作能力，公司计划从下季度开始推行“月度学习日”制度，每月安排一天用于内部培训、案例分享与跨部门交流。\n[py] Dàjiā qǐng zhùyì! Wèile tíshēng yuángōng de zhuānyè jìnéng yǔ tuánduì xiézuò nénglì, gōngsī jìhuà cóng xià jìdù kāishǐ tuīxíng “yuèdù xuéxí rì” zhìdù, měi yuè ānpái yì tiān yòngyú nèibù péixùn, ànlì fēnxiǎng yǔ kuàbùmén jiāoliú.\n[vi] Mọi người chú ý! Để nâng cao kỹ năng chuyên môn và khả năng làm việc nhóm của nhân viên, từ quý sau công ty dự định áp dụng chế độ “Ngày học tập hằng tháng”, mỗi tháng dành một ngày để đào tạo nội bộ, chia sẻ tình huống thực tế và giao lưu giữa các phòng."
+  },
+  "d53": {
+   "words": [],
+   "grammar": [],
+   "transcript": "近期客户反馈显示，部分用户在使用新产品时遇到操作界面复杂、指引不明确的问题。为此，我们决定组织一个提高用户体验的小组，重新设计操作流程，并提供在线视频教程。\n[py] Jìnqī kèhù fǎnkuì xiǎnshì, bùfen yònghù zài shǐyòng xīn chǎnpǐn shí yùdào cāozuò jièmiàn fùzá, zhǐyǐn bù míngquè de wèntí. Wèicǐ, wǒmen juédìng zǔzhī yí ge tígāo yònghù tǐyàn de xiǎozǔ, chóngxīn shèjì cāozuò liúchéng, bìng tígōng zàixiàn shìpín jiàochéng.\n[vi] Phản hồi gần đây của khách cho thấy một số người dùng sản phẩm mới gặp vấn đề giao diện phức tạp, hướng dẫn không rõ. Vì vậy chúng tôi quyết định lập nhóm nâng cao trải nghiệm người dùng, thiết kế lại quy trình thao tác và cung cấp video hướng dẫn trên mạng."
+  },
+  "d55": {
+   "words": [],
+   "grammar": [],
+   "transcript": "夏季高温天气持续，容易引发中暑等健康问题。专家建议避免在中午时段进行户外活动，多补充水分，并注意室内通风降温。\n[py] Xiàjì gāowēn tiānqì chíxù, róngyì yǐnfā zhòngshǔ děng jiànkāng wèntí. Zhuānjiā jiànyì bìmiǎn zài zhōngwǔ shíduàn jìnxíng hùwài huódòng, duō bǔchōng shuǐfèn, bìng zhùyì shìnèi tōngfēng jiàngwēn.\n[vi] Thời tiết mùa hè nắng nóng kéo dài, dễ gây say nắng và các vấn đề sức khỏe. Chuyên gia khuyên tránh hoạt động ngoài trời vào buổi trưa, uống nhiều nước, chú ý thông gió làm mát trong nhà."
+  },
+  "d57": {
+   "words": [],
+   "grammar": [],
+   "transcript": "如今信息传播速度极快，人们每天都会接触大量消息。然而，并不是所有信息都值得相信或关注。如果缺乏判断能力，很容易被不准确的内容影响，从而做出错误的决定。\n[py] Rújīn xìnxī chuánbō sùdù jíkuài, rénmen měi tiān dōu huì jiēchù dàliàng xiāoxi. Rán'ér, bìng bú shì suǒyǒu xìnxī dōu zhíde xiāngxìn huò guānzhù. Rúguǒ quēfá pànduàn nénglì, hěn róngyì bèi bù zhǔnquè de nèiróng yǐngxiǎng, cóng'ér zuòchū cuòwù de juédìng.\n[vi] Ngày nay thông tin truyền đi cực nhanh, mỗi ngày người ta tiếp xúc rất nhiều tin. Tuy nhiên không phải tin nào cũng đáng tin hay đáng chú ý. Nếu thiếu khả năng phán đoán thì rất dễ bị nội dung sai ảnh hưởng, từ đó quyết định sai."
+  },
+  "d59": {
+   "words": [],
+   "grammar": [],
+   "transcript": "为了减少塑料污染，许多国家开始推行“限塑令”，限制或禁止使用一次性塑料制品。这一政策不仅能降低塑料垃圾的数量，从而减少对自然环境的长期危害，减轻对土壤和海洋环境的破坏。同时，它也能促使企业研发环保替代品，促进环保科技的创新与应用，推动绿色产业的发展。当然，政策的有效实施还需要公众的积极配合，尤其需要改变消费者的行为习惯，例如养成自带购物袋的习惯。\n[py] Wèile jiǎnshǎo sùliào wūrǎn, xǔduō guójiā kāishǐ tuīxíng “xiàn sù lìng”, xiànzhì huò jìnzhǐ shǐyòng yícìxìng sùliào zhìpǐn. Zhè yī zhèngcè bùjǐn néng jiàngdī sùliào lājī de shùliàng, cóng'ér jiǎnshǎo duì zìrán huánjìng de chángqī wēihài, jiǎnqīng duì tǔrǎng hé hǎiyáng huánjìng de pòhuài. Tóngshí, tā yě néng cùshǐ qǐyè yánfā huánbǎo tìdàipǐn, cùjìn huánbǎo kējì de chuàngxīn yǔ yìngyòng, tuīdòng lǜsè chǎnyè de fāzhǎn. Dāngrán, zhèngcè de yǒuxiào shíshī hái xūyào gōngzhòng de jījí pèihé, yóuqí xūyào gǎibiàn xiāofèizhě de xíngwéi xíguàn, lìrú yǎngchéng zìdài gòuwùdài de xíguàn.\n[vi] Để giảm ô nhiễm nhựa, nhiều nước bắt đầu áp dụng “lệnh hạn chế nhựa”, hạn chế hoặc cấm dùng đồ nhựa một lần. Chính sách này không chỉ giảm lượng rác nhựa, [nhờ đó giảm tác hại lâu dài đối với môi trường tự nhiên], bớt phá hoại đất và biển. Đồng thời, nó còn thúc đẩy doanh nghiệp nghiên cứu sản phẩm thay thế thân thiện môi trường, [thúc đẩy sáng tạo và ứng dụng công nghệ xanh], phát triển ngành công nghiệp xanh. Tất nhiên, để chính sách thực hiện hiệu quả còn cần công chúng tích cực phối hợp, [nhất là cần thay đổi thói quen của người tiêu dùng], ví dụ tập thói quen tự mang túi khi mua sắm."
+  },
+  "d62": {
+   "words": [],
+   "grammar": [],
+   "transcript": "随着人口老龄化趋势的加剧，社会对专业护理人员的需求日益增长。为应对这一挑战，一些培训机构开始开设老年护理课程，旨在培养更多合格的护理人才，提高护理服务的专业水平。这类课程不仅教授基础的医疗知识，还注重培养学员的人文关怀能力，如心理支持与沟通技巧。当然，要吸引更多人从事护理工作，还需改善这一职业的整体条件，包括提升薪酬待遇和社会认可度。\n[py] Suízhe rénkǒu lǎolínghuà qūshì de jiājù, shèhuì duì zhuānyè hùlǐ rényuán de xūqiú rìyì zēngzhǎng. Wèi yìngduì zhè yī tiǎozhàn, yìxiē péixùn jīgòu kāishǐ kāishè lǎonián hùlǐ kèchéng, zhǐzài péiyǎng gèng duō hégé de hùlǐ réncái, tígāo hùlǐ fúwù de zhuānyè shuǐpíng. Zhè lèi kèchéng bùjǐn jiāoshòu jīchǔ de yīliáo zhīshi, hái zhùzhòng péiyǎng xuéyuán de rénwén guānhuái nénglì, rú xīnlǐ zhīchí yǔ gōutōng jìqiǎo. Dāngrán, yào xīyǐn gèng duō rén cóngshì hùlǐ gōngzuò, hái xū gǎishàn zhè yī zhíyè de zhěngtǐ tiáojiàn, bāokuò tíshēng xīnchóu dàiyù hé shèhuì rènkědù.\n[vi] Cùng với xu hướng già hóa dân số, nhu cầu nhân lực điều dưỡng chuyên nghiệp ngày càng tăng. Để ứng phó thách thức này, một số cơ sở đào tạo mở lớp chăm sóc người cao tuổi, [nhằm đào tạo thêm nhân lực điều dưỡng đạt chuẩn], nâng cao trình độ chuyên môn của dịch vụ. Các lớp này không chỉ dạy kiến thức y tế cơ bản, [còn chú trọng bồi dưỡng khả năng quan tâm con người cho học viên], như hỗ trợ tâm lý và kỹ năng giao tiếp. Tất nhiên, muốn thu hút thêm người làm nghề này, [còn cần cải thiện điều kiện chung của nghề này], gồm tăng lương, đãi ngộ và sự công nhận của xã hội."
+  },
+  "v65": {
+   "words": [],
+   "grammar": []
+  },
+  "v70": {
+   "words": [],
+   "grammar": []
+  }
+ },
+ "questions": {
+  "q1": {
+   "question": "Chiếc áo này ở đâu ra?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tự mua: trái với bài, 不是买的"
+    },
+    {
+     "key": "B",
+     "text": "Bạn tặng: bẫy, là chị gái"
+    },
+    {
+     "key": "C",
+     "text": "Chị gái tặng: đúng, 我姐姐送我的生日礼物"
+    },
+    {
+     "key": "D",
+     "text": "Mua trên mạng: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "衬衫",
+     "py": "chènshān",
+     "vi": "áo sơ mi"
+    },
+    {
+     "zh": "礼物",
+     "py": "lǐwù",
+     "vi": "quà"
+    },
+    {
+     "zh": "送",
+     "py": "sòng",
+     "vi": "tặng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不是……，是……",
+     "use": "“Không phải… mà là…”.",
+     "example": "这不是买的，是朋友送的。\n[py] Zhè bú shì mǎi de, shì péngyou sòng de.\n[vi] Cái này không phải mua, là bạn tặng."
+    }
+   ],
+   "transcript": "女：你这件衬衫真好看，在哪儿买的？\n[py] Nǐ zhè jiàn chènshān zhēn hǎokàn, zài nǎr mǎi de?\n[vi] Nữ: Áo sơ mi này của anh đẹp thật, mua ở đâu thế?\n男：不是买的，是我姐姐送我的生日礼物。\n[py] Bú shì mǎi de, shì wǒ jiějie sòng wǒ de shēngrì lǐwù.\n[vi] Nam: Không phải mua, là quà sinh nhật chị anh tặng.\n问：这件衬衫是怎么来的？\n[py] Zhè jiàn chènshān shì zěnme lái de?\n[vi] Hỏi: Chiếc áo này ở đâu ra?\n## 选项\nA 自己买的\n[py] zìjǐ mǎi de\n[vi] Tự mua\nB 朋友送的\n[py] péngyou sòng de\n[vi] Bạn tặng\nC 姐姐送的\n[py] jiějie sòng de\n[vi] Chị gái tặng\nD 网上买的\n[py] wǎngshang mǎi de\n[vi] Mua trên mạng"
+  },
+  "q2": {
+   "question": "Vì sao người nữ mệt?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vì bị ốm: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Vận động nhiều: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Ngủ muộn dậy sớm: đúng, 熬夜……六点就起床"
+    },
+    {
+     "key": "D",
+     "text": "Công việc quá bận: bẫy, bài chỉ nói viết báo cáo khuya"
+    }
+   ],
+   "words": [
+    {
+     "zh": "熬夜",
+     "py": "áoyè",
+     "vi": "thức khuya"
+    },
+    {
+     "zh": "报告",
+     "py": "bàogào",
+     "vi": "báo cáo"
+    },
+    {
+     "zh": "起床",
+     "py": "qǐchuáng",
+     "vi": "ngủ dậy"
+    },
+    {
+     "zh": "累",
+     "py": "lèi",
+     "vi": "mệt"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "时间 + 就 + 动词",
+     "use": "就 ý sớm.",
+     "example": "我六点就起床了。\n[py] Wǒ liù diǎn jiù qǐchuáng le.\n[vi] Sáu giờ em đã dậy rồi."
+    }
+   ],
+   "transcript": "男：你怎么今天看起来这么累？\n[py] Nǐ zěnme jīntiān kàn qǐlai zhème lèi?\n[vi] Nam: Hôm nay sao trông em mệt thế?\n女：昨天熬夜写报告，今天早上六点就起床了。\n[py] Zuótiān áoyè xiě bàogào, jīntiān zǎoshang liù diǎn jiù qǐchuáng le.\n[vi] Nữ: Hôm qua em thức khuya viết báo cáo, sáng nay sáu giờ đã dậy rồi.\n问：女的为什么累？\n[py] Nǚ de wèishénme lèi?\n[vi] Hỏi: Vì sao người nữ mệt?\n## 选项\nA 因为生病了\n[py] yīnwèi shēngbìng le\n[vi] Vì bị ốm\nB 运动太多\n[py] yùndòng tài duō\n[vi] Vận động nhiều\nC 睡得晚起得早\n[py] shuì de wǎn qǐ de zǎo\n[vi] Ngủ muộn dậy sớm\nD 工作太忙\n[py] gōngzuò tài máng\n[vi] Công việc quá bận"
+  },
+  "q3": {
+   "question": "Mai người nam phải làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đi leo núi: bẫy, đó là việc người nữ"
+    },
+    {
+     "key": "B",
+     "text": "Đưa mẹ đi bệnh viện: đúng, 我得陪妈妈去医院"
+    },
+    {
+     "key": "C",
+     "text": "Ở nhà nghỉ: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Đến công ty tăng ca: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "爬山",
+     "py": "páshān",
+     "vi": "leo núi"
+    },
+    {
+     "zh": "陪",
+     "py": "péi",
+     "vi": "đi cùng"
+    },
+    {
+     "zh": "医院",
+     "py": "yīyuàn",
+     "vi": "bệnh viện"
+    },
+    {
+     "zh": "加班",
+     "py": "jiābān",
+     "vi": "tăng ca"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "陪 + 人 + 动词",
+     "use": "Đi cùng ai làm gì.",
+     "example": "我陪妈妈去医院。\n[py] Wǒ péi māma qù yīyuàn.\n[vi] Tôi đưa mẹ đi bệnh viện."
+    }
+   ],
+   "transcript": "女：我们明天去爬山，你想一起去吗？\n[py] Wǒmen míngtiān qù páshān, nǐ xiǎng yìqǐ qù ma?\n[vi] Nữ: Mai bọn em đi leo núi, anh muốn đi cùng không?\n男：我很想去，但是明天我得陪妈妈去医院。\n[py] Wǒ hěn xiǎng qù, dànshì míngtiān wǒ děi péi māma qù yīyuàn.\n[vi] Nam: Anh rất muốn, nhưng mai anh phải đưa mẹ đi bệnh viện.\n问：男的明天要做什么？\n[py] Nán de míngtiān yào zuò shénme?\n[vi] Hỏi: Mai người nam phải làm gì?\n## 选项\nA 去爬山\n[py] qù páshān\n[vi] Đi leo núi\nB 陪妈妈去医院\n[py] péi māma qù yīyuàn\n[vi] Đưa mẹ đi bệnh viện\nC 在家休息\n[py] zài jiā xiūxi\n[vi] Ở nhà nghỉ\nD 去公司加班\n[py] qù gōngsī jiābān\n[vi] Đến công ty tăng ca"
+  },
+  "q4": {
+   "question": "Người nữ giỏi tiếng Trung có thể vì sao?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cô ấy là người Trung Quốc: trái với bài"
+    },
+    {
+     "key": "B",
+     "text": "Cô ấy học rất lâu: bẫy, mới hai năm"
+    },
+    {
+     "key": "C",
+     "text": "Ngày nào cô ấy cũng luyện: đúng, 我每天都会练习"
+    },
+    {
+     "key": "D",
+     "text": "Cô ấy sống ở Trung Quốc: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "汉语",
+     "py": "hànyǔ",
+     "vi": "tiếng Trung"
+    },
+    {
+     "zh": "练习",
+     "py": "liànxí",
+     "vi": "luyện tập"
+    },
+    {
+     "zh": "原因",
+     "py": "yuányīn",
+     "vi": "nguyên nhân"
+    },
+    {
+     "zh": "大概",
+     "py": "dàgài",
+     "vi": "khoảng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "学了 + 多久 + 了？",
+     "use": "Hỏi học được bao lâu rồi.",
+     "example": "你学了多久了？\n[py] Nǐ xué le duōjiǔ le?\n[vi] Em học bao lâu rồi?"
+    }
+   ],
+   "transcript": "男：你汉语说得这么好，学了多久了？\n[py] Nǐ Hànyǔ shuō de zhème hǎo, xué le duōjiǔ le?\n[vi] Nam: Tiếng Trung của em giỏi thế, học bao lâu rồi?\n女：大概两年了，不过我每天都会练习。\n[py] Dàgài liǎng nián le, búguò wǒ měitiān dōu huì liànxí.\n[vi] Nữ: Khoảng hai năm, nhưng ngày nào em cũng luyện.\n问：女的汉语说得好的原因可能是什么？\n[py] Nǚ de Hànyǔ shuō de hǎo de yuányīn kěnéng shì shénme?\n[vi] Hỏi: Người nữ giỏi tiếng Trung có thể vì sao?\n## 选项\nA 她是中国人\n[py] tā shì Zhōngguó rén\n[vi] Cô ấy là người Trung Quốc\nB 她学了很久\n[py] tā xuéle hěn jiǔ\n[vi] Cô ấy học rất lâu\nC 她每天练习\n[py] tā měi tiān liànxí\n[vi] Ngày nào cô ấy cũng luyện\nD 她住在中国\n[py] tā zhù zài Zhōngguó\n[vi] Cô ấy sống ở Trung Quốc"
+  },
+  "q5": {
+   "question": "Buổi tối người nam thích làm gì hơn?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Xem tivi: trái với bài, 很少看"
+    },
+    {
+     "key": "B",
+     "text": "Đọc sách và nghe nhạc: đúng, 更喜欢看书或者听音乐"
+    },
+    {
+     "key": "C",
+     "text": "Làm việc nhà: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Lên mạng trò chuyện: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "一般",
+     "py": "yìbān",
+     "vi": "thường"
+    },
+    {
+     "zh": "音乐",
+     "py": "yīnyuè",
+     "vi": "âm nhạc"
+    },
+    {
+     "zh": "家务",
+     "py": "jiāwù",
+     "vi": "việc nhà"
+    },
+    {
+     "zh": "聊天",
+     "py": "liáotiān",
+     "vi": "trò chuyện"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "A 或者 B",
+     "use": "“A hoặc B” trong câu kể.",
+     "example": "我看书或者听音乐。\n[py] Wǒ kànshū huòzhě tīng yīnyuè.\n[vi] Tôi đọc sách hoặc nghe nhạc."
+    }
+   ],
+   "transcript": "女：你晚上一般做什么？看电视吗？\n[py] Nǐ wǎnshang yìbān zuò shénme? Kàn diànshì ma?\n[vi] Nữ: Buổi tối anh thường làm gì? Xem tivi à?\n男：很少看，我更喜欢看书或者听音乐。\n[py] Hěnshǎo kàn, wǒ gèng xǐhuan kànshū huòzhě tīng yīnyuè.\n[vi] Nam: Rất ít xem, anh thích đọc sách hoặc nghe nhạc hơn.\n问：男的晚上更喜欢做什么？\n[py] Nán de wǎnshang gèng xǐhuan zuò shénme?\n[vi] Hỏi: Buổi tối người nam thích làm gì hơn?\n## 选项\nA 看电视\n[py] kàn diànshì\n[vi] Xem tivi\nB 看书和听音乐\n[py] kàn shū hé tīng yīnyuè\n[vi] Đọc sách và nghe nhạc\nC 做家务\n[py] zuò jiāwù\n[vi] Làm việc nhà\nD 上网聊天\n[py] shàngwǎng liáotiān\n[vi] Lên mạng trò chuyện"
+  },
+  "q6": {
+   "question": "Người nữ thấy quán này thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Không ngon mà đắt: sai ý đầu"
+    },
+    {
+     "key": "B",
+     "text": "Rẻ và ngon: sai ý giá"
+    },
+    {
+     "key": "C",
+     "text": "Ngon nhưng hơi đắt: đúng, 味道不错，就是贵一点儿"
+    },
+    {
+     "key": "D",
+     "text": "Phục vụ rất kém: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "餐厅",
+     "py": "cāntīng",
+     "vi": "nhà hàng"
+    },
+    {
+     "zh": "味道",
+     "py": "wèidao",
+     "vi": "mùi vị"
+    },
+    {
+     "zh": "贵",
+     "py": "guì",
+     "vi": "đắt"
+    },
+    {
+     "zh": "态度",
+     "py": "tàidu",
+     "vi": "thái độ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "……，就是……",
+     "use": "“…, chỉ là…”: khen rồi nêu một điểm trừ.",
+     "example": "衣服很好看，就是有点儿贵。\n[py] Yīfu hěn hǎokàn, jiùshì yǒudiǎnr guì.\n[vi] Áo rất đẹp, chỉ là hơi đắt."
+    }
+   ],
+   "transcript": "男：你觉得这家餐厅的菜怎么样？\n[py] Nǐ juéde zhè jiā cāntīng de cài zěnmeyàng?\n[vi] Nam: Em thấy món ở quán này thế nào?\n女：味道不错，就是贵一点儿。\n[py] Wèidao búcuò, jiùshì guì yìdiǎnr.\n[vi] Nữ: Vị ngon, chỉ là hơi đắt một chút.\n问：女的觉得这家餐厅怎么样？\n[py] Nǚ de juéde zhè jiā cāntīng zěnmeyàng?\n[vi] Hỏi: Người nữ thấy quán này thế nào?\n## 选项\nA 菜不好吃，而且贵\n[py] cài bù hǎochī, érqiě guì\n[vi] Không ngon mà đắt\nB 价格便宜，味道好\n[py] jiàgé piányi, wèidào hǎo\n[vi] Rẻ và ngon\nC 味道好但有点儿贵\n[py] wèidào hǎo dàn yǒudiǎnr guì\n[vi] Ngon nhưng hơi đắt\nD 服务态度非常差\n[py] fúwù tàidù fēicháng chà\n[vi] Phục vụ rất kém"
+  },
+  "q7": {
+   "question": "Khoảng mấy giờ người nam đến sân bay?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bảy giờ: bẫy, đó là giờ đi"
+    },
+    {
+     "key": "B",
+     "text": "Mười giờ: bẫy, đó là giờ bay"
+    },
+    {
+     "key": "C",
+     "text": "Chín giờ: tính sai"
+    },
+    {
+     "key": "D",
+     "text": "Tám giờ: đúng, bảy giờ cộng 一个小时"
+    }
+   ],
+   "words": [
+    {
+     "zh": "来得及",
+     "py": "láidejí",
+     "vi": "kịp"
+    },
+    {
+     "zh": "机场",
+     "py": "jīchǎng",
+     "vi": "sân bay"
+    },
+    {
+     "zh": "出发",
+     "py": "chūfā",
+     "vi": "xuất phát"
+    },
+    {
+     "zh": "绝对",
+     "py": "juéduì",
+     "vi": "chắc chắn"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "来得及 / 来不及",
+     "use": "Kịp, không kịp.",
+     "example": "现在走来得及吗？\n[py] Xiànzài zǒu láidejí ma?\n[vi] Đi bây giờ có kịp không?"
+    }
+   ],
+   "transcript": "女：你明天七点出发来得及吗？\n[py] Nǐ míngtiān qī diǎn chūfā láidejí ma?\n[vi] Nữ: Mai anh bảy giờ đi có kịp không?\n男：飞机是十点的，一个小时能到机场，七点出发绝对可以。\n[py] Fēijī shì shí diǎn de, yí ge xiǎoshí néng dào jīchǎng, qī diǎn chūfā juéduì kěyǐ.\n[vi] Nam: Máy bay mười giờ, một tiếng là đến sân bay, bảy giờ đi chắc chắn được.\n问：男的大概几点能到机场？\n[py] Nán de dàgài jǐ diǎn néng dào jīchǎng?\n[vi] Hỏi: Khoảng mấy giờ người nam đến sân bay?\n## 选项\nA 七点\n[py] qī diǎn\n[vi] Bảy giờ\nB 十点\n[py] shí diǎn\n[vi] Mười giờ\nC 九点\n[py] jiǔ diǎn\n[vi] Chín giờ\nD 八点\n[py] bā diǎn\n[vi] Tám giờ"
+  },
+  "q8": {
+   "question": "Sáng mai họ định làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ra công viên: đúng, 上午去公园"
+    },
+    {
+     "key": "B",
+     "text": "Xem phim: bẫy, đó là buổi chiều"
+    },
+    {
+     "key": "C",
+     "text": "Đi dạo phố: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Không biết: trái với bài"
+    }
+   ],
+   "words": [
+    {
+     "zh": "天气预报",
+     "py": "tiānqì yùbào",
+     "vi": "dự báo thời tiết"
+    },
+    {
+     "zh": "晴天",
+     "py": "qíngtiān",
+     "vi": "trời nắng"
+    },
+    {
+     "zh": "公园",
+     "py": "gōngyuán",
+     "vi": "công viên"
+    },
+    {
+     "zh": "可能",
+     "py": "kěnéng",
+     "vi": "có thể"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "可能会 + 动词",
+     "use": "“Có thể sẽ…”.",
+     "example": "下午可能会下雨。\n[py] Xiàwǔ kěnéng huì xiàyǔ.\n[vi] Chiều có thể mưa."
+    }
+   ],
+   "transcript": "女：你看天气预报了吗？明天天气怎么样？\n[py] Nǐ kàn tiānqì yùbào le ma? Míngtiān tiānqì zěnmeyàng?\n[vi] Nữ: Anh xem dự báo thời tiết chưa? Mai trời thế nào?\n男：看了，说明天上午晴天，下午可能会下雨。\n[py] Kàn le, shuō míngtiān shàngwǔ qíngtiān, xiàwǔ kěnéng huì xiàyǔ.\n[vi] Nam: Xem rồi, nói sáng mai nắng, chiều có thể mưa.\n女：那我们上午去公园吧。\n[py] Nà wǒmen shàngwǔ qù gōngyuán ba.\n[vi] Nữ: Thế sáng mình ra công viên nhé.\n男：好，下午可以在家看电影。\n[py] Hǎo, xiàwǔ kěyǐ zài jiā kàn diànyǐng.\n[vi] Nam: Được, chiều ở nhà xem phim.\n问：他们打算明天上午做什么？\n[py] Tāmen dǎsuàn míngtiān shàngwǔ zuò shénme?\n[vi] Hỏi: Sáng mai họ định làm gì?\n## 选项\nA 去公园\n[py] qù gōngyuán\n[vi] Ra công viên\nB 看电影\n[py] kàn diànyǐng\n[vi] Xem phim\nC 去逛街\n[py] qù guàngjiē\n[vi] Đi dạo phố\nD 不知道\n[py] bù zhīdào\n[vi] Không biết"
+  },
+  "q9": {
+   "question": "Vì sao người nữ đánh cầu lông giỏi?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ngày nào cũng đến phòng tập: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Từ nhỏ tập cùng bố: đúng, 从小他就带着我练"
+    },
+    {
+     "key": "C",
+     "text": "Hay xem thi đấu cầu lông: bẫy, bài nói tham gia thi đấu"
+    },
+    {
+     "key": "D",
+     "text": "Mẹ là huấn luyện viên: sai, là bố"
+    }
+   ],
+   "words": [
+    {
+     "zh": "羽毛球",
+     "py": "yǔmáoqiú",
+     "vi": "cầu lông"
+    },
+    {
+     "zh": "体育",
+     "py": "tǐyù",
+     "vi": "thể thao"
+    },
+    {
+     "zh": "反应",
+     "py": "fǎnyìng",
+     "vi": "phản xạ, phản ứng"
+    },
+    {
+     "zh": "锻炼",
+     "py": "duànliàn",
+     "vi": "rèn luyện"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "怪不得……",
+     "use": "“Thảo nào…”: hiểu ra lý do.",
+     "example": "怪不得你打得这么好。\n[py] Guàibude nǐ dǎ de zhème hǎo.\n[vi] Thảo nào em đánh giỏi thế."
+    }
+   ],
+   "transcript": "男：你羽毛球打得真好，练了多久了？\n[py] Nǐ yǔmáoqiú dǎ de zhēn hǎo, liàn le duōjiǔ le?\n[vi] Nam: Em đánh cầu lông giỏi thật, tập bao lâu rồi?\n女：练了五年多了，我爸爸是体育老师，从小他就带着我练。\n[py] Liàn le wǔ nián duō le, wǒ bàba shì tǐyù lǎoshī, cóngxiǎo tā jiù dài zhe wǒ liàn.\n[vi] Nữ: Hơn năm năm rồi, bố em là thầy thể dục, từ nhỏ bố đã đưa em đi tập.\n男：怪不得你反应这么快。\n[py] Guàibude nǐ fǎnyìng zhème kuài.\n[vi] Nam: Thảo nào em phản xạ nhanh thế.\n女：哪里，我还要多参加比赛锻炼自己。\n[py] Nǎli, wǒ hái yào duō cānjiā bǐsài duànliàn zìjǐ.\n[vi] Nữ: Đâu có, em còn phải thi đấu nhiều để rèn luyện.\n问：女的羽毛球打得好的原因是什么？\n[py] Nǚ de yǔmáoqiú dǎ de hǎo de yuányīn shì shénme?\n[vi] Hỏi: Vì sao người nữ đánh cầu lông giỏi?\n## 选项\nA 她每天都去健身房\n[py] tā měi tiān dōu qù jiànshēnfáng\n[vi] Ngày nào cũng đến phòng tập\nB 从小跟着爸爸练习\n[py] cóngxiǎo gēnzhe bàba liànxí\n[vi] Từ nhỏ tập cùng bố\nC 她经常看羽毛球比赛\n[py] tā jīngcháng kàn yǔmáoqiú bǐsài\n[vi] Hay xem thi đấu cầu lông\nD 妈妈是羽毛球教练\n[py] māma shì yǔmáoqiú jiàoliàn\n[vi] Mẹ là huấn luyện viên"
+  },
+  "q10": {
+   "question": "Vì sao người nam không vui?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Không khỏe: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Việc quá mệt: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Thi không tốt: đúng, 考试没考好"
+    },
+    {
+     "key": "D",
+     "text": "Không cố gắng: bài không nói vậy"
+    }
+   ],
+   "words": [
+    {
+     "zh": "难过",
+     "py": "nánguò",
+     "vi": "buồn"
+    },
+    {
+     "zh": "担心",
+     "py": "dānxīn",
+     "vi": "lo"
+    },
+    {
+     "zh": "努力",
+     "py": "nǔlì",
+     "vi": "cố gắng"
+    },
+    {
+     "zh": "高兴",
+     "py": "gāoxìng",
+     "vi": "vui"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "没 + 动词 + 好",
+     "use": "Làm không tốt.",
+     "example": "我昨天没睡好。\n[py] Wǒ zuótiān méi shuì hǎo.\n[vi] Hôm qua tôi ngủ không ngon."
+    }
+   ],
+   "transcript": "女：你看起来不太高兴，怎么了？\n[py] Nǐ kàn qǐlai bú tài gāoxìng, zěnme le?\n[vi] Nữ: Trông anh không vui lắm, sao thế?\n男：我昨天的考试没考好，心里有点儿难过。\n[py] Wǒ zuótiān de kǎoshì méi kǎo hǎo, xīnlǐ yǒudiǎnr nánguò.\n[vi] Nam: Hôm qua anh thi không tốt, trong lòng hơi buồn.\n女：别担心，下次再努力就好了。\n[py] Bié dānxīn, xiàcì zài nǔlì jiù hǎo le.\n[vi] Nữ: Đừng lo, lần sau cố gắng hơn là được.\n男：嗯，谢谢你。\n[py] Ń, xièxie nǐ.\n[vi] Nam: Ừ, cảm ơn em.\n问：男的为什么不太高兴？\n[py] Nán de wèishénme bú tài gāoxìng?\n[vi] Hỏi: Vì sao người nam không vui?\n## 选项\nA 身体不舒服\n[py] shēntǐ bù shūfu\n[vi] Không khỏe\nB 工作太累\n[py] gōngzuò tài lèi\n[vi] Việc quá mệt\nC 考试没考好\n[py] kǎoshì méi kǎohǎo\n[vi] Thi không tốt\nD 没有努力\n[py] méiyǒu nǔlì\n[vi] Không cố gắng"
+  },
+  "q11": {
+   "question": "Người nữ thấy món trứng xào cà chua thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Khó làm, ngon: sai ý đầu"
+    },
+    {
+     "key": "B",
+     "text": "Đơn giản, ngon: đúng, 很简单，但是很好吃"
+    },
+    {
+     "key": "C",
+     "text": "Đơn giản, không ngon: sai ý sau"
+    },
+    {
+     "key": "D",
+     "text": "Khó làm, không ngon: sai cả hai"
+    }
+   ],
+   "words": [
+    {
+     "zh": "拿手",
+     "py": "náshǒu",
+     "vi": "sở trường, giỏi"
+    },
+    {
+     "zh": "番茄",
+     "py": "fānqié",
+     "vi": "cà chua"
+    },
+    {
+     "zh": "鸡蛋",
+     "py": "jīdàn",
+     "vi": "trứng gà"
+    },
+    {
+     "zh": "简单",
+     "py": "jiǎndān",
+     "vi": "đơn giản"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "最拿手的菜",
+     "use": "Món nấu giỏi nhất.",
+     "example": "你最拿手的菜是什么？\n[py] Nǐ zuì náshǒu de cài shì shénme?\n[vi] Món em nấu giỏi nhất là gì?"
+    }
+   ],
+   "transcript": "男：你喜欢做饭吗？\n[py] Nǐ xǐhuan zuòfàn ma?\n[vi] Nam: Em thích nấu ăn không?\n女：喜欢，我经常自己做晚饭。\n[py] Xǐhuan, wǒ jīngcháng zìjǐ zuò wǎnfàn.\n[vi] Nữ: Thích, em hay tự nấu bữa tối.\n男：你最拿手的菜是什么？\n[py] Nǐ zuì náshǒu de cài shì shénme?\n[vi] Nam: Món em nấu giỏi nhất là gì?\n女：番茄炒鸡蛋，很简单，但是很好吃。\n[py] Fānqié chǎo jīdàn, hěn jiǎndān, dànshì hěn hǎochī.\n[vi] Nữ: Trứng xào cà chua, rất đơn giản mà rất ngon.\n问：女的觉得番茄炒鸡蛋怎么样？\n[py] Nǚ de juéde fānqié chǎo jīdàn zěnmeyàng?\n[vi] Hỏi: Người nữ thấy món trứng xào cà chua thế nào?\n## 选项\nA 很难做，很好吃\n[py] hěn nán zuò, hěn hǎochī\n[vi] Khó làm, ngon\nB 很简单，很好吃\n[py] hěn jiǎndān, hěn hǎochī\n[vi] Đơn giản, ngon\nC 很简单，不好吃\n[py] hěn jiǎndān, bù hǎochī\n[vi] Đơn giản, không ngon\nD 很难做，不好吃\n[py] hěn nán zuò, bù hǎochī\n[vi] Khó làm, không ngon"
+  },
+  "q12": {
+   "question": "Kỳ nghỉ họ muốn đi đâu?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đi leo núi: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Chưa quyết định: bẫy, sau đó họ đã thống nhất"
+    },
+    {
+     "key": "C",
+     "text": "Đi Bắc Kinh: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Đi biển: đúng, 我想去海边, 我也喜欢海边"
+    }
+   ],
+   "words": [
+    {
+     "zh": "假期",
+     "py": "jiàqī",
+     "vi": "kỳ nghỉ"
+    },
+    {
+     "zh": "海边",
+     "py": "hǎibiān",
+     "vi": "bờ biển"
+    },
+    {
+     "zh": "决定",
+     "py": "juédìng",
+     "vi": "quyết định"
+    },
+    {
+     "zh": "计划",
+     "py": "jìhuà",
+     "vi": "lên kế hoạch"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "还没 + 动词",
+     "use": "“Vẫn chưa…”.",
+     "example": "我还没决定。\n[py] Wǒ hái méi juédìng.\n[vi] Anh chưa quyết định."
+    }
+   ],
+   "transcript": "女：你假期打算去哪儿旅行？\n[py] Nǐ jiàqī dǎsuàn qù nǎr lǚxíng?\n[vi] Nữ: Kỳ nghỉ anh định đi du lịch đâu?\n男：我想去海边，但是还没决定。\n[py] Wǒ xiǎng qù hǎibiān, dànshì hái méi juédìng.\n[vi] Nam: Anh muốn đi biển, nhưng chưa quyết định.\n女：我也喜欢海边，我们可以一起去。\n[py] Wǒ yě xǐhuan hǎibiān, wǒmen kěyǐ yìqǐ qù.\n[vi] Nữ: Em cũng thích biển, mình đi cùng được.\n男：太好了，那我们计划一下吧。\n[py] Tài hǎo le, nà wǒmen jìhuà yíxià ba.\n[vi] Nam: Tuyệt quá, vậy mình lên kế hoạch nhé.\n问：他们假期想去哪儿？\n[py] Tāmen jiàqī xiǎng qù nǎr?\n[vi] Hỏi: Kỳ nghỉ họ muốn đi đâu?\n## 选项\nA 去爬山\n[py] qù páshān\n[vi] Đi leo núi\nB 没决定\n[py] méi juédìng\n[vi] Chưa quyết định\nC 去北京\n[py] qù Běijīng\n[vi] Đi Bắc Kinh\nD 去海边\n[py] qù hǎibiān\n[vi] Đi biển"
+  },
+  "q13": {
+   "question": "Người nữ thấy phim mới thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chuyện chán, diễn tốt: sai ý đầu"
+    },
+    {
+     "key": "B",
+     "text": "Chuyện thú vị, diễn tốt: đúng, 故事很有意思，演员演得也很好"
+    },
+    {
+     "key": "C",
+     "text": "Chuyện chán, diễn kém: sai cả hai"
+    },
+    {
+     "key": "D",
+     "text": "Hình mờ, tiếng nhỏ: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "精彩",
+     "py": "jīngcǎi",
+     "vi": "hay, đặc sắc"
+    },
+    {
+     "zh": "演员",
+     "py": "yǎnyuán",
+     "vi": "diễn viên"
+    },
+    {
+     "zh": "故事",
+     "py": "gùshi",
+     "vi": "câu chuyện"
+    },
+    {
+     "zh": "有趣",
+     "py": "yǒuqù",
+     "vi": "thú vị"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 得 + 也很好",
+     "use": "Làm cũng tốt.",
+     "example": "她唱得也很好。\n[py] Tā chàng de yě hěn hǎo.\n[vi] Cô ấy hát cũng hay."
+    }
+   ],
+   "transcript": "男：你看过那部新电影吗？听说很精彩。\n[py] Nǐ kànguò nà bù xīn diànyǐng ma? Tīngshuō hěn jīngcǎi.\n[vi] Nam: Em xem bộ phim mới đó chưa? Nghe nói rất hay.\n女：看过了，上个周末和朋友一起看的。\n[py] Kànguò le, shàng ge zhōumò hé péngyou yìqǐ kàn de.\n[vi] Nữ: Xem rồi, cuối tuần trước em xem cùng bạn.\n男：怎么样？\n[py] Zěnmeyàng?\n[vi] Nam: Thế nào?\n女：我觉得故事很有意思，演员演得也很好。\n[py] Wǒ juéde gùshi hěn yǒu yìsi, yǎnyuán yǎnde yě hěn hǎo.\n[vi] Nữ: Em thấy chuyện rất thú vị, diễn viên cũng đóng tốt.\n问：女的觉得新电影怎么样？\n[py] Nǚ de juéde xīn diànyǐng zěnmeyàng?\n[vi] Hỏi: Người nữ thấy phim mới thế nào?\n## 选项\nA 故事无聊，演得好\n[py] gùshi wúliáo, yǎn de hǎo\n[vi] Chuyện chán, diễn tốt\nB 故事有趣，演得好\n[py] gùshi yǒuqù, yǎn de hǎo\n[vi] Chuyện thú vị, diễn tốt\nC 故事无聊，演得差\n[py] gùshi wúliáo, yǎn de chà\n[vi] Chuyện chán, diễn kém\nD 画面模糊，声音小\n[py] huàmiàn móhu, shēngyīn xiǎo\n[vi] Hình mờ, tiếng nhỏ"
+  },
+  "q14": {
+   "question": "Người nam đến công ty bằng gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lái xe: trái với bài, 不"
+    },
+    {
+     "key": "B",
+     "text": "Xe buýt: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Tàu điện ngầm: đúng, 我坐地铁"
+    },
+    {
+     "key": "D",
+     "text": "Xe đạp: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "地铁",
+     "py": "dìtiě",
+     "vi": "tàu điện ngầm"
+    },
+    {
+     "zh": "方便",
+     "py": "fāngbiàn",
+     "vi": "tiện"
+    },
+    {
+     "zh": "堵车",
+     "py": "dǔchē",
+     "vi": "tắc đường"
+    },
+    {
+     "zh": "平时",
+     "py": "píngshí",
+     "vi": "bình thường"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "A 比 B + 形容词",
+     "use": "A… hơn B.",
+     "example": "地铁比开车方便。\n[py] Dìtiě bǐ kāichē fāngbiàn.\n[vi] Tàu điện ngầm tiện hơn lái xe."
+    }
+   ],
+   "transcript": "女：你平时是怎么来公司的？开车吗？\n[py] Nǐ píngshí shì zěnme lái gōngsī de? Kāichē ma?\n[vi] Nữ: Bình thường anh đến công ty bằng gì? Lái xe à?\n男：不，我坐地铁，又快又方便。\n[py] Bù, wǒ zuò dìtiě, yòu kuài yòu fāngbiàn.\n[vi] Nam: Không, anh đi tàu điện ngầm, vừa nhanh vừa tiện.\n女：我也觉得地铁比开车方便。\n[py] Wǒ yě juéde dìtiě bǐ kāichē fāngbiàn.\n[vi] Nữ: Em cũng thấy tàu điện ngầm tiện hơn lái xe.\n男：是啊，而且还不堵车。\n[py] Shì a, érqiě hái bù dǔchē.\n[vi] Nam: Ừ, lại còn không tắc đường.\n问：男的是怎么来公司的？\n[py] Nán de shì zěnme lái gōngsī de?\n[vi] Hỏi: Người nam đến công ty bằng gì?\n## 选项\nA 开车来的\n[py] kāichē lái de\n[vi] Lái xe\nB 坐公共汽车\n[py] zuò gōnggòng qìchē\n[vi] Xe buýt\nC 坐地铁\n[py] zuò dìtiě\n[vi] Tàu điện ngầm\nD 骑自行车\n[py] qí zìxíngchē\n[vi] Xe đạp"
+  },
+  "q15": {
+   "question": "Người nói nhờ mẹ làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đi dạo phố: bẫy, đó là việc của người nói"
+    },
+    {
+     "key": "B",
+     "text": "Mua hoa quả: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Mua sữa: đúng, 牛奶快喝完了……帮我带一盒"
+    },
+    {
+     "key": "D",
+     "text": "Đến thư viện: bẫy, đó là việc của người nói"
+    }
+   ],
+   "words": [
+    {
+     "zh": "冰箱",
+     "py": "bīngxiāng",
+     "vi": "tủ lạnh"
+    },
+    {
+     "zh": "牛奶",
+     "py": "niúnǎi",
+     "vi": "sữa"
+    },
+    {
+     "zh": "超市",
+     "py": "chāoshì",
+     "vi": "siêu thị"
+    },
+    {
+     "zh": "盒",
+     "py": "hé",
+     "vi": "hộp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "要是……的话，……",
+     "use": "“Nếu… thì…”.",
+     "example": "你要是去超市的话，帮我买牛奶。\n[py] Nǐ yàoshì qù chāoshì de huà, bāng wǒ mǎi niúnǎi.\n[vi] Nếu mẹ đi siêu thị thì mua sữa giúp con."
+    }
+   ],
+   "transcript": "妈妈，我下午要去图书馆还书，然后和朋友一起去逛街。冰箱里的牛奶快喝完了，你要是去超市的话，帮我带一盒回来吧。\n[py] Māma, wǒ xiàwǔ yào qù túshūguǎn huán shū, ránhòu hé péngyou yìqǐ qù guàngjiē. Bīngxiāng lǐ de niúnǎi kuài hēwán le, nǐ yàoshì qù chāoshì de huà, bāng wǒ dài yì hé huílai ba.\n[vi] Mẹ ơi, chiều con đến thư viện trả sách, rồi đi dạo phố với bạn. Sữa trong tủ lạnh sắp hết, nếu mẹ đi siêu thị thì mua giúp con một hộp nhé.\n问：说话人让妈妈帮忙做什么？\n[py] Shuōhuà rén ràng māma bāngmáng zuò shénme?\n[vi] Hỏi: Người nói nhờ mẹ làm gì?\n## 选项\nA 去逛街\n[py] qù guàngjiē\n[vi] Đi dạo phố\nB 买水果\n[py] mǎi shuǐguǒ\n[vi] Mua hoa quả\nC 买牛奶\n[py] mǎi niúnǎi\n[vi] Mua sữa\nD 去图书馆\n[py] qù túshūguǎn\n[vi] Đến thư viện"
+  },
+  "q16": {
+   "question": "Về cuộc họp mai, có thể biết điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Họp bị hủy: trái với bài"
+    },
+    {
+     "key": "B",
+     "text": "Đổi sang ba giờ chiều: đúng, 改到下午三点了"
+    },
+    {
+     "key": "C",
+     "text": "Đổi sang phòng họp tầng một: trái với bài, 二楼"
+    },
+    {
+     "key": "D",
+     "text": "Không cần chuẩn bị báo cáo: trái với bài"
+    }
+   ],
+   "words": [
+    {
+     "zh": "会议",
+     "py": "huìyì",
+     "vi": "cuộc họp"
+    },
+    {
+     "zh": "地点",
+     "py": "dìdiǎn",
+     "vi": "địa điểm"
+    },
+    {
+     "zh": "提前",
+     "py": "tíqián",
+     "vi": "sớm hơn"
+    },
+    {
+     "zh": "邮件",
+     "py": "yóujiàn",
+     "vi": "thư điện tử"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "提前 + 时间 + 动词",
+     "use": "Làm sớm hơn bao lâu.",
+     "example": "请提前十分钟到。\n[py] Qǐng tíqián shí fēnzhōng dào.\n[vi] Mời đến sớm mười phút."
+    }
+   ],
+   "transcript": "明天的会议改到下午三点了，地点还是在二楼会议室。请大家准备好自己的报告，提前十分钟到场。如果有问题，可以给我发邮件。\n[py] Míngtiān de huìyì gǎidào xiàwǔ sān diǎn le, dìdiǎn háishi zài èrlóu huìyìshì. Qǐng dàjiā zhǔnbèi hǎo zìjǐ de bàogào, tíqián shí fēnzhōng dàochǎng. Rúguǒ yǒu wèntí, kěyǐ gěi wǒ fā yóujiàn.\n[vi] Cuộc họp mai đổi sang ba giờ chiều, địa điểm vẫn là phòng họp tầng hai. Mọi người chuẩn bị sẵn báo cáo, đến sớm mười phút. Có vấn đề thì gửi thư cho tôi.\n问：关于明天的会议，可以知道什么？\n[py] Guānyú míngtiān de huìyì, kěyǐ zhīdào shénme?\n[vi] Hỏi: Về cuộc họp mai, có thể biết điều gì?\n## 选项\nA 会议取消了，要发邮件\n[py] huìyì qǔxiāo le, yào fā yóujiàn\n[vi] Họp bị hủy\nB 会议时间改到下午三点\n[py] huìyì shíjiān gǎidào xiàwǔ sān diǎn\n[vi] Đổi sang ba giờ chiều\nC 地点换到了一楼会议室\n[py] dìdiǎn huàn dàole yì lóu huìyìshì\n[vi] Đổi sang phòng họp tầng một\nD 大家都不用准备报告\n[py] dàjiā dōu búyòng zhǔnbèi bàogào\n[vi] Không cần chuẩn bị báo cáo"
+  },
+  "q17": {
+   "question": "Vì sao người nói phải gửi áo lại?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Không thích màu: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Áo có lỗi: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Muốn đổi chiếc to hơn: đúng, 我想换一件大一点儿的"
+    },
+    {
+     "key": "D",
+     "text": "Vì nhân viên bảo gửi: bẫy, đó là cách làm chứ không phải lý do"
+    }
+   ],
+   "words": [
+    {
+     "zh": "外套",
+     "py": "wàitào",
+     "vi": "áo khoác"
+    },
+    {
+     "zh": "尺寸",
+     "py": "chǐcùn",
+     "vi": "cỡ"
+    },
+    {
+     "zh": "合适",
+     "py": "héshì",
+     "vi": "vừa, hợp"
+    },
+    {
+     "zh": "客服",
+     "py": "kèfú",
+     "vi": "nhân viên chăm sóc khách"
+    },
+    {
+     "zh": "寄",
+     "py": "jì",
+     "vi": "gửi"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "给 + 人 + 换",
+     "use": "Đổi cho ai.",
+     "example": "他们给我换了一件。\n[py] Tāmen gěi wǒ huàn le yí jiàn.\n[vi] Họ đổi cho tôi một chiếc."
+    }
+   ],
+   "transcript": "我昨天在网上买了一件外套，但是尺寸不太合适，我想换一件大一点儿的。客服说可以把衣服寄回去，他们收到后会马上给我换。\n[py] Wǒ zuótiān zài wǎngshàng mǎi le yí jiàn wàitào, dànshì chǐcùn bú tài héshì, wǒ xiǎng huàn yí jiàn dà yìdiǎnr de. Kèfú shuō kěyǐ bǎ yīfu jì huíqu, tāmen shōudào hòu huì mǎshàng gěi wǒ huàn.\n[vi] Hôm qua tôi mua một áo khoác trên mạng nhưng cỡ không vừa lắm, muốn đổi chiếc to hơn. Nhân viên nói gửi áo lại, họ nhận được sẽ đổi ngay cho tôi.\n问：说话人为什么要寄回衣服？\n[py] Shuōhuà rén wèishénme yào jìhuí yīfu?\n[vi] Hỏi: Vì sao người nói phải gửi áo lại?\n## 选项\nA 衣服颜色不喜欢\n[py] yīfu yánsè bù xǐhuan\n[vi] Không thích màu\nB 衣服质量有问题\n[py] yīfu zhìliàng yǒu wèntí\n[vi] Áo có lỗi\nC 想换大一点儿的\n[py] xiǎng huàn dà yìdiǎnr de\n[vi] Muốn đổi chiếc to hơn\nD 客服说要寄回去\n[py] kèfú shuō yào jì huíqu\n[vi] Vì nhân viên bảo gửi"
+  },
+  "q18": {
+   "question": "Người nói chủ yếu nói về việc gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sắp xếp chuyến leo núi: đúng, 组织大家去爬山"
+    },
+    {
+     "key": "B",
+     "text": "Sắp xếp tăng ca cuối tuần: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Giờ họp công ty: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Khuyên đi giày thể thao: bẫy, chỉ là chi tiết nhỏ"
+    }
+   ],
+   "words": [
+    {
+     "zh": "组织",
+     "py": "zǔzhī",
+     "vi": "tổ chức"
+    },
+    {
+     "zh": "集合",
+     "py": "jíhé",
+     "vi": "tập trung"
+    },
+    {
+     "zh": "运动鞋",
+     "py": "yùndòngxié",
+     "vi": "giày thể thao"
+    },
+    {
+     "zh": "门口",
+     "py": "ménkǒu",
+     "vi": "cổng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "记得 + 动词",
+     "use": "Nhớ làm gì.",
+     "example": "记得带水。\n[py] Jìde dài shuǐ.\n[vi] Nhớ mang nước."
+    }
+   ],
+   "transcript": "这个周末我们公司组织大家去爬山，早上七点在公司门口集合。记得穿运动鞋，带一点儿水和吃的。如果有事不能去，请提前告诉我。\n[py] Zhè ge zhōumò wǒmen gōngsī zǔzhī dàjiā qù páshān, zǎoshang qī diǎn zài gōngsī ménkǒu jíhé. Jìde chuān yùndòngxié, dài yìdiǎnr shuǐ hé chī de. Rúguǒ yǒushì bù néng qù, qǐng tíqián gàosu wǒ.\n[vi] Cuối tuần này công ty tổ chức cho mọi người đi leo núi, bảy giờ sáng tập trung ở cổng công ty. Nhớ đi giày thể thao, mang ít nước và đồ ăn. Ai bận không đi được thì báo tôi trước.\n问：说话人主要在说什么？\n[py] Shuōhuà rén zhǔyào zài shuō shénme?\n[vi] Hỏi: Người nói chủ yếu nói về việc gì?\n## 选项\nA 爬山活动的安排\n[py] páshān huódòng de ānpái\n[vi] Sắp xếp chuyến leo núi\nB 周末加班的安排\n[py] zhōumò jiābān de ānpái\n[vi] Sắp xếp tăng ca cuối tuần\nC 公司开会的时间\n[py] gōngsī kāihuì de shíjiān\n[vi] Giờ họp công ty\nD 推荐穿运动鞋\n[py] tuījiàn chuān yùndòngxié\n[vi] Khuyên đi giày thể thao"
+  },
+  "q19": {
+   "question": "Điện thoại người nói sao thế?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hết pin, đen sì: bẫy, đen là vì bị rơi"
+    },
+    {
+     "key": "B",
+     "text": "Rơi xuống đất, hỏng: đúng, 掉地上了……可能坏了"
+    },
+    {
+     "key": "C",
+     "text": "Bị trộm: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Không tìm thấy: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "不小心",
+     "py": "bùxiǎoxīn",
+     "vi": "lỡ, không cẩn thận"
+    },
+    {
+     "zh": "屏幕",
+     "py": "píngmù",
+     "vi": "màn hình"
+    },
+    {
+     "zh": "修",
+     "py": "xiū",
+     "vi": "sửa"
+    },
+    {
+     "zh": "附近",
+     "py": "fùjìn",
+     "vi": "gần đây"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不小心 + 动词",
+     "use": "Lỡ làm gì.",
+     "example": "我不小心把手机弄坏了。\n[py] Wǒ bùxiǎoxīn bǎ shǒujī nònghuài le.\n[vi] Tôi lỡ làm hỏng điện thoại."
+    }
+   ],
+   "transcript": "我手机刚才不小心掉地上了，现在屏幕黑乎乎的，可能坏了。你知道附近哪里有修手机的地方吗？我着急用。\n[py] Wǒ shǒujī gāngcái bùxiǎoxīn diào dìshàng le, xiànzài píngmù hēi hū hū de, kěnéng huài le. Nǐ zhīdào fùjìn nǎli yǒu xiū shǒujī de dìfang ma? Wǒ zháojí yòng.\n[vi] Điện thoại tôi vừa lỡ rơi xuống đất, giờ màn hình đen sì, chắc hỏng rồi. Bạn biết gần đây chỗ nào sửa điện thoại không? Tôi cần gấp.\n问：说话人的手机怎么了？\n[py] Shuōhuà rén de shǒujī zěnme le?\n[vi] Hỏi: Điện thoại người nói sao thế?\n## 选项\nA 没电了，黑乎乎的\n[py] méi diàn le, hēihūhū de\n[vi] Hết pin, đen sì\nB 掉地上，摔坏了\n[py] diào dìshang, shuāi huài le\n[vi] Rơi xuống đất, hỏng\nC 被偷了，不见了\n[py] bèi tōu le, bújiàn le\n[vi] Bị trộm\nD 找不到了\n[py] zhǎo bu dào le\n[vi] Không tìm thấy"
+  },
+  "q20": {
+   "question": "Người nói thấy nhà mới thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Gần công ty, sống tiện: sai ý đầu, 离公司稍微远一点"
+    },
+    {
+     "key": "B",
+     "text": "Sống bất tiện: trái với bài"
+    },
+    {
+     "key": "C",
+     "text": "Yên tĩnh, sống tiện: đúng, 环境特别安静……生活很方便"
+    },
+    {
+     "key": "D",
+     "text": "Chủ nhà không tốt lắm: trái với bài"
+    }
+   ],
+   "words": [
+    {
+     "zh": "租",
+     "py": "zū",
+     "vi": "thuê"
+    },
+    {
+     "zh": "环境",
+     "py": "huánjìng",
+     "vi": "môi trường"
+    },
+    {
+     "zh": "安静",
+     "py": "ānjìng",
+     "vi": "yên tĩnh"
+    },
+    {
+     "zh": "房东",
+     "py": "fángdōng",
+     "vi": "chủ nhà"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "稍微 + 形容词 + 一点",
+     "use": "“Hơi… một chút”.",
+     "example": "这里稍微远一点。\n[py] Zhèli shāowēi yuǎn yìdiǎn.\n[vi] Chỗ này hơi xa một chút."
+    }
+   ],
+   "transcript": "我最近新租了个房子，虽然离公司稍微远一点，但环境特别安静，周围有公园和超市，生活很方便。房东人也很好，有什么问题都会马上过来帮忙。我觉得住在这里很舒服，以后可以多请朋友来家里玩儿。\n[py] Wǒ zuìjìn xīn zū le ge fángzi, suīrán lí gōngsī shāowēi yuǎn yìdiǎn, dàn huánjìng tèbié ānjìng, zhōuwéi yǒu gōngyuán hé chāoshì, shēnghuó hěn fāngbiàn. Fángdōng rén yě hěn hǎo, yǒu shénme wèntí dōu huì mǎshàng guòlai bāngmáng. Wǒ juéde zhù zài zhèli hěn shūfu, yǐhòu kěyǐ duō qǐng péngyou lái jiā li wánr.\n[vi] Gần đây tôi thuê nhà mới, tuy cách công ty hơi xa một chút nhưng rất yên tĩnh, xung quanh có công viên và siêu thị, sống rất tiện. Chủ nhà cũng tốt, có vấn đề gì đều đến giúp ngay. Tôi thấy ở đây rất dễ chịu, sau này sẽ mời bạn bè đến nhà chơi nhiều hơn.\n问：关于新房子，说话人觉得怎么样？\n[py] Guānyú xīn fángzi, shuōhuà rén juéde zěnmeyàng?\n[vi] Hỏi: Người nói thấy nhà mới thế nào?\n## 选项\nA 离公司很近，生活很方便\n[py] lí gōngsī hěn jìn, shēnghuó hěn fāngbiàn\n[vi] Gần công ty, sống tiện\nB 生活不方便\n[py] shēnghuó bù fāngbiàn\n[vi] Sống bất tiện\nC 环境很安静，生活很方便\n[py] huánjìng hěn ānjìng, shēnghuó hěn fāngbiàn\n[vi] Yên tĩnh, sống tiện\nD 房东不太好\n[py] fángdōng bú tài hǎo\n[vi] Chủ nhà không tốt lắm"
+  },
+  "q21": {
+   "question": "Sau này người nói định làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chuyển nhà ngay: trái với bài"
+    },
+    {
+     "key": "B",
+     "text": "Mời bạn đến nhà chơi nhiều hơn: đúng, 以后可以多请朋友来家里玩儿"
+    },
+    {
+     "key": "C",
+     "text": "Đổi nhà gần hơn: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Nhờ chủ nhà giúp khi có việc: bẫy, chủ nhà vốn đã hay giúp"
+    }
+   ],
+   "words": [
+    {
+     "zh": "搬家",
+     "py": "bānjiā",
+     "vi": "chuyển nhà"
+    },
+    {
+     "zh": "周围",
+     "py": "zhōuwéi",
+     "vi": "xung quanh"
+    },
+    {
+     "zh": "舒服",
+     "py": "shūfu",
+     "vi": "dễ chịu"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "多 + 动词",
+     "use": "Làm nhiều hơn.",
+     "example": "以后多来我家玩儿。\n[py] Yǐhòu duō lái wǒ jiā wánr.\n[vi] Sau này đến nhà tôi chơi nhiều nhé."
+    }
+   ],
+   "transcript": "问：说话人打算以后怎么做？\n[py] Shuōhuà rén dǎsuàn yǐhòu zěnme zuò?\n[vi] Hỏi: Sau này người nói định làm gì?\n## 选项\nA 马上搬家，新租一个房子\n[py] mǎshàng bānjiā, xīn zū yí ge fángzi\n[vi] Chuyển nhà ngay\nB 多请朋友来家里玩儿\n[py] duō qǐng péngyou lái jiāli wánr\n[vi] Mời bạn đến nhà chơi nhiều hơn\nC 还要换一个更近的房子\n[py] háiyào huàn yí ge gèng jìn de fángzi\n[vi] Đổi nhà gần hơn\nD 有问题请房东来帮忙\n[py] yǒu wèntí qǐng fángdōng lái bāngmáng\n[vi] Nhờ chủ nhà giúp khi có việc"
+  },
+  "q22": {
+   "question": "Người nói thấy việc học nấu món Trung Quốc thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tay nghề đã tiến bộ: đúng, 现在已经有进步了"
+    },
+    {
+     "key": "B",
+     "text": "Ngay từ đầu đã nấu giỏi: trái với bài, 常常失败"
+    },
+    {
+     "key": "C",
+     "text": "Khó quá nên không muốn học: trái với bài"
+    },
+    {
+     "key": "D",
+     "text": "Chỉ biết làm đậu phụ: trái với bài, còn có trứng xào"
+    }
+   ],
+   "words": [
+    {
+     "zh": "失败",
+     "py": "shībài",
+     "vi": "thất bại"
+    },
+    {
+     "zh": "咸",
+     "py": "xián",
+     "vi": "mặn"
+    },
+    {
+     "zh": "淡",
+     "py": "dàn",
+     "vi": "nhạt"
+    },
+    {
+     "zh": "进步",
+     "py": "jìnbù",
+     "vi": "tiến bộ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不是……就是……",
+     "use": "“Không… thì…”.",
+     "example": "菜不是太咸就是太淡。\n[py] Cài bú shì tài xián jiùshì tài dàn.\n[vi] Món ăn không mặn quá thì nhạt quá."
+    }
+   ],
+   "transcript": "我最近开始学习做中国菜，虽然刚开始时常常失败，不是太咸就是太淡，但现在已经有进步了。我最拿手的是西红柿炒鸡蛋和麻婆豆腐，朋友们都说好吃。学做菜不仅让我更了解中国文化，也让我觉得生活更有意思。\n[py] Wǒ zuìjìn kāishǐ xuéxí zuò Zhōngguó cài, suīrán gāng kāishǐ shí chángcháng shībài, bú shì tài xián jiùshì tài dàn, dàn xiànzài yǐjīng yǒu jìnbù le. Wǒ zuì náshǒu de shì xīhóngshì chǎo jīdàn hé mápó dòufu, péngyoumen dōu shuō hǎochī. Xué zuòcài bùjǐn ràng wǒ gèng liǎojiě Zhōngguó wénhuà, yě ràng wǒ juéde shēnghuó gèng yǒu yìsi.\n[vi] Gần đây tôi học nấu món Trung Quốc, tuy lúc đầu hay thất bại, không mặn quá thì nhạt quá, nhưng giờ đã tiến bộ. Món tôi giỏi nhất là trứng xào cà chua và đậu phụ Tứ Xuyên, bạn bè đều khen ngon. Học nấu ăn không chỉ giúp tôi hiểu văn hóa Trung Quốc hơn mà còn thấy cuộc sống thú vị hơn.\n问：关于学做中国菜，说话人觉得怎么样？\n[py] Guānyú xué zuò Zhōngguó cài, shuōhuà rén juéde zěnmeyàng?\n[vi] Hỏi: Người nói thấy việc học nấu món Trung Quốc thế nào?\n## 选项\nA 现在手艺有进步了\n[py] xiànzài shǒuyì yǒu jìnbù le\n[vi] Tay nghề đã tiến bộ\nB 一开始就做得很好\n[py] yì kāishǐ jiù zuò de hěn hǎo\n[vi] Ngay từ đầu đã nấu giỏi\nC 因为太难，不想学了\n[py] yīnwèi tài nán, bù xiǎng xué le\n[vi] Khó quá nên không muốn học\nD 只学会做麻婆豆腐\n[py] zhǐ xuéhuì zuò mápó dòufu\n[vi] Chỉ biết làm đậu phụ"
+  },
+  "q23": {
+   "question": "Học nấu ăn mang lại gì cho người nói?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thêm nhiều bạn Trung Quốc: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Béo lên: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Hiểu văn hóa Trung Quốc hơn: đúng, 让我更了解中国文化"
+    },
+    {
+     "key": "D",
+     "text": "Không muốn ăn: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "了解",
+     "py": "liǎojiě",
+     "vi": "hiểu"
+    },
+    {
+     "zh": "文化",
+     "py": "wénhuà",
+     "vi": "văn hóa"
+    },
+    {
+     "zh": "生活",
+     "py": "shēnghuó",
+     "vi": "cuộc sống"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不仅……，也……",
+     "use": "“Không chỉ… mà cũng…”.",
+     "example": "做菜不仅有意思，也能学文化。\n[py] Zuòcài bùjǐn yǒu yìsi, yě néng xué wénhuà.\n[vi] Nấu ăn không chỉ thú vị mà còn học được văn hóa."
+    }
+   ],
+   "transcript": "问：学做菜给说话人带来了什么？\n[py] Xué zuòcài gěi shuōhuà rén dàilái le shénme?\n[vi] Hỏi: Học nấu ăn mang lại gì cho người nói?\n## 选项\nA 让他有更多中国朋友\n[py] ràng tā yǒu gèng duō Zhōngguó péngyou\n[vi] Thêm nhiều bạn Trung Quốc\nB 让他变得更胖\n[py] ràng tā biàn de gèng pàng\n[vi] Béo lên\nC 让他更了解中国文化\n[py] ràng tā gèng liǎojiě Zhōngguó wénhuà\n[vi] Hiểu văn hóa Trung Quốc hơn\nD 让他不想吃饭\n[py] ràng tā bù xiǎng chīfàn\n[vi] Không muốn ăn"
+  },
+  "q24": {
+   "question": "Người nói chủ yếu bàn việc gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Kiểm tra thiết bị mới: bẫy, chỉ kiểm tra trước khi trả"
+    },
+    {
+     "key": "B",
+     "text": "Tổ chức hoạt động cho phòng: bài nói hoạt động đã qua"
+    },
+    {
+     "key": "C",
+     "text": "Trả thiết bị quý đã mượn: đúng, 借走的那套音响设备……送到您办公室"
+    },
+    {
+     "key": "D",
+     "text": "Xin mua bộ âm thanh: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "设备",
+     "py": "shèbèi",
+     "vi": "thiết bị"
+    },
+    {
+     "zh": "音响",
+     "py": "yīnxiǎng",
+     "vi": "âm thanh, loa"
+    },
+    {
+     "zh": "贵重",
+     "py": "guìzhòng",
+     "vi": "quý giá"
+    },
+    {
+     "zh": "打包",
+     "py": "dǎbāo",
+     "vi": "đóng gói"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "您看……合适？",
+     "use": "Hỏi ý kiến lịch sự.",
+     "example": "您看什么时候合适？\n[py] Nín kàn shénme shíhou héshì?\n[vi] Ông thấy khi nào thì tiện?"
+    }
+   ],
+   "transcript": "张主任，上次部门活动借走的那套音响设备，我们已经使用完毕并测试过了，所有功能正常。设备目前已经打包好了。考虑到物品比较贵重，您看是我们派人明天上午送到您办公室，还是麻烦您安排人来会议室这边取一下更合适？\n[py] Zhāng zhǔrèn, shàngcì bùmén huódòng jièzǒu de nà tào yīnxiǎng shèbèi, wǒmen yǐjīng shǐyòng wánbì bìng cèshì guò le, suǒyǒu gōngnéng zhèngcháng. Shèbèi mùqián yǐjīng dǎbāo hǎo le. Kǎolǜ dào wùpǐn bǐjiào guìzhòng, nín kàn shì wǒmen pài rén míngtiān shàngwǔ sòngdào nín bàngōngshì, háishi máfan nín ānpái rén lái huìyìshì zhè biān qǔ yíxià gèng héshì?\n[vi] Chủ nhiệm Trương, bộ âm thanh mượn trong hoạt động phòng lần trước, chúng tôi đã dùng xong và kiểm tra, mọi chức năng đều bình thường. Thiết bị đã đóng gói xong. Vì đồ khá quý, sáng mai chúng tôi cho người mang đến văn phòng ông, hay phiền ông cho người đến phòng họp lấy thì hợp hơn?\n问：说话人主要在商量什么事？\n[py] Shuōhuà rén zhǔyào zài shāngliang shénme shì?\n[vi] Hỏi: Người nói chủ yếu bàn việc gì?\n## 选项\nA 测试新设备的功能\n[py] cèshì xīn shèbèi de gōngnéng\n[vi] Kiểm tra thiết bị mới\nB 组织部门团建活动\n[py] zǔzhī bùmén tuánjiàn huódòng\n[vi] Tổ chức hoạt động cho phòng\nC 归还借用的贵重设备\n[py] guīhuán jièyòng de guìzhòng shèbèi\n[vi] Trả thiết bị quý đã mượn\nD 申请购买一套音响\n[py] shēnqǐng gòumǎi yí tào yīnxiǎng\n[vi] Xin mua bộ âm thanh"
+  },
+  "q25": {
+   "question": "Về bộ thiết bị đó, có thể biết điều gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dùng xong mọi thứ vẫn bình thường: đúng, 所有功能正常"
+    },
+    {
+     "key": "B",
+     "text": "Có hỏng hóc nhỏ: trái với bài"
+    },
+    {
+     "key": "C",
+     "text": "Cần dùng thêm một thời gian: trái với bài, 使用完毕"
+    },
+    {
+     "key": "D",
+     "text": "Không tìm thấy bao bì: trái với bài, 已经打包好了"
+    }
+   ],
+   "words": [
+    {
+     "zh": "功能",
+     "py": "gōngnéng",
+     "vi": "chức năng"
+    },
+    {
+     "zh": "正常",
+     "py": "zhèngcháng",
+     "vi": "bình thường"
+    },
+    {
+     "zh": "测试",
+     "py": "cèshì",
+     "vi": "kiểm tra"
+    },
+    {
+     "zh": "故障",
+     "py": "gùzhàng",
+     "vi": "hỏng hóc"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 完毕",
+     "use": "Làm xong, dùng trong văn viết.",
+     "example": "我们已经使用完毕。\n[py] Wǒmen yǐjīng shǐyòng wánbì.\n[vi] Chúng tôi đã dùng xong."
+    }
+   ],
+   "transcript": "问：关于那套设备，可以知道什么？\n[py] Guānyú nà tào shèbèi, kěyǐ zhīdào shénme?\n[vi] Hỏi: Về bộ thiết bị đó, có thể biết điều gì?\n## 选项\nA 使用后功能一切正常\n[py] shǐyòng hòu gōngnéng yíqiè zhèngcháng\n[vi] Dùng xong mọi thứ vẫn bình thường\nB 出现了一些小故障\n[py] chūxiànle yìxiē xiǎo gùzhàng\n[vi] Có hỏng hóc nhỏ\nC 还需要再用一段时间\n[py] hái xūyào zài yòng yí duàn shíjiān\n[vi] Cần dùng thêm một thời gian\nD 包装已经找不到了\n[py] bāozhuāng yǐjīng zhǎo bu dào le\n[vi] Không tìm thấy bao bì"
+  },
+  "q26": {
+   "question": "Người nói mượn dụng cụ để làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sửa ô tô: bẫy, là xe đạp"
+    },
+    {
+     "key": "B",
+     "text": "Dọn vệ sinh: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Lắp đồ gỗ: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Sửa xe đạp: đúng, 用来修自行车"
+    }
+   ],
+   "words": [
+    {
+     "zh": "工具",
+     "py": "gōngjù",
+     "vi": "dụng cụ"
+    },
+    {
+     "zh": "自行车",
+     "py": "zìxíngchē",
+     "vi": "xe đạp"
+    },
+    {
+     "zh": "修理",
+     "py": "xiūlǐ",
+     "vi": "sửa chữa"
+    },
+    {
+     "zh": "随时",
+     "py": "suíshí",
+     "vi": "bất cứ lúc nào"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "用来 + 动词",
+     "use": "Dùng để làm gì.",
+     "example": "这个工具用来修车。\n[py] Zhè ge gōngjù yònglái xiūchē.\n[vi] Dụng cụ này dùng để sửa xe."
+    }
+   ],
+   "transcript": "嘿，我上个月跟你借的那把用来修自行车的内六角扳手套装，我用完了。每个扳手我都擦过放回原处了，整套工具就在这个红色的工具箱里。我下午五点前都在家，你随时过来拿就行，来之前给我发个微信。\n[py] Hēi, wǒ shàng ge yuè gēn nǐ jiè de nà bǎ yònglái xiū zìxíngchē de nèi liù jiǎo bānshǒu tàozhuāng, wǒ yòng wán le. Měi ge bānshǒu wǒ dōu cā guò fànghuí yuánchù le, zhěngtào gōngjù jiù zài zhè ge hóngsè de gōngjù xiāng lǐ. Wǒ xiàwǔ wǔ diǎn qián dōu zài jiā, nǐ suíshí guòlai ná jiù xíng, lái zhīqián gěi wǒ fā ge Wēixìn.\n[vi] Này, bộ cờ lê lục giác sửa xe đạp tháng trước tôi mượn của cậu, tôi dùng xong rồi. Cái nào tôi cũng lau và cất đúng chỗ, cả bộ ở trong hộp dụng cụ màu đỏ này. Trước năm giờ chiều tôi đều ở nhà, cậu đến lấy lúc nào cũng được, trước khi đến nhắn WeChat cho tôi.\n问：说话人借工具做了什么？\n[py] Shuōhuà rén jiè gōngjù zuò le shénme?\n[vi] Hỏi: Người nói mượn dụng cụ để làm gì?\n## 选项\nA 修理汽车\n[py] xiūlǐ qìchē\n[vi] Sửa ô tô\nB 打扫卫生\n[py] dǎsǎo wèishēng\n[vi] Dọn vệ sinh\nC 组装家具\n[py] zǔzhuāng jiājù\n[vi] Lắp đồ gỗ\nD 修自行车\n[py] xiū zìxíngchē\n[vi] Sửa xe đạp"
+  },
+  "q27": {
+   "question": "Người nói sắp xếp việc trả đồ thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tự mang đến: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Cần dùng thêm vài ngày: trái với bài, 我用完了"
+    },
+    {
+     "key": "C",
+     "text": "Mời người kia đến lấy: đúng, 你随时过来拿就行"
+    },
+    {
+     "key": "D",
+     "text": "Đã để ở cửa: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "归还",
+     "py": "guīhuán",
+     "vi": "trả lại"
+    },
+    {
+     "zh": "取",
+     "py": "qǔ",
+     "vi": "lấy"
+    },
+    {
+     "zh": "过来",
+     "py": "guòlai",
+     "vi": "đến đây"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "随时 + 动词",
+     "use": "Làm bất cứ lúc nào.",
+     "example": "你可以随时过来。\n[py] Nǐ kěyǐ suíshí guòlai.\n[vi] Cậu đến lúc nào cũng được."
+    }
+   ],
+   "transcript": "问：关于归还，说话人怎么安排？\n[py] Guānyú guīhuán, shuōhuà rén zěnme ānpái?\n[vi] Hỏi: Người nói sắp xếp việc trả đồ thế nào?\n## 选项\nA 会亲自送过去\n[py] huì qīnzì sòng guòqu\n[vi] Tự mang đến\nB 需要再用几天\n[py] xūyào zài yòng jǐ tiān\n[vi] Cần dùng thêm vài ngày\nC 请对方上门来取\n[py] qǐng duìfāng shàngmén lái qǔ\n[vi] Mời người kia đến lấy\nD 已经放在门口\n[py] yǐjīng fàngzài ménkǒu\n[vi] Đã để ở cửa"
+  },
+  "q28": {
+   "question": "Chiếc áo len bây giờ sao rồi?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lỡ làm bẩn: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Giặt xong bị co: đúng, 不小心洗缩水了"
+    },
+    {
+     "key": "C",
+     "text": "Lỡ làm mất: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Bị phai màu: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "毛衣",
+     "py": "máoyī",
+     "vi": "áo len"
+    },
+    {
+     "zh": "缩水",
+     "py": "suōshuǐ",
+     "vi": "co lại"
+    },
+    {
+     "zh": "身高",
+     "py": "shēngāo",
+     "vi": "chiều cao"
+    },
+    {
+     "zh": "表妹",
+     "py": "biǎomèi",
+     "vi": "em họ (gái)"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 不下",
+     "use": "Không còn chỗ, không vừa.",
+     "example": "这件毛衣穿不下了。\n[py] Zhè jiàn máoyī chuān bú xià le.\n[vi] Áo len này không mặc vừa nữa."
+    }
+   ],
+   "transcript": "妈，过年时阿姨送我的那件红色毛衣，我不小心洗缩水了，完全穿不下了。我记得表妹的身高和我去年差不多，这件毛衣她应该能穿。您看这周末去看外婆的时候，我直接带过去送给表妹合适吗？还是先问问阿姨比较好？\n[py] Mā, guònián shí āyí sòng wǒ de nà jiàn hóngsè máoyī, wǒ bùxiǎoxīn xǐ suōshuǐ le, wánquán chuān bú xià le. Wǒ jìde biǎomèi de shēngāo hé wǒ qùnián chàbuduō, zhè jiàn máoyī tā yīnggāi néng chuān. Nín kàn zhè zhōumò qù kàn wàipó de shíhou, wǒ zhíjiē dài guòqu sònggěi biǎomèi héshì ma? Háishi xiān wènwèn āyí bǐjiào hǎo?\n[vi] Mẹ ơi, chiếc áo len đỏ dì tặng con dịp Tết, con lỡ giặt bị co, không mặc vừa nữa. Con nhớ em họ cao gần bằng con năm ngoái, chắc em mặc được. Mẹ xem cuối tuần này đi thăm bà ngoại, con mang thẳng sang tặng em được không? Hay hỏi dì trước thì hơn?\n问：那件毛衣现在怎么了？\n[py] Nà jiàn máoyī xiànzài zěnme le?\n[vi] Hỏi: Chiếc áo len bây giờ sao rồi?\n## 选项\nA 不小心弄脏了\n[py] bù xiǎoxīn nòngzāng le\n[vi] Lỡ làm bẩn\nB 洗后缩水了\n[py] xǐ hòu suōshuǐ le\n[vi] Giặt xong bị co\nC 不小心弄丢了\n[py] bù xiǎoxīn nòng diū le\n[vi] Lỡ làm mất\nD 颜色褪色了\n[py] yánsè tuìsè le\n[vi] Bị phai màu"
+  },
+  "q29": {
+   "question": "Người nói định xử lý chiếc áo thế nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mặc tiếp: trái với bài, 穿不下了"
+    },
+    {
+     "key": "B",
+     "text": "Mang ra cửa hàng xử lý: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Tính tặng em họ: đúng, 送给表妹合适吗"
+    },
+    {
+     "key": "D",
+     "text": "Nhờ mẹ sửa rộng: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "处理",
+     "py": "chǔlǐ",
+     "vi": "xử lý"
+    },
+    {
+     "zh": "考虑",
+     "py": "kǎolǜ",
+     "vi": "cân nhắc"
+    },
+    {
+     "zh": "合适",
+     "py": "héshì",
+     "vi": "phù hợp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "还是 + 动词 + 比较好",
+     "use": "“Hay là… thì hơn”.",
+     "example": "还是先问问阿姨比较好。\n[py] Háishi xiān wènwèn āyí bǐjiào hǎo.\n[vi] Hay hỏi dì trước thì hơn."
+    }
+   ],
+   "transcript": "问：说话人打算怎么处理毛衣？\n[py] Shuōhuà rén dǎsuàn zěnme chǔlǐ máoyī?\n[vi] Hỏi: Người nói định xử lý chiếc áo thế nào?\n## 选项\nA 继续穿那件毛衣\n[py] jìxù chuān nà jiàn máoyī\n[vi] Mặc tiếp\nB 拿去给商店处理\n[py] ná qù gěi shāngdiàn chǔlǐ\n[vi] Mang ra cửa hàng xử lý\nC 考虑送给表妹\n[py] kǎolǜ sòng gěi biǎomèi\n[vi] Tính tặng em họ\nD 请妈妈帮忙改大\n[py] qǐng māma bāngmáng gǎi dà\n[vi] Nhờ mẹ sửa rộng"
+  },
+  "q30": {
+   "question": "Người nói chủ yếu trả lại thứ gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Một bản lý lịch: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Một mẫu dự án: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Một bản ý kiến đánh giá: đúng, 评审意见"
+    },
+    {
+     "key": "D",
+     "text": "Một thiết bị trình chiếu: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "意见",
+     "py": "yìjiàn",
+     "vi": "ý kiến"
+    },
+    {
+     "zh": "文件",
+     "py": "wénjiàn",
+     "vi": "văn bản"
+    },
+    {
+     "zh": "整理",
+     "py": "zhěnglǐ",
+     "vi": "sắp xếp"
+    },
+    {
+     "zh": "当面",
+     "py": "dāngmiàn",
+     "vi": "trực tiếp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "此外，……",
+     "use": "“Ngoài ra, …”.",
+     "example": "此外，我还有一个问题。\n[py] Cǐwài, wǒ hái yǒu yí ge wèntí.\n[vi] Ngoài ra, tôi còn một câu hỏi."
+    }
+   ],
+   "transcript": "王经理，关于上周二技术讨论会我借阅的那份项目初稿评审意见，我已经全部仔细学习并汇总了要点。纸质文件已整理好。您下午三点后方便吗？我希望能当面送还给您。此外，关于其中第二条意见的具体落实方案，我初步有了一点不成熟的想法，如果您时间允许，归还时我想用一两分钟简要向您汇报一下，请您指点。\n[py] Wáng jīnglǐ, guānyú shàng zhōu'èr jìshù tǎolùn huì wǒ jièyuè de nà fèn xiàngmù chūgǎo píngshěn yìjiàn, wǒ yǐjīng quánbù zǐxì xuéxí bìng huìzǒng le yàodiǎn. Zhǐzhì wénjiàn yǐ zhěnglǐ hǎo. Nín xiàwǔ sān diǎn hòu fāngbiàn ma? Wǒ xīwàng néng dāngmiàn sòng huángěi nín. Cǐwài, guānyú qízhōng dì'èr tiáo yìjiàn de jùtǐ luòshí fāng'àn, wǒ chūbù yǒu le yìdiǎn bù chéngshú de xiǎngfǎ, rúguǒ nín shíjiān yǔnxǔ, guīhuán shí wǒ xiǎng yòng yì liǎng fēnzhōng jiǎnyào xiàng nín huìbào yíxià, qǐng nín zhǐdiǎn.\n[vi] Giám đốc Vương, bản ý kiến đánh giá bản thảo dự án mà tôi mượn ở buổi thảo luận kỹ thuật thứ ba tuần trước, tôi đã học kỹ và tổng hợp các ý chính. Bản giấy đã xếp gọn. Sau ba giờ chiều anh có tiện không? Tôi muốn trả tận tay anh. Ngoài ra, về phương án thực hiện cụ thể của ý kiến thứ hai, tôi có một ý tưởng ban đầu chưa chín, nếu anh có thời gian, lúc trả tôi xin một hai phút báo cáo ngắn, mong anh chỉ bảo.\n问：说话人主要要归还什么？\n[py] Shuōhuà rén zhǔyào yào guīhuán shénme?\n[vi] Hỏi: Người nói chủ yếu trả lại thứ gì?\n## 选项\nA 一份个人工作简历\n[py] yí fèn gèrén gōngzuò jiǎnlì\n[vi] Một bản lý lịch\nB 一个项目样品\n[py] yí ge xiàngmù yàngpǐn\n[vi] Một mẫu dự án\nC 一份评审意见文件\n[py] yí fèn píngshěn yìjiàn wénjiàn\n[vi] Một bản ý kiến đánh giá\nD 一台演示设备\n[py] yì tái yǎnshì shèbèi\n[vi] Một thiết bị trình chiếu"
+  },
+  "q31": {
+   "question": "Người nói đã làm gì với thứ đó?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Chuyển cho đồng nghiệp: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Học và tổng hợp ý chính: đúng, 仔细学习并汇总了要点"
+    },
+    {
+     "key": "C",
+     "text": "Nêu nhiều câu hỏi mới: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Phô tô giữ lại: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "汇总",
+     "py": "huìzǒng",
+     "vi": "tổng hợp"
+    },
+    {
+     "zh": "要点",
+     "py": "yàodiǎn",
+     "vi": "ý chính"
+    },
+    {
+     "zh": "仔细",
+     "py": "zǐxì",
+     "vi": "kỹ"
+    },
+    {
+     "zh": "复印",
+     "py": "fùyìn",
+     "vi": "phô tô"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 并 + 动词",
+     "use": "“… và…”, nối hai động từ trong văn viết.",
+     "example": "他学习并总结了要点。\n[py] Tā xuéxí bìng zǒngjié le yàodiǎn.\n[vi] Anh ấy học và tổng kết ý chính."
+    }
+   ],
+   "transcript": "问：关于那样东西，说话人已经做了什么？\n[py] Guānyú nàyàng dōngxi, shuōhuà rén yǐjīng zuò le shénme?\n[vi] Hỏi: Người nói đã làm gì với thứ đó?\n## 选项\nA 将其转交给了同事\n[py] jiāng qí zhuǎnjiāo gěile tóngshì\n[vi] Chuyển cho đồng nghiệp\nB 学习并汇总了要点\n[py] xuéxí bìng huìzǒngle yàodiǎn\n[vi] Học và tổng hợp ý chính\nC 提出了很多新问题\n[py] tíchūle hěn duō xīn wèntí\n[vi] Nêu nhiều câu hỏi mới\nD 复印了几份，留着用\n[py] fùyìnle jǐ fèn, liúzhe yòng\n[vi] Phô tô giữ lại"
+  },
+  "q32": {
+   "question": "Lúc trả đồ, người nói còn định làm gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Báo cáo ngắn một ý tưởng: đúng, 简要向您汇报一下"
+    },
+    {
+     "key": "B",
+     "text": "Xin vào dự án mới: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Nộp báo cáo chính thức: bẫy, chỉ là ý tưởng ban đầu"
+    },
+    {
+     "key": "D",
+     "text": "Hẹn cuộc họp tuần sau: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "汇报",
+     "py": "huìbào",
+     "vi": "báo cáo"
+    },
+    {
+     "zh": "方案",
+     "py": "fāng'àn",
+     "vi": "phương án"
+    },
+    {
+     "zh": "允许",
+     "py": "yǔnxǔ",
+     "vi": "cho phép"
+    },
+    {
+     "zh": "想法",
+     "py": "xiǎngfǎ",
+     "vi": "ý tưởng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "向 + 人 + 汇报",
+     "use": "Báo cáo với ai.",
+     "example": "我想向您汇报一下。\n[py] Wǒ xiǎng xiàng nín huìbào yíxià.\n[vi] Tôi muốn báo cáo với anh một chút."
+    }
+   ],
+   "transcript": "问：说话人还打算在还东西时做什么？\n[py] Shuōhuà rén hái dǎsuàn zài hái dōngxi shí zuò shénme?\n[vi] Hỏi: Lúc trả đồ, người nói còn định làm gì?\n## 选项\nA 简要汇报一个想法\n[py] jiǎnyào huìbào yí ge xiǎngfǎ\n[vi] Báo cáo ngắn một ý tưởng\nB 申请参与新项目\n[py] shēnqǐng cānyù xīn xiàngmù\n[vi] Xin vào dự án mới\nC 正式提交一份报告\n[py] zhèngshì tíjiāo yí fèn bàogào\n[vi] Nộp báo cáo chính thức\nD 预约下周的会议\n[py] yùyuē xiàzhōu de huìyì\n[vi] Hẹn cuộc họp tuần sau"
+  },
+  "q33": {
+   "why": "___科学原理 (nguyên lý khoa học): 符合.",
+   "question": "Kết quả nghiên cứu này phải ___ nguyên lý khoa học và số liệu thí nghiệm thì mới được giới học thuật công nhận.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thứ tự"
+    },
+    {
+     "key": "B",
+     "text": "giải thích"
+    },
+    {
+     "key": "C",
+     "text": "hối hận"
+    },
+    {
+     "key": "D",
+     "text": "phù hợp với"
+    },
+    {
+     "key": "E",
+     "text": "phản ứng"
+    },
+    {
+     "key": "F",
+     "text": "làm phiền (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "符合",
+     "py": "fúhé",
+     "vi": "phù hợp với"
+    },
+    {
+     "zh": "研究",
+     "py": "yánjiū",
+     "vi": "nghiên cứu"
+    },
+    {
+     "zh": "科学",
+     "py": "kēxué",
+     "vi": "khoa học"
+    },
+    {
+     "zh": "数据",
+     "py": "shùjù",
+     "vi": "số liệu"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "必须……，才能……",
+     "use": "“Phải… mới…”.",
+     "example": "必须努力，才能成功。\n[py] Bìxū nǔlì, cáinéng chénggōng.\n[vi] Phải cố gắng mới thành công."
+    }
+   ],
+   "transcript": "这项研究的结果必须符合科学原理和实验数据，才能被学术界认可。\n[py] Zhè xiàng yánjiū de jiéguǒ bìxū fúhé kēxué yuánlǐ hé shíyàn shùjù, cáinéng bèi xuéshùjiè rènkě.\n[vi] Kết quả nghiên cứu này phải phù hợp với nguyên lý khoa học và số liệu thí nghiệm thì mới được giới học thuật công nhận."
+  },
+  "q34": {
+   "why": "按___一个一个进来: 按顺序 (theo thứ tự).",
+   "question": "Đừng vội, mời vào lần lượt từng người theo ___.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thứ tự"
+    },
+    {
+     "key": "B",
+     "text": "giải thích"
+    },
+    {
+     "key": "C",
+     "text": "hối hận"
+    },
+    {
+     "key": "D",
+     "text": "phù hợp với"
+    },
+    {
+     "key": "E",
+     "text": "phản ứng"
+    },
+    {
+     "key": "F",
+     "text": "làm phiền (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "顺序",
+     "py": "shùnxù",
+     "vi": "thứ tự"
+    },
+    {
+     "zh": "着急",
+     "py": "zháojí",
+     "vi": "vội"
+    },
+    {
+     "zh": "按",
+     "py": "àn",
+     "vi": "theo"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "按 + 名词 + 动词",
+     "use": "Làm theo….",
+     "example": "请按顺序排队。\n[py] Qǐng àn shùnxù páiduì.\n[vi] Hãy xếp hàng theo thứ tự."
+    }
+   ],
+   "transcript": "别着急，请按顺序一个一个进来。\n[py] Bié zháojí, qǐng àn shùnxù yí ge yí ge jìnlai.\n[vi] Đừng vội, mời vào lần lượt từng người theo thứ tự."
+  },
+  "q35": {
+   "why": "没___过来，过了好一会儿才意识到: 反应 (phản ứng).",
+   "question": "Nghe tin gây sốc đó, anh ấy nhất thời không ___ kịp, một lúc lâu sau mới nhận ra chuyện gì xảy ra.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thứ tự"
+    },
+    {
+     "key": "B",
+     "text": "giải thích"
+    },
+    {
+     "key": "C",
+     "text": "hối hận"
+    },
+    {
+     "key": "D",
+     "text": "phù hợp với"
+    },
+    {
+     "key": "E",
+     "text": "phản ứng"
+    },
+    {
+     "key": "F",
+     "text": "làm phiền (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "反应",
+     "py": "fǎnyìng",
+     "vi": "phản ứng"
+    },
+    {
+     "zh": "消息",
+     "py": "xiāoxi",
+     "vi": "tin tức"
+    },
+    {
+     "zh": "意识",
+     "py": "yìshí",
+     "vi": "nhận thức"
+    },
+    {
+     "zh": "发生",
+     "py": "fāshēng",
+     "vi": "xảy ra"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 过来",
+     "use": "Trở lại trạng thái bình thường.",
+     "example": "他没反应过来。\n[py] Tā méi fǎnyìng guòlai.\n[vi] Anh ấy không phản ứng kịp."
+    }
+   ],
+   "transcript": "听到那个令人震惊的消息后，他一下子没反应过来，过了好一会儿才意识到发生了什么。\n[py] Tīngdào nàge lìngrén zhènjīng de xiāoxi hòu, tā yíxiàzi méi fǎnyìng guòlai, guòle hǎo yíhuìr cái yìshí dào fāshēngle shénme.\n[vi] Nghe tin gây sốc đó, anh ấy nhất thời không phản ứng kịp, một lúc lâu sau mới nhận ra chuyện gì xảy ra."
+  },
+  "q36": {
+   "why": "放弃理想 (bỏ lý tưởng) nên 将来会感到后悔.",
+   "question": "Lúc trẻ nếu vì sợ khó mà bỏ lý tưởng, sau này rất có thể sẽ ___.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thứ tự"
+    },
+    {
+     "key": "B",
+     "text": "giải thích"
+    },
+    {
+     "key": "C",
+     "text": "hối hận"
+    },
+    {
+     "key": "D",
+     "text": "phù hợp với"
+    },
+    {
+     "key": "E",
+     "text": "phản ứng"
+    },
+    {
+     "key": "F",
+     "text": "làm phiền (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "后悔",
+     "py": "hòuhuǐ",
+     "vi": "hối hận"
+    },
+    {
+     "zh": "放弃",
+     "py": "fàngqì",
+     "vi": "từ bỏ"
+    },
+    {
+     "zh": "理想",
+     "py": "lǐxiǎng",
+     "vi": "lý tưởng"
+    },
+    {
+     "zh": "困难",
+     "py": "kùnnan",
+     "vi": "khó khăn"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "因为……而……",
+     "use": "“Vì… mà…”.",
+     "example": "别因为害怕而放弃。\n[py] Bié yīnwèi hàipà ér fàngqì.\n[vi] Đừng vì sợ mà bỏ cuộc."
+    }
+   ],
+   "transcript": "年轻时如果因为害怕困难而放弃追求理想，将来很可能会感到后悔。\n[py] Niánqīng shí rúguǒ yīnwèi hàipà kùnnan ér fàngqì zhuīqiú lǐxiǎng, jiānglái hěn kěnéng huì gǎndào hòuhuǐ.\n[vi] Lúc trẻ nếu vì sợ khó mà bỏ lý tưởng, sau này rất có thể sẽ hối hận."
+  },
+  "q37": {
+   "why": "没太听懂 (chưa hiểu lắm) nên nhờ 再解释一下.",
+   "question": "Thưa thầy, thầy ___ lại cách làm bài này được không? Em chưa hiểu lắm.",
+   "options": [
+    {
+     "key": "A",
+     "text": "thứ tự"
+    },
+    {
+     "key": "B",
+     "text": "giải thích"
+    },
+    {
+     "key": "C",
+     "text": "hối hận"
+    },
+    {
+     "key": "D",
+     "text": "phù hợp với"
+    },
+    {
+     "key": "E",
+     "text": "phản ứng"
+    },
+    {
+     "key": "F",
+     "text": "làm phiền (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "解释",
+     "py": "jiěshì",
+     "vi": "giải thích"
+    },
+    {
+     "zh": "题",
+     "py": "tí",
+     "vi": "câu hỏi, bài"
+    },
+    {
+     "zh": "做法",
+     "py": "zuòfǎ",
+     "vi": "cách làm"
+    },
+    {
+     "zh": "懂",
+     "py": "dǒng",
+     "vi": "hiểu"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "能再 + 动词 + 一下 + 吗",
+     "use": "Nhờ làm lại lần nữa.",
+     "example": "能再说一下吗？\n[py] Néng zài shuō yíxià ma?\n[vi] Nói lại một lần được không?"
+    }
+   ],
+   "transcript": "老师，能再解释一下这道题的做法吗？我没太听懂。\n[py] Lǎoshī, néng zài jiěshì yíxià zhè dào tí de zuòfǎ ma? wǒ méi tài tīngdǒng.\n[vi] Thưa thầy, thầy giải thích lại cách làm bài này được không? Em chưa hiểu lắm."
+  },
+  "q38": {
+   "why": "已经初步___好了: 安排好了 (sắp xếp xong).",
+   "question": "A: Về chiến lược quảng bá sản phẩm mới, chúng tôi đã ___ bước đầu xong, tuần sau bắt đầu làm. B: Được, mong mọi việc suôn sẻ.",
+   "options": [
+    {
+     "key": "A",
+     "text": "kiên trì"
+    },
+    {
+     "key": "B",
+     "text": "phức tạp"
+    },
+    {
+     "key": "C",
+     "text": "tôn trọng"
+    },
+    {
+     "key": "D",
+     "text": "nhắc nhở"
+    },
+    {
+     "key": "E",
+     "text": "sắp xếp"
+    },
+    {
+     "key": "F",
+     "text": "cảm động (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "安排",
+     "py": "ānpái",
+     "vi": "sắp xếp"
+    },
+    {
+     "zh": "产品",
+     "py": "chǎnpǐn",
+     "vi": "sản phẩm"
+    },
+    {
+     "zh": "市场",
+     "py": "shìchǎng",
+     "vi": "thị trường"
+    },
+    {
+     "zh": "顺利",
+     "py": "shùnlì",
+     "vi": "suôn sẻ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "动词 + 好了",
+     "use": "Làm xong xuôi.",
+     "example": "时间安排好了。\n[py] Shíjiān ānpái hǎo le.\n[vi] Đã sắp xếp xong thời gian."
+    }
+   ],
+   "transcript": "A：关于新产品的市场推广策略，我们已经初步安排好了，下周开始执行。\n[py] A: Guānyú xīn chǎnpǐn de shìchǎng tuīguǎng cèlüè, wǒmen yǐjīng chūbù ānpái hǎo le, xiàzhōu kāishǐ zhíxíng.\n[vi] A: Về chiến lược quảng bá sản phẩm mới, chúng tôi đã sắp xếp bước đầu xong, tuần sau bắt đầu làm.\nB：好的，希望一切顺利。\n[py] B: Hǎo de, xīwàng yíqiè shùnlì.\n[vi] B: Được, mong mọi việc suôn sẻ."
+  },
+  "q39": {
+   "why": "涉及多个学科 nên 格外___: 复杂 (phức tạp).",
+   "question": "A: Phương án kỹ thuật của dự án này liên quan nhiều ngành nên rất ___. B: Đúng vậy, cần nhiều phòng cùng giải quyết.",
+   "options": [
+    {
+     "key": "A",
+     "text": "kiên trì"
+    },
+    {
+     "key": "B",
+     "text": "phức tạp"
+    },
+    {
+     "key": "C",
+     "text": "tôn trọng"
+    },
+    {
+     "key": "D",
+     "text": "nhắc nhở"
+    },
+    {
+     "key": "E",
+     "text": "sắp xếp"
+    },
+    {
+     "key": "F",
+     "text": "cảm động (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "复杂",
+     "py": "fùzá",
+     "vi": "phức tạp"
+    },
+    {
+     "zh": "技术",
+     "py": "jìshù",
+     "vi": "kỹ thuật"
+    },
+    {
+     "zh": "解决",
+     "py": "jiějué",
+     "vi": "giải quyết"
+    },
+    {
+     "zh": "部门",
+     "py": "bùmén",
+     "vi": "phòng ban"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "显得 + 形容词",
+     "use": "“Trông, tỏ ra…”.",
+     "example": "这个问题显得很复杂。\n[py] Zhè ge wèntí xiǎnde hěn fùzá.\n[vi] Vấn đề này có vẻ rất phức tạp."
+    }
+   ],
+   "transcript": "A：这个项目的技术方案涉及多个学科交叉，因此显得格外复杂。\n[py] A: Zhège xiàngmù de jìshù fāng'àn shèjí duō ge xuékē jiāochā, yīncǐ xiǎnde géwài fùzá.\n[vi] A: Phương án kỹ thuật của dự án này liên quan nhiều ngành nên rất phức tạp.\nB：确实，需要多部门一起解决。\n[py] B: Quèshí, xūyào duō bùmén yìqǐ jiějué.\n[vi] B: Đúng vậy, cần nhiều phòng cùng giải quyết."
+  },
+  "q40": {
+   "why": "依然___走自主研发的道路: 坚持.",
+   "question": "A: Tuy cạnh tranh thị trường gay gắt, công ty vẫn ___ con đường tự nghiên cứu, không dựa vào công nghệ bên ngoài. B: Tầm nhìn xa này thật đáng khâm phục.",
+   "options": [
+    {
+     "key": "A",
+     "text": "kiên trì"
+    },
+    {
+     "key": "B",
+     "text": "phức tạp"
+    },
+    {
+     "key": "C",
+     "text": "tôn trọng"
+    },
+    {
+     "key": "D",
+     "text": "nhắc nhở"
+    },
+    {
+     "key": "E",
+     "text": "sắp xếp"
+    },
+    {
+     "key": "F",
+     "text": "cảm động (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "坚持",
+     "py": "jiānchí",
+     "vi": "kiên trì"
+    },
+    {
+     "zh": "竞争",
+     "py": "jìngzhēng",
+     "vi": "cạnh tranh"
+    },
+    {
+     "zh": "激烈",
+     "py": "jīliè",
+     "vi": "gay gắt"
+    },
+    {
+     "zh": "值得",
+     "py": "zhíde",
+     "vi": "đáng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "依然 + 坚持 + 动词",
+     "use": "Vẫn kiên trì làm.",
+     "example": "他依然坚持跑步。\n[py] Tā yīrán jiānchí pǎobù.\n[vi] Anh ấy vẫn kiên trì chạy bộ."
+    }
+   ],
+   "transcript": "A：虽然市场竞争激烈，但公司依然坚持走自主研发的道路，不依赖外部技术。\n[py] A: Suīrán shìchǎng jìngzhēng jīliè, dàn gōngsī yīrán jiānchí zǒu zìzhǔ yánfā de dàolù, bù yīlài wàibù jìshù.\n[vi] A: Tuy cạnh tranh thị trường gay gắt, công ty vẫn kiên trì con đường tự nghiên cứu, không dựa vào công nghệ bên ngoài.\nB：这种长远眼光值得钦佩。\n[py] B: Zhè zhǒng chángyuǎn yǎnguāng zhíde qīnpèi.\n[vi] B: Tầm nhìn xa này thật đáng khâm phục."
+  },
+  "q41": {
+   "why": "___不同国家的文化: 尊重 (tôn trọng).",
+   "question": "A: Trong giao tiếp quốc tế, chúng ta nên ___ văn hóa truyền thống và giá trị của các nước. B: Đó là nền tảng để thúc đẩy hợp tác.",
+   "options": [
+    {
+     "key": "A",
+     "text": "kiên trì"
+    },
+    {
+     "key": "B",
+     "text": "phức tạp"
+    },
+    {
+     "key": "C",
+     "text": "tôn trọng"
+    },
+    {
+     "key": "D",
+     "text": "nhắc nhở"
+    },
+    {
+     "key": "E",
+     "text": "sắp xếp"
+    },
+    {
+     "key": "F",
+     "text": "cảm động (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "尊重",
+     "py": "zūnzhòng",
+     "vi": "tôn trọng"
+    },
+    {
+     "zh": "国际",
+     "py": "guójì",
+     "vi": "quốc tế"
+    },
+    {
+     "zh": "传统",
+     "py": "chuántǒng",
+     "vi": "truyền thống"
+    },
+    {
+     "zh": "合作",
+     "py": "hézuò",
+     "vi": "hợp tác"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "在……中",
+     "use": "“Trong…”.",
+     "example": "在交往中，要尊重别人。\n[py] Zài jiāowǎng zhōng, yào zūnzhòng biérén.\n[vi] Khi giao tiếp phải tôn trọng người khác."
+    }
+   ],
+   "transcript": "A：在国际交往中，我们应当尊重不同国家的文化传统和价值观。\n[py] A: Zài guójì jiāowǎng zhōng, wǒmen yīngdāng zūnzhòng bùtóng guójiā de wénhuà chuántǒng hé jiàzhíguān.\n[vi] A: Trong giao tiếp quốc tế, chúng ta nên tôn trọng văn hóa truyền thống và giá trị của các nước.\nB：这是促进合作的基础。\n[py] B: Zhè shì cùjìn hézuò de jīchǔ.\n[vi] B: Đó là nền tảng để thúc đẩy hợp tác."
+  },
+  "q42": {
+   "why": "避免遗忘 (tránh quên) nên cần 提醒 (nhắc).",
+   "question": "A: Để khỏi quên cuộc họp quan trọng, hệ thống sẽ tự động ___ mọi người dự họp trước một ngày. B: Chức năng này rất thiết thực.",
+   "options": [
+    {
+     "key": "A",
+     "text": "kiên trì"
+    },
+    {
+     "key": "B",
+     "text": "phức tạp"
+    },
+    {
+     "key": "C",
+     "text": "tôn trọng"
+    },
+    {
+     "key": "D",
+     "text": "nhắc nhở"
+    },
+    {
+     "key": "E",
+     "text": "sắp xếp"
+    },
+    {
+     "key": "F",
+     "text": "cảm động (từ của câu ví dụ)"
+    }
+   ],
+   "words": [
+    {
+     "zh": "提醒",
+     "py": "tíxǐng",
+     "vi": "nhắc nhở"
+    },
+    {
+     "zh": "避免",
+     "py": "bìmiǎn",
+     "vi": "tránh"
+    },
+    {
+     "zh": "自动",
+     "py": "zìdòng",
+     "vi": "tự động"
+    },
+    {
+     "zh": "实用",
+     "py": "shíyòng",
+     "vi": "thiết thực"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "提醒 + 人 + 动词",
+     "use": "Nhắc ai làm gì.",
+     "example": "请提醒我开会。\n[py] Qǐng tíxǐng wǒ kāihuì.\n[vi] Hãy nhắc tôi đi họp."
+    }
+   ],
+   "transcript": "A：为了避免遗忘重要会议，系统会在前一天自动提醒所有参会人员。\n[py] A: Wèile bìmiǎn yíwàng zhòngyào huìyì, xìtǒng huì zài qián yì tiān zìdòng tíxǐng suǒyǒu cānhuì rényuán.\n[vi] A: Để khỏi quên cuộc họp quan trọng, hệ thống sẽ tự động nhắc mọi người dự họp trước một ngày.\nB：这个功能很实用。\n[py] B: Zhège gōngnéng hěn shíyòng.\n[vi] B: Chức năng này rất thiết thực."
+  },
+  "q43": {
+   "question": "Bài không nhắc tới điểm nào của thư điện tử?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hoàn toàn miễn phí: đúng, bài không nói tới 免费 nên là đáp án"
+    },
+    {
+     "key": "B",
+     "text": "Truyền nhanh: bài có nói, 传递信息快速"
+    },
+    {
+     "key": "C",
+     "text": "Tiện lưu lại: bài có nói, 保存记录"
+    },
+    {
+     "key": "D",
+     "text": "Gửi hàng loạt: bài có nói, 同时发给多人"
+    }
+   ],
+   "words": [
+    {
+     "zh": "电子邮件",
+     "py": "diànzǐ yóujiàn",
+     "vi": "thư điện tử"
+    },
+    {
+     "zh": "工具",
+     "py": "gōngjù",
+     "vi": "công cụ"
+    },
+    {
+     "zh": "保存",
+     "py": "bǎocún",
+     "vi": "lưu"
+    },
+    {
+     "zh": "免费",
+     "py": "miǎnfèi",
+     "vi": "miễn phí"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "成为……",
+     "use": "“Trở thành…”.",
+     "example": "手机成为重要工具。\n[py] Shǒujī chéngwéi zhòngyào gōngjù.\n[vi] Điện thoại trở thành công cụ quan trọng."
+    }
+   ],
+   "transcript": "电子邮件已经成为现代工作中不可缺少的工具，它传递信息快速，可以同时发给多人，还能保存记录，非常方便。\n[py] Diànzǐ yóujiàn yǐjīng chéngwéi xiàndài gōngzuò zhōng bùkě quēshǎo de gōngjù, tā chuándì xìnxī kuàisù, kěyǐ tóngshí fā gěi duō rén, hái néng bǎocún jìlù, fēicháng fāngbiàn.\n[vi] Thư điện tử đã thành công cụ không thể thiếu trong công việc hiện đại, truyền tin nhanh, gửi được cho nhiều người cùng lúc, còn lưu lại được, rất tiện.\n★ 文章中没提到电子邮件的哪一点？\n[py] Wénzhāng zhōng méi tídào diànzǐ yóujiàn de nǎ yì diǎn?\n[vi] ★ Bài không nhắc tới điểm nào của thư điện tử?\n## 选项\nA 完全免费\n[py] wánquán miǎnfèi\n[vi] Hoàn toàn miễn phí\nB 传递快速\n[py] chuándì kuàisù\n[vi] Truyền nhanh\nC 方便保存\n[py] fāngbiàn bǎocún\n[vi] Tiện lưu lại\nD 可以群发\n[py] kěyǐ qúnfā\n[vi] Gửi hàng loạt"
+  },
+  "q44": {
+   "question": "Lợi ích của việc đến thư viện học là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Rất yên tĩnh: đúng, 环境安静"
+    },
+    {
+     "key": "B",
+     "text": "Ít loại tài liệu: trái với bài, 资料丰富"
+    },
+    {
+     "key": "C",
+     "text": "Không tra sách được: trái với bài"
+    },
+    {
+     "key": "D",
+     "text": "Giảm hiệu quả học: trái với bài, 效率更高"
+    }
+   ],
+   "words": [
+    {
+     "zh": "图书馆",
+     "py": "túshūguǎn",
+     "vi": "thư viện"
+    },
+    {
+     "zh": "资料",
+     "py": "zīliào",
+     "vi": "tài liệu"
+    },
+    {
+     "zh": "丰富",
+     "py": "fēngfù",
+     "vi": "phong phú"
+    },
+    {
+     "zh": "效率",
+     "py": "xiàolǜ",
+     "vi": "hiệu quả"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "比……更……",
+     "use": "“… hơn…”.",
+     "example": "在图书馆比在家效率更高。\n[py] Zài túshūguǎn bǐ zài jiā xiàolǜ gèng gāo.\n[vi] Ở thư viện hiệu quả hơn ở nhà."
+    }
+   ],
+   "transcript": "去图书馆学习环境安静，资料丰富，遇到问题还可以随时查阅书籍，比在家学习效率更高。\n[py] Qù túshūguǎn xué xí huánjìng ānjìng, zīliào fēngfù, yùdào wèntí hái kěyǐ suíshí cháyuè shūjí, bǐ zài jiā xuéxí xiàolǜ gèng gāo.\n[vi] Đến thư viện học thì yên tĩnh, tài liệu phong phú, gặp vấn đề có thể tra sách bất cứ lúc nào, hiệu quả hơn học ở nhà.\n★ 去图书馆学习的好处是：\n[py] Qù túshūguǎn xué xí de hǎochu shì:\n[vi] ★ Lợi ích của việc đến thư viện học là:\n## 选项\nA 环境非常安静\n[py] huánjìng fēicháng ānjìng\n[vi] Rất yên tĩnh\nB 资料种类稀少\n[py] zīliào zhǒnglèi xīshǎo\n[vi] Ít loại tài liệu\nC 不能随时查书\n[py] bù néng suíshí chá shū\n[vi] Không tra sách được\nD 降低学习效率\n[py] jiàngdī xuéxí xiàolǜ\n[vi] Giảm hiệu quả học"
+  },
+  "q45": {
+   "question": "Lợi ích du lịch mang lại là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thêm áp lực: trái với bài, 放松心情"
+    },
+    {
+     "key": "B",
+     "text": "Trải nghiệm văn hóa các nơi: đúng, 体验不同地方的文化"
+    },
+    {
+     "key": "C",
+     "text": "Nếm hoa quả tươi các nơi: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Mua quà lưu niệm rẻ: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "放松",
+     "py": "fàngsōng",
+     "vi": "thư giãn"
+    },
+    {
+     "zh": "体验",
+     "py": "tǐyàn",
+     "vi": "trải nghiệm"
+    },
+    {
+     "zh": "美食",
+     "py": "měishí",
+     "vi": "món ngon"
+    },
+    {
+     "zh": "经历",
+     "py": "jīnglì",
+     "vi": "trải nghiệm sống"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "让 + 人 + 放松",
+     "use": "Giúp ai thư giãn.",
+     "example": "旅行让人放松。\n[py] Lǚxíng ràng rén fàngsōng.\n[vi] Du lịch giúp người ta thư giãn."
+    }
+   ],
+   "transcript": "旅行不仅能让人放松心情，还能体验不同地方的文化和美食，开阔眼界，丰富人生经历。\n[py] Lǚxíng bùjǐn néng ràng rén fàngsōng xīnqíng, hái néng tǐyàn bùtóng dìfang de wénhuà hé měishí, kāikuò yǎnjiè, fēngfù rénshēng jīnglì.\n[vi] Du lịch không chỉ giúp thư giãn mà còn được trải nghiệm văn hóa và món ngon các nơi, mở rộng tầm mắt, làm cuộc sống phong phú.\n★ 旅行带来的好处是：\n[py] Lǚxíng dàilái de hǎochu shì:\n[vi] ★ Lợi ích du lịch mang lại là:\n## 选项\nA 挤压心情、增加压力\n[py] jǐyā xīnqíng, zēngjiā yālì\n[vi] Thêm áp lực\nB 体验不同地方文化\n[py] tǐyàn bùtóng dìfang wénhuà\n[vi] Trải nghiệm văn hóa các nơi\nC 品尝各地新鲜水果\n[py] pǐncháng gèdì xīnxiān shuǐguǒ\n[vi] Nếm hoa quả tươi các nơi\nD 购买便宜纪念商品\n[py] gòumǎi piányi jìniàn shāngpǐn\n[vi] Mua quà lưu niệm rẻ"
+  },
+  "q46": {
+   "question": "Tác dụng của lập kế hoạch học tập là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sắp xếp giờ nghỉ: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Tìm động lực học: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Nâng hiệu quả học tập: đúng, 提高学习效率"
+    },
+    {
+     "key": "D",
+     "text": "Tránh áp lực thi: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "计划",
+     "py": "jìhuà",
+     "vi": "kế hoạch"
+    },
+    {
+     "zh": "合理",
+     "py": "hélǐ",
+     "vi": "hợp lý"
+    },
+    {
+     "zh": "目标",
+     "py": "mùbiāo",
+     "vi": "mục tiêu"
+    },
+    {
+     "zh": "提高",
+     "py": "tígāo",
+     "vi": "nâng cao"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "帮助 + 人 + 动词",
+     "use": "Giúp ai làm gì.",
+     "example": "计划帮助我安排时间。\n[py] Jìhuà bāngzhù wǒ ānpái shíjiān.\n[vi] Kế hoạch giúp tôi sắp xếp thời gian."
+    }
+   ],
+   "transcript": "制定学习计划可以帮助学生合理安排时间，明确学习目标，提高学习效率，减少拖延。\n[py] Zhìdìng xuéxí jìhuà kěyǐ bāngzhù xuésheng hélǐ ānpái shíjiān, míngquè xuéxí mùbiāo, tígāo xuéxí xiàolǜ, jiǎnshǎo tuōyán.\n[vi] Lập kế hoạch học tập giúp học sinh sắp xếp thời gian hợp lý, rõ mục tiêu, nâng hiệu quả học, bớt trì hoãn.\n★ 制定学习计划的作用是：\n[py] Zhìdìng xuéxí jìhuà de zuòyòng shì:\n[vi] ★ Tác dụng của lập kế hoạch học tập là:\n## 选项\nA 安排休息时间\n[py] ānpái xiūxi shíjiān\n[vi] Sắp xếp giờ nghỉ\nB 找到学习动力\n[py] zhǎodào xuéxí dònglì\n[vi] Tìm động lực học\nC 提高学习效率\n[py] tígāo xuéxí xiàolǜ\n[vi] Nâng hiệu quả học tập\nD 避免考试压力\n[py] bìmiǎn kǎoshì yālì\n[vi] Tránh áp lực thi"
+  },
+  "q47": {
+   "question": "Lợi ích của giao tiếp tốt là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giúp nhóm phối hợp với nhau: đúng, 帮助团队更好地协作"
+    },
+    {
+     "key": "B",
+     "text": "Tăng hiểu lầm giữa đồng nghiệp: trái với bài, 减少误解"
+    },
+    {
+     "key": "C",
+     "text": "Nâng sức cạnh tranh cá nhân: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Giảm hiệu quả làm việc: trái với bài"
+    }
+   ],
+   "words": [
+    {
+     "zh": "沟通",
+     "py": "gōutōng",
+     "vi": "giao tiếp"
+    },
+    {
+     "zh": "能力",
+     "py": "nénglì",
+     "vi": "khả năng"
+    },
+    {
+     "zh": "误解",
+     "py": "wùjiě",
+     "vi": "hiểu lầm"
+    },
+    {
+     "zh": "团队",
+     "py": "tuánduì",
+     "vi": "nhóm"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "更好地 + 动词",
+     "use": "Làm tốt hơn.",
+     "example": "我们要更好地沟通。\n[py] Wǒmen yào gèng hǎo de gōutōng.\n[vi] Chúng ta phải giao tiếp tốt hơn."
+    }
+   ],
+   "transcript": "良好的沟通能力在工作中非常重要，它能帮助团队更好地协作，减少误解，提高工作效率。\n[py] Liánghǎo de gōutōng nénglì zài gōngzuò zhōng fēicháng zhòngyào, tā néng bāngzhù tuánduì gèng hǎo de xiézuò, jiǎnshǎo wùjiě, tígāo gōngzuò xiàolǜ.\n[vi] Khả năng giao tiếp tốt rất quan trọng trong công việc, giúp nhóm phối hợp tốt hơn, bớt hiểu lầm, nâng hiệu quả làm việc.\n★ 良好沟通能力的好处为：\n[py] Liánghǎo gōutōng nénglì de hǎochu wéi:\n[vi] ★ Lợi ích của giao tiếp tốt là:\n## 选项\nA 帮助团队互相协作\n[py] bāngzhù tuánduì hùxiāng xiézuò\n[vi] Giúp nhóm phối hợp với nhau\nB 增加同事间的误解\n[py] zēngjiā tóngshì jiān de wùjiě\n[vi] Tăng hiểu lầm giữa đồng nghiệp\nC 提高个人的竞争力\n[py] tígāo gèrén de jìngzhēnglì\n[vi] Nâng sức cạnh tranh cá nhân\nD 降低工作效率\n[py] jiàngdī gōngzuò xiàolǜ\n[vi] Giảm hiệu quả làm việc"
+  },
+  "q48": {
+   "question": "Tác dụng của tâm thế tích cực lạc quan là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ứng phó tốt với vận may: sai, bài nói 挑战 (thử thách)"
+    },
+    {
+     "key": "B",
+     "text": "Tăng khả năng thích nghi và tốt cho sức khỏe: đúng, 增强适应能力，还能促进身体健康"
+    },
+    {
+     "key": "C",
+     "text": "Có hại cho sức khỏe: trái với bài"
+    },
+    {
+     "key": "D",
+     "text": "Xóa hết mọi cảm xúc xấu: bài không nói vậy"
+    }
+   ],
+   "words": [
+    {
+     "zh": "积极",
+     "py": "jījí",
+     "vi": "tích cực"
+    },
+    {
+     "zh": "乐观",
+     "py": "lèguān",
+     "vi": "lạc quan"
+    },
+    {
+     "zh": "适应",
+     "py": "shìyìng",
+     "vi": "thích nghi"
+    },
+    {
+     "zh": "促进",
+     "py": "cùjìn",
+     "vi": "thúc đẩy"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "有助于……",
+     "use": "“Có ích cho việc…”.",
+     "example": "运动有助于健康。\n[py] Yùndòng yǒuzhù yú jiànkāng.\n[vi] Vận động có ích cho sức khỏe."
+    }
+   ],
+   "transcript": "保持积极乐观的心态有助于应对生活中的挑战，增强适应能力，还能促进身体健康和人际关系。\n[py] Bǎochí jījí lèguān de xīntài yǒuzhùyú yìngduì shēnghuó zhōng de tiǎozhàn, zēngqiáng shìyìng nénglì, hái néng cùjìn shēntǐ jiànkāng hé rénjì guānxi.\n[vi] Giữ tâm thế tích cực lạc quan giúp ứng phó thử thách trong cuộc sống, tăng khả năng thích nghi, còn tốt cho sức khỏe và quan hệ với mọi người.\n★ 积极乐观心态的作用是：\n[py] Jījí lèguān xīntài de zuòyòng shì:\n[vi] ★ Tác dụng của tâm thế tích cực lạc quan là:\n## 选项\nA 更好应对生活中的好运\n[py] gèng hǎo yìngduì shēnghuó zhōng de hǎoyùn\n[vi] Ứng phó tốt với vận may\nB 增强适应能力并促进健康\n[py] zēngqiáng shìyìng nénglì bìng cùjìn jiànkāng\n[vi] Tăng khả năng thích nghi và tốt cho sức khỏe\nC 有害于健康，促进疾病\n[py] yǒuhài yú jiànkāng, cùjìn jíbìng\n[vi] Có hại cho sức khỏe\nD 完全消除所有的负面情绪\n[py] wánquán xiāochú suǒyǒu de fùmiàn qíngxù\n[vi] Xóa hết mọi cảm xúc xấu"
+  },
+  "q49": {
+   "question": "Ý nghĩa chính của tiết kiệm nước là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giảm gánh nặng tiền nước: bẫy, bài nói 不仅是 nên chưa phải ý chính"
+    },
+    {
+     "key": "B",
+     "text": "Bảo vệ nguồn nước quý giá: đúng, 更是为了保护珍贵的水资源"
+    },
+    {
+     "key": "C",
+     "text": "Ảnh hưởng cuộc sống tương lai: bài nói làm tương lai tốt hơn"
+    },
+    {
+     "key": "D",
+     "text": "Giải quyết hẳn việc thiếu nước: bài không nói vậy"
+    }
+   ],
+   "words": [
+    {
+     "zh": "节约",
+     "py": "jiéyuē",
+     "vi": "tiết kiệm"
+    },
+    {
+     "zh": "保护",
+     "py": "bǎohù",
+     "vi": "bảo vệ"
+    },
+    {
+     "zh": "珍贵",
+     "py": "zhēnguì",
+     "vi": "quý giá"
+    },
+    {
+     "zh": "未来",
+     "py": "wèilái",
+     "vi": "tương lai"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不仅是……，更是……",
+     "use": "“Không chỉ là… mà hơn nữa là…”: ý chính sau 更是.",
+     "example": "这不仅是工作，更是爱好。\n[py] Zhè bùjǐn shì gōngzuò, gèng shì àihào.\n[vi] Đây không chỉ là công việc mà còn là sở thích."
+    }
+   ],
+   "transcript": "节约用水不仅是为了减少水费开支，更是为了保护珍贵的水资源，让未来的生活更美好。\n[py] Jiéyuē yòngshuǐ bùjǐn shì wèile jiǎnshǎo shuǐfèi kāizhī, gèng shì wèile bǎohù zhēnguì de shuǐzīyuán, ràng wèilái de shēnghuó gèng měihǎo.\n[vi] Tiết kiệm nước không chỉ để giảm tiền nước mà quan trọng hơn là bảo vệ nguồn nước quý giá, để cuộc sống tương lai tốt đẹp hơn.\n★ 节约用水的主要意义是：\n[py] Jiéyuē yòngshuǐ de zhǔyào yìyì shì:\n[vi] ★ Ý nghĩa chính của tiết kiệm nước là:\n## 选项\nA 减少水费开支负担\n[py] jiǎnshǎo shuǐfèi kāizhī fùdān\n[vi] Giảm gánh nặng tiền nước\nB 保护珍贵的水资源\n[py] bǎohù zhēnguì de shuǐzīyuán\n[vi] Bảo vệ nguồn nước quý giá\nC 影响未来的生活\n[py] yǐngxiǎng wèilái de shēnghuó\n[vi] Ảnh hưởng cuộc sống tương lai\nD 完全解决缺水问题\n[py] wánquán jiějué quēshuǐ wèntí\n[vi] Giải quyết hẳn việc thiếu nước"
+  },
+  "q50": {
+   "question": "Tác giả khuyên chúng ta:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Uống nhiều cà phê: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Tiếp tục thức khuya: trái với bài"
+    },
+    {
+     "key": "C",
+     "text": "Giữ nếp sinh hoạt đều đặn: đúng, 保持规律作息"
+    },
+    {
+     "key": "D",
+     "text": "Chơi điện thoại thêm: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "规律",
+     "py": "guīlǜ",
+     "vi": "đều đặn, quy luật"
+    },
+    {
+     "zh": "疲劳",
+     "py": "píláo",
+     "vi": "mệt mỏi"
+    },
+    {
+     "zh": "质量",
+     "py": "zhìliàng",
+     "vi": "chất lượng"
+    },
+    {
+     "zh": "保持",
+     "py": "bǎochí",
+     "vi": "giữ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "使 + 人 + 容易……",
+     "use": "Làm người ta dễ….",
+     "example": "熬夜使人容易生病。\n[py] Áoyè shǐ rén róngyì shēngbìng.\n[vi] Thức khuya làm người ta dễ ốm."
+    }
+   ],
+   "transcript": "长期熬夜会影响身体健康，使人容易疲劳和注意力不集中。保持规律作息，有助于提高工作效率和生活质量。\n[py] Chángqī áoyè huì yǐngxiǎng shēntǐ jiànkāng, shǐ rén róngyì píláo hé zhùyìlì bù jízhōng. Bǎochí guīlǜ zuòxī, yǒuzhùyú tígāo gōngzuò xiàolǜ hé shēnghuó zhìliàng.\n[vi] Thức khuya lâu dài ảnh hưởng sức khỏe, làm người ta dễ mệt và mất tập trung. Giữ nếp sinh hoạt đều đặn giúp nâng hiệu quả làm việc và chất lượng sống.\n★ 作者建议我们：\n[py] Zuòzhě jiànyì wǒmen:\n[vi] ★ Tác giả khuyên chúng ta:\n## 选项\nA 多喝一些咖啡\n[py] duō hē yìxiē kāfēi\n[vi] Uống nhiều cà phê\nB 尽量继续熬夜\n[py] jǐnliàng jìxù áoyè\n[vi] Tiếp tục thức khuya\nC 保持规律作息\n[py] bǎochí guīlǜ zuòxī\n[vi] Giữ nếp sinh hoạt đều đặn\nD 多玩一会儿手机\n[py] duō wán yíhuìr shǒujī\n[vi] Chơi điện thoại thêm"
+  },
+  "q51": {
+   "question": "Công ty sẽ áp dụng chế độ gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Đánh giá hằng tháng: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Giờ làm linh hoạt: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Học tập hằng tháng: đúng, 月度学习日制度"
+    },
+    {
+     "key": "D",
+     "text": "Làm việc từ xa: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "制度",
+     "py": "zhìdù",
+     "vi": "chế độ"
+    },
+    {
+     "zh": "员工",
+     "py": "yuángōng",
+     "vi": "nhân viên"
+    },
+    {
+     "zh": "培训",
+     "py": "péixùn",
+     "vi": "đào tạo"
+    },
+    {
+     "zh": "交流",
+     "py": "jiāoliú",
+     "vi": "giao lưu"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "从……开始",
+     "use": "Bắt đầu từ….",
+     "example": "从下周开始，我们每天学习。\n[py] Cóng xiàzhōu kāishǐ, wǒmen měitiān xuéxí.\n[vi] Từ tuần sau chúng tôi học hằng ngày."
+    }
+   ],
+   "transcript": "公司将推行什么制度？\n[py] Gōngsī jiāng tuīxíng shénme zhìdù?\n[vi] Công ty sẽ áp dụng chế độ gì?\n## 选项\nA 月度考核制度\n[py] yuèdù kǎohé zhìdù\n[vi] Đánh giá hằng tháng\nB 弹性工作制度\n[py] tánxìng gōngzuò zhìdù\n[vi] Giờ làm linh hoạt\nC 月度学习制度\n[py] yuèdù xuéxí zhìdù\n[vi] Học tập hằng tháng\nD 远程办公制度\n[py] yuǎnchéng bàngōng zhìdù\n[vi] Làm việc từ xa"
+  },
+  "q52": {
+   "question": "Mục đích chính của chế độ này là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giảm áp lực công việc: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Tăng khả năng làm việc nhóm: đúng, 提升……团队协作能力"
+    },
+    {
+     "key": "C",
+     "text": "Giảm chi phí văn phòng: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Tăng giờ nghỉ: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "目的",
+     "py": "mùdì",
+     "vi": "mục đích"
+    },
+    {
+     "zh": "专业",
+     "py": "zhuānyè",
+     "vi": "chuyên môn"
+    },
+    {
+     "zh": "提升",
+     "py": "tíshēng",
+     "vi": "nâng cao"
+    },
+    {
+     "zh": "增强",
+     "py": "zēngqiáng",
+     "vi": "tăng cường"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "为了……，……",
+     "use": "“Để…”: mục đích nằm ngay sau 为了.",
+     "example": "为了提高能力，公司安排培训。\n[py] Wèile tígāo nénglì, gōngsī ānpái péixùn.\n[vi] Để nâng cao năng lực, công ty tổ chức đào tạo."
+    }
+   ],
+   "transcript": "这个制度的主要目的是？\n[py] Zhège zhìdù de zhǔyào mùdì shì?\n[vi] Mục đích chính của chế độ này là gì?\n## 选项\nA 缓解工作压力\n[py] huǎnjiě gōngzuò yālì\n[vi] Giảm áp lực công việc\nB 增强团队协作\n[py] zēngqiáng tuánduì xiézuò\n[vi] Tăng khả năng làm việc nhóm\nC 减少办公成本\n[py] jiǎnshǎo bàngōng chéngběn\n[vi] Giảm chi phí văn phòng\nD 增加休息时间\n[py] zēngjiā xiūxi shíjiān\n[vi] Tăng giờ nghỉ"
+  },
+  "q53": {
+   "question": "Vấn đề chính người dùng gặp là gì?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giá cao: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Giao diện phức tạp: đúng, 操作界面复杂"
+    },
+    {
+     "key": "C",
+     "text": "Dịch vụ sau bán kém: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Chức năng quá đơn giản: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "用户",
+     "py": "yònghù",
+     "vi": "người dùng"
+    },
+    {
+     "zh": "操作",
+     "py": "cāozuò",
+     "vi": "thao tác"
+    },
+    {
+     "zh": "界面",
+     "py": "jièmiàn",
+     "vi": "giao diện"
+    },
+    {
+     "zh": "复杂",
+     "py": "fùzá",
+     "vi": "phức tạp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "遇到 + 问题",
+     "use": "Gặp vấn đề.",
+     "example": "用户遇到了问题。\n[py] Yònghù yùdào le wèntí.\n[vi] Người dùng gặp vấn đề."
+    }
+   ],
+   "transcript": "用户遇到的主要问题是什么？\n[py] Yònghù yùdào de zhǔyào wèntí shì shénme?\n[vi] Vấn đề chính người dùng gặp là gì?\n## 选项\nA 产品价格偏高\n[py] chǎnpǐn jiàgé piān gāo\n[vi] Giá cao\nB 操作界面复杂\n[py] cāozuò jièmiàn fùzá\n[vi] Giao diện phức tạp\nC 售后服务较差\n[py] shòuhòu fúwù jiàochà\n[vi] Dịch vụ sau bán kém\nD 功能过于简单\n[py] gōngnéng guòyú jiǎndān\n[vi] Chức năng quá đơn giản"
+  },
+  "q54": {
+   "question": "Công ty sẽ cải thiện bằng cách nào?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Giảm giá ngay: bài không nhắc tới"
+    },
+    {
+     "key": "B",
+     "text": "Thiết kế lại quy trình thao tác: đúng, 重新设计操作流程"
+    },
+    {
+     "key": "C",
+     "text": "Thêm nhiều nhân viên: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Rút gọn chức năng: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "重新",
+     "py": "chóngxīn",
+     "vi": "lại, làm lại"
+    },
+    {
+     "zh": "设计",
+     "py": "shèjì",
+     "vi": "thiết kế"
+    },
+    {
+     "zh": "流程",
+     "py": "liúchéng",
+     "vi": "quy trình"
+    },
+    {
+     "zh": "提供",
+     "py": "tígōng",
+     "vi": "cung cấp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "重新 + 动词",
+     "use": "Làm lại từ đầu.",
+     "example": "我们要重新设计。\n[py] Wǒmen yào chóngxīn shèjì.\n[vi] Chúng tôi phải thiết kế lại."
+    }
+   ],
+   "transcript": "公司将采取什么改进措施？\n[py] Gōngsī jiāng cǎiqǔ shénme gǎijìn cuòshī?\n[vi] Công ty sẽ cải thiện bằng cách nào?\n## 选项\nA 马上降低产品售价\n[py] mǎshàng jiàngdī chǎnpǐn shòujià\n[vi] Giảm giá ngay\nB 重新设计操作流程\n[py] chóngxīn shèjì cāozuò liúchéng\n[vi] Thiết kế lại quy trình thao tác\nC 增加大量客服人员\n[py] zēngjiā dàliàng kèfú rényuán\n[vi] Thêm nhiều nhân viên\nD 快速简化产品功能\n[py] kuàisù jiǎnhuà chǎnpǐn gōngnéng\n[vi] Rút gọn chức năng"
+  },
+  "q55": {
+   "question": "Lời khuyên của chuyên gia gồm:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tránh ra ngoài buổi trưa: đúng, 避免在中午时段进行户外活动"
+    },
+    {
+     "key": "B",
+     "text": "Đừng uống thêm nước: trái với bài, 多补充水分"
+    },
+    {
+     "key": "C",
+     "text": "Giữ nhà ấm: trái với bài, 降温"
+    },
+    {
+     "key": "D",
+     "text": "Giảm vận động ngoài trời: bẫy, bài chỉ nói tránh buổi trưa"
+    }
+   ],
+   "words": [
+    {
+     "zh": "专家",
+     "py": "zhuānjiā",
+     "vi": "chuyên gia"
+    },
+    {
+     "zh": "避免",
+     "py": "bìmiǎn",
+     "vi": "tránh"
+    },
+    {
+     "zh": "户外",
+     "py": "hùwài",
+     "vi": "ngoài trời"
+    },
+    {
+     "zh": "补充",
+     "py": "bǔchōng",
+     "vi": "bổ sung"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "避免 + 动词",
+     "use": "Tránh làm gì.",
+     "example": "避免中午出门。\n[py] Bìmiǎn zhōngwǔ chūmén.\n[vi] Tránh ra ngoài buổi trưa."
+    }
+   ],
+   "transcript": "专家给出的建议包括：\n[py] Zhuānjiā gěichū de jiànyì bāokuò:\n[vi] Lời khuyên của chuyên gia gồm:\n## 选项\nA 避免午间外出\n[py] bìmiǎn wǔjiān wàichū\n[vi] Tránh ra ngoài buổi trưa\nB 不要补充水分\n[py] búyào bǔchōng shuǐfèn\n[vi] Đừng uống thêm nước\nC 保持室内温暖\n[py] bǎochí shìnèi wēnnuǎn\n[vi] Giữ nhà ấm\nD 减少户外运动\n[py] jiǎnshǎo hùwài yùndòng\n[vi] Giảm vận động ngoài trời"
+  },
+  "q56": {
+   "question": "Đưa ra những lời khuyên này là vì:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Trời nắng nóng kéo dài: đúng, 夏季高温天气持续"
+    },
+    {
+     "key": "B",
+     "text": "Không khí ô nhiễm nặng: bài không nhắc tới"
+    },
+    {
+     "key": "C",
+     "text": "Bệnh truyền nhiễm: bài không nhắc tới"
+    },
+    {
+     "key": "D",
+     "text": "Sắp đến mùa mưa: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "高温",
+     "py": "gāowēn",
+     "vi": "nhiệt độ cao"
+    },
+    {
+     "zh": "持续",
+     "py": "chíxù",
+     "vi": "kéo dài"
+    },
+    {
+     "zh": "引发",
+     "py": "yǐnfā",
+     "vi": "gây ra"
+    },
+    {
+     "zh": "健康",
+     "py": "jiànkāng",
+     "vi": "sức khỏe"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "容易引发……",
+     "use": "Dễ gây ra….",
+     "example": "天气热容易引发疾病。\n[py] Tiānqì rè róngyì yǐnfā jíbìng.\n[vi] Trời nóng dễ gây bệnh."
+    }
+   ],
+   "transcript": "提出这些建议是因为：\n[py] Tíchū zhèxiē jiànyì shì yīnwèi:\n[vi] Đưa ra những lời khuyên này là vì:\n## 选项\nA 天气持续高温\n[py] tiānqì chíxù gāowēn\n[vi] Trời nắng nóng kéo dài\nB 空气污染严重\n[py] kōngqì wūrǎn yánzhòng\n[vi] Không khí ô nhiễm nặng\nC 疾病传播问题\n[py] jíbìng chuánbō wèntí\n[vi] Bệnh truyền nhiễm\nD 雨季即将来临\n[py] yǔjì jíjiāng láilín\n[vi] Sắp đến mùa mưa"
+  },
+  "q57": {
+   "question": "Thái độ của tác giả với thông tin là:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Có thể bỏ qua: bài không nói vậy"
+    },
+    {
+     "key": "B",
+     "text": "Tin hết: trái với bài"
+    },
+    {
+     "key": "C",
+     "text": "Càng nhiều càng tốt: bài không nói vậy"
+    },
+    {
+     "key": "D",
+     "text": "Cần phán đoán: đúng, 并不是所有信息都值得相信"
+    }
+   ],
+   "words": [
+    {
+     "zh": "信息",
+     "py": "xìnxī",
+     "vi": "thông tin"
+    },
+    {
+     "zh": "判断",
+     "py": "pànduàn",
+     "vi": "phán đoán"
+    },
+    {
+     "zh": "相信",
+     "py": "xiāngxìn",
+     "vi": "tin"
+    },
+    {
+     "zh": "态度",
+     "py": "tàidu",
+     "vi": "thái độ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "并不是所有……都……",
+     "use": "“Không phải mọi… đều…”.",
+     "example": "并不是所有人都喜欢。\n[py] Bìng bú shì suǒyǒu rén dōu xǐhuan.\n[vi] Không phải ai cũng thích."
+    }
+   ],
+   "transcript": "作者对信息的态度是：\n[py] Zuòzhě duì xìnxī de tàidu shì:\n[vi] Thái độ của tác giả với thông tin là:\n## 选项\nA 可以忽略\n[py] kěyǐ hūlüè\n[vi] Có thể bỏ qua\nB 全部接受\n[py] quánbù jiēshòu\n[vi] Tin hết\nC 越多越好\n[py] yuè duō yuè hǎo\n[vi] Càng nhiều càng tốt\nD 需要判断\n[py] xūyào pànduàn\n[vi] Cần phán đoán"
+  },
+  "q58": {
+   "question": "Thiếu khả năng phán đoán sẽ dẫn đến:",
+   "options": [
+    {
+     "key": "A",
+     "text": "Năng lực tăng lên: trái với bài"
+    },
+    {
+     "key": "B",
+     "text": "Suy nghĩ sâu: trái với bài"
+    },
+    {
+     "key": "C",
+     "text": "Quyết định sai: đúng, 做出错误的决定"
+    },
+    {
+     "key": "D",
+     "text": "Áp lực giảm: bài không nhắc tới"
+    }
+   ],
+   "words": [
+    {
+     "zh": "缺乏",
+     "py": "quēfá",
+     "vi": "thiếu"
+    },
+    {
+     "zh": "错误",
+     "py": "cuòwù",
+     "vi": "sai"
+    },
+    {
+     "zh": "影响",
+     "py": "yǐngxiǎng",
+     "vi": "ảnh hưởng"
+    },
+    {
+     "zh": "导致",
+     "py": "dǎozhì",
+     "vi": "dẫn đến"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "被……影响",
+     "use": "Bị… ảnh hưởng.",
+     "example": "他容易被别人影响。\n[py] Tā róngyì bèi biérén yǐngxiǎng.\n[vi] Anh ấy dễ bị người khác ảnh hưởng."
+    }
+   ],
+   "transcript": "缺乏判断力会导致：\n[py] Quēfá pànduànlì huì dǎozhì:\n[vi] Thiếu khả năng phán đoán sẽ dẫn đến:\n## 选项\nA 能力提升\n[py] nénglì tíshēng\n[vi] Năng lực tăng lên\nB 思考深入\n[py] sīkǎo shēnrù\n[vi] Suy nghĩ sâu\nC 错误决定\n[py] cuòwù juédìng\n[vi] Quyết định sai\nD 压力减少\n[py] yālì jiǎnshǎo\n[vi] Áp lực giảm"
+  },
+  "q59": {
+   "why": "Trước là giảm rác nhựa, sau là 土壤和海洋环境: kết quả là 减少对自然环境的危害.",
+   "question": "Chọn câu điền vào chỗ trống (59).",
+   "options": [
+    {
+     "key": "A",
+     "text": "nhờ đó giảm tác hại lâu dài đối với môi trường tự nhiên"
+    },
+    {
+     "key": "B",
+     "text": "nhất là cần thay đổi thói quen của người tiêu dùng"
+    },
+    {
+     "key": "C",
+     "text": "thúc đẩy sáng tạo và ứng dụng công nghệ xanh"
+    }
+   ],
+   "words": [
+    {
+     "zh": "减少",
+     "py": "jiǎnshǎo",
+     "vi": "giảm"
+    },
+    {
+     "zh": "自然",
+     "py": "zìrán",
+     "vi": "tự nhiên"
+    },
+    {
+     "zh": "环境",
+     "py": "huánjìng",
+     "vi": "môi trường"
+    },
+    {
+     "zh": "垃圾",
+     "py": "lājī",
+     "vi": "rác"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "……，从而……",
+     "use": "“…, nhờ đó…”.",
+     "example": "少用塑料，从而保护环境。\n[py] Shǎoyòng sùliào, cóng'ér bǎohù huánjìng.\n[vi] Bớt dùng nhựa, nhờ đó bảo vệ môi trường."
+    }
+   ]
+  },
+  "q60": {
+   "why": "Trước đó 企业研发环保替代品 (doanh nghiệp nghiên cứu), khớp 环保科技的创新.",
+   "question": "Chọn câu điền vào chỗ trống (60).",
+   "options": [
+    {
+     "key": "A",
+     "text": "nhờ đó giảm tác hại lâu dài đối với môi trường tự nhiên"
+    },
+    {
+     "key": "B",
+     "text": "nhất là cần thay đổi thói quen của người tiêu dùng"
+    },
+    {
+     "key": "C",
+     "text": "thúc đẩy sáng tạo và ứng dụng công nghệ xanh"
+    }
+   ],
+   "words": [
+    {
+     "zh": "促进",
+     "py": "cùjìn",
+     "vi": "thúc đẩy"
+    },
+    {
+     "zh": "科技",
+     "py": "kējì",
+     "vi": "công nghệ"
+    },
+    {
+     "zh": "应用",
+     "py": "yìngyòng",
+     "vi": "ứng dụng"
+    },
+    {
+     "zh": "企业",
+     "py": "qǐyè",
+     "vi": "doanh nghiệp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "促进 + 名词",
+     "use": "Thúc đẩy điều gì.",
+     "example": "合作促进发展。\n[py] Hézuò cùjìn fāzhǎn.\n[vi] Hợp tác thúc đẩy phát triển."
+    }
+   ]
+  },
+  "q61": {
+   "why": "Sau đó có ví dụ 养成自带购物袋的习惯, khớp 行为习惯 (thói quen).",
+   "question": "Chọn câu điền vào chỗ trống (61).",
+   "options": [
+    {
+     "key": "A",
+     "text": "nhờ đó giảm tác hại lâu dài đối với môi trường tự nhiên"
+    },
+    {
+     "key": "B",
+     "text": "nhất là cần thay đổi thói quen của người tiêu dùng"
+    },
+    {
+     "key": "C",
+     "text": "thúc đẩy sáng tạo và ứng dụng công nghệ xanh"
+    }
+   ],
+   "words": [
+    {
+     "zh": "尤其",
+     "py": "yóuqí",
+     "vi": "nhất là"
+    },
+    {
+     "zh": "消费者",
+     "py": "xiāofèizhě",
+     "vi": "người tiêu dùng"
+    },
+    {
+     "zh": "行为",
+     "py": "xíngwéi",
+     "vi": "hành vi"
+    },
+    {
+     "zh": "习惯",
+     "py": "xíguàn",
+     "vi": "thói quen"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "例如……",
+     "use": "“Ví dụ…”: nhìn ví dụ phía sau để đoán ý phía trước.",
+     "example": "要改变习惯，例如早睡。\n[py] Yào gǎibiàn xíguàn, lìrú zǎoshuì.\n[vi] Phải đổi thói quen, ví dụ ngủ sớm."
+    }
+   ]
+  },
+  "q62": {
+   "why": "Mở lớp chăm sóc người già để làm gì: 旨在培养…护理人才 nêu mục đích.",
+   "question": "Chọn câu điền vào chỗ trống (62).",
+   "options": [
+    {
+     "key": "A",
+     "text": "còn chú trọng bồi dưỡng khả năng quan tâm con người cho học viên"
+    },
+    {
+     "key": "B",
+     "text": "nhằm đào tạo thêm nhân lực điều dưỡng đạt chuẩn"
+    },
+    {
+     "key": "C",
+     "text": "còn cần cải thiện điều kiện chung của nghề này"
+    }
+   ],
+   "words": [
+    {
+     "zh": "培养",
+     "py": "péiyǎng",
+     "vi": "đào tạo"
+    },
+    {
+     "zh": "合格",
+     "py": "hégé",
+     "vi": "đạt chuẩn"
+    },
+    {
+     "zh": "护理",
+     "py": "hùlǐ",
+     "vi": "điều dưỡng"
+    },
+    {
+     "zh": "人才",
+     "py": "réncái",
+     "vi": "nhân lực giỏi"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "旨在 + 动词",
+     "use": "Nhằm mục đích, dùng trong văn viết.",
+     "example": "这个课程旨在提高能力。\n[py] Zhè ge kèchéng zhǐzài tígāo nénglì.\n[vi] Khóa này nhằm nâng cao năng lực."
+    }
+   ]
+  },
+  "q63": {
+   "why": "Trước có 不仅 nên chọn 还注重…; sau là 心理支持 (hỗ trợ tâm lý).",
+   "question": "Chọn câu điền vào chỗ trống (63).",
+   "options": [
+    {
+     "key": "A",
+     "text": "còn chú trọng bồi dưỡng khả năng quan tâm con người cho học viên"
+    },
+    {
+     "key": "B",
+     "text": "nhằm đào tạo thêm nhân lực điều dưỡng đạt chuẩn"
+    },
+    {
+     "key": "C",
+     "text": "còn cần cải thiện điều kiện chung của nghề này"
+    }
+   ],
+   "words": [
+    {
+     "zh": "注重",
+     "py": "zhùzhòng",
+     "vi": "chú trọng"
+    },
+    {
+     "zh": "关怀",
+     "py": "guānhuái",
+     "vi": "quan tâm"
+    },
+    {
+     "zh": "心理",
+     "py": "xīnlǐ",
+     "vi": "tâm lý"
+    },
+    {
+     "zh": "沟通",
+     "py": "gōutōng",
+     "vi": "giao tiếp"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "不仅……，还……",
+     "use": "Cặp nối cố định: thấy 不仅 thì tìm 还.",
+     "example": "他不仅会说，还会写。\n[py] Tā bùjǐn huì shuō, hái huì xiě.\n[vi] Cậu ấy không chỉ biết nói mà còn biết viết."
+    }
+   ]
+  },
+  "q64": {
+   "why": "要吸引更多人 (muốn thu hút thêm người) thì 还需改善…条件; sau nêu 薪酬待遇.",
+   "question": "Chọn câu điền vào chỗ trống (64).",
+   "options": [
+    {
+     "key": "A",
+     "text": "còn chú trọng bồi dưỡng khả năng quan tâm con người cho học viên"
+    },
+    {
+     "key": "B",
+     "text": "nhằm đào tạo thêm nhân lực điều dưỡng đạt chuẩn"
+    },
+    {
+     "key": "C",
+     "text": "còn cần cải thiện điều kiện chung của nghề này"
+    }
+   ],
+   "words": [
+    {
+     "zh": "改善",
+     "py": "gǎishàn",
+     "vi": "cải thiện"
+    },
+    {
+     "zh": "职业",
+     "py": "zhíyè",
+     "vi": "nghề nghiệp"
+    },
+    {
+     "zh": "条件",
+     "py": "tiáojiàn",
+     "vi": "điều kiện"
+    },
+    {
+     "zh": "吸引",
+     "py": "xīyǐn",
+     "vi": "thu hút"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "要……，还需……",
+     "use": "“Muốn… còn cần…”.",
+     "example": "要学好汉语，还需多练习。\n[py] Yào xuéhǎo Hànyǔ, hái xū duō liànxí.\n[vi] Muốn giỏi tiếng Trung còn cần luyện nhiều."
+    }
+   ]
+  },
+  "q65": {
+   "question": "Tranh: hai người vẫy tay chào nhau. Từ cho sẵn: 打招呼 (chào hỏi).",
+   "words": [
+    {
+     "zh": "打招呼",
+     "py": "dǎzhāohū",
+     "vi": "chào hỏi"
+    },
+    {
+     "zh": "主动",
+     "py": "zhǔdòng",
+     "vi": "chủ động"
+    },
+    {
+     "zh": "礼貌",
+     "py": "lǐmào",
+     "vi": "lịch sự"
+    },
+    {
+     "zh": "熟人",
+     "py": "shúrén",
+     "vi": "người quen"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "跟 + 人 + 打招呼",
+     "use": "Chào ai. Không nói 打招呼他.",
+     "example": "我跟老师打招呼。\n[py] Wǒ gēn lǎoshī dǎzhāohū.\n[vi] Tôi chào thầy."
+    }
+   ],
+   "sample": "遇到朋友或熟人时，主动打招呼是基本的礼貌。\n[py] Yùdào péngyou huò shúrén shí, zhǔdòng dǎ zhāohu shì jīběn de lǐmào.\n[vi] Khi gặp bạn bè hoặc người quen, chủ động chào hỏi là phép lịch sự cơ bản."
+  },
+  "q66": {
+   "question": "Tranh: đặt vé trên máy tính. Từ cho sẵn: 订票 (đặt vé).",
+   "words": [
+    {
+     "zh": "订票",
+     "py": "dìngpiào",
+     "vi": "đặt vé"
+    },
+    {
+     "zh": "提前",
+     "py": "tíqián",
+     "vi": "trước"
+    },
+    {
+     "zh": "高铁",
+     "py": "gāotiě",
+     "vi": "tàu cao tốc"
+    },
+    {
+     "zh": "网上",
+     "py": "wǎngshàng",
+     "vi": "trên mạng"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "提前 + 动词",
+     "use": "Làm trước.",
+     "example": "我提前订了票。\n[py] Wǒ tíqián dìng le piào.\n[vi] Tôi đã đặt vé trước."
+    }
+   ],
+   "sample": "我提前在网上订票，买了三张明天去上海的高铁票。\n[py] Wǒ tíqián zài wǎngshang dìngpiào, mǎile sān zhāng míngtiān qù Shànghǎi de gāotiě piào.\n[vi] Tôi đặt vé trước trên mạng, mua ba vé tàu cao tốc đi Thượng Hải ngày mai."
+  },
+  "q67": {
+   "question": "Tranh: hộ chiếu và thẻ lên máy bay ở sân bay. Từ cho sẵn: 登机牌 (thẻ lên máy bay).",
+   "words": [
+    {
+     "zh": "登机牌",
+     "py": "dēngjīpái",
+     "vi": "thẻ lên máy bay"
+    },
+    {
+     "zh": "航班",
+     "py": "hángbān",
+     "vi": "chuyến bay"
+    },
+    {
+     "zh": "座位",
+     "py": "zuòwèi",
+     "vi": "chỗ ngồi"
+    },
+    {
+     "zh": "信息",
+     "py": "xìnxī",
+     "vi": "thông tin"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "请 + 动词 + 好",
+     "use": "Hãy làm cho cẩn thận.",
+     "example": "请拿好您的登机牌。\n[py] Qǐng ná hǎo nín de dēngjīpái.\n[vi] Xin cầm cẩn thận thẻ lên máy bay."
+    }
+   ],
+   "sample": "请保管好您的登机牌，上面有航班号和座位信息。\n[py] Qǐng bǎoguǎn hǎo nín de dēngjīpái, shàngmiàn yǒu hángbānhào hé zuòwèi xìnxī.\n[vi] Xin giữ cẩn thận thẻ lên máy bay, trên đó có số hiệu chuyến bay và số ghế."
+  },
+  "q68": {
+   "question": "Tranh: xếp đồ vào thùng. Từ cho sẵn: 打包 (đóng gói).",
+   "words": [
+    {
+     "zh": "打包",
+     "py": "dǎbāo",
+     "vi": "đóng gói"
+    },
+    {
+     "zh": "旧",
+     "py": "jiù",
+     "vi": "cũ"
+    },
+    {
+     "zh": "寄",
+     "py": "jì",
+     "vi": "gửi"
+    },
+    {
+     "zh": "周末",
+     "py": "zhōumò",
+     "vi": "cuối tuần"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "宾语 + 我已经 + 动词 + 好了",
+     "use": "Đưa đồ vật lên đầu câu.",
+     "example": "衣服我已经洗好了。\n[py] Yīfu wǒ yǐjīng xǐhǎo le.\n[vi] Quần áo tôi giặt xong rồi."
+    }
+   ],
+   "sample": "这些旧书和旧衣服我已经打包好了，周末寄回家。\n[py] Zhèxiē jiù shū hé jiù yīfu wǒ yǐjīng dǎbāo hǎo le, zhōumò jì huí jiā.\n[vi] Sách cũ và quần áo cũ này tôi đóng gói xong rồi, cuối tuần gửi về nhà."
+  },
+  "q69": {
+   "question": "Tranh: quẹt thẻ ngân hàng trên máy. Từ cho sẵn: 刷卡 (quẹt thẻ).",
+   "words": [
+    {
+     "zh": "刷卡",
+     "py": "shuākǎ",
+     "vi": "quẹt thẻ"
+    },
+    {
+     "zh": "结账",
+     "py": "jiézhàng",
+     "vi": "tính tiền"
+    },
+    {
+     "zh": "银行卡",
+     "py": "yínhángkǎ",
+     "vi": "thẻ ngân hàng"
+    },
+    {
+     "zh": "方便",
+     "py": "fāngbiàn",
+     "vi": "tiện"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "在……时，……",
+     "use": "“Khi…”.",
+     "example": "在结账时，我刷卡。\n[py] Zài jiézhàng shí, wǒ shuākǎ.\n[vi] Khi tính tiền, tôi quẹt thẻ."
+    }
+   ],
+   "sample": "在超市结账时，我一般用银行卡刷卡，很方便。\n[py] Zài chāoshì jiézhàng shí, wǒ yìbān yòng yínhángkǎ shuākǎ, hěn fāngbiàn.\n[vi] Khi tính tiền ở siêu thị, tôi thường quẹt thẻ ngân hàng, rất tiện."
+  },
+  "q70": {
+   "question": "Viết đoạn văn không dưới 80 chữ, nói về cách bạn giữ thói quen sống lành mạnh.",
+   "words": [
+    {
+     "zh": "健康",
+     "py": "jiànkāng",
+     "vi": "lành mạnh"
+    },
+    {
+     "zh": "尽量",
+     "py": "jǐnliàng",
+     "vi": "cố gắng hết mức"
+    },
+    {
+     "zh": "油腻",
+     "py": "yóunì",
+     "vi": "nhiều dầu mỡ"
+    },
+    {
+     "zh": "充足",
+     "py": "chōngzú",
+     "vi": "đầy đủ"
+    },
+    {
+     "zh": "睡眠",
+     "py": "shuìmián",
+     "vi": "giấc ngủ"
+    }
+   ],
+   "grammar": [
+    {
+     "pattern": "尽量 + 动词",
+     "use": "Cố gắng làm hết mức.",
+     "example": "我尽量早睡。\n[py] Wǒ jǐnliàng zǎoshuì.\n[vi] Tôi cố gắng ngủ sớm."
+    }
+   ],
+   "sample": "我平时很注意保持健康的生活习惯。每天早上我都会早点起床，简单运动十分钟，让身体活动起来。平时吃饭时，我尽量少吃油腻的食物，多吃水果和蔬菜。晚上不熬夜，保证充足的睡眠。周末有时间的话，我会出去散步或和朋友一起打球，这样不仅身体更健康，心情也会更好。\n[py] Wǒ píngshí hěn zhùyì bǎochí jiànkāng de shēnghuó xíguàn. Měi tiān zǎoshang wǒ dōu huì zǎo diǎn qǐchuáng, jiǎndān yùndòng shí fēnzhōng, ràng shēntǐ huódòng qǐlai. Píngshí chīfàn shí, wǒ jǐnliàng shǎo chī yóunì de shíwù, duō chī shuǐguǒ hé shūcài. Wǎnshang bù áoyè, bǎozhèng chōngzú de shuìmián. Zhōumò yǒu shíjiān dehuà, wǒ huì chūqu sànbù huò hé péngyou yìqǐ dǎ qiú, zhèyàng bùjǐn shēntǐ gèng jiànkāng, xīnqíng yě huì gèng hǎo.\n[vi] Bình thường tôi rất chú ý giữ thói quen sống lành mạnh. Sáng nào tôi cũng dậy sớm, vận động đơn giản mười phút cho cơ thể hoạt động. Khi ăn, tôi cố gắng ít ăn đồ dầu mỡ, ăn nhiều hoa quả và rau. Buổi tối không thức khuya, bảo đảm ngủ đủ. Cuối tuần có thời gian, tôi đi dạo hoặc chơi bóng với bạn, như vậy không chỉ khỏe hơn mà tâm trạng cũng tốt hơn."
+  }
+ },
+ "grammar": [],
+ "compare": []
+}

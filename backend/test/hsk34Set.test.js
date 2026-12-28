@@ -65,3 +65,16 @@ const { teachOf, hasTeach, strategyOf, courseGuides } = require('../src/services
   assert.ok(!hasTeach({ id: 'hsk-5-de-1' }) && !strategyOf({ id: 'hsk-5-de-1' }));
   assert.ok(!JSON.stringify(forStudent(exam)).includes('Vì sao'));
 }));
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach((no) => test(`HSK 4 đề ${no}: câu nào cũng có giải thích, từ mới, ngữ pháp, bản dịch`, () => {
+  const exam = { ...require(`../src/data/hsk34Set/hsk-4-de-${no}.json`) };
+  exam.sections = cleanSections(exam.sections);
+  const t = teachOf(exam);
+  exam.sections.forEach((s) => s.questions.forEach((q) => {
+    const x = t.questions[q.id];
+    assert.ok(x && x.question !== '' && x.words.length >= 2 && x.grammar.length, q.id);
+    if (q.type === 'text') return;
+    assert.deepStrictEqual(x.options.map((o) => o.key), (q.options.length ? q.options : s.sharedOptions).map((o) => o.key), q.id);
+  }));
+  assert.ok(!JSON.stringify(forStudent(exam)).includes('Vì sao'));
+}));
