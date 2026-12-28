@@ -109,9 +109,9 @@ function ExamPoints({ teach }) {
   );
 }
 
-/** Ô "trọng tâm cả đề" ở trang kết quả. */
+/** Ô "trọng tâm cả đề" ở trang kết quả; đề chưa soạn phần này thì không hiện. */
 export function WholeExam({ teach }) {
-  if (!teach) return null;
+  if (!teach || teach.grammar.length + teach.compare.length === 0) return null;
   return (
     <details className="mx-st-box mx-t-whole">
       <summary>Ngữ pháp trọng tâm và từ dễ nhầm của cả đề</summary>
