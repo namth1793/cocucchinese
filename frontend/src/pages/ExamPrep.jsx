@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, Lock } from 'lucide-react';
 import api from '../api/client';
+import ExamFold from '../components/ExamFold';
 import { EXAM_LEVELS, levelById } from '../constants/examLevels';
 import '../styles/mockExam.css';
 
@@ -15,16 +16,15 @@ export function useReviewExams() {
   return { items, error };
 }
 
-const GROUPS = [{ name: 'HSK', room: 'hsk' }, { name: 'HSKK (thi nói)', room: 'hskk' }];
+const GROUPS = [{ name: 'Ôn HSK', room: 'hsk' }, { name: 'Ôn HSKK (thi nói)', room: 'hskk' }];
 // HSKK từ cấp 3 mới có đề: không hiện "Sắp có" cho HSKK 1, 2.
 const NO_EXAM = ['hskk-1', 'hskk-2'];
 
-/** Ô "Ôn đề trước khi thi" ở trang chọn phòng: chọn cấp để ôn. Cấp chưa có file thì không bấm được. */
-export function PrepLevels({ items, error }) {
+/** Trong mục "Ôn đề trước khi thi": 2 mục gập HSK, HSKK; mở mục nào thì chọn cấp của mục đó. Cấp chưa có file thì không bấm được. */
+export function PrepLevels({ items, error, group, onGroup }) {
   if (!items) return <p className="empty-state">{error || 'Đang tải…'}</p>;
   return GROUPS.map((g) => (
-    <section key={g.room} className="mx-prep-group">
-      <h2>{g.name}</h2>
+    <ExamFold key={g.room} id={`on-${g.room}`} title={g.name} small open={group === g.room} onToggle={() => onGroup(group === g.room ? '' : g.room)}>
       <div className="mx-level-grid">
         {EXAM_LEVELS.filter((l) => l.room === g.room).map((l) => {
           const count = items.filter((e) => e.examLevel === l.id).length;
@@ -40,7 +40,7 @@ export function PrepLevels({ items, error }) {
             : <div key={l.id} className="mx-level-card empty is-off">{body}</div>;
         })}
       </div>
-    </section>
+    </ExamFold>
   ));
 }
 
@@ -54,7 +54,7 @@ export default function ExamPrep() {
 
   return (
     <div className="container mx-scope" style={{ paddingBottom: 40 }}>
-      <Link to="/phong-thi?phong=on" className="top-back-link" style={{ marginBottom: 10, display: 'inline-flex' }}><ArrowLeft size={14} /> Chọn cấp khác để ôn</Link>
+      <Link to={`/phong-thi?phong=on${level ? `&nhom=${level.room}` : ''}`} className="top-back-link" style={{ marginBottom: 10, display: 'inline-flex' }}><ArrowLeft size={14} /> Chọn cấp khác để ôn</Link>
       <h1 className="mx-prep-h1">{level ? `Ôn đề ${level.label} trước khi thi` : 'Không có cấp này'}</h1>
       {level && !list && <p className="empty-state">{error || 'Đang tải…'}</p>}
       {list && !list.length && <p className="empty-state">Phần ôn {level.label} đang được cập nhật.</p>}
