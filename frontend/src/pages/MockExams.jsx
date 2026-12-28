@@ -10,6 +10,7 @@ import { Rubric, parseRubric } from '../components/StudyText';
 import { clock, flatten } from './MockExamRoom';
 import { formatTime } from '../utils/score';
 import { EXAM_LEVELS, levelById } from '../constants/examLevels';
+import ExamFold from '../components/ExamFold';
 import { PrepLevels, useReviewExams } from './ExamPrep';
 import '../styles/mockExam.css';
 
@@ -46,7 +47,40 @@ const ROOM_INFO = {
   hskk: { title: 'Phòng thi HSKK', sub: 'Nghe và nhắc lại · Nhìn tranh nói · Trả lời câu hỏi' },
   on: { title: 'Ôn đề trước khi thi', sub: 'Làm trước trên file bài tập từng đề' }
 };
-const roomFromUrl = () => { const p = new URLSearchParams(window.location.search).get('phong'); return ROOM_INFO[p] ? p : 'hsk'; };
+// Mục đang mở nằm trên địa chỉ (?phong=hsk|hskk|on, &nhom=hsk|hskk của mục ôn đề) để bấm quay lại vẫn đúng chỗ.
+const fromUrl = (key, allowed) => { const v = new URLSearchParams(window.location.search).get(key); return allowed.includes(v) ? v : ''; };
+
+/** Bên trong mục Phòng thi HSK / HSKK: các cấp của phòng đó. */
+function RoomLevels({ room, items, error, user }) {
+  if (!items) return <p className="empty-state">{error || 'Đang tải…'}</p>;
+  const others = items.filter((e) => e.room === room && !levelById(e.examLevel));
+  return (
+    <>
+      <div className="mx-level-grid">
+        {EXAM_LEVELS.filter((l) => l.room === room).map((l) => {
+          const list = items.filter((e) => e.examLevel === l.id);
+          const done = list.filter((e) => e.best).length;
+          return (
+            <Link key={l.id} to={`/phong-thi/cap/${l.id}`} className={`mx-level-card ${list.length ? '' : 'empty'}`}>
+              <span className="mx-level-badge">{l.label.replace(/^HSKK? /, '')}</span>
+              <div>
+                <b>{l.label}</b>
+                <span>{l.hint}</span>
+                <em>{list.length ? `${list.length} đề${done ? ` · đã làm ${done}` : ''}` : 'Sắp có đề'}</em>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+      {others.length > 0 && (
+        <>
+          <h2 style={{ fontSize: 17, margin: '22px 0 10px' }}>Đề khác</h2>
+          <div className="mx-grid">{others.map((e) => <ExamCard key={e.id} e={e} user={user} />)}</div>
+        </>
+      )}
+    </>
+  );
+}
 
 /**
  * Phòng thi ảo: /phong-thi = chọn phòng HSK 1–6 hoặc HSKK 1–6; /phong-thi/cap/:levelId = các đề của 1 phòng.
@@ -59,7 +93,8 @@ export default function MockExams() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
   const [skill, setSkill] = useState('');
-  const [room, setRoom] = useState(() => (level ? level.room : roomFromUrl()));
+  const [room, setRoom] = useState(() => (level ? level.room : fromUrl('phong', Object.keys(ROOM_INFO))));
+  const [group, setGroup] = useState(() => fromUrl('nhom', ['hsk', 'hskk']));
   const { items: review, error: reviewError } = useReviewExams();
 
   useEffect(() => {
@@ -71,11 +106,10 @@ export default function MockExams() {
   }, [level]);
 
   const all = items || [];
-  const levelsInRoom = EXAM_LEVELS.filter((l) => l.room === room);
-  const others = all.filter((e) => e.room === room && !levelById(e.examLevel));
   const inLevel = level ? all.filter((e) => e.examLevel === level.id) : [];
   const shown = inLevel.filter((e) => !skill || e.sections.some((s) => s.skill === skill));
-  const pickRoom = (r) => { setRoom(r); navigate(`/phong-thi?phong=${r}`, { replace: true }); };
+  const toggleRoom = (r) => { const next = room === r ? '' : r; setRoom(next); setGroup(''); navigate(next ? `/phong-thi?phong=${next}` : '/phong-thi', { replace: true }); };
+  const toggleGroup = (g) => { setGroup(g); navigate(`/phong-thi?phong=on${g ? `&nhom=${g}` : ''}`, { replace: true }); };
   const canPrep = level && (review || []).some((e) => e.examLevel === level.id);
 
   return (
@@ -86,45 +120,15 @@ export default function MockExams() {
         <ul><li>✓ Đủ phần Nghe, Nói, Đọc, Viết</li><li>✓ Ghi âm và nghe lại giọng mình</li><li>✓ Xem lại đáp án và lời giải</li><li>✓ Theo dõi điểm qua các lần thi</li></ul>
       </div>
       {level && <Link to={`/phong-thi?phong=${level.room}`} className="top-back-link" style={{ marginBottom: 10, display: 'inline-flex' }}><ArrowLeft size={14} /> Tất cả phòng {level.room === 'hskk' ? 'HSKK' : 'HSK'}</Link>}
-      {!level && (
-        <div className="mx-room-tabs">
-          {Object.keys(ROOM_INFO).map((r) => (
-            <button key={r} type="button" className={room === r ? 'active' : ''} onClick={() => pickRoom(r)}>
-              <b>{ROOM_INFO[r].title}</b><span>{ROOM_INFO[r].sub}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {error && room !== 'on' && <p className="empty-state">{error}</p>}
-      {!items && !error && room !== 'on' && <p className="empty-state">Đang tải…</p>}
-
-      {!level && room === 'on' && <PrepLevels items={review} error={reviewError} />}
-      {items && !level && room !== 'on' && (
-        <>
-          <div className="mx-level-grid">
-            {levelsInRoom.map((l) => {
-              const list = all.filter((e) => e.examLevel === l.id);
-              const done = list.filter((e) => e.best).length;
-              return (
-                <Link key={l.id} to={`/phong-thi/cap/${l.id}`} className={`mx-level-card ${list.length ? '' : 'empty'}`}>
-                  <span className="mx-level-badge">{l.label.replace(/^HSKK? /, '')}</span>
-                  <div>
-                    <b>Phòng {l.label}</b>
-                    <span>{l.hint}</span>
-                    <em>{list.length ? `${list.length} đề${done ? ` · đã làm ${done}` : ''}` : 'Sắp có đề'}</em>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-          {others.length > 0 && (
-            <>
-              <h2 style={{ fontSize: 17, margin: '22px 0 10px' }}>Đề khác</h2>
-              <div className="mx-grid">{others.map((e) => <ExamCard key={e.id} e={e} user={user} />)}</div>
-            </>
-          )}
-        </>
-      )}
+      {!level && Object.keys(ROOM_INFO).map((r) => (
+        <ExamFold key={r} id={r} title={ROOM_INFO[r].title} sub={ROOM_INFO[r].sub} open={room === r} onToggle={() => toggleRoom(r)}>
+          {r === 'on'
+            ? <PrepLevels items={review} error={reviewError} group={group} onGroup={toggleGroup} />
+            : <RoomLevels room={r} items={items} error={error} user={user} />}
+        </ExamFold>
+      ))}
+      {level && error && <p className="empty-state">{error}</p>}
+      {level && !items && !error && <p className="empty-state">Đang tải…</p>}
 
       {items && level && (
         <>

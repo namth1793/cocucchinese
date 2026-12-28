@@ -260,12 +260,6 @@
 .mx-grade { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .mx-grade input[type=number] { width: 80px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; }
 .mx-grade input[type=text] { flex: 1; min-width: 160px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; }
-.mx-room-tabs { display: flex; gap: 10px; margin: 0 0 14px; }
-.mx-room-tabs button { flex: 1; max-width: 260px; padding: 14px 16px; border-radius: var(--radius-md); border: 2px solid var(--line); background: #fff; text-align: left; }
-.mx-room-tabs button b { display: block; font-size: 17px; color: var(--ink); }
-.mx-room-tabs button span { font-size: 12.5px; color: var(--ink-soft); }
-.mx-room-tabs button.active { border-color: #16A34A; background: #F0FDF4; }
-.mx-room-tabs button.active b { color: #15803D; }
 .mx-html-room { position: fixed; inset: 0; display: flex; flex-direction: column; background: #fff; z-index: 50; }
 .mx-html-room iframe { flex: 1; width: 100%; border: none; }
 .mx-html-room .result-actions button, .mx-html-room .result-actions a { border-color: var(--line-strong) !important; background: #fff !important; color: var(--ink) !important; }
@@ -621,14 +615,6 @@
 
 /* ---------- Ôn đề trước khi thi ---------- */
 .mx-level-card.is-off:hover { transform: none; border-color: var(--line); }
-.mx-prep-group { margin: 0 0 24px; }
-.mx-prep-group h2 { margin: 0 0 10px; font-size: 20px; }
-@media (min-width: 900px) { .mx-prep-group .mx-level-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 640px) {
-  .mx-prep-group .mx-level-grid { grid-template-columns: 1fr 1fr; }
-  .mx-prep-group .mx-level-card { padding: 12px; gap: 10px; }
-  .mx-prep-group .mx-level-badge { width: 42px; height: 42px; font-size: 20px; }
-}
 .mx-prep-h1 { margin: 4px 0 14px; font-size: 26px; font-family: var(--font-display); }
 .mx-prep-link { margin: 0 0 16px; font-size: 16px; color: var(--ink-soft); }
 .mx-prep-link a { display: inline-block; padding: 8px 0; font-weight: 700; color: #1D4ED8; text-decoration: underline; }
@@ -642,9 +628,29 @@
 .mx-prep-go p { margin: 2px 0 0; font-size: 16px; color: var(--ink-soft); }
 .mx-prep-go a { flex: none; }
 @media (max-width: 640px) {
-  .mx-room-tabs { flex-wrap: wrap; }
-  .mx-room-tabs button { flex: 1 1 calc(50% - 5px); }
-  .mx-room-tabs button:last-child { flex-basis: 100%; max-width: none; }
   .mx-prep-go { flex-direction: column; align-items: stretch; }
   .mx-prep-go a { text-align: center; justify-content: center; }
+}
+
+/* ---------- Mục gập ở trang Phòng thi ảo ---------- */
+.mx-fold { margin: 0 0 12px; background: #fff; border: 2px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.mx-fold.open { border-color: #16A34A; }
+.mx-fold-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: none; background: none; text-align: left; color: var(--ink); cursor: pointer; }
+.mx-fold-head:hover, .mx-fold.open > .mx-fold-head { background: #F0FDF4; }
+.mx-fold-head b { display: block; font-size: 20px; }
+.mx-fold.open > .mx-fold-head b { color: #15803D; }
+.mx-fold-head small { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-soft); }
+.mx-fold-head svg { flex: none; color: #16A34A; transition: transform .15s; }
+.mx-fold.open > .mx-fold-head svg { transform: rotate(180deg); }
+.mx-fold-body { padding: 14px; }
+.mx-fold.small { border-width: 1px; }
+.mx-fold.small:last-child { margin-bottom: 0; }
+.mx-fold.small .mx-fold-head { padding: 13px 14px; }
+.mx-fold.small .mx-fold-head b { font-size: 18px; }
+@media (min-width: 900px) { .mx-fold .mx-level-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) {
+  .mx-fold-body { padding: 10px; }
+  .mx-fold .mx-level-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mx-fold .mx-level-card { padding: 10px; gap: 10px; }
+  .mx-fold .mx-level-badge { width: 38px; height: 38px; font-size: 19px; border-radius: 10px; }
 }
