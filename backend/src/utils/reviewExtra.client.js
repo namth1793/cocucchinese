@@ -1,5 +1,5 @@
 /* Chạy BÊN TRONG file "Ôn đề trước khi thi" (services/reviewKit.js chèn lúc gửi đi, file gốc không bị sửa).
- * Dữ liệu: window.__hskKit = { paper, pool, logo }; biến của file: window.__hskExam.
+ * Dữ liệu: window.__hskKit = { level, paper, pool: địa chỉ tải các đề cùng cấp, logo }; biến của file: window.__hskExam.
  *  - Nghe riêng từng câu, có sẵn cả lúc làm bài. Thanh "Nghe cả bài" của file giữ nguyên.
  *  - Nộp bài xong: bảng kết quả, dưới mỗi câu có lời nghe, vì sao đúng / sai, từ mới, ngữ pháp.
  *  - Làm lại câu sai, luyện thêm 5 câu cùng dạng lấy từ các đề khác cùng cấp.
@@ -10,13 +10,26 @@
   var KIT = window.__hskKit;
   if (!X || !KIT) return;
 
-  var KINDS = {
-    n1: 'Nghe phần 1: nghe, chọn tranh', n2: 'Nghe phần 2: hội thoại', n3: 'Nghe phần 3: đoạn văn',
-    d1: 'Đọc phần 1: ghép câu', d2: 'Đọc phần 2: điền từ', d3: 'Đọc phần 3: đọc đoạn văn',
-    v1: 'Viết phần 1: viết chữ Hán', v2: 'Viết phần 2: đặt câu theo tranh'
+  // Dạng bài theo số câu (hai khuôn 70 câu của đề HSK 3, HSK 4). to: câu cuối của dạng.
+  // trait: listen nghe, bank chọn đáp án chung để điền / ghép, read đọc đoạn văn, type gõ chữ Hán, essay viết rồi tự chấm.
+  var FORMS = {
+    'hsk-3': [
+      { id: 'n1', to: 10, trait: 'listen', name: 'Nghe phần 1: nghe, chọn tranh' }, { id: 'n2', to: 20, trait: 'listen', name: 'Nghe phần 2: hội thoại' },
+      { id: 'n3', to: 30, trait: 'listen', name: 'Nghe phần 3: đoạn văn' }, { id: 'd1', to: 40, trait: 'bank', name: 'Đọc phần 1: ghép câu' },
+      { id: 'd2', to: 50, trait: 'bank', name: 'Đọc phần 2: điền từ' }, { id: 'd3', to: 60, trait: 'read', name: 'Đọc phần 3: đọc đoạn văn' },
+      { id: 'v1', to: 65, trait: 'type', name: 'Viết phần 1: viết chữ Hán' }, { id: 'v2', to: 70, trait: 'essay', name: 'Viết phần 2: đặt câu theo tranh' }
+    ],
+    'hsk-4': [
+      { id: 'n1', to: 14, trait: 'listen', name: 'Nghe phần 1: hội thoại' }, { id: 'n2', to: 19, trait: 'listen', name: 'Nghe phần 2: đoạn ngắn 1 câu hỏi' },
+      { id: 'n3', to: 32, trait: 'listen', name: 'Nghe phần 2: đoạn dài nhiều câu hỏi' }, { id: 'd1', to: 42, trait: 'bank', name: 'Đọc phần 1: điền từ' },
+      { id: 'd2', to: 58, trait: 'read', name: 'Đọc phần 2: đọc đoạn văn' }, { id: 'd3', to: 64, trait: 'read', name: 'Đọc phần 3: chọn câu điền vào đoạn văn' },
+      { id: 'v1', to: 69, trait: 'essay', name: 'Viết phần 1: đặt câu theo tranh' }, { id: 'v2', to: 70, trait: 'essay', name: 'Viết phần 2: viết đoạn văn' }
+    ]
   };
-  // Khuôn 70 câu của đề HSK 3, HSK 4: dạng bài theo số câu.
-  var kindOf = function (n) { return n <= 10 ? 'n1' : n <= 20 ? 'n2' : n <= 30 ? 'n3' : n <= 40 ? 'd1' : n <= 50 ? 'd2' : n <= 60 ? 'd3' : n <= 65 ? 'v1' : 'v2'; };
+  var FORM = FORMS[KIT.level];
+  var KINDS = {}, TRAIT = {};
+  FORM.forEach(function (k) { KINDS[k.id] = k.name; TRAIT[k.id] = k.trait; });
+  var kindOf = function (n) { return FORM.filter(function (k) { return n <= k.to; })[0].id; };
   var KIND_IDS = Object.keys(KINDS);
   var ROUND = 5;
 
@@ -29,14 +42,28 @@
   var plain = function (s) { return String(s || '').replace(/[\s，。、？！?!,.；;：:"'‘’“”（）()《》]/g, ''); };
 
   var index = {};
-  [KIT.paper].concat(KIT.pool).forEach(function (exam) {
+  function addExam(exam) {
     exam.sections.forEach(function (sec) {
       sec.qs.forEach(function (q) {
         var n = Number(q.id.slice(1));
-        index[exam.id + ':' + n] = { key: exam.id + ':' + n, exam: exam, sec: sec, q: q, n: n, kind: kindOf(n) };
+        index[exam.id + ':' + n] = { key: exam.id + ':' + n, exam: exam, sec: sec, q: q, n: n, kind: kindOf(n), trait: TRAIT[kindOf(n)] };
       });
     });
-  });
+  }
+  addExam(KIT.paper);
+  // Các đề khác cùng cấp chỉ tải khi cần luyện thêm, để mở đề không phải chờ.
+  var pool = null;
+  function loadPool() {
+    if (!pool) {
+      pool = fetch(KIT.pool).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (list) { list.forEach(addExam); }).catch(function () { pool = null; throw new Error('pool'); });
+    }
+    return pool;
+  }
+  function drillMore(kind) {
+    loadPool().then(function () { start('Luyện thêm 5 câu', pick(kind), kind); })
+      .catch(function () { window.alert('Chưa tải được câu luyện thêm. Em kiểm tra mạng rồi bấm lại nhé.'); });
+  }
   var mine = function (n) { return index[KIT.paper.id + ':' + n]; };
 
   /* ---------- nghe từng câu ---------- */
@@ -107,7 +134,7 @@
     var t = it.q.teach;
     if (!t) return '';
     var html = '';
-    if (t.question) html += '<p><b>' + (it.kind === 'v2' ? 'Đề bài' : it.q.type === 'text' || /^d[12]$/.test(it.kind) ? 'Dịch đề bài' : 'Câu hỏi') + ':</b> ' + mixed(t.question) + '</p>';
+    if (t.question) html += '<p><b>' + (it.trait === 'essay' ? 'Đề bài' : it.trait === 'type' || it.trait === 'bank' ? 'Dịch đề bài' : 'Câu hỏi') + ':</b> ' + mixed(t.question) + '</p>';
     if (t.why) html += '<p><b>' + (it.q.type === 'text' ? 'Cách làm' : 'Vì sao chọn ' + it.q.answer) + ':</b> ' + mixed(t.why) + '</p>';
     if (t.options) {
       html += '<ul class="rx-opts">' + t.options.map(function (o) {
@@ -129,10 +156,12 @@
     var t = it.q.teach || {};
     var script = lines(t.transcript || it.q.script);
     var study = lines(it.sec.study);
-    return (it.sec.skill === 'nghe' ? fold('Lời nghe', script) : '') +
-      (it.kind === 'd3' ? fold('Dịch bài đọc', study || (it.sec.passage ? '' : script)) : '') +
-      (/^(d1|d2|v1)$/.test(it.kind) ? fold('Phiên âm và dịch cả câu', script) : '') +
-      (it.kind === 'v2' ? fold('Câu mẫu', lines(t.sample || it.q.sample), true) : '') +
+    var vi = function (html) { return html.indexOf('rx-vi') >= 0; };
+    var sample = lines(t.sample || it.q.sample);
+    return (it.trait === 'listen' ? fold('Lời nghe', script) : '') +
+      (it.trait === 'read' ? fold(vi(study || script) ? 'Dịch bài đọc' : 'Phiên âm bài đọc', study || script) : '') +
+      (it.trait === 'bank' || it.trait === 'type' ? fold(vi(script) ? 'Phiên âm và dịch cả câu' : 'Phiên âm cả câu', script) : '') +
+      (it.trait === 'essay' ? fold(it.q.long ? 'Bài mẫu' : 'Câu mẫu', sample, true) : '') +
       fold('Giải thích, từ mới, ngữ pháp', detail(it), open);
   }
 
@@ -195,7 +224,7 @@
       document.body.classList.add('rx-done');
     }
     root.innerHTML =
-      '<h2>Kết quả làm bài: HSK 3, ' + esc(KIT.paper.title.replace('số', 'đề số')) + '</h2>' +
+      '<h2>Kết quả làm bài: ' + KIT.level.replace('hsk-', 'HSK ') + ', ' + esc(KIT.paper.title.replace('số', 'đề số')) + '</h2>' +
       '<div class="rx-acts"><button type="button" class="btn primary" data-rx="answers">Xem đáp án</button>' +
         (by.no.length ? '<button type="button" class="btn" data-rx="wrong">Làm lại ' + by.no.length + ' câu sai</button>' : '') +
         (by.skip.length ? '<button type="button" class="btn" data-rx="skip">Làm ' + by.skip.length + ' câu bỏ qua</button>' : '') +
@@ -215,10 +244,11 @@
       '<details class="rx-fold"><summary>Cách chấm điểm</summary><div class="rx-in">' +
         '<p>Mỗi phần Nghe, Đọc, Viết tối đa 100 điểm. Điểm của phần bằng số câu đúng chia cho số câu của phần, nhân 100.</p>' +
         '<p>Tổng tối đa ' + X.CONFIG.maxScore + ' điểm, từ ' + X.CONFIG.passScore + ' điểm là đạt. Câu bỏ qua không có điểm, cũng không bị trừ.</p>' +
-        '<p>Câu 61 đến 65 phải viết đúng chữ Hán. Câu 66 đến 70 em so với câu mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p></div></details>';
+        (KIT.level === 'hsk-4' ? '<p>Phần Viết (câu 65 đến 70): em so với câu mẫu, bài mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p>'
+          : '<p>Câu 61 đến 65 phải viết đúng chữ Hán. Câu 66 đến 70 em so với câu mẫu rồi bấm Đạt hoặc Chưa đạt, điểm sẽ tự cập nhật.</p>') + '</div></details>';
   }
   X.onResult = function () {
-    player.pause(); annotate(); summary();
+    player.pause(); annotate(); summary(); loadPool().catch(function () { /* bấm luyện sẽ tải lại */ });
     // Điện thoại: nộp bài từ phiếu trả lời thì phiếu vẫn che màn hình, đóng lại để thấy kết quả.
     var sheet = document.getElementById('sheet');
     if (sheet && sheet.classList.contains('open')) document.getElementById('scrim').click();
@@ -306,8 +336,9 @@
     if (q.img) body += '<img class="rx-pic" src="' + esc(q.img) + '" alt="Tranh của câu hỏi">';
     if (q.prompt) body += '<div class="q-prompt rx-prompt"><span class="zh">' + esc(q.prompt) + '</span></div>';
     if (q.type === 'text') {
-      body += '<input class="write-input" id="rxInput" type="text" autocomplete="off" placeholder="' + (it.kind === 'v2' ? 'Viết một câu có từ cho sẵn' : 'Gõ chữ Hán') + '">' +
-        '<button type="button" class="btn primary rx-check" data-rx="check">' + (it.kind === 'v2' ? 'Xem câu mẫu' : 'Kiểm tra') + '</button>';
+      body += (q.long ? '<textarea class="write-input long" id="rxInput" rows="7" placeholder="Viết ít nhất 80 chữ"></textarea>'
+        : '<input class="write-input" id="rxInput" type="text" autocomplete="off" placeholder="' + (it.trait === 'essay' ? 'Viết một câu có từ cho sẵn' : 'Gõ chữ Hán') + '">') +
+        '<button type="button" class="btn primary rx-check" data-rx="check">' + (it.trait === 'essay' ? (q.long ? 'Xem bài mẫu' : 'Xem câu mẫu') : 'Kiểm tra') + '</button>';
     } else if (q.options.length) {
       body += '<div class="opts">' + q.options.map(function (o) { return '<button type="button" class="opt" data-rx-pick="' + o.k + '"><span class="L">' + o.k + '</span><span class="txt"><span class="zh">' + esc(o.t) + '</span></span></button>'; }).join('') + '</div>';
     } else {
@@ -328,7 +359,7 @@
     drill.given[it.key] = given;
     var q = it.q;
     var ok = null;
-    if (it.kind !== 'v2') ok = q.type === 'text' ? plain(given) === plain(q.answer) : given === q.answer;
+    if (it.trait !== 'essay') ok = q.type === 'text' ? plain(given) === plain(q.answer) : given === q.answer;
     [].forEach.call(pane.querySelectorAll('[data-rx-pick]'), function (b) {
       var k = b.getAttribute('data-rx-pick');
       b.disabled = true;
@@ -338,7 +369,7 @@
     if (input) { input.disabled = true; if (ok !== null) input.classList.add(ok ? 'correct' : 'wrong'); pane.querySelector('.rx-check').remove(); }
     var after = document.getElementById('rxAfter');
     if (ok === null) {
-      after.innerHTML = '<div class="verdict">So câu của em với câu mẫu rồi tự chấm.<div class="self-bar"><button type="button" class="btn" data-rx-self="1">✓ Đạt</button><button type="button" class="btn" data-rx-self="0">✗ Chưa đạt</button></div></div>';
+      after.innerHTML = '<div class="verdict">' + (q.long ? 'So bài của em với bài mẫu' : 'So câu của em với câu mẫu') + ' rồi tự chấm.<div class="self-bar"><button type="button" class="btn" data-rx-self="1">✓ Đạt</button><button type="button" class="btn" data-rx-self="0">✗ Chưa đạt</button></div></div>';
     } else {
       drill.done[it.key] = ok;
       after.innerHTML = '<div class="verdict ' + (ok ? 'right' : 'wrongv') + '">' + (ok ? 'Đúng rồi' : 'Sai. Đáp án đúng: ' + mixed(answerText(it))) + '</div>';
@@ -380,7 +411,7 @@
     if (!b) return;
     var get = function (k) { return b.getAttribute('data-rx' + k); };
     if (get('-play')) playClip(index[get('-play')]);
-    else if (get('-kind')) start('Luyện thêm 5 câu cùng dạng', pick(get('-kind')), get('-kind'));
+    else if (get('-kind')) drillMore(get('-kind'));
     else if (get('-pick')) mark(get('-pick'));
     else if (get('-self')) {
       drill.done[drill.list[drill.at].key] = get('-self') === '1';
@@ -402,9 +433,9 @@
     if (!drill && !own) return;
     if (drill) {
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      if (e.key === 'Enter' && t.id === 'rxInput') ACTS.check();
+      if (e.key === 'Enter' && t.id === 'rxInput' && t.tagName === 'INPUT') ACTS.check();
       if (e.key === 'Tab') {
-        var f = [].filter.call(pane.querySelectorAll('button,input,summary'), function (x) { return !x.disabled && x.getClientRects().length; });
+        var f = [].filter.call(pane.querySelectorAll('button,input,textarea,summary'), function (x) { return !x.disabled && x.getClientRects().length; });
         var edge = e.shiftKey ? f[0] : f[f.length - 1];
         if (t === edge || !pane.contains(t)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
       }
@@ -430,7 +461,7 @@
     hideWhole();
   }
   // Qua phần nghe rồi thì cất thanh "Nghe cả bài" cho rộng chỗ đọc, trừ khi đang phát.
-  var firstRead = document.getElementById('q-31');
+  var firstRead = document.getElementById('q-' + (FORM[2].to + 1));
   var wholeOn = false;
   X.onAudio(function (e) {
     wholeOn = true; hideWhole();
@@ -445,7 +476,7 @@
   placeDock();
 
   document.head.appendChild(make('style', '', [
-    '.rx-dock,.rx-dock-name{display:none}',
+    '.rx-dock,.rx-dock-name{display:none}.cz-q{flex-wrap:wrap}.cz-q>.verdict,.cz-q>.rx-box{flex:1 1 100%;min-width:0}.cz-q>.rx-box{order:4;margin-top:0}',
     '.rx-logo{flex:none;display:flex;margin-left:4px}.rx-logo img{height:46px;width:auto;display:block}',
     'body.dark .rx-logo{background:#fff;border-radius:10px;padding:3px 7px}body.dark .rx-logo img{height:40px}',
     'body.rx-done.rx-atsum .fab{display:none}body.rx-done .split-questions{max-height:none!important;overflow:visible!important}.rx-sum .wait-note{margin:0 0 14px}body.rx-done #result{display:none!important}body.rx-open{overflow:hidden}',
@@ -479,7 +510,7 @@
       '.layout{padding:8px 0}.paper,.rx-sum{border-radius:16px}.part,.section-band,.notice,footer.credit{padding-left:10px;padding-right:10px}.qzone{padding:8px;border-radius:14px}.q{padding:12px 11px;scroll-margin-top:64px}.legend-box,.bank-box,.example{padding:10px;margin-bottom:12px}.legend-grid{gap:7px!important}' +
       // Phần nghe chọn tranh: cả trang cuộn một dòng, 6 tranh thu nhỏ dính ở trên để vừa nghe vừa nhìn.
       '.paper{overflow:clip}.fixed-visual-layout{display:block}.scroll-questions{max-height:none!important;overflow:visible!important;padding-right:0!important}.fixed-bank{position:sticky!important;top:50px;margin-bottom:12px}.fixed-bank .legend-box{margin:0;padding:6px}.fixed-bank .legend-box>:not(.legend-grid){display:none}.fixed-bank .legend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}.fixed-bank .legend-item{position:relative;border-radius:9px}.fixed-bank .legend-item img{height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important}.fixed-bank .legend-item .ll{position:absolute;left:4px;bottom:4px;padding:0 7px!important;border-radius:7px;font-size:14px!important;line-height:22px;background:var(--brand);color:var(--brand-ink)}.fixed-visual-layout .q{scroll-margin-top:260px}' +
-      '.letters{flex-wrap:nowrap;gap:6px}.letters .letter,.qzone.part-w1 .letters .letter{flex:1 1 0;min-width:0;max-width:56px;width:auto;height:46px}' +
+      '.letters{flex-wrap:nowrap;gap:6px}.cz-q .letters{flex:1}.letters .letter,.qzone.part-w1 .letters .letter{flex:1 1 0;min-width:0;max-width:56px;width:auto;height:46px}' +
       '.rx-clip{flex-wrap:nowrap;gap:8px;padding:6px 10px 6px 6px}.rx-clip-name{white-space:nowrap}.rx-clip input{flex:1 1 40px;min-width:40px}.rx-time{white-space:nowrap}}'
   ].join('\n')));
 }());

@@ -18,7 +18,7 @@ const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
 const { alignListening } = require('../services/listeningAligner');
 const { hasTeach, teachOf, strategyOf } = require('../services/examTeach');
-const { reviewKit, FIT } = require('../services/reviewKit');
+const { reviewKit, reviewPool, FIT } = require('../services/reviewKit');
 const posts = require('./posts');
 const { levelById, levelOf } = require('../utils/examLevels');
 
@@ -589,6 +589,13 @@ router.get('/:id/teach', optionalAuth, practiceExam, (req, res) => {
   if (!teach) return res.status(404).json({ error: 'Đề này chưa có phần chữa đề.' });
   return res.json(teach);
 });
+
+// Câu cùng dạng ở các đề khác, cho nút "Luyện thêm 5 câu" trong file "Ôn đề trước khi thi".
+router.get('/:id/review-pool', asyncHandler(async (req, res) => {
+  const pool = await reviewPool(req.params.id, { freeExam, publicUrls: guestUrls });
+  if (!pool) return res.status(404).json({ error: 'Đề này không có phần luyện thêm.' });
+  return res.json(pool);
+}));
 
 // Nhập đề giấy (PDF / ảnh chụp) bằng AI -> tạo đề NHÁP (ẩn) để admin xem lại, gắn tranh / audio rồi mới hiện.
 const IMPORT_TYPES = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
