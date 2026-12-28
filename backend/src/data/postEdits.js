@@ -50,5 +50,15 @@ module.exports = [
     before: '<h2>Làm tiếp</h2>',
     add: '<p>Muốn nghe trọn 30 câu như khi thi, bạn mở <a href="/bai-viet/de-thi-hsk-3">bộ đề thi HSK 3 mới có file nghe</a>.</p>\n\n'
   },
+  {
+    key: 'post-edit-hsk-1-bai-5-link-bai-6', slug: 'hsk-1-bai-5',
+    before: '<a href="/lessons/0a60856a-54d6-4815-bf11-c4852b95b464">bài 6: <span lang="zh">你的手机号是多少</span></a>',
+    replace: '<a href="/bai-viet/hsk-1-bai-6">bài 6: <span lang="zh">你的手机号是多少</span></a>'
+  },
+  {
+    key: 'post-edit-meo-hsk-3-link-phan-viet', slug: 'meo-thi-hsk-3',
+    before: '<h2>Ôn tiếp ở đâu?</h2>',
+    add: '<p>Phần viết hay bị bỏ quên nhất: xem <a href="/bai-viet/viet-hsk-3">cách nhìn tranh đặt câu</a> và <a href="/bai-viet/sap-xep-cau-hsk-3">quy tắc trật tự từ kèm 20 câu luyện</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];
