@@ -10,6 +10,7 @@ const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+const { framedOnly } = require('../utils/copyGuard');
 const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
 const { testKind, cleanKind } = require('../utils/testKinds');
@@ -222,7 +223,7 @@ router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
   res.json({ token, version: test.version, title: test.title, levelId: test.levelId, kind: testKind(test) });
 }));
 
-router.get('/:id/view', asyncHandler(async (req, res) => {
+router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
   let payload;
   try {
     payload = jwt.verify(String(req.query.token || ''), JWT_SECRET);

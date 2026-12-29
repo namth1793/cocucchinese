@@ -8,6 +8,7 @@ const access = require('../utils/access');
 const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { streamHtml, proxyHtml } = require('../utils/resultCapture');
+const { framedOnly } = require('../utils/copyGuard');
 const asyncHandler = require('../utils/asyncHandler');
 
 const router = crudRoute({ collection: 'examPapers', writeRoles: ['admin', 'teacher'], filterKeys: ['levelId', 'group'] });
@@ -44,7 +45,7 @@ router.get('/:id/token', optionalAuth, asyncHandler(async (req, res) => {
   res.json({ token: jwt.sign({ ...claims, examPaperId: item.id }, JWT_SECRET, { expiresIn: '5m' }) });
 }));
 
-router.get('/:id/view', asyncHandler(async (req, res) => {
+router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
   let payload;
   try {
     payload = jwt.verify(String(req.query.token || ''), JWT_SECRET);

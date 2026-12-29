@@ -10,6 +10,7 @@ const storage = require('../storage');
 const access = require('../utils/access');
 const asyncHandler = require('../utils/asyncHandler');
 const { streamHtml, bridgeScript } = require('../utils/resultCapture');
+const { framedOnly } = require('../utils/copyGuard');
 const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
 const { limitOf, lockExamSet } = require('../utils/examSetLock');
@@ -180,7 +181,7 @@ async function readAll(stream) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-router.get('/:id/view', asyncHandler(async (req, res) => {
+router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
   let payload;
   try {
     payload = jwt.verify(String(req.query.token || ''), JWT_SECRET);

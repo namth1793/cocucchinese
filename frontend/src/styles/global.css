@@ -105,6 +105,10 @@ input, select, textarea { font-family: inherit; }
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 
 .protected-content { user-select: none; -webkit-user-select: none; }
+/* Trang có nội dung học: không chọn, chép, in được; ô nhập vẫn dùng bình thường (components/CopyGuard.jsx). */
+.no-copy body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.no-copy :is(input, textarea, [contenteditable]:not([contenteditable="false"])) { user-select: text; -webkit-user-select: text; }
+@media print { .no-copy body { display: none; } }
 .protected-content img { pointer-events: none; }
 
 @keyframes fadeSlideUp {

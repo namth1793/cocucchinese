@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, History } from 'lucide-react';
 import api from '../api/client';
 import PageHeader from '../components/PageHeader';
+import { guardDocument } from '../components/CopyGuard';
 import { formatTime, scoreText } from '../utils/score';
 
 /** Lịch sử kết quả bài thi của tài khoản đang đăng nhập, gom theo từng bài. */
@@ -76,7 +77,8 @@ function cleanSnapshot(html) {
   style.textContent = `html,body{overflow:auto!important;height:auto!important;max-height:none!important;position:static!important}
 [data-hsk-flat]{position:static!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
 button,input,select,textarea,a,label{pointer-events:none!important}
-*{animation:none!important;transition:none!important}`;
+*{animation:none!important;transition:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+@media print{html,body{display:none!important}}`;
   doc.head.appendChild(style);
   return `<!doctype html>${doc.documentElement.outerHTML}`;
 }
@@ -96,7 +98,12 @@ export function TestResultView() {
       .catch((err) => setError(err?.response?.status === 404 ? 'Không tìm thấy kết quả này.' : 'Không tải được kết quả, vui lòng thử lại.'));
   }, [resultId]);
 
-  const showResult = () => frame.current?.contentDocument?.querySelector('[data-hsk-result]')?.scrollIntoView({ block: 'center' });
+  const showResult = () => {
+    const doc = frame.current?.contentDocument;
+    if (!doc) return;
+    guardDocument(doc);
+    doc.querySelector('[data-hsk-result]')?.scrollIntoView({ block: 'center' });
+  };
 
   return (
     <div className="html-viewer">

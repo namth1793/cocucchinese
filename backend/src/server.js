@@ -9,6 +9,7 @@ const morgan = require('morgan');
 
 const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
+const access = require('./utils/access');
 const { seedIfEmpty } = require('./seed');
 const { updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
@@ -58,7 +59,11 @@ if (storage.mode === 'local') {
   app.use('/uploads/covers', express.static(path.join(uploadRoot, 'covers'), {
     setHeaders: (res) => res.set('Cache-Control', 'public, max-age=86400')
   }));
-  app.use('/uploads/media', requireAuth, express.static(path.join(uploadRoot, 'media'), {
+  // Đề thi HTML chỉ mở qua /api/exam-papers/:id/view, học viên không tải thẳng được file gốc.
+  app.use('/uploads/media', requireAuth, (req, res, next) => {
+    if (/^\/exam-[^/]*\.html?$/i.test(req.path) && !access.isStaff(req.user)) return res.status(403).json({ error: 'Không đủ quyền truy cập' });
+    return next();
+  }, express.static(path.join(uploadRoot, 'media'), {
     setHeaders: (res) => res.set('Cache-Control', 'no-store')
   }));
 }
