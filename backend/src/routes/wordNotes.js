@@ -6,6 +6,7 @@ const router = express.Router();
 const DIR = path.join(__dirname, '..', 'data', 'wordNotes');
 
 // Từ đồng nghĩa (dn), cách phân biệt (pb) và từ đồng âm (da) của các từ mới trong một bài, ví dụ /api/word-notes/hsk4-1.
+// Mã hsk4doc-<số bài>: nghĩa từng câu và giờ đọc từng từ của bài khóa (utils/hsk4Read.client.js).
 // Dùng bởi thẻ từ mới của file HTML (utils/hsk4Words.client.js).
 router.get('/:key', (req, res) => {
   if (!/^[a-z0-9]+-\d+$/.test(req.params.key)) return res.status(400).json({ error: 'Mã bài không hợp lệ' });
