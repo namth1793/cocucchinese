@@ -29,6 +29,8 @@
     + '.dlg .ln[data-lid] .zh.hz rt{font-size:.42em}'
     + '.ln[data-lid] .hskvi{margin-top:.3rem;font-size:1.1rem;line-height:1.5;color:#475569}'
     + '.dlg .ln.lon{background:#EDF4E6;border-color:#C5DDB4;outline:0}.ln.lon .lsp{background:#2E9E44;border-color:#2E9E44}'
+    // Nền hồng của từ mới chỉ nằm sau chữ Hán, pinyin luôn nổi lên trên (phông trên Windows cao hơn nên trước đây bị che).
+    + '.ln[data-lid] .nw{background:linear-gradient(transparent 20%,#FFE3DC 20%)}.ln[data-lid] rt{position:relative;z-index:1}'
     + '.hskg{white-space:nowrap}.hskw1{position:relative;margin:0 .13em}'
     + '.hskw1.now::after{content:"";position:absolute;left:-.1em;right:-.1em;top:var(--top,0);bottom:-.04em;border:.07em solid #2E9E44;border-radius:.22em;background:rgba(46,158,68,.14);pointer-events:none}'
     + '@media(max-width:700px){.dlg .ln[data-lid]{grid-template-columns:minmax(0,1fr) auto;padding:.6rem .7rem}'
