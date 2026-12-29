@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import TitleSync from './components/TitleSync';
 import ResultSync from './components/ResultSync';
 import Analytics from './components/Analytics';
+import CopyGuard from './components/CopyGuard';
 import ErrorBoundary from './components/ErrorBoundary';
 import { RequireAuth, RequireStaff } from './components/RequireAuth';
 import { useAuth } from './context/AuthContext';
@@ -125,6 +126,7 @@ export default function App() {
   return (
     <>
     <ResultSync />
+    <CopyGuard />
     <ErrorBoundary>
     <Suspense fallback={<div className="page-loading" aria-busy="true">Đang tải…</div>}>
     <Routes>

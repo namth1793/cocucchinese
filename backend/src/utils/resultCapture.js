@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { Readable } = require('stream');
+const { COPY_GUARD } = require('./copyGuard');
 
 /** Đoạn script ghi kết quả, nối vào cuối file bài thi lúc phục vụ - file gốc trên ổ đĩa không bị sửa. */
 const CLIENT = fs.readFileSync(path.join(__dirname, 'resultCapture.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
@@ -83,7 +84,7 @@ function streamHtml(res, stream, head, { asIs = false, tail = '' } = {}) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
     const out = openOutput(res);
-    const top = HOOK + (head || '');
+    const top = COPY_GUARD + HOOK + (head || '');
     let pending = []; // gom phần đầu file cho tới khi tìm được chỗ chèn
     const flushHead = (force) => {
       const buf = Buffer.concat(pending);

@@ -13,6 +13,7 @@ const { JWT_SECRET } = require('../middleware/auth');
 const { sourceFileUpload } = require('../middleware/upload');
 const storage = require('../storage');
 const { streamHtml } = require('../utils/resultCapture');
+const { framedOnly } = require('../utils/copyGuard');
 const pageVersions = require('../services/pageVersions');
 const aiGrader = require('../services/aiSpeakGrader');
 const examIntro = require('../services/examIntroWriter');
@@ -942,7 +943,7 @@ router.get('/:id/html-token', optionalAuth, asyncHandler(async (req, res) => {
   res.json({ token: jwt.sign({ ...claims, mockExamId: exam.id }, JWT_SECRET, { expiresIn: '5m' }), version: exam.version || 0 });
 }));
 
-router.get('/:id/view', asyncHandler(async (req, res) => {
+router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
   let payload;
   try {
     payload = jwt.verify(String(req.query.token || ''), JWT_SECRET);
