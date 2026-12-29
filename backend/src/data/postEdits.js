@@ -70,5 +70,20 @@ module.exports = [
     before: '14 dạng luyện tập và 15 câu dịch',
     replace: '4 phần luyện tập và 20 câu dịch'
   },
+  {
+    key: 'post-edit-hsk-1-bai-7-link-bai-8', slug: 'hsk-1-bai-7',
+    before: '<a href="/lessons/cfcac47d-1cd3-4159-b9d3-8f20a47d9478">bài 8: <span lang="zh">我爸爸也在医院工作</span></a>',
+    replace: '<a href="/bai-viet/hsk-1-bai-8">bài 8: <span lang="zh">我爸爸也在医院工作</span></a>'
+  },
+  {
+    key: 'post-edit-viet-hsk-3-link-viet-chu', slug: 'viet-hsk-3',
+    before: '<h2>4 bước nhìn tranh đặt câu</h2>',
+    add: '<p>Dạng nhìn pinyin có bài riêng: <a href="/bai-viet/luyen-viet-chu-han-hsk-3">luyện viết chữ Hán HSK 3, 20 câu có đáp án</a>.</p>\n\n'
+  },
+  {
+    key: 'post-edit-doc-hieu-hsk-3-link-bai-doc', slug: 'doc-hieu-hsk-3',
+    before: '<h2>Câu hỏi hay gặp</h2>',
+    add: '<p>Luyện thêm dạng đoạn văn với <a href="/bai-viet/bai-doc-hsk-3">5 bài đọc HSK 3 có câu hỏi, pinyin và bản dịch</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];
