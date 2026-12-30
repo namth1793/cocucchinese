@@ -85,5 +85,15 @@ module.exports = [
     before: '<h2>Câu hỏi hay gặp</h2>',
     add: '<p>Luyện thêm dạng đoạn văn với <a href="/bai-viet/bai-doc-hsk-3">5 bài đọc HSK 3 có câu hỏi, pinyin và bản dịch</a>.</p>\n\n'
   },
+  {
+    key: 'post-edit-hsk-1-bai-9-link-bai-10', slug: 'hsk-1-bai-9',
+    before: '<a href="/lessons/48847b21-0080-4aff-8d5d-caf42976d575">bài 10: <span lang="zh">这儿的苹果真便宜</span></a>',
+    replace: '<a href="/bai-viet/hsk-1-bai-10">bài 10: <span lang="zh">这儿的苹果真便宜</span></a>'
+  },
+  {
+    key: 'post-edit-thi-noi-hsk-3-link-de-noi', slug: 'thi-noi-hsk-3',
+    before: '<h2>Lịch luyện 2 tuần trước ngày thi</h2>',
+    add: '<p>Luyện thêm với <a href="/bai-viet/de-thi-noi-hsk-3">10 câu hỏi thi nói HSK 3 có gợi ý và bài mẫu</a>. Đang ôn sách cũ thì xem <a href="/bai-viet/hskk-so-cap-va-thi-noi-hsk-3">HSKK sơ cấp khác gì bài mới</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];
