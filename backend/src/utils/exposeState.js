@@ -17,11 +17,17 @@ const { greenTheme, keepsOwnLook } = require('./greenTheme');
  * 5. Khuôn "Sách bài tập" HSK 4 màu đỏ: đổi bảng màu sang xanh như các bài khác (xem workbookTheme.css).
  * 6. Tên bài ở đầu file HSK 4 đổi theo giáo trình 3.0 (HSK4_NAMES). Phần "Bài khóa sách (2.0)" và "Bài giảng" giữ nguyên.
  * 7. Nền trời mây, đồi xanh cho mọi bài; khuôn màu cam đào, đỏ, trắng đổi sang xanh (greenTheme.js).
+ * 8. 13 bài HSK 2 trắng trang, "Không thể mở trang này" trên iPhone: đoạn tự gắn pinyin theo dõi cả characterData trong lúc
+ *    khối slide 11-14 MB ở cuối file đang tải về. Mỗi mẩu về, WebKit giữ thêm 1 bản sao cả khối, hết bộ nhớ thì sập.
+ *    Chỉ bật characterData sau khi file tải xong; gắn pinyin vẫn như cũ.
  */
+const PINYIN_WATCH = 'new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});';
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
 const EDITS = [
   ["var st={mode:'practice',page:0,", "var st=window.__hskSt={mode:'practice',page:0,"],
   ['\nvPres();</script>', "\nif(S.main==='pres')vPres();</script>"],
+  [PINYIN_WATCH, 'const ob=new MutationObserver(m=>{if(pyBusy)return;run();});ob.observe(document.body,{childList:true,subtree:true});'
+    + "document.addEventListener('DOMContentLoaded',()=>ob.observe(document.body,{childList:true,subtree:true,characterData:true}));"],
   // \uD68C là chữ Hàn trông giống 会.
   ['王老师坐飞机去开\uD68C了', '王老师坐飞机去开会了'],
   [':root{--red:#b3201a;--red2:#d32b25;--bar1:#bd1d1d;--bar2:#e0332e;--navy:#14284b;--cream:#fbf1ea;--line:#ecd9ce;--ink:#2a2118;--mute:#6f6258;',
