@@ -54,3 +54,13 @@ test('file HSK1 2.0 hiện tại giữ nguyên màu, bản tải lên sau thì t
   assert.match(await through(src, 40, { id, version: 2 }), /#8BD66E/);
   assert.match(await through(src, 40, { id: 'bai-moi', version: 0 }), /#8BD66E/);
 });
+
+test('bài HSK 2: chỉ theo dõi characterData sau khi tải xong, để iPhone không sập', async () => {
+  const src = "<script>(()=>{const run=()=>{};\n new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});\n document.addEventListener('DOMContentLoaded',run);run();})();</script>";
+  for (const size of [13, 5000]) {
+    const out = await through(src, size);
+    const watch = out.indexOf('characterData:true');
+    assert.ok(watch > out.indexOf("addEventListener('DOMContentLoaded',()=>ob.observe("));
+    assert.strictEqual(out.split('characterData').length, 2);
+  }
+});
