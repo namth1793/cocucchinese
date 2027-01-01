@@ -105,5 +105,20 @@ module.exports = [
     before: '<h2>Câu hỏi hay gặp</h2>',
     add: '<p>Hay sai chỗ <span lang="zh">把</span>? Xem <a href="/bai-viet/cau-chu-ba-trong-tieng-trung">công thức câu chữ <span lang="zh">把</span></a> và bài <a href="/bai-viet/ngu-phap-hsk-3">ngữ pháp HSK 3 tổng hợp</a>.</p>\n\n'
   },
+  {
+    key: 'post-edit-hsk-1-bai-13-link-bai-14', slug: 'hsk-1-bai-13',
+    before: '<a href="/lessons/ccaf15ea-4ebd-4848-8c82-9728dbffc8ae">bài 14: <span lang="zh">我看了一个电影</span></a>',
+    replace: '<a href="/bai-viet/hsk-1-bai-14">bài 14: <span lang="zh">我看了一个电影</span></a>'
+  },
+  {
+    key: 'post-edit-cau-chu-ba-link-cau-chu-bei', slug: 'cau-chu-ba-trong-tieng-trung',
+    before: '<h2>Câu hỏi hay gặp</h2>',
+    add: '<p>Học luôn câu ngược lại: <a href="/bai-viet/cau-chu-bei-trong-tieng-trung">câu chữ <span lang="zh">被</span>, cách dùng và 12 câu bài tập</a>.</p>\n\n'
+  },
+  {
+    key: 'post-edit-meo-hsk-3-link-on-1-thang', slug: 'meo-thi-hsk-3',
+    before: '<h2>Ôn tiếp ở đâu?</h2>',
+    add: '<p>Sắp thi rồi? Theo <a href="/bai-viet/on-thi-hsk-3-trong-1-thang">lịch ôn thi HSK 3 trong 1 tháng</a> và rà lại <a href="/bai-viet/tu-vung-hsk-3-theo-chu-de">500 từ vựng HSK 3 theo chủ đề</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];
