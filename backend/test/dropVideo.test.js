@@ -52,5 +52,5 @@ test('Luyện tập gộp thành một mục, không còn "Lỗi hay nhầm"', a
   const out = [];
   for await (const c of exposeState(Readable.from([Buffer.from(page)]), BAI_1, 3)) out.push(c);
   const SUBS = new Function(`${Buffer.concat(out).toString('utf8')}return SUBS;`)();
-  assert.deepStrictEqual(Object.values(SUBS).map((l) => l.map((x) => x[0]).join()), ['gram,cards', 'flow', 'quiz']);
+  assert.deepStrictEqual(Object.values(SUBS).map((l) => l.map((x) => x[0]).join()), ['gram,cards', 'flow', 'quiz,quiz2']);
 });

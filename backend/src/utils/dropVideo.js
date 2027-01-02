@@ -84,7 +84,8 @@ const PAIRS = [
   ['câu ví dụ lấy từ video dùng giọng trong video', 'câu ví dụ lấy từ bài khóa dùng giọng đọc bài khóa'],
   // Bỏ "Lỗi hay nhầm"; Luyện tập gộp thành một mục làm liền một mạch, chấm theo kỹ năng (xem hsk2Practice.client.js).
   [",['err','⚠️','Lỗi hay nhầm']", ''],
-  [",['weak','🔍','Lỗi hay nhầm']", ''],
+  ["['quiz','📝','Bài kiểm tra'],['weak','🔍','Lỗi hay nhầm']", "['quiz','📝','Đề 1'],['quiz2','📝','Đề 2']"],
+  ['quiz:vQuiz,', 'quiz:()=>window.__hskQuiz?window.__hskQuiz(1):vQuiz(),quiz2:()=>window.__hskQuiz?window.__hskQuiz(2):vQuiz(),'],
   ["practice:[['lis','🎧','1 · Nghe – chọn'],['cloze','✅','2 · Điền từ'],['tf','⌨️','3 · Đánh máy dịch'],['order','🔤','4 · Sắp xếp câu'],['match','🔗','5 · Ghép từ']]",
     "practice:[['flow','🎯','Luyện tập']]"],
   ['lis:vLis,', 'flow:()=>(window.__hskFlow||vLis)(),lis:vLis,'],
@@ -110,7 +111,14 @@ const PAIRS = [
   ["const best=store('best'),N=", "const best=store('bestAll'),N="],
   ['<b>${best}/${N}</b>', '<b>${best}</b>'],
   ["if(!best||n>best)store('best',n);", "{const all=n+(tp&&tp.done?tp.sc:0);if(!best||all>best)store('bestAll',all);}"],
-  ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;rec(tag,sc===1);'],
+  ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;q.u=u;rec(tag,sc===1);'],
+  // Kiểm tra: không gợi ý pinyin, làm xong hết mới biết đúng sai.
+  [' <button class="btn2 alt" data-tpy="${i}">💡 Gợi ý pinyin</button>', ''],
+  ['qz.i++;beep(ok);vQuiz();', 'qz.i++;vQuiz();'],
+  ['<div class="prog"><i style="width:${qz.i/N*100}%"></i></div><span class="sc streak">🔥 ${streak}</span>', '<div class="prog"><i style="width:${qz.i/N*100}%"></i></div>'],
+  // Luyện tập: số thứ tự đã có trên thanh "Dạng 1/5".
+  ['🎧 Luyện 1 · Nghe – chọn', '🎧 Nghe và chọn'], ['✅ Luyện 2 · Điền từ', '✅ Điền từ'], ['⌨️ Luyện 3 · Đánh máy: dịch', '⌨️ Dịch'],
+  ['🔤 Luyện 4 · Sắp xếp', '🔤 Sắp xếp'], ['🔗 Luyện 5 · Ghép chữ', '🔗 Ghép chữ'],
   ['<div class="big">${n}/${N}</div><p>${msg}</p>${tp&&tp.done?`<p style="font-weight:800;color:#1d4ed8">Nghe gõ & Dịch: ${tp.sc}/15 · Tổng: ${n+tp.sc}/${N+15}</p>`:\'\'}',
     '<div class="big">${tp&&tp.done?`${n+tp.sc}/${N+tp.A.length+tp.B.length}`:`${n}/${N}`}</div>${window.__hskSkills?window.__hskSkills():`<p>${msg}</p>`}']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
