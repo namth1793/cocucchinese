@@ -96,7 +96,8 @@
       snap.lvl = has('LVL') ? get('LVL') : null;
       if (qz && !quizFinished(qz) && (qz.i > 0 || qz.ans.length)) { snap.qz = qz; busy = true; }
       if (tp && !tp.done && snap.qz) snap.tp = tp;
-      if (tr && !tr.done && busy) snap.tr = tr;
+      // Luyện tập làm liền một mạch (hsk2Practice.client.js) tự giữ câu đang làm, không cần hỏi lại.
+      if (tr && !tr.done && busy && !window.__hskFlow) snap.tr = tr;
       // Chỉ còn chữ gõ ở tab khác bài kiểm tra/đánh máy: không đáng hỏi lại.
       if (!snap.qz && !snap.tr) busy = false;
     }
@@ -107,7 +108,7 @@
   var clicks = 0;
   var told = '';
   function tell(snap) {
-    var kept = !!snap && (!!book || template || !!tabs);
+    var kept = (!!snap && (!!book || template || !!tabs)) || !!(window.__hskKept && window.__hskKept());
     var busy = tabs ? tabs.busy() : book ? kept && !bookFinished() : kept || clicks >= 3;
     var key = busy + '|' + kept;
     if (key === told || window.parent === window) return;

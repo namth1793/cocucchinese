@@ -3,20 +3,34 @@ const { Transform } = require('stream');
 /**
  * Bài HSK 2 bỏ video bài khóa, chỉ giữ giọng đọc và chữ chạy theo. File gốc trên ổ đĩa không bị sửa.
  * File có sẵn giọng đọc riêng (khối "b64") trùng từng giây với tiếng trong video (khối "vids"), nên khối video
- * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video e-h trùng giọng đọc cùng mã,
- * video a-d trùng giọng đọc ở VOICE (giọng đọc mã a-d là bản thu khác, mốc thời gian khác).
- * 4 bài hội thoại a-d trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
+ * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video trùng giọng đọc cùng mã,
+ * riêng bài 1 thì video a-d trùng giọng đọc z1-z4 (giọng đọc mã a-d là bản thu khác, mốc thời gian khác): xem VOICE.
+ * 4 bài hội thoại a-d của bài 1 trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
  * Mục "Bài giảng" khoá mật khẩu (khoảng 12 MB) cũng tách ra, chỉ tải khi có người nhập đúng mật khẩu.
  *
  * Mỗi bài phải được kiểm tra trước khi thêm vào đây: đủ giọng đọc, khớp mốc từng câu.
  * Ghi kèm phiên bản file: tải file mới lên thì file mới được giữ nguyên.
  */
 const PAGES = {
-  '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3 // Bài 1
+  '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3, // Bài 1
+  'f804f9b3-7d54-43bd-8f0a-15c12b90789a': 1, // Bài 2
+  'e3679ebd-7774-4fc6-8669-72e9c84f1b06': 1, // Bài 3
+  'cab8b55d-a9d9-4689-bcac-cc8c5e430b40': 1, // Bài 4
+  '6f7ec10d-effd-4673-a821-2fe7e6ed0572': 1, // Bài 5
+  '2a92ce97-5401-4818-a677-ab794decd8d9': 1, // Bài 6
+  '7e90fb4c-1eab-4b2d-af9b-bc1fbab57d69': 1, // Bài 7
+  '80cd6f65-22af-408f-bb8c-dc0fe8c7b9b7': 1, // Bài 8
+  '5cdd9d96-6bd6-4cea-a54b-9a5278fb05fe': 1, // Bài 9
+  '6f0a07f0-2407-4a40-9a43-e3a20f839da5': 1, // Bài 10
+  'c0620127-0451-4dfb-a158-64a5c2391ddc': 1, // Bài 11
+  '2d77ee4b-07fb-4ec5-a607-9997a6f40d5f': 1, // Bài 12
+  '54c4f9c7-9999-4738-868a-7ff2df44c597': 1, // Bài 13
+  '47c62abe-b1bb-479b-a62d-4332f3c5fed7': 1, // Bài 14
+  'bc544dc3-cee4-4066-aed1-645b41aba54f': 1 // Bài 15
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 
-// Mã video -> mã giọng đọc.
+// Bài 1: mã video -> mã giọng đọc. Bài khác không có giọng đọc z1-z4 thì dùng cùng mã.
 const VOICE = { a: 'z1', b: 'z2', c: 'z3', d: 'z4' };
 // Giây bắt đầu của từng chữ trong 4 bài hội thoại (mã giọng đọc:giây đầu câu), đo theo các chỗ nghỉ trong giọng đọc.
 const CHAR_TIMES = {
@@ -53,7 +67,7 @@ const CSS = '.shp{scroll-margin-top:calc(var(--hh,0px) + 12px)}.shv audio{displa
 
 const PAIRS = [
   ['.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}', `${CSS}.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}`],
-  ['function vidUrl(k){', `const VOICE=${JSON.stringify(VOICE)},voiceOf=k=>VOICE[k]||k;function vidUrl(k){return audioEl(voiceOf(k)).src;`],
+  ['function vidUrl(k){', `const VOICE=${JSON.stringify(VOICE)},voiceOf=k=>B64[VOICE[k]]?VOICE[k]:k;function vidUrl(k){return audioEl(voiceOf(k)).src;`],
   ['const WT={};', `const WT=${JSON.stringify(CHAR_TIMES)};`],
   ['l.c[0]===u.vid', 'l.c[0]===voiceOf(u.vid)'],
   ['document.querySelector(`.spkc[data-u="${b.dataset.jump}"]`)', 'document.querySelector(`.shp[data-u="${b.dataset.jump}"]`)'],
@@ -78,7 +92,47 @@ const PAIRS = [
   ['<h2>🎬 ${u.title}', '<h2>🎧 ${u.title}'],
   ['video tạm dừng sau mỗi câu', 'giọng đọc tạm dừng sau mỗi câu'],
   ['video chạy liền một mạch', 'giọng đọc chạy liền một mạch'],
-  ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa']
+  ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa'],
+  ['câu ví dụ lấy từ video dùng giọng trong video', 'câu ví dụ lấy từ bài khóa dùng giọng đọc bài khóa'],
+  // Bỏ "Lỗi hay nhầm"; Luyện tập gộp thành một mục làm liền một mạch, chấm theo kỹ năng (xem hsk2Practice.client.js).
+  [",['err','⚠️','Lỗi hay nhầm']", ''],
+  ["['quiz','📝','Bài kiểm tra'],['weak','🔍','Lỗi hay nhầm']", "['quiz','📝','Đề 1'],['quiz2','📝','Đề 2']"],
+  ['quiz:vQuiz,', 'quiz:()=>window.__hskQuiz?window.__hskQuiz(1):vQuiz(),quiz2:()=>window.__hskQuiz?window.__hskQuiz(2):vQuiz(),'],
+  ["practice:[['lis','🎧','1 · Nghe – chọn'],['cloze','✅','2 · Điền từ'],['tf','⌨️','3 · Đánh máy dịch'],['order','🔤','4 · Sắp xếp câu'],['match','🔗','5 · Ghép từ']]",
+    "practice:[['flow','🎯','Luyện tập']]"],
+  ['lis:vLis,', 'flow:()=>(window.__hskFlow||vLis)(),lis:vLis,'],
+  ["style.display=SUBS[S.main].length?'flex':'none'", "style.display=SUBS[S.main].length>1?'flex':'none'"],
+  // Chỗ đang học đã ghi từ trước có thể là mục vừa bỏ: về mục đầu.
+  ['function render(){', 'function render(){if(SUBS[S.main][0]&&!SUBS[S.main].some(x=>x[0]===S.sub))S.sub=SUBS[S.main][0][0];'],
+  [' <button class="btn2 alt" id="toWeak">🔍 Lỗi bạn hay nhầm</button>', ''],
+  ["$('#toWeak').onclick=()=>go('test','weak');", ''],
+  // Điểm bài đánh máy tính theo số câu thật (không phải lúc nào cũng 15).
+  ['$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15</div><p>${total>=14?\'Xuất sắc!\':total>=12?\'Rất tốt! Xem lại các câu sai ở trên.\':total>=8?',
+    'const of=total/tr.items.length;$(\'#rres\').innerHTML=`<div class="box ${of>=.8?\'ok\':\'tip\'} res"><div class="big">${total}/${tr.items.length}</div><p>${of>=.93?\'Xuất sắc!\':of>=.8?\'Rất tốt! Xem lại các câu sai ở trên.\':of>=.53?'],
+  ['$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15</div><p>${total>=14?\'Xuất sắc!\':total>=12?\'Rất tốt! Xem lại các câu sai ở trên.\':total>=8?',
+    'const of=total/(tp.A.length+tp.B.length);$(\'#tres\').innerHTML=`<div class="box ${of>=.8?\'ok\':\'tip\'} res"><div class="big">${total}/${tp.A.length+tp.B.length}</div><p>${of>=.93?\'Xuất sắc!\':of>=.8?\'Rất tốt! Xem lại các câu sai ở trên.\':of>=.53?'],
+  ['Nghe và gõ lại (10 câu)', 'Nghe và gõ lại (${tp.A.length} câu)'],
+  ['Dịch sang tiếng Trung (5 câu)', 'Dịch sang tiếng Trung (${tp.B.length} câu)'],
+  ['CÂU ${i+11}', 'CÂU ${i+1+tp.A.length}'],
+  ['const pool=pick(quizPool(),10);', 'const pool=window.__hskFlow?shuffle(quizPool()):pick(quizPool(),10);'],
+  // Sắp xếp câu: sai 2 lần thì cho xem đáp án.
+  ['const P=shuffle(LV.ORDER);', 'const P=shuffle(LV.ORDER),miss=P.map(()=>0);'],
+  ['const ok=got===P[i][1];', 'const ok=got===P[i][1];if(!ok)miss[i]++;'],
+  ["'✗ Chưa đúng, thử lại nhé.'", "(miss[i]>1?`✗ Chưa đúng. Đáp án: <span class=\"hz\" style=\"font-size:1.3rem\">${q[1]}</span><br><span class=\"py\">${q[2]}</span>`:'✗ Chưa đúng, thử lại nhé.')"],
+  // Điểm cao nhất tính cả bài Kiểm tra; ghi tên mới vì số cũ là của bài 10 câu trắc nghiệm.
+  ["const best=store('best'),N=", "const best=store('bestAll'),N="],
+  ['<b>${best}/${N}</b>', '<b>${best}</b>'],
+  ["if(!best||n>best)store('best',n);", "{const all=n+(tp&&tp.done?tp.sc:0);if(!best||all>best)store('bestAll',all);}"],
+  ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;q.u=u;rec(tag,sc===1);'],
+  // Kiểm tra: không gợi ý pinyin, làm xong hết mới biết đúng sai.
+  [' <button class="btn2 alt" data-tpy="${i}">💡 Gợi ý pinyin</button>', ''],
+  ['qz.i++;beep(ok);vQuiz();', 'qz.i++;vQuiz();'],
+  ['<div class="prog"><i style="width:${qz.i/N*100}%"></i></div><span class="sc streak">🔥 ${streak}</span>', '<div class="prog"><i style="width:${qz.i/N*100}%"></i></div>'],
+  // Luyện tập: số thứ tự đã có trên thanh "Dạng 1/5".
+  ['🎧 Luyện 1 · Nghe – chọn', '🎧 Nghe và chọn'], ['✅ Luyện 2 · Điền từ', '✅ Điền từ'], ['⌨️ Luyện 3 · Đánh máy: dịch', '⌨️ Dịch'],
+  ['🔤 Luyện 4 · Sắp xếp', '🔤 Sắp xếp'], ['🔗 Luyện 5 · Ghép chữ', '🔗 Ghép chữ'],
+  ['<div class="big">${n}/${N}</div><p>${msg}</p>${tp&&tp.done?`<p style="font-weight:800;color:#1d4ed8">Nghe gõ & Dịch: ${tp.sc}/15 · Tổng: ${n+tp.sc}/${N+15}</p>`:\'\'}',
+    '<div class="big">${tp&&tp.done?`${n+tp.sc}/${N+tp.A.length+tp.B.length}`:`${n}/${N}`}</div>${window.__hskSkills?window.__hskSkills():`<p>${msg}</p>`}']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
 /**
