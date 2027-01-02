@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { Transform, pipeline } = require('stream');
 const { greenTheme, keepsOwnLook } = require('./greenTheme');
+const { dropsVideo, emptyBlocks, PAIRS: NO_VIDEO } = require('./dropVideo');
 
 /**
  * Các chỗ sửa nhỏ trong file HTML lúc gửi đi. File gốc trên ổ đĩa không bị sửa.
@@ -20,6 +21,7 @@ const { greenTheme, keepsOwnLook } = require('./greenTheme');
  * 8. 13 bài HSK 2 trắng trang, "Không thể mở trang này" trên iPhone: đoạn tự gắn pinyin theo dõi cả characterData trong lúc
  *    khối slide 11-14 MB ở cuối file đang tải về. Mỗi mẩu về, WebKit giữ thêm 1 bản sao cả khối, hết bộ nhớ thì sập.
  *    Chỉ bật characterData sau khi file tải xong; gắn pinyin vẫn như cũ.
+ * 9. Bài HSK 2 bỏ video bài khóa, giữ giọng đọc và chữ chạy theo (dropVideo.js).
  */
 const PINYIN_WATCH = 'new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});';
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
@@ -157,9 +159,10 @@ function fixHead(page) {
   });
 }
 
-/** page: bản ghi của file bài học (mã, phiên bản), để biết file nào giữ nguyên màu. */
-function exposeState(source, page) {
-  const steps = [fixHead(page), ...EDITS.map(replaceFirst), replaceAll(BRAND)];
+/** page: bản ghi của file bài học, để biết file nào giữ nguyên màu. version: bản đang gửi (người làm dở có thể đang mở bản cũ). */
+function exposeState(source, page, version) {
+  const noVideo = dropsVideo(page, version) ? [emptyBlocks(), replaceAll(NO_VIDEO)] : [];
+  const steps = [fixHead(page), ...noVideo, ...EDITS.map(replaceFirst), replaceAll(BRAND)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];

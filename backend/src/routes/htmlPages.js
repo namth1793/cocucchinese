@@ -222,7 +222,7 @@ router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
     }
     return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')]), page), head + file.head + set.head);
   }
-  return streamHtml(res, exposeState(file.stream, page), head + file.head, { tail: await grammarTail(page, file.version) });
+  return streamHtml(res, exposeState(file.stream, page, file.version), head + file.head, { tail: await grammarTail(page, file.version) });
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).

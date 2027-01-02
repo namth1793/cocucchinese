@@ -1,0 +1,117 @@
+const { Transform } = require('stream');
+
+/**
+ * Bài HSK 2 bỏ video bài khóa, chỉ giữ giọng đọc và chữ chạy theo. File gốc trên ổ đĩa không bị sửa.
+ * File có sẵn giọng đọc riêng (khối "b64") trùng từng giây với tiếng trong video (khối "vids"), nên khối video
+ * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video e-h trùng giọng đọc cùng mã,
+ * video a-d trùng giọng đọc ở VOICE (giọng đọc mã a-d là bản thu khác, mốc thời gian khác).
+ * 4 bài hội thoại a-d trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
+ *
+ * Mỗi bài phải được kiểm tra trước khi thêm vào đây: đủ giọng đọc, khớp mốc từng câu.
+ * Ghi kèm phiên bản file: tải file mới lên thì file mới được giữ nguyên.
+ */
+const PAGES = {
+  '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3 // Bài 1
+};
+const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
+
+// Mã video -> mã giọng đọc.
+const VOICE = { a: 'z1', b: 'z2', c: 'z3', d: 'z4' };
+// Giây bắt đầu của từng chữ trong 4 bài hội thoại (mã giọng đọc:giây đầu câu), đo theo các chỗ nghỉ trong giọng đọc.
+const CHAR_TIMES = {
+  'z1:0.56': [0.75, 1.07, 1.82, 2.04, 2.27, 2.49, 2.71, 2.94, 3.16, 3.39, 3.61, 3.83, 4.06],
+  'z1:5.57': [5.74, 5.98, 7.01, 7.19, 7.37, 7.55, 7.73, 7.91, 8.09, 8.27, 8.45],
+  'z1:9.85': [10.01, 10.95, 11.23, 11.5, 11.78, 12.05, 13.03, 13.33, 13.63, 13.93],
+  'z1:15.61': [15.77, 16, 16.23, 17.07, 17.32, 17.57, 17.81, 18.06, 19.54, 19.71, 19.89, 20.07, 20.24, 20.42, 20.6, 20.77, 21.31, 21.48, 21.65, 21.82, 22, 22.17],
+  'z1:23.72': [23.98, 24.24, 24.5],
+  'z1:25.81': [25.98, 26.18, 26.39],
+  'z2:0.36': [0.53, 0.73, 0.93, 1.13, 1.33, 1.53, 1.73, 1.93, 2.13, 2.33],
+  'z2:3.45': [3.62, 3.87, 4.62, 4.84, 5.07, 5.29, 5.52, 5.74, 5.97, 6.19],
+  'z2:7.65': [7.82, 8.01, 8.2, 8.39, 8.58, 8.76, 8.95, 9.14, 9.33],
+  'z2:10.8': [10.97, 11.2, 12.05, 12.25, 12.46, 12.66, 12.87, 13.07, 13.28],
+  'z2:14.82': [14.98, 15.19, 15.4, 15.6, 15.81, 16.01, 16.22, 16.97, 17.19, 17.4, 17.62, 17.83, 18.05, 18.26],
+  'z2:20.19': [20.36, 20.58, 21.24, 21.48, 21.73],
+  'z3:0.27': [0.44, 1.38, 1.6, 2.34, 2.54, 2.75, 2.95, 3.15, 3.35, 3.56, 4.38, 4.62, 4.86, 5.1, 5.34, 5.58, 5.82],
+  'z3:7.45': [7.62, 7.83, 8.04, 8.26, 8.82, 9.08, 9.85, 10.07, 10.29, 10.52, 10.74, 10.96, 11.18],
+  'z3:12.81': [12.98, 13.17, 13.37, 13.57, 13.77, 13.97, 14.17, 14.37],
+  'z3:15.96': [16.12, 16.34, 16.56, 16.78, 17, 17.22, 17.44, 17.66, 18.72, 18.96, 19.19, 19.43, 19.67, 19.9, 20.14, 20.38, 20.61, 20.85, 21.7, 21.91, 22.12, 22.33, 22.54, 22.74],
+  'z3:24.12': [24.36, 24.53, 25.2, 25.4, 25.61, 25.81, 26.02, 26.22, 26.43, 26.63],
+  'z3:28.23': [28.4, 29.37, 29.63],
+  'z4:0.36': [0.52, 0.77, 1.02, 1.66, 1.88, 2.09, 2.3, 2.51, 2.72, 2.93, 3.14, 3.99, 4.2, 4.41, 4.62, 4.83, 5.04, 5.25, 5.46, 5.67],
+  'z4:6.58': [6.74, 6.97, 7.19, 7.41, 7.63, 7.85, 8.07, 8.29, 8.51, 8.73, 9.45, 9.65, 9.86, 10.06, 10.27, 10.47, 10.67, 10.88, 11.08, 11.29, 11.49],
+  'z4:12.39': [12.56, 12.76, 12.97, 13.18, 13.39, 13.6, 13.81, 14.02, 14.76, 14.99, 15.23, 15.46, 15.7, 15.94, 16.18, 16.41, 16.65]
+};
+
+const CUTS = ['<script id="pst" type="application/json">', '<script id="vids" type="application/json">'].map((s) => Buffer.from(s));
+const CLOSE = Buffer.from('</script>');
+
+const CSS = '.shp{scroll-margin-top:calc(var(--hh,0px) + 12px)}.shv audio{display:block;width:100%;max-width:640px;height:48px;margin:0 auto}'
+  + '@media(min-width:900px){.shp.pres{display:block!important}'
+  + '.shp.pres>.shstick{position:sticky!important;top:0!important;background:#f4f9ff!important;padding:8px 120px 8px 0!important}}'
+  + '@media(max-width:899px){.shp.pres .shstick{padding-top:58px!important}}';
+
+const PAIRS = [
+  ['.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}', `${CSS}.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}`],
+  ['function vidUrl(k){', `const VOICE=${JSON.stringify(VOICE)},voiceOf=k=>VOICE[k]||k;function vidUrl(k){return audioEl(voiceOf(k)).src;`],
+  ['const WT={};', `const WT=${JSON.stringify(CHAR_TIMES)};`],
+  ['l.c[0]===u.vid', 'l.c[0]===voiceOf(u.vid)'],
+  ['document.querySelector(`.spkc[data-u="${b.dataset.jump}"]`)', 'document.querySelector(`.shp[data-u="${b.dataset.jump}"]`)'],
+  ['Bật “Nghe &amp; đọc theo cả bài”', 'Bật “🗣️ Đọc theo”'],
+  ['<video controls playsinline webkit-playsinline="true" x5-playsinline="true" preload="metadata" data-vk="${u.vid}" poster="${PS[u.vid]||\'\'}" src="${vidUrl(u.vid)}"></video>',
+    '<audio controls controlslist="nodownload" preload="metadata" data-vk="${voiceOf(u.vid)}" src="${vidUrl(u.vid)}"></audio>'],
+  ["const v=card.querySelector('video');", "const v=card.querySelector('audio');"],
+  ["const v=c.querySelector('video');", "const v=c.querySelector('audio');"],
+  // Trước câu đầu có 3-18 giây lặng (lúc video hiện từ khoá): bấm nghe là vào câu đầu luôn.
+  ["v.addEventListener('play',()=>{v.playbackRate=st.rate;",
+    "v.addEventListener('play',()=>{if(lines.length&&v.currentTime<lines[0].s-.5)v.currentTime=Math.max(0,lines[0].s-.3);v.playbackRate=st.rate;"],
+  // Trình phát không mở được kiểu thường thì thử lại bằng cách nhúng thẳng.
+  ["if(!k||!VB[k])", "if(!k||!B64[k])"],
+  ["v.src='data:video/mp4;base64,'+VB[k]", "v.src='data:audio/mpeg;base64,'+B64[k]"],
+  ["v.tagName==='VIDEO'&&v.dataset.vk", "v.tagName==='AUDIO'&&v.dataset.vk"],
+  ['App này chưa phát được video.', 'App này chưa phát được giọng đọc.'],
+  ['(nút ⋯ → Mở bằng trình duyệt) để xem video.', '(nút ⋯ → Mở bằng trình duyệt) để nghe.'],
+  ['title:`Video ${n} · Bài khóa', 'title:`Bài khóa'],
+  ['Xem video, đọc theo từng đoạn', 'Nghe và đọc theo từng đoạn'],
+  ['Xem video, nghe từng câu', 'Nghe từng câu'],
+  ["u.vid?'🎬':'📝'", "u.vid?'🎧':'📝'"],
+  ['<h2>🎬 ${u.title}', '<h2>🎧 ${u.title}'],
+  ['video tạm dừng sau mỗi câu', 'giọng đọc tạm dừng sau mỗi câu'],
+  ['video chạy liền một mạch', 'giọng đọc chạy liền một mạch'],
+  ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa']
+].map((pair) => pair.map((s) => Buffer.from(s)));
+
+/** Thay ruột các khối CUTS bằng {} khi dữ liệu chảy qua: phần video không đi tiếp, cũng không nằm lại trong bộ nhớ. */
+function emptyBlocks() {
+  let tail = Buffer.alloc(0);
+  let inside = false;
+  const keepMax = Math.max(...CUTS.map((c) => c.length)) - 1;
+  return new Transform({
+    transform(chunk, enc, cb) {
+      let buf = tail.length ? Buffer.concat([tail, chunk]) : chunk;
+      const out = [];
+      for (;;) {
+        if (inside) {
+          const end = buf.indexOf(CLOSE);
+          if (end < 0) { buf = buf.subarray(Math.max(0, buf.length - CLOSE.length + 1)); break; }
+          buf = buf.subarray(end);
+          inside = false;
+        }
+        const next = CUTS.map((c) => [buf.indexOf(c), c.length]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0])[0];
+        if (!next) {
+          const keep = Math.min(buf.length, keepMax);
+          out.push(buf.subarray(0, buf.length - keep));
+          buf = buf.subarray(buf.length - keep);
+          break;
+        }
+        out.push(buf.subarray(0, next[0] + next[1]), Buffer.from('{}'));
+        buf = buf.subarray(next[0] + next[1]);
+        inside = true;
+      }
+      tail = Buffer.from(buf);
+      cb(null, Buffer.concat(out));
+    },
+    flush(cb) { cb(null, tail); }
+  });
+}
+
+module.exports = { dropsVideo, emptyBlocks, PAIRS };
