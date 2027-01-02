@@ -8,8 +8,8 @@ require('../src/utils/hsk2Extra.client.js');
 const X = global.window.hsk2Extra;
 const han = (s) => s.replace(/[^\u4e00-\u9fff]/g, '');
 const filled = (c) => han(c[0].replace('_', c[1][0]));
-const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
-const old = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((b) => X.old[b]);
+const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
+const old = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((b) => X.old[b]);
 const clozes = parts.flatMap(([, o]) => o.cloze.concat(o.tcloze)).concat(old.map((o) => o.cloze));
 const trans = parts.flatMap(([, o]) => o.tran.concat(o.ttran)).concat(old.map((o) => o.tran));
 
@@ -34,7 +34,7 @@ test('câu ôn có đúng từ cần ôn', () => {
 test('đủ câu mới cho 2 đề Kiểm tra (trừ câu quen và câu ôn)', () => {
   parts.forEach(([name, o], i) => {
     assert.ok(o.ttran.length >= (i < 2 ? 14 : 12), name);
-    assert.ok(o.tcloze.length >= (i < 6 ? [7, 8, 7, 10, 8, 9][i] : i % 2 ? 10 : 8), name);
+    assert.ok(o.tcloze.length >= (i < 6 ? (i < 6 ? [7, 8, 7, 10, 8, 9][i] : i % 2 ? 10 : 8) : i % 2 ? 10 : 8), name);
   });
 });
 test('cách dịch khác nhưng đúng vẫn được tính đúng', () => {
@@ -55,7 +55,7 @@ test('cách dịch khác nhưng đúng vẫn được tính đúng', () => {
 test('câu sai nghĩa hoặc sai ngữ pháp vẫn bị tính sai', () => {
   const vi = (zh) => trans.find((t) => t[0] === zh)[2];
   [
-    ['今天比昨天冷。', '昨天比今天冷'], ['我哥哥比我高。', '我比我哥哥高'], ['他跑得很快。', '他跑的很慢'], ['我比你大。', '你比我大'], ['他妻子是老师。', '他丈夫是老师'], ['银行在学校左边。', '银行在学校右边'],
+    ['今天比昨天冷。', '昨天比今天冷'], ['我哥哥比我忙。', '我比我哥哥忙'], ['他跑得很快。', '他跑的很慢'], ['我比你大。', '你比我大'], ['他妻子是老师。', '他丈夫是老师'], ['银行在学校左边。', '银行在学校右边'],
     ['我不吃肉。', '我吃肉'], ['你往前走。', '你从前走'], ['我没去过北京。', '我去过北京'], ['快下来吃饭！', '快上来吃饭']
   ].filter(([zh, got]) => same(zh, got, vi(zh))).forEach((x) => assert.fail(x.join(' <- ')));
 });

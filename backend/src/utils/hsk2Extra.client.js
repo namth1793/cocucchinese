@@ -263,6 +263,38 @@ window.hsk2Extra = {
       { word: ['饭馆', 'fànguǎn', 'quán ăn'],
         cloze: ['中午我们去_吃吧，我不想做饭。', ['饭馆', '手表', '妻子', '右边'], 'Zhōngwǔ wǒmen qù ___ chī ba, wǒ bù xiǎng zuò fàn.', 'Buổi trưa chúng ta đi quán ăn đi, tôi không muốn nấu cơm.'],
         tran: ['这家饭馆人很多。', 'Zhè jiā fànguǎn rén hěn duō.', 'Quán ăn này rất đông người.'] }
+    ],
+    9: [
+      { word: ['坏', 'huài', 'hỏng'],
+        cloze: ['我家的电视_了，不能看。', ['坏', '离', '近', '周'], 'Wǒ jiā de diànshì ___ le, bù néng kàn.', 'Tivi nhà tôi hỏng rồi, không xem được.'],
+        tran: ['这个手表坏了。', 'Zhège shǒubiǎo huài le.', 'Chiếc đồng hồ này hỏng rồi.'] },
+      { word: ['近', 'jìn', 'gần'],
+        cloze: ['坐公交车吧，车站很_。', ['近', '坏', '周', '这样'], 'Zuò gōngjiāochē ba, chēzhàn hěn ___.', 'Đi xe buýt đi, bến xe rất gần.'],
+        tran: ['这家商店离我家很近。', 'Zhè jiā shāngdiàn lí wǒ jiā hěn jìn.', 'Cửa hàng này rất gần nhà tôi.'] },
+      { word: ['旁边', 'pángbiān', 'bên cạnh'],
+        cloze: ['我家_有一个大超市。', ['旁边', '个子', '这样', '咖啡'], 'Wǒ jiā ___ yǒu yí gè dà chāoshì.', 'Bên cạnh nhà tôi có một siêu thị lớn.'],
+        tran: ['书店在饭馆旁边。', 'Shūdiàn zài fànguǎn pángbiān.', 'Hiệu sách ở bên cạnh quán ăn.'] },
+      { word: ['走路', 'zǒulù', 'đi bộ'],
+        cloze: ['公交车没来，我们_去吧。', ['走路', '近', '周', '个子'], 'Gōngjiāochē méi lái, wǒmen ___ qù ba.', 'Xe buýt không đến, chúng ta đi bộ đi.'],
+        tran: ['他走路去学校。', 'Tā zǒulù qù xuéxiào.', 'Anh ấy đi bộ đến trường.'] },
+      { word: ['离', 'lí', 'cách (khoảng cách)'],
+        cloze: ['你家_车站远不远？', ['离', '从', '往', '比'], 'Nǐ jiā ___ chēzhàn yuǎn bu yuǎn?', 'Nhà bạn cách bến xe có xa không?'],
+        tran: ['北京离这儿远吗？', 'Běijīng lí zhèr yuǎn ma?', 'Bắc Kinh cách đây có xa không?'] },
+      { word: ['周', 'zhōu', 'tuần'],
+        cloze: ['下_你有时间来我家吗？', ['周', '近', '坏', '离'], 'Xià ___ nǐ yǒu shíjiān lái wǒ jiā ma?', 'Tuần sau bạn có thời gian đến nhà tôi không?'],
+        tran: ['这周我没有课。', 'Zhè zhōu wǒ méiyǒu kè.', 'Tuần này tôi không có tiết học.'] },
+      { word: ['咖啡', 'kāfēi', 'cà phê'],
+        cloze: ['早上我喜欢喝一杯_。', ['咖啡', '门口', '周', '个子'], 'Zǎoshang wǒ xǐhuan hē yì bēi ___.', 'Buổi sáng tôi thích uống một cốc cà phê.'],
+        tran: ['这杯咖啡多少钱？', 'Zhè bēi kāfēi duōshao qián?', 'Cốc cà phê này bao nhiêu tiền?'] },
+      { word: ['门口', 'ménkǒu', 'cửa, cổng'],
+        cloze: ['爸爸在学校_等我。', ['门口', '个子', '这样', '周'], 'Bàba zài xuéxiào ___ děng wǒ.', 'Bố đợi tôi ở cổng trường.'],
+        tran: ['你的朋友在门口。', 'Nǐ de péngyou zài ménkǒu.', 'Bạn của bạn ở ngoài cửa.'] },
+      { word: ['个子', 'gèzi', 'vóc dáng, chiều cao'],
+        cloze: ['弟弟的_比我高。', ['个子', '门口', '旁边', '咖啡'], 'Dìdi de ___ bǐ wǒ gāo.', 'Em trai cao hơn tôi.'],
+        tran: ['妹妹个子不高。', 'Mèimei gèzi bù gāo.', 'Em gái dáng không cao.'] },
+      { word: ['这样', 'zhèyàng', 'như thế này, như vậy'],
+        cloze: ['你_做不对。', ['这样', '门口', '个子', '近'], 'Nǐ ___ zuò bú duì.', 'Bạn làm như thế này không đúng.'],
+        tran: ['这样很好。', 'Zhèyàng hěn hǎo.', 'Như vậy rất tốt.'] }
     ]
   },
   1: {
@@ -338,7 +370,7 @@ window.hsk2Extra = {
       tcloze: [
         ['A：你吃饭了吗？ B：我_吃了。', ['已经', '意思', '懂', '介绍'], 'A: Nǐ chī fàn le ma? B: Wǒ ___ chī le.', 'Bạn ăn cơm chưa? Tôi đã ăn rồi.'],
         ['老师，这个字是什么_？', ['意思', '介绍', '帮忙', '旅游'], 'Lǎoshī, zhège zì shì shénme ___?', 'Thưa cô, chữ này có nghĩa là gì?'],
-        ['这个字我不_，你可以帮我吗？', ['懂', '次', '接', '给'], 'Zhège zì wǒ bù ___, nǐ kěyǐ bāng wǒ ma?', 'Chữ này tôi không hiểu, bạn giúp tôi được không?'],
+        ['这个字我不_，可以问你吗？', ['懂', '次', '接', '给'], 'Zhège zì wǒ bù ___, kěyǐ wèn nǐ ma?', 'Chữ này tôi không hiểu, tôi hỏi bạn được không?'],
         ['我来_一下，这是我的朋友李文。', ['介绍', '旅游', '意思', '已经'], 'Wǒ lái ___ yíxià, zhè shì wǒ de péngyou Lǐ Wén.', 'Để tôi giới thiệu, đây là bạn tôi, Lý Văn.'],
         ['我是昨天晚上到_。', ['的', '次', '懂', '给'], 'Wǒ shì zuótiān wǎnshang dào ___.', 'Tôi đến vào tối hôm qua.'],
         ['他们还不认识，我来给他们_一下。', ['介绍', '旅游', '有时', '已经'], 'Tāmen hái bú rènshi, wǒ lái gěi tāmen ___ yíxià.', 'Họ chưa quen nhau, để tôi giới thiệu cho họ.'],
@@ -526,7 +558,7 @@ window.hsk2Extra = {
         ['因为我没有钱，_没买那条裤子。', ['所以', '因为', '条', '过'], 'Yīnwèi wǒ méiyǒu qián, ___ méi mǎi nà tiáo kùzi.', 'Vì tôi không có tiền nên không mua chiếc quần đó.'],
         ['这条裤子很漂亮，我可以_一下吗？', ['试', '条', '过', '因为'], 'Zhè tiáo kùzi hěn piàoliang, wǒ kěyǐ ___ yíxià ma?', 'Chiếc quần này rất đẹp, tôi thử một chút được không?'],
         ['你穿红色的很好看，也试试这条_的吧。', ['白色', '商场', '裤子', '因为'], 'Nǐ chuān hóngsè de hěn hǎokàn, yě shìshi zhè tiáo ___ de ba.', 'Bạn mặc màu đỏ rất đẹp, thử cả chiếc màu trắng này đi.'],
-        ['A：你可以帮我拿一下吗？ B：_。', ['没问题', '不客气', '因为', '进去'], 'A: Nǐ kěyǐ bāng wǒ ná yíxià ma? B: ___.', 'Bạn cầm giúp tôi một chút được không? Không vấn đề gì.']
+        ['A：你明天可以早点儿来吗？ B：_。', ['没问题', '不客气', '因为', '进去'], 'A: Nǐ míngtiān kěyǐ zǎo diǎnr lái ma? B: ___.', 'Ngày mai bạn đến sớm một chút được không? Không vấn đề gì.']
       ]
     },
     2: {
@@ -600,7 +632,7 @@ window.hsk2Extra = {
         ['你等我一会儿。', 'Nǐ děng wǒ yíhuìr.', 'Bạn đợi tôi một lát.']
       ],
       tcloze: [
-        ['明天是奶奶的生日，我给她买了_。', ['礼物', '准备', '下面', '一会儿'], 'Míngtiān shì nǎinai de shēngrì, wǒ gěi tā mǎi le ___.', 'Ngày mai là sinh nhật bà, tôi đã mua quà cho bà.'],
+        ['爷爷、奶奶来了，还给我买了_。', ['礼物', '准备', '下面', '一会儿'], 'Yéye, nǎinai lái le, hái gěi wǒ mǎi le ___.', 'Ông bà đến rồi, còn mua quà cho tôi.'],
         ['我_就到，你等我一下。', ['一会儿', '礼物', '下面', '面'], 'Wǒ ___ jiù dào, nǐ děng wǒ yíxià.', 'Lát nữa tôi đến ngay, bạn đợi tôi một chút.'],
         ['_点儿吧，公交车来了。', ['快', '等', '面', '没事'], '___ diǎnr ba, gōngjiāochē lái le.', 'Nhanh lên một chút, xe buýt đến rồi.'],
         ['小猫在椅子_。', ['下面', '下去', '礼物', '等'], 'Xiǎo māo zài yǐzi ___.', 'Con mèo nhỏ ở dưới ghế.'],
@@ -829,7 +861,7 @@ window.hsk2Extra = {
         ['我觉得 看书 比看电视 有意思', 'wǒ juéde|kàn shū|bǐ kàn diànshì|yǒu yìsi', '。']
       ],
       ttran: [
-        ['我哥哥比我高。', 'Wǒ gēge bǐ wǒ gāo.', 'Anh trai tôi cao hơn tôi.'],
+        ['我哥哥比我忙。', 'Wǒ gēge bǐ wǒ máng.', 'Anh trai tôi bận hơn tôi.'],
         ['你还记得我吗？', 'Nǐ hái jìde wǒ ma?', 'Bạn còn nhớ tôi không?'],
         ['银行在学校左边。', 'Yínháng zài xuéxiào zuǒbian.', 'Ngân hàng ở bên trái trường học.'],
         ['我不喜欢看爱情片。', 'Wǒ bù xǐhuan kàn àiqíngpiàn.', 'Tôi không thích xem phim tình cảm.'],
@@ -978,6 +1010,90 @@ window.hsk2Extra = {
         ['爷爷每天都_半个小时。', ['走路', '近', '周', '旁边'], 'Yéye měi tiān dōu ___ bàn gè xiǎoshí.', 'Ngày nào ông cũng đi bộ nửa tiếng.'],
         ['上_我生病了，没来上课。', ['周', '近', '离', '高'], 'Shàng ___ wǒ shēngbìng le, méi lái shàngkè.', 'Tuần trước tôi bị ốm, không đến lớp.'],
         ['这条路更_，我们走这条路吧。', ['近', '周', '离', '旁边'], 'Zhè tiáo lù gèng ___, wǒmen zǒu zhè tiáo lù ba.', 'Đường này gần hơn, chúng ta đi đường này đi.']
+      ]
+    }
+  },
+  10: {
+    1: {
+      tran: [
+        ['你能帮我吗？', 'Nǐ néng bāng wǒ ma?', 'Bạn có thể giúp tôi không?'],
+        ['我的笔在哪儿？', 'Wǒ de bǐ zài nǎr?', 'Bút của tôi ở đâu?'],
+        ['你喝茶还是喝咖啡？', 'Nǐ hē chá háishi hē kāfēi?', 'Bạn uống trà hay uống cà phê?']
+      ],
+      cloze: [],
+      order: [
+        ['请 帮 我 开门', 'qǐng|bāng|wǒ|kāi mén', '。'],
+        ['你的本子 在 书包 里', 'nǐ de běnzi|zài|shūbāo|li', '。']
+      ],
+      ttran: [
+        ['你写错了。', 'Nǐ xiěcuò le.', 'Bạn viết sai rồi.'],
+        ['小狗在门后面。', 'Xiǎo gǒu zài mén hòumiàn.', 'Con chó nhỏ ở sau cánh cửa.'],
+        ['我们九月开学。', 'Wǒmen jiǔ yuè kāixué.', 'Chúng tôi khai giảng vào tháng 9.'],
+        ['明天有考试。', 'Míngtiān yǒu kǎoshì.', 'Ngày mai có bài thi.'],
+        ['这个词是什么意思？', 'Zhège cí shì shénme yìsi?', 'Từ này có nghĩa là gì?'],
+        ['这个题我不会。', 'Zhège tí wǒ bú huì.', 'Câu hỏi này tôi không biết làm.'],
+        ['你去还是他去？', 'Nǐ qù háishi tā qù?', 'Bạn đi hay anh ấy đi?'],
+        ['请帮我拿一下书包。', 'Qǐng bāng wǒ ná yíxià shūbāo.', 'Xin cầm giúp tôi cái cặp một chút.'],
+        ['我买了三个本子。', 'Wǒ mǎi le sān gè běnzi.', 'Tôi đã mua ba quyển vở.'],
+        ['他坐在我后面。', 'Tā zuò zài wǒ hòumiàn.', 'Anh ấy ngồi phía sau tôi.'],
+        ['这是谁的笔？', 'Zhè shì shéi de bǐ?', 'Đây là bút của ai?'],
+        ['我帮妈妈做饭。', 'Wǒ bāng māma zuò fàn.', 'Tôi giúp mẹ nấu cơm.']
+      ],
+      tcloze: [
+        ['你喜欢红色_绿色？', ['还是', '但是', '所以', '因为'], 'Nǐ xǐhuan hóngsè ___ lǜsè?', 'Bạn thích màu đỏ hay màu xanh lá?'],
+        ['对不起，我打_电话了。', ['错', '笔', '后面', '帮'], 'Duìbuqǐ, wǒ dǎ___ diànhuà le.', 'Xin lỗi, tôi gọi nhầm số rồi.'],
+        ['老师，这个_怎么读？', ['词', '门', '笔', '本子'], 'Lǎoshī, zhège ___ zěnme dú?', 'Thưa cô, từ này đọc thế nào?'],
+        ['我要_妈妈洗衣服。', ['帮', '错', '词', '题'], 'Wǒ yào ___ māma xǐ yīfu.', 'Tôi phải giúp mẹ giặt quần áo.'],
+        ['明天要_了，今天我要早点儿睡。', ['考试', '后面', '本子', '还是'], 'Míngtiān yào ___ le, jīntiān wǒ yào zǎo diǎnr shuì.', 'Ngày mai thi rồi, hôm nay tôi phải ngủ sớm một chút.'],
+        ['房间里没有人，_也没开。', ['门', '笔', '词', '题'], 'Fángjiān li méiyǒu rén, ___ yě méi kāi.', 'Trong phòng không có ai, cửa cũng không mở.'],
+        ['这次考试有二十个_。', ['题', '门', '还是', '后面'], 'Zhè cì kǎoshì yǒu èrshí gè ___.', 'Bài thi lần này có 20 câu hỏi.'],
+        ['请在_上写你的名字。', ['本子', '词', '考试', '后面'], 'Qǐng zài ___ shang xiě nǐ de míngzi.', 'Hãy viết tên của bạn lên vở.']
+      ]
+    },
+    2: {
+      tran: [
+        ['快要下雨了。', 'Kuàiyào xià yǔ le.', 'Sắp mưa rồi.'],
+        ['你考得怎么样？', 'Nǐ kǎo de zěnmeyàng?', 'Bạn thi thế nào?'],
+        ['你别笑了。', 'Nǐ bié xiào le.', 'Bạn đừng cười nữa.'],
+        ['火车快要到了。', 'Huǒchē kuàiyào dào le.', 'Tàu hoả sắp đến rồi.'],
+        ['我考得不好。', 'Wǒ kǎo de bù hǎo.', 'Tôi thi không tốt.'],
+        ['她笑得很高兴。', 'Tā xiào de hěn gāoxìng.', 'Cô ấy cười rất vui.']
+      ],
+      cloze: [
+        ['电影_开始了，我们快进去吧。', ['快要', '还是', '帮', '笑'], 'Diànyǐng ___ kāishǐ le, wǒmen kuài jìnqù ba.', 'Phim sắp bắt đầu rồi, chúng ta mau vào đi.'],
+        ['这次我_得很好，妈妈很高兴。', ['考', '快要', '还是', '错'], 'Zhè cì wǒ ___ de hěn hǎo, māma hěn gāoxìng.', 'Lần này tôi thi rất tốt, mẹ rất vui.'],
+        ['他说的话很有意思，我们都_了。', ['笑', '考', '快要', '还是'], 'Tā shuō de huà hěn yǒu yìsi, wǒmen dōu ___ le.', 'Lời anh ấy nói rất thú vị, chúng tôi đều cười.']
+      ],
+      order: [
+        ['我们 快要 考试 了', 'wǒmen|kuàiyào|kǎoshì|le', '。'],
+        ['爸爸 快要 下班 回家 了', 'bàba|kuàiyào|xiàbān|huí jiā|le', '。'],
+        ['我觉得这次 考得 比上次 好', 'wǒ juéde zhè cì|kǎo de|bǐ shàng cì|hǎo', '。']
+      ],
+      ttran: [
+        ['快要上课了。', 'Kuàiyào shàngkè le.', 'Sắp vào học rồi.'],
+        ['我们快要到家了。', 'Wǒmen kuàiyào dào jiā le.', 'Chúng tôi sắp về đến nhà rồi.'],
+        ['你笑什么？', 'Nǐ xiào shénme?', 'Bạn cười gì thế?'],
+        ['他考了第一名。', 'Tā kǎo le dì-yī míng.', 'Anh ấy thi được hạng nhất.'],
+        ['我明天考中文。', 'Wǒ míngtiān kǎo Zhōngwén.', 'Ngày mai tôi thi tiếng Trung.'],
+        ['孩子们都笑了。', 'Háizimen dōu xiào le.', 'Bọn trẻ đều cười.'],
+        ['她快要过生日了。', 'Tā kuàiyào guò shēngrì le.', 'Cô ấy sắp đến sinh nhật rồi.'],
+        ['这次我考得很好。', 'Zhè cì wǒ kǎo de hěn hǎo.', 'Lần này tôi thi rất tốt.'],
+        ['妈妈比我还忙。', 'Māma bǐ wǒ hái máng.', 'Mẹ còn bận hơn cả tôi.'],
+        ['她很爱笑。', 'Tā hěn ài xiào.', 'Cô ấy rất hay cười.'],
+        ['快要八点了。', 'Kuàiyào bā diǎn le.', 'Sắp 8 giờ rồi.'],
+        ['姐姐快要回国了。', 'Jiějie kuàiyào huí guó le.', 'Chị gái sắp về nước rồi.']
+      ],
+      tcloze: [
+        ['你快点儿，公交车_来了。', ['快要', '考', '笑', '还是'], 'Nǐ kuài diǎnr, gōngjiāochē ___ lái le.', 'Bạn nhanh lên, xe buýt sắp đến rồi.'],
+        ['明天我们_中文，今天要好好学习。', ['考', '笑', '快要', '错'], 'Míngtiān wǒmen ___ Zhōngwén, jīntiān yào hǎohǎo xuéxí.', 'Ngày mai chúng ta thi tiếng Trung, hôm nay phải học cho tốt.'],
+        ['你别_，这是真的。', ['笑', '考', '快要', '还是'], 'Nǐ bié ___, zhè shì zhēn de.', 'Bạn đừng cười, chuyện này là thật.'],
+        ['奶奶看到我们回来，高兴地_了。', ['笑', '考', '帮', '错'], 'Nǎinai kàndào wǒmen huílái, gāoxìng de ___ le.', 'Bà thấy chúng tôi về, vui mừng mỉm cười.'],
+        ['他这次没_好，不太高兴。', ['考', '笑', '快要', '帮'], 'Tā zhè cì méi ___ hǎo, bú tài gāoxìng.', 'Lần này anh ấy thi không tốt, không vui lắm.'],
+        ['天_黑了，我们回家吧。', ['快要', '考', '帮', '笑'], 'Tiān ___ hēi le, wǒmen huí jiā ba.', 'Trời sắp tối rồi, chúng ta về nhà thôi.'],
+        ['今天_了三个小时，真累。', ['考', '快要', '错', '还是'], 'Jīntiān ___ le sān gè xiǎoshí, zhēn lèi.', 'Hôm nay thi ba tiếng, mệt thật.'],
+        ['你_的时候很漂亮。', ['笑', '考', '错', '快要'], 'Nǐ ___ de shíhou hěn piàoliang.', 'Lúc bạn cười rất đẹp.'],
+        ['火车_开了，他还没到。', ['快要', '考', '错', '帮'], 'Huǒchē ___ kāi le, tā hái méi dào.', 'Tàu hoả sắp chạy rồi, anh ấy vẫn chưa đến.'],
+        ['考试的时候，这个题我做_了。', ['错', '笑', '考', '快要'], 'Kǎoshì de shíhou, zhège tí wǒ zuò___ le.', 'Lúc thi, câu này tôi làm sai rồi.']
       ]
     }
   }
