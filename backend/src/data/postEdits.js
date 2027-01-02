@@ -120,5 +120,15 @@ module.exports = [
     before: '<h2>Ôn tiếp ở đâu?</h2>',
     add: '<p>Sắp thi rồi? Theo <a href="/bai-viet/on-thi-hsk-3-trong-1-thang">lịch ôn thi HSK 3 trong 1 tháng</a> và rà lại <a href="/bai-viet/tu-vung-hsk-3-theo-chu-de">500 từ vựng HSK 3 theo chủ đề</a>.</p>\n\n'
   },
+  {
+    key: 'post-edit-hsk-1-bai-15-link-hsk-2-bai-1', slug: 'hsk-1-bai-15',
+    before: '<h3>Học tiếp gì sau quyển 1?</h3>',
+    add: '<h3>Bài đầu của HSK 2 học gì?</h3>\n<p>Đón khách, mời và nhờ giúp: xem <a href="/bai-viet/hsk-2-bai-1">HSK 2 bài 1: <span lang="zh">她请我们吃了北京烤鸭</span></a>.</p>\n'
+  },
+  {
+    key: 'post-edit-de-thi-hsk-4-link-meo', slug: 'de-thi-hsk-4',
+    before: '<h2>Câu hỏi hay gặp về đề thi HSK 4</h2>',
+    add: '<p>Trước khi làm đề, đọc <a href="/bai-viet/meo-thi-hsk-4">mẹo thi HSK 4 theo từng phần</a> và <a href="/bai-viet/luyen-nghe-hsk-4">cách luyện nghe HSK 4</a>.</p>\n\n'
+  },
   ...require('./boyaBookEdits')
 ];
