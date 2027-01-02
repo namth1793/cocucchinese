@@ -3,7 +3,7 @@
  * File nặng ~10 MB nên không nằm trong kho code: `url` trỏ tới một commit cố định, tải về lúc khởi động
  * và chỉ nhận khi đúng `sha256` (tính trên file đã giải nén). `hide`: id các file cũ của bài cần ẩn.
  * `replace`: thay file của trang có sẵn, chỉ khi trang còn đúng `version` đó.
- * `lesson`: thông tin để tạo bài học khi bài chưa có.
+ * `lesson`: thông tin để tạo bài học khi bài chưa có; `makeRoom`: chèn vào giữa, các bài từ số đó trở đi lùi một số.
  */
 const BOYA = require('./boyaLessons');
 const BOYA_SHA = {
@@ -315,6 +315,26 @@ module.exports = [
     fileName: 'HSK360 So sánh 比.html',
     url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/0c9274b49301b6a68a2106d02c9e26e083c94956/lesson-files/so-sanh-bi.html.gz',
     sha256: '53f06827c55d23d2b56b5e7201ad505b73a949f7c9b92ebe4fd7b65c9a06942d',
+    hide: []
+  },
+  {
+    key: 'ngu-phap-dinh-ngu-hsk1-v1',
+    lessonId: 'cd000000-0000-4000-8000-000000000016',
+    lesson: {
+      id: 'cd000000-0000-4000-8000-000000000016', levelId: '9f8f2061-e566-4d36-a0f1-a84cbf5e53ee', order: 6,
+      title: 'Định ngữ với chữ 的: của ai, như thế nào',
+      description: 'Định ngữ với chữ 的 trong ngữ pháp HSK 1: cách nói 我的书, 很大的苹果, 妈妈做的菜, khi nào bỏ 的, cách hỏi 谁的. Có bài tập tương tác chấm điểm ngay.',
+      content: 'Định ngữ là phần bổ nghĩa cho danh từ. Tiếng Việt đặt sau danh từ (sách của tôi), tiếng Trung đặt trước và nối bằng chữ 的: 我的书 (wǒ de shū).\n\nTrong bài có:\n• Của ai, như thế nào, ai làm gì: mỗi công thức 3 ví dụ có tiếng đọc\n• Khi nào bỏ 的: 我妈妈, 新书, 中国菜, 三本书\n• Câu hỏi 谁的, 是不是, 哪个\n• 2 bài khóa, 31 từ mới có nét viết\n• 5 dạng luyện tập, 20 câu dịch Việt - Trung và bài kiểm tra 15 điểm',
+      grammar: {
+        group: 'Câu cơ bản', formula: 'Định ngữ + 的 + Danh từ', use: 'Nói rõ danh từ là của ai, như thế nào, ai làm ra; định ngữ luôn đứng trước danh từ',
+        example: '这是我妈妈做的菜。', meaning: 'Đây là món mẹ tôi nấu.'
+      }
+    },
+    makeRoom: true,
+    title: 'Định ngữ với chữ 的',
+    fileName: 'HSK360 Định ngữ với chữ 的.html',
+    url: 'https://raw.githubusercontent.com/namth1793/cocucchinese/918d5d8d0ccfe19665f0f201101e49ac1bb841a5/lesson-files/ngu-phap-dinh-ngu.html.gz',
+    sha256: '1d8d4453a1a3973fe75c85d5aa0dbfe2fbe29fd153acda76b6da3442b27b3659',
     hide: []
   }
 ];
