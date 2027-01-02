@@ -3,20 +3,22 @@ const { Transform } = require('stream');
 /**
  * Bài HSK 2 bỏ video bài khóa, chỉ giữ giọng đọc và chữ chạy theo. File gốc trên ổ đĩa không bị sửa.
  * File có sẵn giọng đọc riêng (khối "b64") trùng từng giây với tiếng trong video (khối "vids"), nên khối video
- * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video e-h trùng giọng đọc cùng mã,
- * video a-d trùng giọng đọc ở VOICE (giọng đọc mã a-d là bản thu khác, mốc thời gian khác).
- * 4 bài hội thoại a-d trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
+ * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video trùng giọng đọc cùng mã,
+ * riêng bài 1 thì video a-d trùng giọng đọc z1-z4 (giọng đọc mã a-d là bản thu khác, mốc thời gian khác): xem VOICE.
+ * 4 bài hội thoại a-d của bài 1 trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
  * Mục "Bài giảng" khoá mật khẩu (khoảng 12 MB) cũng tách ra, chỉ tải khi có người nhập đúng mật khẩu.
  *
  * Mỗi bài phải được kiểm tra trước khi thêm vào đây: đủ giọng đọc, khớp mốc từng câu.
  * Ghi kèm phiên bản file: tải file mới lên thì file mới được giữ nguyên.
  */
 const PAGES = {
-  '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3 // Bài 1
+  '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3, // Bài 1
+  'f804f9b3-7d54-43bd-8f0a-15c12b90789a': 1, // Bài 2
+  'e3679ebd-7774-4fc6-8669-72e9c84f1b06': 1 // Bài 3
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 
-// Mã video -> mã giọng đọc.
+// Bài 1: mã video -> mã giọng đọc. Bài khác không có giọng đọc z1-z4 thì dùng cùng mã.
 const VOICE = { a: 'z1', b: 'z2', c: 'z3', d: 'z4' };
 // Giây bắt đầu của từng chữ trong 4 bài hội thoại (mã giọng đọc:giây đầu câu), đo theo các chỗ nghỉ trong giọng đọc.
 const CHAR_TIMES = {
@@ -53,7 +55,7 @@ const CSS = '.shp{scroll-margin-top:calc(var(--hh,0px) + 12px)}.shv audio{displa
 
 const PAIRS = [
   ['.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}', `${CSS}.wg{display:inline-flex;align-items:flex-end;flex-wrap:nowrap}`],
-  ['function vidUrl(k){', `const VOICE=${JSON.stringify(VOICE)},voiceOf=k=>VOICE[k]||k;function vidUrl(k){return audioEl(voiceOf(k)).src;`],
+  ['function vidUrl(k){', `const VOICE=${JSON.stringify(VOICE)},voiceOf=k=>B64[VOICE[k]]?VOICE[k]:k;function vidUrl(k){return audioEl(voiceOf(k)).src;`],
   ['const WT={};', `const WT=${JSON.stringify(CHAR_TIMES)};`],
   ['l.c[0]===u.vid', 'l.c[0]===voiceOf(u.vid)'],
   ['document.querySelector(`.spkc[data-u="${b.dataset.jump}"]`)', 'document.querySelector(`.shp[data-u="${b.dataset.jump}"]`)'],
@@ -78,7 +80,8 @@ const PAIRS = [
   ['<h2>🎬 ${u.title}', '<h2>🎧 ${u.title}'],
   ['video tạm dừng sau mỗi câu', 'giọng đọc tạm dừng sau mỗi câu'],
   ['video chạy liền một mạch', 'giọng đọc chạy liền một mạch'],
-  ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa']
+  ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa'],
+  ['câu ví dụ lấy từ video dùng giọng trong video', 'câu ví dụ lấy từ bài khóa dùng giọng đọc bài khóa']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
 /**

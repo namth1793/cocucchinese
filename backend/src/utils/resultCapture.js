@@ -26,6 +26,8 @@ const WIDE = fs.readFileSync(path.join(__dirname, 'speakWide.client.js'), 'utf8'
 const SHOW = fs.readFileSync(path.join(__dirname, 'hsk4Show.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Chữ nhỏ chạy từng nét, từ đồng nghĩa, từ hay nhầm ở thẻ từ mới của khuôn HSK 4 (xem hsk4Words.client.js).
 const STROKES = fs.readFileSync(path.join(__dirname, 'hsk4Words.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+// Nét chữ chạy, bộ thủ, cách nhớ, tự viết ở thẻ từ mới của bài HSK 2 (xem hsk2Words.client.js).
+const HSK2 = fs.readFileSync(path.join(__dirname, 'hsk2Words.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Bài khóa HSK 4 chữ to, từ sáng lên theo giọng đọc (xem hsk4Read.client.js).
 const READ = fs.readFileSync(path.join(__dirname, 'hsk4Read.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Điện thoại: bớt các nút không cần (xem phoneTidy.client.js).
@@ -33,7 +35,7 @@ const PHONE = fs.readFileSync(path.join(__dirname, 'phoneTidy.client.js'), 'utf8
 // Ẩn các câu ghi nguồn giọng đọc, video, hình (xem hideCredits.client.js).
 const CREDITS = fs.readFileSync(path.join(__dirname, 'hideCredits.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // LOOK: các script sửa cách trình bày. File ở mục "Ôn đề trước khi thi" giữ nguyên như bản tải lên nên không chèn phần này.
-const LOOK = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${SHOW}</script>\n<script>${STROKES}</script>\n<script>${READ}</script>\n<script>${PHONE}</script>\n<script>${LESSON_TEST}</script>\n<script>${CREDITS}</script>`;
+const LOOK = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${SHOW}</script>\n<script>${STROKES}</script>\n<script>${HSK2}</script>\n<script>${READ}</script>\n<script>${PHONE}</script>\n<script>${LESSON_TEST}</script>\n<script>${CREDITS}</script>`;
 const TAIL = `\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
 /** Chèn ĐẦU mọi file: trình duyệt gọi các bộ lắng nghe `hashchange` theo thứ tự đăng ký, mà tabReplay.client.js
  * cần đặt hạt giống trước khi file dựng thẻ, nên phải đăng ký trước script của file. */
