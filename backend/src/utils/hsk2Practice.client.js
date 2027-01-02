@@ -1,11 +1,12 @@
 /* Chạy BÊN TRONG file HTML bài học (nối vào cuối file - xem resultCapture.js).
  * Bài HSK 2, mục Luyện tập: không chia thành 5 mục nhỏ nữa mà làm liền một mạch, hết dạng này tới dạng khác
  * (Nghe - chọn, Điền từ, Đánh máy dịch, Sắp xếp câu, Ghép từ), cuối cùng chấm theo kỹ năng Nghe, Dịch, Đọc.
+ * Mỗi bài luyện tập đúng 50 câu (xem SIZE); dạng nào của phần đang học thiếu câu thì lấy thêm câu ở phần kia của chính bài đó.
  * Câu hỏi và cách chấm từng câu vẫn là của file. Điểm tính theo lần trả lời đầu tiên của mỗi câu.
  * dropVideo.js đổi nút và lệnh vẽ của file để gọi __hskFlow (mục Luyện tập) và __hskSkills (kết quả Kiểm tra).
  * Chỗ đang làm được ghi lại theo từng phần của bài: thoát ra vào lại thì làm tiếp từ dạng đang dở. */
 (function () {
-  /* global S, PART, tr:writable, tp, qz, store, render:writable, rec:writable, go, stopAudio, vLis, vCloze, vTrans, vOrder, vMatch */
+  /* global S, PART, LV:writable, LEVELS, OLDL, CL, tcjk, shuffle, listenItems:writable, newTrans:writable, newType:writable, quizPool:writable, tr:writable, tp, qz, store, render:writable, rec:writable, go, stopAudio, vLis, vCloze, vTrans, vOrder, vMatch */
   var view = document.getElementById('view');
   if (!view || window.__hskFlow || !/^HSK360 · HSK 2|HSK 2 · Bài \d+ · /.test(document.title)) return;
   try { if (typeof SUBS === 'undefined' || SUBS.practice[0][0] !== 'flow') return; } catch (e) { return; } // eslint-disable-line no-undef
@@ -19,6 +20,8 @@
     { id: 'order', name: 'Sắp xếp câu', skill: 'Đọc', draw: function () { vOrder(); } },
     { id: 'match', name: 'Ghép từ', skill: 'Đọc', draw: function () { vMatch(); } }
   ];
+  var SIZE = { lis: 15, cloze: 8, tf: 15, order: 6, match: 6 }; // Nghe 15, Dịch 15, Đọc 20
+  var TEST = { lis: 2, read: 8, type: 7, tran: 8 }; // Kiểm tra 25 câu: Nghe 9, Dịch 8, Đọc 8
   var step = function (id) { return STEPS.filter(function (s) { return s.id === id; })[0]; };
   var all = function () { return STEPS.map(function (s) { return s.id; }); };
 
@@ -35,6 +38,72 @@
   top.id = 'flowtop'; end.id = 'flowend'; top.hidden = end.hidden = true;
   view.parentNode.insertBefore(top, view);
   view.parentNode.insertBefore(end, view.nextSibling);
+
+  // ---- đủ câu cho từng dạng. LV là nội dung của phần đang học, LEVELS[4] là cả bài.
+  /** n câu không trùng nhau: ưu tiên câu của phần đang học, thiếu mới lấy ở câu thêm. */
+  function fill(own, more, n, keyOf) {
+    var seen = {};
+    return shuffle(own).concat(shuffle(more)).filter(function (x) {
+      var k = keyOf(x);
+      return !seen[k] && (seen[k] = true);
+    }).slice(0, n);
+  }
+  function wordsOf(level) { return [].concat.apply([], level.VOC.map(function (g) { return g[1]; })); }
+  function content(id) {
+    var own = LEVELS[PART === 1 ? 5 : 3];
+    var whole = LEVELS[4];
+    var out = Object.assign({}, own, { flow: true });
+    if (id === 'cloze') out.CLOZE = fill(own.CLOZE, whole.CLOZE, SIZE.cloze, function (q) { return tcjk(q.a.join(q.ans)); });
+    if (id === 'order') out.ORDER = fill(own.ORDER, whole.ORDER, SIZE.order, function (q) { return tcjk(q[1]); });
+    // File đánh dấu "đã ghép" thẳng vào từ: mỗi lần làm lại phải đưa bản mới, không thì các ô bị khoá sẵn.
+    if (id === 'match') Object.defineProperty(out, 'VOC', { get: function () {
+      return [['', fill(wordsOf(own), wordsOf(whole), SIZE.match, function (w) { return w[0]; }).map(function (w) { return w.slice(); })]];
+    } });
+    return out;
+  }
+  var listen0 = listenItems;
+  listenItems = function () { // eslint-disable-line no-global-assign
+    var a = listen0();
+    if (!LV.flow) return a;
+    var now = LV;
+    var b = [];
+    try { LV = LEVELS[4]; b = listen0().concat(listen0()); } finally { LV = now; }
+    return fill(a, b, SIZE.lis, function (x) { return x.tag + x.au; });
+  };
+  var trans0 = newTrans;
+  newTrans = function () { // eslint-disable-line no-global-assign
+    trans0();
+    if (!LV.flow) return;
+    var kind = function (k) { return tr.items.filter(function (x) { return x.k === k; }); };
+    var sent = kind('Câu');
+    var extra = wordsOf(LEVELS[4]).map(function (w) { return { hz: w[0], py: w[1], vi: w[3], c: tcjk(w[0]), k: 'Từ' }; })
+      .filter(function (x) { return x.c.length && x.c.length <= 3 && x.vi && x.vi.length <= 24; });
+    var words = fill(kind('Từ'), extra, Math.max(7, SIZE.tf - sent.length), function (x) { return x.vi; });
+    var more = OLDL.map(function (l) { return { hz: l.zh, py: l.py, vi: l.vi, c: tcjk(l.zh), k: 'Câu' }; })
+      .filter(function (x) { return x.c.length >= 4 && x.c.length <= 12; });
+    tr.items = words.concat(fill(sent, more, SIZE.tf - words.length, function (x) { return x.c; }));
+  };
+
+  // ---- bài Kiểm tra: số câu mỗi kỹ năng cố định, không để câu nghe chiếm phần lớn
+  var pool0 = quizPool;
+  quizPool = function () { // eslint-disable-line no-global-assign
+    var own = pool0();
+    var now = LV;
+    var more = [];
+    try { LV = LEVELS[4]; more = pool0(); } finally { LV = now; }
+    var part = function (list, lis) { return list.filter(function (q) { return (q.k === 'l') === lis; }); };
+    var same = function (q) { return q.tag + (q.au || q.stem) + q.ans; };
+    return fill(part(own, true), part(more, true), TEST.lis, same).concat(fill(part(own, false), part(more, false), TEST.read, same));
+  };
+  var type0 = newType;
+  newType = function () { // eslint-disable-line no-global-assign
+    type0();
+    var rest = tp.A.splice(TEST.type);
+    var used = tp.A.map(function (x) { return x.c; });
+    var more = OLDL.map(function (l) { return { hz: l.zh, py: l.py, vi: l.vi, c: tcjk(l.zh) }; }).filter(function (x) { return x.c.length <= 14; });
+    tp.B = fill(tp.B, rest.concat(more).filter(function (x) { return x.c.length >= 3; }), TEST.tran + TEST.type, function (x) { return x.c; })
+      .filter(function (x) { return used.indexOf(x.c) < 0; }).slice(0, TEST.tran);
+  };
 
   // ---- trạng thái: { todo: [các dạng còn phải làm], res: { dạng: [đúng, tổng] } }
   var flow = null;
@@ -126,6 +195,7 @@
       + STEPS.map(function (s, i) { return '<i class="' + (i === at ? 'on' : flow.res[s.id] ? 'ok' : '') + '"></i>'; }).join('') + '</div>';
     end.innerHTML = '<button type="button" class="btn2 alt"></button>';
     if (id === 'tf' && tr && tr.done) tr = null;
+    LV = content(id);
     step(id).draw();
     sync();
     window.scrollTo({ top: 0 });

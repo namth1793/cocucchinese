@@ -93,13 +93,14 @@ const PAIRS = [
   ['function render(){', 'function render(){if(SUBS[S.main][0]&&!SUBS[S.main].some(x=>x[0]===S.sub))S.sub=SUBS[S.main][0][0];'],
   [' <button class="btn2 alt" id="toWeak">🔍 Lỗi bạn hay nhầm</button>', ''],
   ["$('#toWeak').onclick=()=>go('test','weak');", ''],
-  // Phần ít từ thì bài đánh máy có ít hơn 15 câu.
-  ['$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15', '$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/${tr.items.length}'],
-  // Phần ít câu thì bài Kiểm tra thiếu câu dịch: lấy thêm câu của cả bài cho đủ 5 câu.
-  ['const B=shuffle(Bp).slice(0,5);', 'const B=shuffle(Bp).slice(0,5);shuffle(OLDL).forEach(l=>{const c=tcjk(l.zh);if(B.length<5&&c.length>=3&&c.length<=14&&!ids.has(c)&&!B.some(x=>x.c===c))B.push({hz:l.zh,py:l.py,vi:l.vi,c});});'],
-  ['$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15', '$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/${tp.A.length+tp.B.length}'],
-  // Bài đánh máy dịch cũng vậy: ít nhất 10 câu.
-  ['if(sn.length<15-w.length)w=shuffle(W).slice(0,15-sn.length);', 'if(sn.length<15-w.length)w=shuffle(W).slice(0,15-sn.length);shuffle(OLDL).forEach(l=>{const c=tcjk(l.zh);if(w.length+sn.length<10&&okS(l.zh,c)){seen.add(c);sn.push({hz:l.zh,py:l.py,vi:l.vi,c});}});'],
+  // Điểm bài đánh máy tính theo số câu thật (không phải lúc nào cũng 15).
+  ['$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15</div><p>${total>=14?\'Xuất sắc!\':total>=12?\'Rất tốt! Xem lại các câu sai ở trên.\':total>=8?',
+    'const of=total/tr.items.length;$(\'#rres\').innerHTML=`<div class="box ${of>=.8?\'ok\':\'tip\'} res"><div class="big">${total}/${tr.items.length}</div><p>${of>=.93?\'Xuất sắc!\':of>=.8?\'Rất tốt! Xem lại các câu sai ở trên.\':of>=.53?'],
+  ['$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15</div><p>${total>=14?\'Xuất sắc!\':total>=12?\'Rất tốt! Xem lại các câu sai ở trên.\':total>=8?',
+    'const of=total/(tp.A.length+tp.B.length);$(\'#tres\').innerHTML=`<div class="box ${of>=.8?\'ok\':\'tip\'} res"><div class="big">${total}/${tp.A.length+tp.B.length}</div><p>${of>=.93?\'Xuất sắc!\':of>=.8?\'Rất tốt! Xem lại các câu sai ở trên.\':of>=.53?'],
+  ['Nghe và gõ lại (10 câu)', 'Nghe và gõ lại (${tp.A.length} câu)'],
+  ['Dịch sang tiếng Trung (5 câu)', 'Dịch sang tiếng Trung (${tp.B.length} câu)'],
+  ['CÂU ${i+11}', 'CÂU ${i+1+tp.A.length}'],
   ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;rec(tag,sc===1);'],
   ['<div class="big">${n}/${N}</div><p>${msg}</p>${tp&&tp.done?`<p style="font-weight:800;color:#1d4ed8">Nghe gõ & Dịch: ${tp.sc}/15 · Tổng: ${n+tp.sc}/${N+15}</p>`:\'\'}',
     '<div class="big">${tp&&tp.done?`${n+tp.sc}/${N+tp.A.length+tp.B.length}`:`${n}/${N}`}</div>${window.__hskSkills?window.__hskSkills():`<p>${msg}</p>`}']
