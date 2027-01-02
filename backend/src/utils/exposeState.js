@@ -24,7 +24,7 @@ const { listenPairs } = require('./workbookListen');
  *    Chỉ bật characterData sau khi file tải xong; gắn pinyin vẫn như cũ.
  * 9. Bài HSK 2 bỏ video bài khóa, giữ giọng đọc và chữ chạy theo (dropVideo.js).
  * 10. Sách bài tập HSK 2: nghe cả bài, từng câu, từng câu thoại, nhớ chỗ nghe dở (workbookListen.js).
- * 11. Khuôn "Sách bài tập": ô chữ "HSK360" ở đầu trang đổi thành logo của trang chủ.
+ * 11. Khuôn "Sách bài tập": ô chữ "HSK360" ở đầu trang đổi thành logo của trang chủ, cỡ nhỏ (phần hình và chữ HSK360); điện thoại ẩn để khỏi che bài.
  */
 const PINYIN_WATCH = 'new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});';
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
@@ -68,10 +68,10 @@ const BRAND = [
   ['Chinese Royal · ', 'HSK360 · ']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
-const LOGO_FILE = fs.readFileSync(path.join(__dirname, 'workbookLogo.webp')).toString('base64');
+const LOGO_FILE = fs.readFileSync(path.join(__dirname, 'logoMark.webp')).toString('base64');
 const LOGO = [
   '<div class="brand"><b>HSK360</b><small>Học tiếng Trung chuẩn quốc tế</small></div>',
-  `<div class="brand"><img src="data:image/webp;base64,${LOGO_FILE}" alt="HSK360" style="display:block;height:5.2rem;width:auto"></div>`
+  `<div class="brand"><img src="data:image/webp;base64,${LOGO_FILE}" alt="HSK360" style="display:block;height:2.6rem;width:auto"></div>`
 ].map((s) => Buffer.from(s));
 
 /** Thay mọi chỗ xuất hiện của các mẫu, trong một lượt đọc. */
