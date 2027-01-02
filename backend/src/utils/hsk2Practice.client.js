@@ -1,0 +1,201 @@
+/* Chạy BÊN TRONG file HTML bài học (nối vào cuối file - xem resultCapture.js).
+ * Bài HSK 2, mục Luyện tập: không chia thành 5 mục nhỏ nữa mà làm liền một mạch, hết dạng này tới dạng khác
+ * (Nghe - chọn, Điền từ, Đánh máy dịch, Sắp xếp câu, Ghép từ), cuối cùng chấm theo kỹ năng Nghe, Dịch, Đọc.
+ * Câu hỏi và cách chấm từng câu vẫn là của file. Điểm tính theo lần trả lời đầu tiên của mỗi câu.
+ * dropVideo.js đổi nút và lệnh vẽ của file để gọi __hskFlow (mục Luyện tập) và __hskSkills (kết quả Kiểm tra).
+ * Chỗ đang làm được ghi lại theo từng phần của bài: thoát ra vào lại thì làm tiếp từ dạng đang dở. */
+(function () {
+  /* global S, PART, tr:writable, tp, qz, store, render:writable, rec:writable, go, stopAudio, vLis, vCloze, vTrans, vOrder, vMatch */
+  var view = document.getElementById('view');
+  if (!view || window.__hskFlow || !/^HSK360 · HSK 2|HSK 2 · Bài \d+ · /.test(document.title)) return;
+  try { if (typeof SUBS === 'undefined' || SUBS.practice[0][0] !== 'flow') return; } catch (e) { return; } // eslint-disable-line no-undef
+
+  var ICON = { Nghe: '🎧', 'Dịch': '⌨️', 'Đọc': '📖' };
+  var SKILLS = ['Nghe', 'Dịch', 'Đọc'];
+  var STEPS = [
+    { id: 'lis', name: 'Nghe và chọn', skill: 'Nghe', draw: function () { vLis(); } },
+    { id: 'cloze', name: 'Điền từ', skill: 'Đọc', draw: function () { vCloze(); } },
+    { id: 'tf', name: 'Đánh máy dịch', skill: 'Dịch', draw: function () { vTrans(); } },
+    { id: 'order', name: 'Sắp xếp câu', skill: 'Đọc', draw: function () { vOrder(); } },
+    { id: 'match', name: 'Ghép từ', skill: 'Đọc', draw: function () { vMatch(); } }
+  ];
+  var step = function (id) { return STEPS.filter(function (s) { return s.id === id; })[0]; };
+  var all = function () { return STEPS.map(function (s) { return s.id; }); };
+
+  var css = document.createElement('style');
+  css.textContent = '#flowtop{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;font-weight:800;color:#33475B}#flowtop[hidden],#flowend[hidden]{display:none}'
+    + '#flowtop div{flex:1;display:flex;gap:.35rem}#flowtop i{flex:1;height:.6rem;border-radius:1rem;background:#D5DEE8}#flowtop i.ok{background:#2f9e5a}#flowtop i.on{background:#F2B33D}'
+    + '#flowend{text-align:center;margin:1rem 0}'
+    + '.hsr{display:grid;grid-template-columns:5.2rem 1fr 4.6rem;align-items:center;gap:.7rem;margin:.8rem auto;max-width:34rem;text-align:left;font-weight:800}'
+    + '.hsr u{display:block;height:.8rem;border-radius:1rem;background:#E3E9F0;overflow:hidden}.hsr u b{display:block;height:100%;border-radius:1rem;background:#2f9e5a}'
+    + '.hsr u b.low{background:#E5533D}.hsr u b.mid{background:#F2A33D}.hsr em{font-style:normal;text-align:right}.card.res>.btn2{margin:.25rem}';
+  document.head.appendChild(css);
+  var top = document.createElement('div');
+  var end = document.createElement('div');
+  top.id = 'flowtop'; end.id = 'flowend'; top.hidden = end.hidden = true;
+  view.parentNode.insertBefore(top, view);
+  view.parentNode.insertBefore(end, view.nextSibling);
+
+  // ---- trạng thái: { todo: [các dạng còn phải làm], res: { dạng: [đúng, tổng] } }
+  var flow = null;
+  var key = '';
+  var run = {}; // lần làm dạng đang mở: { retry, first: {câu: đúng/sai}, asked, bad: {chữ ghép sai} }
+  function load() {
+    var k = 'flow' + PART;
+    if (flow && key === k) return;
+    key = k;
+    flow = store(k);
+    var ok = flow && Array.isArray(flow.todo) && flow.res && flow.todo.every(step);
+    if (!ok) flow = { todo: all(), res: {} };
+  }
+  var save = function () { store(key, flow); };
+  var here = function () { return S.main === 'practice'; };
+  var typed = function () { return [].some.call(view.querySelectorAll('.tin'), function (x) { return x.value.trim(); }); };
+
+  /** [đúng, tổng] của dạng đang mở; done = đã trả lời hết. */
+  function count(id) {
+    var n = view.querySelectorAll('.q').length;
+    if (id === 'lis' || id === 'cloze') return { r: view.querySelectorAll('.q .chip2.ok').length, t: n, done: !!view.querySelector('#list .res') };
+    if (id === 'tf') return { r: tr && tr.done ? tr.sc : 0, t: tr ? tr.items.length : n, done: !!(tr && tr.done) };
+    if (id === 'order') {
+      var f = Object.keys(run.first);
+      return { r: f.filter(function (i) { return run.first[i]; }).length, t: n, done: n > 0 && f.length === n };
+    }
+    var left = view.querySelectorAll('.mb[data-l]');
+    var got = [].filter.call(left, function (b) { return b.disabled && !run.bad[b.dataset.l]; }).length;
+    return { r: got, t: left.length, done: !!view.querySelector('.res') };
+  }
+
+  /** Gọi sau mỗi lần file vẽ lại: làm hết một dạng thì ghi điểm và hiện nút làm tiếp. */
+  function sync() {
+    var id = here() && flow && flow.todo[0];
+    top.hidden = end.hidden = !id;
+    if (!id) return;
+    if (!flow.res[id] && !run.retry) {
+      var c = count(id);
+      if (c.done) { flow.res[id] = [c.r, c.t]; save(); }
+    }
+    var done = !!flow.res[id];
+    var next = step(flow.todo[1]);
+    var text = done ? (next ? 'Làm tiếp: ' + next.name + ' ➜' : 'Làm tiếp: xem điểm ➜') : 'Bỏ qua dạng này ➜';
+    var btn = end.firstChild;
+    if (btn.textContent !== text) { btn.textContent = text; btn.className = done ? 'btn2' : 'btn2 alt'; }
+    // Ô kết quả của từng dạng có luôn nút làm tiếp (resultCapture.client.js nhờ vậy chỉ lưu điểm cuối cùng).
+    var box = view.querySelector('.res');
+    if (box && done) {
+      end.hidden = true;
+      if (!box.querySelector('[data-next]')) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn2'; b.setAttribute('data-next', ''); b.textContent = text; b.style.margin = '.5rem';
+        box.appendChild(b);
+      }
+    }
+  }
+
+  function next() {
+    var id = flow.todo[0];
+    if (!id) return;
+    // Đã gõ mà chưa nộp: chấm phần đã gõ trước, không bỏ mất.
+    if (id === 'tf' && !flow.res.tf && typed()) { document.getElementById('rchk').click(); return; }
+    if (!flow.res[id]) { var c = count(id); flow.res[id] = [c.r, c.t]; }
+    flow.todo.shift();
+    save();
+    open(true);
+  }
+
+  function start(ids) {
+    ids.forEach(function (id) { delete flow.res[id]; });
+    if (ids.indexOf('tf') >= 0) tr = null;
+    flow.todo = ids;
+    save();
+    open();
+  }
+
+  function open(fresh) {
+    stopAudio();
+    load();
+    run = { first: {}, bad: {} };
+    view.onclick = null;
+    view.onkeydown = null;
+    // Dạng đã làm hết mà chưa bấm "Làm tiếp" thì coi như đã qua.
+    while (flow.todo.length && flow.res[flow.todo[0]]) { flow.todo.shift(); fresh = true; save(); }
+    var id = flow.todo[0];
+    if (!id) { finish(fresh); sync(); window.scrollTo({ top: 0 }); return; }
+    var at = all().indexOf(id);
+    top.innerHTML = '<span>Dạng ' + (at + 1) + '/' + STEPS.length + ' · Kỹ năng ' + step(id).skill + '</span><div>'
+      + STEPS.map(function (s, i) { return '<i class="' + (i === at ? 'on' : flow.res[s.id] ? 'ok' : '') + '"></i>'; }).join('') + '</div>';
+    end.innerHTML = '<button type="button" class="btn2 alt"></button>';
+    if (id === 'tf' && tr && tr.done) tr = null;
+    step(id).draw();
+    sync();
+    window.scrollTo({ top: 0 });
+  }
+
+  var num = function (x) { return String(Math.round(x * 2) / 2).replace('.', ','); };
+  /** rows: { kỹ năng: [đúng, tổng] } */
+  function rowsHtml(rows, redo) {
+    var low = null;
+    var html = SKILLS.filter(function (k) { return rows[k] && rows[k][1]; }).map(function (k) {
+      var p = rows[k][0] / rows[k][1];
+      if (p < 0.8 && (!low || p < low.p)) low = { k: k, p: p };
+      return '<div class="hsr"><span>' + ICON[k] + ' ' + k + '</span><u><b class="' + (p < 0.5 ? 'low' : p < 0.8 ? 'mid' : '') + '" style="width:' + Math.round(p * 100) + '%"></b></u><em>'
+        + num(rows[k][0]) + '/' + rows[k][1] + '</em></div>';
+    }).join('');
+    return html + '<p>' + (low ? 'Bạn nên luyện thêm kỹ năng <b>' + low.k + '</b>.' : 'Rất tốt! Bạn làm đúng từ 80% ở mọi kỹ năng.') + '</p>'
+      + (redo && low ? '<button type="button" class="btn2" data-redo="' + low.k + '">' + ICON[low.k] + ' Luyện thêm ' + low.k + '</button> ' : '');
+  }
+
+  function finish(fresh) {
+    var rows = {};
+    var r = 0;
+    var t = 0;
+    STEPS.forEach(function (s) {
+      var x = flow.res[s.id] || [0, 0];
+      var y = rows[s.skill] || (rows[s.skill] = [0, 0]);
+      y[0] += x[0]; y[1] += x[1]; r += x[0]; t += x[1];
+    });
+    if (!fresh) window.__hskRestored = true; // mở lại kết quả cũ: resultCapture.client.js không lưu lần nữa
+    view.innerHTML = '<div class="card res"><h2>🏁 Kết quả luyện tập</h2><div class="big">' + num(r) + '/' + t + '</div>' + rowsHtml(rows, true)
+      + '<button type="button" class="btn2 alt" data-all>↺ Làm lại từ đầu</button> <button type="button" class="btn2 alt" data-test>📝 Sang bài kiểm tra</button></div>';
+    view.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-all')) start(all());
+      else if (b.hasAttribute('data-test')) go('test');
+      else if (b.dataset.redo) start(STEPS.filter(function (s) { return s.skill === b.dataset.redo; }).map(function (s) { return s.id; }));
+    };
+  }
+
+  window.__hskFlow = function () { open(false); };
+  /** Kết quả bài Kiểm tra: trắc nghiệm + nghe gõ + dịch, gộp theo kỹ năng. */
+  window.__hskSkills = function () {
+    var rows = { Nghe: [0, 0], 'Dịch': [0, 0], 'Đọc': [0, 0] };
+    var add = function (k, x) { rows[k][0] += x; rows[k][1] += 1; };
+    qz.pool.forEach(function (q, i) { add(/^Nghe/.test(q.tag) ? 'Nghe' : 'Đọc', qz.ans[i] === q.ans ? 1 : 0); });
+    if (tp && tp.done) {
+      tp.A.forEach(function (q) { add('Nghe', q.sc || 0); });
+      tp.B.forEach(function (q) { add('Dịch', q.sc || 0); });
+    }
+    return rowsHtml(rows);
+  };
+
+  // ---- theo dõi bài làm của dạng đang mở (chạy trước khi file xử lý cú bấm)
+  document.addEventListener('click', function (e) {
+    var b = here() && flow && flow.todo.length && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-next') || b.parentNode === end) { e.stopPropagation(); next(); return; }
+    if (b.hasAttribute('data-retry')) run.retry = true;
+    else if (b.id === 'again' || b.id === 'rnew') { run = { first: {}, bad: {} }; delete flow.res[flow.todo[0]]; }
+    else if (b.dataset.chk !== undefined) run.asked = b.dataset.chk;
+    else if (b.dataset.rr !== undefined) {
+      var sel = view.querySelector('.mb.sel');
+      if (sel && sel.dataset.l !== b.dataset.rr) run.bad[sel.dataset.l] = true;
+    }
+  }, true);
+  var rec0 = rec;
+  rec = function (tag, ok) { // eslint-disable-line no-global-assign
+    rec0.apply(this, arguments);
+    if (tag === 'Trật tự câu' && here() && run.first && run.asked !== undefined && run.first[run.asked] === undefined) run.first[run.asked] = ok;
+  };
+  new MutationObserver(sync).observe(view, { childList: true, subtree: true });
+}());

@@ -81,7 +81,28 @@ const PAIRS = [
   ['video tạm dừng sau mỗi câu', 'giọng đọc tạm dừng sau mỗi câu'],
   ['video chạy liền một mạch', 'giọng đọc chạy liền một mạch'],
   ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa'],
-  ['câu ví dụ lấy từ video dùng giọng trong video', 'câu ví dụ lấy từ bài khóa dùng giọng đọc bài khóa']
+  ['câu ví dụ lấy từ video dùng giọng trong video', 'câu ví dụ lấy từ bài khóa dùng giọng đọc bài khóa'],
+  // Bỏ "Lỗi hay nhầm"; Luyện tập gộp thành một mục làm liền một mạch, chấm theo kỹ năng (xem hsk2Practice.client.js).
+  [",['err','⚠️','Lỗi hay nhầm']", ''],
+  [",['weak','🔍','Lỗi hay nhầm']", ''],
+  ["practice:[['lis','🎧','1 · Nghe – chọn'],['cloze','✅','2 · Điền từ'],['tf','⌨️','3 · Đánh máy dịch'],['order','🔤','4 · Sắp xếp câu'],['match','🔗','5 · Ghép từ']]",
+    "practice:[['flow','🎯','Luyện tập']]"],
+  ['lis:vLis,', 'flow:()=>(window.__hskFlow||vLis)(),lis:vLis,'],
+  ["style.display=SUBS[S.main].length?'flex':'none'", "style.display=SUBS[S.main].length>1?'flex':'none'"],
+  // Chỗ đang học đã ghi từ trước có thể là mục vừa bỏ: về mục đầu.
+  ['function render(){', 'function render(){if(SUBS[S.main][0]&&!SUBS[S.main].some(x=>x[0]===S.sub))S.sub=SUBS[S.main][0][0];'],
+  [' <button class="btn2 alt" id="toWeak">🔍 Lỗi bạn hay nhầm</button>', ''],
+  ["$('#toWeak').onclick=()=>go('test','weak');", ''],
+  // Phần ít từ thì bài đánh máy có ít hơn 15 câu.
+  ['$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15', '$(\'#rres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/${tr.items.length}'],
+  // Phần ít câu thì bài Kiểm tra thiếu câu dịch: lấy thêm câu của cả bài cho đủ 5 câu.
+  ['const B=shuffle(Bp).slice(0,5);', 'const B=shuffle(Bp).slice(0,5);shuffle(OLDL).forEach(l=>{const c=tcjk(l.zh);if(B.length<5&&c.length>=3&&c.length<=14&&!ids.has(c)&&!B.some(x=>x.c===c))B.push({hz:l.zh,py:l.py,vi:l.vi,c});});'],
+  ['$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/15', '$(\'#tres\').innerHTML=`<div class="box ${total>=12?\'ok\':\'tip\'} res"><div class="big">${total}/${tp.A.length+tp.B.length}'],
+  // Bài đánh máy dịch cũng vậy: ít nhất 10 câu.
+  ['if(sn.length<15-w.length)w=shuffle(W).slice(0,15-sn.length);', 'if(sn.length<15-w.length)w=shuffle(W).slice(0,15-sn.length);shuffle(OLDL).forEach(l=>{const c=tcjk(l.zh);if(w.length+sn.length<10&&okS(l.zh,c)){seen.add(c);sn.push({hz:l.zh,py:l.py,vi:l.vi,c});}});'],
+  ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;rec(tag,sc===1);'],
+  ['<div class="big">${n}/${N}</div><p>${msg}</p>${tp&&tp.done?`<p style="font-weight:800;color:#1d4ed8">Nghe gõ & Dịch: ${tp.sc}/15 · Tổng: ${n+tp.sc}/${N+15}</p>`:\'\'}',
+    '<div class="big">${tp&&tp.done?`${n+tp.sc}/${N+tp.A.length+tp.B.length}`:`${n}/${N}`}</div>${window.__hskSkills?window.__hskSkills():`<p>${msg}</p>`}']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
 /**

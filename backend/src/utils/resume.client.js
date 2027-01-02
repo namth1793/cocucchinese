@@ -96,7 +96,9 @@
       snap.lvl = has('LVL') ? get('LVL') : null;
       if (qz && !quizFinished(qz) && (qz.i > 0 || qz.ans.length)) { snap.qz = qz; busy = true; }
       if (tp && !tp.done && snap.qz) snap.tp = tp;
-      if (tr && !tr.done && busy) snap.tr = tr;
+      // Luyện tập làm liền một mạch (hsk2Practice.client.js) tự nhớ dạng đang làm: chỉ hỏi lại khi đã gõ câu dịch nào đó.
+      var typedTr = !window.__hskFlow || Object.keys(snap.f).some(function (k) { return /^#ri\d/.test(k); });
+      if (tr && !tr.done && busy && typedTr) snap.tr = tr;
       // Chỉ còn chữ gõ ở tab khác bài kiểm tra/đánh máy: không đáng hỏi lại.
       if (!snap.qz && !snap.tr) busy = false;
     }
