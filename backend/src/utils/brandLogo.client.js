@@ -13,7 +13,7 @@
 
   var css = document.createElement('style');
   css.textContent = '.hsklg{display:block;flex:none;line-height:0}.hsklg img{display:block!important;width:auto;height:3.2rem;max-width:100%;object-fit:contain}'
-    + '.hsklg-s img{height:2.4rem}@media(max-width:700px){.hsklg img{height:2.4rem}.hsklg-s img{height:1.7rem}.hsklg-img{height:2.2rem!important;width:auto!important}}.side .logo img[alt^="HSK360"]{height:3.2rem!important;width:auto!important}body.sbc .sb .hsklg{display:none}.hsklg-off.hsklg-off.hsklg-off{display:none!important}'
+    + '.hsklg-s img{height:2.4rem}@media(max-width:700px){.hsklg img{height:2.4rem}.hsklg-s img.hsklg-i{height:1.7rem!important}img[alt="HSK360"]:not([width]),.hsklg-img{height:2.2rem!important;width:auto!important}}.side .logo img[alt^="HSK360"]{height:3.2rem!important;width:auto!important}@media(max-width:700px){.side .logo img[alt^="HSK360"]{height:2.2rem!important}}body.sbc .sb .hsklg{display:none}.hsklg-off.hsklg-off.hsklg-off{display:none!important}'
     + 'body.dark .hsklg{background:#fff;border-radius:.6rem;padding:.2rem}'
     + '.sb .brand .hsklg{margin:0 auto}.sb>.logo.hsklg-col{display:flex;flex-direction:column;align-items:center;gap:.3rem}'
     + '.hsklg-plain{background:none!important;padding:0!important}';
@@ -22,6 +22,7 @@
   function box(doc, small) {
     var b = doc.createElement('span'), i = doc.createElement('img');
     b.className = 'hsklg' + (small ? ' hsklg-s' : '');
+    i.className = 'hsklg-i';
     i.alt = 'HSK360';
     i.src = MARK;
     b.appendChild(i);
