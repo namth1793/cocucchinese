@@ -3,6 +3,7 @@ const path = require('path');
 const { Transform, pipeline } = require('stream');
 const { greenTheme, keepsOwnLook } = require('./greenTheme');
 const { dropsVideo, emptyBlocks, PAIRS: NO_VIDEO } = require('./dropVideo');
+const { listenPairs } = require('./workbookListen');
 
 /**
  * Các chỗ sửa nhỏ trong file HTML lúc gửi đi. File gốc trên ổ đĩa không bị sửa.
@@ -22,6 +23,8 @@ const { dropsVideo, emptyBlocks, PAIRS: NO_VIDEO } = require('./dropVideo');
  *    khối slide 11-14 MB ở cuối file đang tải về. Mỗi mẩu về, WebKit giữ thêm 1 bản sao cả khối, hết bộ nhớ thì sập.
  *    Chỉ bật characterData sau khi file tải xong; gắn pinyin vẫn như cũ.
  * 9. Bài HSK 2 bỏ video bài khóa, giữ giọng đọc và chữ chạy theo (dropVideo.js).
+ * 10. Sách bài tập HSK 2: nghe cả bài, từng câu, từng câu thoại, nhớ chỗ nghe dở (workbookListen.js).
+ * 11. Khuôn "Sách bài tập": ô chữ "HSK360" ở đầu trang đổi thành logo của trang chủ, cỡ nhỏ (phần hình và chữ HSK360); điện thoại ẩn để khỏi che bài.
  */
 const PINYIN_WATCH = 'new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});';
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
@@ -64,6 +67,12 @@ const BRAND = [
   ['Chinese<b>Royal</b>', 'HSK<b>360</b>'],
   ['Chinese Royal · ', 'HSK360 · ']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
+
+const LOGO_FILE = fs.readFileSync(path.join(__dirname, 'logoMark.webp')).toString('base64');
+const LOGO = [
+  '<div class="brand"><b>HSK360</b><small>Học tiếng Trung chuẩn quốc tế</small></div>',
+  `<div class="brand"><img src="data:image/webp;base64,${LOGO_FILE}" alt="HSK360" style="display:block;height:2.6rem;width:auto"></div>`
+].map((s) => Buffer.from(s));
 
 /** Thay mọi chỗ xuất hiện của các mẫu, trong một lượt đọc. */
 function replaceAll(pairs) {
@@ -163,7 +172,9 @@ function fixHead(page) {
  * deckUrl: nơi lấy riêng mục "Bài giảng" (dropVideo.js). */
 function exposeState(source, page, version, deckUrl) {
   const noVideo = dropsVideo(page, version) ? [emptyBlocks(deckUrl), replaceAll(NO_VIDEO)] : [];
-  const steps = [fixHead(page), ...noVideo, ...EDITS.map(replaceFirst), replaceAll(BRAND)];
+  const listen = (listenPairs(page, version) || []).map(replaceFirst);
+  // LOGO đứng sau BRAND: có file ghi tên cũ trong ô này.
+  const steps = [fixHead(page), ...noVideo, ...listen, ...EDITS.map(replaceFirst), replaceAll(BRAND), replaceFirst(LOGO)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];
