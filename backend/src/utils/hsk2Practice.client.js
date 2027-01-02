@@ -387,6 +387,27 @@
     };
   }
 
+  /** Câu luyện tập của phần đang học cho màn Trình chiếu của giáo viên (hsk2Show.client.js). Không đụng tới bài đang làm của học sinh. */
+  window.__hskDeck = function () {
+    var was = [LV, tr];
+    load();
+    var out = {};
+    var tf;
+    try {
+      LV = content('lis'); out.lis = shuffle(listenItems());
+      LV = content('tf'); newTrans(); tf = tr.items;
+    } finally { LV = was[0]; tr = was[1]; }
+    var words = content('match').VOC[0][1];
+    var means = wordsOf(LEVELS[4]).map(function (w) { return w[3]; });
+    out.match = words.map(function (w) {
+      var wrong = shuffle(means.filter(function (m, i) { return m !== w[3] && means.indexOf(m) === i; })).slice(0, 3);
+      return { big: w[0], say: w[0], py: w[1], opts: shuffle([w[3]].concat(wrong)), ans: w[3] };
+    });
+    out.cloze = shuffle(content('cloze').CLOZE).map(function (q) { return { a: q.a, py: q.py, opts: shuffle(q.o), ans: q.ans, note: q.e }; });
+    out.order = shuffle(content('order').ORDER).map(function (q) { return { parts: shuffle(q[0]), ans: q[1], py: q[2], n: q[0].length }; });
+    out.tf = tf.map(function (q) { return { vi: q.vi, ans: q.hz, py: q.py }; });
+    return STEPS.map(function (x) { return { id: x.id, name: x.id === 'tf' ? 'Dịch' : x.name, icon: { match: '🔗', lis: '🎧', cloze: '✅', order: '🔤', tf: '⌨️' }[x.id], items: out[x.id] }; });
+  };
   window.__hskFlow = function () { open(false); };
   /** Kết quả bài Kiểm tra: trắc nghiệm + nghe gõ + dịch, gộp theo kỹ năng. */
   window.__hskSkills = function () {
