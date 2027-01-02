@@ -2,18 +2,18 @@
  * Theo ý trung tâm (2/1/2027): cả web chỉ dùng một logo, là logo ở trang chủ. File bài học tự mang logo riêng
  * (logo cũ quyển sách cam, chữ "HSK360", ô "360") hoặc không có logo: thay / thêm ngay lúc mở, file gốc không đổi,
  * bài tải lên sau này cũng tự đổi.
- *  - Cột bên trái: logo đầy đủ như trang chủ. Thanh ngang thấp: phần hình và chữ HSK360 của logo đó,
- *    vì dòng chữ nhỏ bên dưới không đọc được ở cỡ 40px.
+ * Dùng phần hình và chữ HSK360 của logo đó, cỡ nhỏ: người dùng dặn logo nhỏ thôi để không che, không bị che trên điện thoại.
+ * Dòng chữ nhỏ bên dưới logo bỏ đi vì cỡ này không đọc được.
  * Khuôn "Sách bài tập" (#hd .brand) do exposeState.js lo, ở đây bỏ qua. */
 (function () {
   if (window.__hskLogo || !window.MutationObserver || !document.documentElement) return;
   window.__hskLogo = true;
-  var FULL = '__FULL__', MARK = '__MARK__';
+  var MARK = '__MARK__';
   var WORD = /^hsk\s*360\s*✨?$/i;
 
   var css = document.createElement('style');
-  css.textContent = '.hsklg{display:block;flex:none;line-height:0}.hsklg img{display:block!important;width:auto;height:5.6rem;max-width:100%;object-fit:contain}'
-    + '.hsklg-s img{height:2.6rem}body.sbc .sb .hsklg{display:none}.hsklg-off.hsklg-off.hsklg-off{display:none!important}'
+  css.textContent = '.hsklg{display:block;flex:none;line-height:0}.hsklg img{display:block!important;width:auto;height:3.2rem;max-width:100%;object-fit:contain}'
+    + '.hsklg-s img{height:2.4rem}@media(max-width:700px){.hsklg img{height:2.4rem}.hsklg-s img{height:1.7rem}.hsklg-img{height:2.2rem!important;width:auto!important}}.side .logo img[alt^="HSK360"]{height:3.2rem!important;width:auto!important}body.sbc .sb .hsklg{display:none}.hsklg-off.hsklg-off.hsklg-off{display:none!important}'
     + 'body.dark .hsklg{background:#fff;border-radius:.6rem;padding:.2rem}'
     + '.sb .brand .hsklg{margin:0 auto}.sb>.logo.hsklg-col{display:flex;flex-direction:column;align-items:center;gap:.3rem}'
     + '.hsklg-plain{background:none!important;padding:0!important}';
@@ -23,7 +23,7 @@
     var b = doc.createElement('span'), i = doc.createElement('img');
     b.className = 'hsklg' + (small ? ' hsklg-s' : '');
     i.alt = 'HSK360';
-    i.src = small ? MARK : FULL;
+    i.src = MARK;
     b.appendChild(i);
     return b;
   }
@@ -75,9 +75,9 @@
   }
   /* Ảnh logo đặt ở chỗ khác (thanh đầu trang, chân trang, khung chào). */
   function image(img) {
-    if (img.closest('.hsklg,#hd .brand,.rx-logo,.hsklg-off') || img.src === MARK || img.src === FULL) return;
+    if (img.closest('.hsklg,#hd .brand,.rx-logo,.hsklg-off') || img.src === MARK) return;
     if (!/^(logo )?hsk\s*360/i.test(img.alt) && !img.matches('.hlogo')) return;
-    if (img.getAttribute('src')) img.src = img.closest('.side') ? FULL : MARK;
+    if (img.getAttribute('src')) { img.src = MARK; img.classList.add('hsklg-img'); }
   }
 
   function run() {
