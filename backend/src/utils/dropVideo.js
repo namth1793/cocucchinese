@@ -14,7 +14,9 @@ const { Transform } = require('stream');
 const PAGES = {
   '6b6887b7-3bc3-4ec3-a651-8475cf512b11': 3, // Bài 1
   'f804f9b3-7d54-43bd-8f0a-15c12b90789a': 1, // Bài 2
-  'e3679ebd-7774-4fc6-8669-72e9c84f1b06': 1 // Bài 3
+  'e3679ebd-7774-4fc6-8669-72e9c84f1b06': 1, // Bài 3
+  'cab8b55d-a9d9-4689-bcac-cc8c5e430b40': 1, // Bài 4
+  '6f7ec10d-effd-4673-a821-2fe7e6ed0572': 1 // Bài 5
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 
