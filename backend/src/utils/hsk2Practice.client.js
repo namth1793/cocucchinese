@@ -76,11 +76,12 @@
   }
   /** 4 từ của các bài trước cần ôn trong lượt này, số từ không tăng theo bài: 2 từ của bài ngay trước, 1 từ của 2-4 bài trước,
    * 1 từ của bài xa hơn; trong mỗi nhóm thì từ lần kiểm tra trước làm sai đứng đầu, rồi tới từ ít ôn nhất. Hai phần của bài ôn
-   * hai nửa khác nhau. Luyện tập và kiểm tra của cùng một lượt dùng chung 4 từ này. */
+   * hai nửa khác nhau. Từ mà bài này cũng dạy (nghĩa khác, như 站, 花, 笔) thì không lấy. Luyện tập và kiểm tra của cùng một lượt dùng chung 4 từ này. */
   function pickOld() {
     var seen = store('old') || {};
     var list = [];
-    for (var b = 1; b < NO; b += 1) (EXTRA.old[b] || []).forEach(function (o, i) { if (i % 2 === PART - 1) list.push({ w: o.word[0], far: NO - b }); });
+    var now = wordsOf(LEVELS[4]).map(function (w) { return w[0]; });
+    for (var b = 1; b < NO; b += 1) (EXTRA.old[b] || []).forEach(function (o, i) { if (i % 2 === PART - 1 && now.indexOf(o.word[0]) < 0) list.push({ w: o.word[0], far: NO - b }); });
     var score = function (x) { var y = seen[x.w] || [0, 0]; return y[1] ? -1 : y[0]; };
     list = shuffle(list).sort(function (a, b) { return score(a) - score(b); });
     var out = [];
