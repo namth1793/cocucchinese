@@ -908,4 +908,46 @@ async function updateDeLessonIntro() {
   await db.insert('migrations', { key, ranAt: new Date().toISOString() });
 }
 
-module.exports = { relogoLevelCovers, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+/**
+ * Xếp lại đề mục Ngữ pháp HSK 2 theo thứ tự 15 bài giáo trình, gom các điểm gần nhau (data/grammarHsk2.js). Chạy 1 lần.
+ * Bài đã có file giữ nguyên file, bài làm và mô tả; đề mục thừa chỉ xoá khi chưa có file nào; đề mục admin tự thêm
+ * hoặc đã đổi tên thì giữ, xếp xuống cuối.
+ */
+async function reorderGrammarHsk2() {
+  const { key, points, drop } = require('./data/grammarHsk2');
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const folder = (await db.findWhere('levels', (l) => l.grammarLevel === 2))[0];
+  if (!folder) return;
+  const lessons = await db.findWhere('lessons', (l) => l.levelId === folder.id);
+  const withPage = new Set((await db.all('htmlPages')).map((p) => p.lessonId));
+  const covers = require('./services/lessonCover');
+  const used = new Set();
+  let order = 0;
+  for (const { from, title, units, ...grammar } of points) {
+    const lesson = lessons.find((l) => from && (l.id === from || l.title === from)) || (title && lessons.find((l) => l.title === title));
+    if (!lesson && !title) continue;
+    order += 1;
+    const info = { ...((lesson && lesson.grammar) || {}), ...grammar, ...(units ? { units } : {}) };
+    const name = title || lesson.title;
+    const empty = !lesson || !withPage.has(lesson.id);
+    const patch = { order, title: name, grammar: info };
+    if (empty && info.example) patch.description = `${name} - ngữ pháp HSK 2. ${info.use}. Ví dụ: ${info.example} ${info.meaning}`;
+    if (!lesson) {
+      used.add((await db.insert('lessons', { levelId: folder.id, published: true, ...patch })).id);
+      continue;
+    }
+    used.add(lesson.id);
+    if (lesson.autoSeo && lesson.autoSeo.title) patch.autoSeo = { ...lesson.autoSeo, title: name };
+    await db.update('lessons', lesson.id, patch);
+    if (name !== lesson.title && covers.isAuto(lesson)) await covers.autoCover(lesson.id).catch((e) => console.error(`[migrate] ${key}: vẽ lại ảnh bìa lỗi:`, e.message));
+  }
+  let gone = 0;
+  for (const l of lessons.filter((x) => !used.has(x.id)).sort((a, b) => (a.order || 0) - (b.order || 0))) {
+    if (drop.includes(l.title) && !withPage.has(l.id)) { await db.remove('lessons', l.id); gone += 1; } else { order += 1; await db.update('lessons', l.id, { order }); }
+  }
+  access.invalidateFreeLessons();
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: còn ${order} đề mục, bỏ ${gone} đề mục trống`);
+}
+
+module.exports = { relogoLevelCovers, reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

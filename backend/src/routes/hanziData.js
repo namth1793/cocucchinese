@@ -9,6 +9,19 @@ const DATA_DIR = path.join(__dirname, '..', '..', 'node_modules', 'hanzi-writer-
 // Phục vụ dữ liệu thứ tự nét (gói hanzi-writer-data) qua chính backend thay vì
 // để trình duyệt gọi thẳng ra CDN jsdelivr — hoạt động cả khi máy không có
 // Internet hoặc mạng công ty/trường học chặn CDN ngoài.
+// Thư viện vẽ nét chữ cho thẻ từ mới trong file HTML (utils/hsk2Words.client.js), cũng lấy từ chính máy chủ này.
+const WRITER = path.join(__dirname, '..', '..', 'node_modules', 'hanzi-writer', 'dist', 'hanzi-writer.min.js');
+router.get('/writer.js', (req, res) => {
+  res.sendFile(WRITER, { maxAge: '7d' });
+});
+
+// Bộ thủ và cách nhớ của từng chữ (data/hanziNotes.json): { 电: ['日', 'rì', 'bộ Nhật', 'mặt trời', 'Phần khung là 日…', [nét của bộ thủ]] }.
+const NOTES = require('../data/hanziNotes.json');
+function noteOf(c) {
+  const [rad, how, strokes] = NOTES.chars[c] || [];
+  return rad ? [rad, NOTES.rad[rad][0], `bộ ${NOTES.rad[rad][1]}`, NOTES.rad[rad][2], how, strokes] : undefined;
+}
+
 // Nét của nhiều chữ trong một lần gọi (?chars=爱情结婚): thẻ từ mới của một bài có hơn 100 chữ, gọi từng chữ thì cả lớp
 // chung một wifi sẽ chạm giới hạn tần suất. Chữ không có dữ liệu thì bỏ qua.
 router.get('/', async (req, res) => {
@@ -16,8 +29,9 @@ router.get('/', async (req, res) => {
   const found = {};
   await Promise.all(chars.map(async (c) => {
     try {
-      const { strokes, medians } = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, `${c}.json`), 'utf-8'));
-      found[c] = { s: strokes, m: medians };
+      const { strokes, medians, radStrokes } = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, `${c}.json`), 'utf-8'));
+      const n = noteOf(c);
+      found[c] = { s: strokes, m: medians, r: (n && n[5]) || radStrokes, n: n && n.slice(0, 5) };
     } catch { /* không có dữ liệu nét */ }
   }));
   const body = Buffer.from(JSON.stringify(found));

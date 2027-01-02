@@ -44,3 +44,13 @@ test('mục "Bài giảng" tách ra khỏi bài, lấy riêng thì đủ từng 
     assert.strictEqual(await through(size, null, 0, '', deckOnly()), 'BAIGIANG'.repeat(900));
   }
 });
+
+test('Luyện tập gộp thành một mục, không còn "Lỗi hay nhầm"', async () => {
+  const page = "const SUBS={learn:[['gram','📐','Ngữ pháp'],['err','⚠️','Lỗi hay nhầm'],['cards','🃏','Thẻ']],"
+    + "practice:[['lis','🎧','1 · Nghe – chọn'],['cloze','✅','2 · Điền từ'],['tf','⌨️','3 · Đánh máy dịch'],['order','🔤','4 · Sắp xếp câu'],['match','🔗','5 · Ghép từ']],"
+    + "test:[['quiz','📝','Bài kiểm tra'],['weak','🔍','Lỗi hay nhầm']]};";
+  const out = [];
+  for await (const c of exposeState(Readable.from([Buffer.from(page)]), BAI_1, 3)) out.push(c);
+  const SUBS = new Function(`${Buffer.concat(out).toString('utf8')}return SUBS;`)();
+  assert.deepStrictEqual(Object.values(SUBS).map((l) => l.map((x) => x[0]).join()), ['gram,cards', 'flow', 'quiz,quiz2']);
+});

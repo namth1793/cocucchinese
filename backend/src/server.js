@@ -11,7 +11,7 @@ const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const access = require('./utils/access');
 const { seedIfEmpty } = require('./seed');
-const { updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, relogoLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { relogoLevelCovers, reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -191,7 +191,8 @@ async function start() {
     .then(rewriteExamPrep).catch((e) => console.error('[migrate] viết lại bài ôn thi vào 10, THPT lỗi:', e.message))
     .then(renameHsk4Lessons).catch((e) => console.error('[migrate] đổi tên bài HSK 4 lỗi:', e.message))
     .then(fixGarbledTitles).catch((e) => console.error('[migrate] sửa tên file bị lỗi chữ lỗi:', e.message))
-    .then(updateDeLessonIntro).catch((e) => console.error('[migrate] sửa giới thiệu bài 的 地 得 lỗi:', e.message));
+    .then(updateDeLessonIntro).catch((e) => console.error('[migrate] sửa giới thiệu bài 的 地 得 lỗi:', e.message))
+    .then(reorderGrammarHsk2).catch((e) => console.error('[migrate] xếp lại ngữ pháp HSK 2 lỗi:', e.message));
 }
 
 start();
