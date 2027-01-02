@@ -95,7 +95,10 @@
     "鱼": ["yú", "Ngư", "con cá"],
     "高": ["gāo", "Cao", "cao"],
     "耂": ["lǎo", "Lão", "người già"],
-    "覀": ["yà", "Á", "che đậy"]
+    "覀": ["yà", "Á", "che đậy"],
+    "疒": ["nè", "Nạch", "bệnh tật"],
+    "目": ["mù", "Mục", "mắt"],
+    "身": ["shēn", "Thân", "thân mình"]
   },
   "chars": {
     "就": ["尢", "Trái là 京 (kinh đô), phải là 尤. Đến kinh đô là thấy ngay “chính là” đây.", [8, 9, 10, 11]],
@@ -282,6 +285,15 @@
     "笑": ["⺮", "Trên là ⺮ (tre), dưới là 夭: cây tre nghiêng trong gió như người cười ngả nghiêng."],
     "考": ["耂", "Trên là 耂 (người già), dưới là 丂: người lớn tuổi ra đề thi cho người trẻ."],
     "要": ["覀", "Trên là 覀, dưới là 女 (con gái): cô gái nói ra thứ mình cần, mình muốn."],
-    "词": ["讠", "Trái là 讠 (lời nói), phải là 司: lời nói do nhiều từ ghép lại."]
+    "词": ["讠", "Trái là 讠 (lời nói), phải là 司: lời nói do nhiều từ ghép lại."],
+    "头": ["大", "Trên bên trái có hai chấm, còn lại giống 大 (to): cái đầu to có hai giọt mồ hôi."],
+    "疼": ["疒", "Ngoài là 疒 (bệnh tật), trong là 冬 (mùa đông): gặp lạnh là người bị đau."],
+    "常": ["巾", "Trên như mái nhà có 口, dưới là 巾 (khăn): cái khăn ngày nào cũng dùng là thường xuyên."],
+    "着": ["目", "Trên như phần đầu của 羊 (con dê), dưới là 目 (mắt): mắt đang nhìn theo con dê, việc đang tiếp diễn."],
+    "慢": ["忄", "Trái là 忄 (trái tim), phải là 曼: lòng thong thả nên làm gì cũng chậm."],
+    "药": ["艹", "Trên là 艹 (cỏ), dưới là 约: cây cỏ chữa bệnh là thuốc."],
+    "身": ["身", "Hình người mang bụng bầu nhìn nghiêng: thân mình."],
+    "体": ["亻", "Trái là 亻 (người), phải là 本 (gốc): cái gốc của con người là cơ thể."],
+    "最": ["曰", "Trên là 曰, dưới là 取 (lấy): lấy được cái đứng đầu là nhất.", [0, 1, 2, 3]]
   }
 }
