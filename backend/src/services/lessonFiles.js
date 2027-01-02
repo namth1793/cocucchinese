@@ -50,6 +50,15 @@ async function installReview(item) {
   return true;
 }
 
+/** Chừa chỗ cho bài chèn giữa khoá: các bài từ số `order` trở đi lùi một số. Chưa bài nào mang số đó thì thôi. */
+async function makeRoom({ levelId, order }) {
+  const at = new Map((await db.findWhere('lessons', (l) => l.levelId === levelId)).map((l) => [l.order, l]));
+  // Chỉ lùi dãy liền nhau, từ bài cuối lên: dừng giữa chừng rồi chạy lại cũng không có bài nào lùi hai lần.
+  const run = [];
+  for (let n = order; at.has(n); n += 1) run.unshift(at.get(n));
+  for (const l of run) await db.update('lessons', l.id, { order: l.order + 1 });
+}
+
 /** Thêm file mới vào bài rồi mới ẩn file cũ, nên học viên không lúc nào thấy bài trống. File cũ không bị xoá. */
 async function install(item) {
   if (item.exam) return installReview(item);
@@ -57,7 +66,10 @@ async function install(item) {
   // Bài mới (item.lesson): chỉ tạo khi khoá còn đó và file đã tải xong, để học viên không thấy bài trống.
   if (!exists && !(item.lesson && await db.find('levels', item.lesson.levelId))) return false;
   const html = await download(item);
-  if (!exists) await db.insert('lessons', { ...item.lesson, published: true });
+  if (!exists) {
+    if (item.makeRoom) await makeRoom(item.lesson);
+    await db.insert('lessons', { ...item.lesson, published: true });
+  }
   const siblings = await db.findWhere('htmlPages', (p) => p.lessonId === item.lessonId);
   if (item.replace) return replaceUploaded(item, siblings.find((p) => p.id === item.replace.id), html);
   // Khởi động dở dang lần trước: dùng lại trang đã tạo.
