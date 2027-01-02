@@ -177,6 +177,26 @@ async function shrinkLevelCovers() {
 }
 
 /**
+ * Bìa 4 khoá HSK 1-4 in logo cũ (quyển sách cam): thay bằng cùng ảnh đó với logo trang chủ, trong seed-assets/covers-logo
+ * (tên file = tên ảnh đang dùng). Chạy 1 lần, khoá đã đổi bìa khác thì bỏ qua; ảnh cũ giữ nguyên trên máy chủ.
+ */
+async function relogoLevelCovers() {
+  const key = 'level-covers-logo-v1';
+  if ((await db.findWhere('migrations', (m) => m.key === key))[0]) return;
+  const dir = path.join(__dirname, '..', 'seed-assets', 'covers-logo');
+  let done = 0;
+  for (const lv of await db.all('levels')) {
+    const file = path.basename(String(lv.coverUrl || ''));
+    if (!file || !fs.existsSync(path.join(dir, file))) continue;
+    const { url } = await storage.saveCover(fs.readFileSync(path.join(dir, file)), file, 'image/jpeg');
+    await db.update('levels', lv.id, { coverUrl: url });
+    done += 1;
+  }
+  await db.insert('migrations', { key, ranAt: new Date().toISOString() });
+  console.log(`[migrate] ${key}: đổi logo ${done} ảnh bìa`);
+}
+
+/**
  * Nạp 3 bài viết mở đầu cho Kho kiến thức (data/starterPosts.js) + ảnh đại diện + 2 chuyên mục.
  * Chạy 1 lần; bài đã có (trùng đường dẫn) thì bỏ qua; quản trị xoá bài sau đó thì không nạp lại.
  */
@@ -930,4 +950,4 @@ async function reorderGrammarHsk2() {
   console.log(`[migrate] ${key}: còn ${order} đề mục, bỏ ${gone} đề mục trống`);
 }
 
-module.exports = { reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };
+module.exports = { relogoLevelCovers, reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons };

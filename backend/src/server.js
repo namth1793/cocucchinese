@@ -11,7 +11,7 @@ const { requireAuth } = require('./middleware/auth');
 const db = require('./db');
 const access = require('./utils/access');
 const { seedIfEmpty } = require('./seed');
-const { reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
+const { relogoLevelCovers, reorderGrammarHsk2, updateDeLessonIntro, fixGarbledTitles, renameHsk4Lessons, seedHskk6Lessons, seedHskk6Exam, seedHsk6Set, seedHsk34Set, lockExamSets, rewriteExamPrep, renameBoyal, seedBoyaCourses, seedVietnameseCourse, seedWorkbooks, shrinkLevelCovers, moveCnnWriting, fixMisplacedExam, redrawLessonCovers, fillLessonCovers, seedGrammarFolders, refreshLessonSeo, fillLessonSeo, runMigrations, applyDefaultCovers, seedStarterPosts, seedTutoringPosts, seedTutoringAreaPosts, seedDailyPosts, applyPostEdits, renameDeLesson, retitleExamLessons } = require('./migrate');
 const storage = require('./storage');
 
 const app = express();
@@ -145,6 +145,7 @@ async function start() {
     await runMigrations();
     await applyDefaultCovers();
     await shrinkLevelCovers().catch((e) => console.error('[migrate] thu nhỏ ảnh bìa khoá lỗi:', e.message));
+    await relogoLevelCovers().catch((e) => console.error('[migrate] đổi logo ảnh bìa khoá lỗi:', e.message));
     await fixMisplacedExam().catch((e) => console.error('[migrate] chuyển phòng đề thi lỗi:', e.message));
     await moveCnnWriting().catch((e) => console.error('[migrate] chuyển bài luyện viết CNN lỗi:', e.message));
     // Trước khi nạp bài viết: các bài viết Easy Steps link tới từng bài đã tách.

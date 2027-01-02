@@ -41,6 +41,9 @@ const TIDY = fs.readFileSync(path.join(__dirname, 'hsk2Tidy.client.js'), 'utf8')
 const PHONE = fs.readFileSync(path.join(__dirname, 'phoneTidy.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 // Ẩn các câu ghi nguồn giọng đọc, video, hình (xem hideCredits.client.js).
 const CREDITS = fs.readFileSync(path.join(__dirname, 'hideCredits.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+// Một logo cho cả web: thay logo cũ trong file, thêm vào file chưa có (xem brandLogo.client.js). Chèn ĐẦU file để không thấy logo cũ nháy lên.
+const LOGO = `<script>${fs.readFileSync(path.join(__dirname, 'brandLogo.client.js'), 'utf8')
+  .replace('__MARK__', () => `data:image/webp;base64,${fs.readFileSync(path.join(__dirname, 'logoMark.webp')).toString('base64')}`)}</script>`;
 // LOOK: các script sửa cách trình bày. File ở mục "Ôn đề trước khi thi" giữ nguyên như bản tải lên nên không chèn phần này.
 const LOOK = `\n<script>${FIT}</script>\n<script>${WIDE}</script>\n<script>${SHOW}</script>\n<script>${STROKES}</script>\n<script>${HSK2}</script>\n<script>${EXTRA}</script>\n<script>${PRACTICE}</script>\n<script>${READ}</script>\n<script>${PHONE}</script>\n<script>${TIDY}</script>\n<script>${TEACH}</script>\n<script>${LESSON_TEST}</script>\n<script>${CREDITS}</script>`;
 const TAIL = `\n<script>${HANZI}</script>\n<script>${MORE}</script>\n<script>${SAME}</script>\n<script>${FLEX}</script>\n<script>${CLIENT}</script>\n<script>${TABS}</script>\n<script>${RESUME}</script>\n`;
@@ -93,7 +96,7 @@ function streamHtml(res, stream, head, { asIs = false, tail = '' } = {}) {
   return new Promise((resolve) => {
     res.set({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, private' });
     const out = openOutput(res);
-    const top = COPY_GUARD + HOOK + (head || '');
+    const top = COPY_GUARD + HOOK + LOGO + (head || '');
     let pending = []; // gom phần đầu file cho tới khi tìm được chỗ chèn
     const flushHead = (force) => {
       const buf = Buffer.concat(pending);
@@ -147,4 +150,4 @@ async function proxyHtml(res, url) {
   }
 }
 
-module.exports = { streamHtml, proxyHtml, bridgeScript };
+module.exports = { LOGO, streamHtml, proxyHtml, bridgeScript };
