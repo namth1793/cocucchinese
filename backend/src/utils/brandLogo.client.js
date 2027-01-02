@@ -83,6 +83,12 @@
   function run() {
     each(document, '.sb .brand', function (b) { if (b.nextSibling || document.readyState !== 'loading') sidebar(b); });
     each(document, '.sb>.logo', hsk4);
+    each(document, '.logo .mark', function (m) { // sách bài tập HSK 3 bài 2: chữ "HSK360›››" kèm dòng khẩu hiệu
+      var el = m.closest('.logo');
+      if (el.querySelector('.hsklg') || !/^hsk\s*360/i.test(text(m))) return;
+      el.textContent = '';
+      el.appendChild(box(document, true));
+    });
     each(document, '.logo,.brand', word);
     each(document, 'img', image);
   }
