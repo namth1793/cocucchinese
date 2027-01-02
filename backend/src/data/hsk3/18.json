@@ -1,0 +1,123 @@
+{
+"rad":{"耳":["ěr","Nhĩ","cái tai"],"又":["yòu","Hựu","bàn tay"],"见":["jiàn","Kiến","nhìn thấy"],"石":["shí","Thạch","đá"],"水":["shuǐ","Thuỷ","nước"],"业":["yè","Nghiệp","nghề nghiệp"],"戈":["gē","Qua","cái mác"],"尸":["shī","Thi","người ngồi, mái nhà"]},
+"chars":{
+"怎":["心","Trên là 乍, dưới là 心 (trái tim): trong lòng tự hỏi sao lại thế."],
+"节":["艹","Trên là 艹 (cây cỏ), dưới là 卩: cây chia ra từng đốt, một năm chia ra từng ngày lễ."],
+"联":["耳","Trái là 耳 (tai), phải là 关 (liên quan): tai nghe tin nhau để giữ mối liên hệ."],
+"欢":["欠","Trái là 又 (bàn tay), phải là 欠 (há miệng): vỗ tay, há miệng cười vui."],
+"概":["木","Trái là 木 (gỗ), phải là 既 (jì): thanh gỗ gạt ngang miệng đấu, đo áng chừng đại khái."],
+"阿":["阜","Trái là 阝 (gò đất, viết gọn của 阜), phải là 可: âm “a” đặt trước để gọi cho thân mật.",[0,1]],
+"姨":["女","Trái là 女 (phụ nữ), phải là 夷 (yí, cho âm đọc): người phụ nữ ngang tuổi mẹ là dì."],
+"叔":["又","Trái có 上 và 小, phải là 又 (bàn tay): trên bố có bác, người nhỏ tuổi hơn bố là chú."],
+"收":["攵","Trái là 丩, phải là 攵 (hành động của tay): đưa tay ra nhận lấy."],
+"总":["心","Trên như hai tay ôm 口, dưới là 心 (trái tim): gom hết vào lòng, lúc nào cũng vậy."],
+"见":["见","Trên là khung con mắt, dưới là hai chân 儿: người mở mắt nhìn thấy.",[0,1,2,3]],
+"矿":["石","Trái là 石 (đá), phải là 广 (guǎng, gần âm kuàng): đá quý nằm trong mỏ rộng."],
+"泉":["水","Trên là 白 (trắng trong), dưới là 水 (nước): nước trong vắt chảy ra là suối."],
+"水":["水","Giữa là dòng chính, hai bên là những giọt nước bắn ra.",[0,1,2,3]],
+"刚":["刂","Trái là 冈 (gāng, cho âm đọc), phải là 刂 (dao): dao vừa mới cắt xong."],
+"发":["又","Dưới có 又 (bàn tay), bên phải thêm một chấm: tay vừa ném đi là phát ra."],
+"久":["丿","Nét phẩy như người đi, nét mác kéo dài phía sau: bị níu lại rất lâu.",[0]],
+"只":["口","Trên là 口 (miệng), dưới là 八: chỉ có một cái miệng trên hai chân."],
+"期":["月","Trái là 其 (qí, gần âm qī), phải là 月 (mặt trăng): trăng tròn khuyết theo kỳ."],
+"毕":["比","Trên là 比 (bǐ, gần âm bì), dưới là 十 (mười): so đủ mười phần là xong."],
+"业":["业","Như hai cái cây lớn mọc trên mặt đất: gây dựng nên sự nghiệp.",[0,1,2,3,4]],
+"坚":["土","Trên có hai nét sổ và 又 (bàn tay), dưới là 土 (đất): tay nện đất cho chắc là kiên cố."],
+"持":["扌","Trái là 扌 (bàn tay), phải là 寺: tay nắm giữ không buông."],
+"成":["戈","Bên phải là 戈 (cái mác), trong là nét gập như chữ 丁 (dīng, gần âm chéng): cầm mác làm nên việc lớn."],
+"目":["目","Hình con mắt dựng đứng, hai nét ngang bên trong là con ngươi.",[0,1,2,3,4]],
+"标":["木","Trái là 木 (cây), phải là 示 (bày ra): cọc gỗ dựng lên làm dấu, làm mốc."],
+"展":["尸","Trên là 尸 (người nằm), dưới như tấm áo trải rộng: mở ra, phát triển."]
+},
+"old":[],
+"1":{
+"tran":[
+["叔叔，您想喝矿泉水吗？","Shūshu, nín xiǎng hē kuàngquánshuǐ ma?","Chú ơi, chú muốn uống nước khoáng không ạ?",["叔叔，您要喝矿泉水吗？","叔叔，你想喝矿泉水吗？"]],
+["我们大概下午三点到。","Wǒmen dàgài xiàwǔ sān diǎn dào.","Chúng tôi khoảng ba giờ chiều đến.",["我们大概下午三点能到。","我们下午大概三点到。"]],
+["我刚刚吃完早饭。","Wǒ gānggāng chīwán zǎofàn.","Tôi vừa mới ăn sáng xong.",["我刚吃完早饭。","我刚刚吃了早饭。","我刚刚吃过早饭。"]],
+["你打算怎样解决这个问题？","Nǐ dǎsuàn zěnyàng jiějué zhège wèntí?","Bạn định giải quyết vấn đề này như thế nào?",["你打算怎么解决这个问题？","这个问题你打算怎样解决？","这个问题你打算怎么解决？"]]
+],
+"cloze":[
+["我没看手机，现在_十点多吧。",["大概","终于","到处","真正"],"Wǒ méi kàn shǒujī, xiànzài ___ shí diǎn duō ba.","Tôi chưa xem điện thoại, bây giờ chắc khoảng hơn mười giờ."],
+["他是爸爸的弟弟，我应该叫他_。",["叔叔","阿姨","爷爷","哥哥"],"Tā shì bàba de dìdi, wǒ yīnggāi jiào tā ___.","Chú ấy là em trai của bố, tôi phải gọi là chú."],
+["_那个人是谁？我没看清楚。",["刚才","以后","明天","平时"],"___ nàge rén shì shéi? Wǒ méi kàn qīngchu.","Người lúc nãy là ai? Tôi không nhìn rõ."],
+["他上个月发的邮件，我昨天才_到。",["收","说","放","养"],"Tā shàng ge yuè fā de yóujiàn, wǒ zuótiān cái ___dào.","Email anh ấy gửi tháng trước, hôm qua tôi mới nhận được."]
+],
+"order":[
+["我 刚刚 才 知道 怎样 包 饺子","Wǒ|gānggāng|cái|zhīdào|zěnyàng|bāo|jiǎozi","。","Tôi vừa mới biết cách gói sủi cảo."],
+["这个 节日 大概 有 两千多年 的 历史","Zhège|jiérì|dàgài|yǒu|liǎng qiān duō nián|de|lìshǐ","。","Ngày lễ này có lịch sử khoảng hơn hai nghìn năm."],
+["阿姨 总 说起 你 小时候的 事","Āyí|zǒng|shuōqǐ|nǐ|xiǎoshíhou de|shì","。","Dì luôn nhắc đến chuyện hồi nhỏ của bạn."],
+["请 把 这瓶 矿泉水 拿给 叔叔","Qǐng|bǎ|zhè píng|kuàngquánshuǐ|ná gěi|shūshu","。","Xin hãy mang chai nước khoáng này cho chú."]
+],
+"ttran":[
+["我们明天在哪儿见面？","Wǒmen míngtiān zài nǎr jiànmiàn?","Ngày mai chúng ta gặp nhau ở đâu?",["明天我们在哪儿见面？","我们明天在哪里见面？","咱们明天在哪儿见面？","明天咱们在哪儿见面？","明天我们在哪里见面？"]],
+["我家附近有七八家小饭馆。","Wǒ jiā fùjìn yǒu qī bā jiā xiǎo fànguǎn.","Gần nhà tôi có bảy tám quán ăn nhỏ.",["我家附近有七八个小饭馆。"]],
+["他刚刚给我打了电话。","Tā gānggāng gěi wǒ dǎle diànhuà.","Anh ấy vừa mới gọi điện cho tôi.",["他刚给我打了电话。","他刚刚给我打电话了。","他刚刚打电话给我。","他刚刚给我打过电话。","他刚给我打电话了。"]],
+["刚才阿姨来过。","Gāngcái āyí láiguo.","Lúc nãy dì có đến.",["阿姨刚才来过。","刚才阿姨来了。","阿姨刚才来了。"]],
+["春节是我最喜欢的节日。","Chūnjié shì wǒ zuì xǐhuan de jiérì.","Tết là ngày lễ tôi thích nhất.",["我最喜欢的节日是春节。"]],
+["请您收下这个小礼物。","Qǐng nín shōuxià zhège xiǎo lǐwù.","Xin ông nhận món quà nhỏ này.",["请收下这个小礼物。","请您收下这份小礼物。","请您收下这件小礼物。","请你收下这个小礼物。"]],
+["他总说自己很忙。","Tā zǒng shuō zìjǐ hěn máng.","Anh ấy luôn nói mình rất bận.",["他总是说自己很忙。","他总说他很忙。"]],
+["从这儿到机场大概要一个小时。","Cóng zhèr dào jīchǎng dàgài yào yí ge xiǎoshí.","Từ đây đến sân bay mất khoảng một tiếng.",["从这里到机场大概要一个小时。","从这儿到机场大概需要一个小时。","从这儿去机场大概要一个小时。","从这里到机场大概需要一个小时。"]],
+["我买了两瓶矿泉水。","Wǒ mǎile liǎng píng kuàngquánshuǐ.","Tôi đã mua hai chai nước khoáng.",["我买了两瓶水。"]],
+["妈妈常常说起小时候的事。","Māma chángcháng shuōqǐ xiǎoshíhou de shì.","Mẹ thường nhắc đến chuyện hồi nhỏ.",["妈妈常说起小时候的事。","妈妈经常说起小时候的事。","妈妈常常说起小时候的事情。","妈妈经常说起小时候的事情。"]],
+["过节的时候，街上很热闹。","Guòjié de shíhou, jiē shang hěn rènao.","Vào dịp lễ, trên phố rất náo nhiệt.",["过节时，街上很热闹。","过节的时候街上非常热闹。"]],
+["我们班要开新年联欢会。","Wǒmen bān yào kāi xīnnián liánhuānhuì.","Lớp chúng tôi sắp tổ chức liên hoan năm mới.",["我们班要开新年联欢晚会。","我们班要开一个新年联欢会。"]],
+["班里有十五六个女生。","Bān lǐ yǒu shíwǔ-liù ge nǚshēng.","Trong lớp có mười lăm mười sáu nữ sinh.",["班上有十五六个女生。","班里有十五六名女生。"]],
+["你觉得刚才的考试难不难？","Nǐ juéde gāngcái de kǎoshì nán bu nán?","Bạn thấy bài thi lúc nãy có khó không?",["你觉得刚才的考试难吗？","刚才的考试你觉得难不难？","刚才的考试你觉得难吗？"]]
+],
+"tcloze":[
+["我们好久没_了，今天一定要多聊一会儿。",["见面","毕业","放学","出生"],"Wǒmen hǎojiǔ méi ___ le, jīntiān yídìng yào duō liáo yíhuìr.","Lâu lắm chúng ta không gặp nhau, hôm nay nhất định phải nói chuyện lâu một chút."],
+["你们国家的人_过新年？",["怎样","多少","哪里","为了"],"Nǐmen guójiā de rén ___ guò xīnnián?","Người nước bạn đón năm mới như thế nào?"],
+["对中国人来说，最重要的_是春节。",["节日","国家","季节","方向"],"Duì Zhōngguórén lái shuō, zuì zhòngyào de ___ shì Chūnjié.","Đối với người Trung Quốc, ngày lễ quan trọng nhất là Tết."],
+["爬山以前，记得多带几瓶_。",["矿泉水","词典","雨伞","照片"],"Pá shān yǐqián, jìde duō dài jǐ píng ___.","Trước khi leo núi, nhớ mang thêm mấy chai nước khoáng."],
+["那位_是我妈妈的同事，对我特别好。",["阿姨","邮件","国宝","夫妻"],"Nà wèi ___ shì wǒ māma de tóngshì, duì wǒ tèbié hǎo.","Dì ấy là đồng nghiệp của mẹ tôi, đối xử với tôi rất tốt."],
+["下雪了，教室里只来了三_个学生。",["四","一","七","九"],"Xià xuě le, jiàoshì lǐ zhǐ láile sān ___ ge xuésheng.","Tuyết rơi, trong lớp chỉ có ba bốn học sinh đến."],
+["老师常常说_你，说你非常努力。",["起","下","开","坐"],"Lǎoshī chángcháng shuō ___ nǐ, shuō nǐ fēicháng nǔlì.","Thầy giáo thường nhắc đến bạn, nói bạn rất chăm chỉ."],
+["他上个月_学会开车，开得还不太好。",["刚刚","刚才","到处","总是"],"Tā shàng ge yuè ___ xuéhuì kāi chē, kāi de hái bú tài hǎo.","Tháng trước anh ấy vừa mới học lái xe xong, lái vẫn chưa giỏi lắm."]
+]},
+"2":{
+"tran":[
+["只要你来，我就很高兴。","Zhǐyào nǐ lái, wǒ jiù hěn gāoxìng.","Chỉ cần bạn đến là tôi rất vui.",["只要你来，我就高兴。","只要你来，我就很开心。","只要你来了，我就很高兴。"]],
+["我们明天早上六点出发。","Wǒmen míngtiān zǎoshang liù diǎn chūfā.","Sáu giờ sáng mai chúng ta xuất phát.",["明天早上六点我们出发。","明天早上我们六点出发。","咱们明天早上六点出发。"]],
+["你是哪一年出生的？","Nǐ shì nǎ yì nián chūshēng de?","Bạn sinh năm nào?",["你哪一年出生？","你是哪年出生的？","你哪年出生？","你哪一年出生的？"]],
+["从今天起，我每天都要跑步。","Cóng jīntiān qǐ, wǒ měi tiān dōu yào pǎobù.","Từ hôm nay, ngày nào tôi cũng phải chạy bộ.",["从今天起我每天要跑步。","从今天开始，我每天都要跑步。","我从今天起每天都要跑步。"]]
+],
+"cloze":[
+["_有时间，我就去看奶奶。",["只要","只有","虽然","为了"],"___ yǒu shíjiān, wǒ jiù qù kàn nǎinai.","Chỉ cần có thời gian là tôi đi thăm bà."],
+["从那天_，他每天都来图书馆学习。",["起","上","下","出"],"Cóng nà tiān ___, tā měi tiān dōu lái túshūguǎn xuéxí.","Từ hôm đó, ngày nào cậu ấy cũng đến thư viện học."],
+["作业太多了，我今天_不了。",["完成","发生","见面","毕业"],"Zuòyè tài duō le, wǒ jīntiān ___ bu liǎo.","Bài tập nhiều quá, hôm nay tôi không thể hoàn thành."],
+["自己有了孩子以后，她才_妈妈有多累。",["懂得","坚持","发展","出发"],"Zìjǐ yǒule háizi yǐhòu, tā cái ___ māma yǒu duō lèi.","Sau khi có con, cô ấy mới hiểu mẹ vất vả thế nào."]
+],
+"order":[
+["只要 坚持 下去 就 一定 能 学会","Zhǐyào|jiānchí|xiàqu|jiù|yídìng|néng|xuéhuì","。","Chỉ cần kiên trì thì nhất định học được."],
+["我 终于 把 这个 学期的 作业 做完了","Wǒ|zhōngyú|bǎ|zhège|xuéqī de|zuòyè|zuòwán le","。","Cuối cùng tôi đã làm xong bài tập của học kỳ này."],
+["这 是 我 刚出生 时的 照片","Zhè|shì|wǒ|gāng chūshēng|shí de|zhàopiàn","。","Đây là tấm ảnh lúc tôi vừa mới sinh."],
+["他 比 过去 更 懂得 关心 别人","Tā|bǐ|guòqù|gèng|dǒngdé|guānxīn|biéren","。","Anh ấy biết quan tâm người khác hơn trước kia."]
+],
+"ttran":[
+["我哥哥去年大学毕业了。","Wǒ gēge qùnián dàxué bìyè le.","Năm ngoái anh trai tôi tốt nghiệp đại học rồi.",["去年我哥哥大学毕业了。","我哥哥去年从大学毕业了。","我的哥哥去年大学毕业了。"]],
+["下个学期你打算选什么课？","Xià ge xuéqī nǐ dǎsuàn xuǎn shénme kè?","Học kỳ sau bạn định chọn môn gì?",["你下个学期打算选什么课？","下学期你打算选什么课？","你下学期打算选什么课？"]],
+["昨天发生了一件奇怪的事。","Zuótiān fāshēngle yí jiàn qíguài de shì.","Hôm qua xảy ra một chuyện kỳ lạ.",["昨天发生了一件奇怪的事情。","昨天发生了一件很奇怪的事。"]],
+["只要努力，就能完成目标。","Zhǐyào nǔlì, jiù néng wánchéng mùbiāo.","Chỉ cần nỗ lực thì có thể hoàn thành mục tiêu.",["只要努力，就可以完成目标。","只要你努力，就能完成目标。","只要努力，就会完成目标。"]],
+["她坚持每天走路上班。","Tā jiānchí měi tiān zǒulù shàngbān.","Cô ấy kiên trì đi bộ đi làm mỗi ngày.",["她每天坚持走路上班。","她坚持每天走路去上班。","她每天坚持走路去上班。"]],
+["这座城市发展得很快。","Zhè zuò chéngshì fāzhǎn de hěn kuài.","Thành phố này phát triển rất nhanh.",["这个城市发展得很快。","这座城市发展得非常快。","这个城市发展得非常快。"]],
+["从下个星期起，图书馆十点关门。","Cóng xià ge xīngqī qǐ, túshūguǎn shí diǎn guānmén.","Từ tuần sau, thư viện đóng cửa lúc mười giờ.",["从下周起，图书馆十点关门。","从下星期起，图书馆十点关门。","从下个星期开始，图书馆十点关门。","图书馆从下个星期起十点关门。"]],
+["过去这里没有地铁。","Guòqù zhèlǐ méiyǒu dìtiě.","Trước kia ở đây không có tàu điện ngầm.",["这里过去没有地铁。","以前这里没有地铁。","过去这儿没有地铁。","这里以前没有地铁。"]],
+["我刚到家就下雨了。","Wǒ gāng dào jiā jiù xià yǔ le.","Tôi vừa về đến nhà thì trời mưa.",["我刚到家，就下雨了。","我一到家就下雨了。","我刚刚到家就下雨了。","我刚回到家就下雨了。"]],
+["我现在才懂得时间很重要。","Wǒ xiànzài cái dǒngdé shíjiān hěn zhòngyào.","Bây giờ tôi mới hiểu thời gian rất quan trọng.",["现在我才懂得时间很重要。","我现在才懂时间很重要。","我现在才知道时间很重要。"]],
+["他的女儿是春天出生的。","Tā de nǚ'ér shì chūntiān chūshēng de.","Con gái anh ấy sinh vào mùa xuân.",["他女儿是春天出生的。","他的女儿是在春天出生的。","他女儿是在春天出生的。"]],
+["毕业后不久，他就结婚了。","Bìyè hòu bùjiǔ, tā jiù jiéhūn le.","Tốt nghiệp không lâu, anh ấy đã kết hôn.",["毕业不久，他就结婚了。","毕业以后不久，他就结婚了。","他毕业后不久就结婚了。","他毕业不久就结婚了。"]],
+["只要天气好，我们就去爬山。","Zhǐyào tiānqì hǎo, wǒmen jiù qù pá shān.","Chỉ cần thời tiết đẹp là chúng tôi đi leo núi.",["只要天气好，我们就爬山。","只要天气好，咱们就去爬山。","只要天气很好，我们就去爬山。"]],
+["你今年的目标是什么？","Nǐ jīnnián de mùbiāo shì shénme?","Mục tiêu năm nay của bạn là gì?",["今年你的目标是什么？","你今年有什么目标？"]]
+],
+"tcloze":[
+["飞机十点起飞，我们七点就得_。",["出发","出生","发生","毕业"],"Fēijī shí diǎn qǐfēi, wǒmen qī diǎn jiù děi ___.","Máy bay cất cánh lúc mười giờ, bảy giờ chúng ta đã phải xuất phát."],
+["前面_什么事了？怎么那么多人？",["发生","发展","出生","出发"],"Qiánmiàn ___ shénme shì le? Zěnme nàme duō rén?","Phía trước xảy ra chuyện gì vậy? Sao nhiều người thế?"],
+["学外语不能学两天休息三天，一定要_。",["坚持","同意","害怕","出生"],"Xué wàiyǔ bù néng xué liǎng tiān xiūxi sān tiān, yídìng yào ___.","Học ngoại ngữ không thể học hai ngày nghỉ ba ngày, nhất định phải kiên trì."],
+["还有两个月，这个_就要结束了。",["学期","目标","国家","楼梯"],"Hái yǒu liǎng ge yuè, zhège ___ jiù yào jiéshù le.","Còn hai tháng nữa là học kỳ này kết thúc."],
+["他_来我们班，还不认识大家。",["刚","总","更","最"],"Tā ___ lái wǒmen bān, hái bú rènshi dàjiā.","Cậu ấy vừa đến lớp chúng tôi, vẫn chưa quen mọi người."],
+["他每天练习跑步，_是参加世界运动会。",["目标","学期","节日","过去"],"Tā měi tiān liànxí pǎobù, ___ shì cānjiā shìjiè yùndònghuì.","Ngày nào anh ấy cũng tập chạy, mục tiêu là tham gia đại hội thể thao thế giới."],
+["这几年中国的高铁_得特别快。",["发展","发生","出发","毕业"],"Zhè jǐ nián Zhōngguó de gāotiě ___ de tèbié kuài.","Mấy năm nay tàu cao tốc Trung Quốc phát triển đặc biệt nhanh."],
+["我_不爱运动，现在每天都去打球。",["过去","以后","不久","到处"],"Wǒ ___ bú ài yùndòng, xiànzài měi tiān dōu qù dǎ qiú.","Trước kia tôi không thích thể thao, bây giờ ngày nào cũng đi chơi bóng."]
+]}
+}

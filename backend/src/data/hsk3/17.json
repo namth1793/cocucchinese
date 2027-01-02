@@ -1,0 +1,135 @@
+{
+"rad":{"见":["jiàn","Kiến","nhìn thấy"],"耳":["ěr","Nhĩ","cái tai"],"尸":["shī","Thi","người ngồi, mái nhà"],"用":["yòng","Dụng","dùng"],"十":["shí","Thập","số mười"],"隹":["zhuī","Chuy","chim đuôi ngắn"]},
+"chars":{
+"向":["口","Như ngôi nhà có ô cửa 口: cửa nhà quay về hướng nào."],
+"梯":["木","Trái là 木 (gỗ), phải là 弟 (dì, gần âm tī): thang gỗ từng bậc."],
+"害":["宀","Trên là 宀 (mái nhà), dưới có 口 (miệng): lời xấu từ trong nhà gây hại."],
+"怕":["忄","Trái là 忄 (lòng), phải là 白 (bái, trắng): sợ đến trắng bệch mặt mày."],
+"见":["见","Trên là khung con mắt, dưới là hai chân 儿: người mở mắt nhìn thấy.",[0,1,2,3]],
+"聪":["耳","Trái là 耳 (tai), phải là 总 (có 心, trái tim): tai nghe, lòng hiểu là thông minh."],
+"明":["日","Trái là 日 (mặt trời), phải là 月 (mặt trăng): có cả hai thì sáng."],
+"认":["讠","Trái là 讠 (lời nói), phải là 人 (rén, gần âm rèn): gọi được tên là nhận ra người."],
+"到":["刂","Trái là 至 (đến), phải là 刂 (dao, dāo cho âm đọc): đã đến nơi."],
+"处":["夂","Trái là 夂 (bước chân) kéo dài, phải là 卜: chân bước tới nơi nào đó."],
+"继":["纟","Trái là 纟 (sợi tơ), phải có 米 trong góc: nối sợi tơ cho dài tiếp."],
+"续":["纟","Trái là 纟 (sợi tơ), phải là 卖: sợi tơ nối liền không đứt."],
+"同":["口","Khung 冂 ở ngoài, trong có 一 và 口 (miệng): mọi người chung một mái, nói cùng một lời."],
+"屋":["尸","Trên là 尸 (như mái nhà), dưới là 至 (đến): nơi về đến để ở là căn phòng."],
+"关":["八","Trên là hai chấm 丷, dưới là 天: như cánh cửa khép lại, đóng."],
+"天":["大","Trên là nét 一, dưới là 大 (người dang tay): thứ ở trên đầu người là trời."],
+"留":["田","Trên là 卯 biến dạng, dưới là 田 (ruộng): ở lại giữ ruộng."],
+"家":["宀","Trên là 宀 (mái nhà), dưới là 豕 (con lợn): nhà xưa nuôi lợn dưới mái."],
+"如":["女","Trái là 女 (con gái), phải là 口 (miệng): cô gái nói “giống như, ví như”."],
+"查":["木","Trên là 木 (cây), dưới là 旦: xem kỹ từng cái cây là tra, kiểm tra."],
+"用":["用","Hình cái thùng gỗ có đai ngang, đồ dùng hằng ngày.",[0,1,2,3,4]],
+"容":["宀","Trên là 宀 (mái nhà), dưới là 谷 (thung lũng): rộng như nhà, như thung lũng thì chứa được nhiều."],
+"易":["日","Trên là 日 (mặt trời), dưới là 勿: nắng toả xuống dễ dàng."],
+"答":["⺮","Trên là ⺮ (tre), dưới là 合 (hợp): viết câu trả lời cho khớp lên thẻ tre."],
+"方":["方","Một chấm ở trên, dưới là 万 (vạn): một điểm toả đi vạn phương.",[0,1,2,3]],
+"只":["口","Trên là 口 (miệng), dưới là 八: chỉ có một cái miệng trên hai chân."],
+"真":["十","Trên là 十, giữa là khung mắt 目, dưới là hai chân: mười mắt cùng nhìn thì là thật.",[0,1]],
+"难":["隹","Trái là 又 (bàn tay), phải là 隹 (con chim): dùng tay bắt chim thật là khó.",[2,3,4,5,6,7,8,9]]
+},
+"old":[
+{"word":["害怕","hàipà","sợ, sợ hãi"],"cloze":["别_，医生只是看看你的耳朵。",["害怕","同意","继续","回答"],"Bié ___, yīshēng zhǐshì kànkan nǐ de ěrduo.","Đừng sợ, bác sĩ chỉ xem tai con thôi."],"tran":["小时候我很害怕狗。","Xiǎoshíhou wǒ hěn hàipà gǒu.","Hồi nhỏ tôi rất sợ chó.",["我小时候很害怕狗。","小时候我很怕狗。","我小时候很怕狗。","小时候我非常怕狗。"]]},
+{"word":["生气","shēngqì","giận, tức giận"],"cloze":["我忘了她的生日，她很_。",["生气","容易","有用","常见"],"Wǒ wàngle tā de shēngrì, tā hěn ___.","Tôi quên sinh nhật cô ấy, cô ấy rất giận."],"tran":["爸爸为什么生气了？","Bàba wèishénme shēngqì le?","Vì sao bố giận rồi?",["爸爸怎么生气了？","为什么爸爸生气了？","爸爸为什么生气？"]]},
+{"word":["聪明","cōngmíng","thông minh"],"cloze":["这只小狗很_，自己会开门。",["聪明","新鲜","容易","着急"],"Zhè zhī xiǎogǒu hěn ___, zìjǐ huì kāimén.","Chú chó con này rất thông minh, tự biết mở cửa."],"tran":["弟弟比哥哥更聪明。","Dìdi bǐ gēge gèng cōngmíng.","Em trai còn thông minh hơn anh trai.",["弟弟比哥哥还聪明。","弟弟比哥哥聪明。"]]},
+{"word":["认为","rènwéi","cho rằng, nhận thấy"],"cloze":["我_你说得很对。",["认为","经过","变成","查"],"Wǒ ___ nǐ shuō de hěn duì.","Tôi cho rằng bạn nói rất đúng."],"tran":["你认为哪个更好？","Nǐ rènwéi nǎge gèng hǎo?","Bạn cho rằng cái nào tốt hơn?",["你觉得哪个更好？","你认为哪一个更好？","你觉得哪一个更好？","你认为哪个比较好？"]]},
+{"word":["继续","jìxù","tiếp tục"],"cloze":["大家休息好了，我们_爬山吧。",["继续","到处","几乎","常见"],"Dàjiā xiūxi hǎo le, wǒmen ___ pá shān ba.","Mọi người nghỉ xong rồi, chúng ta tiếp tục leo núi nhé."],"tran":["明天我们继续练习。","Míngtiān wǒmen jìxù liànxí.","Ngày mai chúng ta tiếp tục luyện tập.",["我们明天继续练习。","明天咱们继续练习。","咱们明天继续练习。"]]},
+{"word":["同意","tóngyì","đồng ý"],"cloze":["如果你_，我们就买这辆车。",["同意","害怕","放学","生气"],"Rúguǒ nǐ ___, wǒmen jiù mǎi zhè liàng chē.","Nếu bạn đồng ý thì chúng ta mua chiếc xe này."],"tran":["他们都同意你的主意。","Tāmen dōu tóngyì nǐ de zhǔyi.","Họ đều đồng ý với ý kiến của bạn.",["他们都同意你的意见。","他们都同意你的想法。"]]},
+{"word":["回答","huídá","trả lời"],"cloze":["这个问题很难，没有人能_。",["回答","放学","生气","留学"],"Zhège wèntí hěn nán, méiyǒu rén néng ___.","Câu hỏi này rất khó, không ai trả lời được."],"tran":["请用中文回答我的问题。","Qǐng yòng Zhōngwén huídá wǒ de wèntí.","Xin hãy trả lời câu hỏi của tôi bằng tiếng Trung.",["请用汉语回答我的问题。","请你用中文回答我的问题。","请你用汉语回答我的问题。"]]},
+{"word":["容易","róngyì","dễ, dễ dàng"],"cloze":["做蛋糕看起来难，其实很_。",["容易","脏","饱","生气"],"Zuò dàngāo kàn qǐlai nán, qíshí hěn ___.","Làm bánh kem trông thì khó, thực ra rất dễ."],"tran":["你觉得学开车容易吗？","Nǐ juéde xué kāi chē róngyì ma?","Bạn thấy học lái xe có dễ không?",["你觉得学开车容易不容易？","你觉得学习开车容易吗？"]]},
+{"word":["国家","guójiā","quốc gia, đất nước"],"cloze":["中国是一个历史很长的_。",["国家","方向","声音","季节"],"Zhōngguó shì yí ge lìshǐ hěn cháng de ___.","Trung Quốc là một quốc gia có lịch sử rất lâu dài."],"tran":["世界上有多少个国家？","Shìjiè shang yǒu duōshao ge guójiā?","Trên thế giới có bao nhiêu quốc gia?",["世界上有多少国家？","全世界有多少个国家？"]]},
+{"word":["有用","yǒuyòng","hữu ích"],"cloze":["这些笔记很_，考试以前我要再看看。",["有用","生气","害怕","聪明"],"Zhèxiē bǐjì hěn ___, kǎoshì yǐqián wǒ yào zài kànkan.","Những ghi chép này rất hữu ích, trước khi thi tôi phải xem lại."],"tran":["这个网站对我很有用。","Zhège wǎngzhàn duì wǒ hěn yǒuyòng.","Trang web này rất hữu ích đối với tôi.",["这个网站对我来说很有用。","这个网站对我非常有用。"]]}
+],
+"1":{
+"tran":[
+["他向我走过来了。","Tā xiàng wǒ zǒu guòlai le.","Anh ấy đi lại phía tôi rồi.",["他向我走来了。","他向我这边走过来了。"]],
+["你不是不吃肉吗？","Nǐ bú shì bù chī ròu ma?","Chẳng phải bạn không ăn thịt sao?"],
+["我妹妹害怕坐飞机。","Wǒ mèimei hàipà zuò fēijī.","Em gái tôi sợ đi máy bay.",["我妹妹怕坐飞机。","我的妹妹害怕坐飞机。","我的妹妹怕坐飞机。"]],
+["别生气了，我知道错了。","Bié shēngqì le, wǒ zhīdào cuò le.","Đừng giận nữa, tôi biết sai rồi.",["别生气了，我知道我错了。","你别生气了，我知道错了。","不要生气了，我知道错了。"]]
+],
+"cloze":[
+["晚上一个人在家，我有点儿_。",["害怕","同意","聪明","常见"],"Wǎnshang yí ge rén zài jiā, wǒ yǒudiǎnr ___.","Buổi tối ở nhà một mình, tôi hơi sợ."],
+["他_我们借了一把雨伞。",["向","把","被","比"],"Tā ___ wǒmen jièle yì bǎ yǔsǎn.","Anh ấy mượn chúng tôi một chiếc ô."],
+["你不是会开车_？怎么还坐地铁？",["吗","呢","吧","啊"],"Nǐ bú shì huì kāi chē ___? Zěnme hái zuò dìtiě?","Chẳng phải bạn biết lái xe sao? Sao vẫn đi tàu điện ngầm?"],
+["雨太大了，比赛不能_了。",["继续","害怕","认为","同意"],"Yǔ tài dà le, bǐsài bù néng ___ le.","Mưa to quá, trận đấu không thể tiếp tục được nữa."]
+],
+"order":[
+["你 不是 最 喜欢 吃 面条 吗","Nǐ|bú shì|zuì|xǐhuan|chī|miàntiáo|ma","？","Chẳng phải bạn thích ăn mì nhất sao?"],
+["我 想 向 你 借 一本 词典","Wǒ|xiǎng|xiàng|nǐ|jiè|yì běn|cídiǎn","。","Tôi muốn mượn bạn một quyển từ điển."],
+["我 把 他的 名字 写 错 了","Wǒ|bǎ|tā de|míngzi|xiě|cuò|le","。","Tôi viết sai tên của anh ấy rồi."],
+["他 认为 自己 一点儿 也 没 错","Tā|rènwéi|zìjǐ|yìdiǎnr|yě|méi|cuò","。","Anh ấy cho rằng mình không sai chút nào."]
+],
+"ttran":[
+["过了马路以后，再向右走。","Guòle mǎlù yǐhòu, zài xiàng yòu zǒu.","Sau khi qua đường thì đi tiếp về bên phải.",["过了马路后，再向右走。","过马路以后，再向右走。","过了马路以后再往右走。","过马路后，再向右走。"]],
+["你不是去上海了吗？怎么在这儿？","Nǐ bú shì qù Shànghǎi le ma? Zěnme zài zhèr?","Chẳng phải bạn đi Thượng Hải rồi sao? Sao lại ở đây?",["你不是去上海了吗？怎么在这里？","你不是去上海了吗？怎么还在这儿？","你不是去上海了吗？怎么会在这儿？"]],
+["爸爸不同意我养狗。","Bàba bù tóngyì wǒ yǎng gǒu.","Bố không đồng ý cho tôi nuôi chó.",["爸爸不同意让我养狗。","我爸爸不同意我养狗。"]],
+["这种花在南方很常见。","Zhè zhǒng huā zài nánfāng hěn chángjiàn.","Loài hoa này rất thường thấy ở miền Nam.",["在南方，这种花很常见。","这种花在南方非常常见。"]],
+["这个孩子又聪明又可爱。","Zhège háizi yòu cōngmíng yòu kě'ài.","Đứa bé này vừa thông minh vừa đáng yêu.",["这孩子又聪明又可爱。"]],
+["我认为这个办法不错。","Wǒ rènwéi zhège bànfǎ búcuò.","Tôi cho rằng cách này không tồi.",["我觉得这个办法不错。","我认为这个方法不错。","我觉得这个方法不错。","我认为这个办法很不错。"]],
+["休息十分钟以后，我们继续上课。","Xiūxi shí fēnzhōng yǐhòu, wǒmen jìxù shàngkè.","Sau khi nghỉ mười phút, chúng ta tiếp tục học.",["休息十分钟后，我们继续上课。","我们休息十分钟以后继续上课。","休息十分钟以后，咱们继续上课。"]],
+["这个屋子里没有空调。","Zhège wūzi lǐ méiyǒu kōngtiáo.","Trong căn phòng này không có điều hoà.",["这个房间里没有空调。","这间屋子里没有空调。","这个屋子没有空调。","这个屋子里没空调。"]],
+["电梯坏了，我们走楼梯吧。","Diàntī huài le, wǒmen zǒu lóutī ba.","Thang máy hỏng rồi, chúng ta đi cầu thang bộ đi.",["电梯坏了，咱们走楼梯吧。"]],
+["街上到处都是人。","Jiē shang dàochù dōu shì rén.","Trên phố khắp nơi đều là người.",["大街上到处都是人。","街上到处是人。"]],
+["他很聪明，可不太努力。","Tā hěn cōngmíng, kě bú tài nǔlì.","Cậu ấy rất thông minh nhưng không chăm chỉ lắm.",["他很聪明，可是不太努力。","他很聪明，但是不太努力。","他很聪明，可他不太努力。","他虽然很聪明，但是不太努力。"]],
+["我喜欢看跟历史有关的书。","Wǒ xǐhuan kàn gēn lìshǐ yǒuguān de shū.","Tôi thích đọc sách có liên quan đến lịch sử.",["我喜欢看和历史有关的书。","我喜欢看跟历史有关系的书。","我喜欢读跟历史有关的书。","我喜欢看关于历史的书。","我喜欢看有关历史的书。"]],
+["你写错了两个字。","Nǐ xiěcuòle liǎng ge zì.","Bạn viết sai hai chữ rồi.",["你有两个字写错了。","你写错两个字了。","你把两个字写错了。"]],
+["老师生气的时候不说话。","Lǎoshī shēngqì de shíhou bù shuōhuà.","Khi thầy giáo giận, thầy không nói gì.",["老师生气时不说话。","老师生气的时候，他不说话。","老师生气的时候什么也不说。"]]
+],
+"tcloze":[
+["对不起，我打_电话了。",["错","完","饱","坏"],"Duìbuqǐ, wǒ dǎ ___ diànhuà le.","Xin lỗi, tôi gọi nhầm số rồi."],
+["我_都找过了，还是没看见那只猫。",["到处","一共","越来越","正在"],"Wǒ ___ dōu zhǎoguo le, háishi méi kànjiàn nà zhī māo.","Tôi đã tìm khắp nơi rồi mà vẫn không thấy con mèo đó."],
+["只学了一个月就能说汉语，他真_！",["聪明","常见","生气","干净"],"Zhǐ xuéle yí ge yuè jiù néng shuō Hànyǔ, tā zhēn ___!","Mới học một tháng đã nói được tiếng Trung, cậu ấy thông minh thật!"],
+["我想去外地工作，可爸爸妈妈不_。",["同意","检查","打扫","练习"],"Wǒ xiǎng qù wàidì gōngzuò, kě bàba māma bù ___.","Tôi muốn đi nơi khác làm việc nhưng bố mẹ không đồng ý."],
+["他总是迟到，经理很_。",["生气","常见","健康","聪明"],"Tā zǒngshì chídào, jīnglǐ hěn ___.","Anh ấy lúc nào cũng đến muộn, giám đốc rất bực."],
+["很多人_，健康比钱更重要。",["认为","变成","离开","参加"],"Hěn duō rén ___, jiànkāng bǐ qián gèng zhòngyào.","Nhiều người cho rằng sức khoẻ quan trọng hơn tiền."],
+["他不坐电梯，每天走_上五楼。",["楼梯","马路","地铁","楼层"],"Tā bú zuò diàntī, měi tiān zǒu ___ shàng wǔ lóu.","Anh ấy không đi thang máy, mỗi ngày đi cầu thang bộ lên tầng năm."],
+["这个新闻跟我们学校_，大家都在看。",["有关","常见","以外","一共"],"Zhège xīnwén gēn wǒmen xuéxiào ___, dàjiā dōu zài kàn.","Tin này có liên quan đến trường chúng tôi, mọi người đều đang xem."]
+]},
+"2":{
+"tran":[
+["这本词典很有用。","Zhè běn cídiǎn hěn yǒuyòng.","Cuốn từ điển này rất hữu ích.",["这本词典非常有用。"]],
+["只有多练习，才能说好中文。","Zhǐyǒu duō liànxí, cái néng shuōhǎo Zhōngwén.","Chỉ có luyện tập nhiều mới nói tốt tiếng Trung được.",["只有多练习，才能说好汉语。","只有多练习，才能把中文说好。","只有多练习，才能把汉语说好。"]],
+["你去过哪些国家？","Nǐ qùguo nǎxiē guójiā?","Bạn từng đến những nước nào?",["你去过哪些国？","你都去过哪些国家？","哪些国家你去过？"]],
+["她明年想去中国留学。","Tā míngnián xiǎng qù Zhōngguó liúxué.","Năm sau cô ấy muốn đi Trung Quốc du học.",["明年她想去中国留学。","她明年想到中国留学。","她想明年去中国留学。"]]
+],
+"cloze":[
+["_认真复习，才能考出好成绩。",["只有","只是","除了","虽然"],"___ rènzhēn fùxí, cái néng kǎochū hǎo chéngjì.","Chỉ có ôn tập nghiêm túc mới thi được kết quả tốt."],
+["南方有很多好吃的水果，_香蕉、西瓜。",["比如","如果","根据","关于"],"Nánfāng yǒu hěn duō hǎochī de shuǐguǒ, ___ xiāngjiāo, xīguā.","Miền Nam có rất nhiều trái cây ngon, ví dụ như chuối, dưa hấu."],
+["弟弟不想写作业，_不想看书。",["更","最","太","挺"],"Dìdi bù xiǎng xiě zuòyè, ___ bù xiǎng kàn shū.","Em trai không muốn làm bài tập, càng không muốn đọc sách."],
+["飞机要起飞了，你的手机_了吗？",["关机","开花","开会","出院"],"Fēijī yào qǐfēi le, nǐ de shǒujī ___ le ma?","Máy bay sắp cất cánh rồi, điện thoại của bạn tắt máy chưa?"]
+],
+"order":[
+["他 比 我 更 了解 这个 国家","Tā|bǐ|wǒ|gèng|liǎojiě|zhège|guójiā","。","Anh ấy hiểu rõ đất nước này hơn tôi."],
+["只有 认真的 人 才 不会 出错","Zhǐyǒu|rènzhēn de|rén|cái|bú huì|chūcuò","。","Chỉ có người cẩn thận mới không mắc lỗi."],
+["汉语 比 我 想的 容易 多了","Hànyǔ|bǐ|wǒ|xiǎng de|róngyì|duō le","。","Tiếng Trung dễ hơn tôi nghĩ nhiều."],
+["请 把 查到的 电话 告诉 我","Qǐng|bǎ|chádào de|diànhuà|gàosu|wǒ","。","Xin hãy cho tôi biết số điện thoại bạn tra được."]
+],
+"ttran":[
+["上课的时候，请关机。","Shàngkè de shíhou, qǐng guānjī.","Trong giờ học, xin hãy tắt máy.",["上课时请关机。","上课的时候请关手机。","上课的时候请把手机关机。"]],
+["前天我去医院看病了。","Qiántiān wǒ qù yīyuàn kànbìng le.","Hôm kia tôi đi bệnh viện khám bệnh.",["我前天去医院看病了。","前天我去医院看了病。"]],
+["老师的问题我回答不出来。","Lǎoshī de wèntí wǒ huídá bu chūlái.","Câu hỏi của thầy giáo tôi không trả lời được.",["我回答不出来老师的问题。","老师的问题我回答不了。","我回答不了老师的问题。","老师的问题，我不会回答。","我不会回答老师的问题。"]],
+["汉字不容易写，可是很有意思。","Hànzì bù róngyì xiě, kěshì hěn yǒu yìsi.","Chữ Hán không dễ viết nhưng rất thú vị.",["汉字不容易写，但是很有意思。","汉字不容易写，可很有意思。","写汉字不容易，可是很有意思。","写汉字不容易，但是很有意思。"]],
+["我上网查一下明天的天气。","Wǒ shàngwǎng chá yíxià míngtiān de tiānqì.","Tôi lên mạng tra thời tiết ngày mai một chút.",["我上网查查明天的天气。","我上网查一查明天的天气。","我在网上查一下明天的天气。"]],
+["他喜欢唱歌，更喜欢跳舞。","Tā xǐhuan chàng gē, gèng xǐhuan tiàowǔ.","Anh ấy thích hát, càng thích nhảy hơn.",["他喜欢唱歌，但是更喜欢跳舞。"]],
+["只有他同意，我们才能去。","Zhǐyǒu tā tóngyì, wǒmen cái néng qù.","Chỉ khi anh ấy đồng ý, chúng tôi mới được đi.",["只有他同意，我们才可以去。","只有他同意了，我们才能去。"]],
+["这个方向不对，我们走错了。","Zhège fāngxiàng bú duì, wǒmen zǒucuò le.","Hướng này không đúng, chúng ta đi nhầm rồi.",["方向不对，我们走错了。","这个方向错了，我们走错了。","这个方向不对，咱们走错了。","这个方向不对，我们走错路了。"]],
+["谁能帮我解决这个难题？","Shéi néng bāng wǒ jiějué zhège nántí?","Ai có thể giúp tôi giải quyết vấn đề nan giải này?",["谁可以帮我解决这个难题？"]],
+["真正的朋友会关心你。","Zhēnzhèng de péngyou huì guānxīn nǐ.","Người bạn thật sự sẽ quan tâm đến bạn.",["真正的朋友会关心你的。"]],
+["有的国家夏天很短。","Yǒu de guójiā xiàtiān hěn duǎn.","Có nước mùa hè rất ngắn.",["有些国家夏天很短。","有的国家的夏天很短。","有些国家的夏天很短。"]],
+["我喜欢很多运动，比如跑步、游泳。","Wǒ xǐhuan hěn duō yùndòng, bǐrú pǎobù, yóuyǒng.","Tôi thích nhiều môn thể thao, ví dụ như chạy bộ, bơi lội.",["我喜欢很多运动，比如跑步和游泳。","很多运动我都喜欢，比如跑步、游泳。"]],
+["这些方法对学习汉语很有用。","Zhèxiē fāngfǎ duì xuéxí Hànyǔ hěn yǒuyòng.","Những phương pháp này rất hữu ích cho việc học tiếng Trung.",["这些方法对学汉语很有用。","这些方法对学习中文很有用。","这些方法对学中文很有用。","这些方法对学习汉语非常有用。"]],
+["在外国留学不是容易的事。","Zài wàiguó liúxué bú shì róngyì de shì.","Du học ở nước ngoài không phải là chuyện dễ.",["在外国留学不是一件容易的事。","在国外留学不是容易的事。","在国外留学不是一件容易的事。","在外国留学不是容易的事情。"]]
+],
+"tcloze":[
+["别问我，这个问题我也不会_。",["回答","到处","关机","留学"],"Bié wèn wǒ, zhège wèntí wǒ yě bú huì ___.","Đừng hỏi tôi, câu này tôi cũng không biết trả lời."],
+["不认识这个词的话，可以_一下词典。",["查","骑","唱","加"],"Bú rènshi zhège cí dehuà, kěyǐ ___ yíxià cídiǎn.","Nếu không biết từ này thì có thể tra từ điển."],
+["他去过很多_，会说三种外语。",["国家","方向","楼梯","盘子"],"Tā qùguo hěn duō ___, huì shuō sān zhǒng wàiyǔ.","Anh ấy đã đến nhiều nước, biết nói ba thứ tiếng."],
+["今天是星期三，_是星期一。",["前天","明天","昨天","后天"],"Jīntiān shì xīngqīsān, ___ shì xīngqīyī.","Hôm nay là thứ Tư, hôm kia là thứ Hai."],
+["地铁站在哪个_？我找不到了。",["方向","国家","季节","难题"],"Dìtiězhàn zài nǎge ___? Wǒ zhǎo bu dào le.","Ga tàu điện ngầm ở hướng nào? Tôi không tìm thấy nữa."],
+["这个题太_了，我一分钟就做完了。",["容易","脏","饱","重要"],"Zhège tí tài ___ le, wǒ yì fēnzhōng jiù zuòwán le.","Câu này dễ quá, tôi làm một phút là xong."],
+["我_喜欢的工作是画画，不是做经理。",["真正","正在","到处","突然"],"Wǒ ___ xǐhuan de gōngzuò shì huàhuà, bú shì zuò jīnglǐ.","Công việc tôi thật sự thích là vẽ tranh, không phải làm giám đốc."],
+["怎么让孩子少玩手机，对很多父母来说是个_。",["难题","方向","节目","礼物"],"Zěnme ràng háizi shǎo wán shǒujī, duì hěn duō fùmǔ lái shuō shì ge ___.","Làm sao để con bớt chơi điện thoại là một bài toán khó đối với nhiều cha mẹ."]
+]}
+}

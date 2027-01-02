@@ -1,0 +1,189 @@
+{
+ "rad": {
+  "匚": ["fāng", "Phương", "cái hòm đựng đồ"],
+  "穴": ["xué", "Huyệt", "cái hang"],
+  "尸": ["shī", "Thi", "thân người, mái che"],
+  "卩": ["jié", "Tiết", "người quỳ"],
+  "卜": ["bǔ", "Bốc", "bói toán"],
+  "用": ["yòng", "Dụng", "dùng"],
+  "雨": ["yǔ", "Vũ", "mưa"]
+ },
+ "chars": {
+  "初": ["衤", "Trái là 衤 (quần áo), phải là 刀 (con dao): cắt vải là bước đầu tiên khi may áo.", [0, 1, 2, 3, 4]],
+  "咱": ["口", "Trái là 口 (miệng), phải là 自 (bản thân): miệng nói về phe mình, gồm cả người nghe."],
+  "们": ["亻", "Trái là 亻 (người), phải là 门 (mén, chỉ âm đọc): nhiều người đứng trước cửa, chỉ số nhiều."],
+  "换": ["扌", "Trái là 扌 (bàn tay), phải là 奂 (huàn, chỉ âm đọc): tay trao tay để đổi đồ."],
+  "区": ["匚", "Ngoài là khung 匚, trong là dấu 㐅: khoanh một vùng rồi đánh dấu lại."],
+  "环": ["王", "Trái là 王 (viên ngọc), phải là 不: vòng ngọc tròn, bao quanh."],
+  "境": ["土", "Trái là 土 (đất), phải là 竟 (jìng, chỉ âm đọc): vùng đất, nơi chốn."],
+  "挺": ["扌", "Trái là 扌 (bàn tay), phải là 廷 (tíng, gợi âm): giơ ngón tay khen “khá đấy”."],
+  "空": ["穴", "Trên là 穴 (cái hang), dưới là 工 (gōng, gợi âm): trong hang trống không, chỉ có không khí."],
+  "调": ["讠", "Trái là 讠 (lời nói), phải là 周: nói qua nói lại để điều chỉnh. Trong 空调 đọc tiáo."],
+  "衣": ["衣", "Chữ vẽ chiếc áo: trên là cổ áo, dưới là hai vạt áo.", [0, 1, 2, 3, 4, 5]],
+  "层": ["尸", "Ngoài là 尸 (như mái nhà), trong là 云 (mây): nhà nhiều tầng cao đến tận mây."],
+  "园": ["囗", "Ngoài là 囗 (vây quanh), trong là 元 (yuán, chỉ âm đọc): khu vườn có tường rào vây quanh."],
+  "灯": ["火", "Trái là 火 (lửa), phải là 丁 (dīng, gợi âm): ngày xưa thắp lửa làm đèn."],
+  "关": ["八", "Trên là hai chấm như 八 lật ngược, dưới là 天 (trời): trời tối thì đóng cửa, tắt đèn."],
+  "冰": ["冫", "Trái là 冫 (nước đá), phải là 水 (nước): nước đông lại thành băng."],
+  "箱": ["⺮", "Trên là ⺮ (tre), dưới là 相 (xiāng, chỉ âm đọc): chiếc hòm đan bằng tre."],
+  "卫": ["卩", "Trên là 卩, dưới là nét ngang như mặt đất: người đứng gác để bảo vệ.", [0, 1]],
+  "扫": ["扌", "Trái là 扌 (bàn tay), phải là 彐 như đầu cái chổi: tay cầm chổi quét nhà."],
+  "搬": ["扌", "Trái là 扌 (bàn tay), phải là 般 (bān, chỉ âm đọc): dùng tay bê đồ đi."],
+  "家": ["宀", "Trên là 宀 (mái nhà), dưới là 豕 (con lợn): dưới mái nhà có nuôi lợn là một gia đình."],
+  "办": ["力", "Giữa là 力 (sức lực), hai bên là hai giọt mồ hôi: bỏ sức ra làm việc."],
+  "信": ["亻", "Trái là 亻 (người), phải là 言 (lời nói): lời người nói ra phải đáng tin."],
+  "用": ["用", "Chữ vẽ cái thùng có quai và các đai ngang, là đồ dùng hằng ngày.", [0, 1, 2, 3, 4]],
+  "卡": ["卜", "Trên là 上, dưới là 下, dùng chung nét ngang giữa: kẹt ở giữa, không lên không xuống. Cũng là cái thẻ."],
+  "听": ["口", "Trái là 口 (miệng), phải là 斤 (cái rìu): người ta mở miệng nói thì mình lắng nghe."],
+  "说": ["讠", "Trái là 讠 (lời nói), phải là 兑: mở miệng đưa lời ra là nói."],
+  "银": ["钅", "Trái là 钅 (kim loại), phải là 艮 (gèn, gợi âm): bạc là kim loại quý."],
+  "行": ["彳", "Trái là 彳 (bước chân trái), phải là 亍 (bước chân phải): con đường có nhiều cửa hàng. Trong 银行 đọc háng.", [0, 1, 2]],
+  "才": ["一", "Nét ngang là mặt đất, nét móc xuyên qua như mầm cây mới nhú: vừa mới.", [0]],
+  "纸": ["纟", "Trái là 纟 (sợi tơ), phải là 氏 (shì, gợi âm): ngày xưa giấy làm từ xơ tơ vụn."],
+  "需": ["雨", "Trên là 雨 (mưa), dưới là 而: gặp mưa thì cần chỗ trú."]
+ },
+ "old": [
+  {
+   "word": ["换", "huàn", "đổi, thay"],
+   "cloze": ["这条裤子太短了，我想_一条。", ["换", "办", "关", "记"], "Zhè tiáo kùzi tài duǎn le, wǒ xiǎng ___ yì tiáo.", "Chiếc quần này ngắn quá, tôi muốn đổi chiếc khác."],
+   "tran": ["我想换一个房间。", "Wǒ xiǎng huàn yí ge fángjiān.", "Tôi muốn đổi sang một phòng khác.", ["我想换个房间。", "我想换一间房间。", "我想换房间。"]]
+  },
+  {
+   "word": ["环境", "huánjìng", "môi trường"],
+   "cloze": ["这个饭馆的_很好，又大又漂亮。", ["环境", "外卖", "银行", "纸"], "Zhège fànguǎn de ___ hěn hǎo, yòu dà yòu piàoliang.", "Không gian của nhà hàng này rất tốt, vừa rộng vừa đẹp."],
+   "tran": ["我很喜欢这里的环境。", "Wǒ hěn xǐhuan zhèlǐ de huánjìng.", "Tôi rất thích môi trường ở đây.", ["我很喜欢这儿的环境。", "我非常喜欢这里的环境。", "我非常喜欢这儿的环境。"]]
+  },
+  {
+   "word": ["空调", "kōngtiáo", "máy điều hoà"],
+   "cloze": ["太热了，开一下_吧。", ["空调", "冰箱", "洗衣机", "灯"], "Tài rè le, kāi yíxià ___ ba.", "Nóng quá, bật điều hoà lên đi."],
+   "tran": ["房间里没有空调。", "Fángjiān li méiyǒu kōngtiáo.", "Trong phòng không có điều hoà.", ["房间里面没有空调。", "房间没有空调。"]]
+  },
+  {
+   "word": ["关", "guān", "tắt, đóng"],
+   "cloze": ["外面很冷，请你_一下门。", ["关", "办", "还", "听说"], "Wàimiàn hěn lěng, qǐng nǐ ___ yíxià mén.", "Bên ngoài rất lạnh, bạn đóng cửa giúp với."],
+   "tran": ["别忘了关灯。", "Bié wàngle guān dēng.", "Đừng quên tắt đèn.", ["不要忘了关灯。", "别忘关灯。", "你别忘了关灯。"]]
+  },
+  {
+   "word": ["冰箱", "bīngxiāng", "tủ lạnh"],
+   "cloze": ["水果都在_里，你自己拿吧。", ["冰箱", "洗衣机", "空调", "灯"], "Shuǐguǒ dōu zài ___ li, nǐ zìjǐ ná ba.", "Hoa quả đều ở trong tủ lạnh, bạn tự lấy đi."],
+   "tran": ["冰箱里什么都没有。", "Bīngxiāng li shénme dōu méiyǒu.", "Trong tủ lạnh chẳng có gì cả.", ["冰箱里什么也没有。", "冰箱里面什么都没有。"]]
+  },
+  {
+   "word": ["打扫", "dǎsǎo", "dọn dẹp"],
+   "cloze": ["星期六我们一起_房间。", ["打扫", "搬家", "听说", "挺"], "Xīngqīliù wǒmen yìqǐ ___ fángjiān.", "Thứ Bảy chúng tôi cùng dọn phòng."],
+   "tran": ["我今天要打扫卫生间。", "Wǒ jīntiān yào dǎsǎo wèishēngjiān.", "Hôm nay tôi phải dọn nhà vệ sinh.", ["今天我要打扫卫生间。"]]
+  },
+  {
+   "word": ["搬家", "bānjiā", "chuyển nhà"],
+   "cloze": ["这个月我们要_，新家离公司很近。", ["搬家", "打扫", "关灯", "需要"], "Zhège yuè wǒmen yào ___, xīn jiā lí gōngsī hěn jìn.", "Tháng này chúng tôi sẽ chuyển nhà, nhà mới rất gần công ty."],
+   "tran": ["你什么时候搬家？", "Nǐ shénme shíhou bānjiā?", "Khi nào bạn chuyển nhà?", ["你们什么时候搬家？", "你哪天搬家？"]]
+  },
+  {
+   "word": ["听说", "tīngshuō", "nghe nói"],
+   "cloze": ["我_你病了，现在好点儿了吗？", ["听说", "需要", "打扫", "换"], "Wǒ ___ nǐ bìng le, xiànzài hǎo diǎnr le ma?", "Tôi nghe nói bạn bị ốm, bây giờ đỡ chưa?"],
+   "tran": ["听说你会说中文。", "Tīngshuō nǐ huì shuō Zhōngwén.", "Nghe nói bạn biết nói tiếng Trung.", ["我听说你会说中文。", "听说你会说汉语。", "我听说你会说汉语。"]]
+  },
+  {
+   "word": ["才", "cái", "mãi … mới"],
+   "cloze": ["八点上课，他八点半_来。", ["才", "就", "挺", "又"], "Bā diǎn shàngkè, tā bā diǎn bàn ___ lái.", "Tám giờ vào học, tám rưỡi anh ấy mới đến."],
+   "tran": ["我昨天十二点才睡觉。", "Wǒ zuótiān shí'èr diǎn cái shuìjiào.", "Hôm qua mười hai giờ tôi mới ngủ.", ["昨天我十二点才睡觉。", "我昨天十二点才睡。", "昨天我十二点才睡。"]]
+  },
+  {
+   "word": ["需要", "xūyào", "cần"],
+   "cloze": ["做这个菜_三个鸡蛋。", ["需要", "听说", "打扫", "搬"], "Zuò zhège cài ___ sān ge jīdàn.", "Nấu món này cần ba quả trứng gà."],
+   "tran": ["我需要你的帮助。", "Wǒ xūyào nǐ de bāngzhù.", "Tôi cần sự giúp đỡ của bạn.", ["我需要你帮忙。"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["这个房子挺漂亮的。", "Zhège fángzi tǐng piàoliang de.", "Căn nhà này khá đẹp.", ["这房子挺漂亮的。", "这个房子挺好看的。"]],
+   ["我家住在十二层。", "Wǒ jiā zhù zài shí'èr céng.", "Nhà tôi ở tầng mười hai.", ["我家在十二层。", "我家住十二层。", "我家在十二楼。", "我家住在十二楼。"]],
+   ["我累坏了，想早点儿睡觉。", "Wǒ lèi huài le, xiǎng zǎo diǎnr shuìjiào.", "Tôi mệt lử rồi, muốn đi ngủ sớm một chút.", ["我累坏了，想早点儿睡。", "我累坏了，想早一点儿睡觉。"]],
+   ["请帮我关一下灯。", "Qǐng bāng wǒ guān yíxià dēng.", "Nhờ bạn tắt đèn giúp tôi.", ["请帮我关灯。", "请你帮我关一下灯。", "你帮我关一下灯吧。", "请你帮我关灯。"]]
+  ],
+  "cloze": [
+   ["这个小区里有很多花，_很漂亮。", ["环境", "空调", "打扫", "冰箱"], "Zhège xiǎoqū li yǒu hěn duō huā, ___ hěn piàoliang.", "Trong khu dân cư này có rất nhiều hoa, môi trường rất đẹp."],
+   ["今天_冷的，多穿点儿衣服吧。", ["挺", "就", "真", "太"], "Jīntiān ___ lěng de, duō chuān diǎnr yīfu ba.", "Hôm nay khá lạnh, mặc thêm quần áo đi."],
+   ["我家在三_，上楼很方便。", ["层", "张", "双", "次"], "Wǒ jiā zài sān ___, shàng lóu hěn fāngbiàn.", "Nhà tôi ở tầng ba, lên nhà rất tiện."],
+   ["衣服太多了，用_洗吧。", ["洗衣机", "空调", "冰箱", "灯"], "Yīfu tài duō le, yòng ___ xǐ ba.", "Nhiều quần áo quá, giặt bằng máy giặt đi."]
+  ],
+  "order": [
+   ["他们 都 住在 一个 小区里", "Tāmen|dōu|zhù zài|yí ge|xiǎoqū li", "。", "Họ đều sống trong cùng một khu dân cư."],
+   ["冰箱里的 菜 都 坏了 吗", "Bīngxiāng li de|cài|dōu|huài le|ma", "？", "Đồ ăn trong tủ lạnh hỏng hết rồi à?"],
+   ["她家的 洗衣机 是 去年 新买的", "Tā jiā de|xǐyījī|shì|qùnián|xīn mǎi de", "。", "Máy giặt nhà cô ấy là mới mua năm ngoái."],
+   ["他 想 买 带 花园的 房子", "Tā|xiǎng|mǎi|dài|huāyuán de|fángzi", "。", "Anh ấy muốn mua căn nhà có kèm vườn hoa."]
+  ],
+  "ttran": [
+   ["卫生间在二层。", "Wèishēngjiān zài èr céng.", "Nhà vệ sinh ở tầng hai.", ["卫生间在二楼。"]],
+   ["我弟弟还在上初中。", "Wǒ dìdi hái zài shàng chūzhōng.", "Em trai tôi vẫn đang học cấp hai.", ["弟弟还在上初中。", "我弟弟还在读初中。", "我的弟弟还在上初中。"]],
+   ["这个小区的花园真大。", "Zhège xiǎoqū de huāyuán zhēn dà.", "Vườn hoa của khu dân cư này rộng thật.", ["这个小区的花园真大啊。"]],
+   ["我想换一个新冰箱。", "Wǒ xiǎng huàn yí ge xīn bīngxiāng.", "Tôi muốn đổi một cái tủ lạnh mới.", ["我想换个新冰箱。", "我想换一个新的冰箱。", "我要换一个新冰箱。"]],
+   ["房间太热了，开空调吧。", "Fángjiān tài rè le, kāi kōngtiáo ba.", "Phòng nóng quá, bật điều hoà đi.", ["房间里太热了，开空调吧。", "房间太热了，开一下空调吧。", "房间太热了，你开空调吧。"]],
+   ["咱们一起打扫房间吧。", "Zánmen yìqǐ dǎsǎo fángjiān ba.", "Chúng ta cùng dọn phòng đi.", ["我们一起打扫房间吧。", "咱们一起打扫一下房间吧。"]],
+   ["洗衣机里还有衣服吗？", "Xǐyījī li hái yǒu yīfu ma?", "Trong máy giặt còn quần áo không?", ["洗衣机里还有没有衣服？", "洗衣机里面还有衣服吗？"]],
+   ["今天天气挺好的。", "Jīntiān tiānqì tǐng hǎo de.", "Hôm nay thời tiết khá đẹp.", ["今天的天气挺好的。", "今天天气挺不错的。"]],
+   ["他饿坏了，吃了三碗饭。", "Tā è huài le, chīle sān wǎn fàn.", "Anh ấy đói lả, ăn hết ba bát cơm.", ["他饿坏了，吃了三碗米饭。", "他饿坏了，吃完了三碗饭。"]],
+   ["这里的环境比那里好。", "Zhèlǐ de huánjìng bǐ nàlǐ hǎo.", "Môi trường ở đây tốt hơn ở kia.", ["这儿的环境比那儿好。", "这里的环境比那里的好。", "这儿的环境比那儿的好。"]],
+   ["你出门的时候关灯了吗？", "Nǐ chūmén de shíhou guān dēng le ma?", "Lúc ra khỏi nhà bạn đã tắt đèn chưa?", ["出门的时候你关灯了吗？", "你出门时关灯了吗？", "你出门的时候关灯了没有？"]],
+   ["我觉得那个小区挺远的。", "Wǒ juéde nàge xiǎoqū tǐng yuǎn de.", "Tôi thấy khu dân cư đó khá xa.", ["我觉得那个小区挺远。"]],
+   ["星期天我帮朋友搬家。", "Xīngqītiān wǒ bāng péngyou bānjiā.", "Chủ nhật tôi giúp bạn chuyển nhà.", ["我星期天帮朋友搬家。", "星期天我帮我朋友搬家。", "星期日我帮朋友搬家。"]],
+   ["孩子们在花园里玩儿。", "Háizimen zài huāyuán li wánr.", "Bọn trẻ đang chơi trong vườn hoa.", ["孩子们正在花园里玩儿。", "孩子们在花园里玩。", "孩子们在花园玩儿。"]]
+  ],
+  "tcloze": [
+   ["这个_坏了，里面的菜都不能吃了。", ["冰箱", "空调", "洗衣机", "灯"], "Zhège ___ huài le, lǐmiàn de cài dōu bù néng chī le.", "Cái tủ lạnh này hỏng rồi, đồ ăn bên trong không ăn được nữa."],
+   ["我十二岁的时候开始上_。", ["初中", "大学", "小区", "花园"], "Wǒ shí'èr suì de shíhou kāishǐ shàng ___.", "Năm mười hai tuổi tôi bắt đầu học cấp hai."],
+   ["房间里太黑了，你开一下_吧。", ["灯", "空调", "冰箱", "洗衣机"], "Fángjiān li tài hēi le, nǐ kāi yíxià ___ ba.", "Trong phòng tối quá, bạn bật đèn lên đi."],
+   ["我一天没吃东西，_坏了。", ["饿", "渴", "瘦", "短"], "Wǒ yì tiān méi chī dōngxi, ___ huài le.", "Cả ngày tôi chưa ăn gì, đói lả rồi."],
+   ["这件衣服太小了，能给我_一件大的吗？", ["换", "搬", "关", "办"], "Zhè jiàn yīfu tài xiǎo le, néng gěi wǒ ___ yí jiàn dà de ma?", "Chiếc áo này nhỏ quá, đổi cho tôi chiếc to hơn được không?"],
+   ["星期六妈妈在家_，我洗衣服。", ["打扫", "听说", "方便", "带"], "Xīngqīliù māma zài jiā ___, wǒ xǐ yīfu.", "Thứ Bảy mẹ ở nhà dọn dẹp, tôi giặt quần áo."],
+   ["我们_里有两个小花园。", ["小区", "冰箱", "卫生间", "空调"], "Wǒmen ___ li yǒu liǎng ge xiǎo huāyuán.", "Trong khu dân cư của chúng tôi có hai vườn hoa nhỏ."],
+   ["你和我都没吃饭，_去吃饺子吧。", ["咱们", "你们", "他们", "她们"], "Nǐ hé wǒ dōu méi chī fàn, ___ qù chī jiǎozi ba.", "Bạn và tôi đều chưa ăn cơm, chúng ta đi ăn sủi cảo đi."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["我去银行办信用卡。", "Wǒ qù yínháng bàn xìnyòngkǎ.", "Tôi ra ngân hàng làm thẻ tín dụng.", ["我去银行办一张信用卡。", "我到银行办信用卡。"]],
+   ["他早上五点半就起床了。", "Tā zǎoshang wǔ diǎn bàn jiù qǐchuáng le.", "Mới năm rưỡi sáng anh ấy đã dậy rồi.", ["早上五点半他就起床了。", "他五点半就起床了。"]],
+   ["听说他们搬家了。", "Tīngshuō tāmen bānjiā le.", "Nghe nói họ chuyển nhà rồi.", ["我听说他们搬家了。", "听说他们已经搬家了。"]],
+   ["我明天才能还你钱。", "Wǒ míngtiān cái néng huán nǐ qián.", "Ngày mai tôi mới trả tiền cho bạn được.", ["我明天才能还钱给你。", "明天我才能还你钱。", "我明天才能还给你钱。", "我明天才可以还你钱。"]]
+  ],
+  "cloze": [
+   ["星期天_不开门，我们明天再去办信用卡吧。", ["银行", "花园", "医院", "初中"], "Xīngqītiān ___ bù kāi mén, wǒmen míngtiān zài qù bàn xìnyòngkǎ ba.", "Chủ nhật ngân hàng không mở cửa, mai chúng ta hãy đi làm thẻ tín dụng nhé."],
+   ["你的书我看完了，今天_你。", ["还", "办", "搬", "换"], "Nǐ de shū wǒ kànwán le, jīntiān ___ nǐ.", "Sách của bạn tôi đọc xong rồi, hôm nay trả bạn."],
+   ["我_那家公司的工作很忙。", ["听说", "需要", "打扫", "换"], "Wǒ ___ nà jiā gōngsī de gōngzuò hěn máng.", "Tôi nghe nói công việc ở công ty đó rất bận."],
+   ["从我家到机场很远，坐车要两个小时_到。", ["才", "就", "挺", "又"], "Cóng wǒ jiā dào jīchǎng hěn yuǎn, zuò chē yào liǎng ge xiǎoshí ___ dào.", "Từ nhà tôi đến sân bay rất xa, đi xe phải hai tiếng mới đến."]
+  ],
+  "order": [
+   ["要 有 护照 才能 办信用卡", "Yào|yǒu|hùzhào|cái néng|bàn xìnyòngkǎ", "。", "Phải có hộ chiếu mới làm được thẻ tín dụng."],
+   ["他 学了 一个月 就 会 说中文 了", "Tā|xuéle|yí ge yuè|jiù|huì|shuō Zhōngwén|le", "。", "Anh ấy mới học một tháng đã biết nói tiếng Trung rồi."],
+   ["你 需要 多少 张 纸", "Nǐ|xūyào|duōshao|zhāng|zhǐ", "？", "Bạn cần bao nhiêu tờ giấy?"],
+   ["哥哥 一个人 搬了 三个 大 箱子", "Gēge|yí ge rén|bānle|sān ge|dà|xiāngzi", "。", "Một mình anh trai chuyển ba cái thùng to."]
+  ],
+  "ttran": [
+   ["请给我一张纸。", "Qǐng gěi wǒ yì zhāng zhǐ.", "Xin cho tôi một tờ giấy.", ["给我一张纸吧。", "请你给我一张纸。"]],
+   ["你能帮我搬桌子吗？", "Nǐ néng bāng wǒ bān zhuōzi ma?", "Bạn có thể giúp tôi chuyển cái bàn không?", ["你可以帮我搬桌子吗？", "你能帮我搬一下桌子吗？", "你可以帮我搬一下桌子吗？", "你能不能帮我搬桌子？"]],
+   ["学中文需要很多时间。", "Xué Zhōngwén xūyào hěn duō shíjiān.", "Học tiếng Trung cần rất nhiều thời gian.", ["学习中文需要很多时间。", "学汉语需要很多时间。", "学习汉语需要很多时间。"]],
+   ["我今天十点才吃早饭。", "Wǒ jīntiān shí diǎn cái chī zǎofàn.", "Hôm nay mười giờ tôi mới ăn sáng.", ["今天我十点才吃早饭。", "今天十点我才吃早饭。"]],
+   ["银行几点开门？", "Yínháng jǐ diǎn kāi mén?", "Ngân hàng mấy giờ mở cửa?", ["银行什么时候开门？"]],
+   ["从这儿走五分钟就到了。", "Cóng zhèr zǒu wǔ fēnzhōng jiù dào le.", "Từ đây đi bộ năm phút là đến.", ["从这里走五分钟就到了。", "从这儿走路五分钟就到了。", "从这儿走五分钟就到。", "从这里走路五分钟就到了。"]],
+   ["这本书我下周还你。", "Zhè běn shū wǒ xià zhōu huán nǐ.", "Quyển sách này tuần sau tôi trả bạn.", ["我下周还你这本书。", "这本书我下个星期还你。", "这本书我下周还给你。", "这本书下周我还你。"]],
+   ["听说那个饭馆很便宜。", "Tīngshuō nàge fànguǎn hěn piányi.", "Nghe nói nhà hàng đó rất rẻ.", ["我听说那个饭馆很便宜。", "听说那家饭馆很便宜。", "听说那个饭馆非常便宜。"]],
+   ["他没有信用卡。", "Tā méiyǒu xìnyòngkǎ.", "Anh ấy không có thẻ tín dụng.", ["他没信用卡。"]],
+   ["你需要我帮忙吗？", "Nǐ xūyào wǒ bāngmáng ma?", "Bạn có cần tôi giúp không?", ["你需要我的帮助吗？", "你需要我帮你吗？", "需要我帮忙吗？", "你需要我帮助吗？"]],
+   ["这个电影他看了三次才懂。", "Zhège diànyǐng tā kànle sān cì cái dǒng.", "Bộ phim này anh ấy xem ba lần mới hiểu.", ["这个电影他看了三次才看懂。", "他看了三次才看懂这个电影。", "他这个电影看了三次才懂。"]],
+   ["搬完家，我们都累坏了。", "Bānwán jiā, wǒmen dōu lèi huài le.", "Chuyển nhà xong, chúng tôi đều mệt lử.", ["搬了家，我们都累坏了。", "搬家搬完了，我们都累坏了。"]],
+   ["他今天五点就下班了。", "Tā jīntiān wǔ diǎn jiù xiàbān le.", "Hôm nay mới năm giờ anh ấy đã tan làm rồi.", ["今天他五点就下班了。", "今天五点他就下班了。"]],
+   ["我没带钱，明天还你可以吗？", "Wǒ méi dài qián, míngtiān huán nǐ kěyǐ ma?", "Tôi không mang tiền, ngày mai trả bạn được không?", ["我没带钱，明天还给你可以吗？", "我没带钱，明天还你好吗？", "我没带钱，明天还你行吗？", "我没带钱，可以明天还你吗？"]]
+  ],
+  "tcloze": [
+   ["我家离公司很近，走路五分钟_到了。", ["就", "才", "挺", "还"], "Wǒ jiā lí gōngsī hěn jìn, zǒulù wǔ fēnzhōng ___ dào le.", "Nhà tôi rất gần công ty, đi bộ năm phút là đến."],
+   ["我下个月要去中国，这几天在_护照。", ["办", "还", "搬", "关"], "Wǒ xià ge yuè yào qù Zhōngguó, zhè jǐ tiān zài ___ hùzhào.", "Tháng sau tôi đi Trung Quốc, mấy hôm nay đang làm hộ chiếu."],
+   ["这张桌子很大，要两个人才能_走。", ["搬", "还", "关", "办"], "Zhè zhāng zhuōzi hěn dà, yào liǎng ge rén cái néng ___zǒu.", "Cái bàn này rất to, phải hai người mới bê đi được."],
+   ["我没带手机，你写在_上吧。", ["纸", "灯", "信用卡", "空调"], "Wǒ méi dài shǒujī, nǐ xiě zài ___ shang ba.", "Tôi không mang điện thoại, bạn viết lên giấy đi."],
+   ["我现在钱不多，想用_买冰箱，下个月再还。", ["信用卡", "洗衣机", "护照", "纸"], "Wǒ xiànzài qián bù duō, xiǎng yòng ___ mǎi bīngxiāng, xià ge yuè zài huán.", "Bây giờ tôi không có nhiều tiền, muốn dùng thẻ tín dụng mua tủ lạnh, tháng sau mới trả."],
+   ["新家太大了，打扫完_三个小时。", ["需要", "听说", "搬", "办"], "Xīn jiā tài dà le, dǎsǎo wán ___ sān ge xiǎoshí.", "Nhà mới rộng quá, dọn xong cần ba tiếng."],
+   ["_他姐姐在银行工作，你知道吗？", ["听说", "需要", "打扫", "搬家"], "___ tā jiějie zài yínháng gōngzuò, nǐ zhīdào ma?", "Nghe nói chị gái anh ấy làm ở ngân hàng, bạn có biết không?"],
+   ["我早上七点就起床了，弟弟十一点_起床。", ["才", "就", "挺", "真"], "Wǒ zǎoshang qī diǎn jiù qǐchuáng le, dìdi shíyī diǎn ___ qǐchuáng.", "Bảy giờ sáng tôi đã dậy rồi, em trai mười một giờ mới dậy."]
+  ]
+ }
+}

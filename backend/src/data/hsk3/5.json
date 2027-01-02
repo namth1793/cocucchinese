@@ -1,0 +1,190 @@
+{
+ "rad": {
+  "二": ["èr", "Nhị", "số hai"],
+  "爪": ["zhǎo", "Trảo", "móng vuốt"],
+  "山": ["shān", "Sơn", "ngọn núi"],
+  "革": ["gé", "Cách", "da thuộc"],
+  "又": ["yòu", "Hựu", "bàn tay phải"],
+  "水": ["shuǐ", "Thuỷ", "nước"],
+  "音": ["yīn", "Âm", "âm thanh"]
+ },
+ "chars": {
+  "总": ["心", "Trên là hai chấm và 口 (miệng), dưới là 心 (trái tim): miệng nói, lòng nghĩ, lúc nào cũng vậy."],
+  "终": ["纟", "Trái là 纟 (sợi tơ), phải là 冬 (mùa đông): mùa đông là mùa cuối, sợi tơ đến đoạn kết."],
+  "于": ["二", "Trên là hai nét ngang 二, một nét móc xuyên xuống: đi qua hai chặng thì đến nơi."],
+  "爬": ["爪", "Trái là 爪 (móng vuốt), phải là 巴 (bā, gợi âm): dùng móng bám để leo lên."],
+  "山": ["山", "Chữ vẽ ba đỉnh núi, đỉnh ở giữa cao nhất.", [0, 1, 2]],
+  "锻": ["钅", "Trái là 钅 (kim loại), phải là 段 (duàn, chỉ âm đọc): rèn kim loại cho cứng cáp."],
+  "炼": ["火", "Trái là 火 (lửa), phần phải giống trong chữ 练 (liàn, gợi âm): tôi luyện trong lửa."],
+  "照": ["灬", "Trên là 昭 (zhāo, chỉ âm đọc), dưới là 灬 (lửa): ánh sáng loé lên là chụp được ảnh."],
+  "鞋": ["革", "Trái là 革 (da thuộc), phải là 圭 (hai chữ 土): đôi giày da đi trên đất."],
+  "衣": ["衣", "Chữ vẽ chiếc áo: trên là cổ áo, dưới là hai vạt áo.", [0, 1, 2, 3, 4, 5]],
+  "拍": ["扌", "Trái là 扌 (bàn tay), phải là 白 (bái, gợi âm): tay bấm máy chụp ảnh."],
+  "感": ["心", "Trên là 咸 (xián, gợi âm), dưới là 心 (trái tim): cảm nhận bằng trái tim."],
+  "兴": ["八", "Trên là ba chấm, giữa là nét ngang, dưới là 八: như mọi người nâng bàn lên, rất hào hứng."],
+  "趣": ["走", "Ngoài là 走 (chạy), trong là 取 (qǔ, gợi âm): thích quá nên chạy đến lấy."],
+  "相": ["目", "Trái là 木 (cây), phải là 目 (mắt): mắt ngắm kỹ dáng cây. Trong 照相 đọc xiàng."],
+  "难": ["又", "Trái là 又 (bàn tay), phải là 隹 (con chim): tay không mà bắt chim thì khó."],
+  "看": ["目", "Trên là bàn tay, dưới là 目 (mắt): đưa tay che nắng để nhìn."],
+  "较": ["车", "Trái là 车 (xe), phải là 交 (jiāo, gợi âm): hai chiếc xe chạy đua để so sánh."],
+  "水": ["水", "Chữ vẽ dòng nước: nét móc ở giữa là dòng chính, hai bên là sóng.", [0, 1, 2, 3]],
+  "平": ["干", "Giống 干 thêm hai chấm đều hai bên, như cái cân thăng bằng.", [0, 3, 4]],
+  "阳": ["阜", "Trái là 阝 (gò đất, viết gọn của 阜), phải là 日 (mặt trời): mặt trời chiếu lên sườn đồi."],
+  "树": ["木", "Trái là 木 (cây), phải là 对: trồng cây thẳng hàng, đối nhau."],
+  "干": ["干", "Hai nét ngang và một nét sổ, giống cây gậy cầm đi làm việc. Nghĩa “làm” đọc gàn.", [0, 1, 2]],
+  "电": ["日", "Giống 日 có nét móc dài xuyên qua, như tia chớp từ trên trời đánh xuống."],
+  "收": ["攵", "Trái là 丩, phải là 攵 (cầm roi, hành động): ra tay gom đồ về là thu nhận."],
+  "到": ["刂", "Trái là 至 (đến nơi), phải là 刂 (con dao, dāo gợi âm): đã đến nơi."],
+  "封": ["寸", "Trái là 圭, phải là 寸 (tấc, bàn tay): tay dán kín phong thư."],
+  "邮": ["阝", "Trái là 由 (yóu, chỉ âm đọc), phải là 阝 (vùng đất): gửi thư đến vùng đất khác."],
+  "件": ["亻", "Trái là 亻 (người), phải là 牛 (con bò): người dắt bò, đếm từng con một. Lượng từ “cái, chiếc”."],
+  "哈": ["口", "Trái là 口 (miệng), phải là 合 (hợp): miệng mở ra cười ha ha."],
+  "音": ["音", "Trên là 立 (đứng), dưới là 日: đứng dưới nắng cất tiếng hát thành âm thanh.", [0, 1, 2, 3, 4, 5, 6, 7, 8]],
+  "结": ["纟", "Trái là 纟 (sợi tơ), phải là 吉 (jí, gợi âm): thắt nút sợi dây lại là kết."],
+  "束": ["木", "Chữ 木 (cây) có 口 ở giữa: lấy dây buộc bó củi lại."]
+ },
+ "old": [
+  {
+   "word": ["总是", "zǒngshì", "luôn luôn"],
+   "cloze": ["他的手机_没电，打电话找不到他。", ["总是", "终于", "比较", "一样"], "Tā de shǒujī ___ méi diàn, dǎ diànhuà zhǎo bu dào tā.", "Điện thoại của anh ấy lúc nào cũng hết pin, gọi điện không tìm được."],
+   "tran": ["他总是很忙。", "Tā zǒngshì hěn máng.", "Anh ấy lúc nào cũng rất bận.", ["他一直很忙。", "他总是非常忙。"]]
+  },
+  {
+   "word": ["终于", "zhōngyú", "cuối cùng cũng"],
+   "cloze": ["找了两个小时，我_找到了护照。", ["终于", "总是", "比较", "挺"], "Zhǎole liǎng ge xiǎoshí, wǒ ___ zhǎodàole hùzhào.", "Tìm suốt hai tiếng, cuối cùng tôi cũng tìm thấy hộ chiếu."],
+   "tran": ["你终于来了！", "Nǐ zhōngyú lái le!", "Cuối cùng bạn cũng đến rồi!", ["你终于到了！"]]
+  },
+  {
+   "word": ["锻炼", "duànliàn", "tập thể dục"],
+   "cloze": ["爷爷每天早上都去外面_身体。", ["锻炼", "照相", "比较", "打扫"], "Yéye měi tiān zǎoshang dōu qù wàimiàn ___ shēntǐ.", "Sáng nào ông cũng ra ngoài tập thể dục."],
+   "tran": ["你应该多锻炼身体。", "Nǐ yīnggāi duō duànliàn shēntǐ.", "Bạn nên tập thể dục nhiều hơn.", ["你应该多锻炼。", "你应该多锻炼锻炼身体。"]]
+  },
+  {
+   "word": ["鞋", "xié", "giày"],
+   "cloze": ["这双_有点儿小，有大一点儿的吗？", ["鞋", "大衣", "裤子", "树"], "Zhè shuāng ___ yǒudiǎnr xiǎo, yǒu dà yìdiǎnr de ma?", "Đôi giày này hơi nhỏ, có đôi to hơn một chút không?"],
+   "tran": ["这双鞋又好看又便宜。", "Zhè shuāng xié yòu hǎokàn yòu piányi.", "Đôi giày này vừa đẹp vừa rẻ.", ["这双鞋又漂亮又便宜。"]]
+  },
+  {
+   "word": ["拍照", "pāizhào", "chụp ảnh"],
+   "cloze": ["这里真漂亮，我们在这儿_吧。", ["拍照", "难过", "收到", "起飞"], "Zhèlǐ zhēn piàoliang, wǒmen zài zhèr ___ ba.", "Chỗ này đẹp thật, chúng ta chụp ảnh ở đây đi."],
+   "tran": ["你能帮我们拍照吗？", "Nǐ néng bāng wǒmen pāizhào ma?", "Bạn có thể chụp ảnh giúp chúng tôi không?", ["你可以帮我们拍照吗？", "你能帮我们照相吗？", "你可以帮我们照相吗？", "你能给我们拍照吗？"]]
+  },
+  {
+   "word": ["感兴趣", "gǎn xìngqù", "có hứng thú"],
+   "cloze": ["弟弟对足球很_。", ["感兴趣", "水平", "难看", "比较"], "Dìdi duì zúqiú hěn ___.", "Em trai rất có hứng thú với bóng đá."],
+   "tran": ["我对画画儿不感兴趣。", "Wǒ duì huà huàr bù gǎn xìngqù.", "Tôi không có hứng thú với việc vẽ tranh.", ["我对画画不感兴趣。", "我对画画儿没有兴趣。", "我对画画儿没兴趣。", "我对画画没兴趣。"]]
+  },
+  {
+   "word": ["比较", "bǐjiào", "tương đối, so sánh"],
+   "cloze": ["坐地铁_快，我们坐地铁去吧。", ["比较", "满意", "终于", "一样"], "Zuò dìtiě ___ kuài, wǒmen zuò dìtiě qù ba.", "Đi tàu điện ngầm nhanh hơn, chúng ta đi tàu điện ngầm đi."],
+   "tran": ["今天比较冷，多穿点儿。", "Jīntiān bǐjiào lěng, duō chuān diǎnr.", "Hôm nay tương đối lạnh, mặc thêm vào nhé.", ["今天比较冷，多穿点儿衣服。", "今天比较冷，多穿一点儿。", "今天比较冷，多穿点儿吧。"]]
+  },
+  {
+   "word": ["水平", "shuǐpíng", "trình độ"],
+   "cloze": ["他的中文_很高，说得也很好。", ["水平", "邮件", "音乐", "身高"], "Tā de Zhōngwén ___ hěn gāo, shuō de yě hěn hǎo.", "Trình độ tiếng Trung của anh ấy rất cao, nói cũng rất tốt."],
+   "tran": ["你的中文水平真高！", "Nǐ de Zhōngwén shuǐpíng zhēn gāo!", "Trình độ tiếng Trung của bạn cao thật!", ["你的汉语水平真高！", "你中文水平真高！"]]
+  },
+  {
+   "word": ["收到", "shōudào", "nhận được"],
+   "cloze": ["我昨天给你写了邮件，你_了吗？", ["收到", "感兴趣", "难过", "结束"], "Wǒ zuótiān gěi nǐ xiěle yóujiàn, nǐ ___ le ma?", "Hôm qua tôi viết email cho bạn, bạn nhận được chưa?"],
+   "tran": ["我还没收到你的邮件。", "Wǒ hái méi shōudào nǐ de yóujiàn.", "Tôi vẫn chưa nhận được email của bạn.", ["我还没有收到你的邮件。", "你的邮件我还没收到。"]]
+  },
+  {
+   "word": ["结束", "jiéshù", "kết thúc"],
+   "cloze": ["电影九点_，我们九点半能到家。", ["结束", "收到", "锻炼", "拍照"], "Diànyǐng jiǔ diǎn ___, wǒmen jiǔ diǎn bàn néng dào jiā.", "Chín giờ phim kết thúc, chín rưỡi chúng ta về đến nhà."],
+   "tran": ["考试什么时候结束？", "Kǎoshì shénme shíhou jiéshù?", "Khi nào thì thi xong?", ["考试几点结束？", "什么时候考完试？", "考试什么时候完？"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["我每天早上都锻炼身体。", "Wǒ měi tiān zǎoshang dōu duànliàn shēntǐ.", "Sáng nào tôi cũng tập thể dục.", ["我每天早上都锻炼。", "每天早上我都锻炼身体。", "我每天早上锻炼身体。"]],
+   ["今天外面冷得很。", "Jīntiān wàimiàn lěng de hěn.", "Hôm nay bên ngoài lạnh lắm.", ["外面今天冷得很。", "今天外面很冷。", "今天外面非常冷。"]],
+   ["爸爸对做菜很感兴趣。", "Bàba duì zuò cài hěn gǎn xìngqù.", "Bố rất có hứng thú với việc nấu ăn.", ["爸爸对做饭很感兴趣。", "爸爸对做菜非常感兴趣。", "我爸爸对做菜很感兴趣。"]],
+   ["我终于找到工作了。", "Wǒ zhōngyú zhǎodào gōngzuò le.", "Cuối cùng tôi cũng tìm được việc rồi.", ["我终于找到了工作。"]]
+  ],
+  "cloze": [
+   ["我爸爸天天去_，身体好得很。", ["爬山", "搬家", "难看", "收到"], "Wǒ bàba tiāntiān qù ___, shēntǐ hǎo de hěn.", "Ngày nào bố tôi cũng đi leo núi, sức khoẻ tốt lắm."],
+   ["这张照片里我太_了，你再照一张吧。", ["难看", "水平", "终于", "锻炼"], "Zhè zhāng zhàopiàn li wǒ tài ___ le, nǐ zài zhào yì zhāng ba.", "Trong tấm ảnh này tôi xấu quá, bạn chụp tấm khác đi."],
+   ["外面在下雪，出门的时候穿上_。", ["大衣", "相机", "照片", "护照"], "Wàimiàn zài xià xuě, chūmén de shíhou chuānshang ___.", "Bên ngoài đang có tuyết, lúc ra ngoài nhớ mặc áo khoác vào."],
+   ["我_了一下，还是这家饭馆便宜。", ["比较", "锻炼", "收到", "照相"], "Wǒ ___le yíxià, háishi zhè jiā fànguǎn piányi.", "Tôi so sánh thử rồi, vẫn là nhà hàng này rẻ."]
+  ],
+  "order": [
+   ["姐姐的 鞋 双双 都 很 好看", "Jiějie de|xié|shuāngshuāng|dōu|hěn|hǎokàn", "。", "Giày của chị tôi đôi nào cũng đẹp."],
+   ["他 总是 一个人 去 爬山", "Tā|zǒngshì|yí ge rén|qù|páshān", "。", "Anh ấy luôn đi leo núi một mình."],
+   ["我对 照相 一点儿 也 不 感兴趣", "Wǒ duì|zhàoxiàng|yìdiǎnr|yě|bù|gǎn xìngqù", "。", "Tôi chẳng có chút hứng thú nào với việc chụp ảnh."],
+   ["谁的 水平 高 谁 就 来教大家", "Shéi de|shuǐpíng|gāo|shéi|jiù|lái jiāo dàjiā", "。", "Ai có trình độ cao thì người đó đến dạy mọi người."]
+  ],
+  "ttran": [
+   ["这件大衣贵得很。", "Zhè jiàn dàyī guì de hěn.", "Chiếc áo khoác này đắt lắm.", ["这件大衣很贵。", "这件大衣非常贵。"]],
+   ["他做的菜个个都好吃。", "Tā zuò de cài gègè dōu hǎochī.", "Món anh ấy nấu món nào cũng ngon.", ["他做的菜个个都很好吃。", "他做的菜每个都好吃。", "他做的菜每个都很好吃。", "他做的哪个菜都好吃。"]],
+   ["他天天都去跑步。", "Tā tiāntiān dōu qù pǎobù.", "Ngày nào anh ấy cũng đi chạy bộ.", ["他每天都去跑步。", "他天天去跑步。", "他每天去跑步。"]],
+   ["我比较喜欢这双鞋。", "Wǒ bǐjiào xǐhuan zhè shuāng xié.", "Tôi thích đôi giày này hơn.", ["我更喜欢这双鞋。", "这双鞋我比较喜欢。"]],
+   ["他的中文水平比较高。", "Tā de Zhōngwén shuǐpíng bǐjiào gāo.", "Trình độ tiếng Trung của anh ấy tương đối cao.", ["他的汉语水平比较高。", "他中文水平比较高。"]],
+   ["这张照片照得很好。", "Zhè zhāng zhàopiàn zhào de hěn hǎo.", "Tấm ảnh này chụp rất đẹp.", ["这张照片拍得很好。", "这张照片照得很漂亮。", "这张照片照得很好看。", "这张照片拍得很漂亮。", "这张照片拍得很好看。"]],
+   ["这个颜色有点儿难看。", "Zhège yánsè yǒudiǎnr nánkàn.", "Màu này hơi xấu.", ["这个颜色有点儿不好看。", "这颜色有点儿难看。"]],
+   ["爬山的时候要穿运动鞋。", "Páshān de shíhou yào chuān yùndòngxié.", "Khi leo núi phải đi giày thể thao.", ["爬山时要穿运动鞋。", "爬山的时候应该穿运动鞋。", "爬山要穿运动鞋。"]],
+   ["他终于学会了骑马。", "Tā zhōngyú xuéhuìle qí mǎ.", "Cuối cùng anh ấy cũng học được cách cưỡi ngựa.", ["他终于学会骑马了。"]],
+   ["她总是穿白色的衣服。", "Tā zǒngshì chuān báisè de yīfu.", "Cô ấy lúc nào cũng mặc quần áo màu trắng.", ["她总是穿白衣服。", "她总是穿白色衣服。", "她一直穿白色的衣服。"]],
+   ["你对什么感兴趣？", "Nǐ duì shénme gǎn xìngqù?", "Bạn có hứng thú với điều gì?", ["你对什么有兴趣？", "你对什么事感兴趣？"]],
+   ["快来，我给你照相。", "Kuài lái, wǒ gěi nǐ zhàoxiàng.", "Mau lại đây, tôi chụp ảnh cho bạn.", ["快来，我给你拍照。", "快过来，我给你照相。", "快过来，我给你拍照。"]],
+   ["我喜欢跟朋友去爬山。", "Wǒ xǐhuan gēn péngyou qù páshān.", "Tôi thích đi leo núi với bạn bè.", ["我喜欢和朋友去爬山。", "我喜欢跟朋友一起去爬山。", "我喜欢和朋友一起去爬山。", "我喜欢跟朋友一起爬山。", "我喜欢和朋友一起爬山。"]],
+   ["外面冷，穿上大衣吧。", "Wàimiàn lěng, chuānshang dàyī ba.", "Bên ngoài lạnh, mặc áo khoác vào đi.", ["外面很冷，穿上大衣吧。", "外面冷，把大衣穿上吧。", "外面冷，你穿上大衣吧。"]]
+  ],
+  "tcloze": [
+   ["你别动，我给你_几张照片。", ["照", "爬", "关", "办"], "Nǐ bié dòng, wǒ gěi nǐ ___ jǐ zhāng zhàopiàn.", "Bạn đừng cử động, tôi chụp cho bạn mấy tấm ảnh."],
+   ["我给他打了三次电话，他_接了。", ["终于", "总是", "比较", "一样"], "Wǒ gěi tā dǎle sān cì diànhuà, tā ___ jiē le.", "Tôi gọi cho anh ấy ba lần, cuối cùng anh ấy cũng nghe máy."],
+   ["妹妹_不吃早饭，妈妈很着急。", ["总是", "终于", "比较", "特别"], "Mèimei ___ bù chī zǎofàn, māma hěn zháojí.", "Em gái lúc nào cũng không ăn sáng, mẹ rất lo."],
+   ["这里的苹果_都又大又红。", ["个个", "张张", "件件", "双双"], "Zhèlǐ de píngguǒ ___ dōu yòu dà yòu hóng.", "Táo ở đây quả nào cũng vừa to vừa đỏ."],
+   ["他们两个人的_一样高，谁都可能是第一。", ["水平", "音乐", "大衣", "邮件"], "Tāmen liǎng ge rén de ___ yíyàng gāo, shéi dōu kěnéng shì dì-yī.", "Trình độ của hai người họ cao như nhau, ai cũng có thể đứng nhất."],
+   ["我女儿对画画儿很_，每天都画。", ["感兴趣", "比较", "难看", "拍照"], "Wǒ nǚ'ér duì huà huàr hěn ___, měi tiān dōu huà.", "Con gái tôi rất có hứng thú với vẽ tranh, ngày nào cũng vẽ."],
+   ["走，去花园里_吧，那里的花都开了。", ["拍照", "难过", "水平", "终于"], "Zǒu, qù huāyuán li ___ ba, nàlǐ de huā dōu kāi le.", "Đi nào, vào vườn hoa chụp ảnh đi, hoa ở đó nở hết rồi."],
+   ["累了吧？_到山上还要半个小时。", ["爬", "照", "办", "尝"], "Lèi le ba? ___ dào shān shang hái yào bàn ge xiǎoshí.", "Mệt rồi phải không? Leo lên đến trên núi còn mất nửa tiếng nữa."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["我下了班就去接你。", "Wǒ xiàle bān jiù qù jiē nǐ.", "Tôi tan làm xong là đi đón bạn ngay.", ["我下班就去接你。", "我下了班就来接你。", "我一下班就去接你。", "下了班我就去接你。"]],
+   ["前面走过来一个人。", "Qiánmiàn zǒu guòlai yí ge rén.", "Phía trước có một người đi tới.", ["前面走过来了一个人。", "前边走过来一个人。", "前面走来一个人。", "前面走来了一个人。"]],
+   ["她看了你的邮件很难过。", "Tā kànle nǐ de yóujiàn hěn nánguò.", "Cô ấy đọc email của bạn xong thì rất buồn.", ["她看完你的邮件很难过。", "看了你的邮件，她很难过。", "看完你的邮件，她很难过。"]],
+   ["今天的太阳真好。", "Jīntiān de tàiyáng zhēn hǎo.", "Nắng hôm nay đẹp thật.", ["今天太阳真好。", "今天的太阳真好啊。", "今天的太阳真不错。"]]
+  ],
+  "cloze": [
+   ["今天没有_，外面有点儿冷。", ["太阳", "水平", "兴趣", "邮件"], "Jīntiān méiyǒu ___, wàimiàn yǒudiǎnr lěng.", "Hôm nay không có nắng, bên ngoài hơi lạnh."],
+   ["音乐会_了，大家都走出来了。", ["结束", "收到", "难过", "感兴趣"], "Yīnyuèhuì ___ le, dàjiā dōu zǒu chūlai le.", "Buổi hoà nhạc kết thúc rồi, mọi người đều đi ra ngoài."],
+   ["你这个星期天想_什么？", ["干", "爬", "关", "封"], "Nǐ zhège xīngqītiān xiǎng ___ shénme?", "Chủ nhật này bạn muốn làm gì?"],
+   ["他给我写了两_邮件，我都没看到。", ["封", "张", "双", "层"], "Tā gěi wǒ xiěle liǎng ___ yóujiàn, wǒ dōu méi kàndào.", "Anh ấy viết cho tôi hai email, tôi đều không thấy."]
+  ],
+  "order": [
+   ["山上 走下来 一位 老爷爷", "Shān shang|zǒu xiàlai|yí wèi|lǎo yéye", "。", "Từ trên núi có một ông cụ đi xuống."],
+   ["他 起了床 就 去 跑步 了", "Tā|qǐle chuáng|jiù|qù|pǎobù|le", "。", "Anh ấy dậy xong là đi chạy bộ ngay."],
+   ["那封 邮件 是 谁 写 给你的", "Nà fēng|yóujiàn|shì|shéi|xiě|gěi nǐ de", "？", "Email đó là ai viết cho bạn vậy?"],
+   ["今天的 太阳 比 昨天 大 多了", "Jīntiān de|tàiyáng|bǐ|zuótiān|dà|duō le", "。", "Nắng hôm nay to hơn hôm qua nhiều."]
+  ],
+  "ttran": [
+   ["手机快没电了。", "Shǒujī kuài méi diàn le.", "Điện thoại sắp hết pin rồi.", ["我的手机快没电了。", "手机要没电了。", "手机快要没电了。", "手机马上就没电了。"]],
+   ["音乐会几点结束？", "Yīnyuèhuì jǐ diǎn jiéshù?", "Buổi hoà nhạc mấy giờ kết thúc?", ["音乐会什么时候结束？", "音乐会几点完？"]],
+   ["你在干什么呢？", "Nǐ zài gàn shénme ne?", "Bạn đang làm gì thế?", ["你在干什么？", "你在做什么呢？", "你在做什么？", "你干什么呢？"]],
+   ["别难过了，我们都在这儿。", "Bié nánguò le, wǒmen dōu zài zhèr.", "Đừng buồn nữa, chúng tôi đều ở đây.", ["不要难过了，我们都在这儿。", "别难过，我们都在这儿。", "别难过了，我们都在这里。"]],
+   ["花园里有很多大树。", "Huāyuán li yǒu hěn duō dà shù.", "Trong vườn hoa có rất nhiều cây to.", ["花园里有很多很大的树。", "花园里面有很多大树。"]],
+   ["他喝了咖啡就去上班了。", "Tā hēle kāfēi jiù qù shàngbān le.", "Anh ấy uống cà phê xong là đi làm luôn.", ["他喝完咖啡就去上班了。", "他喝完了咖啡就去上班了。", "他喝了咖啡就上班去了。"]],
+   ["那边跑过来两个孩子。", "Nàbiān pǎo guòlai liǎng ge háizi.", "Đằng kia có hai đứa trẻ chạy tới.", ["那边跑过来了两个孩子。", "那边跑来两个孩子。", "那边跑来了两个孩子。"]],
+   ["我给老师写了一封邮件。", "Wǒ gěi lǎoshī xiěle yì fēng yóujiàn.", "Tôi đã viết một email cho giáo viên.", ["我给老师写了封邮件。", "我写了一封邮件给老师。"]],
+   ["他每天晚上都听音乐。", "Tā měi tiān wǎnshang dōu tīng yīnyuè.", "Tối nào anh ấy cũng nghe nhạc.", ["每天晚上他都听音乐。", "他每天晚上听音乐。", "他天天晚上都听音乐。"]],
+   ["太阳出来了，不冷了。", "Tàiyáng chūlai le, bù lěng le.", "Mặt trời lên rồi, không còn lạnh nữa.", ["太阳出来了，天不冷了。"]],
+   ["你收到我的照片了吗？", "Nǐ shōudào wǒ de zhàopiàn le ma?", "Bạn đã nhận được ảnh của tôi chưa?", ["我的照片你收到了吗？", "你收到了我的照片吗？", "你收到我的照片了没有？"]],
+   ["我们下了课就去踢球。", "Wǒmen xiàle kè jiù qù tī qiú.", "Chúng tôi tan học xong là đi đá bóng ngay.", ["我们下课就去踢球。", "我们下了课就去踢足球。", "我们一下课就去踢球。", "下了课我们就去踢球。", "我们一下课就去踢足球。"]],
+   ["他对工作没有兴趣。", "Tā duì gōngzuò méiyǒu xìngqù.", "Anh ấy không có hứng thú với công việc.", ["他对工作不感兴趣。", "他对工作没兴趣。"]],
+   ["树上有三只小鸟。", "Shù shang yǒu sān zhī xiǎo niǎo.", "Trên cây có ba con chim nhỏ.", ["树上有三只鸟。"]]
+  ],
+  "tcloze": [
+   ["我们家的狗丢了，弟弟_得很。", ["难过", "难看", "干净", "满意"], "Wǒmen jiā de gǒu diū le, dìdi ___ de hěn.", "Con chó nhà tôi bị lạc mất rồi, em trai buồn lắm."],
+   ["相机没_了，不能照相了。", ["电", "树", "水", "灯"], "Xiàngjī méi ___ le, bù néng zhàoxiàng le.", "Máy ảnh hết pin rồi, không chụp ảnh được nữa."],
+   ["我_了你送的鞋，真漂亮，谢谢！", ["收到", "感兴趣", "结束", "锻炼"], "Wǒ ___le nǐ sòng de xié, zhēn piàoliang, xièxie!", "Tôi nhận được đôi giày bạn tặng rồi, đẹp thật, cảm ơn bạn!"],
+   ["太热了，我们去大_下面坐坐吧。", ["树", "灯", "电", "鞋"], "Tài rè le, wǒmen qù dà ___ xiàmiàn zuòzuo ba.", "Nóng quá, chúng ta ra ngồi dưới gốc cây to đi."],
+   ["你喜欢听什么_？", ["音乐", "邮件", "照片", "兴趣"], "Nǐ xǐhuan tīng shénme ___?", "Bạn thích nghe nhạc gì?"],
+   ["你吃了药_睡觉吧。", ["就", "才", "又", "总是"], "Nǐ chīle yào ___ shuìjiào ba.", "Bạn uống thuốc xong thì đi ngủ đi."],
+   ["_，你照的这张照片太好玩儿了！", ["哈哈", "难过", "收到", "结束"], "___, nǐ zhào de zhè zhāng zhàopiàn tài hǎowánr le!", "Ha ha, tấm ảnh bạn chụp này vui quá!"],
+   ["我对爬山没有_，你们去吧。", ["兴趣", "水平", "音乐", "太阳"], "Wǒ duì páshān méiyǒu ___, nǐmen qù ba.", "Tôi không có hứng thú với leo núi, các bạn đi đi."]
+  ]
+ }
+}

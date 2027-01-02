@@ -1,0 +1,1128 @@
+{
+ "rad": {
+  "行": [
+   "xíng",
+   "Hành",
+   "đi lại"
+  ],
+  "矢": [
+   "shǐ",
+   "Thỉ",
+   "mũi tên"
+  ],
+  "黄": [
+   "huáng",
+   "Hoàng",
+   "màu vàng"
+  ],
+  "西": [
+   "xī",
+   "Tây",
+   "phía tây"
+  ],
+  "瓜": [
+   "guā",
+   "Qua",
+   "quả dưa"
+  ],
+  "甘": [
+   "gān",
+   "Cam",
+   "ngọt"
+  ],
+  "香": [
+   "xiāng",
+   "Hương",
+   "mùi thơm"
+  ],
+  "毛": [
+   "máo",
+   "Mao",
+   "lông"
+  ],
+  "而": [
+   "ér",
+   "Nhi",
+   "mà, và"
+  ],
+  "士": [
+   "shì",
+   "Sĩ",
+   "người có học"
+  ]
+ },
+ "chars": {
+  "辆": [
+   "车",
+   "Trái là 车 (xe), phải là 两 (liǎng, gợi âm đọc): từ dùng để đếm xe."
+  ],
+  "行": [
+   "行",
+   "Trái là 彳, phải là 亍: bàn chân trái, bàn chân phải bước lần lượt là đi.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "旧": [
+   "日",
+   "Trái là một nét sổ, phải là 日 (ngày): mỗi ngày qua đi vạch một vạch, đồ dần cũ."
+  ],
+  "矮": [
+   "矢",
+   "Trái là 矢 (mũi tên), phải là 委 (wěi): người chỉ cao bằng mũi tên thì thấp."
+  ],
+  "黄": [
+   "黄",
+   "Giữa là 由, trên như ngọn cỏ, dưới là hai chân 八: lúa ngoài ruộng chín vàng.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ],
+  "短": [
+   "矢",
+   "Trái là 矢 (mũi tên), phải là 豆 (hạt đậu): mũi tên và hạt đậu đều là thứ ngắn."
+  ],
+  "合": [
+   "口",
+   "Trên như cái nắp 亼, dưới là 口 (miệng): nắp đậy vừa khít miệng hộp là hợp."
+  ],
+  "适": [
+   "辶",
+   "Trái dưới là 辶 (bước đi), trong là 舌 (cái lưỡi): đi tìm món vừa lưỡi là thích hợp."
+  ],
+  "裙": [
+   "衤",
+   "Trái là 衤 (quần áo), phải là 君 (jūn): loại áo quần của con gái là váy."
+  ],
+  "决": [
+   "冫",
+   "Trái là 冫 (nước đá), phải là 夬: bình tĩnh lạnh như băng để quyết định."
+  ],
+  "定": [
+   "宀",
+   "Trên là 宀 (mái nhà), dưới gần giống 正 (ngay ngắn): ở yên trong nhà là ổn định."
+  ],
+  "西": [
+   "西",
+   "Hình tổ chim có chim đậu: chim về tổ lúc mặt trời lặn ở phía tây.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "瓜": [
+   "瓜",
+   "Hai bên là dây leo, ở giữa là quả treo xuống: quả dưa.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "鲜": [
+   "鱼",
+   "Trái là 鱼 (cá), phải là 羊 (dê): cá và thịt dê phải tươi mới ngon."
+  ],
+  "甜": [
+   "甘",
+   "Trái là 舌 (cái lưỡi), phải là 甘 (ngọt): lưỡi nếm thấy ngọt."
+  ],
+  "斤": [
+   "斤",
+   "Vốn là hình cái rìu: rìu chặt thịt ra từng cân để bán.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "冰": [
+   "冫",
+   "Trái là 冫 (nước đá), phải là 水 (nước): nước đông lại thành băng."
+  ],
+  "极": [
+   "木",
+   "Trái là 木 (gỗ), phải là 及 (jí, gợi âm đọc): trèo lên tận ngọn cây là đến cực điểm."
+  ],
+  "香": [
+   "香",
+   "Trên là 禾 (cây lúa), dưới là 日: lúa chín dưới nắng tỏa mùi thơm.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "蕉": [
+   "艹",
+   "Trên là 艹 (cây cỏ), dưới là 焦 (jiāo, gợi âm đọc): cây chuối."
+  ],
+  "共": [
+   "八",
+   "Trên như hai tay cùng nâng lên, dưới là hai chân 八: mọi người cùng làm chung."
+  ],
+  "毛": [
+   "毛",
+   "Hình một sợi lông có các nhánh nhỏ: lông. Mượn để chỉ một hào.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "结": [
+   "纟",
+   "Trái là 纟 (sợi tơ), phải là 吉 (tốt lành): buộc sợi tơ hồng lại là kết."
+  ],
+  "婚": [
+   "女",
+   "Trái là 女 (con gái), phải là 昏 (hūn, hoàng hôn): xưa đón cô dâu vào lúc hoàng hôn."
+  ],
+  "而": [
+   "而",
+   "Vốn là hình chòm râu dưới cằm, sau mượn làm từ nối: mà, và.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "且": [
+   "一",
+   "Trên như 月 đóng kín, dưới là nét ngang 一: xếp chồng thêm một tầng nữa là \"hơn nữa\"."
+  ],
+  "声": [
+   "士",
+   "Trên là 士, dưới như cái khánh đá treo lên để gõ: gõ vào phát ra tiếng."
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "自行车",
+    "zìxíngchē",
+    "xe đạp"
+   ],
+   "cloze": [
+    "他每天骑_去学校。",
+    [
+     "自行车",
+     "地铁",
+     "公交车",
+     "出租车"
+    ],
+    "Tā měi tiān qí ___ qù xuéxiào.",
+    "Hằng ngày cậu ấy đạp xe đạp đến trường."
+   ],
+   "tran": [
+    "我想买一辆新自行车。",
+    "Wǒ xiǎng mǎi yí liàng xīn zìxíngchē.",
+    "Tôi muốn mua một chiếc xe đạp mới.",
+    [
+     "我想买一辆新的自行车。",
+     "我想买辆新自行车。",
+     "我要买一辆新自行车。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "旧",
+    "jiù",
+    "cũ"
+   ],
+   "cloze": [
+    "这双鞋太_了，该换新的了。",
+    [
+     "旧",
+     "新",
+     "甜",
+     "新鲜"
+    ],
+    "Zhè shuāng xié tài ___ le, gāi huàn xīn de le.",
+    "Đôi giày này cũ quá rồi, nên thay đôi mới thôi."
+   ],
+   "tran": [
+    "这个旧手机还能用。",
+    "Zhège jiù shǒujī hái néng yòng.",
+    "Chiếc điện thoại cũ này vẫn còn dùng được.",
+    [
+     "这个旧手机还可以用。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "试",
+    "shì",
+    "thử"
+   ],
+   "cloze": [
+    "这双鞋我能_一下吗？我觉得有点儿小。",
+    [
+     "试",
+     "记",
+     "丢",
+     "搬"
+    ],
+    "Zhè shuāng xié wǒ néng ___ yíxià ma? Wǒ juéde yǒudiǎnr xiǎo.",
+    "Đôi giày này tôi thử một chút được không? Tôi thấy nó hơi nhỏ."
+   ],
+   "tran": [
+    "你试一下这条裤子吧。",
+    "Nǐ shì yíxià zhè tiáo kùzi ba.",
+    "Bạn thử chiếc quần này một chút đi.",
+    [
+     "这条裤子你试一下吧。",
+     "你试试这条裤子吧。",
+     "这条裤子你试试吧。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "合适",
+    "héshì",
+    "phù hợp, vừa"
+   ],
+   "cloze": [
+    "这件衣服太大了，我穿着不_。",
+    [
+     "合适",
+     "便宜",
+     "新鲜",
+     "干净"
+    ],
+    "Zhè jiàn yīfu tài dà le, wǒ chuānzhe bù ___.",
+    "Chiếc áo này rộng quá, tôi mặc không vừa."
+   ],
+   "tran": [
+    "这双鞋大小很合适。",
+    "Zhè shuāng xié dàxiǎo hěn héshì.",
+    "Đôi giày này cỡ rất vừa.",
+    [
+     "这双鞋的大小很合适。",
+     "这双鞋大小正合适。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "更",
+    "gèng",
+    "càng, hơn"
+   ],
+   "cloze": [
+    "他的房间比我的_大。",
+    [
+     "更",
+     "很",
+     "太",
+     "非常"
+    ],
+    "Tā de fángjiān bǐ wǒ de ___ dà.",
+    "Phòng của anh ấy còn to hơn phòng của tôi."
+   ],
+   "tran": [
+    "我更喜欢喝绿茶。",
+    "Wǒ gèng xǐhuan hē lǜchá.",
+    "Tôi thích uống trà xanh hơn."
+   ]
+  },
+  {
+   "word": [
+    "决定",
+    "juédìng",
+    "quyết định"
+   ],
+   "cloze": [
+    "假期去哪儿旅游，你来_吧。",
+    [
+     "决定",
+     "开始",
+     "结束",
+     "发现"
+    ],
+    "Jiàqī qù nǎr lǚyóu, nǐ lái ___ ba.",
+    "Kỳ nghỉ đi du lịch ở đâu, bạn quyết định đi."
+   ],
+   "tran": [
+    "我决定明天去北京。",
+    "Wǒ juédìng míngtiān qù Běijīng.",
+    "Tôi quyết định ngày mai đi Bắc Kinh."
+   ]
+  },
+  {
+   "word": [
+    "新鲜",
+    "xīnxiān",
+    "tươi"
+   ],
+   "cloze": [
+    "医生说多吃_的水果对身体很好。",
+    [
+     "新鲜",
+     "热情",
+     "年轻",
+     "着急"
+    ],
+    "Yīshēng shuō duō chī ___ de shuǐguǒ duì shēntǐ hěn hǎo.",
+    "Bác sĩ nói ăn nhiều trái cây tươi rất tốt cho sức khỏe."
+   ],
+   "tran": [
+    "这条鱼很新鲜。",
+    "Zhè tiáo yú hěn xīnxiān.",
+    "Con cá này rất tươi."
+   ]
+  },
+  {
+   "word": [
+    "一共",
+    "yígòng",
+    "tổng cộng"
+   ],
+   "cloze": [
+    "我买了三本书，_九十块钱。",
+    [
+     "一共",
+     "一直",
+     "马上",
+     "经常"
+    ],
+    "Wǒ mǎile sān běn shū, ___ jiǔshí kuài qián.",
+    "Tôi mua ba quyển sách, tổng cộng chín mươi tệ."
+   ],
+   "tran": [
+    "我们班一共有二十个学生。",
+    "Wǒmen bān yígòng yǒu èrshí ge xuésheng.",
+    "Lớp chúng tôi có tổng cộng hai mươi học sinh.",
+    [
+     "我们班一共二十个学生。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "结婚",
+    "jiéhūn",
+    "kết hôn"
+   ],
+   "cloze": [
+    "他们去年_了，今年有了一个女儿。",
+    [
+     "结婚",
+     "迟到",
+     "下班",
+     "检票"
+    ],
+    "Tāmen qùnián ___ le, jīnnián yǒule yí ge nǚ'ér.",
+    "Năm ngoái họ kết hôn, năm nay có một cô con gái."
+   ],
+   "tran": [
+    "我哥哥还没结婚。",
+    "Wǒ gēge hái méi jiéhūn.",
+    "Anh trai tôi vẫn chưa kết hôn.",
+    [
+     "我哥哥还没有结婚。",
+     "我哥哥还没结婚呢。",
+     "哥哥还没结婚。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "不但",
+    "búdàn",
+    "không những"
+   ],
+   "cloze": [
+    "他_会唱歌，而且会跳舞。",
+    [
+     "不但",
+     "虽然",
+     "因为",
+     "如果"
+    ],
+    "Tā ___ huì chànggē, érqiě huì tiàowǔ.",
+    "Anh ấy không những biết hát mà còn biết nhảy."
+   ],
+   "tran": [
+    "这个手机不但便宜，而且很好用。",
+    "Zhège shǒujī búdàn piányi, érqiě hěn hǎoyòng.",
+    "Chiếc điện thoại này không những rẻ mà còn rất dễ dùng.",
+    [
+     "这个手机不但便宜，而且好用。"
+    ]
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "这辆车比那辆更旧。",
+    "Zhè liàng chē bǐ nà liàng gèng jiù.",
+    "Chiếc xe này còn cũ hơn chiếc kia.",
+    [
+     "这辆车比那辆车更旧。",
+     "这辆车比那辆还旧。",
+     "这辆车比那辆车还旧。"
+    ]
+   ],
+   [
+    "他每天走着去上班。",
+    "Tā měi tiān zǒuzhe qù shàngbān.",
+    "Hằng ngày anh ấy đi bộ đi làm.",
+    [
+     "他每天走路去上班。",
+     "他每天走路上班。",
+     "他每天走着上班。"
+    ]
+   ],
+   [
+    "这条裤子不比那条贵多少。",
+    "Zhè tiáo kùzi bù bǐ nà tiáo guì duōshao.",
+    "Chiếc quần này không đắt hơn chiếc kia bao nhiêu.",
+    [
+     "这条裤子不比那条裤子贵多少。"
+    ]
+   ],
+   [
+    "我可以试一下这条裙子吗？",
+    "Wǒ kěyǐ shì yíxià zhè tiáo qúnzi ma?",
+    "Tôi có thể thử chiếc váy này một chút không?",
+    [
+     "这条裙子我可以试一下吗？",
+     "我能试一下这条裙子吗？",
+     "我可以试试这条裙子吗？",
+     "这条裙子我能试一下吗？",
+     "这条裙子可以试一下吗？"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "他家门口放着两_自行车。",
+    [
+     "辆",
+     "条",
+     "件",
+     "双"
+    ],
+    "Tā jiā ménkǒu fàngzhe liǎng ___ zìxíngchē.",
+    "Trước cửa nhà anh ấy để hai chiếc xe đạp."
+   ],
+   [
+    "哥哥一米八，弟弟一米六，弟弟比哥哥_。",
+    [
+     "矮",
+     "高",
+     "旧",
+     "长"
+    ],
+    "Gēge yì mǐ bā, dìdi yì mǐ liù, dìdi bǐ gēge ___.",
+    "Anh trai cao 1m8, em trai cao 1m6, em trai thấp hơn anh trai."
+   ],
+   [
+    "天气越来越热，我想买一条_。",
+    [
+     "短裤",
+     "大衣",
+     "手表",
+     "蛋糕"
+    ],
+    "Tiānqì yuè lái yuè rè, wǒ xiǎng mǎi yì tiáo ___.",
+    "Trời ngày càng nóng, tôi muốn mua một chiếc quần soóc."
+   ],
+   [
+    "女儿喜欢_，她的书包和鞋都是这个颜色的。",
+    [
+     "黄色",
+     "音乐",
+     "草原",
+     "月亮"
+    ],
+    "Nǚ'ér xǐhuan ___, tā de shūbāo hé xié dōu shì zhège yánsè de.",
+    "Con gái thích màu vàng, cặp sách và giày của con bé đều là màu này."
+   ]
+  ],
+  "order": [
+   [
+    "孩子们 站着 听 老师 说话",
+    "Háizimen|zhànzhe|tīng|lǎoshī|shuōhuà",
+    "。",
+    "Các em nhỏ đứng nghe thầy giáo nói chuyện."
+   ],
+   [
+    "他 骑着 自行车 去 公司 上班",
+    "Tā|qízhe|zìxíngchē|qù|gōngsī|shàngbān",
+    "。",
+    "Anh ấy đạp xe đạp đến công ty làm việc."
+   ],
+   [
+    "这条 裙子 的 颜色 不太 合适",
+    "Zhè tiáo|qúnzi|de|yánsè|bú tài|héshì",
+    "。",
+    "Màu của chiếc váy này không hợp lắm."
+   ],
+   [
+    "这条短裤 比 那条 更 合适",
+    "Zhè tiáo duǎnkù|bǐ|nà tiáo|gèng|héshì",
+    "。",
+    "Chiếc quần soóc này còn vừa hơn chiếc kia."
+   ]
+  ],
+  "ttran": [
+   [
+    "我的自行车太旧了。",
+    "Wǒ de zìxíngchē tài jiù le.",
+    "Xe đạp của tôi cũ quá rồi."
+   ],
+   [
+    "他比我矮一点儿。",
+    "Tā bǐ wǒ ǎi yìdiǎnr.",
+    "Anh ấy thấp hơn tôi một chút.",
+    [
+     "他比我矮一些。",
+     "他比我矮一点。"
+    ]
+   ],
+   [
+    "这件衣服的大小很合适。",
+    "Zhè jiàn yīfu de dàxiǎo hěn héshì.",
+    "Cỡ của chiếc áo này rất vừa.",
+    [
+     "这件衣服大小很合适。",
+     "这件衣服的大小正合适。"
+    ]
+   ],
+   [
+    "我不喜欢黄色的衣服。",
+    "Wǒ bù xǐhuan huángsè de yīfu.",
+    "Tôi không thích quần áo màu vàng."
+   ],
+   [
+    "昨天我买了一条短裤。",
+    "Zuótiān wǒ mǎile yì tiáo duǎnkù.",
+    "Hôm qua tôi đã mua một chiếc quần soóc.",
+    [
+     "我昨天买了一条短裤。",
+     "我昨天买了条短裤。",
+     "昨天我买了条短裤。"
+    ]
+   ],
+   [
+    "我还没决定买哪条裙子。",
+    "Wǒ hái méi juédìng mǎi nǎ tiáo qúnzi.",
+    "Tôi vẫn chưa quyết định mua chiếc váy nào.",
+    [
+     "我还没有决定买哪条裙子。",
+     "买哪条裙子我还没决定。"
+    ]
+   ],
+   [
+    "我的手机不比你的好。",
+    "Wǒ de shǒujī bù bǐ nǐ de hǎo.",
+    "Điện thoại của tôi không tốt hơn của bạn đâu.",
+    [
+     "我的手机不比你的手机好。"
+    ]
+   ],
+   [
+    "他笑着跟我说话。",
+    "Tā xiàozhe gēn wǒ shuōhuà.",
+    "Anh ấy cười và nói chuyện với tôi.",
+    [
+     "他笑着和我说话。"
+    ]
+   ],
+   [
+    "别站着吃饭，坐下吃吧。",
+    "Bié zhànzhe chīfàn, zuòxia chī ba.",
+    "Đừng đứng ăn cơm, ngồi xuống ăn đi.",
+    [
+     "不要站着吃饭，坐下吃吧。",
+     "别站着吃饭，坐下来吃吧。",
+     "你别站着吃饭，坐下吃吧。"
+    ]
+   ],
+   [
+    "你想试一下那双鞋吗？",
+    "Nǐ xiǎng shì yíxià nà shuāng xié ma?",
+    "Bạn có muốn thử đôi giày kia một chút không?",
+    [
+     "你想试试那双鞋吗？",
+     "那双鞋你想试一下吗？",
+     "你要试一下那双鞋吗？",
+     "你想不想试一下那双鞋？"
+    ]
+   ],
+   [
+    "咱们走着去地铁站吧。",
+    "Zánmen zǒuzhe qù dìtiězhàn ba.",
+    "Chúng ta đi bộ đến ga tàu điện ngầm nhé.",
+    [
+     "我们走着去地铁站吧。",
+     "咱们走路去地铁站吧。",
+     "我们走路去地铁站吧。"
+    ]
+   ],
+   [
+    "这个红色的包更好看。",
+    "Zhège hóngsè de bāo gèng hǎokàn.",
+    "Chiếc túi màu đỏ này đẹp hơn.",
+    [
+     "这个红色的包更漂亮。"
+    ]
+   ],
+   [
+    "妈妈给我买了一辆新车。",
+    "Māma gěi wǒ mǎile yí liàng xīn chē.",
+    "Mẹ đã mua cho tôi một chiếc xe mới.",
+    [
+     "妈妈给我买了辆新车。",
+     "我妈妈给我买了一辆新车。",
+     "妈妈给我买了一辆新的车。"
+    ]
+   ],
+   [
+    "坐地铁比打车更快。",
+    "Zuò dìtiě bǐ dǎchē gèng kuài.",
+    "Đi tàu điện ngầm còn nhanh hơn đi taxi.",
+    [
+     "坐地铁比打车还快。",
+     "坐地铁比坐出租车更快。",
+     "坐地铁比坐出租车还快。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "这个手机是五年前买的，已经很_了。",
+    [
+     "旧",
+     "新",
+     "矮",
+     "瘦"
+    ],
+    "Zhège shǒujī shì wǔ nián qián mǎi de, yǐjīng hěn ___ le.",
+    "Chiếc điện thoại này mua từ năm năm trước, đã rất cũ rồi."
+   ],
+   [
+    "这条裤子不长不短，你穿着正_。",
+    [
+     "合适",
+     "简单",
+     "热情",
+     "安静"
+    ],
+    "Zhè tiáo kùzi bù cháng bù duǎn, nǐ chuānzhe zhèng ___.",
+    "Chiếc quần này không dài không ngắn, bạn mặc vừa đẹp."
+   ],
+   [
+    "你看看这双鞋的_合适不合适。",
+    [
+     "大小",
+     "主意",
+     "中间",
+     "兴趣"
+    ],
+    "Nǐ kànkan zhè shuāng xié de ___ héshì bu héshì.",
+    "Bạn xem cỡ của đôi giày này có vừa không."
+   ],
+   [
+    "我妹妹喜欢穿_，不喜欢穿裤子。",
+    [
+     "裙子",
+     "筷子",
+     "箱子",
+     "勺子"
+    ],
+    "Wǒ mèimei xǐhuan chuān ___, bù xǐhuan chuān kùzi.",
+    "Em gái tôi thích mặc váy, không thích mặc quần."
+   ],
+   [
+    "你先_一下这件大衣，看看合适不合适。",
+    [
+     "试",
+     "丢",
+     "记",
+     "尝"
+    ],
+    "Nǐ xiān ___ yíxià zhè jiàn dàyī, kànkan héshì bu héshì.",
+    "Bạn thử chiếc áo khoác này trước, xem có vừa không."
+   ],
+   [
+    "我们还没_哪天去爬山，你有什么主意？",
+    [
+     "决定",
+     "结束",
+     "检查",
+     "欢迎"
+    ],
+    "Wǒmen hái méi ___ nǎ tiān qù páshān, nǐ yǒu shénme zhǔyi?",
+    "Chúng tôi vẫn chưa quyết định hôm nào đi leo núi, bạn có ý gì không?"
+   ],
+   [
+    "奶奶喜欢坐_看电视。",
+    [
+     "着",
+     "了",
+     "过",
+     "得"
+    ],
+    "Nǎinai xǐhuan zuò ___ kàn diànshì.",
+    "Bà thích ngồi xem tivi."
+   ],
+   [
+    "这家店的衣服_比那家便宜多少，咱们回去吧。",
+    [
+     "不",
+     "更",
+     "很",
+     "太"
+    ],
+    "Zhè jiā diàn de yīfu ___ bǐ nà jiā piányi duōshao, zánmen huíqu ba.",
+    "Quần áo cửa hàng này không rẻ hơn cửa hàng kia bao nhiêu, chúng ta về thôi."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "这些香蕉甜极了！",
+    "Zhèxiē xiāngjiāo tián jí le!",
+    "Những quả chuối này ngọt cực kỳ!"
+   ],
+   [
+    "我想买三公斤苹果。",
+    "Wǒ xiǎng mǎi sān gōngjīn píngguǒ.",
+    "Tôi muốn mua ba ki-lô-gam táo.",
+    [
+     "我要买三公斤苹果。",
+     "我想买三公斤的苹果。"
+    ]
+   ],
+   [
+    "这些东西一共多少钱？",
+    "Zhèxiē dōngxi yígòng duōshao qián?",
+    "Những thứ này tổng cộng bao nhiêu tiền?",
+    [
+     "这些一共多少钱？",
+     "这些东西一共要多少钱？"
+    ]
+   ],
+   [
+    "他不但会做饭，而且做得很好吃。",
+    "Tā búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
+    "Anh ấy không những biết nấu ăn mà còn nấu rất ngon."
+   ]
+  ],
+  "cloze": [
+   [
+    "这些菜是今天早上买的，很_。",
+    [
+     "新鲜",
+     "年轻",
+     "满意",
+     "短"
+    ],
+    "Zhèxiē cài shì jīntiān zǎoshang mǎi de, hěn ___.",
+    "Những loại rau này mua sáng nay, rất tươi."
+   ],
+   [
+    "这个本子不贵，才三块五_。",
+    [
+     "毛",
+     "米",
+     "斤",
+     "层"
+    ],
+    "Zhège běnzi bú guì, cái sān kuài wǔ ___.",
+    "Quyển vở này không đắt, chỉ ba tệ năm hào."
+   ],
+   [
+    "我的手机没电了，不能_。",
+    [
+     "开机",
+     "结婚",
+     "起飞",
+     "爬山"
+    ],
+    "Wǒ de shǒujī méi diàn le, bù néng ___.",
+    "Điện thoại của tôi hết pin rồi, không mở máy được."
+   ],
+   [
+    "哥哥下个月跟女朋友_，我们都很高兴。",
+    [
+     "结婚",
+     "检票",
+     "迟到",
+     "晚点"
+    ],
+    "Gēge xià ge yuè gēn nǚpéngyou ___, wǒmen dōu hěn gāoxìng.",
+    "Tháng sau anh trai kết hôn với bạn gái, chúng tôi đều rất vui."
+   ]
+  ],
+  "order": [
+   [
+    "姐姐 不但 喜欢 跳舞 而且 跳得 非常好",
+    "Jiějie|búdàn|xǐhuan|tiàowǔ|érqiě|tiào de|fēicháng hǎo",
+    "。",
+    "Chị gái không những thích nhảy mà còn nhảy rất giỏi."
+   ],
+   [
+    "请 你 帮我 选 一个 大西瓜",
+    "Qǐng|nǐ|bāng wǒ|xuǎn|yí ge|dà xīguā",
+    "。",
+    "Nhờ bạn chọn giúp tôi một quả dưa hấu to."
+   ],
+   [
+    "这里的 月亮 漂亮 极了",
+    "Zhèlǐ de|yuèliang|piàoliang|jí le",
+    "！",
+    "Trăng ở đây đẹp cực kỳ!"
+   ],
+   [
+    "我 想 买 两斤 新鲜的 香蕉",
+    "Wǒ|xiǎng|mǎi|liǎng jīn|xīnxiān de|xiāngjiāo",
+    "。",
+    "Tôi muốn mua hai cân chuối tươi."
+   ]
+  ],
+  "ttran": [
+   [
+    "我们一共点了六个菜。",
+    "Wǒmen yígòng diǎnle liù ge cài.",
+    "Chúng tôi đã gọi tổng cộng sáu món.",
+    [
+     "我们一共点了六道菜。"
+    ]
+   ],
+   [
+    "冰箱里有一个大西瓜。",
+    "Bīngxiāng lǐ yǒu yí ge dà xīguā.",
+    "Trong tủ lạnh có một quả dưa hấu to.",
+    [
+     "冰箱里有个大西瓜。",
+     "冰箱里面有一个大西瓜。"
+    ]
+   ],
+   [
+    "我不喜欢吃太甜的蛋糕。",
+    "Wǒ bù xǐhuan chī tài tián de dàngāo.",
+    "Tôi không thích ăn bánh ga tô quá ngọt."
+   ],
+   [
+    "他们结婚十年了。",
+    "Tāmen jiéhūn shí nián le.",
+    "Họ kết hôn được mười năm rồi.",
+    [
+     "他们结婚已经十年了。",
+     "他们已经结婚十年了。"
+    ]
+   ],
+   [
+    "我喝了一杯冰咖啡。",
+    "Wǒ hēle yì bēi bīng kāfēi.",
+    "Tôi đã uống một cốc cà phê đá.",
+    [
+     "我喝了杯冰咖啡。"
+    ]
+   ],
+   [
+    "他叫了我一声。",
+    "Tā jiàole wǒ yì shēng.",
+    "Anh ấy đã gọi tôi một tiếng."
+   ],
+   [
+    "你的手机怎么不能开机？",
+    "Nǐ de shǒujī zěnme bù néng kāijī?",
+    "Điện thoại của bạn sao lại không mở máy được?",
+    [
+     "你的手机为什么不能开机？",
+     "你的手机怎么不能开机了？",
+     "你的手机怎么开不了机？"
+    ]
+   ],
+   [
+    "这个沙发舒服极了。",
+    "Zhège shāfā shūfu jí le.",
+    "Ghế sofa này thoải mái cực kỳ."
+   ],
+   [
+    "一公斤苹果十二块钱。",
+    "Yì gōngjīn píngguǒ shí'èr kuài qián.",
+    "Một ki-lô-gam táo mười hai tệ.",
+    [
+     "一公斤苹果十二块。",
+     "苹果一公斤十二块钱。",
+     "苹果十二块钱一公斤。",
+     "苹果一公斤十二块。"
+    ]
+   ],
+   [
+    "这家饭馆不但远，而且很贵。",
+    "Zhè jiā fànguǎn búdàn yuǎn, érqiě hěn guì.",
+    "Nhà hàng này không những xa mà còn rất đắt.",
+    [
+     "这家饭馆不但远，而且贵。",
+     "这家饭馆不但很远，而且很贵。",
+     "这个饭馆不但远，而且很贵。"
+    ]
+   ],
+   [
+    "他不但会说中文，而且会写汉字。",
+    "Tā búdàn huì shuō Zhōngwén, érqiě huì xiě Hànzì.",
+    "Anh ấy không những biết nói tiếng Trung mà còn biết viết chữ Hán.",
+    [
+     "他不但会说汉语，而且会写汉字。",
+     "他不但会说中文，而且还会写汉字。"
+    ]
+   ],
+   [
+    "妈妈买了很多香蕉。",
+    "Māma mǎile hěn duō xiāngjiāo.",
+    "Mẹ đã mua rất nhiều chuối.",
+    [
+     "妈妈买了好多香蕉。"
+    ]
+   ],
+   [
+    "这个西瓜又大又甜。",
+    "Zhège xīguā yòu dà yòu tián.",
+    "Quả dưa hấu này vừa to vừa ngọt."
+   ],
+   [
+    "知道你要来，他高兴极了。",
+    "Zhīdào nǐ yào lái, tā gāoxìng jí le.",
+    "Biết bạn sắp đến, anh ấy vui cực kỳ.",
+    [
+     "他知道你要来，高兴极了。",
+     "知道你要来了，他高兴极了。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "夏天喝一杯_水，真舒服！",
+    [
+     "冰",
+     "旧",
+     "短",
+     "矮"
+    ],
+    "Xiàtiān hē yì bēi ___ shuǐ, zhēn shūfu!",
+    "Mùa hè uống một cốc nước đá, thật sảng khoái!"
+   ],
+   [
+    "苹果五块，蛋糕十块，_十五块。",
+    [
+     "一共",
+     "终于",
+     "总是",
+     "经常"
+    ],
+    "Píngguǒ wǔ kuài, dàngāo shí kuài, ___ shíwǔ kuài.",
+    "Táo năm tệ, bánh ga tô mười tệ, tổng cộng mười lăm tệ."
+   ],
+   [
+    "他唱歌好听_了，大家都爱听。",
+    [
+     "极",
+     "很",
+     "更",
+     "最"
+    ],
+    "Tā chànggē hǎotīng ___ le, dàjiā dōu ài tīng.",
+    "Anh ấy hát hay cực kỳ, mọi người đều thích nghe."
+   ],
+   [
+    "我买了两_苹果，一共十块钱。",
+    [
+     "斤",
+     "辆",
+     "层",
+     "双"
+    ],
+    "Wǒ mǎile liǎng ___ píngguǒ, yígòng shí kuài qián.",
+    "Tôi mua hai cân táo (1 kg), tổng cộng mười tệ."
+   ],
+   [
+    "这个小区不但环境好，_离地铁站很近。",
+    [
+     "而且",
+     "但是",
+     "所以",
+     "虽然"
+    ],
+    "Zhège xiǎoqū búdàn huánjìng hǎo, ___ lí dìtiězhàn hěn jìn.",
+    "Khu dân cư này không những môi trường tốt mà còn rất gần ga tàu điện ngầm."
+   ],
+   [
+    "这个西瓜一点儿也不_，真难吃。",
+    [
+     "甜",
+     "饿",
+     "年轻",
+     "瘦"
+    ],
+    "Zhège xīguā yìdiǎnr yě bù ___, zhēn nánchī.",
+    "Quả dưa hấu này chẳng ngọt chút nào, dở thật."
+   ],
+   [
+    "我叫了他好几_，他都没听见。",
+    [
+     "声",
+     "层",
+     "张",
+     "碗"
+    ],
+    "Wǒ jiàole tā hǎo jǐ ___, tā dōu méi tīngjiàn.",
+    "Tôi gọi anh ấy mấy tiếng liền mà anh ấy đều không nghe thấy."
+   ],
+   [
+    "飞机已经到了，我们的手机可以_了。",
+    [
+     "开机",
+     "结婚",
+     "起飞",
+     "爬山"
+    ],
+    "Fēijī yǐjīng dào le, wǒmen de shǒujī kěyǐ ___ le.",
+    "Máy bay đến nơi rồi, điện thoại của chúng ta có thể mở máy rồi."
+   ]
+  ]
+ }
+}

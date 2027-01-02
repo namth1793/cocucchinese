@@ -1,0 +1,1169 @@
+{
+ "rad": {
+  "行": [
+   "xíng",
+   "Hành",
+   "đi lại"
+  ],
+  "舟": [
+   "zhōu",
+   "Chu",
+   "chiếc thuyền"
+  ],
+  "风": [
+   "fēng",
+   "Phong",
+   "gió"
+  ],
+  "雨": [
+   "yǔ",
+   "Vũ",
+   "mưa"
+  ],
+  "又": [
+   "yòu",
+   "Hựu",
+   "bàn tay phải, lại"
+  ],
+  "禾": [
+   "hé",
+   "Hoà",
+   "cây lúa"
+  ],
+  "戈": [
+   "gē",
+   "Qua",
+   "cây giáo"
+  ]
+ },
+ "chars": {
+  "街": [
+   "行",
+   "Hai bên là 行 (đi lại), giữa là 圭 như hai lớp đất: con đường đất cho người đi lại là phố."
+  ],
+  "园": [
+   "囗",
+   "Ngoài là 囗 (tường vây), trong là 元 (yuán, gợi âm đọc): mảnh đất có tường vây quanh là vườn."
+  ],
+  "船": [
+   "舟",
+   "Trái là 舟 (chiếc thuyền), phải trên như 几, phải dưới là 口 (miệng): thuyền chở mấy miệng ăn."
+  ],
+  "工": [
+   "工",
+   "Hình cái thước của người thợ: công việc.",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "作": [
+   "亻",
+   "Trái là 亻 (người), phải là 乍 (zhà): người bắt tay vào làm việc."
+  ],
+  "方": [
+   "方",
+   "Một chấm trên đầu, dưới như người dang tay chỉ hướng: phương hướng, nơi chốn.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "刚": [
+   "刂",
+   "Trái là 冈 (gāng, gợi âm đọc), phải là 刂 (con dao): dao vừa mới cắt xong là \"vừa mới\"."
+  ],
+  "才": [
+   "一",
+   "Như mầm cây vừa nhú qua nét ngang 一 (mặt đất): vừa mới mọc, mới.",
+   [
+    0
+   ]
+  ],
+  "刮": [
+   "刂",
+   "Trái là 舌 (cái lưỡi), phải là 刂 (con dao): dao cạo sạch. Gió thổi như cạo qua mặt cũng là 刮."
+  ],
+  "风": [
+   "风",
+   "Ngoài như cánh buồm căng, trong là nét chéo: gió lùa qua cánh buồm.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "闻": [
+   "门",
+   "Ngoài là 门 (cửa), trong là 耳 (tai): ghé tai vào cửa để nghe tin."
+  ],
+  "伞": [
+   "人",
+   "Trên là 人 như tán ô xòe ra, dưới là nan và cán ô: cái ô."
+  ],
+  "借": [
+   "亻",
+   "Trái là 亻 (người), phải là 昔 (ngày xưa): người quen từ xưa mới dám mượn đồ."
+  ],
+  "把": [
+   "扌",
+   "Trái là 扌 (bàn tay), phải là 巴 (bā, gợi âm đọc): tay nắm vào cán, dùng để đếm đồ có cán."
+  ],
+  "雨": [
+   "雨",
+   "Nét ngang trên là trời, khung là đám mây, bốn chấm là hạt nước: mưa.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "衣": [
+   "衣",
+   "Trên là cổ áo, dưới là hai tà áo xòe ra: áo.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "变": [
+   "又",
+   "Trên là 亦, dưới là 又 (bàn tay): bàn tay làm cho khác đi là biến đổi."
+  ],
+  "季": [
+   "子",
+   "Trên là 禾 (cây lúa), dưới là 子 (con): lúa non đến lúa chín là hết một mùa."
+  ],
+  "节": [
+   "艹",
+   "Trên là 艹 (cây cỏ), dưới như đoạn thân cây: cây mọc từng đốt, năm chia thành từng tiết."
+  ],
+  "化": [
+   "亻",
+   "Trái là 亻 (người đứng), phải là 匕 (người lộn ngược): người đổi dáng là biến hóa.",
+   [
+    0,
+    1
+   ]
+  ],
+  "冬": [
+   "冫",
+   "Trên là 夂 (bước chân), dưới là hai chấm băng: bước chân đi trên băng là mùa đông."
+  ],
+  "天": [
+   "大",
+   "Dưới là 大 (người dang tay), trên là nét ngang 一: khoảng không trên đầu người là trời."
+  ],
+  "关": [
+   "八",
+   "Trên là hai chấm như 八 lật ngược, dưới là 天: hai cánh cửa khép lại là đóng."
+  ],
+  "注": [
+   "氵",
+   "Trái là 氵 (nước), phải là 主 (zhǔ, gợi âm đọc): dồn nước vào một chỗ, dồn lòng vào một việc là chú ý."
+  ],
+  "四": [
+   "囗",
+   "Ngoài là 囗 (khung vuông), trong như 儿: cái khung có bốn cạnh là số bốn."
+  ],
+  "春": [
+   "日",
+   "Trên như 三 và 人, dưới là 日 (mặt trời): ba người rủ nhau đi chơi dưới nắng xuân."
+  ],
+  "夏": [
+   "夂",
+   "Trên như cái đầu 页 thiếu chân, dưới là 夂 (bước chân): trời nóng, đội đầu trần mà đi là mùa hè.",
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "凉": [
+   "冫",
+   "Trái là 冫 (nước đá), phải là 京 (jīng): có đá lạnh bên cạnh thì mát."
+  ],
+  "秋": [
+   "禾",
+   "Trái là 禾 (cây lúa), phải là 火 (lửa): lúa chín vàng rực như lửa là mùa thu."
+  ],
+  "叶": [
+   "口",
+   "Trái là 口 (miệng), phải là 十 (mười): mười cái miệng nhỏ trên cành là lá cây."
+  ],
+  "成": [
+   "戈",
+   "Khung là 戈 (cây giáo), bên trong là nét gợi âm 丁: cầm giáo đánh xong trận là thành công."
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "公园",
+    "gōngyuán",
+    "công viên"
+   ],
+   "cloze": [
+    "天气这么好，我们去_走走吧。",
+    [
+     "公园",
+     "新闻",
+     "季节",
+     "冰箱"
+    ],
+    "Tiānqì zhème hǎo, wǒmen qù ___ zǒuzou ba.",
+    "Thời tiết đẹp thế này, chúng ta ra công viên đi dạo nhé."
+   ],
+   "tran": [
+    "公园里有很多花。",
+    "Gōngyuán lǐ yǒu hěn duō huā.",
+    "Trong công viên có rất nhiều hoa.",
+    [
+     "公园里有好多花。",
+     "公园里花很多。",
+     "公园里面有很多花。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "地方",
+    "dìfang",
+    "nơi, địa điểm"
+   ],
+   "cloze": [
+    "这个_我来过，前面有一家书店。",
+    [
+     "地方",
+     "季节",
+     "新闻",
+     "办法"
+    ],
+    "Zhège ___ wǒ láiguo, qiánmiàn yǒu yì jiā shūdiàn.",
+    "Chỗ này tôi từng đến rồi, phía trước có một hiệu sách."
+   ],
+   "tran": [
+    "你想去什么地方？",
+    "Nǐ xiǎng qù shénme dìfang?",
+    "Bạn muốn đi nơi nào?",
+    [
+     "你想去哪个地方？",
+     "你想去哪儿？",
+     "你想去哪里？"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "刚才",
+    "gāngcái",
+    "vừa nãy"
+   ],
+   "cloze": [
+    "他_还在这儿呢，怎么不见了？",
+    [
+     "刚才",
+     "马上",
+     "后来",
+     "以后"
+    ],
+    "Tā ___ hái zài zhèr ne, zěnme bújiàn le?",
+    "Vừa nãy anh ấy còn ở đây mà, sao không thấy đâu nữa?"
+   ],
+   "tran": [
+    "刚才谁给我打电话了？",
+    "Gāngcái shéi gěi wǒ dǎ diànhuà le?",
+    "Vừa nãy ai gọi điện cho tôi vậy?",
+    [
+     "刚才是谁给我打的电话？",
+     "刚才是谁给我打电话？",
+     "刚才谁给我打电话？",
+     "谁刚才给我打电话了？",
+     "刚才谁给我打了电话？"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "借",
+    "jiè",
+    "mượn, cho mượn"
+   ],
+   "cloze": [
+    "我没带笔，能_你的用一下吗？",
+    [
+     "借",
+     "刮",
+     "变",
+     "怕"
+    ],
+    "Wǒ méi dài bǐ, néng ___ nǐ de yòng yíxià ma?",
+    "Tôi không mang bút, mượn bút của bạn dùng một chút được không?"
+   ],
+   "tran": [
+    "我从图书馆借了两本书。",
+    "Wǒ cóng túshūguǎn jièle liǎng běn shū.",
+    "Tôi đã mượn hai quyển sách từ thư viện.",
+    [
+     "我在图书馆借了两本书。",
+     "我去图书馆借了两本书。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "变化",
+    "biànhuà",
+    "thay đổi"
+   ],
+   "cloze": [
+    "几年不见，这里的_真大！",
+    [
+     "变化",
+     "季节",
+     "新闻",
+     "叶子"
+    ],
+    "Jǐ nián bú jiàn, zhèlǐ de ___ zhēn dà!",
+    "Mấy năm không gặp, nơi đây thay đổi nhiều thật!"
+   ],
+   "tran": [
+    "北京的变化非常大。",
+    "Běijīng de biànhuà fēicháng dà.",
+    "Sự thay đổi của Bắc Kinh vô cùng lớn.",
+    [
+     "北京变化非常大。",
+     "北京的变化特别大。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "冬天",
+    "dōngtiān",
+    "mùa đông"
+   ],
+   "cloze": [
+    "_到了，天气越来越冷。",
+    [
+     "冬天",
+     "夏天",
+     "春天",
+     "新闻"
+    ],
+    "___ dào le, tiānqì yuè lái yuè lěng.",
+    "Mùa đông đến rồi, thời tiết ngày càng lạnh."
+   ],
+   "tran": [
+    "我喜欢冬天，不喜欢夏天。",
+    "Wǒ xǐhuan dōngtiān, bù xǐhuan xiàtiān.",
+    "Tôi thích mùa đông, không thích mùa hè."
+   ]
+  },
+  {
+   "word": [
+    "常常",
+    "chángcháng",
+    "thường xuyên"
+   ],
+   "cloze": [
+    "我们是好朋友，_一起吃饭。",
+    [
+     "常常",
+     "几乎",
+     "非常",
+     "一共"
+    ],
+    "Wǒmen shì hǎo péngyou, ___ yìqǐ chīfàn.",
+    "Chúng tôi là bạn tốt, thường xuyên cùng nhau ăn cơm."
+   ],
+   "tran": [
+    "他常常忘了带伞。",
+    "Tā chángcháng wàngle dài sǎn.",
+    "Anh ấy thường xuyên quên mang ô.",
+    [
+     "他经常忘了带伞。",
+     "他常常忘带伞。",
+     "他经常忘带伞。",
+     "他常常忘记带伞。",
+     "他常常忘了带雨伞。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "关注",
+    "guānzhù",
+    "quan tâm, theo dõi"
+   ],
+   "cloze": [
+    "很多年轻人都很_这个新闻。",
+    [
+     "关注",
+     "离开",
+     "变成",
+     "练习"
+    ],
+    "Hěn duō niánqīng rén dōu hěn ___ zhège xīnwén.",
+    "Rất nhiều người trẻ đều quan tâm đến tin này."
+   ],
+   "tran": [
+    "我很关注天气变化。",
+    "Wǒ hěn guānzhù tiānqì biànhuà.",
+    "Tôi rất quan tâm đến sự thay đổi thời tiết.",
+    [
+     "我非常关注天气变化。",
+     "我很关注天气的变化。",
+     "我非常关注天气的变化。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "凉快",
+    "liángkuai",
+    "mát mẻ"
+   ],
+   "cloze": [
+    "下过雨以后，天气_多了。",
+    [
+     "凉快",
+     "新鲜",
+     "年轻",
+     "清楚"
+    ],
+    "Xiàguo yǔ yǐhòu, tiānqì ___ duō le.",
+    "Sau cơn mưa, thời tiết mát mẻ hơn nhiều."
+   ],
+   "tran": [
+    "晚上比白天凉快。",
+    "Wǎnshang bǐ báitiān liángkuai.",
+    "Buổi tối mát mẻ hơn ban ngày."
+   ]
+  },
+  {
+   "word": [
+    "变成",
+    "biànchéng",
+    "trở thành, biến thành"
+   ],
+   "cloze": [
+    "天太冷了，水都_了冰。",
+    [
+     "变成",
+     "关注",
+     "离开",
+     "解决"
+    ],
+    "Tiān tài lěng le, shuǐ dōu ___le bīng.",
+    "Trời lạnh quá, nước đều biến thành băng rồi."
+   ],
+   "tran": [
+    "他们变成了好朋友。",
+    "Tāmen biànchéngle hǎo péngyou.",
+    "Họ đã trở thành bạn tốt của nhau.",
+    [
+     "他们成了好朋友。",
+     "他们成为了好朋友。"
+    ]
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "街上一个人也没有。",
+    "Jiē shang yí ge rén yě méiyǒu.",
+    "Trên phố không có một ai cả.",
+    [
+     "街上一个人都没有。",
+     "街上没有一个人。",
+     "大街上一个人也没有。"
+    ]
+   ],
+   [
+    "外面刮起风来了。",
+    "Wàimiàn guā qǐ fēng lái le.",
+    "Bên ngoài bắt đầu nổi gió rồi.",
+    [
+     "外面刮风了。",
+     "外面开始刮风了。",
+     "外面刮起了风。",
+     "外面刮起风了。"
+    ]
+   ],
+   [
+    "你能借我一把伞吗？",
+    "Nǐ néng jiè wǒ yì bǎ sǎn ma?",
+    "Bạn có thể cho tôi mượn một chiếc ô không?",
+    [
+     "你可以借我一把伞吗？",
+     "你能借给我一把伞吗？",
+     "你可以借给我一把伞吗？",
+     "你能借我一把雨伞吗？",
+     "你可以借我一把雨伞吗？"
+    ]
+   ],
+   [
+    "或者你来，或者我去。",
+    "Huòzhě nǐ lái, huòzhě wǒ qù.",
+    "Hoặc là bạn đến, hoặc là tôi đi."
+   ]
+  ],
+  "cloze": [
+   [
+    "天气不冷了，街上的树都_了。",
+    [
+     "开花",
+     "开机",
+     "开会",
+     "开心"
+    ],
+    "Tiānqì bù lěng le, jiē shang de shù dōu ___ le.",
+    "Trời hết lạnh, cây trên phố đều nở hoa rồi."
+   ],
+   [
+    "我没坐过_，有点儿怕水。",
+    [
+     "船",
+     "街",
+     "风",
+     "伞"
+    ],
+    "Wǒ méi zuòguo ___, yǒudiǎnr pà shuǐ.",
+    "Tôi chưa đi thuyền bao giờ, hơi sợ nước."
+   ],
+   [
+    "大家都带伞了，_我没带。",
+    [
+     "就",
+     "才",
+     "再",
+     "更"
+    ],
+    "Dàjiā dōu dài sǎn le, ___ wǒ méi dài.",
+    "Mọi người đều mang ô, chỉ có tôi là không mang."
+   ],
+   [
+    "这家银行只在_开门，星期六、星期天都休息。",
+    [
+     "工作日",
+     "假期",
+     "生日",
+     "季节"
+    ],
+    "Zhè jiā yínháng zhǐ zài ___ kāimén, xīngqīliù, xīngqītiān dōu xiūxi.",
+    "Ngân hàng này chỉ mở cửa vào ngày làm việc, thứ bảy, chủ nhật đều nghỉ."
+   ]
+  ],
+  "order": [
+   [
+    "他 高兴 得 唱 起 歌 来",
+    "Tā|gāoxìng|de|chàng|qǐ|gē|lái",
+    "。",
+    "Anh ấy vui đến mức cất tiếng hát."
+   ],
+   [
+    "我 把 雨伞 借给 同事 了",
+    "Wǒ|bǎ|yǔsǎn|jiè gěi|tóngshì|le",
+    "。",
+    "Tôi đã cho đồng nghiệp mượn ô rồi."
+   ],
+   [
+    "这个 地方 的 变化 真 大",
+    "Zhège|dìfang|de|biànhuà|zhēn|dà",
+    "。",
+    "Nơi này thay đổi nhiều thật."
+   ],
+   [
+    "街上 放着 好多 旧 自行车",
+    "Jiē shang|fàngzhe|hǎoduō|jiù|zìxíngchē",
+    "。",
+    "Trên phố để khá nhiều xe đạp cũ."
+   ]
+  ],
+  "ttran": [
+   [
+    "这条街很安静。",
+    "Zhè tiáo jiē hěn ānjìng.",
+    "Con phố này rất yên tĩnh."
+   ],
+   [
+    "刚才风刮得很大。",
+    "Gāngcái fēng guā de hěn dà.",
+    "Vừa nãy gió thổi rất to.",
+    [
+     "刚才风很大。",
+     "刚才刮了很大的风。",
+     "刚才刮大风了。",
+     "刚才的风刮得很大。"
+    ]
+   ],
+   [
+    "我把雨衣放在车里了。",
+    "Wǒ bǎ yǔyī fàng zài chē lǐ le.",
+    "Tôi để áo mưa trong xe rồi.",
+    [
+     "我把雨衣放在车上了。",
+     "我把雨衣放车里了。",
+     "雨衣我放在车里了。"
+    ]
+   ],
+   [
+    "这个季节水果很便宜。",
+    "Zhège jìjié shuǐguǒ hěn piányi.",
+    "Mùa này trái cây rất rẻ.",
+    [
+     "这个季节的水果很便宜。"
+    ]
+   ],
+   [
+    "我们坐船去那个地方。",
+    "Wǒmen zuò chuán qù nàge dìfang.",
+    "Chúng tôi đi thuyền đến nơi đó.",
+    [
+     "我们坐船去那儿。",
+     "我们坐船去那里。"
+    ]
+   ],
+   [
+    "天气突然变冷了。",
+    "Tiānqì tūrán biàn lěng le.",
+    "Thời tiết đột nhiên trở lạnh.",
+    [
+     "天突然变冷了。",
+     "天气突然冷了。",
+     "天气突然冷起来了。"
+    ]
+   ],
+   [
+    "爸爸每天晚上看新闻。",
+    "Bàba měi tiān wǎnshang kàn xīnwén.",
+    "Tối nào bố cũng xem tin tức.",
+    [
+     "爸爸每天晚上都看新闻。",
+     "每天晚上爸爸都看新闻。",
+     "爸爸天天晚上看新闻。"
+    ]
+   ],
+   [
+    "雨又下起来了。",
+    "Yǔ yòu xià qǐlai le.",
+    "Mưa lại bắt đầu rơi rồi.",
+    [
+     "又下起雨来了。",
+     "又下雨了。",
+     "又下起雨了。",
+     "又开始下雨了。"
+    ]
+   ],
+   [
+    "我就有一把伞。",
+    "Wǒ jiù yǒu yì bǎ sǎn.",
+    "Tôi chỉ có mỗi một chiếc ô.",
+    [
+     "我只有一把伞。",
+     "我就一把伞。",
+     "我只有一把雨伞。",
+     "我就有一把雨伞。"
+    ]
+   ],
+   [
+    "他们或者坐船，或者坐飞机。",
+    "Tāmen huòzhě zuò chuán, huòzhě zuò fēijī.",
+    "Họ hoặc là đi thuyền, hoặc là đi máy bay.",
+    [
+     "或者坐船，或者坐飞机。"
+    ]
+   ],
+   [
+    "她家的花又开了。",
+    "Tā jiā de huā yòu kāi le.",
+    "Hoa nhà cô ấy lại nở rồi.",
+    [
+     "她家又开花了。",
+     "她家里的花又开了。"
+    ]
+   ],
+   [
+    "我工作日没有时间。",
+    "Wǒ gōngzuòrì méiyǒu shíjiān.",
+    "Ngày làm việc tôi không có thời gian.",
+    [
+     "工作日我没有时间。",
+     "我工作日没时间。",
+     "工作日我没时间。"
+    ]
+   ],
+   [
+    "几年不见，你变漂亮了。",
+    "Jǐ nián bú jiàn, nǐ biàn piàoliang le.",
+    "Mấy năm không gặp, bạn xinh lên rồi.",
+    [
+     "几年没见，你变漂亮了。",
+     "几年不见，你变得漂亮了。",
+     "几年不见，你漂亮了。",
+     "几年没见，你漂亮了。"
+    ]
+   ],
+   [
+    "风太大了，把门关上吧。",
+    "Fēng tài dà le, bǎ mén guānshang ba.",
+    "Gió to quá, đóng cửa lại đi.",
+    [
+     "风太大了，关上门吧。",
+     "风太大了，你把门关上吧。",
+     "风太大了，关门吧。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "休息的时候，我或者看书，_去爬山。",
+    [
+     "或者",
+     "还是",
+     "而且",
+     "不但"
+    ],
+    "Xiūxi de shíhou, wǒ huòzhě kàn shū, ___ qù páshān.",
+    "Lúc nghỉ, tôi hoặc là đọc sách, hoặc là đi leo núi."
+   ],
+   [
+    "听了他的话，大家都笑_了。",
+    [
+     "起来",
+     "下去",
+     "过去",
+     "进来"
+    ],
+    "Tīngle tā de huà, dàjiā dōu xiào ___ le.",
+    "Nghe anh ấy nói xong, mọi người đều bật cười."
+   ],
+   [
+    "门口的这_伞是谁的？",
+    [
+     "把",
+     "辆",
+     "双",
+     "张"
+    ],
+    "Ménkǒu de zhè ___ sǎn shì shéi de?",
+    "Chiếc ô ở cửa này là của ai?"
+   ],
+   [
+    "外面_大风了，今天别去坐船了。",
+    [
+     "刮",
+     "借",
+     "变",
+     "飞"
+    ],
+    "Wàimiàn ___ dà fēng le, jīntiān bié qù zuò chuán le.",
+    "Bên ngoài nổi gió to rồi, hôm nay đừng đi thuyền nữa."
+   ],
+   [
+    "今天的_你看了吗？说明天有大雪。",
+    [
+     "新闻",
+     "季节",
+     "街",
+     "伞"
+    ],
+    "Jīntiān de ___ nǐ kànle ma? Shuō míngtiān yǒu dà xuě.",
+    "Tin tức hôm nay bạn xem chưa? Nói là ngày mai có tuyết lớn."
+   ],
+   [
+    "这个_天气不冷不热，去旅游最合适。",
+    [
+     "季节",
+     "新闻",
+     "叶子",
+     "冰箱"
+    ],
+    "Zhège ___ tiānqì bù lěng bú rè, qù lǚyóu zuì héshì.",
+    "Mùa này thời tiết không lạnh không nóng, đi du lịch là hợp nhất."
+   ],
+   [
+    "下雨了，同事把自己的雨衣_给了我。",
+    [
+     "借",
+     "刮",
+     "变",
+     "选"
+    ],
+    "Xià yǔ le, tóngshì bǎ zìjǐ de yǔyī ___ gěile wǒ.",
+    "Trời mưa, đồng nghiệp đã cho tôi mượn áo mưa của mình."
+   ],
+   [
+    "昨天晚上我_睡了三个小时，现在很累。",
+    [
+     "就",
+     "再",
+     "更",
+     "太"
+    ],
+    "Zuótiān wǎnshang wǒ ___ shuìle sān ge xiǎoshí, xiànzài hěn lèi.",
+    "Tối qua tôi chỉ ngủ có ba tiếng, bây giờ rất mệt."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "这里的夏天很凉快。",
+    "Zhèlǐ de xiàtiān hěn liángkuai.",
+    "Mùa hè ở đây rất mát mẻ.",
+    [
+     "这里夏天很凉快。",
+     "这儿的夏天很凉快。",
+     "这儿夏天很凉快。"
+    ]
+   ],
+   [
+    "一万米，我终于跑下来了！",
+    "Yíwàn mǐ, wǒ zhōngyú pǎo xiàlai le!",
+    "Mười nghìn mét, cuối cùng tôi cũng chạy hết được rồi!",
+    [
+     "一万米，我终于跑完了！"
+    ]
+   ],
+   [
+    "那里四季都有花。",
+    "Nàlǐ sìjì dōu yǒu huā.",
+    "Ở đó bốn mùa đều có hoa.",
+    [
+     "那儿四季都有花。",
+     "那里一年四季都有花。",
+     "那里四个季节都有花。"
+    ]
+   ],
+   [
+    "他就吃了一个苹果。",
+    "Tā jiù chīle yí ge píngguǒ.",
+    "Anh ấy chỉ ăn có một quả táo.",
+    [
+     "他只吃了一个苹果。",
+     "他就吃了个苹果。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "天气冷了，树上的_都变黄了。",
+    [
+     "叶子",
+     "船",
+     "雨衣",
+     "季节"
+    ],
+    "Tiānqì lěng le, shù shang de ___ dōu biàn huáng le.",
+    "Trời lạnh rồi, lá trên cây đều chuyển vàng."
+   ],
+   [
+    "_天气太热，我们常常去游泳。",
+    [
+     "夏天",
+     "冬天",
+     "春天",
+     "秋天"
+    ],
+    "___ tiānqì tài rè, wǒmen chángcháng qù yóuyǒng.",
+    "Mùa hè trời nóng quá, chúng tôi thường xuyên đi bơi."
+   ],
+   [
+    "这几年住_，我越来越喜欢北京了。",
+    [
+     "下来",
+     "上去",
+     "过去",
+     "进去"
+    ],
+    "Zhè jǐ nián zhù ___, wǒ yuè lái yuè xǐhuan Běijīng le.",
+    "Sống ở đây mấy năm nay, tôi ngày càng thích Bắc Kinh."
+   ],
+   [
+    "我没_天气，不知道今天有雨。",
+    [
+     "关注",
+     "影响",
+     "变成",
+     "提高"
+    ],
+    "Wǒ méi ___ tiānqì, bù zhīdào jīntiān yǒu yǔ.",
+    "Tôi không để ý thời tiết nên không biết hôm nay có mưa."
+   ]
+  ],
+  "order": [
+   [
+    "他 把 叶子 画成了 红色",
+    "Tā|bǎ|yèzi|huàchéngle|hóngsè",
+    "。",
+    "Anh ấy đã vẽ những chiếc lá thành màu đỏ."
+   ],
+   [
+    "街上的 小树 已经 变成了 大树",
+    "Jiē shang de|xiǎo shù|yǐjīng|biànchéngle|dà shù",
+    "。",
+    "Những cây nhỏ trên phố đã trở thành cây to rồi."
+   ],
+   [
+    "秋天的 叶子 比 花 还 漂亮",
+    "Qiūtiān de|yèzi|bǐ|huā|hái|piàoliang",
+    "。",
+    "Lá mùa thu còn đẹp hơn cả hoa."
+   ],
+   [
+    "这里 的 秋天 比 夏天 凉快 多了",
+    "Zhèlǐ|de|qiūtiān|bǐ|xiàtiān|liángkuai|duō le",
+    "。",
+    "Mùa thu ở đây mát mẻ hơn mùa hè nhiều."
+   ]
+  ],
+  "ttran": [
+   [
+    "冬天我不想起床。",
+    "Dōngtiān wǒ bù xiǎng qǐchuáng.",
+    "Mùa đông tôi không muốn ngủ dậy.",
+    [
+     "我冬天不想起床。",
+     "冬天我不想起来。"
+    ]
+   ],
+   [
+    "春天去旅游最合适。",
+    "Chūntiān qù lǚyóu zuì héshì.",
+    "Mùa xuân đi du lịch là hợp nhất.",
+    [
+     "春天旅游最合适。",
+     "春天去旅游是最合适的。"
+    ]
+   ],
+   [
+    "叶子变成了红色。",
+    "Yèzi biànchéngle hóngsè.",
+    "Lá cây đã chuyển thành màu đỏ.",
+    [
+     "叶子变红了。",
+     "树叶变成了红色。",
+     "叶子变成红色了。",
+     "树叶变红了。",
+     "树叶变成红色了。"
+    ]
+   ],
+   [
+    "我们常常一起看电影。",
+    "Wǒmen chángcháng yìqǐ kàn diànyǐng.",
+    "Chúng tôi thường xuyên cùng nhau xem phim.",
+    [
+     "我们经常一起看电影。",
+     "我们常一起看电影。"
+    ]
+   ],
+   [
+    "北京的四季都很漂亮。",
+    "Běijīng de sìjì dōu hěn piàoliang.",
+    "Bốn mùa ở Bắc Kinh đều rất đẹp.",
+    [
+     "北京四季都很漂亮。",
+     "北京的四个季节都很漂亮。",
+     "北京的四季都很好看。"
+    ]
+   ],
+   [
+    "这里冬天常常刮大风。",
+    "Zhèlǐ dōngtiān chángcháng guā dà fēng.",
+    "Mùa đông ở đây thường xuyên có gió to.",
+    [
+     "这里的冬天常常刮大风。",
+     "这里冬天经常刮大风。",
+     "这里的冬天经常刮大风。",
+     "冬天这里常常刮大风。",
+     "这儿冬天常常刮大风。"
+    ]
+   ],
+   [
+    "今年春天就下了一次雨。",
+    "Jīnnián chūntiān jiù xiàle yí cì yǔ.",
+    "Mùa xuân năm nay chỉ mưa có một lần.",
+    [
+     "今年春天只下了一次雨。"
+    ]
+   ],
+   [
+    "秋天到了，天气凉快了。",
+    "Qiūtiān dào le, tiānqì liángkuai le.",
+    "Mùa thu đến rồi, thời tiết mát mẻ rồi.",
+    [
+     "秋天来了，天气凉快了。",
+     "秋天到了，天气凉快起来了。",
+     "秋天来了，天气凉快起来了。"
+    ]
+   ],
+   [
+    "两个月学下来，他会游泳了。",
+    "Liǎng ge yuè xué xiàlai, tā huì yóuyǒng le.",
+    "Học hết hai tháng, anh ấy đã biết bơi rồi.",
+    [
+     "学了两个月，他会游泳了。",
+     "两个月学下来，他学会游泳了。",
+     "学了两个月，他学会游泳了。"
+    ]
+   ],
+   [
+    "你关注过这个问题吗？",
+    "Nǐ guānzhùguo zhège wèntí ma?",
+    "Bạn đã từng quan tâm đến vấn đề này chưa?",
+    [
+     "你关注过这个问题没有？",
+     "你有没有关注过这个问题？",
+     "这个问题你关注过吗？"
+    ]
+   ],
+   [
+    "大家都到了，就他没来。",
+    "Dàjiā dōu dào le, jiù tā méi lái.",
+    "Mọi người đều đến rồi, chỉ có anh ấy là chưa đến.",
+    [
+     "大家都来了，就他没来。",
+     "大家都到了，就他没到。",
+     "大家都到了，只有他没来。",
+     "大家都来了，只有他没来。",
+     "大家都来了，就他还没来。"
+    ]
+   ],
+   [
+    "我还不习惯北京的天气。",
+    "Wǒ hái bù xíguàn Běijīng de tiānqì.",
+    "Tôi vẫn chưa quen với thời tiết Bắc Kinh.",
+    [
+     "我还没习惯北京的天气。",
+     "北京的天气我还不习惯。",
+     "我对北京的天气还不习惯。"
+    ]
+   ],
+   [
+    "外面比房间里凉快。",
+    "Wàimiàn bǐ fángjiān lǐ liángkuai.",
+    "Bên ngoài mát mẻ hơn trong phòng.",
+    [
+     "外面比房间里面凉快。",
+     "外面比房间凉快。"
+    ]
+   ],
+   [
+    "街上都是黄色的叶子。",
+    "Jiē shang dōu shì huángsè de yèzi.",
+    "Trên phố toàn là lá cây màu vàng.",
+    [
+     "街上都是黄叶子。",
+     "街上全是黄色的叶子。",
+     "街上都是黄色的树叶。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "一年有_：春天、夏天、秋天和冬天。",
+    [
+     "四季",
+     "叶子",
+     "天气",
+     "工作日"
+    ],
+    "Yì nián yǒu ___: chūntiān, xiàtiān, qiūtiān hé dōngtiān.",
+    "Một năm có bốn mùa: mùa xuân, mùa hè, mùa thu và mùa đông."
+   ],
+   [
+    "_来了，天气不冷了，很多树都开花了。",
+    [
+     "春天",
+     "冬天",
+     "秋天",
+     "叶子"
+    ],
+    "___ lái le, tiānqì bù lěng le, hěn duō shù dōu kāihuā le.",
+    "Mùa xuân đến rồi, trời hết lạnh, rất nhiều cây đều nở hoa."
+   ],
+   [
+    "他每天写汉字，一年练_，字写得漂亮多了。",
+    [
+     "下来",
+     "上去",
+     "进去",
+     "出去"
+    ],
+    "Tā měi tiān xiě Hànzì, yì nián liàn ___, zì xiě de piàoliang duō le.",
+    "Hằng ngày anh ấy viết chữ Hán, luyện suốt một năm, chữ đã đẹp hơn nhiều."
+   ],
+   [
+    "我弟弟_去图书馆，几乎每个星期都去。",
+    [
+     "常常",
+     "刚才",
+     "终于",
+     "非常"
+    ],
+    "Wǒ dìdi ___ qù túshūguǎn, jīhū měi ge xīngqī dōu qù.",
+    "Em trai tôi thường xuyên đến thư viện, hầu như tuần nào cũng đi."
+   ],
+   [
+    "这里以前是一个学校，现在_了公园。",
+    [
+     "变成",
+     "关注",
+     "离开",
+     "提高"
+    ],
+    "Zhèlǐ yǐqián shì yí ge xuéxiào, xiànzài ___le gōngyuán.",
+    "Nơi này trước đây là một trường học, bây giờ đã trở thành công viên."
+   ],
+   [
+    "外面热极了，快进来，房间里很_。",
+    [
+     "凉快",
+     "难过",
+     "着急",
+     "年轻"
+    ],
+    "Wàimiàn rè jí le, kuài jìnlai, fángjiān lǐ hěn ___.",
+    "Bên ngoài nóng cực kỳ, mau vào đây, trong phòng rất mát."
+   ],
+   [
+    "他点了五个菜，我_点了一个。",
+    [
+     "就",
+     "都",
+     "太",
+     "更"
+    ],
+    "Tā diǎnle wǔ ge cài, wǒ ___ diǎnle yí ge.",
+    "Anh ấy gọi năm món, tôi chỉ gọi có một món."
+   ],
+   [
+    "_很冷，常常下雪，街上都是白色的。",
+    [
+     "冬天",
+     "夏天",
+     "春天",
+     "秋天"
+    ],
+    "___ hěn lěng, chángcháng xià xuě, jiē shang dōu shì báisè de.",
+    "Mùa đông rất lạnh, tuyết thường xuyên rơi, trên phố toàn màu trắng."
+   ]
+  ]
+ }
+}

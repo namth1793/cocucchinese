@@ -1,0 +1,177 @@
+{
+ "rad": {
+  "石": ["shí", "Thạch", "đá"],
+  "矢": ["shǐ", "Thỉ", "mũi tên"],
+  "又": ["yòu", "Hựu", "bàn tay phải"],
+  "见": ["jiàn", "Kiến", "nhìn thấy"]
+ },
+ "chars": {
+  "米": ["米", "Chữ vẽ hạt gạo toả ra quanh bông lúa. Cũng dùng làm đơn vị đo “mét”.", [0, 1, 2, 3, 4, 5]],
+  "瘦": ["疒", "Ngoài là 疒 (bệnh tật), trong là 叟 (sǒu, gợi âm): hay ốm đau nên người gầy đi."],
+  "行": ["彳", "Trái là 彳 (bước chân trái), phải là 亍 (bước chân phải): hai chân bước là đi. Trong 行李 đọc xíng.", [0, 1, 2]],
+  "李": ["木", "Trên là 木 (cây), dưới là 子 (con): đứa con đứng dưới gốc cây mận. Cũng là họ Lý."],
+  "丢": ["丿", "Trên là nét phẩy 丿, dưới là 去 (đi): đồ vật “đi” mất là bị mất.", [0]],
+  "箱": ["⺮", "Trên là ⺮ (tre), dưới là 相 (xiāng, chỉ âm đọc): chiếc hòm đan bằng tre."],
+  "号": ["口", "Trên là 口 (miệng), dưới là 丂: miệng gọi to từng số."],
+  "码": ["石", "Trái là 石 (đá), phải là 马 (mǎ, chỉ âm đọc): khắc con số lên đá."],
+  "重": ["里", "Nhìn như 千 (nghìn) chồng lên 里 (dặm): vác đồ đi nghìn dặm thì thấy nặng."],
+  "急": ["心", "Trên là 刍, dưới là 心 (trái tim): trái tim đập dồn vì sốt ruột."],
+  "护": ["扌", "Trái là 扌 (bàn tay), phải là 户 (hù, chỉ âm đọc): đưa tay ra che chở, bảo vệ."],
+  "照": ["灬", "Trên là 昭 (zhāo, chỉ âm đọc), dưới là 灬 (lửa): ánh lửa chiếu sáng."],
+  "务": ["力", "Trên là 夂, dưới là 力 (sức lực): bỏ sức ra làm việc.", [3, 4]],
+  "台": ["口", "Trên là 厶, dưới là 口 (miệng): cái bục để đứng lên mà nói."],
+  "应": ["广", "Ngoài là 广 (mái nhà lớn), trong là ba nét chấm phẩy và một nét ngang: việc trong nhà thì nên làm."],
+  "该": ["讠", "Trái là 讠 (lời nói), phải là 亥 (hài, gợi âm): lời khuyên nên làm gì."],
+  "短": ["矢", "Trái là 矢 (mũi tên), phải là 豆 (hạt đậu): mũi tên và hạt đậu đều ngắn."],
+  "发": ["又", "Dưới bên trong là 又 (bàn tay), cuối cùng thêm một chấm góc trên phải. 头发 là tóc, 发现 là phát hiện."],
+  "轻": ["车", "Trái là 车 (xe), góc phải dưới là 工: chiếc xe không chở gì nên rất nhẹ."],
+  "现": ["王", "Trái là 王 (viên ngọc), phải là 见 (nhìn thấy): viên ngọc hiện ra trước mắt."],
+  "见": ["见", "Ngoài là khung mắt, dưới là đôi chân 儿: người mở mắt nhìn là thấy.", [0, 1, 2, 3]],
+  "带": ["巾", "Trên như dải dây có ba cái móc, dưới là 巾 (khăn vải): dải thắt lưng luôn mang theo người."],
+  "助": ["力", "Trái là 且, phải là 力 (sức lực): thêm sức cho người khác là giúp đỡ."]
+ },
+ "old": [
+  {
+   "word": ["以为", "yǐwéi", "tưởng là"],
+   "cloze": ["我_你不来了呢。", ["以为", "应该", "帮助", "接"], "Wǒ ___ nǐ bù lái le ne.", "Tôi cứ tưởng bạn không đến nữa."],
+   "tran": ["我以为今天没有课。", "Wǒ yǐwéi jīntiān méiyǒu kè.", "Tôi tưởng hôm nay không có tiết học.", ["我以为今天不上课。", "我还以为今天没有课。", "我以为今天没课。"]]
+  },
+  {
+   "word": ["像", "xiàng", "giống"],
+   "cloze": ["她跟她姐姐长得很_。", ["像", "接", "丢", "站"], "Tā gēn tā jiějie zhǎng de hěn ___.", "Cô ấy và chị gái trông rất giống nhau."],
+   "tran": ["你的眼睛很像你爸爸。", "Nǐ de yǎnjing hěn xiàng nǐ bàba.", "Mắt của bạn rất giống bố bạn.", ["你的眼睛很像你爸。", "你的眼睛跟你爸爸很像。"]]
+  },
+  {
+   "word": ["接", "jiē", "đón"],
+   "cloze": ["妈妈每天四点半去学校_我。", ["接", "丢", "像", "长"], "Māma měi tiān sì diǎn bàn qù xuéxiào ___ wǒ.", "Hằng ngày bốn rưỡi mẹ đến trường đón tôi."],
+   "tran": ["你来火车站接我吧。", "Nǐ lái huǒchēzhàn jiē wǒ ba.", "Bạn ra ga tàu hoả đón tôi nhé.", ["你到火车站来接我吧。", "你到火车站接我吧。", "你去火车站接我吧。"]]
+  },
+  {
+   "word": ["丢", "diū", "làm mất, bị mất"],
+   "cloze": ["他买了新手机，因为他的手机_了。", ["丢", "接", "像", "站"], "Tā mǎile xīn shǒujī, yīnwèi tā de shǒujī ___ le.", "Anh ấy mua điện thoại mới vì điện thoại của anh ấy bị mất rồi."],
+   "tran": ["我的书丢了两本。", "Wǒ de shū diūle liǎng běn.", "Sách của tôi bị mất hai quyển.", ["我丢了两本书。", "我的两本书丢了。"]]
+  },
+  {
+   "word": ["着急", "zháojí", "lo lắng, sốt ruột"],
+   "cloze": ["孩子还没回家，妈妈很_。", ["着急", "短", "中间", "不见"], "Háizi hái méi huí jiā, māma hěn ___.", "Con vẫn chưa về nhà, mẹ rất sốt ruột."],
+   "tran": ["你为什么这么着急？", "Nǐ wèi shénme zhème zháojí?", "Vì sao bạn sốt ruột thế?", ["你怎么这么着急？", "你为什么那么着急？"]]
+  },
+  {
+   "word": ["应该", "yīnggāi", "nên"],
+   "cloze": ["外面很冷，你_多穿点儿衣服。", ["应该", "以为", "发现", "帮助"], "Wàimiàn hěn lěng, nǐ ___ duō chuān diǎnr yīfu.", "Bên ngoài rất lạnh, bạn nên mặc thêm quần áo."],
+   "tran": ["我们应该帮助他。", "Wǒmen yīnggāi bāngzhù tā.", "Chúng ta nên giúp đỡ anh ấy.", ["我们应该帮他。"]]
+  },
+  {
+   "word": ["发现", "fāxiàn", "phát hiện"],
+   "cloze": ["我_他今天没来上课。", ["发现", "帮助", "接", "带"], "Wǒ ___ tā jīntiān méi lái shàngkè.", "Tôi phát hiện hôm nay anh ấy không đến lớp."],
+   "tran": ["我发现她很喜欢唱歌。", "Wǒ fāxiàn tā hěn xǐhuan chàng gē.", "Tôi phát hiện cô ấy rất thích hát.", ["我发现她非常喜欢唱歌。"]]
+  },
+  {
+   "word": ["带", "dài", "mang, dẫn"],
+   "cloze": ["明天你可以_朋友来我家玩儿。", ["带", "站", "像", "长"], "Míngtiān nǐ kěyǐ ___ péngyou lái wǒ jiā wánr.", "Ngày mai bạn có thể dẫn bạn bè đến nhà tôi chơi."],
+   "tran": ["我忘了带手机。", "Wǒ wàngle dài shǒujī.", "Tôi quên mang điện thoại rồi.", ["我忘带手机了。", "我忘了带手机了。", "我忘记带手机了。"]]
+  },
+  {
+   "word": ["照片", "zhàopiàn", "ảnh"],
+   "cloze": ["这是我们一家人的_。", ["照片", "身高", "中间", "号码"], "Zhè shì wǒmen yì jiā rén de ___.", "Đây là ảnh của cả nhà tôi."],
+   "tran": ["我想看看你的照片。", "Wǒ xiǎng kànkan nǐ de zhàopiàn.", "Tôi muốn xem ảnh của bạn một chút.", ["我想看你的照片。", "我想看一下你的照片。"]]
+  },
+  {
+   "word": ["看起来", "kàn qǐlai", "trông có vẻ"],
+   "cloze": ["他今天_很高兴。", ["看起来", "帮助", "以为", "接"], "Tā jīntiān ___ hěn gāoxìng.", "Hôm nay anh ấy trông rất vui."],
+   "tran": ["这个房间看起来很大。", "Zhège fángjiān kàn qǐlai hěn dà.", "Căn phòng này trông có vẻ rất rộng.", ["这个房间看上去很大。", "这间房间看起来很大。"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["我以为你是老师呢。", "Wǒ yǐwéi nǐ shì lǎoshī ne.", "Tôi cứ tưởng bạn là giáo viên cơ.", ["我还以为你是老师呢。", "我以为你是老师。"]],
+   ["他的身高有一米七。", "Tā de shēngāo yǒu yì mǐ qī.", "Chiều cao của anh ấy là một mét bảy.", ["他身高一米七。", "他的身高是一米七。", "他身高有一米七。", "他的身高一米七。"]],
+   ["我的行李好像丢了。", "Wǒ de xíngli hǎoxiàng diū le.", "Hành lý của tôi hình như bị mất rồi.", ["好像我的行李丢了。", "我的行李好像不见了。"]],
+   ["这个菜看起来很好吃。", "Zhège cài kàn qǐlai hěn hǎochī.", "Món này trông có vẻ rất ngon.", ["这个菜看上去很好吃。", "这个菜看起来非常好吃。"]]
+  ],
+  "cloze": [
+   ["我_她是你姐姐，但是她说她是你妈妈。", ["以为", "告诉", "介绍", "帮助"], "Wǒ ___ tā shì nǐ jiějie, dànshì tā shuō tā shì nǐ māma.", "Tôi tưởng cô ấy là chị gái bạn, nhưng cô ấy nói cô ấy là mẹ bạn."],
+   ["请你写一下你的电话_。", ["号码", "箱子", "行李", "身高"], "Qǐng nǐ xiě yíxià nǐ de diànhuà ___.", "Mời bạn viết số điện thoại của mình."],
+   ["去外国旅游，你要拿好你的_。", ["护照", "身高", "头发", "服务台"], "Qù wàiguó lǚyóu, nǐ yào náhǎo nǐ de ___.", "Đi du lịch nước ngoài, bạn phải giữ kỹ hộ chiếu của mình."],
+   ["这个箱子很_，里面有我的护照。", ["重要", "年轻", "着急", "瘦"], "Zhège xiāngzi hěn ___, lǐmiàn yǒu wǒ de hùzhào.", "Chiếc va li này rất quan trọng, bên trong có hộ chiếu của tôi."]
+  ],
+  "order": [
+   ["我 还 以为 他是医生 呢", "Wǒ|hái|yǐwéi|tā shì yīshēng|ne", "。", "Tôi còn tưởng anh ấy là bác sĩ cơ."],
+   ["我的箱子上 写着 一个 电话 号码", "Wǒ de xiāngzi shang|xiězhe|yí ge|diànhuà|hàomǎ", "。", "Trên va li của tôi có viết một số điện thoại."],
+   ["我 想 去 服务台 问 一下", "Wǒ|xiǎng|qù|fúwùtái|wèn|yíxià", "。", "Tôi muốn ra quầy phục vụ hỏi một chút."],
+   ["新来的老师 看起来 还 不到 三十岁", "Xīn lái de lǎoshī|kàn qǐlai|hái|bú dào|sānshí suì", "。", "Giáo viên mới đến trông còn chưa đến ba mươi tuổi."]
+  ],
+  "ttran": [
+   ["妹妹长得很像妈妈。", "Mèimei zhǎng de hěn xiàng māma.", "Em gái có ngoại hình rất giống mẹ.", ["妹妹跟妈妈长得很像。", "妹妹和妈妈长得很像。", "妹妹很像妈妈。", "妹妹长得像妈妈。"]],
+   ["我弟弟比我瘦一点儿。", "Wǒ dìdi bǐ wǒ shòu yìdiǎnr.", "Em trai tôi gầy hơn tôi một chút.", ["弟弟比我瘦一点儿。", "我的弟弟比我瘦一点儿。", "我弟弟比我瘦一些。"]],
+   ["下午我去机场接朋友。", "Xiàwǔ wǒ qù jīchǎng jiē péngyou.", "Buổi chiều tôi ra sân bay đón bạn.", ["我下午去机场接朋友。", "下午我要去机场接朋友。", "我下午要去机场接朋友。"]],
+   ["你的护照在箱子里吗？", "Nǐ de hùzhào zài xiāngzi li ma?", "Hộ chiếu của bạn có ở trong va li không?", ["你的护照在行李箱里吗？", "你的护照在不在箱子里？", "你的护照在箱子里面吗？"]],
+   ["别着急，飞机还没到呢。", "Bié zháojí, fēijī hái méi dào ne.", "Đừng sốt ruột, máy bay vẫn chưa đến đâu.", ["别着急，飞机还没到。", "不要着急，飞机还没到呢。", "别着急，飞机还没来呢。"]],
+   ["这个箱子是谁的？", "Zhège xiāngzi shì shéi de?", "Chiếc va li này là của ai?", ["这个行李箱是谁的？", "这是谁的箱子？"]],
+   ["他看上去有点儿累。", "Tā kàn shàngqu yǒudiǎnr lèi.", "Anh ấy trông có vẻ hơi mệt.", ["他看起来有点儿累。"]],
+   ["请告诉我你的电话号码。", "Qǐng gàosu wǒ nǐ de diànhuà hàomǎ.", "Hãy cho tôi biết số điện thoại của bạn.", ["请告诉我你的手机号码。", "告诉我你的电话号码吧。", "请告诉我你的手机号。"]],
+   ["我们去哪儿喝点儿什么吧。", "Wǒmen qù nǎr hē diǎnr shénme ba.", "Chúng ta đi đâu đó uống chút gì đi.", ["我们去哪里喝点儿什么吧。", "我们去哪儿喝点儿东西吧。"]],
+   ["那本书对我很重要。", "Nà běn shū duì wǒ hěn zhòngyào.", "Quyển sách đó rất quan trọng với tôi.", ["那本书对我非常重要。", "对我来说那本书很重要。"]],
+   ["请问，服务台在哪儿？", "Qǐngwèn, fúwùtái zài nǎr?", "Xin hỏi, quầy phục vụ ở đâu?", ["请问，服务台在哪里？"]],
+   ["我的手机昨天丢了。", "Wǒ de shǒujī zuótiān diū le.", "Điện thoại của tôi bị mất hôm qua.", ["昨天我的手机丢了。", "我昨天丢了手机。", "我的手机是昨天丢的。", "我昨天手机丢了。"]],
+   ["我好像在哪儿见过他。", "Wǒ hǎoxiàng zài nǎr jiànguo tā.", "Hình như tôi đã từng gặp anh ấy ở đâu đó.", ["我好像在哪里见过他。", "好像我在哪儿见过他。", "我好像在哪儿看见过他。"]],
+   ["那个孩子长高了不少。", "Nàge háizi zhǎng gāo le bù shǎo.", "Đứa bé đó đã cao lên không ít.", ["那孩子长高了不少。", "那个孩子高了不少。", "那个孩子长高了很多。"]]
+  ],
+  "tcloze": [
+   ["他病了一个月，看上去_了不少。", ["瘦", "短", "重要", "像"], "Tā bìngle yí ge yuè, kàn shàngqu ___le bù shǎo.", "Anh ấy ốm một tháng, trông gầy đi không ít."],
+   ["你晚上八点到？我开车去车站_你。", ["接", "丢", "长", "像"], "Nǐ wǎnshang bā diǎn dào? Wǒ kāi chē qù chēzhàn ___ nǐ.", "Tám giờ tối bạn đến à? Tôi lái xe ra bến đón bạn."],
+   ["他的_是一米八五，比爸爸还高。", ["身高", "号码", "行李", "头发"], "Tā de ___ shì yì mǐ bā wǔ, bǐ bàba hái gāo.", "Chiều cao của anh ấy là một mét tám lăm, còn cao hơn cả bố."],
+   ["别_，离上课还有二十分钟呢。", ["着急", "年轻", "发现", "帮助"], "Bié ___, lí shàngkè hái yǒu èrshí fēnzhōng ne.", "Đừng sốt ruột, còn hai mươi phút nữa mới vào học."],
+   ["天很黑，_要下雨了。", ["好像", "不见", "帮助", "着急"], "Tiān hěn hēi, ___ yào xià yǔ le.", "Trời rất tối, hình như sắp mưa rồi."],
+   ["我的手机_了，你看见了吗？", ["丢", "接", "像", "长"], "Wǒ de shǒujī ___ le, nǐ kànjiàn le ma?", "Điện thoại của tôi bị mất rồi, bạn có nhìn thấy không?"],
+   ["你可以去_问问，那里的人会告诉你的。", ["服务台", "行李", "护照", "号码"], "Nǐ kěyǐ qù ___ wènwen, nàlǐ de rén huì gàosu nǐ de.", "Bạn có thể ra quầy phục vụ hỏi thử, người ở đó sẽ nói cho bạn."],
+   ["这个女孩儿的眼睛很_她妈妈。", ["像", "长", "接", "带"], "Zhège nǚháir de yǎnjing hěn ___ tā māma.", "Đôi mắt của cô bé này rất giống mẹ."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["你应该早点儿睡觉。", "Nǐ yīnggāi zǎo diǎnr shuìjiào.", "Bạn nên đi ngủ sớm một chút.", ["你应该早一点儿睡觉。", "你应该早点儿睡。", "你应该早点儿去睡觉。"]],
+   ["他带我去了一家饭馆。", "Tā dài wǒ qùle yì jiā fànguǎn.", "Anh ấy đã dẫn tôi đến một nhà hàng.", ["他带我去了一个饭馆。", "他带我到了一家饭馆。", "他带我去了一家饭店。"]],
+   ["那个短头发的女孩儿是谁？", "Nàge duǎn tóufa de nǚháir shì shéi?", "Cô bé tóc ngắn kia là ai?", ["那个短头发的女孩是谁？", "那个头发很短的女孩儿是谁？"]],
+   ["谢谢大家的帮助。", "Xièxie dàjiā de bāngzhù.", "Cảm ơn sự giúp đỡ của mọi người.", ["谢谢你们的帮助。", "感谢大家的帮助。"]]
+  ],
+  "cloze": [
+   ["你病了，_在家休息。", ["应该", "以为", "发现", "帮助"], "Nǐ bìng le, ___ zài jiā xiūxi.", "Bạn ốm rồi, nên ở nhà nghỉ ngơi."],
+   ["我_外面下雪了，太漂亮了！", ["发现", "帮助", "应该", "带"], "Wǒ ___ wàimiàn xià xuě le, tài piàoliang le!", "Tôi phát hiện bên ngoài có tuyết rơi, đẹp quá!"],
+   ["他今年二十二岁，是我们学校最_的老师。", ["年轻", "短", "发现", "不见"], "Tā jīnnián èrshí'èr suì, shì wǒmen xuéxiào zuì ___ de lǎoshī.", "Năm nay anh ấy hai mươi hai tuổi, là giáo viên trẻ nhất trường tôi."],
+   ["这条裤子有点儿_，有没有长一点儿的？", ["短", "年轻", "重要", "着急"], "Zhè tiáo kùzi yǒudiǎnr ___, yǒu méiyǒu cháng yìdiǎnr de?", "Chiếc quần này hơi ngắn, có chiếc nào dài hơn không?"]
+  ],
+  "order": [
+   ["站在中间的 那个人 头发 非常 短", "Zhàn zài zhōngjiān de|nàge rén|tóufa|fēicháng|duǎn", "。", "Người đứng ở giữa kia tóc rất ngắn."],
+   ["我 发现 他的头发 比 去年 短了不少", "Wǒ|fāxiàn|tā de tóufa|bǐ|qùnián|duǎnle bù shǎo", "。", "Tôi phát hiện tóc anh ấy ngắn hơn năm ngoái không ít."],
+   ["你们 应该 站 到 中间来", "Nǐmen|yīnggāi|zhàn|dào|zhōngjiān lái", "。", "Các bạn nên đứng vào giữa này."],
+   ["他的手机里 也 没有 家人的 照片", "Tā de shǒujī li|yě|méiyǒu|jiārén de|zhàopiàn", "。", "Trong điện thoại của anh ấy cũng không có ảnh người nhà."]
+  ],
+  "ttran": [
+   ["她看起来比我年轻。", "Tā kàn qǐlai bǐ wǒ niánqīng.", "Cô ấy trông trẻ hơn tôi.", ["她看上去比我年轻。"]],
+   ["我的箱子不见了。", "Wǒ de xiāngzi bú jiàn le.", "Va li của tôi không thấy đâu nữa.", ["我的行李箱不见了。"]],
+   ["爸爸站在妈妈和我中间。", "Bàba zhàn zài māma hé wǒ zhōngjiān.", "Bố đứng ở giữa mẹ và tôi.", ["爸爸站在我和妈妈中间。", "爸爸站在妈妈和我的中间。", "爸爸站在妈妈跟我中间。"]],
+   ["我发现今天是他的生日。", "Wǒ fāxiàn jīntiān shì tā de shēngrì.", "Tôi phát hiện hôm nay là sinh nhật anh ấy.", ["我发现今天是他生日。"]],
+   ["请不要站在门口。", "Qǐng búyào zhàn zài ménkǒu.", "Xin đừng đứng ở cửa.", ["请别站在门口。", "请不要站在门前。"]],
+   ["这是我和妹妹的照片。", "Zhè shì wǒ hé mèimei de zhàopiàn.", "Đây là ảnh của tôi và em gái.", ["这是我跟妹妹的照片。", "这是妹妹和我的照片。", "这是我和我妹妹的照片。"]],
+   ["你明天别忘了带护照。", "Nǐ míngtiān bié wàngle dài hùzhào.", "Ngày mai bạn đừng quên mang hộ chiếu.", ["明天你别忘了带护照。", "明天别忘了带护照。", "你明天别忘带护照。", "你明天不要忘了带护照。"]],
+   ["他帮助我学习中文。", "Tā bāngzhù wǒ xuéxí Zhōngwén.", "Anh ấy giúp tôi học tiếng Trung.", ["他帮我学习汉语。", "他帮我学汉语。", "他帮助我学汉语。", "他帮助我学习汉语。", "他帮我学中文。", "他帮我学习中文。", "他帮助我学中文。"]],
+   ["他们现在应该到家了。", "Tāmen xiànzài yīnggāi dào jiā le.", "Bây giờ chắc họ đã về đến nhà rồi.", ["现在他们应该到家了。", "他们现在应该已经到家了。", "现在他们应该已经到家了。"]],
+   ["我那条新买的裤子不见了。", "Wǒ nà tiáo xīn mǎi de kùzi bú jiàn le.", "Chiếc quần mới mua đó của tôi không thấy đâu nữa.", ["我新买的那条裤子不见了。", "我新买的裤子不见了。"]],
+   ["我女儿的头发很短。", "Wǒ nǚ'ér de tóufa hěn duǎn.", "Tóc của con gái tôi rất ngắn.", ["我女儿头发很短。", "女儿的头发很短。"]],
+   ["站在中间的人是我哥哥。", "Zhàn zài zhōngjiān de rén shì wǒ gēge.", "Người đứng ở giữa là anh trai tôi.", ["站在中间的那个人是我哥哥。", "站在中间的是我哥哥。"]],
+   ["我发现他没带手机。", "Wǒ fāxiàn tā méi dài shǒujī.", "Tôi phát hiện anh ấy không mang điện thoại.", ["我发现他没有带手机。"]],
+   ["我们学校有很多年轻的老师。", "Wǒmen xuéxiào yǒu hěn duō niánqīng de lǎoshī.", "Trường chúng tôi có rất nhiều giáo viên trẻ.", ["我们学校有很多年轻老师。", "我们学校年轻的老师很多。", "我们学校有不少年轻老师。"]]
+  ],
+  "tcloze": [
+   ["我的护照_了，你帮我找一下吧。", ["不见", "站", "帮助", "像"], "Wǒ de hùzhào ___ le, nǐ bāng wǒ zhǎo yíxià ba.", "Hộ chiếu của tôi không thấy đâu nữa, bạn tìm giúp tôi với."],
+   ["公交车上人太多，我_了四十分钟。", ["站", "长", "带", "丢"], "Gōngjiāochē shang rén tài duō, wǒ ___le sìshí fēnzhōng.", "Trên xe buýt đông người quá, tôi đứng bốn mươi phút."],
+   ["上课的时候别忘了_书。", ["带", "站", "长", "像"], "Shàngkè de shíhou bié wàngle ___ shū.", "Khi đi học đừng quên mang sách."],
+   ["_上这个短头发的孩子是你吗？", ["照片", "帮助", "身高", "年轻"], "___ shang zhège duǎn tóufa de háizi shì nǐ ma?", "Đứa bé tóc ngắn trong ảnh này là bạn à?"],
+   ["我的桌子在你们两个人的桌子_。", ["中间", "身高", "照片", "号码"], "Wǒ de zhuōzi zài nǐmen liǎng ge rén de zhuōzi ___.", "Bàn của tôi ở giữa bàn của hai bạn."],
+   ["没有你的_，我们今天做不完这么多工作。", ["帮助", "头发", "中间", "身高"], "Méiyǒu nǐ de ___, wǒmen jīntiān zuò bu wán zhème duō gōngzuò.", "Không có sự giúp đỡ của bạn, hôm nay chúng tôi không làm xong được nhiều việc thế này."],
+   ["妈妈年轻的时候，_很长，也很漂亮。", ["头发", "号码", "中间", "帮助"], "Māma niánqīng de shíhou, ___ hěn cháng, yě hěn piàoliang.", "Hồi mẹ còn trẻ, tóc mẹ rất dài và cũng rất đẹp."],
+   ["这个饭馆_很小，但是里面能坐一百个人。", ["看起来", "以为", "发现", "帮助"], "Zhège fànguǎn ___ hěn xiǎo, dànshì lǐmiàn néng zuò yìbǎi ge rén.", "Nhà hàng này trông rất nhỏ, nhưng bên trong ngồi được một trăm người."]
+  ]
+ }
+}

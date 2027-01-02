@@ -1,0 +1,134 @@
+{
+"rad":{"犭":["quǎn","Khuyển","con chó, loài thú"],"弓":["gōng","Cung","cái cung"],"竹":["zhú","Trúc","cây tre"],"十":["shí","Thập","số mười"],"二":["èr","Nhị","số hai"]},
+"chars":{
+"脏":["月","Trái là 月 (ở đây chỉ thân thể), phải là 庄 (zhuāng, gần âm zāng): người lấm đất là bẩn."],
+"脚":["月","Trái là 月 (ở đây chỉ thân thể), phải là 却: bộ phận cơ thể để bước đi là bàn chân."],
+"照":["灬","Trên là 昭 (sáng), dưới là 灬 (lửa): lửa sáng chiếu rọi."],
+"顾":["页","Trái là 厄, phải là 页 (cái đầu): quay đầu lại nhìn là trông nom."],
+"认":["讠","Trái là 讠 (lời nói), phải là 人 (rén, gần âm rèn): gọi được tên là nhận ra người."],
+"末":["木","木 (cây) thêm nét ngang dài trên ngọn: ngọn cây là phần cuối."],
+"园":["囗","Ngoài là 囗 (tường bao), trong là 元 (yuán, cho âm đọc): khu đất có rào là khu vườn."],
+"熊":["灬","Trên là 能 (có thể), dưới là 灬 như bốn bàn chân: con thú rất khoẻ là gấu."],
+"猫":["犭","Trái là 犭 (loài thú), phải là 苗 (miáo, gần âm māo): con thú kêu “miêu miêu” là mèo."],
+"奇":["大","Trên là 大 (to), dưới là 可 (có thể): to đến thế cũng có thể sao, lạ thật."],
+"怪":["忄","Trái là 忄 (lòng), phải là 圣: trong lòng thấy kỳ lạ."],
+"其":["八","Như cái sọt đan, dưới có hai chân 八: cái sọt ấy, chính cái ấy."],
+"实":["宀","Trên là 宀 (mái nhà), dưới là 头 (đầu): trong nhà có người thật, chuyện thật."],
+"竹":["竹","Hai cành tre đứng cạnh nhau, lá rủ xuống.",[0,1,2,3,4,5]],
+"宝":["宀","Trên là 宀 (mái nhà), dưới là 玉 (ngọc): ngọc cất trong nhà là báu vật."],
+"全":["人","Trên là 人 (người), dưới là 王 (vua): người làm vua có tất cả."],
+"野":["里","Trái là 里 (làng xóm), phải là 予: vùng đất ngoài làng là hoang dã."],
+"关":["八","Trên là hai chấm 丷, dưới là 天: như cánh cửa khép lại, đóng."],
+"于":["二","Hai nét ngang 二 và một nét sổ móc xuyên xuống: nối việc này về việc kia."],
+"饱":["饣","Trái là 饣 (đồ ăn), phải là 包 (bāo, cho âm đọc): ăn đến khi bụng căng như cái bao là no."],
+"张":["弓","Trái là 弓 (cung), phải là 长 (zhǎng, cho âm đọc): giương cung ra là mở ra."],
+"嘴":["口","Trái là 口 (miệng), phải là 觜 (zuǐ, cho âm đọc): cái miệng."],
+"半":["十","Hai chấm 丷 ở trên, nét sổ chẻ đôi ở giữa: chia đều hai bên, mỗi bên một nửa.",[3,4]],
+"天":["大","Trên là nét 一, dưới là 大 (người dang tay): thứ ở trên đầu người là trời."],
+"脸":["月","Trái là 月 (ở đây chỉ thân thể), phải là 佥 (qiān, gần âm liǎn): khuôn mặt."],
+"人":["人","Hai nét như hai chân của một người đang bước.",[0,1]],
+"喜":["口","Trên như chiếc trống 壴, dưới là 口 (miệng): đánh trống và reo cười vì vui."]
+},
+"old":[
+{"word":["脏","zāng","bẩn"],"cloze":["这双鞋太_了，洗洗吧。",["脏","甜","饱","矮"],"Zhè shuāng xié tài ___ le, xǐxi ba.","Đôi giày này bẩn quá, giặt đi."],"tran":["地上很脏，别坐。","Dìshang hěn zāng, bié zuò.","Dưới đất rất bẩn, đừng ngồi.",["地上很脏，不要坐。","地上很脏，你别坐。"]]},
+{"word":["可爱","kě'ài","đáng yêu, dễ thương"],"cloze":["你女儿的笑脸真_！",["可爱","新鲜","方便","简单"],"Nǐ nǚ'ér de xiàoliǎn zhēn ___!","Khuôn mặt tươi cười của con gái bạn thật đáng yêu!"],"tran":["大熊猫又胖又可爱。","Dàxióngmāo yòu pàng yòu kě'ài.","Gấu trúc vừa béo vừa đáng yêu.",["熊猫又胖又可爱。"]]},
+{"word":["照顾","zhàogù","chăm sóc"],"cloze":["谢谢你在我住院的时候_我。",["照顾","打扫","检票","练习"],"Xièxie nǐ zài wǒ zhùyuàn de shíhou ___ wǒ.","Cảm ơn bạn đã chăm sóc tôi khi tôi nằm viện."],"tran":["请帮我照顾一下小猫。","Qǐng bāng wǒ zhàogù yíxià xiǎomāo.","Xin giúp tôi chăm sóc mèo con một chút.",["请帮我照顾小猫。","请你帮我照顾一下小猫。"]]},
+{"word":["好像","hǎoxiàng","dường như"],"cloze":["我_在哪儿见过你。",["好像","关于","或者","为了"],"Wǒ ___ zài nǎr jiànguo nǐ.","Hình như tôi đã gặp bạn ở đâu rồi."],"tran":["他好像忘记了我的名字。","Tā hǎoxiàng wàngjìle wǒ de míngzi.","Hình như anh ấy quên tên tôi rồi.",["他好像忘了我的名字。","他好像忘记我的名字了。","他好像忘了我叫什么名字。","好像他忘记了我的名字。"]]},
+{"word":["周末","zhōumò","cuối tuần"],"cloze":["这个_我不上班，可以去爬山。",["周末","刚才","以前","平时"],"Zhège ___ wǒ bú shàngbān, kěyǐ qù pá shān.","Cuối tuần này tôi không đi làm, có thể đi leo núi."],"tran":["上个周末我去看了电影。","Shàng ge zhōumò wǒ qù kànle diànyǐng.","Cuối tuần trước tôi đã đi xem phim.",["上个周末我去看电影了。","我上个周末去看了电影。","我上个周末去看电影了。","上周末我去看电影了。"]]},
+{"word":["奇怪","qíguài","kỳ lạ"],"cloze":["他今天没来上课，我觉得很_。",["奇怪","可爱","年轻","新鲜"],"Tā jīntiān méi lái shàngkè, wǒ juéde hěn ___.","Hôm nay cậu ấy không đi học, tôi thấy rất lạ."],"tran":["这只鸟的叫声很奇怪。","Zhè zhī niǎo de jiàoshēng hěn qíguài.","Tiếng kêu của con chim này rất lạ.",["这只鸟的声音很奇怪。","这只鸟叫的声音很奇怪。","这只鸟的叫声非常奇怪。"]]},
+{"word":["其实","qíshí","thực ra"],"cloze":["他看起来很年轻，_已经五十多岁了。",["其实","所以","如果","为了"],"Tā kàn qǐlai hěn niánqīng, ___ yǐjīng wǔshí duō suì le.","Anh ấy trông rất trẻ, thực ra đã hơn năm mươi tuổi rồi."],"tran":["其实这个问题很简单。","Qíshí zhège wèntí hěn jiǎndān.","Thực ra vấn đề này rất đơn giản.",["这个问题其实很简单。"]]},
+{"word":["关于","guānyú","về, liên quan tới"],"cloze":["_去哪儿旅游，我们还没决定。",["关于","根据","除了","为了"],"___ qù nǎr lǚyóu, wǒmen hái méi juédìng.","Về chuyện đi du lịch ở đâu, chúng tôi vẫn chưa quyết định."],"tran":["这是一个关于马的故事。","Zhè shì yí ge guānyú mǎ de gùshi.","Đây là một câu chuyện về con ngựa.",["这是关于马的故事。","这是个关于马的故事。"]]},
+{"word":["饱","bǎo","no"],"cloze":["我早饭没吃_，现在又饿了。",["饱","脏","甜","坏"],"Wǒ zǎofàn méi chī ___, xiànzài yòu è le.","Bữa sáng tôi ăn chưa no, bây giờ lại đói rồi."],"tran":["大家都吃饱了吗？","Dàjiā dōu chībǎo le ma?","Mọi người đều ăn no rồi chứ?",["大家都吃饱了吧？","大家都吃饱了没有？"]]},
+{"word":["身边","shēnbiān","bên cạnh"],"cloze":["她去哪儿都把小狗带在_。",["身边","外地","以上","中间"],"Tā qù nǎr dōu bǎ xiǎogǒu dài zài ___.","Cô ấy đi đâu cũng mang chú chó con theo bên mình."],"tran":["我身边的朋友都会开车。","Wǒ shēnbiān de péngyou dōu huì kāi chē.","Bạn bè bên cạnh tôi đều biết lái xe."]}
+],
+"1":{
+"tran":[
+["你的鞋太脏了，快换一双。","Nǐ de xié tài zāng le, kuài huàn yì shuāng.","Giày của bạn bẩn quá, mau thay đôi khác đi.",["你的鞋太脏了，快换一双吧。","你的鞋太脏了，快换双鞋吧。"]],
+["这只小狗真可爱！","Zhè zhī xiǎogǒu zhēn kě'ài!","Chú chó con này đáng yêu thật!",["这只小狗真可爱啊！","这只小狗太可爱了！"]],
+["我生病的时候，姐姐照顾我。","Wǒ shēngbìng de shíhou, jiějie zhàogù wǒ.","Khi tôi bị ốm, chị gái chăm sóc tôi.",["我生病时，姐姐照顾我。","我病的时候，姐姐照顾我。"]],
+["这个周末你打算做什么？","Zhège zhōumò nǐ dǎsuàn zuò shénme?","Cuối tuần này bạn định làm gì?",["你这个周末打算做什么？","这个周末你想做什么？","你这周末打算做什么？"]]
+],
+"cloze":[
+["妹妹一会儿唱歌，_跳舞，开心极了。",["一会儿","一边","一直","一共"],"Mèimei yíhuìr chàng gē, ___ tiàowǔ, kāixīn jí le.","Em gái lúc thì hát, lúc thì múa, vui vô cùng."],
+["我看了一本_南方文化的书。",["关于","根据","为了","除了"],"Wǒ kànle yì běn ___ nánfāng wénhuà de shū.","Tôi đã đọc một quyển sách về văn hoá miền Nam."],
+["大家都觉得他很忙，_他每天都在玩儿。",["其实","如果","为了","或者"],"Dàjiā dōu juéde tā hěn máng, ___ tā měi tiān dōu zài wánr.","Mọi người đều thấy anh ấy rất bận, thực ra ngày nào anh ấy cũng chơi."],
+["外面_下雨了，你听听。",["好像","关于","比较","或者"],"Wàimiàn ___ xià yǔ le, nǐ tīngting.","Hình như bên ngoài mưa rồi, bạn nghe xem."]
+],
+"order":[
+["她 把 两个 孩子 照顾 得 很好","Tā|bǎ|liǎng ge|háizi|zhàogù|de|hěn hǎo","。","Cô ấy chăm sóc hai đứa trẻ rất tốt."],
+["我 最爱 看 关于 动物的 电影","Wǒ|zuì ài|kàn|guānyú|dòngwù de|diànyǐng","。","Tôi thích nhất là xem phim về động vật."],
+["妈妈 奇怪 地 看了看 那双 脏鞋","Māma|qíguài|de|kànle kàn|nà shuāng|zāng xié","。","Mẹ lấy làm lạ, nhìn đôi giày bẩn đó."],
+["他 一共 照顾 过 五只 大熊猫","Tā|yígòng|zhàogù|guo|wǔ zhī|dàxióngmāo","。","Anh ấy từng chăm sóc tổng cộng năm con gấu trúc."]
+],
+"ttran":[
+["大熊猫最喜欢吃竹子。","Dàxióngmāo zuì xǐhuan chī zhúzi.","Gấu trúc thích ăn tre nhất.",["熊猫最喜欢吃竹子。","大熊猫最爱吃竹子。","熊猫最爱吃竹子。"]],
+["他一会儿站起来，一会儿坐下。","Tā yíhuìr zhàn qǐlai, yíhuìr zuòxià.","Anh ấy lúc thì đứng dậy, lúc thì ngồi xuống.",["他一会儿站起来，一会儿坐下来。"]],
+["我想借一本关于中国历史的书。","Wǒ xiǎng jiè yì běn guānyú Zhōngguó lìshǐ de shū.","Tôi muốn mượn một quyển sách về lịch sử Trung Quốc.",["我想借本关于中国历史的书。","我想借一本中国历史的书。","我要借一本关于中国历史的书。"]],
+["你还认得我吗？","Nǐ hái rènde wǒ ma?","Bạn còn nhận ra tôi không?",["你还认识我吗？","你还认得我不？"]],
+["他好像不太高兴。","Tā hǎoxiàng bú tài gāoxìng.","Hình như anh ấy không vui lắm.",["他好像不太开心。","好像他不太高兴。","他好像不是很高兴。"]],
+["其实我不会游泳。","Qíshí wǒ bú huì yóuyǒng.","Thực ra tôi không biết bơi.",["我其实不会游泳。"]],
+["这个故事有点儿奇怪。","Zhège gùshi yǒudiǎnr qíguài.","Câu chuyện này hơi kỳ lạ.",["这个故事有些奇怪。","这个故事有点奇怪。"]],
+["走了一天路，我的脚很不舒服。","Zǒule yì tiān lù, wǒ de jiǎo hěn bù shūfu.","Đi bộ cả ngày, chân tôi rất khó chịu.",["走了一天的路，我的脚很不舒服。","走了一天，我的脚很不舒服。","走了一天路，我的脚非常不舒服。"]],
+["我们全家都喜欢小动物。","Wǒmen quánjiā dōu xǐhuan xiǎo dòngwù.","Cả nhà chúng tôi đều thích động vật nhỏ.",["我们全家人都喜欢小动物。","我全家都喜欢小动物。","我们一家人都喜欢小动物。"]],
+["动物园里有几只大熊猫？","Dòngwùyuán lǐ yǒu jǐ zhī dàxióngmāo?","Trong sở thú có mấy con gấu trúc?",["动物园有几只大熊猫？","动物园里有几只熊猫？","动物园有几只熊猫？"]],
+["周末我常常在家照顾孩子。","Zhōumò wǒ chángcháng zài jiā zhàogù háizi.","Cuối tuần tôi thường ở nhà chăm con.",["我周末常常在家照顾孩子。","周末我经常在家照顾孩子。","周末我常在家照顾孩子。","我周末经常在家照顾孩子。"]],
+["请把脏衣服放进洗衣机里。","Qǐng bǎ zāng yīfu fàngjìn xǐyījī lǐ.","Xin hãy cho quần áo bẩn vào máy giặt.",["请把脏衣服放进洗衣机。","请把脏衣服放到洗衣机里。","请把脏衣服放在洗衣机里。","把脏衣服放进洗衣机里吧。"]],
+["很多外国朋友喜欢中国的国宝。","Hěn duō wàiguó péngyou xǐhuan Zhōngguó de guóbǎo.","Rất nhiều bạn bè nước ngoài thích quốc bảo của Trung Quốc.",["很多外国朋友都喜欢中国的国宝。","很多外国朋友都喜欢中国国宝。","很多外国朋友喜欢中国国宝。"]],
+["关于考试，你还有问题吗？","Guānyú kǎoshì, nǐ hái yǒu wèntí ma?","Về kỳ thi, bạn còn câu hỏi nào không?",["关于考试，你还有什么问题吗？","关于考试你还有没有问题？","关于这次考试，你还有问题吗？"]]
+],
+"tcloze":[
+["爸爸妈妈不在家，我得_弟弟。",["照顾","打扫","忘记","参加"],"Bàba māma bú zài jiā, wǒ děi ___ dìdi.","Bố mẹ không có nhà, tôi phải chăm em trai."],
+["他五年没回来了，小狗还_他。",["认得","觉得","经过","打算"],"Tā wǔ nián méi huílai le, xiǎogǒu hái ___ tā.","Năm năm anh ấy chưa về, chú chó con vẫn nhận ra anh ấy."],
+["孩子们在草地上玩了一天，衣服都_了。",["脏","饿","甜","胖"],"Háizimen zài cǎodì shang wánle yì tiān, yīfu dōu ___ le.","Bọn trẻ chơi trên thảm cỏ cả ngày, quần áo bẩn hết rồi."],
+["山里有很多_动物，晚上最好别出门。",["野生","新鲜","年轻","流利"],"Shān lǐ yǒu hěn duō ___ dòngwù, wǎnshang zuìhǎo bié chūmén.","Trong núi có nhiều động vật hoang dã, buổi tối tốt nhất đừng ra ngoài."],
+["真_，我刚才把手机放在这儿，怎么不见了？",["奇怪","可爱","新鲜","简单"],"Zhēn ___, wǒ gāngcái bǎ shǒujī fàng zài zhèr, zěnme bú jiàn le?","Lạ thật, lúc nãy tôi để điện thoại ở đây, sao không thấy đâu nữa?"],
+["这双新鞋太小了，我的_很不舒服。",["脚","脸","耳朵","头发"],"Zhè shuāng xīn xié tài xiǎo le, wǒ de ___ hěn bù shūfu.","Đôi giày mới này nhỏ quá, chân tôi rất khó chịu."],
+["这几天太忙了，_我要在家好好儿休息。",["周末","刚才","昨天","以前"],"Zhè jǐ tiān tài máng le, ___ wǒ yào zài jiā hǎohāor xiūxi.","Mấy hôm nay bận quá, cuối tuần tôi phải ở nhà nghỉ ngơi cho khoẻ."],
+["这个假期，我们_家一起去了海边。",["全","更","最","些"],"Zhège jiàqī, wǒmen ___ jiā yìqǐ qùle hǎibiān.","Kỳ nghỉ này, cả nhà chúng tôi cùng đi biển."]
+]},
+"2":{
+"tran":[
+["谢谢，我已经吃饱了。","Xièxie, wǒ yǐjīng chībǎo le.","Cảm ơn, tôi ăn no rồi. (có “đã”: 已经)",["我已经吃饱了，谢谢。","谢谢，我已经饱了。","谢谢你，我已经吃饱了。"]],
+["我比姐姐早起了半个小时。","Wǒ bǐ jiějie zǎo qǐle bàn ge xiǎoshí.","Tôi dậy sớm hơn chị gái nửa tiếng.",["我比姐姐早起半个小时。","我比姐姐早起床半个小时。","我比姐姐早起床了半个小时。"]],
+["一般来说，春天的天气很舒服。","Yìbān lái shuō, chūntiān de tiānqì hěn shūfu.","Nói chung, thời tiết mùa xuân rất dễ chịu.",["一般来说，春天天气很舒服。"]],
+["大人和孩子都喜欢这个节目。","Dàren hé háizi dōu xǐhuan zhège jiémù.","Người lớn và trẻ em đều thích tiết mục này.",["大人和孩子都喜爱这个节目。","大人和小孩子都喜欢这个节目。","大人跟孩子都喜欢这个节目。","大人和小孩儿都喜欢这个节目。"]]
+],
+"cloze":[
+["我吃_了，不想再吃了。",["饱","饿","渴","矮"],"Wǒ chī ___ le, bù xiǎng zài chī le.","Tôi ăn no rồi, không muốn ăn nữa."],
+["她的小狗总是跟在她_。",["身边","外地","以上","平时"],"Tā de xiǎogǒu zǒngshì gēn zài tā ___.","Chú chó con của cô ấy lúc nào cũng theo bên cạnh cô ấy."],
+["我今天比平时_睡了一个小时。",["多","快","大","高"],"Wǒ jīntiān bǐ píngshí ___ shuìle yí ge xiǎoshí.","Hôm nay tôi ngủ nhiều hơn bình thường một tiếng."],
+["_，南方的夏天比较长。",["一般来说","不一会儿","如果","或者"],"___, nánfāng de xiàtiān bǐjiào cháng.","Nói chung, mùa hè ở miền Nam tương đối dài."]
+],
+"order":[
+["他 比 我 多 喝了 两杯 水","Tā|bǐ|wǒ|duō|hēle|liǎng bēi|shuǐ","。","Anh ấy uống nhiều hơn tôi hai cốc nước."],
+["妈妈 把 孩子 的 小脸 洗 干净了","Māma|bǎ|háizi|de|xiǎo liǎn|xǐ|gānjìng le","。","Mẹ đã rửa sạch khuôn mặt nhỏ của con."],
+["火车 比 飞机 晚 到了 三个 小时","Huǒchē|bǐ|fēijī|wǎn|dàole|sān ge|xiǎoshí","。","Tàu hoả đến muộn hơn máy bay ba tiếng."],
+["这只 猫 饿 得 叫了 半天","Zhè zhī|māo|è|de|jiàole|bàntiān","。","Con mèo này đói đến mức kêu một lúc lâu."]
+],
+"ttran":[
+["请张开嘴，让我看看。","Qǐng zhāngkāi zuǐ, ràng wǒ kànkan.","Xin hãy há miệng ra, để tôi xem nào.",["请张开嘴，我看看。","请把嘴张开，让我看看。","张开嘴，让我看看。","请张开嘴让我看一下。","请张开嘴，给我看看。"]],
+["他想了半天也没想出来。","Tā xiǎngle bàntiān yě méi xiǎng chūlai.","Anh ấy nghĩ một lúc lâu mà vẫn không nghĩ ra.",["他想了半天还是没想出来。","他想了半天，也没有想出来。"]],
+["你的脸怎么这么红？","Nǐ de liǎn zěnme zhème hóng?","Sao mặt bạn đỏ thế?",["你的脸为什么这么红？","你脸怎么这么红？","怎么你的脸这么红？"]],
+["他坐在我身边看书。","Tā zuò zài wǒ shēnbiān kàn shū.","Anh ấy ngồi bên cạnh tôi đọc sách.",["他坐在我旁边看书。","他在我身边坐着看书。"]],
+["我比同学们晚到了半个小时。","Wǒ bǐ tóngxuémen wǎn dàole bàn ge xiǎoshí.","Tôi đến muộn hơn các bạn nửa tiếng.",["我比同学们晚到半个小时。","我比同学晚到了半个小时。","我比同学们晚来了半个小时。"]],
+["一般来说，坐地铁比坐车快。","Yìbān lái shuō, zuò dìtiě bǐ zuò chē kuài.","Nói chung, đi tàu điện ngầm nhanh hơn đi xe.",["一般来说，地铁比车快。","一般来说，坐地铁比坐车更快。"]],
+["他今天比我多吃了一碗饭。","Tā jīntiān bǐ wǒ duō chīle yì wǎn fàn.","Hôm nay anh ấy ăn nhiều hơn tôi một bát cơm.",["今天他比我多吃了一碗饭。","他今天比我多吃了一碗米饭。","今天他比我多吃了一碗米饭。"]],
+["大人要买票，孩子不用买。","Dàren yào mǎi piào, háizi búyòng mǎi.","Người lớn phải mua vé, trẻ em không cần mua.",["大人得买票，孩子不用买。","大人要买票，孩子不用买票。","大人要买票，小孩子不用买。"]],
+["很多人喜爱这位运动员。","Hěn duō rén xǐ'ài zhè wèi yùndòngyuán.","Rất nhiều người yêu thích vận động viên này.",["很多人喜欢这位运动员。","很多人都喜爱这位运动员。","很多人都喜欢这位运动员。","很多人喜爱这个运动员。"]],
+["一般来说，孩子比大人睡得多。","Yìbān lái shuō, háizi bǐ dàren shuì de duō.","Nói chung, trẻ em ngủ nhiều hơn người lớn.",["一般来说，孩子睡得比大人多。","一般来说，小孩子比大人睡得多。"]],
+["我还没吃饱，再来一碗面吧。","Wǒ hái méi chībǎo, zài lái yì wǎn miàn ba.","Tôi vẫn chưa no, cho thêm một bát mì nữa đi.",["我还没吃饱，再来一碗面条吧。","我还没饱，再来一碗面吧。","我还没吃饱，再来碗面吧。","我还没有吃饱，再来一碗面吧。"]],
+["我们等了半天，他才来。","Wǒmen děngle bàntiān, tā cái lái.","Chúng tôi đợi mãi anh ấy mới đến.",["我们等了很久，他才来。","我们等了半天他才到。","我们等了好久，他才来。"]],
+["我每天早上先洗脸，再吃早饭。","Wǒ měi tiān zǎoshang xiān xǐ liǎn, zài chī zǎofàn.","Mỗi sáng tôi rửa mặt trước rồi mới ăn sáng.",["每天早上我先洗脸，再吃早饭。","我每天早上先洗脸，然后吃早饭。","每天早上我先洗脸，然后吃早饭。","我每天早上先洗脸，然后再吃早饭。"]],
+["这次考试我比他少了五分。","Zhè cì kǎoshì wǒ bǐ tā shǎole wǔ fēn.","Kỳ thi lần này tôi ít hơn cậu ấy năm điểm.",["这次考试我比他少五分。","这次考试我比他少得了五分。","这次考试，我比他低五分。"]]
+],
+"tcloze":[
+["医生让他张开_，看看里面。",["嘴","耳朵","脚","脸"],"Yīshēng ràng tā zhāngkāi ___, kànkan lǐmiàn.","Bác sĩ bảo anh ấy há miệng ra để xem bên trong."],
+["她高兴得_都红了。",["脸","腿","脚","头发"],"Tā gāoxìng de ___ dōu hóng le.","Cô ấy vui đến mức đỏ cả mặt."],
+["我找了_，才在床下面找到手机。",["半天","一边","以后","每天"],"Wǒ zhǎole ___, cái zài chuáng xiàmiàn zhǎodào shǒujī.","Tôi tìm một lúc lâu mới thấy điện thoại dưới gầm giường."],
+["孩子不能一个人坐船，要有_一起。",["大人","动物","礼物","节目"],"Háizi bù néng yí ge rén zuò chuán, yào yǒu ___ yìqǐ.","Trẻ em không được đi thuyền một mình, phải có người lớn đi cùng."],
+["这位老师上课很有意思，学生们都很_她。",["喜爱","着急","舒服","简单"],"Zhè wèi lǎoshī shàngkè hěn yǒu yìsi, xuéshengmen dōu hěn ___ tā.","Cô giáo này dạy rất thú vị, học sinh đều rất yêu quý cô."],
+["小鸟_着嘴，等妈妈给它吃的。",["张","穿","骑","站"],"Xiǎo niǎo ___zhe zuǐ, děng māma gěi tā chī de.","Chim non há miệng chờ mẹ cho ăn."],
+["我比哥哥_学了两年汉语，所以说得没他好。",["少","低","小","矮"],"Wǒ bǐ gēge ___ xuéle liǎng nián Hànyǔ, suǒyǐ shuō de méi tā hǎo.","Tôi học tiếng Trung ít hơn anh trai hai năm, nên nói không giỏi bằng anh."],
+["现在爸爸妈妈不在我_，做饭洗衣服都得我自己来。",["身边","最后","以上","中间"],"Xiànzài bàba māma bú zài wǒ ___, zuò fàn xǐ yīfu dōu děi wǒ zìjǐ lái.","Bây giờ bố mẹ không ở bên cạnh, nấu ăn giặt giũ tôi đều phải tự làm."]
+]}
+}

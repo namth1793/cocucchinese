@@ -1,0 +1,1147 @@
+{
+ "rad": {
+  "十": [
+   "shí",
+   "Thập",
+   "số mười"
+  ],
+  "厂": [
+   "hǎn",
+   "Hán",
+   "vách núi"
+  ],
+  "又": [
+   "yòu",
+   "Hựu",
+   "bàn tay phải, lại"
+  ],
+  "水": [
+   "shuǐ",
+   "Thuỷ",
+   "nước"
+  ],
+  "舟": [
+   "zhōu",
+   "Chu",
+   "chiếc thuyền"
+  ]
+ },
+ "chars": {
+  "数": [
+   "攵",
+   "Trái là 娄 (lóu), phải là 攵 (tay cầm que): tay cầm que chỉ vào từng cái để đếm số."
+  ],
+  "认": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 人 (rén, gợi âm đọc): gọi được tên người ta là nhận ra."
+  ],
+  "真": [
+   "十",
+   "Trên là 十, giữa như 且 có ba nét ngang, dưới là hai chân: mười con mắt cùng nhìn thì là thật.",
+   [
+    0,
+    1
+   ]
+  ],
+  "清": [
+   "氵",
+   "Trái là 氵 (nước), phải là 青 (qīng, màu xanh): nước xanh trong là trong, là rõ."
+  ],
+  "楚": [
+   "木",
+   "Trên là hai chữ 木 (cây) như khu rừng, dưới là 疋 (bàn chân): chân đi khỏi rừng là thấy rõ ràng.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "板": [
+   "木",
+   "Trái là 木 (gỗ), phải là 反 (fǎn, gợi âm đọc): tấm ván gỗ."
+  ],
+  "把": [
+   "扌",
+   "Trái là 扌 (bàn tay), phải là 巴 (bā, gợi âm đọc): tay nắm lấy một vật để xử lý nó."
+  ],
+  "作": [
+   "亻",
+   "Trái là 亻 (người), phải là 乍 (zhà): người bắt tay vào làm việc."
+  ],
+  "业": [
+   "一",
+   "Dưới là nét ngang 一 như mặt đất, trên như cây cối mọc lên: gây dựng nên sự nghiệp."
+  ],
+  "遍": [
+   "辶",
+   "Trái dưới là 辶 (bước đi), trong là 扁 (biǎn, gợi âm đọc): đi khắp một vòng là một lượt."
+  ],
+  "提": [
+   "扌",
+   "Trái là 扌 (bàn tay), phải là 是: tay xách đồ lên là nâng lên."
+  ],
+  "历": [
+   "厂",
+   "Ngoài là 厂 (vách núi), trong là 力 (lì, gợi âm đọc): vượt qua vách núi là từng trải."
+  ],
+  "史": [
+   "口",
+   "Trên là 口 (miệng), dưới như bàn tay cầm bút: tay ghi lại lời miệng kể là lịch sử."
+  ],
+  "难": [
+   "又",
+   "Trái là 又 (bàn tay), phải là 隹 (con chim): tay không bắt chim thì khó."
+  ],
+  "求": [
+   "水",
+   "Dưới gần giống 水 (nước), trên có nét ngang và dấu chấm: trời hạn phải đi cầu xin nước."
+  ],
+  "差": [
+   "工",
+   "Trên như 羊 (con dê), dưới là 工 (công việc): giao việc cho dê làm thì kém, thì thiếu."
+  ],
+  "复": [
+   "夂",
+   "Trên như người đội 日 (mặt trời), dưới là 夂 (bước chân): ngày nào cũng đi lại đường cũ là lặp lại.",
+   [
+    6,
+    7,
+    8
+   ]
+  ],
+  "习": [
+   "冫",
+   "Nét ngoài như một cánh chim, trong là 冫 như hai sợi lông: chim non vỗ cánh tập bay."
+  ],
+  "语": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 吾 (wú, tôi): lời tôi nói ra là ngôn ngữ."
+  ],
+  "当": [
+   "小",
+   "Trên là 小 viết gọn, dưới là 彐 như bàn tay: việc nhỏ trong tay thì đương nhiên phải làm."
+  ],
+  "遇": [
+   "辶",
+   "Trái dưới là 辶 (bước đi), trong là 禺 (yú, gợi âm đọc): đang đi trên đường thì gặp."
+  ],
+  "到": [
+   "刂",
+   "Trái là 至 (đến nơi), phải là 刂 (dāo, gợi âm đọc): đã đến nơi."
+  ],
+  "办": [
+   "力",
+   "Giữa là 力 (sức lực), hai bên là hai giọt mồ hôi: đổ sức ra làm việc."
+  ],
+  "页": [
+   "页",
+   "Vốn là hình cái đầu người, sau mượn để chỉ trang giấy, trang sách.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "话": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 舌 (cái lưỡi): dùng lưỡi nói ra lời."
+  ],
+  "明": [
+   "日",
+   "Trái là 日 (mặt trời), phải là 月 (mặt trăng): hai thứ cùng chiếu thì sáng, thì rõ."
+  ],
+  "讲": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 井 (cái giếng): lời giảng tuôn ra như nước giếng không cạn."
+  ],
+  "句": [
+   "口",
+   "Ngoài là 勹 (bao bọc), trong là 口 (miệng): gói lời trong miệng lại thành một câu."
+  ],
+  "级": [
+   "纟",
+   "Trái là 纟 (sợi tơ), phải là 及 (jí, gợi âm đọc): tơ xếp theo thứ bậc là cấp."
+  ],
+  "般": [
+   "舟",
+   "Trái là 舟 (chiếc thuyền), phải là 殳 (tay cầm sào): chèo thuyền là việc bình thường ở vùng sông nước."
+  ],
+  "努": [
+   "力",
+   "Trên là 奴 (nú, gợi âm đọc), dưới là 力 (sức lực): dồn hết sức ra là nỗ lực."
+  ],
+  "力": [
+   "力",
+   "Hình cái cày gỗ, cũng giống cánh tay gồng lên: sức lực.",
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "认真",
+    "rènzhēn",
+    "chăm chỉ, nghiêm túc"
+   ],
+   "cloze": [
+    "他工作很_，几乎没出过错。",
+    [
+     "认真",
+     "新鲜",
+     "便宜",
+     "着急"
+    ],
+    "Tā gōngzuò hěn ___, jīhū méi chūguo cuò.",
+    "Anh ấy làm việc rất nghiêm túc, hầu như chưa từng mắc lỗi."
+   ],
+   "tran": [
+    "她学习非常认真。",
+    "Tā xuéxí fēicháng rènzhēn.",
+    "Cô ấy học hành vô cùng chăm chỉ.",
+    [
+     "她学习特别认真。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "清楚",
+    "qīngchu",
+    "rõ ràng"
+   ],
+   "cloze": [
+    "这张照片太旧了，都看不_了。",
+    [
+     "清楚",
+     "着急",
+     "认真",
+     "热情"
+    ],
+    "Zhè zhāng zhàopiàn tài jiù le, dōu kàn bu ___ le.",
+    "Tấm ảnh này cũ quá rồi, nhìn không rõ nữa."
+   ],
+   "tran": [
+    "我记不清楚他的名字了。",
+    "Wǒ jì bu qīngchu tā de míngzi le.",
+    "Tôi không nhớ rõ tên anh ấy nữa.",
+    [
+     "他的名字我记不清楚了。",
+     "我记不清他的名字了。",
+     "他的名字我记不清了。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "作业",
+    "zuòyè",
+    "bài tập về nhà"
+   ],
+   "cloze": [
+    "弟弟写完_才能看电视。",
+    [
+     "作业",
+     "黑板",
+     "校园",
+     "比赛"
+    ],
+    "Dìdi xiěwán ___ cái néng kàn diànshì.",
+    "Em trai làm xong bài tập mới được xem tivi."
+   ],
+   "tran": [
+    "今天的作业太多了。",
+    "Jīntiān de zuòyè tài duō le.",
+    "Bài tập về nhà hôm nay nhiều quá.",
+    [
+     "今天作业太多了。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "提高",
+    "tígāo",
+    "nâng cao"
+   ],
+   "cloze": [
+    "多听多说，你的汉语水平一定会_。",
+    [
+     "提高",
+     "复习",
+     "参加",
+     "迟到"
+    ],
+    "Duō tīng duō shuō, nǐ de Hànyǔ shuǐpíng yídìng huì ___.",
+    "Nghe nhiều nói nhiều, trình độ tiếng Trung của bạn nhất định sẽ nâng cao."
+   ],
+   "tran": [
+    "我想提高汉语水平。",
+    "Wǒ xiǎng tígāo Hànyǔ shuǐpíng.",
+    "Tôi muốn nâng cao trình độ tiếng Trung.",
+    [
+     "我想提高中文水平。",
+     "我想提高我的汉语水平。",
+     "我想提高自己的汉语水平。",
+     "我想提高我的中文水平。",
+     "我想提高自己的中文水平。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "难",
+    "nán",
+    "khó"
+   ],
+   "cloze": [
+    "这个题太_了，谁都不会做。",
+    [
+     "难",
+     "短",
+     "甜",
+     "低"
+    ],
+    "Zhège tí tài ___ le, shéi dōu bú huì zuò.",
+    "Câu này khó quá, không ai biết làm."
+   ],
+   "tran": [
+    "汉语一点儿也不难。",
+    "Hànyǔ yìdiǎnr yě bù nán.",
+    "Tiếng Trung chẳng khó chút nào.",
+    [
+     "汉语一点儿都不难。",
+     "中文一点儿也不难。",
+     "中文一点儿都不难。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "复习",
+    "fùxí",
+    "ôn tập"
+   ],
+   "cloze": [
+    "下个星期就要考试了，我得在家_。",
+    [
+     "复习",
+     "放假",
+     "出院",
+     "结束"
+    ],
+    "Xià ge xīngqī jiù yào kǎoshì le, wǒ děi zài jiā ___.",
+    "Tuần sau là thi rồi, tôi phải ở nhà ôn tập."
+   ],
+   "tran": [
+    "我复习了两个小时。",
+    "Wǒ fùxíle liǎng ge xiǎoshí.",
+    "Tôi đã ôn tập hai tiếng đồng hồ."
+   ]
+  },
+  {
+   "word": [
+    "当然",
+    "dāngrán",
+    "đương nhiên"
+   ],
+   "cloze": [
+    "你帮过我这么多次，我_也会帮你。",
+    [
+     "当然",
+     "比较",
+     "几乎",
+     "一共"
+    ],
+    "Nǐ bāngguo wǒ zhème duō cì, wǒ ___ yě huì bāng nǐ.",
+    "Bạn đã giúp tôi nhiều lần như vậy, đương nhiên tôi cũng sẽ giúp bạn."
+   ],
+   "tran": [
+    "你当然可以去。",
+    "Nǐ dāngrán kěyǐ qù.",
+    "Đương nhiên bạn có thể đi.",
+    [
+     "当然你可以去。",
+     "你当然能去。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "遇到",
+    "yùdào",
+    "gặp, gặp phải"
+   ],
+   "cloze": [
+    "昨天我在商场_了一个老同学。",
+    [
+     "遇到",
+     "提高",
+     "复习",
+     "受到"
+    ],
+    "Zuótiān wǒ zài shāngchǎng ___le yí ge lǎo tóngxué.",
+    "Hôm qua tôi gặp một người bạn học cũ ở trung tâm thương mại."
+   ],
+   "tran": [
+    "我在路上遇到了李老师。",
+    "Wǒ zài lùshang yùdàole Lǐ lǎoshī.",
+    "Tôi đã gặp cô Lý ở trên đường.",
+    [
+     "在路上我遇到了李老师。",
+     "我路上遇到了李老师。",
+     "路上我遇到了李老师。",
+     "我在路上遇到李老师了。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "明白",
+    "míngbai",
+    "hiểu, rõ ràng"
+   ],
+   "cloze": [
+    "老师讲了两遍，我还是不_。",
+    [
+     "明白",
+     "提高",
+     "参加",
+     "新鲜"
+    ],
+    "Lǎoshī jiǎngle liǎng biàn, wǒ háishi bù ___.",
+    "Thầy giảng hai lượt rồi mà tôi vẫn không hiểu."
+   ],
+   "tran": [
+    "我终于明白你的意思了。",
+    "Wǒ zhōngyú míngbai nǐ de yìsi le.",
+    "Cuối cùng tôi đã hiểu ý của bạn.",
+    [
+     "我终于明白了你的意思。",
+     "我终于懂你的意思了。",
+     "我终于懂了你的意思。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "努力",
+    "nǔlì",
+    "chăm chỉ, nỗ lực"
+   ],
+   "cloze": [
+    "他学习很_，每天都看书到十一点。",
+    [
+     "努力",
+     "合适",
+     "新鲜",
+     "方便"
+    ],
+    "Tā xuéxí hěn ___, měi tiān dōu kàn shū dào shíyī diǎn.",
+    "Anh ấy học hành rất nỗ lực, ngày nào cũng đọc sách đến mười một giờ."
+   ],
+   "tran": [
+    "为了家人，他努力工作。",
+    "Wèile jiārén, tā nǔlì gōngzuò.",
+    "Vì gia đình, anh ấy nỗ lực làm việc.",
+    [
+     "他为了家人努力工作。",
+     "为了家人，他努力地工作。"
+    ]
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "我把手机忘在家里了。",
+    "Wǒ bǎ shǒujī wàng zài jiā lǐ le.",
+    "Tôi để quên điện thoại ở nhà rồi.",
+    [
+     "我把手机忘在家了。",
+     "我的手机忘在家里了。",
+     "我的手机忘在家了。",
+     "手机我忘在家里了。"
+    ]
+   ],
+   [
+    "他把名字写在本子上了。",
+    "Tā bǎ míngzi xiě zài běnzi shang le.",
+    "Anh ấy đã viết tên lên quyển vở rồi.",
+    [
+     "他把名字写在了本子上。"
+    ]
+   ],
+   [
+    "在工作上，他非常认真。",
+    "Zài gōngzuò shang, tā fēicháng rènzhēn.",
+    "Trong công việc, anh ấy vô cùng nghiêm túc.",
+    [
+     "他在工作上非常认真。",
+     "在工作中，他非常认真。",
+     "他在工作中非常认真。"
+    ]
+   ],
+   [
+    "上课要认真记笔记。",
+    "Shàngkè yào rènzhēn jì bǐjì.",
+    "Lên lớp phải chăm chỉ ghi chép.",
+    [
+     "上课的时候要认真记笔记。",
+     "上课时要认真记笔记。",
+     "上课要认真做笔记。",
+     "上课要认真地记笔记。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "请大家看_，这个字怎么读？",
+    [
+     "黑板",
+     "空调",
+     "外语",
+     "电梯"
+    ],
+    "Qǐng dàjiā kàn ___, zhège zì zěnme dú?",
+    "Mời mọi người nhìn lên bảng, chữ này đọc thế nào?"
+   ],
+   [
+    "这本书我看过三_，还想再看。",
+    [
+     "遍",
+     "层",
+     "双",
+     "辆"
+    ],
+    "Zhè běn shū wǒ kànguo sān ___, hái xiǎng zài kàn.",
+    "Quyển sách này tôi đọc ba lượt rồi, vẫn muốn đọc nữa."
+   ],
+   [
+    "我想_这些书放到箱子里。",
+    [
+     "把",
+     "比",
+     "对",
+     "跟"
+    ],
+    "Wǒ xiǎng ___ zhèxiē shū fàngdào xiāngzi lǐ.",
+    "Tôi muốn để những quyển sách này vào va li."
+   ],
+   [
+    "公司_大家九点以前到。",
+    [
+     "要求",
+     "复习",
+     "提高",
+     "参加"
+    ],
+    "Gōngsī ___ dàjiā jiǔ diǎn yǐqián dào.",
+    "Công ty yêu cầu mọi người đến trước chín giờ."
+   ]
+  ],
+  "order": [
+   [
+    "请 把 这些书 放 在 桌子上",
+    "Qǐng|bǎ|zhèxiē shū|fàng|zài|zhuōzi shang",
+    "。",
+    "Hãy để những quyển sách này lên bàn."
+   ],
+   [
+    "他 没 把 护照 放到 包里",
+    "Tā|méi|bǎ|hùzhào|fàngdào|bāo lǐ",
+    "。",
+    "Anh ấy không bỏ hộ chiếu vào túi."
+   ],
+   [
+    "历史 比 数学 难 多了",
+    "Lìshǐ|bǐ|shùxué|nán|duō le",
+    "。",
+    "Môn Lịch sử khó hơn môn Toán nhiều."
+   ],
+   [
+    "你的外语 成绩 提高 得 很快",
+    "Nǐ de wàiyǔ|chéngjì|tígāo|de|hěn kuài",
+    "。",
+    "Thành tích ngoại ngữ của bạn tiến bộ rất nhanh."
+   ]
+  ],
+  "ttran": [
+   [
+    "我把你的生日记在手机里了。",
+    "Wǒ bǎ nǐ de shēngrì jì zài shǒujī lǐ le.",
+    "Tôi đã ghi ngày sinh nhật của bạn vào điện thoại rồi.",
+    [
+     "我把你的生日记在手机上了。",
+     "我把你的生日记在了手机里。",
+     "我把你的生日记到手机里了。"
+    ]
+   ],
+   [
+    "别把鞋放在床上。",
+    "Bié bǎ xié fàng zài chuáng shang.",
+    "Đừng để giày lên giường.",
+    [
+     "不要把鞋放在床上。",
+     "你别把鞋放在床上。",
+     "别把鞋放到床上。",
+     "不要把鞋放到床上。"
+    ]
+   ],
+   [
+    "在姐姐的帮助下，我学会了游泳。",
+    "Zài jiějie de bāngzhù xià, wǒ xuéhuìle yóuyǒng.",
+    "Dưới sự giúp đỡ của chị gái, tôi đã học được bơi.",
+    [
+     "在姐姐的帮助下，我学会游泳了。"
+    ]
+   ],
+   [
+    "我对历史很感兴趣。",
+    "Wǒ duì lìshǐ hěn gǎn xìngqù.",
+    "Tôi rất có hứng thú với lịch sử.",
+    [
+     "我对历史非常感兴趣。"
+    ]
+   ],
+   [
+    "数学是我最喜欢的课。",
+    "Shùxué shì wǒ zuì xǐhuan de kè.",
+    "Toán là môn học tôi thích nhất.",
+    [
+     "我最喜欢的课是数学。",
+     "我最喜欢的是数学课。",
+     "数学课是我最喜欢的课。"
+    ]
+   ],
+   [
+    "老师在黑板上写字。",
+    "Lǎoshī zài hēibǎn shang xiě zì.",
+    "Thầy giáo đang viết chữ trên bảng đen.",
+    [
+     "老师正在黑板上写字。"
+    ]
+   ],
+   [
+    "这次考试我考得很差。",
+    "Zhè cì kǎoshì wǒ kǎo de hěn chà.",
+    "Kỳ thi lần này tôi thi rất kém.",
+    [
+     "我这次考试考得很差。",
+     "这次我考得很差。",
+     "这次考试我考得很不好。"
+    ]
+   ],
+   [
+    "你会说外语吗？",
+    "Nǐ huì shuō wàiyǔ ma?",
+    "Bạn có biết nói ngoại ngữ không?",
+    [
+     "你会不会说外语？"
+    ]
+   ],
+   [
+    "这个字我写了十遍。",
+    "Zhège zì wǒ xiěle shí biàn.",
+    "Chữ này tôi đã viết mười lượt.",
+    [
+     "我把这个字写了十遍。",
+     "这个字我写了十次。"
+    ]
+   ],
+   [
+    "李老师不在办公室。",
+    "Lǐ lǎoshī bú zài bàngōngshì.",
+    "Cô Lý không có ở văn phòng.",
+    [
+     "李老师没在办公室。",
+     "李老师不在办公室里。"
+    ]
+   ],
+   [
+    "我把衣服放到洗衣机里了。",
+    "Wǒ bǎ yīfu fàngdào xǐyījī lǐ le.",
+    "Tôi đã cho quần áo vào máy giặt rồi.",
+    [
+     "我把衣服放进洗衣机里了。",
+     "我把衣服放在洗衣机里了。",
+     "我把衣服放到洗衣机了。",
+     "我把衣服放进洗衣机了。"
+    ]
+   ],
+   [
+    "他要求我们认真听课。",
+    "Tā yāoqiú wǒmen rènzhēn tīngkè.",
+    "Thầy ấy yêu cầu chúng tôi chăm chú nghe giảng.",
+    [
+     "他要求我们认真地听课。",
+     "他要求我们上课认真听。"
+    ]
+   ],
+   [
+    "现在差五分八点。",
+    "Xiànzài chà wǔ fēn bā diǎn.",
+    "Bây giờ là tám giờ kém năm phút.",
+    [
+     "现在八点差五分。",
+     "现在差五分钟八点。",
+     "现在是差五分八点。"
+    ]
+   ],
+   [
+    "遇到问题，别着急。",
+    "Yùdào wèntí, bié zháojí.",
+    "Gặp vấn đề thì đừng sốt ruột.",
+    [
+     "遇到问题不要着急。",
+     "遇到问题的时候别着急。",
+     "遇到问题时别着急。",
+     "遇到问题你别着急。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "王老师在_里等你，你快过去吧。",
+    [
+     "办公室",
+     "黑板",
+     "笔记",
+     "作业"
+    ],
+    "Wáng lǎoshī zài ___ lǐ děng nǐ, nǐ kuài guòqu ba.",
+    "Cô Vương đang đợi bạn trong văn phòng, bạn mau qua đi."
+   ],
+   [
+    "后面的同学看得_这些字吗？",
+    [
+     "清楚",
+     "认真",
+     "着急",
+     "合适"
+    ],
+    "Hòumiàn de tóngxué kàn de ___ zhèxiē zì ma?",
+    "Các bạn ngồi phía sau có nhìn rõ những chữ này không?"
+   ],
+   [
+    "我忘了写数学_，怎么办？",
+    [
+     "作业",
+     "黑板",
+     "办公室",
+     "成绩"
+    ],
+    "Wǒ wàngle xiě shùxué ___, zěnme bàn?",
+    "Tôi quên làm bài tập Toán rồi, làm thế nào đây?"
+   ],
+   [
+    "在你的帮助_，我找到了合适的房子。",
+    [
+     "下",
+     "中",
+     "上",
+     "里"
+    ],
+    "Zài nǐ de bāngzhù ___, wǒ zhǎodàole héshì de fángzi.",
+    "Dưới sự giúp đỡ của bạn, tôi đã tìm được căn nhà phù hợp."
+   ],
+   [
+    "你别_我的手机放在水旁边。",
+    [
+     "把",
+     "对",
+     "跟",
+     "比"
+    ],
+    "Nǐ bié ___ wǒ de shǒujī fàng zài shuǐ pángbiān.",
+    "Bạn đừng để điện thoại của tôi cạnh chỗ nước."
+   ],
+   [
+    "他学习的时候很_，几乎不看手机。",
+    [
+     "认真",
+     "清楚",
+     "合适",
+     "难看"
+    ],
+    "Tā xuéxí de shíhou hěn ___, jīhū bú kàn shǒujī.",
+    "Khi học cậu ấy rất chăm chú, hầu như không xem điện thoại."
+   ],
+   [
+    "我想学习中国_，买了好几本这样的书。",
+    [
+     "历史",
+     "作业",
+     "笔记",
+     "号码"
+    ],
+    "Wǒ xiǎng xuéxí Zhōngguó ___, mǎile hǎo jǐ běn zhèyàng de shū.",
+    "Tôi muốn học lịch sử Trung Quốc nên đã mua mấy quyển sách như thế."
+   ],
+   [
+    "你打羽毛球打得越来越好，水平_得真快。",
+    [
+     "提高",
+     "复习",
+     "遇到",
+     "参加"
+    ],
+    "Nǐ dǎ yǔmáoqiú dǎ de yuè lái yuè hǎo, shuǐpíng ___ de zhēn kuài.",
+    "Bạn đánh cầu lông ngày càng hay, trình độ nâng lên nhanh thật."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "请把笔记还给我。",
+    "Qǐng bǎ bǐjì huán gěi wǒ.",
+    "Hãy trả vở ghi cho tôi.",
+    [
+     "请你把笔记还给我。",
+     "请把笔记本还给我。"
+    ]
+   ],
+   [
+    "我女儿上小学三年级。",
+    "Wǒ nǚ'ér shàng xiǎoxué sān niánjí.",
+    "Con gái tôi học lớp ba tiểu học.",
+    [
+     "我女儿小学三年级。",
+     "我女儿在上小学三年级。",
+     "我女儿读小学三年级。"
+    ]
+   ],
+   [
+    "这句话是什么意思？",
+    "Zhè jù huà shì shénme yìsi?",
+    "Câu này nghĩa là gì?",
+    [
+     "这个句子是什么意思？",
+     "这句话什么意思？",
+     "这句话的意思是什么？",
+     "这个句子的意思是什么？"
+    ]
+   ],
+   [
+    "我们一般七点吃晚饭。",
+    "Wǒmen yìbān qī diǎn chī wǎnfàn.",
+    "Chúng tôi thường ăn tối lúc bảy giờ.",
+    [
+     "我们一般晚上七点吃饭。",
+     "我们一般在七点吃晚饭。",
+     "我们一般晚上七点吃晚饭。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "请打开书，看第二十_。",
+    [
+     "页",
+     "遍",
+     "层",
+     "辆"
+    ],
+    "Qǐng dǎkāi shū, kàn dì èrshí ___.",
+    "Mời mở sách, xem trang hai mươi."
+   ],
+   [
+    "他今年读一年级，_就读三年级了。",
+    [
+     "后年",
+     "去年",
+     "昨天",
+     "以前"
+    ],
+    "Tā jīnnián dú yì niánjí, ___ jiù dú sān niánjí le.",
+    "Năm nay cậu bé học lớp một, năm sau nữa là học lớp ba rồi."
+   ],
+   [
+    "我已经把礼物送_他了。",
+    [
+     "给",
+     "对",
+     "跟",
+     "为"
+    ],
+    "Wǒ yǐjīng bǎ lǐwù sòng ___ tā le.",
+    "Tôi đã tặng quà cho anh ấy rồi."
+   ],
+   [
+    "他把去北京旅游的事_给大家听。",
+    [
+     "讲",
+     "搬",
+     "丢",
+     "接"
+    ],
+    "Tā bǎ qù Běijīng lǚyóu de shì ___ gěi dàjiā tīng.",
+    "Anh ấy kể chuyện đi du lịch Bắc Kinh cho mọi người nghe."
+   ]
+  ],
+  "order": [
+   [
+    "我 想 把 这个 蛋糕 送给 奶奶",
+    "Wǒ|xiǎng|bǎ|zhège|dàngāo|sòng gěi|nǎinai",
+    "。",
+    "Tôi muốn tặng chiếc bánh ga tô này cho bà."
+   ],
+   [
+    "请 把 菜单 拿 给 我",
+    "Qǐng|bǎ|càidān|ná|gěi|wǒ",
+    "。",
+    "Vui lòng đưa thực đơn cho tôi."
+   ],
+   [
+    "他 用 外语 写了 三个 句子",
+    "Tā|yòng|wàiyǔ|xiěle|sān ge|jùzi",
+    "。",
+    "Anh ấy đã viết ba câu bằng tiếng nước ngoài."
+   ],
+   [
+    "她 比 其他 同学 更 努力",
+    "Tā|bǐ|qítā|tóngxué|gèng|nǔlì",
+    "。",
+    "Cô ấy còn nỗ lực hơn các bạn khác."
+   ]
+  ],
+  "ttran": [
+   [
+    "他把电影票送给我了。",
+    "Tā bǎ diànyǐngpiào sòng gěi wǒ le.",
+    "Anh ấy đã tặng vé xem phim cho tôi rồi.",
+    [
+     "他把电影票送给了我。",
+     "他把电影票送我了。"
+    ]
+   ],
+   [
+    "你把这件衣服带给妹妹吧。",
+    "Nǐ bǎ zhè jiàn yīfu dài gěi mèimei ba.",
+    "Bạn mang chiếc áo này cho em gái nhé.",
+    [
+     "把这件衣服带给妹妹吧。",
+     "你把这件衣服拿给妹妹吧。"
+    ]
+   ],
+   [
+    "我没明白你的意思。",
+    "Wǒ méi míngbai nǐ de yìsi.",
+    "Tôi chưa hiểu ý của bạn.",
+    [
+     "我没懂你的意思。",
+     "我还没明白你的意思。",
+     "我不明白你的意思。",
+     "你的意思我没明白。"
+    ]
+   ],
+   [
+    "这本书一共有两百页。",
+    "Zhè běn shū yígòng yǒu liǎngbǎi yè.",
+    "Quyển sách này có tổng cộng hai trăm trang.",
+    [
+     "这本书一共有二百页。",
+     "这本书一共两百页。",
+     "这本书一共二百页。"
+    ]
+   ],
+   [
+    "我们正在练习对话。",
+    "Wǒmen zhèngzài liànxí duìhuà.",
+    "Chúng tôi đang luyện tập hội thoại.",
+    [
+     "我们在练习对话。",
+     "我们正练习对话呢。",
+     "我们正在练习对话呢。"
+    ]
+   ],
+   [
+    "你现在几年级了？",
+    "Nǐ xiànzài jǐ niánjí le?",
+    "Bây giờ bạn học lớp mấy rồi?",
+    [
+     "你现在上几年级了？",
+     "你现在读几年级了？",
+     "你现在上几年级？",
+     "你现在读几年级？"
+    ]
+   ],
+   [
+    "他努力学习了一年。",
+    "Tā nǔlì xuéxíle yì nián.",
+    "Anh ấy đã nỗ lực học tập một năm.",
+    [
+     "他努力地学习了一年。",
+     "他努力学了一年。"
+    ]
+   ],
+   [
+    "王老师讲课很有意思。",
+    "Wáng lǎoshī jiǎngkè hěn yǒuyìsi.",
+    "Cô Vương giảng bài rất thú vị.",
+    [
+     "王老师讲课讲得很有意思。",
+     "王老师课讲得很有意思。",
+     "王老师的课讲得很有意思。"
+    ]
+   ],
+   [
+    "我后年想去中国学习。",
+    "Wǒ hòunián xiǎng qù Zhōngguó xuéxí.",
+    "Năm sau nữa tôi muốn đi Trung Quốc học.",
+    [
+     "后年我想去中国学习。"
+    ]
+   ],
+   [
+    "这几个句子都很短。",
+    "Zhè jǐ ge jùzi dōu hěn duǎn.",
+    "Mấy câu này đều rất ngắn.",
+    [
+     "这几句话都很短。"
+    ]
+   ],
+   [
+    "坐下吧，我再讲一遍。",
+    "Zuòxia ba, wǒ zài jiǎng yí biàn.",
+    "Ngồi xuống đi, tôi giảng lại một lượt nữa.",
+    [
+     "坐吧，我再讲一遍。",
+     "请坐下，我再讲一遍。",
+     "你坐下吧，我再讲一遍。"
+    ]
+   ],
+   [
+    "他的汉语水平很一般。",
+    "Tā de Hànyǔ shuǐpíng hěn yìbān.",
+    "Trình độ tiếng Trung của anh ấy rất bình thường.",
+    [
+     "他的中文水平很一般。"
+    ]
+   ],
+   [
+    "我把你的电话号码给他了。",
+    "Wǒ bǎ nǐ de diànhuà hàomǎ gěi tā le.",
+    "Tôi đã đưa số điện thoại của bạn cho anh ấy rồi.",
+    [
+     "我把你的电话给他了。",
+     "我把你的手机号码给他了。",
+     "我把你的电话号码给了他。"
+    ]
+   ],
+   [
+    "我明天把钱还给你。",
+    "Wǒ míngtiān bǎ qián huán gěi nǐ.",
+    "Ngày mai tôi sẽ trả tiền cho bạn.",
+    [
+     "明天我把钱还给你。",
+     "我明天还你钱。",
+     "明天我还你钱。",
+     "我明天还钱给你。",
+     "我明天会把钱还给你。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "我听_了，谢谢老师！",
+    [
+     "明白",
+     "认真",
+     "努力",
+     "干净"
+    ],
+    "Wǒ tīng ___ le, xièxie lǎoshī!",
+    "Em nghe hiểu rồi, cảm ơn thầy!"
+   ],
+   [
+    "他一_话也没说就走了。",
+    [
+     "句",
+     "页",
+     "遍",
+     "层"
+    ],
+    "Tā yí ___ huà yě méi shuō jiù zǒu le.",
+    "Anh ấy không nói một câu nào đã đi rồi."
+   ],
+   [
+    "姐姐在上大学二_，我还在上高中。",
+    [
+     "年级",
+     "号码",
+     "水平",
+     "成绩"
+    ],
+    "Jiějie zài shàng dàxué èr ___, wǒ hái zài shàng gāozhōng.",
+    "Chị gái đang học năm hai đại học, tôi vẫn đang học cấp ba."
+   ],
+   [
+    "这个_里有两个字我不认识。",
+    [
+     "句子",
+     "办公室",
+     "空调",
+     "体育馆"
+    ],
+    "Zhège ___ lǐ yǒu liǎng ge zì wǒ bú rènshi.",
+    "Trong câu này có hai chữ tôi không biết."
+   ],
+   [
+    "我把你要的书带_你了，在桌子上呢。",
+    [
+     "给",
+     "对",
+     "跟",
+     "比"
+    ],
+    "Wǒ bǎ nǐ yào de shū dài ___ nǐ le, zài zhuōzi shang ne.",
+    "Tôi mang quyển sách bạn cần đến cho bạn rồi, ở trên bàn đấy."
+   ],
+   [
+    "他是我们班最_的学生，每天第一个到教室。",
+    [
+     "努力",
+     "合适",
+     "新鲜",
+     "清楚"
+    ],
+    "Tā shì wǒmen bān zuì ___ de xuésheng, měi tiān dì yī ge dào jiàoshì.",
+    "Cậu ấy là học sinh nỗ lực nhất lớp tôi, hằng ngày đến lớp đầu tiên."
+   ],
+   [
+    "这家银行_早上九点开门。",
+    [
+     "一般",
+     "一共",
+     "非常",
+     "比较"
+    ],
+    "Zhè jiā yínháng ___ zǎoshang jiǔ diǎn kāimén.",
+    "Ngân hàng này thường mở cửa lúc chín giờ sáng."
+   ],
+   [
+    "他们的_很短，只有五句话。",
+    [
+     "对话",
+     "行李",
+     "年级",
+     "成绩"
+    ],
+    "Tāmen de ___ hěn duǎn, zhǐ yǒu wǔ jù huà.",
+    "Đoạn hội thoại của họ rất ngắn, chỉ có năm câu."
+   ]
+  ]
+ }
+}

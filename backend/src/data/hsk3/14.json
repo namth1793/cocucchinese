@@ -1,0 +1,129 @@
+{
+"rad":{"二":["èr","Nhị","số hai"],"见":["jiàn","Kiến","nhìn thấy"]},
+"chars":{
+"典":["八","Trên như cuốn sách xếp nhiều thẻ, dưới là 八 như chiếc bàn: sách quý đặt trên bàn là từ điển."],
+"节":["艹","Trên là 艹 (cây cỏ), dưới là 卩: cây chia ra từng đốt, thời gian chia ra từng tiết."],
+"图":["囗","Ngoài là khung 囗, trong là 冬 (mùa đông): bức tranh mùa đông trong khung."],
+"被":["衤","Trái là 衤 (quần áo), phải là 皮 (da): bị chăn áo trùm kín người."],
+"人":["人","Hai nét như hai chân của một người đang bước.",[0,1]],
+"故":["攵","Trái là 古 (gǔ, xưa, cho âm đọc), phải là 攵 (hành động): việc ngày xưa thành câu chuyện."],
+"报":["扌","Trái là 扌 (bàn tay), phải là 卩 và 又: tay cầm tờ báo đọc tin."],
+"纸":["纟","Trái là 纟 (sợi tơ), phải là 氏: giấy làm từ những sợi nhỏ."],
+"电":["日","Giữa là 日, có nét móc dài xuyên qua như tia chớp: điện.",[0,1,2,3]],
+"演":["氵","Trái là 氵 (nước), phải là 寅 (yín, gần âm yǎn): diễn trôi chảy như nước."],
+"目":["目","Hình con mắt dựng đứng, hai nét ngang bên trong là con ngươi.",[0,1,2,3,4]],
+"怎":["心","Trên là 乍, dưới là 心 (trái tim): trong lòng tự hỏi sao lại thế."],
+"办":["力","Giữa là 力 (sức), hai bên là hai chấm mồ hôi: bỏ sức ra để làm việc."],
+"校":["木","Trái là 木 (cây), phải là 交 (jiāo, gặp gỡ): nơi bạn bè gặp nhau dưới hàng cây là trường học."],
+"些":["二","Trên là 此 (này), dưới là 二 (hai): từ hai cái này trở lên là một vài."],
+"相":["目","Trái là 木 (cây), phải là 目 (mắt): mắt nhìn cái cây, hai bên đối diện nhau."],
+"信":["亻","Trái là 亻 (người), phải là 言 (lời nói): người giữ lời thì đáng tin."],
+"级":["纟","Trái là 纟 (sợi tơ), phải là 及 (jí, cho âm đọc): sợi tơ xếp thành từng bậc, từng cấp."],
+"留":["田","Trên là 卯 biến dạng, dưới là 田 (ruộng): ở lại giữ ruộng."],
+"块":["土","Trái là 土 (đất), phải là 夬: một cục đất, một miếng."],
+"视":["见","Trái là 礻 (shì, cho âm đọc), phải là 见 (nhìn thấy): nhìn, xem."],
+"频":["页","Trái là 步 (bước), phải là 页 (cái đầu): bước liên tục, hình nối tiếp nhau thành video."]
+},
+"old":[
+{"word":["最好","zuìhǎo","tốt nhất"],"cloze":["你感冒了，_在家休息两天。",["最好","几乎","越来越","不但"],"Nǐ gǎnmào le, ___ zài jiā xiūxi liǎng tiān.","Bạn bị cảm rồi, tốt nhất là ở nhà nghỉ hai ngày."],"tran":["你最好先问问老师。","Nǐ zuìhǎo xiān wènwen lǎoshī.","Tốt nhất là bạn hỏi thầy cô trước.",["你最好先问老师。","你最好先问一下老师。","最好你先问问老师。"]]},
+{"word":["图书馆","túshūguǎn","thư viện"],"cloze":["考试以前，_里的学生特别多。",["图书馆","冰箱","词典","地图"],"Kǎoshì yǐqián, ___ lǐ de xuésheng tèbié duō.","Trước kỳ thi, học sinh trong thư viện đặc biệt đông."],"tran":["我把书还给图书馆了。","Wǒ bǎ shū huán gěi túshūguǎn le.","Tôi trả sách cho thư viện rồi.",["书我还给图书馆了。","我已经把书还给图书馆了。"]]},
+{"word":["被","bèi","bị, được"],"cloze":["我的杯子_小猫打坏了。",["被","把","比","对"],"Wǒ de bēizi ___ xiǎomāo dǎhuài le.","Cốc của tôi bị con mèo làm vỡ rồi."],"tran":["桌子上的饮料被他喝完了。","Zhuōzi shang de yǐnliào bèi tā hēwán le.","Đồ uống trên bàn bị cậu ấy uống hết rồi.",["桌上的饮料被他喝完了。","桌子上的饮料都被他喝完了。"]]},
+{"word":["故事","gùshi","câu chuyện"],"cloze":["睡觉前，妈妈常给我讲_。",["故事","照片","天气","地图"],"Shuìjiào qián, māma cháng gěi wǒ jiǎng ___.","Trước khi ngủ, mẹ thường kể chuyện cho tôi nghe."],"tran":["这个故事是真的吗？","Zhège gùshi shì zhēn de ma?","Câu chuyện này có thật không?",["这个故事是不是真的？"]]},
+{"word":["然后","ránhòu","sau đó"],"cloze":["他先去银行，_去了超市。",["然后","虽然","如果","因为"],"Tā xiān qù yínháng, ___ qùle chāoshì.","Anh ấy đến ngân hàng trước, sau đó đi siêu thị."],"tran":["我们先喝茶，然后吃饭。","Wǒmen xiān hē chá, ránhòu chī fàn.","Chúng ta uống trà trước, sau đó ăn cơm.",["我们先喝茶，然后再吃饭。","咱们先喝茶，然后吃饭。","我们先喝茶，再吃饭。","咱们先喝茶，然后再吃饭。"]]},
+{"word":["忘记","wàngjì","quên"],"cloze":["我又_关空调了。",["忘记","相信","介绍","练习"],"Wǒ yòu ___ guān kōngtiáo le.","Tôi lại quên tắt điều hoà rồi."],"tran":["别忘记给奶奶打电话。","Bié wàngjì gěi nǎinai dǎ diànhuà.","Đừng quên gọi điện cho bà.",["别忘了给奶奶打电话。","不要忘记给奶奶打电话。","不要忘了给奶奶打电话。"]]},
+{"word":["怎么办","zěnme bàn","làm thế nào"],"cloze":["地铁没有了，我们_？",["怎么办","多大","几点","哪儿"],"Dìtiě méiyǒu le, wǒmen ___?","Hết tàu điện ngầm rồi, chúng ta làm sao đây?"],"tran":["飞机晚点了怎么办？","Fēijī wǎndiǎn le zěnme bàn?","Máy bay bị trễ giờ rồi, làm sao đây?",["飞机晚点了，该怎么办？"]]},
+{"word":["相信","xiāngxìn","tin, tin tưởng"],"cloze":["你说的是真的吗？我不_。",["相信","忘记","打扫","变化"],"Nǐ shuō de shì zhēn de ma? Wǒ bù ___.","Bạn nói thật à? Tôi không tin."],"tran":["你要相信你的朋友。","Nǐ yào xiāngxìn nǐ de péngyou.","Bạn phải tin bạn của mình.",["你应该相信你的朋友。","你要相信自己的朋友。","你得相信你的朋友。"]]},
+{"word":["最后","zuìhòu","cuối cùng"],"cloze":["他今天_一个到教室，又迟到了。",["最后","最好","以后","后来"],"Tā jīntiān ___ yí ge dào jiàoshì, yòu chídào le.","Hôm nay cậu ấy là người cuối cùng đến lớp, lại đến muộn rồi."],"tran":["这是今天最后一节课。","Zhè shì jīntiān zuìhòu yì jié kè.","Đây là tiết học cuối cùng của hôm nay.",["这是今天的最后一节课。"]]},
+{"word":["视频","shìpín","video"],"cloze":["你把昨天拍的_发给我看看。",["视频","冰箱","声音","礼物"],"Nǐ bǎ zuótiān pāi de ___ fā gěi wǒ kànkan.","Bạn gửi video quay hôm qua cho tôi xem với."],"tran":["我每天都看中文视频。","Wǒ měi tiān dōu kàn Zhōngwén shìpín.","Ngày nào tôi cũng xem video tiếng Trung.",["我每天看中文视频。","每天我都看中文视频。","我每天都看汉语视频。"]]}
+],
+"1":{
+"tran":[
+["我的自行车被哥哥骑走了。","Wǒ de zìxíngchē bèi gēge qízǒu le.","Xe đạp của tôi bị anh trai đạp đi mất rồi.",["我的自行车让哥哥骑走了。","我自行车被哥哥骑走了。"]],
+["你最好早点儿睡觉。","Nǐ zuìhǎo zǎo diǎnr shuìjiào.","Tốt nhất là bạn đi ngủ sớm một chút.",["你最好早一点儿睡觉。","你最好早点儿睡。","你最好早点睡觉。"]],
+["我先去买菜，然后回家做饭。","Wǒ xiān qù mǎi cài, ránhòu huí jiā zuò fàn.","Tôi đi mua thức ăn trước, sau đó về nhà nấu cơm.",["我先去买菜，然后再回家做饭。","我先去买菜，再回家做饭。","我先买菜，然后回家做饭。"]],
+["今天上午我们有四节课。","Jīntiān shàngwǔ wǒmen yǒu sì jié kè.","Sáng nay chúng tôi có bốn tiết học.",["我们今天上午有四节课。","今天早上我们有四节课。","我们今天早上有四节课。"]]
+],
+"cloze":[
+["我的雨伞_大风刮走了。",["被","把","从","对"],"Wǒ de yǔsǎn ___ dà fēng guāzǒu le.","Ô của tôi bị gió to thổi bay mất rồi."],
+["这个字我不认识，你有_吗？",["词典","报纸","礼物","冰箱"],"Zhège zì wǒ bú rènshi, nǐ yǒu ___ ma?","Chữ này tôi không biết, bạn có từ điển không?"],
+["我们先吃饭，_去看电影。",["然后","以前","虽然","如果"],"Wǒmen xiān chī fàn, ___ qù kàn diànyǐng.","Chúng ta ăn cơm trước, sau đó đi xem phim."],
+["外面太冷了，你_多穿点儿。",["最好","几乎","终于","越来越"],"Wàimiàn tài lěng le, nǐ ___ duō chuān diǎnr.","Bên ngoài lạnh quá, tốt nhất là bạn mặc thêm vào."]
+],
+"order":[
+["我的 词典 被 同学 借走 了","Wǒ de|cídiǎn|bèi|tóngxué|jièzǒu|le","。","Từ điển của tôi bị bạn học mượn đi mất rồi."],
+["你 先 把 作业 写完 再 看电视","Nǐ|xiān|bǎ|zuòyè|xiěwán|zài|kàn diànshì","。","Con làm xong bài tập trước rồi hãy xem tivi."],
+["图书馆里 不 能 大声 说话","Túshūguǎn lǐ|bù|néng|dàshēng|shuōhuà","。","Trong thư viện không được nói to."],
+["我 忘记 给 妈妈 打 电话 了","Wǒ|wàngjì|gěi|māma|dǎ|diànhuà|le","。","Tôi quên gọi điện cho mẹ rồi."]
+],
+"ttran":[
+["我忘记带护照了。","Wǒ wàngjì dài hùzhào le.","Tôi quên mang hộ chiếu rồi.",["我忘了带护照。","我忘带护照了。","我忘记了带护照。"]],
+["你的雨伞被谁拿走了？","Nǐ de yǔsǎn bèi shéi názǒu le?","Ô của bạn bị ai cầm đi mất rồi?",["你的伞被谁拿走了？","你的雨伞让谁拿走了？"]],
+["蛋糕已经被孩子们吃完了。","Dàngāo yǐjīng bèi háizimen chīwán le.","Bánh kem đã bị bọn trẻ ăn hết rồi.",["蛋糕已经被孩子们吃光了。","蛋糕被孩子们吃完了。","蛋糕都被孩子们吃完了。"]],
+["明天会下雨，你最好带伞。","Míngtiān huì xià yǔ, nǐ zuìhǎo dài sǎn.","Ngày mai sẽ mưa, tốt nhất là bạn mang ô.",["明天会下雨，你最好带雨伞。","明天会下雨，你最好带把伞。","明天会下雨，你最好带上伞。","明天会下雨，你最好带一把伞。"]],
+["这本词典比那本贵。","Zhè běn cídiǎn bǐ nà běn guì.","Cuốn từ điển này đắt hơn cuốn kia.",["这本词典比那本词典贵。"]],
+["爷爷每天早上都看报纸。","Yéye měi tiān zǎoshang dōu kàn bàozhǐ.","Sáng nào ông cũng đọc báo.",["爷爷每天早上看报纸。","每天早上爷爷都看报纸。","爷爷每天早上都看报。","爷爷每天早上都读报纸。"]],
+["奶奶给我讲了个有意思的故事。","Nǎinai gěi wǒ jiǎngle ge yǒu yìsi de gùshi.","Bà kể cho tôi nghe một câu chuyện thú vị.",["奶奶给我讲了一个有意思的故事。","奶奶给我讲了一个很有意思的故事。","奶奶给我讲了个很有意思的故事。"]],
+["我们先复习，然后做作业。","Wǒmen xiān fùxí, ránhòu zuò zuòyè.","Chúng ta ôn bài trước, sau đó làm bài tập.",["我们先复习，然后再做作业。","我们先复习，再做作业。","咱们先复习，然后做作业。","我们先复习，然后写作业。"]],
+["图书馆晚上九点关门。","Túshūguǎn wǎnshang jiǔ diǎn guānmén.","Thư viện đóng cửa lúc chín giờ tối.",["图书馆在晚上九点关门。"]],
+["在手机上看电子书很方便。","Zài shǒujī shang kàn diànzǐshū hěn fāngbiàn.","Đọc sách điện tử trên điện thoại rất tiện.",["用手机看电子书很方便。","在手机上看电子书非常方便。"]],
+["那张照片被他放在书里了。","Nà zhāng zhàopiàn bèi tā fàng zài shū lǐ le.","Tấm ảnh đó bị anh ấy để trong quyển sách rồi.",["那张照片被他放到书里了。","那张照片被他放进书里了。"]],
+["我喜欢看名人故事。","Wǒ xǐhuan kàn míngrén gùshi.","Tôi thích đọc chuyện về người nổi tiếng.",["我喜欢看名人的故事。","我喜欢读名人故事。","我喜欢读名人的故事。"]],
+["我把词典借给同学了。","Wǒ bǎ cídiǎn jiè gěi tóngxué le.","Tôi cho bạn học mượn từ điển rồi. (dùng 把)",["我把词典借给了同学。"]],
+["下节课是数学课。","Xià jié kè shì shùxué kè.","Tiết sau là tiết Toán.",["下一节课是数学课。","下节是数学课。","下一节是数学课。"]]
+],
+"tcloze":[
+["对不起，我_你的名字了。",["忘记","决定","打扫","感到"],"Duìbuqǐ, wǒ ___ nǐ de míngzi le.","Xin lỗi, tôi quên tên bạn rồi."],
+["他坐地铁的时候常看_，手机里有几百本。",["电子书","报纸","地图","电影"],"Tā zuò dìtiě de shíhou cháng kàn ___, shǒujī lǐ yǒu jǐ bǎi běn.","Khi đi tàu điện ngầm anh ấy hay đọc sách điện tử, trong điện thoại có mấy trăm cuốn."],
+["今天的_上有一条重要新闻。",["报纸","词典","地图","盘子"],"Jīntiān de ___ shang yǒu yì tiáo zhòngyào xīnwén.","Trên tờ báo hôm nay có một tin quan trọng."],
+["下午还有一_汉语课，我不能走。",["节","本","张","层"],"Xiàwǔ hái yǒu yì ___ Hànyǔ kè, wǒ bù néng zǒu.","Buổi chiều còn một tiết tiếng Trung, tôi không thể về."],
+["西瓜_妹妹吃了一大半。",["被","把","比","在"],"Xīguā ___ mèimei chīle yí dà bàn.","Quả dưa hấu bị em gái ăn mất hơn nửa."],
+["这个_很长，爷爷讲了三个晚上。",["故事","词典","礼物","盘子"],"Zhège ___ hěn cháng, yéye jiǎngle sān ge wǎnshang.","Câu chuyện này rất dài, ông kể ba buổi tối mới xong."],
+["我想去_借两本书。",["图书馆","体育馆","超市","银行"],"Wǒ xiǎng qù ___ jiè liǎng běn shū.","Tôi muốn đến thư viện mượn hai quyển sách."],
+["很多人都认识他，他现在是_了。",["名人","夫妻","病人","客人"],"Hěn duō rén dōu rènshi tā, tā xiànzài shì ___ le.","Rất nhiều người biết anh ấy, bây giờ anh ấy là người nổi tiếng rồi."]
+]},
+"2":{
+"tran":[
+["手机坏了，我该怎么办？","Shǒujī huài le, wǒ gāi zěnme bàn?","Điện thoại hỏng rồi, tôi nên làm thế nào?",["手机坏了，我应该怎么办？","手机坏了，我怎么办？"]],
+["我相信你能做好。","Wǒ xiāngxìn nǐ néng zuòhǎo.","Tôi tin bạn có thể làm tốt.",["我相信你可以做好。","我相信你能做得好。","我相信你能做得很好。","我相信你会做好的。"]],
+["急什么啊，电影还没开始呢。","Jí shénme a, diànyǐng hái méi kāishǐ ne.","Vội gì chứ, phim còn chưa bắt đầu mà.",["急什么，电影还没开始呢。","着急什么啊，电影还没开始呢。","急什么啊，电影还没开始。"]],
+["我们班的女生比男生多。","Wǒmen bān de nǚshēng bǐ nánshēng duō.","Lớp tôi nữ sinh nhiều hơn nam sinh.",["我们班女生比男生多。","我们班的女生比男生更多。"]]
+],
+"cloze":[
+["晚会上，我们班要_唱歌和跳舞。",["表演","相信","打扫","收到"],"Wǎnhuì shang, wǒmen bān yào ___ chàng gē hé tiàowǔ.","Ở dạ hội, lớp chúng tôi sẽ biểu diễn hát và múa."],
+["我的护照找不到了，_？",["怎么办","怎么样","多少钱","几点了"],"Wǒ de hùzhào zhǎo bu dào le, ___?","Không tìm thấy hộ chiếu của tôi nữa, làm thế nào đây?"],
+["你唱得那么好，我_你一定能得第一。",["相信","忘记","关心","选择"],"Nǐ chàng de nàme hǎo, wǒ ___ nǐ yídìng néng dé dì yī.","Bạn hát hay như vậy, tôi tin bạn nhất định được giải nhất."],
+["我常看这个_，上面的新闻很多。",["网站","班级","盘子","楼层"],"Wǒ cháng kàn zhège ___, shàngmiàn de xīnwén hěn duō.","Tôi hay xem trang web này, trên đó có rất nhiều tin tức."]
+],
+"order":[
+["晚会的 视频 已经 放到 网站上 了","Wǎnhuì de|shìpín|yǐjīng|fàng dào|wǎngzhàn shang|le","。","Video dạ hội đã được đưa lên trang web rồi."],
+["每个班级 都 要 准备 一个 新节目","Měi ge bānjí|dōu|yào|zhǔnbèi|yí ge|xīn jiémù","。","Mỗi lớp đều phải chuẩn bị một tiết mục mới."],
+["这个节目 让 大家 感到 特别 开心","Zhège jiémù|ràng|dàjiā|gǎndào|tèbié|kāixīn","。","Tiết mục này khiến mọi người cảm thấy đặc biệt vui."],
+["那个 女生 紧张 得 说不出 话来 了","Nàge|nǚshēng|jǐnzhāng|de|shuō bu chū|huà lái|le","。","Bạn nữ đó căng thẳng đến mức không nói nên lời."]
+],
+"ttran":[
+["她又会唱歌又会跳舞。","Tā yòu huì chàng gē yòu huì tiàowǔ.","Cô ấy vừa biết hát vừa biết nhảy.",["她会唱歌也会跳舞。","她又会唱又会跳。"]],
+["这个节目真有意思！","Zhège jiémù zhēn yǒu yìsi!","Tiết mục này thú vị thật!",["这个节目真有意思啊！"]],
+["我不喜欢在很多人面前说话。","Wǒ bù xǐhuan zài hěn duō rén miànqián shuōhuà.","Tôi không thích nói trước mặt nhiều người.",["我不喜欢在很多人的面前说话。","我不喜欢在那么多人面前说话。"]],
+["新年快到了，大家都很开心。","Xīnnián kuài dào le, dàjiā dōu hěn kāixīn.","Sắp đến năm mới rồi, mọi người đều rất vui.",["新年快要到了，大家都很开心。","新年就要到了，大家都很开心。","新年快到了，大家都很高兴。","快到新年了，大家都很开心。","新年要到了，大家都很开心。"]],
+["校长每天很早就到学校。","Xiàozhǎng měi tiān hěn zǎo jiù dào xuéxiào.","Hằng ngày thầy hiệu trưởng đến trường từ rất sớm.",["校长每天都很早到学校。","校长每天很早就来学校。","校长每天很早到学校。","校长每天都很早就到学校。"]],
+["有些同学还没到。","Yǒuxiē tóngxué hái méi dào.","Có một số bạn vẫn chưa đến.",["有些同学还没来。","有的同学还没到。","有的同学还没来。","有些同学还没有到。"]],
+["客气什么啊，我们是朋友。","Kèqi shénme a, wǒmen shì péngyou.","Khách sáo gì chứ, chúng ta là bạn mà.",["客气什么，我们是朋友。","客气什么啊，咱们是朋友。","客气什么啊，我们是朋友啊。"]],
+["我们学校有很多留学生。","Wǒmen xuéxiào yǒu hěn duō liúxuéshēng.","Trường chúng tôi có rất nhiều lưu học sinh.",["我们学校的留学生很多。","我们学校里有很多留学生。"]],
+["我们班最后一个表演。","Wǒmen bān zuìhòu yí ge biǎoyǎn.","Lớp chúng tôi biểu diễn cuối cùng.",["我们班最后表演。","我们班是最后一个表演的。"]],
+["我们一块儿去看表演吧。","Wǒmen yíkuàir qù kàn biǎoyǎn ba.","Chúng ta cùng đi xem biểu diễn nhé.",["我们一起去看表演吧。","咱们一块儿去看表演吧。","咱们一起去看表演吧。"]],
+["这个网站上有很多中文歌。","Zhège wǎngzhàn shang yǒu hěn duō Zhōngwén gē.","Trên trang web này có rất nhiều bài hát tiếng Trung.",["这个网站有很多中文歌。","这个网站上有很多汉语歌。"]],
+["我把视频发给你了。","Wǒ bǎ shìpín fā gěi nǐ le.","Tôi gửi video cho bạn rồi.",["视频我发给你了。","我已经把视频发给你了。"]],
+["我不相信他说的话。","Wǒ bù xiāngxìn tā shuō de huà.","Tôi không tin những lời anh ấy nói.",["我不相信他的话。","我不信他说的话。"]],
+["贵什么啊，才十块钱。","Guì shénme a, cái shí kuài qián.","Đắt gì chứ, có mười tệ thôi.",["贵什么，才十块钱。","贵什么啊，才十块。","贵什么啊，只要十块钱。","贵什么啊，就十块钱。"]]
+],
+"tcloze":[
+["昨天的_很好看，有唱歌的，也有跳舞的。",["节目","报纸","词典","作业"],"Zuótiān de ___ hěn hǎokàn, yǒu chàng gē de, yě yǒu tiàowǔ de.","Tiết mục hôm qua rất hay, có hát, cũng có múa."],
+["这几个_来自不同的地方，都在中国学中文。",["留学生","网站","视频","节目"],"Zhè jǐ ge ___ láizì bù tóng de dìfang, dōu zài Zhōngguó xué Zhōngwén.","Mấy lưu học sinh này đến từ những nơi khác nhau, đều học tiếng Trung ở Trung Quốc."],
+["一月一号是_，学校放假。",["新年","晚会","夏天","昨天"],"Yī yuè yī hào shì ___, xuéxiào fàngjià.","Ngày 1 tháng 1 là năm mới, trường cho nghỉ."],
+["我们走了很远，_才找到那家饭馆。",["最后","虽然","以前","如果"],"Wǒmen zǒule hěn yuǎn, ___ cái zhǎodào nà jiā fànguǎn.","Chúng tôi đi rất xa, cuối cùng mới tìm được quán ăn đó."],
+["我在网上看了一个做菜的_，很快就学会了。",["视频","菜单","空调","班级"],"Wǒ zài wǎngshang kànle yí ge zuò cài de ___, hěn kuài jiù xuéhuì le.","Tôi xem một video nấu ăn trên mạng, rất nhanh đã học được."],
+["我们_有三十个学生。",["班级","报纸","电子书","黑板"],"Wǒmen ___ yǒu sānshí ge xuésheng.","Lớp chúng tôi có ba mươi học sinh."],
+["今天我_不舒服，想早点儿回家。",["有些","有的","几乎","一些"],"Jīntiān wǒ ___ bù shūfu, xiǎng zǎo diǎnr huí jiā.","Hôm nay tôi hơi khó chịu trong người, muốn về nhà sớm một chút."],
+["站在校长_，我紧张得忘了自己的名字。",["面前","以前","以后","以外"],"Zhàn zài xiàozhǎng ___, wǒ jǐnzhāng de wàngle zìjǐ de míngzi.","Đứng trước mặt thầy hiệu trưởng, tôi căng thẳng đến quên cả tên mình."]
+]}
+}
