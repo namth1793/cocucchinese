@@ -135,6 +135,102 @@ window.hsk2Extra = {
       { word: ['红色', 'hóngsè', 'màu đỏ'],
         cloze: ['我不喜欢白色，喜欢_。', ['红色', '更', '条', '进去'], 'Wǒ bù xǐhuan báisè, xǐhuan ___.', 'Tôi không thích màu trắng, thích màu đỏ.'],
         tran: ['我喜欢红色。', 'Wǒ xǐhuan hóngsè.', 'Tôi thích màu đỏ.'] }
+    ],
+    5: [
+      { word: ['等', 'děng', 'đợi'],
+        cloze: ['我在商场外边_你。', ['等', '快', '面', '都'], 'Wǒ zài shāngchǎng wàibian ___ nǐ.', 'Tôi đợi bạn ở bên ngoài trung tâm thương mại.'],
+        tran: ['谁在等你？', 'Shéi zài děng nǐ?', 'Ai đang đợi bạn?'] },
+      { word: ['礼物', 'lǐwù', 'món quà'],
+        cloze: ['妈妈，这个_是给你的。', ['礼物', '酒店', '下面', '一会儿'], 'Māma, zhège ___ shì gěi nǐ de.', 'Mẹ ơi, món quà này là cho mẹ.'],
+        tran: ['我想送你一个礼物。', 'Wǒ xiǎng sòng nǐ yí gè lǐwù.', 'Tôi muốn tặng bạn một món quà.'] },
+      { word: ['准备', 'zhǔnbèi', 'chuẩn bị'],
+        cloze: ['明天要去旅游，你_好了吗？', ['准备', '礼物', '跟', '下面'], 'Míngtiān yào qù lǚyóu, nǐ ___ hǎo le ma?', 'Ngày mai đi du lịch, bạn chuẩn bị xong chưa?'],
+        tran: ['我们一起准备晚饭吧。', 'Wǒmen yìqǐ zhǔnbèi wǎnfàn ba.', 'Chúng ta cùng chuẩn bị bữa tối nhé.'] },
+      { word: ['快', 'kuài', 'nhanh'],
+        cloze: ['我们_点儿走吧，要下雨了。', ['快', '等', '跟', '都'], 'Wǒmen ___ diǎnr zǒu ba, yào xià yǔ le.', 'Chúng ta đi nhanh lên, sắp mưa rồi.'],
+        tran: ['你快来看！', 'Nǐ kuài lái kàn!', 'Bạn mau đến xem!'] },
+      { word: ['奶茶', 'nǎichá', 'trà sữa'],
+        cloze: ['我不想喝茶，想喝_。', ['奶茶', '酒店', '礼物', '下面'], 'Wǒ bù xiǎng hē chá, xiǎng hē ___.', 'Tôi không muốn uống trà, muốn uống trà sữa.'],
+        tran: ['这杯奶茶很好喝。', 'Zhè bēi nǎichá hěn hǎohē.', 'Cốc trà sữa này rất ngon.'] },
+      { word: ['跟', 'gēn', 'cùng với'],
+        cloze: ['你_谁一起来的？', ['跟', '走', '都', '快'], 'Nǐ ___ shéi yìqǐ lái de?', 'Bạn đến cùng với ai?'],
+        tran: ['我跟他说了。', 'Wǒ gēn tā shuō le.', 'Tôi nói với anh ấy rồi.'] },
+      { word: ['走', 'zǒu', 'đi, đi bộ'],
+        cloze: ['车站很远，我不想_去。', ['走', '跟', '都', '等'], 'Chēzhàn hěn yuǎn, wǒ bù xiǎng ___ qù.', 'Bến xe rất xa, tôi không muốn đi bộ đến.'],
+        tran: ['你几点走？', 'Nǐ jǐ diǎn zǒu?', 'Mấy giờ bạn đi?'] },
+      { word: ['下面', 'xiàmiàn', 'bên dưới'],
+        cloze: ['书包在椅子_。', ['下面', '一会儿', '下去', '礼物'], 'Shūbāo zài yǐzi ___.', 'Cặp sách ở dưới ghế.'],
+        tran: ['他在下面等我。', 'Tā zài xiàmiàn děng wǒ.', 'Anh ấy đợi tôi ở bên dưới.'] },
+      { word: ['一会儿', 'yíhuìr', 'một lát'],
+        cloze: ['你在这儿坐_，我去买水。', ['一会儿', '下面', '礼物', '准备'], 'Nǐ zài zhèr zuò ___, wǒ qù mǎi shuǐ.', 'Bạn ngồi đây một lát, tôi đi mua nước.'],
+        tran: ['我想睡一会儿。', 'Wǒ xiǎng shuì yíhuìr.', 'Tôi muốn ngủ một lát.'] },
+      { word: ['酒店', 'jiǔdiàn', 'khách sạn'],
+        cloze: ['这次旅游我们住在一家很大的_。', ['酒店', '礼物', '奶茶', '下面'], 'Zhè cì lǚyóu wǒmen zhù zài yì jiā hěn dà de ___.', 'Chuyến du lịch này chúng tôi ở một khách sạn rất lớn.'],
+        tran: ['你们住哪家酒店？', 'Nǐmen zhù nǎ jiā jiǔdiàn?', 'Các bạn ở khách sạn nào?'] }
+    ],
+    6: [
+      { word: ['生日', 'shēngrì', 'sinh nhật'],
+        cloze: ['今天是奶奶的_，我们去看她吧。', ['生日', '快乐', '床', '鱼'], 'Jīntiān shì nǎinai de ___, wǒmen qù kàn tā ba.', 'Hôm nay là sinh nhật bà, chúng ta đi thăm bà đi.'],
+        tran: ['明天是我妈妈的生日。', 'Míngtiān shì wǒ māma de shēngrì.', 'Ngày mai là sinh nhật mẹ tôi.'] },
+      { word: ['忘', 'wàng', 'quên'],
+        cloze: ['我_了他叫什么名字。', ['忘', '长', '画', '床'], 'Wǒ ___ le tā jiào shénme míngzi.', 'Tôi quên mất anh ấy tên là gì.'],
+        tran: ['你别忘了。', 'Nǐ bié wàng le.', 'Bạn đừng quên nhé.'] },
+      { word: ['画', 'huà', 'vẽ'],
+        cloze: ['她_的小猫很漂亮。', ['画', '长', '床', '鱼'], 'Tā ___ de xiǎo māo hěn piàoliang.', 'Con mèo nhỏ cô ấy vẽ rất đẹp.'],
+        tran: ['我喜欢画画。', 'Wǒ xǐhuan huà huà.', 'Tôi thích vẽ.'] },
+      { word: ['蛋糕', 'dàngāo', 'bánh kem'],
+        cloze: ['我想吃一个小_。', ['蛋糕', '床', '画笔', '生日'], 'Wǒ xiǎng chī yí gè xiǎo ___.', 'Tôi muốn ăn một cái bánh kem nhỏ.'],
+        tran: ['这是谁做的蛋糕？', 'Zhè shì shéi zuò de dàngāo?', 'Đây là bánh kem ai làm?'] },
+      { word: ['快乐', 'kuàilè', 'vui vẻ'],
+        cloze: ['跟你们在一起，我很_。', ['快乐', '打开', '生日', '长'], 'Gēn nǐmen zài yìqǐ, wǒ hěn ___.', 'Ở cùng các bạn, tôi rất vui.'],
+        tran: ['他们很快乐。', 'Tāmen hěn kuàilè.', 'Họ rất vui vẻ.'] },
+      { word: ['打开', 'dǎkāi', 'mở ra'],
+        cloze: ['这是什么？我可以_看看吗？', ['打开', '快乐', '舒服', '忘'], 'Zhè shì shénme? Wǒ kěyǐ ___ kànkan ma?', 'Đây là gì? Tôi có thể mở ra xem không?'],
+        tran: ['请打开门。', 'Qǐng dǎkāi mén.', 'Mời mở cửa ra.'] },
+      { word: ['鱼', 'yú', 'cá'],
+        cloze: ['我们家晚上吃_。', ['鱼', '床', '长', '画'], 'Wǒmen jiā wǎnshang chī ___.', 'Tối nay nhà tôi ăn cá.'],
+        tran: ['这条鱼多少钱？', 'Zhè tiáo yú duōshao qián?', 'Con cá này bao nhiêu tiền?'] },
+      { word: ['床', 'chuáng', 'giường'],
+        cloze: ['她的手机在_上。', ['床', '鱼', '忘', '长'], 'Tā de shǒujī zài ___ shang.', 'Điện thoại của cô ấy ở trên giường.'],
+        tran: ['我的床很小。', 'Wǒ de chuáng hěn xiǎo.', 'Giường của tôi rất nhỏ.'] },
+      { word: ['舒服', 'shūfu', 'thoải mái, dễ chịu'],
+        cloze: ['坐在这儿真_。', ['舒服', '打开', '长', '忘'], 'Zuò zài zhèr zhēn ___.', 'Ngồi ở đây thoải mái thật.'],
+        tran: ['我身体不舒服。', 'Wǒ shēntǐ bù shūfu.', 'Người tôi không được khoẻ.'] },
+      { word: ['长', 'cháng', 'dài'],
+        cloze: ['那条裤子太_了，我不买。', ['长', '鱼', '床', '画'], 'Nà tiáo kùzi tài ___ le, wǒ bù mǎi.', 'Chiếc quần đó dài quá, tôi không mua.'],
+        tran: ['这条裤子很长。', 'Zhè tiáo kùzi hěn cháng.', 'Chiếc quần này rất dài.'] }
+    ],
+    7: [
+      { word: ['从', 'cóng', 'từ (nơi chốn, thời gian)'],
+        cloze: ['我昨天_北京回来。', ['从', '往', '得', '跑'], 'Wǒ zuótiān ___ Běijīng huílái.', 'Hôm qua tôi từ Bắc Kinh về.'],
+        tran: ['他从学校回来了。', 'Tā cóng xuéxiào huílái le.', 'Anh ấy từ trường về rồi.'] },
+      { word: ['篮球', 'lánqiú', 'bóng rổ'],
+        cloze: ['哥哥打_打得很好。', ['篮球', '爱好', '开始', '得'], 'Gēge dǎ ___ dǎ de hěn hǎo.', 'Anh trai chơi bóng rổ rất giỏi.'],
+        tran: ['你喜欢打篮球吗？', 'Nǐ xǐhuan dǎ lánqiú ma?', 'Bạn có thích chơi bóng rổ không?'] },
+      { word: ['运动', 'yùndòng', 'thể thao, vận động'],
+        cloze: ['医生让我多_。', ['运动', '爱好', '得', '往'], 'Yīshēng ràng wǒ duō ___.', 'Bác sĩ bảo tôi vận động nhiều hơn.'],
+        tran: ['我今天没运动。', 'Wǒ jīntiān méi yùndòng.', 'Hôm nay tôi không tập thể dục.'] },
+      { word: ['游泳', 'yóuyǒng', 'bơi'],
+        cloze: ['太热了，孩子们都去_了。', ['游泳', '爱好', '开始', '得'], 'Tài rè le, háizimen dōu qù ___ le.', 'Nóng quá, bọn trẻ đều đi bơi rồi.'],
+        tran: ['弟弟在学游泳。', 'Dìdi zài xué yóuyǒng.', 'Em trai đang học bơi.'] },
+      { word: ['爱好', 'àihào', 'sở thích'],
+        cloze: ['我有很多_，看书、画画什么的。', ['爱好', '开始', '得', '往'], 'Wǒ yǒu hěn duō ___, kàn shū, huà huà shénmede.', 'Tôi có nhiều sở thích, đọc sách, vẽ tranh, v.v.'],
+        tran: ['我的爱好是看书。', 'Wǒ de àihào shì kàn shū.', 'Sở thích của tôi là đọc sách.'] },
+      { word: ['开始', 'kāishǐ', 'bắt đầu'],
+        cloze: ['我们从第一课_学吧。', ['开始', '爱好', '得', '跑步'], 'Wǒmen cóng dì-yī kè ___ xué ba.', 'Chúng ta bắt đầu học từ bài 1 đi.'],
+        tran: ['我们开始吧。', 'Wǒmen kāishǐ ba.', 'Chúng ta bắt đầu thôi.'] },
+      { word: ['跑步', 'pǎobù', 'chạy bộ'],
+        cloze: ['外边下雨，今天不能_了。', ['跑步', '爱好', '得', '往'], 'Wàibian xià yǔ, jīntiān bù néng ___ le.', 'Bên ngoài mưa, hôm nay không chạy bộ được rồi.'],
+        tran: ['我不喜欢跑步。', 'Wǒ bù xǐhuan pǎobù.', 'Tôi không thích chạy bộ.'] },
+      { word: ['足球', 'zúqiú', 'bóng đá'],
+        cloze: ['星期天我们去踢_吧。', ['足球', '篮球', '爱好', '得'], 'Xīngqītiān wǒmen qù tī ___ ba.', 'Chủ nhật chúng ta đi đá bóng nhé.'],
+        tran: ['他爱看足球。', 'Tā ài kàn zúqiú.', 'Anh ấy thích xem bóng đá.'] },
+      { word: ['往', 'wǎng', 'hướng về, về phía'],
+        cloze: ['车站不远，_前走就到了。', ['往', '从', '得', '踢'], 'Chēzhàn bù yuǎn, ___ qián zǒu jiù dào le.', 'Bến xe không xa, đi về phía trước là đến.'],
+        tran: ['请往里走。', 'Qǐng wǎng lǐ zǒu.', 'Mời đi vào trong.'] },
+      { word: ['踢', 'tī', 'đá'],
+        cloze: ['他的球_得非常好。', ['踢', '从', '往', '爱好'], 'Tā de qiú ___ de fēicháng hǎo.', 'Anh ấy đá bóng rất giỏi.'],
+        tran: ['你会踢足球吗？', 'Nǐ huì tī zúqiú ma?', 'Bạn biết đá bóng không?'] }
     ]
   },
   1: {
@@ -523,6 +619,249 @@ window.hsk2Extra = {
         ['_三月了，天气还这么冷。', ['都', '跟', '走', '过'], '___ sān yuè le, tiānqì hái zhème lěng.', 'Đã tháng 3 rồi mà trời vẫn lạnh thế này.'],
         ['A：请喝茶，吃水果。 B：您太_了！', ['客气', '奶茶', '跟', '走'], 'A: Qǐng hē chá, chī shuǐguǒ. B: Nín tài ___ le!', 'Mời uống trà, ăn hoa quả. Chị khách sáo quá!'],
         ['这杯_是谁的？真好喝。', ['奶茶', '酒店', '礼物', '书包'], 'Zhè bēi ___ shì shéi de? Zhēn hǎohē.', 'Cốc trà sữa này của ai? Ngon thật.']
+      ]
+    }
+  },
+  6: {
+    1: {
+      tran: [
+        ['今天是我的生日。', 'Jīntiān shì wǒ de shēngrì.', 'Hôm nay là sinh nhật của tôi.'],
+        ['我忘了他的名字。', 'Wǒ wàng le tā de míngzi.', 'Tôi quên tên anh ấy rồi.'],
+        ['你会画画吗？', 'Nǐ huì huà huà ma?', 'Bạn biết vẽ không?']
+      ],
+      cloze: [],
+      order: [
+        ['妈妈 在 给我 做 蛋糕', 'māma|zài|gěi wǒ|zuò|dàngāo', '。'],
+        ['我 忘了 买 画笔', 'wǒ|wàng le|mǎi|huàbǐ', '。']
+      ],
+      ttran: [
+        ['我忘了买蛋糕。', 'Wǒ wàng le mǎi dàngāo.', 'Tôi quên mua bánh kem rồi.'],
+        ['你的生日是几月几号？', 'Nǐ de shēngrì shì jǐ yuè jǐ hào?', 'Sinh nhật của bạn là ngày mấy tháng mấy?'],
+        ['这是我画的。', 'Zhè shì wǒ huà de.', 'Cái này là tôi vẽ.'],
+        ['请打开书。', 'Qǐng dǎkāi shū.', 'Mời mở sách ra.'],
+        ['爷爷，生日快乐！', 'Yéye, shēngrì kuàilè!', 'Ông ơi, chúc mừng sinh nhật!'],
+        ['我今天很快乐。', 'Wǒ jīntiān hěn kuàilè.', 'Hôm nay tôi rất vui.'],
+        ['这个蛋糕太大了。', 'Zhège dàngāo tài dà le.', 'Cái bánh kem này to quá.'],
+        ['画笔在桌子上。', 'Huàbǐ zài zhuōzi shang.', 'Bút vẽ ở trên bàn.'],
+        ['别忘了给我打电话。', 'Bié wàng le gěi wǒ dǎ diànhuà.', 'Đừng quên gọi điện cho tôi.'],
+        ['你打开看一下。', 'Nǐ dǎkāi kàn yíxià.', 'Bạn mở ra xem một chút.'],
+        ['他送我一个生日蛋糕。', 'Tā sòng wǒ yí gè shēngrì dàngāo.', 'Anh ấy tặng tôi một chiếc bánh sinh nhật.'],
+        ['谁的画最漂亮？', 'Shéi de huà zuì piàoliang?', 'Tranh của ai đẹp nhất?']
+      ],
+      tcloze: [
+        ['我的_是十月一号。', ['生日', '快乐', '画笔', '蛋糕'], 'Wǒ de ___ shì shí yuè yī hào.', 'Sinh nhật của tôi là ngày 1 tháng 10.'],
+        ['我_了今天要上课。', ['忘', '画', '打开', '快乐'], 'Wǒ ___ le jīntiān yào shàngkè.', 'Tôi quên mất hôm nay phải đi học.'],
+        ['房间里太热了，你_门吧。', ['打开', '忘', '画', '快乐'], 'Fángjiān li tài rè le, nǐ ___ mén ba.', 'Trong phòng nóng quá, bạn mở cửa ra đi.'],
+        ['弟弟喜欢画画，我送他_。', ['画笔', '生日', '快乐', '忘'], 'Dìdi xǐhuan huà huà, wǒ sòng tā ___.', 'Em trai thích vẽ, tôi tặng em bút vẽ.'],
+        ['这个_真好吃，是你自己做的吗？', ['蛋糕', '画笔', '生日', '礼物'], 'Zhège ___ zhēn hǎochī, shì nǐ zìjǐ zuò de ma?', 'Cái bánh kem này ngon thật, bạn tự làm à?'],
+        ['我们买了苹果、鸡蛋_。', ['什么的', '快乐', '生日', '打开'], 'Wǒmen mǎi le píngguǒ, jīdàn ___.', 'Chúng tôi mua táo, trứng gà, v.v.'],
+        ['孩子们都很_。', ['快乐', '生日', '打开', '什么的'], 'Háizimen dōu hěn ___.', 'Bọn trẻ đều rất vui.'],
+        ['妹妹_了一个穿红衣服的人。', ['画', '生日', '快乐', '什么的'], 'Mèimei ___ le yí gè chuān hóng yīfu de rén.', 'Em gái vẽ một người mặc áo đỏ.']
+      ]
+    },
+    2: {
+      tran: [
+        ['我不吃肉。', 'Wǒ bù chī ròu.', 'Tôi không ăn thịt.'],
+        ['这条裤子太长了。', 'Zhè tiáo kùzi tài cháng le.', 'Chiếc quần này dài quá.'],
+        ['我今天不舒服。', 'Wǒ jīntiān bù shūfu.', 'Hôm nay tôi không khoẻ.']
+      ],
+      cloze: [
+        ['爸爸喜欢吃_，妈妈喜欢吃肉。', ['鱼', '床', '长', '地'], 'Bàba xǐhuan chī ___, māma xǐhuan chī ròu.', 'Bố thích ăn cá, mẹ thích ăn thịt.'],
+        ['这条裤子太_了，弟弟不能穿。', ['长', '鱼', '肉', '床'], 'Zhè tiáo kùzi tài ___ le, dìdi bù néng chuān.', 'Chiếc quần này dài quá, em trai không mặc được.'],
+        ['孩子们高高兴兴_去学校了。', ['地', '得', '的', '吗'], 'Háizimen gāogāoxìngxìng ___ qù xuéxiào le.', 'Bọn trẻ vui vẻ đi đến trường.']
+      ],
+      order: [
+        ['他 高高兴兴 地 回家 了', 'tā|gāogāoxìngxìng|de|huí jiā|le', '。'],
+        ['你 想 怎么 过生日', 'nǐ|xiǎng|zěnme|guò shēngrì', '？'],
+        ['新买的 床 很 舒服', 'xīn mǎi de|chuáng|hěn|shūfu', '。']
+      ],
+      ttran: [
+        ['我喜欢吃鱼。', 'Wǒ xǐhuan chī yú.', 'Tôi thích ăn cá.'],
+        ['你的床很舒服。', 'Nǐ de chuáng hěn shūfu.', 'Giường của bạn rất thoải mái.'],
+        ['你哪儿不舒服？', 'Nǐ nǎr bù shūfu?', 'Bạn khó chịu ở đâu?'],
+        ['他已经上床了。', 'Tā yǐjīng shàng chuáng le.', 'Anh ấy đã lên giường rồi.'],
+        ['今年你怎么过生日？', 'Jīnnián nǐ zěnme guò shēngrì?', 'Năm nay bạn đón sinh nhật thế nào?'],
+        ['衣服在床上。', 'Yīfu zài chuáng shang.', 'Quần áo ở trên giường.'],
+        ['这件衣服有点儿长。', 'Zhè jiàn yīfu yǒudiǎnr cháng.', 'Chiếc áo này hơi dài.'],
+        ['鱼做好了吗？', 'Yú zuòhǎo le ma?', 'Cá nấu xong chưa?'],
+        ['我今天想吃肉。', 'Wǒ jīntiān xiǎng chī ròu.', 'Hôm nay tôi muốn ăn thịt.'],
+        ['孩子们高兴地回家了。', 'Háizimen gāoxìng de huí jiā le.', 'Bọn trẻ vui vẻ về nhà.'],
+        ['我们在家过生日。', 'Wǒmen zài jiā guò shēngrì.', 'Chúng tôi đón sinh nhật ở nhà.'],
+        ['这条鱼真大！', 'Zhè tiáo yú zhēn dà!', 'Con cá này to thật!']
+      ],
+      tcloze: [
+        ['你多吃点儿_，少吃肉。', ['鱼', '床', '长', '地'], 'Nǐ duō chī diǎnr ___, shǎo chī ròu.', 'Bạn ăn nhiều cá một chút, ăn ít thịt thôi.'],
+        ['我今天有点儿不_，想去医院。', ['舒服', '长', '床', '肉'], 'Wǒ jīntiān yǒudiǎnr bù ___, xiǎng qù yīyuàn.', 'Hôm nay tôi hơi khó chịu, muốn đi bệnh viện.'],
+        ['小狗在_下面睡觉。', ['床', '鱼', '肉', '长'], 'Xiǎo gǒu zài ___ xiàmiàn shuìjiào.', 'Con chó nhỏ ngủ dưới gầm giường.'],
+        ['她_生日的时候，朋友们都来了。', ['过', '打', '开', '长'], 'Tā ___ shēngrì de shíhou, péngyoumen dōu lái le.', 'Lúc cô ấy đón sinh nhật, bạn bè đều đến.'],
+        ['他高高兴兴_走了。', ['地', '的', '得', '吗'], 'Tā gāogāoxìngxìng ___ zǒu le.', 'Anh ấy vui vẻ ra về.'],
+        ['我不太喜欢吃_，喜欢吃鱼。', ['肉', '床', '长', '地'], 'Wǒ bú tài xǐhuan chī ___, xǐhuan chī yú.', 'Tôi không thích ăn thịt lắm, thích ăn cá.'],
+        ['这条裤子很漂亮，但有点儿_。', ['长', '鱼', '床', '地'], 'Zhè tiáo kùzi hěn piàoliang, dàn yǒudiǎnr ___.', 'Chiếc quần này rất đẹp, nhưng hơi dài.'],
+        ['九点了，快_睡觉吧。', ['上床', '打开', '舒服', '忘'], 'Jiǔ diǎn le, kuài ___ shuìjiào ba.', '9 giờ rồi, mau lên giường ngủ đi.'],
+        ['坐飞机很_，我不累。', ['舒服', '肉', '床', '地'], 'Zuò fēijī hěn ___, wǒ bú lèi.', 'Đi máy bay rất thoải mái, tôi không mệt.'],
+        ['孩子们早早_起床了。', ['地', '的', '得', '过'], 'Háizimen zǎozǎo ___ qǐchuáng le.', 'Bọn trẻ dậy từ sớm.']
+      ]
+    }
+  },
+  7: {
+    1: {
+      tran: [
+        ['我会打篮球。', 'Wǒ huì dǎ lánqiú.', 'Tôi biết chơi bóng rổ.'],
+        ['你从哪儿来？', 'Nǐ cóng nǎr lái?', 'Bạn từ đâu đến?'],
+        ['他跑得很快。', 'Tā pǎo de hěn kuài.', 'Anh ấy chạy rất nhanh.']
+      ],
+      cloze: [],
+      order: [
+        ['我们 去 学校 打 篮球', 'wǒmen|qù|xuéxiào|dǎ|lánqiú', '。'],
+        ['他每天 从 学校 跑 回家', 'tā měi tiān|cóng|xuéxiào|pǎo|huí jiā', '。']
+      ],
+      ttran: [
+        ['你每天都运动吗？', 'Nǐ měi tiān dōu yùndòng ma?', 'Ngày nào bạn cũng tập thể dục à?'],
+        ['我不会踢足球。', 'Wǒ bú huì tī zúqiú.', 'Tôi không biết đá bóng.'],
+        ['我从中国来。', 'Wǒ cóng Zhōngguó lái.', 'Tôi đến từ Trung Quốc.'],
+        ['你往前走。', 'Nǐ wǎng qián zǒu.', 'Bạn đi về phía trước.'],
+        ['他中文说得很好。', 'Tā Zhōngwén shuō de hěn hǎo.', 'Anh ấy nói tiếng Trung rất giỏi.'],
+        ['我哥哥爱打篮球。', 'Wǒ gēge ài dǎ lánqiú.', 'Anh trai tôi thích chơi bóng rổ.'],
+        ['他们在踢球。', 'Tāmen zài tī qiú.', 'Họ đang đá bóng.'],
+        ['别在教室里跑。', 'Bié zài jiàoshì li pǎo.', 'Đừng chạy trong phòng học.'],
+        ['我吃得太多了。', 'Wǒ chī de tài duō le.', 'Tôi ăn nhiều quá.'],
+        ['我想买一个足球。', 'Wǒ xiǎng mǎi yí gè zúqiú.', 'Tôi muốn mua một quả bóng đá.'],
+        ['你昨天睡得好吗？', 'Nǐ zuótiān shuì de hǎo ma?', 'Hôm qua bạn ngủ ngon không?'],
+        ['我们一起去打球吧。', 'Wǒmen yìqǐ qù dǎ qiú ba.', 'Chúng ta cùng đi chơi bóng nhé.']
+      ],
+      tcloze: [
+        ['我_家里走到学校要十分钟。', ['从', '往', '得', '打'], 'Wǒ ___ jiā li zǒu dào xuéxiào yào shí fēnzhōng.', 'Tôi đi bộ từ nhà đến trường mất 10 phút.'],
+        ['你_前看，那就是我们学校。', ['往', '从', '得', '踢'], 'Nǐ ___ qián kàn, nà jiù shì wǒmen xuéxiào.', 'Bạn nhìn về phía trước, đó chính là trường chúng tôi.'],
+        ['她唱歌唱_很好听。', ['得', '的', '地', '了'], 'Tā chàng gē chàng ___ hěn hǎotīng.', 'Cô ấy hát rất hay.'],
+        ['小狗_得真快！', ['跑', '打', '往', '从'], 'Xiǎo gǒu ___ de zhēn kuài!', 'Con chó nhỏ chạy nhanh thật!'],
+        ['弟弟在外边_足球呢。', ['踢', '从', '跑', '往'], 'Dìdi zài wàibian ___ zúqiú ne.', 'Em trai đang đá bóng ở bên ngoài.'],
+        ['我每天都_一个小时。', ['运动', '篮球', '足球', '球'], 'Wǒ měi tiān dōu ___ yí gè xiǎoshí.', 'Ngày nào tôi cũng tập thể dục một tiếng.'],
+        ['我们学校有很多人打_。', ['篮球', '运动', '跑', '往'], 'Wǒmen xuéxiào yǒu hěn duō rén dǎ ___.', 'Trường chúng tôi có rất nhiều người chơi bóng rổ.'],
+        ['这本书是_网上买的。', ['从', '往', '得', '跑'], 'Zhè běn shū shì ___ wǎngshang mǎi de.', 'Quyển sách này mua từ trên mạng.']
+      ]
+    },
+    2: {
+      tran: [
+        ['我不会游泳。', 'Wǒ bú huì yóuyǒng.', 'Tôi không biết bơi.'],
+        ['你的爱好是什么？', 'Nǐ de àihào shì shénme?', 'Sở thích của bạn là gì?'],
+        ['电影开始了吗？', 'Diànyǐng kāishǐ le ma?', 'Phim bắt đầu chưa?']
+      ],
+      cloze: [
+        ['我每天早上去学校_。', ['跑步', '爱好', '开始', '得'], 'Wǒ měi tiān zǎoshang qù xuéxiào ___.', 'Mỗi sáng tôi đến trường chạy bộ.'],
+        ['我的_是画画。', ['爱好', '游泳', '开始', '跑步'], 'Wǒ de ___ shì huà huà.', 'Sở thích của tôi là vẽ.'],
+        ['电影几点_？', ['开始', '爱好', '游泳', '跑步'], 'Diànyǐng jǐ diǎn ___?', 'Mấy giờ phim bắt đầu?']
+      ],
+      order: [
+        ['你 有 什么 爱好', 'nǐ|yǒu|shénme|àihào', '？'],
+        ['我们现在 开始 上课 吧', 'wǒmen xiànzài|kāishǐ|shàngkè|ba', '。'],
+        ['我 想 跟你 学 游泳', 'wǒ|xiǎng|gēn nǐ|xué|yóuyǒng', '。']
+      ],
+      ttran: [
+        ['我喜欢游泳。', 'Wǒ xǐhuan yóuyǒng.', 'Tôi thích bơi.'],
+        ['他每天跑步。', 'Tā měi tiān pǎobù.', 'Ngày nào anh ấy cũng chạy bộ.'],
+        ['我没有什么爱好。', 'Wǒ méiyǒu shénme àihào.', 'Tôi không có sở thích gì.'],
+        ['你游得真快！', 'Nǐ yóu de zhēn kuài!', 'Bạn bơi nhanh thật!'],
+        ['我们几点开始？', 'Wǒmen jǐ diǎn kāishǐ?', 'Mấy giờ chúng ta bắt đầu?'],
+        ['你会游泳吗？', 'Nǐ huì yóuyǒng ma?', 'Bạn biết bơi không?'],
+        ['我开始学中文了。', 'Wǒ kāishǐ xué Zhōngwén le.', 'Tôi bắt đầu học tiếng Trung rồi.'],
+        ['她跑步跑得很快。', 'Tā pǎobù pǎo de hěn kuài.', 'Cô ấy chạy bộ rất nhanh.'],
+        ['我们去游泳吧。', 'Wǒmen qù yóuyǒng ba.', 'Chúng ta đi bơi đi.'],
+        ['看电影是我的爱好。', 'Kàn diànyǐng shì wǒ de àihào.', 'Xem phim là sở thích của tôi.'],
+        ['开始上课了。', 'Kāishǐ shàngkè le.', 'Bắt đầu vào học rồi.'],
+        ['太冷了，别去游泳了。', 'Tài lěng le, bié qù yóuyǒng le.', 'Lạnh quá, đừng đi bơi nữa.']
+      ],
+      tcloze: [
+        ['今天很热，我们去_吧。', ['游泳', '爱好', '开始', '得'], 'Jīntiān hěn rè, wǒmen qù ___ ba.', 'Hôm nay rất nóng, chúng ta đi bơi đi.'],
+        ['你有什么_？我喜欢画画。', ['爱好', '开始', '跑步', '游'], 'Nǐ yǒu shénme ___? Wǒ xǐhuan huà huà.', 'Bạn có sở thích gì? Tôi thích vẽ.'],
+        ['八点了，我们_吃饭吧。', ['开始', '爱好', '游泳', '得'], 'Bā diǎn le, wǒmen ___ chī fàn ba.', '8 giờ rồi, chúng ta bắt đầu ăn cơm đi.'],
+        ['他每天_半个小时。', ['跑步', '爱好', '开始', '得'], 'Tā měi tiān ___ bàn gè xiǎoshí.', 'Ngày nào anh ấy cũng chạy bộ nửa tiếng.'],
+        ['她游泳游_很好。', ['得', '的', '地', '了'], 'Tā yóuyǒng yóu ___ hěn hǎo.', 'Cô ấy bơi rất giỏi.'],
+        ['小鱼_得很快。', ['游', '跑', '踢', '打'], 'Xiǎo yú ___ de hěn kuài.', 'Con cá nhỏ bơi rất nhanh.'],
+        ['我从明天_每天跑步。', ['开始', '爱好', '游泳', '得'], 'Wǒ cóng míngtiān ___ měi tiān pǎobù.', 'Từ ngày mai tôi bắt đầu chạy bộ mỗi ngày.'],
+        ['我爸爸的_是打篮球。', ['爱好', '开始', '得', '游'], 'Wǒ bàba de ___ shì dǎ lánqiú.', 'Sở thích của bố tôi là chơi bóng rổ.'],
+        ['他说中文说_真好。', ['得', '的', '地', '了'], 'Tā shuō Zhōngwén shuō ___ zhēn hǎo.', 'Anh ấy nói tiếng Trung giỏi thật.'],
+        ['我不会_，不能下水。', ['游泳', '爱好', '开始', '得'], 'Wǒ bú huì ___, bù néng xià shuǐ.', 'Tôi không biết bơi, không xuống nước được.']
+      ]
+    }
+  },
+  8: {
+    1: {
+      tran: [
+        ['我比你大。', 'Wǒ bǐ nǐ dà.', 'Tôi lớn hơn bạn.'],
+        ['你的手表很漂亮。', 'Nǐ de shǒubiǎo hěn piàoliang.', 'Đồng hồ của bạn rất đẹp.'],
+        ['这本书很有意思。', 'Zhè běn shū hěn yǒu yìsi.', 'Quyển sách này rất thú vị.']
+      ],
+      cloze: [],
+      order: [
+        ['我 不 记得 他的 名字 了', 'wǒ|bú|jìde|tā de|míngzi|le', '。'],
+        ['我觉得 看书 比看电视 有意思', 'wǒ juéde|kàn shū|bǐ kàn diànshì|yǒu yìsi', '。']
+      ],
+      ttran: [
+        ['我哥哥比我高。', 'Wǒ gēge bǐ wǒ gāo.', 'Anh trai tôi cao hơn tôi.'],
+        ['你还记得我吗？', 'Nǐ hái jìde wǒ ma?', 'Bạn còn nhớ tôi không?'],
+        ['银行在学校左边。', 'Yínháng zài xuéxiào zuǒbian.', 'Ngân hàng ở bên trái trường học.'],
+        ['我不喜欢看爱情片。', 'Wǒ bù xǐhuan kàn àiqíngpiàn.', 'Tôi không thích xem phim tình cảm.'],
+        ['这块手表太贵了。', 'Zhè kuài shǒubiǎo tài guì le.', 'Chiếc đồng hồ này đắt quá.'],
+        ['右边的更便宜。', 'Yòubian de gèng piányi.', 'Cái bên phải rẻ hơn.'],
+        ['今天比昨天冷。', 'Jīntiān bǐ zuótiān lěng.', 'Hôm nay lạnh hơn hôm qua.'],
+        ['我不记得了。', 'Wǒ bú jìde le.', 'Tôi không nhớ nữa.'],
+        ['学中文很有意思。', 'Xué Zhōngwén hěn yǒu yìsi.', 'Học tiếng Trung rất thú vị.'],
+        ['他坐在我右边。', 'Tā zuò zài wǒ yòubian.', 'Anh ấy ngồi bên phải tôi.'],
+        ['我想给爸爸买手表。', 'Wǒ xiǎng gěi bàba mǎi shǒubiǎo.', 'Tôi muốn mua đồng hồ cho bố.'],
+        ['坐飞机比坐火车快。', 'Zuò fēijī bǐ zuò huǒchē kuài.', 'Đi máy bay nhanh hơn đi tàu hoả.']
+      ],
+      tcloze: [
+        ['妹妹_我小三岁。', ['比', '更', '跟', '很'], 'Mèimei ___ wǒ xiǎo sān suì.', 'Em gái kém tôi ba tuổi.'],
+        ['现在几点了？我没有_。', ['手表', '左边', '右边', '爱情片'], 'Xiànzài jǐ diǎn le? Wǒ méiyǒu ___.', 'Bây giờ mấy giờ rồi? Tôi không có đồng hồ.'],
+        ['商店在左边，饭店在_。', ['右边', '手表', '记得', '有意思'], 'Shāngdiàn zài zuǒbian, fàndiàn zài ___.', 'Cửa hàng ở bên trái, nhà hàng ở bên phải.'],
+        ['你_他的电话吗？', ['记得', '右边', '有意思', '手表'], 'Nǐ ___ tā de diànhuà ma?', 'Bạn có nhớ số điện thoại của anh ấy không?'],
+        ['这个电影没_，我不想看了。', ['有意思', '记得', '手表', '左边'], 'Zhège diànyǐng méi ___, wǒ bù xiǎng kàn le.', 'Bộ phim này chẳng hay, tôi không muốn xem nữa.'],
+        ['公交车_出租车便宜。', ['比', '更', '很', '跟'], 'Gōngjiāochē ___ chūzūchē piányi.', 'Xe buýt rẻ hơn taxi.'],
+        ['妈妈喜欢看_，爸爸不喜欢。', ['爱情片', '左边', '记得', '有意思'], 'Māma xǐhuan kàn ___, bàba bù xǐhuan.', 'Mẹ thích xem phim tình cảm, bố không thích.'],
+        ['你往左看，_那个人就是我哥哥。', ['左边', '右边', '手表', '记得'], 'Nǐ wǎng zuǒ kàn, ___ nàge rén jiù shì wǒ gēge.', 'Bạn nhìn sang trái, người bên trái kia chính là anh trai tôi.']
+      ]
+    },
+    2: {
+      tran: [
+        ['你想点什么菜？', 'Nǐ xiǎng diǎn shénme cài?', 'Bạn muốn gọi món gì?'],
+        ['他妻子是老师。', 'Tā qīzi shì lǎoshī.', 'Vợ anh ấy là giáo viên.'],
+        ['那家饭馆很便宜。', 'Nà jiā fànguǎn hěn piányi.', 'Quán ăn đó rất rẻ.']
+      ],
+      cloze: [
+        ['你_菜了吗？', ['点', '花', '但是', '饭馆'], 'Nǐ ___ cài le ma?', 'Bạn gọi món chưa?'],
+        ['这件衣服_了我三百块钱。', ['花', '点', '虽然', '丈夫'], 'Zhè jiàn yīfu ___ le wǒ sānbǎi kuài qián.', 'Chiếc áo này tốn của tôi 300 tệ.'],
+        ['_今天很冷，但是他还是去跑步了。', ['虽然', '因为', '所以', '丈夫'], '___ jīntiān hěn lěng, dànshì tā háishi qù pǎobù le.', 'Tuy hôm nay rất lạnh nhưng anh ấy vẫn đi chạy bộ.']
+      ],
+      order: [
+        ['虽然下雨了 但是 他 还是 来了', 'suīrán xià yǔ le|dànshì|tā|háishi|lái le', '。'],
+        ['我们 去 饭馆 吃 晚饭', 'wǒmen|qù|fànguǎn|chī|wǎnfàn', '。'],
+        ['他的 妻子 是 一名 医生', 'tā de|qīzi|shì|yì míng|yīshēng', '。']
+      ],
+      ttran: [
+        ['我丈夫很忙。', 'Wǒ zhàngfu hěn máng.', 'Chồng tôi rất bận.'],
+        ['你花了多少钱？', 'Nǐ huā le duōshao qián?', 'Bạn tiêu bao nhiêu tiền rồi?'],
+        ['我们点三个菜吧。', 'Wǒmen diǎn sān gè cài ba.', 'Chúng ta gọi ba món đi.'],
+        ['她丈夫是医生。', 'Tā zhàngfu shì yīshēng.', 'Chồng cô ấy là bác sĩ.'],
+        ['虽然很贵，但是很好吃。', 'Suīrán hěn guì, dànshì hěn hǎochī.', 'Tuy rất đắt nhưng rất ngon.'],
+        ['我想在这家饭馆吃饭。', 'Wǒ xiǎng zài zhè jiā fànguǎn chī fàn.', 'Tôi muốn ăn cơm ở quán ăn này.'],
+        ['他给妻子买了礼物。', 'Tā gěi qīzi mǎi le lǐwù.', 'Anh ấy mua quà cho vợ rồi.'],
+        ['今天我没花钱。', 'Jīntiān wǒ méi huā qián.', 'Hôm nay tôi không tiêu tiền.'],
+        ['虽然很远，但是我想去。', 'Suīrán hěn yuǎn, dànshì wǒ xiǎng qù.', 'Tuy rất xa nhưng tôi muốn đi.'],
+        ['饭馆里人很多。', 'Fànguǎn li rén hěn duō.', 'Trong quán ăn rất đông người.'],
+        ['你点得太多了。', 'Nǐ diǎn de tài duō le.', 'Bạn gọi nhiều món quá.'],
+        ['我妻子不喜欢吃肉。', 'Wǒ qīzi bù xǐhuan chī ròu.', 'Vợ tôi không thích ăn thịt.']
+      ],
+      tcloze: [
+        ['李先生的_是老师，她很漂亮。', ['妻子', '丈夫', '饭馆', '但是'], 'Lǐ xiānsheng de ___ shì lǎoshī, tā hěn piàoliang.', 'Vợ của ông Lý là giáo viên, cô ấy rất đẹp.'],
+        ['她和她_是在中国认识的。', ['丈夫', '妻子', '饭馆', '但是'], 'Tā hé tā ___ shì zài Zhōngguó rènshi de.', 'Cô ấy và chồng quen nhau ở Trung Quốc.'],
+        ['虽然他很累，_他还想去打球。', ['但是', '所以', '因为', '虽然'], 'Suīrán tā hěn lèi, ___ tā hái xiǎng qù dǎ qiú.', 'Tuy anh ấy rất mệt nhưng vẫn muốn đi chơi bóng.'],
+        ['_这块手表很贵，但是我很喜欢。', ['虽然', '因为', '所以', '但是'], '___ zhè kuài shǒubiǎo hěn guì, dànshì wǒ hěn xǐhuan.', 'Tuy chiếc đồng hồ này rất đắt nhưng tôi rất thích.'],
+        ['这家_的鱼很好吃。', ['饭馆', '妻子', '丈夫', '但是'], 'Zhè jiā ___ de yú hěn hǎochī.', 'Cá ở quán ăn này rất ngon.'],
+        ['我们人不多，_两个菜就可以了。', ['点', '花', '虽然', '但是'], 'Wǒmen rén bù duō, ___ liǎng gè cài jiù kěyǐ le.', 'Chúng ta ít người, gọi hai món là được rồi.'],
+        ['买书包_了我很多钱。', ['花', '点', '虽然', '妻子'], 'Mǎi shūbāo ___ le wǒ hěn duō qián.', 'Mua cặp sách tốn của tôi rất nhiều tiền.'],
+        ['他每天_一个小时学中文。', ['花', '点', '但是', '饭馆'], 'Tā měi tiān ___ yí gè xiǎoshí xué Zhōngwén.', 'Mỗi ngày anh ấy dành một tiếng học tiếng Trung.'],
+        ['你来_菜吧，你喜欢吃什么？', ['点', '花', '但是', '饭馆'], 'Nǐ lái ___ cài ba, nǐ xǐhuan chī shénme?', 'Bạn gọi món đi, bạn thích ăn gì?'],
+        ['我想去旅游，_没有时间。', ['但是', '因为', '所以', '虽然'], 'Wǒ xiǎng qù lǚyóu, ___ méiyǒu shíjiān.', 'Tôi muốn đi du lịch, nhưng không có thời gian.']
       ]
     }
   }

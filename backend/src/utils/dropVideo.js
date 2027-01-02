@@ -16,7 +16,10 @@ const PAGES = {
   'f804f9b3-7d54-43bd-8f0a-15c12b90789a': 1, // Bài 2
   'e3679ebd-7774-4fc6-8669-72e9c84f1b06': 1, // Bài 3
   'cab8b55d-a9d9-4689-bcac-cc8c5e430b40': 1, // Bài 4
-  '6f7ec10d-effd-4673-a821-2fe7e6ed0572': 1 // Bài 5
+  '6f7ec10d-effd-4673-a821-2fe7e6ed0572': 1, // Bài 5
+  '2a92ce97-5401-4818-a677-ab794decd8d9': 1, // Bài 6
+  '7e90fb4c-1eab-4b2d-af9b-bc1fbab57d69': 1, // Bài 7
+  '80cd6f65-22af-408f-bb8c-dc0fe8c7b9b7': 1 // Bài 8
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 
