@@ -25,7 +25,8 @@ const PAGES = {
   'c0620127-0451-4dfb-a158-64a5c2391ddc': 1, // Bài 11
   '2d77ee4b-07fb-4ec5-a607-9997a6f40d5f': 1, // Bài 12
   '54c4f9c7-9999-4738-868a-7ff2df44c597': 1, // Bài 13
-  '47c62abe-b1bb-479b-a62d-4332f3c5fed7': 1 // Bài 14
+  '47c62abe-b1bb-479b-a62d-4332f3c5fed7': 1, // Bài 14
+  'bc544dc3-cee4-4066-aed1-645b41aba54f': 1 // Bài 15
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 

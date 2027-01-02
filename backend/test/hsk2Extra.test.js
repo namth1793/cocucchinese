@@ -8,8 +8,8 @@ require('../src/utils/hsk2Extra.client.js');
 const X = global.window.hsk2Extra;
 const han = (s) => s.replace(/[^\u4e00-\u9fff]/g, '');
 const filled = (c) => han(c[0].replace('_', c[1][0]));
-const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
-const old = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].flatMap((b) => X.old[b]);
+const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
+const old = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].flatMap((b) => X.old[b]);
 const clozes = parts.flatMap(([, o]) => o.cloze.concat(o.tcloze)).concat(old.map((o) => o.cloze));
 const trans = parts.flatMap(([, o]) => o.tran.concat(o.ttran)).concat(old.map((o) => o.tran));
 

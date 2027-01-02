@@ -104,7 +104,8 @@
     "斤": ["jīn", "Cân", "cái rìu"],
     "干": ["gān", "Can", "khô"],
     "里": ["lǐ", "Lý", "dặm, làng xóm"],
-    "舛": ["chuǎn", "Suyễn", "hai bàn chân quay ngược nhau"]
+    "舛": ["chuǎn", "Suyễn", "hai bàn chân quay ngược nhau"],
+    "飞": ["fēi", "Phi", "bay"]
   },
   "chars": {
     "就": ["尢", "Trái là 京 (kinh đô), phải là 尤. Đến kinh đô là thấy ngay “chính là” đây.", [8, 9, 10, 11]],
@@ -326,6 +327,11 @@
     "眼": ["目", "Trái là 目 (mắt), phải là 艮: con mắt."],
     "睛": ["目", "Trái là 目 (mắt), phải là 青 (qīng, gợi âm đọc): con ngươi. Chữ 晴 (trời nắng) thì bên trái là 日."],
     "舞": ["舛", "Trên như người dang tay áo, dưới là 舛 (hai bàn chân): chân tay cùng múa."],
-    "跳": ["⻊", "Trái là ⻊ (chân), phải là 兆: dùng chân bật lên là nhảy."]
+    "跳": ["⻊", "Trái là ⻊ (chân), phải là 兆: dùng chân bật lên là nhảy."],
+    "中": ["丨", "Nét sổ xuyên thẳng qua giữa 口: ở giữa, trung tâm."],
+    "像": ["亻", "Trái là 亻 (người), phải là 象 (xiàng, con voi, cho âm đọc): nhìn giống nhau."],
+    "机": ["木", "Trái là 木 (gỗ), phải là 几 (jǐ, gợi âm đọc): máy móc ngày xưa làm bằng gỗ."],
+    "飞": ["飞", "Nét dài như thân chim, hai nét nhỏ như đôi cánh đang vỗ: bay."],
+    "鸟": ["鸟", "Trên là đầu chim có một chấm làm mắt, dưới là thân và cánh: con chim."]
   }
 }

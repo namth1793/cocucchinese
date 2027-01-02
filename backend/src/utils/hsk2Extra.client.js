@@ -423,6 +423,38 @@ window.hsk2Extra = {
       { word: ['那样', 'nàyàng', 'như thế, như vậy'],
         cloze: ['你_说，他会生气的。', ['那样', '花', '班', '洗手间'], 'Nǐ ___ shuō, tā huì shēngqì de.', 'Bạn nói như vậy, anh ấy sẽ giận đấy.'],
         tran: ['别那样做。', 'Bié nàyàng zuò.', 'Đừng làm như vậy.'] }
+    ],
+    14: [
+      { word: ['包', 'bāo', 'túi, cặp'],
+        cloze: ['我的_里有一本书和一个本子。', ['包', '过年', '位', '前面'], 'Wǒ de ___ li yǒu yì běn shū hé yí ge běnzi.', 'Trong túi tôi có một quyển sách và một quyển vở.'],
+        tran: ['这个包多少钱？', 'Zhège bāo duōshao qián?', 'Cái túi này bao nhiêu tiền?'] },
+      { word: ['房子', 'fángzi', 'nhà, căn nhà'],
+        cloze: ['这个_很大，但是离公司太远。', ['房子', '眼睛', '跳舞', '姓'], 'Zhège ___ hěn dà, dànshì lí gōngsī tài yuǎn.', 'Căn nhà này rất rộng nhưng cách công ty quá xa.'],
+        tran: ['他们的新房子很漂亮。', 'Tāmen de xīn fángzi hěn piàoliang.', 'Căn nhà mới của họ rất đẹp.'] },
+      { word: ['前面', 'qiánmiàn', 'phía trước'],
+        cloze: ['你看，_那个人是不是王老师？', ['前面', '过年', '没意思', '位'], 'Nǐ kàn, ___ nàge rén shì bu shì Wáng lǎoshī?', 'Bạn xem, người phía trước kia có phải cô Vương không?'],
+        tran: ['商店就在前面。', 'Shāngdiàn jiù zài qiánmiàn.', 'Cửa hàng ở ngay phía trước.'] },
+      { word: ['眼睛', 'yǎnjing', 'mắt'],
+        cloze: ['你的_怎么红了？', ['眼睛', '房子', '跳舞', '姓'], 'Nǐ de ___ zěnme hóng le?', 'Mắt bạn sao lại đỏ thế?'],
+        tran: ['她的眼睛很漂亮。', 'Tā de yǎnjing hěn piàoliang.', 'Mắt cô ấy rất đẹp.'] },
+      { word: ['过年', 'guònián', 'ăn Tết, đón năm mới'],
+        cloze: ['今年你在哪儿_？', ['过年', '位', '没意思', '前面'], 'Jīnnián nǐ zài nǎr ___?', 'Năm nay bạn ăn Tết ở đâu?'],
+        tran: ['我们都回家过年。', 'Wǒmen dōu huí jiā guònián.', 'Chúng tôi đều về nhà ăn Tết.'] },
+      { word: ['跳舞', 'tiàowǔ', 'nhảy múa, khiêu vũ'],
+        cloze: ['她唱歌唱得好，_也跳得很好。', ['跳舞', '眼睛', '房子', '姓'], 'Tā chàng gē chàng de hǎo, ___ yě tiào de hěn hǎo.', 'Cô ấy hát hay, nhảy cũng rất đẹp.'],
+        tran: ['你会跳舞吗？', 'Nǐ huì tiàowǔ ma?', 'Bạn có biết nhảy không?'] },
+      { word: ['位', 'wèi', 'vị (lượng từ lịch sự dùng cho người)'],
+        cloze: ['那_老师教我们中文。', ['位', '过年', '包', '没意思'], 'Nà ___ lǎoshī jiāo wǒmen Zhōngwén.', 'Vị giáo viên kia dạy chúng tôi tiếng Trung.'],
+        tran: ['这位是我的老师。', 'Zhè wèi shì wǒ de lǎoshī.', 'Vị này là giáo viên của tôi.'] },
+      { word: ['姓', 'xìng', 'họ, mang họ'],
+        cloze: ['请问，您_什么？', ['姓', '眼睛', '房子', '跳舞'], 'Qǐngwèn, nín ___ shénme?', 'Xin hỏi, ngài họ gì?'],
+        tran: ['我的老师姓李。', 'Wǒ de lǎoshī xìng Lǐ.', 'Giáo viên của tôi họ Lý.'] },
+      { word: ['没意思', 'méi yìsi', 'chán, không thú vị'],
+        cloze: ['一个人看电影_，我们一起去吧。', ['没意思', '过年', '前面', '位'], 'Yí ge rén kàn diànyǐng ___, wǒmen yìqǐ qù ba.', 'Xem phim một mình chán lắm, chúng ta cùng đi đi.'],
+        tran: ['这本书没意思。', 'Zhè běn shū méi yìsi.', 'Quyển sách này chán lắm.'] },
+      { word: ['小孩儿', 'xiǎoháir', 'trẻ con, em bé'],
+        cloze: ['那个_在找妈妈呢。', ['小孩儿', '房子', '眼睛', '跳舞'], 'Nàge ___ zài zhǎo māma ne.', 'Đứa bé kia đang tìm mẹ.'],
+        tran: ['小孩儿都爱吃蛋糕。', 'Xiǎoháir dōu ài chī dàngāo.', 'Trẻ con đều thích ăn bánh kem.'] }
     ]
   },
   1: {
@@ -1548,6 +1580,87 @@ window.hsk2Extra = {
         ['医生说，_不舒服的时候别看手机。', ['眼睛', '房子', '跳舞', '姓'], 'Yīshēng shuō, ___ bù shūfu de shíhou bié kàn shǒujī.', 'Bác sĩ nói, lúc mắt khó chịu thì đừng xem điện thoại.'],
         ['他们几个人一边唱歌，一边_，非常高兴。', ['跳舞', '眼睛', '房子', '姓'], 'Tāmen jǐ ge rén yìbiān chàng gē, yìbiān ___, fēicháng gāoxìng.', 'Mấy người họ vừa hát vừa nhảy, vui lắm.'],
         ['我家楼下住着一个_，她叫小花。', ['女孩儿', '眼睛', '房子', '跳舞'], 'Wǒ jiā lóuxià zhù zhe yí ge ___, tā jiào Xiǎohuā.', 'Dưới nhà tôi có một cô bé sống, tên là Tiểu Hoa.']
+      ]
+    }
+  },
+  15: {
+    1: {
+      tran: [
+        ['请写上你的姓名。', 'Qǐng xiě shang nǐ de xìngmíng.', 'Hãy viết họ tên của bạn vào.'],
+        ['门票多少钱一张？', 'Ménpiào duōshao qián yì zhāng?', 'Vé vào cửa bao nhiêu tiền một tấm?'],
+        ['我还没出过国。', 'Wǒ hái méi chū guo guó.', 'Tôi vẫn chưa từng ra nước ngoài.']
+      ],
+      cloze: [],
+      order: [
+        ['你 可以 再说 一次 吗', 'nǐ|kěyǐ|zài shuō|yí cì|ma', '？'],
+        ['他 是 我的 高中 老师', 'tā|shì|wǒ de|gāozhōng|lǎoshī', '。']
+      ],
+      ttran: [
+        ['我想出国学习。', 'Wǒ xiǎng chūguó xuéxí.', 'Tôi muốn ra nước ngoài học.'],
+        ['妈妈出门了。', 'Māma chūmén le.', 'Mẹ ra ngoài rồi.'],
+        ['这条路很长。', 'Zhè tiáo lù hěn cháng.', 'Con đường này rất dài.'],
+        ['她是我的高中同学。', 'Tā shì wǒ de gāozhōng tóngxué.', 'Cô ấy là bạn học cấp ba của tôi.'],
+        ['我想再去一次北京。', 'Wǒ xiǎng zài qù yí cì Běijīng.', 'Tôi muốn đi Bắc Kinh thêm một lần nữa.'],
+        ['你买门票了吗？', 'Nǐ mǎi ménpiào le ma?', 'Bạn mua vé vào cửa chưa?'],
+        ['我弟弟在上高中。', 'Wǒ dìdi zài shàng gāozhōng.', 'Em trai tôi đang học cấp ba.'],
+        ['你几点出门？', 'Nǐ jǐ diǎn chūmén?', 'Mấy giờ bạn ra khỏi nhà?'],
+        ['这里不用写姓名。', 'Zhèlǐ búyòng xiě xìngmíng.', 'Ở đây không cần viết họ tên.'],
+        ['门票太贵了。', 'Ménpiào tài guì le.', 'Vé vào cửa đắt quá.'],
+        ['他出国工作了。', 'Tā chūguó gōngzuò le.', 'Anh ấy ra nước ngoài làm việc rồi.'],
+        ['考试快要开始了。', 'Kǎoshì kuàiyào kāishǐ le.', 'Sắp bắt đầu thi rồi.']
+      ],
+      tcloze: [
+        ['同学们，做题以前别忘了写_。', ['姓名', '出国', '门票', '路'], 'Tóngxuémen, zuò tí yǐqián bié wàng le xiě ___.', 'Các em, trước khi làm bài đừng quên viết họ tên.'],
+        ['我哥哥去年_了，现在在外国工作。', ['出国', '高中', '姓名', '门票'], 'Wǒ gēge qùnián ___ le, xiànzài zài wàiguó gōngzuò.', 'Anh trai tôi năm ngoái ra nước ngoài rồi, bây giờ đang làm việc ở nước ngoài.'],
+        ['没有_不能进去，我们去买两张吧。', ['门票', '姓名', '高中', '路'], 'Méiyǒu ___ bù néng jìnqu, wǒmen qù mǎi liǎng zhāng ba.', 'Không có vé thì không được vào, chúng ta đi mua hai tấm đi.'],
+        ['我上_的时候，每天都要学习到晚上十点。', ['高中', '出国', '门票', '路'], 'Wǒ shàng ___ de shíhou, měi tiān dōu yào xuéxí dào wǎnshang shí diǎn.', 'Hồi tôi học cấp ba, ngày nào cũng phải học đến mười giờ tối.'],
+        ['外面下着大雨呢，今天别_了。', ['出门', '姓名', '门票', '高中'], 'Wàimiàn xià zhe dàyǔ ne, jīntiān bié ___ le.', 'Bên ngoài đang mưa to, hôm nay đừng ra ngoài nữa.'],
+        ['请问，去医院走哪条_？', ['路', '门票', '姓名', '高中'], 'Qǐngwèn, qù yīyuàn zǒu nǎ tiáo ___?', 'Xin hỏi, đến bệnh viện thì đi đường nào?'],
+        ['他们俩从_开始就是好朋友。', ['高中', '门票', '出门', '路'], 'Tāmen liǎ cóng ___ kāishǐ jiù shì hǎo péngyou.', 'Hai người họ là bạn thân từ hồi cấp ba.'],
+        ['爸爸早上七点就_上班了。', ['出门', '姓名', '门票', '高中'], 'Bàba zǎoshang qī diǎn jiù ___ shàngbān le.', 'Bố bảy giờ sáng đã ra khỏi nhà đi làm rồi.']
+      ]
+    },
+    2: {
+      tran: [
+        ['机场离这儿很远。', 'Jīchǎng lí zhèr hěn yuǎn.', 'Sân bay cách đây rất xa.'],
+        ['我买好机票了。', 'Wǒ mǎi hǎo jīpiào le.', 'Tôi mua xong vé máy bay rồi.'],
+        ['外面好像下雨了。', 'Wàimiàn hǎoxiàng xià yǔ le.', 'Hình như bên ngoài mưa rồi.']
+      ],
+      cloze: [
+        ['你看，一只小_飞进来了。', ['鸟', '机票', '机场', '飞'], 'Nǐ kàn, yì zhī xiǎo___ fēi jìnlai le.', 'Bạn xem, một chú chim nhỏ bay vào rồi.'],
+        ['我_在哪儿见过他。', ['好像', '机票', '机场', '鸟'], 'Wǒ ___ zài nǎr jiàn guo tā.', 'Hình như tôi đã gặp anh ấy ở đâu rồi.'],
+        ['明天我要去_送一个朋友，她要回国了。', ['机场', '机票', '好像', '飞'], 'Míngtiān wǒ yào qù ___ sòng yí ge péngyou, tā yào huí guó le.', 'Ngày mai tôi sẽ ra sân bay tiễn một người bạn, cô ấy sắp về nước.']
+      ],
+      order: [
+        ['我 已经 买好 去北京的 机票 了', 'wǒ|yǐjīng|mǎi hǎo|qù Běijīng de|jīpiào|le', '。'],
+        ['我 好像 在哪儿 见过 她', 'wǒ|hǎoxiàng|zài nǎr|jiàn guo|tā', '。'],
+        ['我们 有 两年 没 见面 了', 'wǒmen|yǒu|liǎng nián|méi|jiànmiàn|le', '。']
+      ],
+      ttran: [
+        ['机票比火车票贵。', 'Jīpiào bǐ huǒchēpiào guì.', 'Vé máy bay đắt hơn vé tàu hoả.'],
+        ['机场里人很多。', 'Jīchǎng li rén hěn duō.', 'Trong sân bay rất đông người.'],
+        ['小鸟飞走了。', 'Xiǎoniǎo fēi zǒu le.', 'Chú chim nhỏ bay đi rồi.'],
+        ['他好像生病了。', 'Tā hǎoxiàng shēngbìng le.', 'Hình như anh ấy bị ốm rồi.'],
+        ['你买机票了吗？', 'Nǐ mǎi jīpiào le ma?', 'Bạn mua vé máy bay chưa?'],
+        ['我到机场了。', 'Wǒ dào jīchǎng le.', 'Tôi đến sân bay rồi.'],
+        ['这只鸟真漂亮。', 'Zhè zhī niǎo zhēn piàoliang.', 'Con chim này đẹp thật.'],
+        ['我一年没回家了。', 'Wǒ yì nián méi huí jiā le.', 'Tôi một năm không về nhà rồi.'],
+        ['他好像不认识我。', 'Tā hǎoxiàng bú rènshi wǒ.', 'Hình như anh ấy không quen tôi.'],
+        ['鸟会飞。', 'Niǎo huì fēi.', 'Chim biết bay.'],
+        ['我有点儿想家。', 'Wǒ yǒudiǎnr xiǎng jiā.', 'Tôi hơi nhớ nhà.'],
+        ['今天的机票很便宜。', 'Jīntiān de jīpiào hěn piányi.', 'Vé máy bay hôm nay rất rẻ.']
+      ],
+      tcloze: [
+        ['我想坐飞机去，你能帮我看看_多少钱吗？', ['机票', '机场', '好像', '鸟'], 'Wǒ xiǎng zuò fēijī qù, nǐ néng bāng wǒ kànkan ___ duōshao qián ma?', 'Tôi muốn đi máy bay, bạn có thể xem giúp tôi vé bao nhiêu tiền không?'],
+        ['他家离_很近，每天都能看见很多飞机。', ['机场', '机票', '好像', '鸟'], 'Tā jiā lí ___ hěn jìn, měi tiān dōu néng kànjiàn hěn duō fēijī.', 'Nhà anh ấy gần sân bay, ngày nào cũng nhìn thấy rất nhiều máy bay.'],
+        ['前面那个人_是我的高中同学。', ['好像', '机票', '机场', '飞'], 'Qiánmiàn nàge rén ___ shì wǒ de gāozhōng tóngxué.', 'Người phía trước kia hình như là bạn học cấp ba của tôi.'],
+        ['从这里_到北京要三个小时。', ['飞', '鸟', '机票', '机场'], 'Cóng zhèlǐ ___ dào Běijīng yào sān ge xiǎoshí.', 'Từ đây bay đến Bắc Kinh mất ba tiếng.'],
+        ['你听，外面有只_在唱歌呢。', ['鸟', '机票', '机场', '飞'], 'Nǐ tīng, wàimiàn yǒu zhī ___ zài chàng gē ne.', 'Bạn nghe xem, bên ngoài có con chim đang hót kìa.'],
+        ['过年的时候_都很贵，早点儿买吧。', ['机票', '机场', '好像', '鸟'], 'Guònián de shíhou ___ dōu hěn guì, zǎo diǎnr mǎi ba.', 'Dịp Tết vé máy bay rất đắt, mua sớm một chút đi.'],
+        ['你的飞机几点到？我去_等你。', ['机场', '机票', '好像', '鸟'], 'Nǐ de fēijī jǐ diǎn dào? Wǒ qù ___ děng nǐ.', 'Máy bay của bạn mấy giờ đến? Tôi ra sân bay đợi bạn.'],
+        ['天阴了，_要下雨了。', ['好像', '机票', '机场', '飞'], 'Tiān yīn le, ___ yào xià yǔ le.', 'Trời âm u rồi, hình như sắp mưa.'],
+        ['那只小鸟会_了，真好。', ['飞', '鸟', '机票', '机场'], 'Nà zhī xiǎoniǎo huì ___ le, zhēn hǎo.', 'Chú chim nhỏ kia biết bay rồi, hay quá.'],
+        ['孩子说他想和小_一样，飞得高高的。', ['鸟', '飞', '机票', '机场'], 'Háizi shuō tā xiǎng hé xiǎo___ yíyàng, fēi de gāogāo de.', 'Đứa bé nói nó muốn giống như chú chim nhỏ, bay thật cao.']
       ]
     }
   }
