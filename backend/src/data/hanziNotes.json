@@ -92,7 +92,8 @@
     "足": ["zú", "Túc", "cái chân"],
     "长": ["cháng", "Trường", "dài"],
     "饣": ["shí", "Thực", "đồ ăn"],
-    "鱼": ["yú", "Ngư", "con cá"]
+    "鱼": ["yú", "Ngư", "con cá"],
+    "高": ["gāo", "Cao", "cao"]
   },
   "chars": {
     "就": ["尢", "Trái là 京 (kinh đô), phải là 尤. Đến kinh đô là thấy ngay “chính là” đây.", [8, 9, 10, 11]],
@@ -258,6 +259,21 @@
     "长": ["长", "Hình người có mái tóc dài bay trong gió: dài."],
     "饭": ["饣", "Trái là 饣 (đồ ăn), phải là 反: thấy 饣 là biết món ăn, 反 fǎn cho âm đọc fàn."],
     "馆": ["饣", "Trái là 饣 (đồ ăn), phải là 官 (ông quan): nơi các quan đến ăn là quán."],
-    "鱼": ["鱼", "Trên như đầu cá, giữa là 田 như vảy cá, nét ngang dưới là đuôi: con cá."]
+    "鱼": ["鱼", "Trên như đầu cá, giữa là 田 như vảy cá, nét ngang dưới là đuôi: con cá."],
+    "个": ["人", "Trên là 人 (người), dưới là một nét sổ thẳng: đếm từng người một, từng cái một.", [0, 1]],
+    "口": ["口", "Hình cái miệng mở ra: miệng, cửa ra vào."],
+    "周": ["口", "Khung ngoài ôm lấy 土 và 口 (miệng) ở trong: đi trọn một vòng là một tuần."],
+    "咖": ["口", "Trái là 口 (miệng), phải là 加 (thêm): uống thêm một ngụm cà phê."],
+    "啡": ["口", "Trái là 口 (miệng), phải là 非: 非 fēi cho đúng âm đọc fēi của 咖啡."],
+    "坏": ["土", "Trái là 土 (đất), phải là 不 (không): đất không còn tốt là hỏng."],
+    "孩": ["子", "Trái là 子 (con), phải là 亥: thấy 子 là biết nói về trẻ con."],
+    "旁": ["方", "Dưới là 方 (phía), trên như mái che: phía ngay bên cạnh."],
+    "样": ["木", "Trái là 木 (gỗ), phải là 羊 (con dê): khắc con dê lên gỗ để làm mẫu, kiểu dáng."],
+    "男": ["田", "Trên là 田 (ruộng), dưới là 力 (sức lực): người dùng sức làm ruộng là đàn ông."],
+    "离": ["亠", "Trên là 亠 như cái mũ, giữa có dấu chéo như ngã rẽ: đội mũ lên đường là rời đi, cách xa.", [0, 1]],
+    "路": ["⻊", "Trái là ⻊ (cái chân), phải là 各 (mỗi người): mỗi người đi một con đường."],
+    "近": ["辶", "Trong là 斤 (cái rìu), ngoài là 辶 (bước đi): cầm rìu đi đốn củi ở chỗ gần."],
+    "门": ["门", "Hình khung cửa có nét chấm như then cài: cái cửa."],
+    "高": ["高", "Hình toà lầu nhiều tầng, trên cùng là mái nhà: cao."]
   }
 }

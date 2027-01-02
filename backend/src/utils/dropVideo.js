@@ -19,7 +19,8 @@ const PAGES = {
   '6f7ec10d-effd-4673-a821-2fe7e6ed0572': 1, // Bài 5
   '2a92ce97-5401-4818-a677-ab794decd8d9': 1, // Bài 6
   '7e90fb4c-1eab-4b2d-af9b-bc1fbab57d69': 1, // Bài 7
-  '80cd6f65-22af-408f-bb8c-dc0fe8c7b9b7': 1 // Bài 8
+  '80cd6f65-22af-408f-bb8c-dc0fe8c7b9b7': 1, // Bài 8
+  '5cdd9d96-6bd6-4cea-a54b-9a5278fb05fe': 1 // Bài 9
 };
 const dropsVideo = (page, version) => !!page && PAGES[page.id] !== undefined && PAGES[page.id] === version;
 
