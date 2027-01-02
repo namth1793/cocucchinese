@@ -6,6 +6,7 @@ const { Transform } = require('stream');
  * và ảnh bìa video không được gửi đi, trình phát đổi sang dùng giọng đọc đó. Video e-h trùng giọng đọc cùng mã,
  * video a-d trùng giọng đọc ở VOICE (giọng đọc mã a-d là bản thu khác, mốc thời gian khác).
  * 4 bài hội thoại a-d trước đây chỉ có danh sách câu, giờ cũng có chữ chạy theo như các bài kể lại.
+ * Mục "Bài giảng" khoá mật khẩu (khoảng 12 MB) cũng tách ra, chỉ tải khi có người nhập đúng mật khẩu.
  *
  * Mỗi bài phải được kiểm tra trước khi thêm vào đây: đủ giọng đọc, khớp mốc từng câu.
  * Ghi kèm phiên bản file: tải file mới lên thì file mới được giữ nguyên.
@@ -42,8 +43,8 @@ const CHAR_TIMES = {
   'z4:12.39': [12.56, 12.76, 12.97, 13.18, 13.39, 13.6, 13.81, 14.02, 14.76, 14.99, 15.23, 15.46, 15.7, 15.94, 16.18, 16.41, 16.65]
 };
 
-const CUTS = ['<script id="pst" type="application/json">', '<script id="vids" type="application/json">'].map((s) => Buffer.from(s));
 const CLOSE = Buffer.from('</script>');
+const DECK = '<script id="deckenc"';
 
 const CSS = '.shp{scroll-margin-top:calc(var(--hh,0px) + 12px)}.shv audio{display:block;width:100%;max-width:640px;height:48px;margin:0 auto}'
   + '@media(min-width:900px){.shp.pres{display:block!important}'
@@ -80,38 +81,62 @@ const PAIRS = [
   ['câu ví dụ lấy từ video thì dùng giọng trong video', 'câu ví dụ lấy từ bài khóa thì dùng giọng đọc bài khóa']
 ].map((pair) => pair.map((s) => Buffer.from(s)));
 
-/** Thay ruột các khối CUTS bằng {} khi dữ liệu chảy qua: phần video không đi tiếp, cũng không nằm lại trong bộ nhớ. */
-function emptyBlocks() {
+/**
+ * Lúc gửi bài: bỏ ruột các khối video, ảnh bìa video và "Bài giảng" khi dữ liệu chảy qua, nên các khối này
+ * không đi tiếp, cũng không nằm lại trong bộ nhớ.
+ * deckUrl: nơi lấy "Bài giảng". Code có sẵn trong file chỉ gọi địa chỉ này sau khi mật khẩu đúng.
+ */
+function emptyBlocks(deckUrl) {
+  return scanBlocks([
+    { mark: '<script id="pst"', body: '{}' },
+    { mark: '<script id="vids"', body: '{}' },
+    ...(deckUrl ? [{ mark: DECK, body: '', attr: ` data-src="${deckUrl}"` }] : [])
+  ]);
+}
+/** Ngược lại: chỉ lấy ruột khối "Bài giảng" (vẫn ở dạng mã hoá). */
+const deckOnly = () => scanBlocks([{ mark: DECK, body: '' }], true);
+
+function scanBlocks(blocks, takeBody = false) {
+  const marks = blocks.map((b) => ({ ...b, mark: Buffer.from(b.mark) }));
+  const keepMax = Math.max(...marks.map((b) => b.mark.length)) - 1;
   let tail = Buffer.alloc(0);
   let inside = false;
-  const keepMax = Math.max(...CUTS.map((c) => c.length)) - 1;
   return new Transform({
     transform(chunk, enc, cb) {
       let buf = tail.length ? Buffer.concat([tail, chunk]) : chunk;
       const out = [];
+      const pass = (b) => { if (!takeBody) out.push(b); };
       for (;;) {
         if (inside) {
           const end = buf.indexOf(CLOSE);
-          if (end < 0) { buf = buf.subarray(Math.max(0, buf.length - CLOSE.length + 1)); break; }
-          buf = buf.subarray(end);
+          const upTo = end < 0 ? Math.max(0, buf.length - CLOSE.length + 1) : end;
+          if (takeBody) out.push(buf.subarray(0, upTo));
+          buf = buf.subarray(upTo);
+          if (end < 0) break;
           inside = false;
         }
-        const next = CUTS.map((c) => [buf.indexOf(c), c.length]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0])[0];
+        const next = marks.map((b) => ({ ...b, at: buf.indexOf(b.mark) })).filter((b) => b.at >= 0).sort((x, y) => x.at - y.at)[0];
         if (!next) {
           const keep = Math.min(buf.length, keepMax);
-          out.push(buf.subarray(0, buf.length - keep));
+          pass(buf.subarray(0, buf.length - keep));
           buf = buf.subarray(buf.length - keep);
           break;
         }
-        out.push(buf.subarray(0, next[0] + next[1]), Buffer.from('{}'));
-        buf = buf.subarray(next[0] + next[1]);
+        const attrs = next.at + next.mark.length;
+        const open = buf.indexOf('>', attrs);
+        if (open < 0) { pass(buf.subarray(0, next.at)); buf = buf.subarray(next.at); break; } // chờ hết thẻ mở
+        pass(buf.subarray(0, attrs));
+        pass(Buffer.from(next.attr || ''));
+        pass(buf.subarray(attrs, open + 1));
+        pass(Buffer.from(next.body));
+        buf = buf.subarray(open + 1);
         inside = true;
       }
       tail = Buffer.from(buf);
       cb(null, Buffer.concat(out));
     },
-    flush(cb) { cb(null, tail); }
+    flush(cb) { cb(null, takeBody ? null : tail); }
   });
 }
 
-module.exports = { dropsVideo, emptyBlocks, PAIRS };
+module.exports = { dropsVideo, emptyBlocks, deckOnly, PAIRS };

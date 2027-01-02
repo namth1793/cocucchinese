@@ -1,6 +1,6 @@
 const express = require('express');
 const fs = require('fs');
-const { Readable } = require('stream');
+const { Readable, pipeline } = require('stream');
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const db = require('../db');
@@ -15,6 +15,7 @@ const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
 const { limitOf, lockExamSet } = require('../utils/examSetLock');
 const { exposeState } = require('../utils/exposeState');
+const { dropsVideo, deckOnly } = require('../utils/dropVideo');
 const { grammarTail } = require('../utils/grammarLayout');
 const seoWriter = require('../services/lessonSeoWriter');
 const { autoCoverLater } = require('../services/lessonCover');
@@ -222,7 +223,27 @@ router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
     }
     return streamHtml(res, exposeState(Readable.from([Buffer.from(set.html, 'utf8')]), page), head + file.head + set.head);
   }
-  return streamHtml(res, exposeState(file.stream, page, file.version), head + file.head, { tail: await grammarTail(page, file.version) });
+  // Mã riêng cho mục "Bài giảng": giáo viên có thể mở bài từ sáng, chiều mới nhập mật khẩu.
+  const deckUrl = `deck?t=${jwt.sign({ deckOf: page.id, v: file.version }, JWT_SECRET, { expiresIn: '24h' })}`;
+  return streamHtml(res, exposeState(file.stream, page, file.version, deckUrl), head + file.head, { tail: await grammarTail(page, file.version) });
+}));
+
+// Mục "Bài giảng" của bài đã tách phần này ra (dropVideo.js). Nội dung gửi đi vẫn mã hoá, file tự giải mã bằng mật khẩu.
+router.get('/:id/deck', asyncHandler(async (req, res) => {
+  let claims;
+  try {
+    claims = jwt.verify(String(req.query.t || ''), JWT_SECRET);
+  } catch (e) {
+    return res.status(401).send('Liên kết đã hết hạn, vui lòng tải lại trang.');
+  }
+  const page = await db.find('htmlPages', req.params.id);
+  if (!page || !page.fileKey || claims.deckOf !== page.id || !dropsVideo(page, claims.v)) return res.status(404).send('Không tìm thấy bài giảng.');
+  const file = await pageVersions.open(page, null, { ban: claims.v });
+  if (!file) return res.status(404).send('Không tìm thấy bài giảng.');
+  if (file.version !== claims.v) { file.stream.destroy(); return res.status(404).send('Bài học đã có bản mới, vui lòng tải lại trang.'); }
+  // Khung bài học có thể không mang tên miền nào (sandbox) nên trình duyệt coi đây là tải từ trang khác.
+  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store, private', 'Access-Control-Allow-Origin': '*' });
+  return pipeline(file.stream, deckOnly(), res, () => {});
 }));
 
 // Lưu dữ liệu file bài học tự ghi (gửi từ trang xem bài học, xem HtmlLesson.jsx).

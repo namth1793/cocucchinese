@@ -159,9 +159,10 @@ function fixHead(page) {
   });
 }
 
-/** page: bản ghi của file bài học, để biết file nào giữ nguyên màu. version: bản đang gửi (người làm dở có thể đang mở bản cũ). */
-function exposeState(source, page, version) {
-  const noVideo = dropsVideo(page, version) ? [emptyBlocks(), replaceAll(NO_VIDEO)] : [];
+/** page: bản ghi của file bài học, để biết file nào giữ nguyên màu. version: bản đang gửi (người làm dở có thể đang mở bản cũ).
+ * deckUrl: nơi lấy riêng mục "Bài giảng" (dropVideo.js). */
+function exposeState(source, page, version, deckUrl) {
+  const noVideo = dropsVideo(page, version) ? [emptyBlocks(deckUrl), replaceAll(NO_VIDEO)] : [];
   const steps = [fixHead(page), ...noVideo, ...EDITS.map(replaceFirst), replaceAll(BRAND)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
