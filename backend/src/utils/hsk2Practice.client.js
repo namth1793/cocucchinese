@@ -21,7 +21,7 @@
     { id: 'match', name: 'Ghép từ', skill: 'Đọc', draw: function () { vMatch(); } }
   ];
   var SIZE = { lis: 15, cloze: 8, tf: 15, order: 6, match: 6 }; // Nghe 15, Dịch 15, Đọc 20
-  var TEST = { lis: 2, read: 8, type: 7, tran: 8 }; // Kiểm tra 25 câu: Nghe 9, Dịch 8, Đọc 8
+  var TEST = { lis: 2, read: 4, type: 1, tran: 3 }; // Kiểm tra 10 câu mỗi phần: Nghe 3, Dịch 3, Đọc 4
   var step = function (id) { return STEPS.filter(function (s) { return s.id === id; })[0]; };
   var all = function () { return STEPS.map(function (s) { return s.id; }); };
 

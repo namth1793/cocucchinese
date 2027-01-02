@@ -101,6 +101,10 @@ const PAIRS = [
   ['Nghe và gõ lại (10 câu)', 'Nghe và gõ lại (${tp.A.length} câu)'],
   ['Dịch sang tiếng Trung (5 câu)', 'Dịch sang tiếng Trung (${tp.B.length} câu)'],
   ['CÂU ${i+11}', 'CÂU ${i+1+tp.A.length}'],
+  // Điểm cao nhất tính cả bài Kiểm tra; ghi tên mới vì số cũ là của bài 10 câu trắc nghiệm.
+  ["const best=store('best'),N=", "const best=store('bestAll'),N="],
+  ['<b>${best}/${N}</b>', '<b>${best}</b>'],
+  ["if(!best||n>best)store('best',n);", "{const all=n+(tp&&tp.done?tp.sc:0);if(!best||all>best)store('bestAll',all);}"],
   ['total+=sc;rec(tag,sc===1);', 'total+=sc;q.sc=sc;rec(tag,sc===1);'],
   ['<div class="big">${n}/${N}</div><p>${msg}</p>${tp&&tp.done?`<p style="font-weight:800;color:#1d4ed8">Nghe gõ & Dịch: ${tp.sc}/15 · Tổng: ${n+tp.sc}/${N+15}</p>`:\'\'}',
     '<div class="big">${tp&&tp.done?`${n+tp.sc}/${N+tp.A.length+tp.B.length}`:`${n}/${N}`}</div>${window.__hskSkills?window.__hskSkills():`<p>${msg}</p>`}']
