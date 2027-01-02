@@ -1,0 +1,183 @@
+{
+ "rad": {
+  "又": ["yòu", "Hựu", "bàn tay phải"],
+  "斗": ["dǒu", "Đẩu", "cái đấu đong gạo"],
+  "石": ["shí", "Thạch", "đá"],
+  "马": ["mǎ", "Mã", "con ngựa"],
+  "用": ["yòng", "Dụng", "dùng"],
+  "弓": ["gōng", "Cung", "cái cung"],
+  "十": ["shí", "Thập", "số mười"]
+ },
+ "chars": {
+  "菜": ["艹", "Trên là 艹 (cỏ), dưới là 采 (hái): hái cây cỏ về nấu thành món ăn."],
+  "单": ["十", "Trên có hai chấm, giữa là 日, dưới là 十: tờ đơn có các ô kẻ ngang dọc.", [6, 7]],
+  "又": ["又", "Chữ vẽ bàn tay phải đưa ra lần nữa: lại, vừa.", [0, 1]],
+  "饿": ["饣", "Trái là 饣 (đồ ăn), phải là 我 (tôi): tôi cần đồ ăn vì tôi đói."],
+  "渴": ["氵", "Trái là 氵 (nước), phải là 曷 (hé, gợi âm): khát thì cần nước. Đừng nhầm với 喝 (uống) có 口."],
+  "饮": ["饣", "Trái là 饣 (đồ ăn), phải là 欠 (há miệng): há miệng ra uống."],
+  "料": ["斗", "Trái là 米 (gạo), phải là 斗 (cái đấu): đong gạo làm nguyên liệu."],
+  "久": ["丿", "Ba nét như một người bị níu chân lại phía sau: đứng mãi, rất lâu.", [0]],
+  "务": ["力", "Trên là 夂, dưới là 力 (sức lực): bỏ sức ra làm việc.", [3, 4]],
+  "员": ["口", "Trên là 口 (miệng), dưới là 贝 (tiền): người làm việc nhận lương để nuôi miệng ăn."],
+  "双": ["又", "Hai chữ 又 (bàn tay) đứng cạnh nhau: hai tay thành một đôi."],
+  "筷": ["⺮", "Trên là ⺮ (tre), dưới là 快 (kuài, chỉ âm đọc): đôi đũa làm bằng tre."],
+  "勺": ["勹", "Nét bao 勹 là cái thìa, nét chấm bên trong là thức ăn múc được."],
+  "碗": ["石", "Trái là 石 (đá), phải là 宛 (wǎn, chỉ âm đọc): ngày xưa bát làm bằng đá."],
+  "马": ["马", "Chữ vẽ con ngựa: có đầu, lưng, nét ngang là chân đang chạy.", [0, 1, 2]],
+  "热": ["灬", "Trên là 执, dưới là 灬 (lửa): có lửa đốt bên dưới nên nóng."],
+  "尝": ["小", "Trên là ba nét của 小 và mái che, dưới là 云 (mây): nếm miếng nhỏ thấy ngon như lên mây.", [0, 1, 2]],
+  "用": ["用", "Chữ vẽ cái thùng có quai và các đai ngang, là đồ dùng hằng ngày.", [0, 1, 2, 3, 4]],
+  "鸡": ["鸟", "Trái là 又, phải là 鸟 (con chim): con gà cũng thuộc loài chim."],
+  "张": ["弓", "Trái là 弓 (cái cung), phải là 长 (zhǎng, gợi âm): giương cung mở rộng ra. Lượng từ cho vật có mặt phẳng."],
+  "选": ["辶", "Trong là 先 (trước), ngoài là 辶 (bước đi): đi đến trước thì được chọn trước."],
+  "卖": ["十", "Trên là 十, dưới là 买 (mua): thêm 十 lên chữ “mua” thì thành “bán”."],
+  "方": ["方", "Một chấm trên nét ngang, dưới như 万 (vạn): muôn vạn phương hướng.", [0, 1, 2, 3]],
+  "便": ["亻", "Trái là 亻 (người), phải là 更: con người sửa đổi đồ vật cho tiện dùng."],
+  "只": ["口", "Trên là 口 (miệng), dưới là 八 (số tám): tám người mà chỉ có một cái miệng nói."],
+  "简": ["⺮", "Trên là ⺮ (tre), dưới là 间 (jiān, gợi âm): ngày xưa viết chữ lên thẻ tre nên phải viết đơn giản."]
+ },
+ "old": [
+  {
+   "word": ["菜单", "càidān", "thực đơn"],
+   "cloze": ["这个饭馆的_上写着三十多个菜。", ["菜单", "筷子", "勺子", "服务"], "Zhège fànguǎn de ___ shang xiězhe sānshí duō ge cài.", "Trên thực đơn của nhà hàng này có ghi hơn ba mươi món."],
+   "tran": ["服务员，请给我菜单。", "Fúwùyuán, qǐng gěi wǒ càidān.", "Phục vụ ơi, cho tôi xin thực đơn.", ["服务员，请给我看看菜单。", "服务员，给我菜单。", "服务员，请给我一下菜单。", "服务员，给我一下菜单。"]]
+  },
+  {
+   "word": ["饿", "è", "đói"],
+   "cloze": ["我_了，家里有什么吃的吗？", ["饿", "选", "记", "双"], "Wǒ ___ le, jiāli yǒu shénme chī de ma?", "Tôi đói rồi, trong nhà có gì ăn không?"],
+   "tran": ["我饿了，我们去吃饭吧。", "Wǒ è le, wǒmen qù chī fàn ba.", "Tôi đói rồi, chúng ta đi ăn cơm đi.", ["我饿了，去吃饭吧。", "我饿了，我们吃饭去吧。", "我饿了，咱们去吃饭吧。"]]
+  },
+  {
+   "word": ["渴", "kě", "khát"],
+   "cloze": ["我太_了，想喝一大杯水。", ["渴", "方便", "热情", "简单"], "Wǒ tài ___ le, xiǎng hē yí dà bēi shuǐ.", "Tôi khát quá, muốn uống một cốc nước to."],
+   "tran": ["你渴了吗？我去买水。", "Nǐ kě le ma? Wǒ qù mǎi shuǐ.", "Bạn khát chưa? Tôi đi mua nước.", ["你渴吗？我去买水。", "你渴了没有？我去买水。"]]
+  },
+  {
+   "word": ["好久", "hǎojiǔ", "lâu, rất lâu"],
+   "cloze": ["我们_没见了，你现在在哪儿工作？", ["好久", "马上", "不用", "只"], "Wǒmen ___ méi jiàn le, nǐ xiànzài zài nǎr gōngzuò?", "Lâu lắm rồi chúng ta không gặp, bây giờ bạn làm ở đâu?"],
+   "tran": ["我好久没看电影了。", "Wǒ hǎojiǔ méi kàn diànyǐng le.", "Lâu lắm rồi tôi chưa xem phim.", ["我很久没看电影了。", "我好久没有看电影了。", "我很久没有看电影了。"]]
+  },
+  {
+   "word": ["筷子", "kuàizi", "đũa"],
+   "cloze": ["妹妹还不会用_吃饭。", ["筷子", "菜单", "外卖", "饮料"], "Mèimei hái bú huì yòng ___ chī fàn.", "Em gái vẫn chưa biết dùng đũa ăn cơm."],
+   "tran": ["桌子上有两双筷子。", "Zhuōzi shang yǒu liǎng shuāng kuàizi.", "Trên bàn có hai đôi đũa.", ["桌上有两双筷子。"]]
+  },
+  {
+   "word": ["马上", "mǎshàng", "ngay lập tức"],
+   "cloze": ["你等我一下，我_就到。", ["马上", "好久", "不用", "又"], "Nǐ děng wǒ yíxià, wǒ ___ jiù dào.", "Bạn đợi tôi một chút, tôi đến ngay."],
+   "tran": ["电影马上就要开始了。", "Diànyǐng mǎshàng jiù yào kāishǐ le.", "Phim sắp bắt đầu ngay rồi.", ["电影马上要开始了。", "电影马上开始了。", "电影马上就开始了。"]]
+  },
+  {
+   "word": ["热情", "rèqíng", "nhiệt tình"],
+   "cloze": ["这家商店的服务员很_。", ["热情", "方便", "好久", "外卖"], "Zhè jiā shāngdiàn de fúwùyuán hěn ___.", "Nhân viên phục vụ của cửa hàng này rất nhiệt tình."],
+   "tran": ["他们对我非常热情。", "Tāmen duì wǒ fēicháng rèqíng.", "Họ rất nhiệt tình với tôi.", ["他们对我很热情。"]]
+  },
+  {
+   "word": ["用", "yòng", "dùng"],
+   "cloze": ["我可以_一下你的手机吗？", ["用", "尝", "饿", "渴"], "Wǒ kěyǐ ___ yíxià nǐ de shǒujī ma?", "Tôi có thể dùng điện thoại của bạn một chút không?"],
+   "tran": ["我用手机学习中文。", "Wǒ yòng shǒujī xuéxí Zhōngwén.", "Tôi dùng điện thoại để học tiếng Trung.", ["我用手机学中文。", "我用手机学习汉语。", "我用手机学汉语。"]]
+  },
+  {
+   "word": ["选", "xuǎn", "chọn"],
+   "cloze": ["这两件衣服都很好看，我不知道_哪件。", ["选", "尝", "饿", "接"], "Zhè liǎng jiàn yīfu dōu hěn hǎokàn, wǒ bù zhīdào ___ nǎ jiàn.", "Hai bộ quần áo này đều rất đẹp, tôi không biết chọn bộ nào."],
+   "tran": ["你帮我选一个吧。", "Nǐ bāng wǒ xuǎn yí ge ba.", "Bạn chọn giúp tôi một cái đi.", ["帮我选一个吧。", "你给我选一个吧。", "你帮我选个吧。"]]
+  },
+  {
+   "word": ["方便", "fāngbiàn", "thuận tiện"],
+   "cloze": ["我家门口就有公交车站，上班很_。", ["方便", "热情", "客气", "好久"], "Wǒ jiā ménkǒu jiù yǒu gōngjiāo chēzhàn, shàngbān hěn ___.", "Ngay cửa nhà tôi có trạm xe buýt, đi làm rất tiện."],
+   "tran": ["坐地铁去学校很方便。", "Zuò dìtiě qù xuéxiào hěn fāngbiàn.", "Đi tàu điện ngầm đến trường rất tiện.", ["坐地铁去学校非常方便。", "坐地铁到学校很方便。"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["妈妈做的菜又好看又好吃。", "Māma zuò de cài yòu hǎokàn yòu hǎochī.", "Món mẹ nấu vừa đẹp mắt vừa ngon.", ["妈妈做的菜又漂亮又好吃。", "妈妈做的饭又好看又好吃。"]],
+   ["服务员，我要一双筷子。", "Fúwùyuán, wǒ yào yì shuāng kuàizi.", "Phục vụ ơi, tôi muốn lấy một đôi đũa.", ["服务员，我想要一双筷子。", "服务员，请给我一双筷子。", "服务员，给我一双筷子。"]],
+   ["别客气，多吃点儿。", "Bié kèqi, duō chī diǎnr.", "Đừng khách sáo, ăn nhiều một chút.", ["不要客气，多吃点儿。", "别客气，多吃一点儿。", "不用客气，多吃点儿。"]],
+   ["我马上去给你买饮料。", "Wǒ mǎshàng qù gěi nǐ mǎi yǐnliào.", "Tôi đi mua đồ uống cho bạn ngay.", ["我马上给你买饮料。", "我马上给你去买饮料。"]]
+  ],
+  "cloze": [
+   ["我又_又累，想马上吃饭。", ["饿", "方便", "热情", "简单"], "Wǒ yòu ___ yòu lèi, xiǎng mǎshàng chī fàn.", "Tôi vừa đói vừa mệt, muốn ăn cơm ngay."],
+   ["这里的_又便宜又好喝，我们经常来。", ["饮料", "菜单", "筷子", "碗"], "Zhèlǐ de ___ yòu piányi yòu hǎohē, wǒmen jīngcháng lái.", "Đồ uống ở đây vừa rẻ vừa ngon, chúng tôi hay đến."],
+   ["爸爸买了十_新筷子。", ["双", "张", "米", "次"], "Bàba mǎile shí ___ xīn kuàizi.", "Bố mua mười đôi đũa mới."],
+   ["这是我自己做的蛋糕，你_一下吧。", ["尝", "饿", "接", "渴"], "Zhè shì wǒ zìjǐ zuò de dàngāo, nǐ ___ yíxià ba.", "Đây là bánh kem tôi tự làm, bạn nếm thử đi."]
+  ],
+  "order": [
+   ["服务员 给我们 拿了 两双 新筷子", "Fúwùyuán|gěi wǒmen|nále|liǎng shuāng|xīn kuàizi", "。", "Người phục vụ lấy cho chúng tôi hai đôi đũa mới."],
+   ["他们 好久 没 出去 旅游 了", "Tāmen|hǎojiǔ|méi|chūqu|lǚyóu|le", "。", "Lâu lắm rồi họ chưa đi du lịch."],
+   ["你 快 来 尝 一下 吧", "Nǐ|kuài|lái|cháng|yíxià|ba", "。", "Bạn mau đến nếm thử một chút đi."],
+   ["这儿的 饮料 比 外面 贵 两块钱", "Zhèr de|yǐnliào|bǐ|wàimiàn|guì|liǎng kuài qián", "。", "Đồ uống ở đây đắt hơn bên ngoài hai tệ."]
+  ],
+  "ttran": [
+   ["这个饮料又便宜又好喝。", "Zhège yǐnliào yòu piányi yòu hǎohē.", "Đồ uống này vừa rẻ vừa ngon.", ["这饮料又便宜又好喝。"]],
+   ["我好久没回家了。", "Wǒ hǎojiǔ méi huí jiā le.", "Lâu lắm rồi tôi chưa về nhà.", ["我很久没回家了。", "我好久没有回家了。", "我很久没有回家了。"]],
+   ["你尝一下这个菜吧。", "Nǐ cháng yíxià zhège cài ba.", "Bạn nếm thử món này đi.", ["你尝尝这个菜吧。", "你尝尝这个菜。", "你尝一下这个菜。", "这个菜你尝一下吧。", "这个菜你尝尝吧。"]],
+   ["他对每个人都很热情。", "Tā duì měi ge rén dōu hěn rèqíng.", "Anh ấy rất nhiệt tình với tất cả mọi người.", ["他对大家都很热情。", "他对大家很热情。", "他对谁都很热情。", "他对每个人都非常热情。"]],
+   ["这个房间又小又黑。", "Zhège fángjiān yòu xiǎo yòu hēi.", "Căn phòng này vừa nhỏ vừa tối.", ["这间房间又小又黑。", "这个房间又黑又小。"]],
+   ["我记住你的名字了。", "Wǒ jìzhù nǐ de míngzi le.", "Tôi nhớ được tên của bạn rồi.", ["我已经记住你的名字了。", "我记住了你的名字。", "你的名字我记住了。"]],
+   ["这里的服务非常好。", "Zhèlǐ de fúwù fēicháng hǎo.", "Dịch vụ phục vụ ở đây rất tốt.", ["这儿的服务非常好。", "这里的服务很好。", "这儿的服务很好。"]],
+   ["桌子上有三个碗。", "Zhuōzi shang yǒu sān ge wǎn.", "Trên bàn có ba cái bát.", ["桌上有三个碗。"]],
+   ["他渴了，想喝水。", "Tā kě le, xiǎng hē shuǐ.", "Anh ấy khát rồi, muốn uống nước.", ["他渴了，要喝水。", "他渴了，想喝点儿水。"]],
+   ["这个勺子太大了。", "Zhège sháozi tài dà le.", "Cái thìa này to quá.", ["这勺子太大了。"]],
+   ["我什么都不想喝。", "Wǒ shénme dōu bù xiǎng hē.", "Tôi không muốn uống gì cả.", ["我什么也不想喝。"]],
+   ["他哪儿都没去过。", "Tā nǎr dōu méi qùguo.", "Anh ấy chưa từng đi đâu cả.", ["他哪儿也没去过。", "他哪里都没去过。", "他哪里也没去过。"]],
+   ["我马上回来，等我一下。", "Wǒ mǎshàng huílai, děng wǒ yíxià.", "Tôi quay lại ngay, đợi tôi một chút.", ["我马上就回来，等我一下。", "我马上回来，你等我一下。", "我马上回来，等一下我。"]],
+   ["她又去北京了。", "Tā yòu qù Běijīng le.", "Cô ấy lại đi Bắc Kinh rồi.", ["她又去了北京。", "她又到北京去了。"]]
+  ],
+  "tcloze": [
+   ["这个电影他昨天看了一次，今天_看了一次。", ["又", "再", "不用", "好久"], "Zhège diànyǐng tā zuótiān kànle yí cì, jīntiān ___ kànle yí cì.", "Phim này hôm qua anh ấy xem một lần, hôm nay lại xem một lần nữa."],
+   ["你走了这么远的路，_了吧？喝点儿水吧。", ["渴", "选", "尝", "双"], "Nǐ zǒule zhème yuǎn de lù, ___ le ba? Hē diǎnr shuǐ ba.", "Bạn đi bộ đường xa thế này, khát rồi phải không? Uống chút nước đi."],
+   ["我们是好朋友，你不用这么_。", ["客气", "重要", "方便", "好久"], "Wǒmen shì hǎo péngyou, nǐ búyòng zhème ___.", "Chúng ta là bạn thân, bạn không cần khách sáo thế."],
+   ["他太饿了，吃了两大_米饭。", ["碗", "双", "张", "筷子"], "Tā tài è le, chīle liǎng dà ___ mǐfàn.", "Anh ấy đói quá, ăn hai bát cơm to."],
+   ["给孩子拿一个小_吧，他还不会用筷子。", ["勺子", "菜单", "饮料", "服务员"], "Gěi háizi ná yí ge xiǎo ___ ba, tā hái bú huì yòng kuàizi.", "Lấy cho cháu một cái thìa nhỏ đi, cháu chưa biết dùng đũa."],
+   ["他的生日我又没_住。", ["记", "选", "尝", "接"], "Tā de shēngrì wǒ yòu méi ___zhù.", "Sinh nhật của anh ấy tôi lại không nhớ được."],
+   ["我姐姐是这个饭馆的_，每天工作八个小时。", ["服务员", "服务台", "菜单", "外卖"], "Wǒ jiějie shì zhège fànguǎn de ___, měi tiān gōngzuò bā ge xiǎoshí.", "Chị tôi là nhân viên phục vụ của nhà hàng này, mỗi ngày làm việc tám tiếng."],
+   ["别着急，医生_就来。", ["马上", "好久", "不用", "只"], "Bié zháojí, yīshēng ___ jiù lái.", "Đừng sốt ruột, bác sĩ đến ngay."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["你喜欢哪个就选哪个。", "Nǐ xǐhuan nǎge jiù xuǎn nǎge.", "Bạn thích cái nào thì chọn cái đó.", ["喜欢哪个就选哪个。", "你喜欢哪个，就选哪个吧。", "你喜欢什么就选什么。"]],
+   ["下个月我想再去一次北京。", "Xià ge yuè wǒ xiǎng zài qù yí cì Běijīng.", "Tháng sau tôi muốn đi Bắc Kinh một lần nữa.", ["我下个月想再去一次北京。", "下个月我想再去北京一次。", "我下个月想再去北京一次。", "下个月我还想去一次北京。"]],
+   ["这个菜很简单，我也会做。", "Zhège cài hěn jiǎndān, wǒ yě huì zuò.", "Món này rất đơn giản, tôi cũng biết nấu.", ["这个菜非常简单，我也会做。", "这个菜很简单，我也能做。"]],
+   ["今天不用做饭，我点外卖。", "Jīntiān búyòng zuò fàn, wǒ diǎn wàimài.", "Hôm nay không cần nấu cơm, tôi gọi đồ ăn giao tận nơi.", ["今天不用做饭，我叫外卖。", "今天不用做饭了，我点外卖。"]]
+  ],
+  "cloze": [
+   ["下班太晚了，我们点_吃吧。", ["外卖", "菜单", "筷子", "饮料"], "Xiàbān tài wǎn le, wǒmen diǎn ___ chī ba.", "Tan làm muộn quá, chúng ta gọi đồ ăn giao tận nơi đi."],
+   ["这个手机很_，爷爷也会用。", ["简单", "热情", "饿", "好久"], "Zhège shǒujī hěn ___, yéye yě huì yòng.", "Chiếc điện thoại này rất đơn giản, ông cũng biết dùng."],
+   ["我_了一件白色的，姐姐喜欢红色的。", ["选", "尝", "记", "饿"], "Wǒ ___le yí jiàn báisè de, jiějie xǐhuan hóngsè de.", "Tôi chọn một chiếc màu trắng, chị tôi thích màu đỏ."],
+   ["你_什么做的这个菜？真好吃。", ["用", "尝", "饿", "记"], "Nǐ ___ shénme zuò de zhège cài? Zhēn hǎochī.", "Bạn dùng gì để nấu món này vậy? Ngon thật."]
+  ],
+  "order": [
+   ["他 用 一个月 学会了 游泳", "Tā|yòng|yí ge yuè|xuéhuìle|yóuyǒng", "。", "Anh ấy dùng một tháng để học được bơi."],
+   ["送外卖的 人 马上 就到 楼下", "Sòng wàimài de|rén|mǎshàng|jiù dào|lóuxià", "。", "Người giao đồ ăn sắp đến dưới nhà ngay."],
+   ["她 选了 一条 非常 漂亮的 裤子", "Tā|xuǎnle|yì tiáo|fēicháng|piàoliang de|kùzi", "。", "Cô ấy đã chọn một chiếc quần rất đẹp."],
+   ["这张 菜单上 只 写着 饮料的 名字", "Zhè zhāng|càidān shang|zhǐ|xiězhe|yǐnliào de|míngzi", "。", "Tờ thực đơn này chỉ ghi tên các loại đồ uống."]
+  ],
+  "ttran": [
+   ["我想吃鸡肉，不想吃鱼。", "Wǒ xiǎng chī jīròu, bù xiǎng chī yú.", "Tôi muốn ăn thịt gà, không muốn ăn cá.", []],
+   ["你不用来接我。", "Nǐ búyòng lái jiē wǒ.", "Bạn không cần đến đón tôi.", ["你不用接我。", "你不用来接我了。"]],
+   ["他晚上只喝了一杯茶。", "Tā wǎnshang zhǐ hēle yì bēi chá.", "Buổi tối anh ấy chỉ uống một cốc trà.", ["晚上他只喝了一杯茶。", "晚上他只喝一杯茶。", "他晚上只喝一杯茶。"]],
+   ["我想买一个大蛋糕。", "Wǒ xiǎng mǎi yí ge dà dàngāo.", "Tôi muốn mua một cái bánh kem to.", ["我想买个大蛋糕。", "我要买一个大蛋糕。"]],
+   ["谁有时间谁就去。", "Shéi yǒu shíjiān shéi jiù qù.", "Ai có thời gian thì người đó đi.", ["谁有时间就谁去。"]],
+   ["你想去哪儿就去哪儿。", "Nǐ xiǎng qù nǎr jiù qù nǎr.", "Bạn muốn đi đâu thì đi đó.", ["你想去哪里就去哪里。", "想去哪儿就去哪儿。"]],
+   ["我们什么时候去都可以。", "Wǒmen shénme shíhou qù dōu kěyǐ.", "Chúng ta đi lúc nào cũng được.", ["我们什么时候去都行。", "什么时候去都可以。", "我们什么时候都可以去。"]],
+   ["他上周买了三张票。", "Tā shàng zhōu mǎile sān zhāng piào.", "Tuần trước anh ấy mua ba tấm vé.", ["上周他买了三张票。", "他上个星期买了三张票。", "上个星期他买了三张票。"]],
+   ["我每天用手机听歌。", "Wǒ měi tiān yòng shǒujī tīng gē.", "Hằng ngày tôi dùng điện thoại nghe nhạc.", ["我每天都用手机听歌。", "每天我都用手机听歌。", "我每天用手机听音乐。"]],
+   ["方便面好吃，但是对身体不好。", "Fāngbiànmiàn hǎochī, dànshì duì shēntǐ bù hǎo.", "Mì ăn liền ngon nhưng không tốt cho sức khoẻ.", ["方便面很好吃，但是对身体不好。", "方便面好吃，但对身体不好。"]],
+   ["你已经选好了吗？", "Nǐ yǐjīng xuǎnhǎo le ma?", "Bạn đã chọn xong chưa?", ["你选好了吗？", "你选好了没有？", "你选完了吗？", "你已经选完了吗？"]],
+   ["这个问题很简单。", "Zhège wèntí hěn jiǎndān.", "Câu hỏi này rất đơn giản.", ["这个问题非常简单。"]],
+   ["在网上买东西很方便。", "Zài wǎngshang mǎi dōngxi hěn fāngbiàn.", "Mua đồ trên mạng rất tiện.", ["网上买东西很方便。", "在网上买东西非常方便。", "上网买东西很方便。"]],
+   ["下次我请你吃饭。", "Xià cì wǒ qǐng nǐ chī fàn.", "Lần sau tôi mời bạn ăn cơm.", ["我下次请你吃饭。", "下次我请你吃饭吧。"]]
+  ],
+  "tcloze": [
+   ["桌子上有一_电影票。", ["张", "双", "碗", "米"], "Zhuōzi shang yǒu yì ___ diànyǐng piào.", "Trên bàn có một tấm vé xem phim."],
+   ["我今天太忙了，中午_吃了一个苹果。", ["只", "不用", "好久", "真"], "Wǒ jīntiān tài máng le, zhōngwǔ ___ chīle yí ge píngguǒ.", "Hôm nay tôi bận quá, buổi trưa chỉ ăn một quả táo."],
+   ["明天是星期天，_上班。", ["不用", "好久", "只", "马上"], "Míngtiān shì xīngqītiān, ___ shàngbān.", "Mai là Chủ nhật, không cần đi làm."],
+   ["今天是妹妹的生日，妈妈做了一个大_。", ["蛋糕", "菜单", "外卖", "饮料"], "Jīntiān shì mèimei de shēngrì, māma zuòle yí ge dà ___.", "Hôm nay là sinh nhật em gái, mẹ làm một cái bánh kem to."],
+   ["家里没有菜了，我们吃_吧，几分钟就能做好。", ["方便面", "菜单", "勺子", "饮料"], "Jiāli méiyǒu cài le, wǒmen chī ___ ba, jǐ fēnzhōng jiù néng zuòhǎo.", "Nhà hết đồ ăn rồi, chúng ta ăn mì ăn liền đi, mấy phút là nấu xong."],
+   ["中午我们吃烤_吧。", ["鸡", "碗", "茶", "勺子"], "Zhōngwǔ wǒmen chī kǎo___ ba.", "Buổi trưa chúng ta ăn gà nướng đi."],
+   ["饭馆太远了，去那里吃饭不_。", ["方便", "热情", "客气", "记"], "Fànguǎn tài yuǎn le, qù nàlǐ chī fàn bù ___.", "Nhà hàng xa quá, đến đó ăn không tiện."],
+   ["这次没有时间，我们_再见面吧。", ["下次", "上次", "好久", "有时"], "Zhè cì méiyǒu shíjiān, wǒmen ___ zài jiànmiàn ba.", "Lần này không có thời gian, lần sau chúng ta gặp nhau nhé."]
+  ]
+ }
+}

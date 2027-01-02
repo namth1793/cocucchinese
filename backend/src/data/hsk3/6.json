@@ -1,0 +1,187 @@
+{
+ "rad": {
+  "耳": ["ěr", "Nhĩ", "cái tai"],
+  "用": ["yòng", "Dụng", "dùng"],
+  "刀": ["dāo", "Đao", "con dao"],
+  "青": ["qīng", "Thanh", "màu xanh"],
+  "彡": ["shān", "Sam", "lông, tóc dài"],
+  "又": ["yòu", "Hựu", "bàn tay phải"]
+ },
+ "chars": {
+  "该": ["讠", "Trái là 讠 (lời nói), phải là 亥 (hài, gợi âm): lời khuyên nên làm gì."],
+  "算": ["⺮", "Trên là ⺮ (tre), giữa là 目, dưới là 廾 (hai tay): hai tay xếp que tre để tính."],
+  "行": ["彳", "Trái là 彳 (bước chân trái), phải là 亍 (bước chân phải): đi được thì nói “được”. Ở đây đọc xíng.", [0, 1, 2]],
+  "心": ["心", "Chữ vẽ trái tim: nét móc cong là quả tim, ba chấm là giọt máu.", [0, 1, 2, 3]],
+  "迟": ["辶", "Trong là 尺 (chǐ, gợi âm), ngoài là 辶 (bước đi): mỗi bước chỉ đi được một thước nên đến muộn."],
+  "到": ["刂", "Trái là 至 (đến nơi), phải là 刂 (con dao, dāo gợi âm): đã đến nơi."],
+  "灯": ["火", "Trái là 火 (lửa), phải là 丁 (dīng, gợi âm): ngày xưa thắp lửa làm đèn."],
+  "急": ["心", "Trên là 刍, dưới là 心 (trái tim): trái tim đập dồn vì vội."],
+  "如": ["女", "Trái là 女 (con gái), phải là 口 (miệng): cô gái mở miệng hỏi “nếu như…”."],
+  "果": ["木", "Trên giống 田, dưới là 木 (cây): quả tròn mọc trên ngọn cây."],
+  "耳": ["耳", "Chữ vẽ cái tai: ngoài là vành tai, hai nét ngang là các nếp bên trong.", [0, 1, 2, 3, 4, 5]],
+  "充": ["儿", "Trên là 亠 và 厶, dưới là 儿 (chân người): đứa trẻ lớn dần, đầy đặn lên, như pin được nạp đầy.", [4, 5]],
+  "电": ["日", "Giống 日 có nét móc dài xuyên qua, như tia chớp từ trên trời đánh xuống."],
+  "宝": ["宀", "Trên là 宀 (mái nhà), dưới là 玉 (ngọc): ngọc cất trong nhà là đồ quý."],
+  "用": ["用", "Chữ vẽ cái thùng có quai và các đai ngang, là đồ dùng hằng ngày.", [0, 1, 2, 3, 4]],
+  "越": ["走", "Ngoài là 走 (chạy), trong là 戉 (yuè, chỉ âm đọc): chạy vượt lên, càng lúc càng nhanh."],
+  "分": ["刀", "Trên là 八 (tách đôi), dưới là 刀 (con dao): lấy dao cắt ra làm hai phần."],
+  "检": ["木", "Trái là 木 (cây, gỗ), phải là 佥 (qiān, gợi âm): xem kỹ từng thẻ gỗ để kiểm tra."],
+  "查": ["木", "Trên là 木 (cây), dưới là 旦: soi kỹ từng gốc cây để tra xét."],
+  "刷": ["刂", "Trái có 尸 và 巾 (khăn), phải là 刂 (con dao): cầm khăn lau, cầm dao cạo cho sạch, rồi quẹt qua."],
+  "梯": ["木", "Trái là 木 (gỗ), phải là 弟 (dì, gợi âm): cái thang làm bằng gỗ."],
+  "放": ["攵", "Trái là 方 (fāng, chỉ âm đọc), phải là 攵 (cầm roi, hành động): buông ra, thả ra, được nghỉ."],
+  "假": ["亻", "Trái là 亻 (người), phải là 叚 (jiǎ, gợi âm): người được nghỉ. Trong 放假 đọc jià."],
+  "沙": ["氵", "Trái là 氵 (nước), phải là 少 (ít): chỗ nước cạn thì lộ ra cát."],
+  "发": ["又", "Dưới bên trong là 又 (bàn tay), cuối cùng thêm một chấm góc trên phải. Trong 沙发 đọc fā."],
+  "安": ["宀", "Trên là 宀 (mái nhà), dưới là 女 (con gái): con gái ở trong nhà thì bình yên."],
+  "静": ["青", "Trái là 青 (qīng, gợi âm), phải là 争 (tranh nhau): không tranh cãi nữa thì yên tĩnh."],
+  "选": ["辶", "Trong là 先 (trước), ngoài là 辶 (bước đi): đi đến trước thì được chọn trước."],
+  "择": ["扌", "Trái là 扌 (bàn tay), góc phải trên là 又: đưa tay ra nhặt lấy cái mình chọn."],
+  "必": ["心", "Chữ 心 (trái tim) có một nét phẩy xuyên qua: lòng đã quyết thì nhất định phải làm."],
+  "须": ["彡", "Trái là 彡 (râu tóc), phải là 页 (cái đầu): râu mọc trên mặt là điều tất nhiên."]
+ },
+ "old": [
+  {
+   "word": ["打算", "dǎsuàn", "dự định"],
+   "cloze": ["下个月放假，你_去哪儿玩儿？", ["打算", "小心", "迟到", "检查"], "Xià ge yuè fàngjià, nǐ ___ qù nǎr wánr?", "Tháng sau được nghỉ, bạn dự định đi đâu chơi?"],
+   "tran": ["我打算明年去中国学习。", "Wǒ dǎsuàn míngnián qù Zhōngguó xuéxí.", "Tôi dự định sang năm đi Trung Quốc học.", ["明年我打算去中国学习。", "我明年打算去中国学习。"]]
+  },
+  {
+   "word": ["小心", "xiǎoxīn", "cẩn thận"],
+   "cloze": ["外面下雪了，路上_点儿。", ["小心", "迟到", "打算", "必须"], "Wàimiàn xià xuě le, lùshang ___ diǎnr.", "Bên ngoài có tuyết rơi, đi đường cẩn thận một chút."],
+   "tran": ["小心，前面有车！", "Xiǎoxīn, qiánmiàn yǒu chē!", "Cẩn thận, phía trước có xe!", ["小心点儿，前面有车！", "小心，前边有车！"]]
+  },
+  {
+   "word": ["迟到", "chídào", "đến muộn"],
+   "cloze": ["快点儿走吧，再晚就要_了。", ["迟到", "分开", "小心", "检查"], "Kuài diǎnr zǒu ba, zài wǎn jiù yào ___ le.", "Đi nhanh lên, muộn nữa là trễ giờ đấy."],
+   "tran": ["对不起，我迟到了。", "Duìbuqǐ, wǒ chídào le.", "Xin lỗi, tôi đến muộn rồi.", ["不好意思，我迟到了。", "对不起，我来晚了。", "不好意思，我来晚了。"]]
+  },
+  {
+   "word": ["如果", "rúguǒ", "nếu"],
+   "cloze": ["_明天天气好，我们就去爬山。", ["如果", "虽然", "除了", "必须"], "___ míngtiān tiānqì hǎo, wǒmen jiù qù páshān.", "Nếu ngày mai trời đẹp, chúng ta sẽ đi leo núi."],
+   "tran": ["如果你饿了，就先吃吧。", "Rúguǒ nǐ è le, jiù xiān chī ba.", "Nếu bạn đói rồi thì cứ ăn trước đi.", ["如果饿了，你就先吃吧。", "如果你饿了，你就先吃吧。", "你如果饿了，就先吃吧。"]]
+  },
+  {
+   "word": ["以前", "yǐqián", "trước đây"],
+   "cloze": ["睡觉_别喝咖啡。", ["以前", "后来", "以外", "如果"], "Shuìjiào ___ bié hē kāfēi.", "Trước khi đi ngủ đừng uống cà phê."],
+   "tran": ["我以前不会开车。", "Wǒ yǐqián bú huì kāi chē.", "Trước đây tôi không biết lái xe.", ["以前我不会开车。"]]
+  },
+  {
+   "word": ["检查", "jiǎnchá", "kiểm tra"],
+   "cloze": ["出门的时候，再_一下门关好了没有。", ["检查", "选择", "小心", "打扫"], "Chūmén de shíhou, zài ___ yíxià mén guānhǎo le méiyǒu.", "Lúc ra khỏi nhà, kiểm tra lại xem cửa đã đóng kỹ chưa."],
+   "tran": ["请检查一下你的行李。", "Qǐng jiǎnchá yíxià nǐ de xíngli.", "Hãy kiểm tra hành lý của bạn một chút.", ["请你检查一下你的行李。", "请你检查一下行李。", "请检查你的行李。", "你检查一下你的行李吧。"]]
+  },
+  {
+   "word": ["电梯", "diàntī", "thang máy"],
+   "cloze": ["我家住二十层，每天都要坐_。", ["电梯", "沙发", "路口", "耳机"], "Wǒ jiā zhù èrshí céng, měi tiān dōu yào zuò ___.", "Nhà tôi ở tầng hai mươi, ngày nào cũng phải đi thang máy."],
+   "tran": ["电梯坏了，我们走上去吧。", "Diàntī huài le, wǒmen zǒu shàngqu ba.", "Thang máy hỏng rồi, chúng ta đi bộ lên đi.", ["电梯坏了，我们走路上去吧。", "电梯坏了，咱们走上去吧。"]]
+  },
+  {
+   "word": ["放假", "fàngjià", "được nghỉ"],
+   "cloze": ["学校下周一开始_，我想回家。", ["放假", "检票", "迟到", "起飞"], "Xuéxiào xià zhōuyī kāishǐ ___, wǒ xiǎng huí jiā.", "Thứ Hai tuần sau trường bắt đầu nghỉ, tôi muốn về nhà."],
+   "tran": ["你们什么时候放假？", "Nǐmen shénme shíhou fàngjià?", "Khi nào các bạn được nghỉ?", ["你们几号放假？", "你们哪天放假？"]]
+  },
+  {
+   "word": ["安静", "ānjìng", "yên tĩnh"],
+   "cloze": ["孩子们都睡了，家里很_。", ["安静", "小心", "迟到", "必须"], "Háizimen dōu shuì le, jiāli hěn ___.", "Bọn trẻ đều ngủ rồi, trong nhà rất yên tĩnh."],
+   "tran": ["这个小区又干净又安静。", "Zhège xiǎoqū yòu gānjìng yòu ānjìng.", "Khu dân cư này vừa sạch sẽ vừa yên tĩnh.", ["这小区又干净又安静。"]]
+  },
+  {
+   "word": ["必须", "bìxū", "bắt buộc phải"],
+   "cloze": ["你的病还没好，_在家休息。", ["必须", "小心", "如果", "以前"], "Nǐ de bìng hái méi hǎo, ___ zài jiā xiūxi.", "Bệnh của bạn chưa khỏi, phải ở nhà nghỉ ngơi."],
+   "tran": ["我们必须九点到车站。", "Wǒmen bìxū jiǔ diǎn dào chēzhàn.", "Chúng ta bắt buộc phải đến bến xe lúc chín giờ.", ["我们九点必须到车站。", "咱们必须九点到车站。", "我们必须九点到火车站。"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["很晚了，我该回家了。", "Hěn wǎn le, wǒ gāi huí jiā le.", "Muộn rồi, tôi phải về nhà thôi.", ["太晚了，我该回家了。", "已经很晚了，我该回家了。", "很晚了，我应该回家了。", "晚了，我该回家了。"]],
+   ["如果你去，我就去。", "Rúguǒ nǐ qù, wǒ jiù qù.", "Nếu bạn đi thì tôi đi.", ["你去我就去。", "如果你去，那我就去。"]],
+   ["我打算坐高铁去北京。", "Wǒ dǎsuàn zuò gāotiě qù Běijīng.", "Tôi dự định đi Bắc Kinh bằng tàu cao tốc.", ["我打算坐高铁到北京。", "我打算坐高铁到北京去。"]],
+   ["前面的路口有红绿灯。", "Qiánmiàn de lùkǒu yǒu hónglǜdēng.", "Ngã tư phía trước có đèn giao thông.", ["前面路口有红绿灯。", "前边的路口有红绿灯。", "前面的路口有个红绿灯。"]]
+  ],
+  "cloze": [
+   ["这条路上车多，过路口的时候要_。", ["小心", "迟到", "打算", "后来"], "Zhè tiáo lù shang chē duō, guò lùkǒu de shíhou yào ___.", "Đường này nhiều xe, khi qua ngã tư phải cẩn thận."],
+   ["来北京旅游的时候，我终于坐_了高铁。", ["上", "下", "去", "出"], "Lái Běijīng lǚyóu de shíhou, wǒ zhōngyú zuò___le gāotiě.", "Khi đến Bắc Kinh du lịch, cuối cùng tôi cũng được đi tàu cao tốc."],
+   ["他开始在银行工作，_去了一所学校。", ["后来", "如果", "以前", "打算"], "Tā kāishǐ zài yínháng gōngzuò, ___ qùle yì suǒ xuéxiào.", "Lúc đầu anh ấy làm ở ngân hàng, về sau chuyển sang một trường học."],
+   ["八点半了，弟弟_去上学了。", ["该", "行", "急", "像"], "Bā diǎn bàn le, dìdi ___ qù shàngxué le.", "Tám rưỡi rồi, em trai phải đi học thôi."]
+  ],
+  "order": [
+   ["他 打算 请我们 去 他家 吃饭", "Tā|dǎsuàn|qǐng wǒmen|qù|tā jiā|chī fàn", "。", "Anh ấy dự định mời chúng tôi đến nhà anh ấy ăn cơm."],
+   ["过了 这个 路口 再 往 左 走", "Guòle|zhège|lùkǒu|zài|wǎng|zuǒ|zǒu", "。", "Qua ngã tư này rồi đi về bên trái."],
+   ["孩子们 该 起床 去 上学 了", "Háizimen|gāi|qǐchuáng|qù|shàngxué|le", "。", "Bọn trẻ phải dậy đi học thôi."],
+   ["如果 坐高铁 去 就 不会 迟到 了", "Rúguǒ|zuò gāotiě|qù|jiù|bú huì|chídào|le", "。", "Nếu đi bằng tàu cao tốc thì sẽ không bị muộn."]
+  ],
+  "ttran": [
+   ["我今天又迟到了。", "Wǒ jīntiān yòu chídào le.", "Hôm nay tôi lại đến muộn rồi.", ["今天我又迟到了。", "我今天又来晚了。"]],
+   ["你以前坐过高铁吗？", "Nǐ yǐqián zuòguo gāotiě ma?", "Trước đây bạn từng đi tàu cao tốc chưa?", ["以前你坐过高铁吗？", "你以前坐过高铁没有？", "你以前坐没坐过高铁？"]],
+   ["开车的时候要小心。", "Kāi chē de shíhou yào xiǎoxīn.", "Khi lái xe phải cẩn thận.", ["开车时要小心。", "开车要小心。", "开车的时候要小心点儿。", "开车的时候必须小心。"]],
+   ["别急，还有半个小时呢。", "Bié jí, hái yǒu bàn ge xiǎoshí ne.", "Đừng vội, vẫn còn nửa tiếng nữa.", ["别急，还有半个小时。", "不要急，还有半个小时呢。", "别着急，还有半个小时呢。", "别着急，还有半个小时。"]],
+   ["这个星期天你有什么打算？", "Zhège xīngqītiān nǐ yǒu shénme dǎsuàn?", "Chủ nhật này bạn có dự định gì?", ["你这个星期天有什么打算？", "这个星期天你打算做什么？", "你这个星期天打算做什么？"]],
+   ["他开始不喜欢，后来喜欢了。", "Tā kāishǐ bù xǐhuan, hòulái xǐhuan le.", "Lúc đầu anh ấy không thích, về sau thì thích.", ["他开始不喜欢，后来就喜欢了。", "开始他不喜欢，后来喜欢了。", "开始的时候他不喜欢，后来喜欢了。"]],
+   ["到了路口往左走。", "Dàole lùkǒu wǎng zuǒ zǒu.", "Đến ngã tư thì đi về bên trái.", ["到路口往左走。", "到路口的时候往左走。", "到了路口就往左走。", "到了路口，往左边走。"]],
+   ["如果太贵，我就不买了。", "Rúguǒ tài guì, wǒ jiù bù mǎi le.", "Nếu đắt quá thì tôi không mua nữa.", ["如果太贵了，我就不买了。", "如果很贵，我就不买了。", "太贵我就不买了。"]],
+   ["九点了，你该吃药了。", "Jiǔ diǎn le, nǐ gāi chī yào le.", "Chín giờ rồi, đến lúc bạn uống thuốc rồi.", ["九点了，该吃药了。", "九点了，你应该吃药了。"]],
+   ["高铁比火车快多了。", "Gāotiě bǐ huǒchē kuài duō le.", "Tàu cao tốc nhanh hơn tàu hoả nhiều.", ["高铁比火车快得多。", "高铁比火车快很多。"]],
+   ["行，我们明天见！", "Xíng, wǒmen míngtiān jiàn!", "Được, mai chúng ta gặp nhé!", ["行，明天见！", "好，我们明天见！", "行，咱们明天见！", "好，明天见！"]],
+   ["红灯的时候不能走。", "Hóngdēng de shíhou bù néng zǒu.", "Lúc đèn đỏ không được đi.", ["红灯时不能走。", "红灯的时候不可以走。"]],
+   ["我终于住上了新房子。", "Wǒ zhōngyú zhùshàngle xīn fángzi.", "Cuối cùng tôi cũng được ở nhà mới rồi.", ["我终于住上新房子了。", "我终于住上了新家。", "我终于住上新家了。"]],
+   ["三年以前我不认识他。", "Sān nián yǐqián wǒ bú rènshi tā.", "Ba năm trước tôi không quen anh ấy.", ["我三年以前不认识他。", "三年前我不认识他。", "我三年前不认识他。", "三年以前我还不认识他。"]]
+  ],
+  "tcloze": [
+   ["我今天没有时间，明天_吗？", ["行", "该", "像", "往"], "Wǒ jīntiān méiyǒu shíjiān, míngtiān ___ ma?", "Hôm nay tôi không có thời gian, ngày mai được không?"],
+   ["_你有时间，就来帮我搬家吧。", ["如果", "虽然", "除了", "以前"], "___ nǐ yǒu shíjiān, jiù lái bāng wǒ bānjiā ba.", "Nếu bạn có thời gian thì đến giúp tôi chuyển nhà nhé."],
+   ["开始上课十分钟了他才来，今天他又_了。", ["迟到", "结束", "打算", "小心"], "Kāishǐ shàngkè shí fēnzhōng le tā cái lái, jīntiān tā yòu ___ le.", "Vào học được mười phút anh ấy mới đến, hôm nay anh ấy lại đến muộn."],
+   ["路口的_坏了，车都不知道该怎么走了。", ["红绿灯", "空调", "耳机", "洗衣机"], "Lùkǒu de ___ huài le, chē dōu bù zhīdào gāi zěnme zǒu le.", "Đèn giao thông ở ngã tư hỏng rồi, xe cộ không biết phải đi thế nào."],
+   ["坐_去上海只要四个半小时，又快又方便。", ["高铁", "地铁", "公交车", "电梯"], "Zuò ___ qù Shànghǎi zhǐ yào sì ge bàn xiǎoshí, yòu kuài yòu fāngbiàn.", "Đi Thượng Hải bằng tàu cao tốc chỉ mất bốn tiếng rưỡi, vừa nhanh vừa tiện."],
+   ["别_，慢慢说，出什么事了？", ["急", "行", "该", "像"], "Bié ___, mànmàn shuō, chū shénme shì le?", "Đừng cuống, nói từ từ thôi, có chuyện gì thế?"],
+   ["从这儿往前走，第二个_往右走。", ["路口", "高铁", "沙发", "耳机"], "Cóng zhèr wǎng qián zǒu, dì-èr ge ___ wǎng yòu zǒu.", "Từ đây đi thẳng về phía trước, đến ngã tư thứ hai thì đi về bên phải."],
+   ["我_是学生，现在是老师。", ["以前", "后来", "如果", "打算"], "Wǒ ___ shì xuéshēng, xiànzài shì lǎoshī.", "Trước đây tôi là học sinh, bây giờ là giáo viên."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["她越来越喜欢爬山了。", "Tā yuèlái yuè xǐhuan páshān le.", "Cô ấy càng ngày càng thích leo núi.", ["她越来越爱爬山了。", "她越来越喜欢爬山。"]],
+   ["我们坐电梯上去吧。", "Wǒmen zuò diàntī shàngqu ba.", "Chúng ta đi thang máy lên đi.", ["咱们坐电梯上去吧。", "我们坐电梯上楼吧。"]],
+   ["你必须早点儿回来。", "Nǐ bìxū zǎo diǎnr huílai.", "Bạn bắt buộc phải về sớm.", ["你必须早一点儿回来。", "你必须早点儿回家。", "你一定要早点儿回来。"]],
+   ["我的耳机在沙发上。", "Wǒ de ěrjī zài shāfā shang.", "Tai nghe của tôi ở trên ghế sofa.", ["我的耳机在沙发上面。"]]
+  ],
+  "cloze": [
+   ["下车的时候，请_一下自己的东西。", ["检查", "放假", "迟到", "检票"], "Xià chē de shíhou, qǐng ___ yíxià zìjǐ de dōngxi.", "Khi xuống xe, xin kiểm tra lại đồ của mình."],
+   ["这家饭馆的菜很好吃，来吃饭的人_多。", ["越来越", "必须", "一点儿", "常用"], "Zhè jiā fànguǎn de cài hěn hǎochī, lái chī fàn de rén ___ duō.", "Món của nhà hàng này rất ngon, người đến ăn ngày càng đông."],
+   ["手机没电了，你带_了吗？", ["充电宝", "沙发", "电梯", "护照"], "Shǒujī méi diàn le, nǐ dài ___ le ma?", "Điện thoại hết pin rồi, bạn có mang sạc dự phòng không?"],
+   ["高铁马上就到了，大家快去_吧。", ["检票", "放假", "迟到", "结束"], "Gāotiě mǎshàng jiù dào le, dàjiā kuài qù ___ ba.", "Tàu cao tốc sắp đến rồi, mọi người mau đi soát vé đi."]
+  ],
+  "order": [
+   ["妈妈的 头发 越来越 短 了", "Māma de|tóufa|yuèlái yuè|duǎn|le", "。", "Tóc của mẹ càng ngày càng ngắn."],
+   ["我们 必须 刷 护照 才能 进站", "Wǒmen|bìxū|shuā|hùzhào|cái néng|jìn zhàn", "。", "Chúng ta phải quét hộ chiếu mới vào ga được."],
+   ["他 选择坐 晚上的 高铁 回家", "Tā|xuǎnzé zuò|wǎnshang de|gāotiě|huí jiā", "。", "Anh ấy chọn đi chuyến tàu cao tốc buổi tối để về nhà."],
+   ["沙发上 坐着 一个 安静的 女孩儿", "Shāfā shang|zuòzhe|yí ge|ānjìng de|nǚháir", "。", "Trên ghế sofa có một cô bé yên lặng đang ngồi."]
+  ],
+  "ttran": [
+   ["请大家安静一下。", "Qǐng dàjiā ānjìng yíxià.", "Xin mọi người yên lặng một chút.", ["请大家安静一点儿。", "请大家安静点儿。", "大家请安静一下。", "大家安静一下。"]],
+   ["这里的菜越来越贵了。", "Zhèlǐ de cài yuèlái yuè guì le.", "Món ăn ở đây càng ngày càng đắt.", ["这儿的菜越来越贵了。", "这里的菜越来越贵。", "这儿的菜越来越贵。"]],
+   ["我们明天开始放假。", "Wǒmen míngtiān kāishǐ fàngjià.", "Chúng tôi bắt đầu nghỉ từ ngày mai.", ["明天我们开始放假。", "我们从明天开始放假。", "从明天开始我们放假。"]],
+   ["请问，在哪儿检票？", "Qǐngwèn, zài nǎr jiǎnpiào?", "Xin hỏi, soát vé ở đâu?", ["请问，在哪里检票？", "请问，去哪儿检票？", "请问，去哪里检票？"]],
+   ["我可以用一下充电宝吗？", "Wǒ kěyǐ yòng yíxià chōngdiànbǎo ma?", "Tôi có thể dùng sạc dự phòng một chút không?", ["我能用一下充电宝吗？", "我可以用一下你的充电宝吗？", "我能用一下你的充电宝吗？"]],
+   ["他坐在沙发上看书。", "Tā zuò zài shāfā shang kàn shū.", "Anh ấy ngồi trên ghế sofa đọc sách.", ["他正坐在沙发上看书。", "他在沙发上坐着看书。", "他在沙发上看书。"]],
+   ["我和姐姐在车站分开了。", "Wǒ hé jiějie zài chēzhàn fēnkāi le.", "Tôi và chị gái tách nhau ra ở bến xe.", ["我跟姐姐在车站分开了。", "我和我姐姐在车站分开了。", "姐姐和我在车站分开了。"]],
+   ["我不知道该怎么选择。", "Wǒ bù zhīdào gāi zěnme xuǎnzé.", "Tôi không biết nên lựa chọn thế nào.", ["我不知道该怎么选。", "我不知道应该怎么选择。", "我不知道应该怎么选。", "我不知道怎么选择。"]],
+   ["上车以前要检票。", "Shàng chē yǐqián yào jiǎnpiào.", "Trước khi lên xe phải soát vé.", ["上车前要检票。", "上车以前必须检票。", "上车以前应该检票。"]],
+   ["这些都是我常用的东西。", "Zhèxiē dōu shì wǒ chángyòng de dōngxi.", "Đây đều là những thứ tôi thường dùng.", ["这些是我常用的东西。", "这都是我常用的东西。", "这些都是我经常用的东西。"]],
+   ["这里不能刷信用卡。", "Zhèlǐ bù néng shuā xìnyòngkǎ.", "Ở đây không quẹt thẻ tín dụng được.", ["这儿不能刷信用卡。", "这里不可以刷信用卡。", "这里刷不了信用卡。"]],
+   ["医生给我检查了身体。", "Yīshēng gěi wǒ jiǎnchále shēntǐ.", "Bác sĩ đã kiểm tra sức khoẻ cho tôi.", ["医生给我检查身体了。", "医生帮我检查了身体。", "医生已经给我检查了身体。"]],
+   ["去中国必须有护照。", "Qù Zhōngguó bìxū yǒu hùzhào.", "Đi Trung Quốc bắt buộc phải có hộ chiếu.", ["去中国必须要有护照。", "去中国必须带护照。"]],
+   ["爷爷的身体越来越好了。", "Yéye de shēntǐ yuèlái yuè hǎo le.", "Sức khoẻ của ông ngày càng tốt.", ["爷爷身体越来越好了。", "爷爷的身体越来越好。"]]
+  ],
+  "tcloze": [
+   ["我喜欢坐在_上看电视。", ["沙发", "电梯", "灯", "耳机"], "Wǒ xǐhuan zuò zài ___ shang kàn diànshì.", "Tôi thích ngồi trên ghế sofa xem tivi."],
+   ["在车上听音乐的时候，请用_。", ["耳机", "沙发", "充电宝", "照片"], "Zài chē shang tīng yīnyuè de shíhou, qǐng yòng ___.", "Khi nghe nhạc trên xe, xin hãy dùng tai nghe."],
+   ["到了宾馆，_一下这张卡就能开门。", ["刷", "选", "搬", "分"], "Dàole bīnguǎn, ___ yíxià zhè zhāng kǎ jiù néng kāi mén.", "Đến khách sạn, quẹt thẻ này là mở được cửa."],
+   ["咱们的衣服_洗吧，白的跟红的不能一起洗。", ["分开", "越来越", "迟到", "结束"], "Zánmen de yīfu ___ xǐ ba, bái de gēn hóng de bù néng yìqǐ xǐ.", "Quần áo của chúng ta giặt riêng ra đi, đồ trắng với đồ đỏ không giặt chung được."],
+   ["这两个工作都不错，他_了离家近的那个。", ["选择", "迟到", "放假", "分开"], "Zhè liǎng ge gōngzuò dōu búcuò, tā ___le lí jiā jìn de nàge.", "Hai công việc này đều tốt, anh ấy chọn cái gần nhà."],
+   ["这个房间很_，你晚上能睡得很好。", ["安静", "小心", "分开", "迟到"], "Zhège fángjiān hěn ___, nǐ wǎnshang néng shuì de hěn hǎo.", "Căn phòng này rất yên tĩnh, buổi tối bạn có thể ngủ rất ngon."],
+   ["这本书里有一千个_字，学会了就能看懂很多东西。", ["常用", "安静", "小心", "必须"], "Zhè běn shū li yǒu yìqiān ge ___ zì, xuéhuìle jiù néng kàndǒng hěn duō dōngxi.", "Trong sách này có một nghìn chữ thường dùng, học xong là đọc hiểu được nhiều thứ."],
+   ["你十点_睡觉，明天还要考试呢。", ["必须", "常用", "越来越", "选择"], "Nǐ shí diǎn ___ shuìjiào, míngtiān hái yào kǎoshì ne.", "Mười giờ bạn phải đi ngủ, mai còn thi nữa."]
+  ]
+ }
+}

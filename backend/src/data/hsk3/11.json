@@ -1,0 +1,1114 @@
+{
+ "rad": {
+  "又": [
+   "yòu",
+   "Hựu",
+   "bàn tay phải, lại"
+  ],
+  "戈": [
+   "gē",
+   "Qua",
+   "cây giáo"
+  ],
+  "士": [
+   "shì",
+   "Sĩ",
+   "người có học"
+  ],
+  "音": [
+   "yīn",
+   "Âm",
+   "âm thanh"
+  ],
+  "角": [
+   "jiǎo",
+   "Giác",
+   "cái sừng, góc"
+  ]
+ },
+ "chars": {
+  "议": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 义 (yì, gợi âm đọc): dùng lời để bàn bạc."
+  ],
+  "理": [
+   "王",
+   "Trái là 王 (viên ngọc), phải là 里 (lǐ, gợi âm đọc): mài ngọc theo đúng thớ là có lý, là sắp xếp."
+  ],
+  "天": [
+   "大",
+   "Dưới là 大 (người dang tay), trên là nét ngang 一: khoảng không trên đầu người là trời."
+  ],
+  "发": [
+   "又",
+   "Dưới là 又 (bàn tay), thêm một chấm ở góc trên: tay bắn mũi tên đi là phát ra, gửi đi."
+  ],
+  "电": [
+   "日",
+   "Khung như 日, nét sổ cong xuyên qua giữa như tia chớp kéo đuôi: điện.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "脑": [
+   "月",
+   "Trái là 月 (thịt, cơ thể), phải như cái đầu có tóc dựng: bộ não."
+  ],
+  "或": [
+   "戈",
+   "Ngoài là 戈 (cây giáo), trong là 口 và một nét: cầm giáo giữ đất, hoặc thắng hoặc thua."
+  ],
+  "者": [
+   "耂",
+   "Trên là 耂 (người già), dưới là 日: người già ngồi dưới nắng, chỉ \"người\"."
+  ],
+  "声": [
+   "士",
+   "Trên là 士, dưới như cái khánh đá treo lên để gõ: gõ vào phát ra tiếng."
+  ],
+  "音": [
+   "音",
+   "Trên là 立 (đứng), dưới là 日: đứng dưới nắng mà hát vang thành âm thanh.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "看": [
+   "目",
+   "Trên là 手 (bàn tay) viết nghiêng, dưới là 目 (mắt): đưa tay che nắng trên mắt để nhìn."
+  ],
+  "办": [
+   "力",
+   "Giữa là 力 (sức lực), hai bên là hai giọt mồ hôi: đổ sức ra làm việc."
+  ],
+  "法": [
+   "氵",
+   "Trái là 氵 (nước), phải là 去 (đi): nước cứ theo phép của nó mà chảy đi."
+  ],
+  "解": [
+   "角",
+   "Gồm 角 (sừng), 刀 (dao) và 牛 (con bò): dùng dao tách sừng bò là gỡ ra, giải ra."
+  ],
+  "决": [
+   "冫",
+   "Trái là 冫 (nước đá), phải là 夬: bình tĩnh lạnh như băng để quyết định."
+  ],
+  "只": [
+   "口",
+   "Trên là 口 (miệng), dưới là 八 (hai chân): chỉ có một cái miệng với hai cái chân."
+  ],
+  "人": [
+   "人",
+   "Hình người đứng dạng hai chân: người.",
+   [
+    0,
+    1
+   ]
+  ],
+  "请": [
+   "讠",
+   "Trái là 讠 (lời nói), phải là 青 (qīng, gợi âm đọc): dùng lời lịch sự để mời, để xin."
+  ],
+  "假": [
+   "亻",
+   "Trái là 亻 (người), phải là 叚 (jiǎ, gợi âm đọc): người không đi làm là đang nghỉ."
+  ],
+  "同": [
+   "口",
+   "Ngoài là khung 冂, trong là 一 và 口 (miệng): mọi người cùng một khung, cùng một lời."
+  ],
+  "休": [
+   "亻",
+   "Trái là 亻 (người), phải là 木 (cây): người tựa vào gốc cây để nghỉ."
+  ],
+  "怕": [
+   "忄",
+   "Trái là 忄 (tim), phải là 白 (trắng): trong lòng sợ đến trắng bệch."
+  ],
+  "邮": [
+   "阝",
+   "Trái là 由 (yóu, gợi âm đọc), phải là 阝 (vùng đất): chuyển thư đến các vùng đất là bưu điện."
+  ],
+  "箱": [
+   "⺮",
+   "Trên là ⺮ (tre), dưới là 相 (xiāng, gợi âm đọc): cái hòm đan bằng tre."
+  ],
+  "愿": [
+   "心",
+   "Trên là 原 (yuán, gợi âm đọc), dưới là 心 (trái tim): điều trong lòng mong muốn."
+  ],
+  "城": [
+   "土",
+   "Trái là 土 (đất), phải là 成 (chéng, gợi âm đọc): đắp đất làm tường thành là thành phố."
+  ],
+  "市": [
+   "巾",
+   "Trên là 亠, dưới là 巾 (khăn vải): nơi treo vải lên bán là chợ, là phố."
+  ],
+  "活": [
+   "氵",
+   "Trái là 氵 (nước), phải là 舌 (cái lưỡi): lưỡi có nước thì mới sống."
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "经理",
+    "jīnglǐ",
+    "giám đốc"
+   ],
+   "cloze": [
+    "我们_人很好，经常帮助大家。",
+    [
+     "经理",
+     "会议",
+     "邮箱",
+     "办法"
+    ],
+    "Wǒmen ___ rén hěn hǎo, jīngcháng bāngzhù dàjiā.",
+    "Giám đốc của chúng tôi rất tốt, thường giúp đỡ mọi người."
+   ],
+   "tran": [
+    "经理正在打电话。",
+    "Jīnglǐ zhèngzài dǎ diànhuà.",
+    "Giám đốc đang gọi điện thoại.",
+    [
+     "经理在打电话。",
+     "经理正在打电话呢。",
+     "经理正打电话呢。",
+     "经理在打电话呢。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "开会",
+    "kāihuì",
+    "họp"
+   ],
+   "cloze": [
+    "大家都去会议室_了，办公室里没有人。",
+    [
+     "开会",
+     "起飞",
+     "搬家",
+     "出院"
+    ],
+    "Dàjiā dōu qù huìyìshì ___ le, bàngōngshì lǐ méiyǒu rén.",
+    "Mọi người đều đến phòng họp để họp rồi, trong văn phòng không có ai."
+   ],
+   "tran": [
+    "我们明天上午开会。",
+    "Wǒmen míngtiān shàngwǔ kāihuì.",
+    "Sáng mai chúng tôi họp.",
+    [
+     "明天上午我们开会。",
+     "我们明天早上开会。",
+     "明天早上我们开会。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "或者",
+    "huòzhě",
+    "hoặc, hoặc là"
+   ],
+   "cloze": [
+    "我想学画画_唱歌，还没决定。",
+    [
+     "或者",
+     "但是",
+     "所以",
+     "如果"
+    ],
+    "Wǒ xiǎng xué huà huà ___ chànggē, hái méi juédìng.",
+    "Tôi muốn học vẽ hoặc học hát, vẫn chưa quyết định."
+   ],
+   "tran": [
+    "你可以喝茶或者咖啡。",
+    "Nǐ kěyǐ hē chá huòzhě kāfēi.",
+    "Bạn có thể uống trà hoặc cà phê.",
+    [
+     "你可以喝茶或咖啡。",
+     "你可以喝茶或者喝咖啡。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "声音",
+    "shēngyīn",
+    "âm thanh, tiếng"
+   ],
+   "cloze": [
+    "电视的_太大了，我没办法学习。",
+    [
+     "声音",
+     "邮箱",
+     "机会",
+     "照片"
+    ],
+    "Diànshì de ___ tài dà le, wǒ méi bànfǎ xuéxí.",
+    "Tiếng tivi to quá, tôi không thể nào học được."
+   ],
+   "tran": [
+    "外面是什么声音？",
+    "Wàimiàn shì shénme shēngyīn?",
+    "Bên ngoài là tiếng gì vậy?",
+    [
+     "外面有什么声音？",
+     "外边是什么声音？"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "办法",
+    "bànfǎ",
+    "cách, biện pháp"
+   ],
+   "cloze": [
+    "别担心，我们一起想_。",
+    [
+     "办法",
+     "机会",
+     "城市",
+     "声音"
+    ],
+    "Bié dānxīn, wǒmen yìqǐ xiǎng ___.",
+    "Đừng lo, chúng ta cùng nghĩ cách."
+   ],
+   "tran": [
+    "这个办法真不错。",
+    "Zhège bànfǎ zhēn búcuò.",
+    "Cách này thật không tồi.",
+    [
+     "这个办法真好。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "解决",
+    "jiějué",
+    "giải quyết"
+   ],
+   "cloze": [
+    "问题已经_了，你可以放心了。",
+    [
+     "解决",
+     "离开",
+     "请假",
+     "参加"
+    ],
+    "Wèntí yǐjīng ___ le, nǐ kěyǐ fàngxīn le.",
+    "Vấn đề đã được giải quyết rồi, bạn có thể yên tâm."
+   ],
+   "tran": [
+    "我能自己解决这个问题。",
+    "Wǒ néng zìjǐ jiějué zhège wèntí.",
+    "Tôi có thể tự giải quyết vấn đề này.",
+    [
+     "我可以自己解决这个问题。",
+     "我自己能解决这个问题。",
+     "这个问题我能自己解决。",
+     "这个问题我自己能解决。",
+     "这个问题我可以自己解决。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "请假",
+    "qǐngjià",
+    "xin nghỉ"
+   ],
+   "cloze": [
+    "他生病了，今天_没来上班。",
+    [
+     "请假",
+     "起飞",
+     "检票",
+     "结婚"
+    ],
+    "Tā shēngbìng le, jīntiān ___ méi lái shàngbān.",
+    "Anh ấy bị ốm, hôm nay xin nghỉ không đến làm."
+   ],
+   "tran": [
+    "他今天请假了。",
+    "Tā jīntiān qǐngjià le.",
+    "Hôm nay anh ấy xin nghỉ rồi.",
+    [
+     "今天他请假了。",
+     "他今天请了假。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "愿意",
+    "yuànyì",
+    "sẵn lòng, bằng lòng"
+   ],
+   "cloze": [
+    "他很热情，非常_帮助别人。",
+    [
+     "愿意",
+     "必须",
+     "几乎",
+     "担心"
+    ],
+    "Tā hěn rèqíng, fēicháng ___ bāngzhù biérén.",
+    "Anh ấy rất nhiệt tình, rất sẵn lòng giúp đỡ người khác."
+   ],
+   "tran": [
+    "你愿意跟我结婚吗？",
+    "Nǐ yuànyì gēn wǒ jiéhūn ma?",
+    "Em có bằng lòng kết hôn với anh không?",
+    [
+     "你愿意和我结婚吗？",
+     "你愿不愿意跟我结婚？",
+     "你愿意不愿意跟我结婚？",
+     "你愿不愿意和我结婚？"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "离开",
+    "líkāi",
+    "rời khỏi"
+   ],
+   "cloze": [
+    "他_公司的时候，天已经黑了。",
+    [
+     "离开",
+     "提高",
+     "解决",
+     "参加"
+    ],
+    "Tā ___ gōngsī de shíhou, tiān yǐjīng hēi le.",
+    "Lúc anh ấy rời công ty, trời đã tối rồi."
+   ],
+   "tran": [
+    "我不想离开你。",
+    "Wǒ bù xiǎng líkāi nǐ.",
+    "Tôi không muốn rời xa bạn."
+   ]
+  },
+  {
+   "word": [
+    "机会",
+    "jīhuì",
+    "cơ hội"
+   ],
+   "cloze": [
+    "这是一个学习的好_，你应该参加。",
+    [
+     "机会",
+     "邮箱",
+     "声音",
+     "城市"
+    ],
+    "Zhè shì yí ge xuéxí de hǎo ___, nǐ yīnggāi cānjiā.",
+    "Đây là một cơ hội học tập tốt, bạn nên tham gia."
+   ],
+   "tran": [
+    "我没有机会见到他。",
+    "Wǒ méiyǒu jīhuì jiàndào tā.",
+    "Tôi không có cơ hội gặp được anh ấy.",
+    [
+     "我没机会见到他。",
+     "我没有机会见他。",
+     "我没机会见他。",
+     "我没有机会跟他见面。"
+    ]
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "你是今天去还是明天去？",
+    "Nǐ shì jīntiān qù háishi míngtiān qù?",
+    "Bạn đi hôm nay hay đi ngày mai?",
+    [
+     "你今天去还是明天去？",
+     "你是今天还是明天去？",
+     "你今天还是明天去？"
+    ]
+   ],
+   [
+    "看来他今天不来了。",
+    "Kànlái tā jīntiān bù lái le.",
+    "Xem ra hôm nay anh ấy không đến nữa.",
+    [
+     "看来今天他不来了。",
+     "看来他今天不会来了。",
+     "看来今天他不会来了。"
+    ]
+   ],
+   [
+    "我们只能走路回家。",
+    "Wǒmen zhǐ néng zǒulù huíjiā.",
+    "Chúng tôi chỉ có thể đi bộ về nhà.",
+    [
+     "我们只能走着回家。",
+     "我们只能走回家。",
+     "我们只能走路回去。"
+    ]
+   ],
+   [
+    "后天我去办公室找你。",
+    "Hòutiān wǒ qù bàngōngshì zhǎo nǐ.",
+    "Ngày kia tôi đến văn phòng tìm bạn.",
+    [
+     "我后天去办公室找你。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "你想喝咖啡_喝茶？",
+    [
+     "还是",
+     "或者",
+     "但是",
+     "所以"
+    ],
+    "Nǐ xiǎng hē kāfēi ___ hē chá?",
+    "Bạn muốn uống cà phê hay uống trà?"
+   ],
+   [
+    "会议的_在三层，你别走错了。",
+    [
+     "地点",
+     "办法",
+     "声音",
+     "后天"
+    ],
+    "Huìyì de ___ zài sān céng, nǐ bié zǒucuò le.",
+    "Địa điểm họp ở tầng ba, bạn đừng đi nhầm nhé."
+   ],
+   [
+    "我已经把这封邮件_给经理了。",
+    [
+     "发",
+     "搬",
+     "刷",
+     "接"
+    ],
+    "Wǒ yǐjīng bǎ zhè fēng yóujiàn ___ gěi jīnglǐ le.",
+    "Tôi đã gửi email này cho giám đốc rồi."
+   ],
+   [
+    "没有电梯，我们_走上去。",
+    [
+     "只能",
+     "看来",
+     "或者",
+     "几乎"
+    ],
+    "Méiyǒu diàntī, wǒmen ___ zǒu shàngqu.",
+    "Không có thang máy, chúng ta chỉ có thể đi bộ lên."
+   ]
+  ],
+  "order": [
+   [
+    "会议室里 坐着 很多 年轻人",
+    "Huìyìshì lǐ|zuòzhe|hěn duō|niánqīng rén",
+    "。",
+    "Trong phòng họp có rất nhiều người trẻ đang ngồi."
+   ],
+   [
+    "经理 让 我 换 一个 会议室",
+    "Jīnglǐ|ràng|wǒ|huàn|yí ge|huìyìshì",
+    "。",
+    "Giám đốc bảo tôi đổi sang một phòng họp khác."
+   ],
+   [
+    "外面的 声音 比 里面 大 多了",
+    "Wàimiàn de|shēngyīn|bǐ|lǐmiàn|dà|duō le",
+    "。",
+    "Tiếng bên ngoài to hơn bên trong nhiều."
+   ],
+   [
+    "我 已经 把 手机 关上 了",
+    "Wǒ|yǐjīng|bǎ|shǒujī|guānshang|le",
+    "。",
+    "Tôi đã tắt điện thoại rồi."
+   ]
+  ],
+  "ttran": [
+   [
+    "会议几点结束？",
+    "Huìyì jǐ diǎn jiéshù?",
+    "Cuộc họp mấy giờ kết thúc?"
+   ],
+   [
+    "经理让我们下午开会。",
+    "Jīnglǐ ràng wǒmen xiàwǔ kāihuì.",
+    "Giám đốc bảo chúng tôi buổi chiều họp.",
+    [
+     "经理叫我们下午开会。",
+     "经理让我们下午去开会。"
+    ]
+   ],
+   [
+    "他的笔记本电脑很旧。",
+    "Tā de bǐjìběn diànnǎo hěn jiù.",
+    "Máy tính xách tay của anh ấy rất cũ.",
+    [
+     "他的笔记本很旧。"
+    ]
+   ],
+   [
+    "看来要下雨了。",
+    "Kànlái yào xià yǔ le.",
+    "Xem ra sắp mưa rồi.",
+    [
+     "看来快下雨了。",
+     "看来快要下雨了。",
+     "看来就要下雨了。"
+    ]
+   ],
+   [
+    "我没听见你的声音。",
+    "Wǒ méi tīngjiàn nǐ de shēngyīn.",
+    "Tôi không nghe thấy tiếng của bạn.",
+    [
+     "我没有听见你的声音。",
+     "我没听到你的声音。",
+     "我没有听到你的声音。"
+    ]
+   ],
+   [
+    "别看别人的手机。",
+    "Bié kàn biérén de shǒujī.",
+    "Đừng xem điện thoại của người khác.",
+    [
+     "不要看别人的手机。",
+     "你别看别人的手机。"
+    ]
+   ],
+   [
+    "你坐高铁还是坐飞机？",
+    "Nǐ zuò gāotiě háishi zuò fēijī?",
+    "Bạn đi tàu cao tốc hay đi máy bay?",
+    [
+     "你坐高铁还是飞机？",
+     "你是坐高铁还是坐飞机？",
+     "你是坐高铁还是飞机？"
+    ]
+   ],
+   [
+    "下午或者晚上我都有时间。",
+    "Xiàwǔ huòzhě wǎnshang wǒ dōu yǒu shíjiān.",
+    "Buổi chiều hoặc buổi tối tôi đều có thời gian.",
+    [
+     "我下午或者晚上都有时间。",
+     "下午或晚上我都有时间。",
+     "我下午或晚上都有时间。"
+    ]
+   ],
+   [
+    "你有什么好办法吗？",
+    "Nǐ yǒu shénme hǎo bànfǎ ma?",
+    "Bạn có cách nào hay không?",
+    [
+     "你有没有什么好办法？",
+     "你有什么好办法？",
+     "你有好办法吗？",
+     "你有没有好办法？"
+    ]
+   ],
+   [
+    "我给你发了一封邮件。",
+    "Wǒ gěi nǐ fāle yì fēng yóujiàn.",
+    "Tôi đã gửi cho bạn một email.",
+    [
+     "我给你发了封邮件。",
+     "我发给你一封邮件。",
+     "我发了一封邮件给你。"
+    ]
+   ],
+   [
+    "第二会议室有人吗？",
+    "Dì-èr huìyìshì yǒu rén ma?",
+    "Phòng họp số 2 có người không?",
+    [
+     "第二会议室里有人吗？",
+     "第二会议室有没有人？"
+    ]
+   ],
+   [
+    "咱们换一个地点吧。",
+    "Zánmen huàn yí ge dìdiǎn ba.",
+    "Chúng ta đổi một địa điểm khác đi.",
+    [
+     "咱们换个地点吧。",
+     "我们换一个地点吧。",
+     "我们换个地点吧。",
+     "咱们换个地方吧。",
+     "我们换个地方吧。"
+    ]
+   ],
+   [
+    "这个问题不难解决。",
+    "Zhège wèntí bù nán jiějué.",
+    "Vấn đề này không khó giải quyết.",
+    [
+     "解决这个问题不难。"
+    ]
+   ],
+   [
+    "开会的时候请关上手机。",
+    "Kāihuì de shíhou qǐng guānshang shǒujī.",
+    "Khi họp xin hãy tắt điện thoại.",
+    [
+     "开会时请关上手机。",
+     "开会的时候请把手机关上。",
+     "开会时请把手机关上。",
+     "开会的时候请关手机。",
+     "开会时请关机。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "已经八点了，_他又要迟到了。",
+    [
+     "看来",
+     "或者",
+     "只能",
+     "除了"
+    ],
+    "Yǐjīng bā diǎn le, ___ tā yòu yào chídào le.",
+    "Đã tám giờ rồi, xem ra anh ấy lại sắp đến muộn."
+   ],
+   [
+    "你今天晚上想在家吃，_出去吃？",
+    [
+     "还是",
+     "或者",
+     "因为",
+     "但是"
+    ],
+    "Nǐ jīntiān wǎnshang xiǎng zài jiā chī, ___ chūqu chī?",
+    "Tối nay bạn muốn ăn ở nhà hay ra ngoài ăn?"
+   ],
+   [
+    "今天星期一，_是星期三。",
+    [
+     "后天",
+     "后来",
+     "后年",
+     "明天"
+    ],
+    "Jīntiān xīngqīyī, ___ shì xīngqīsān.",
+    "Hôm nay thứ hai, ngày kia là thứ tư."
+   ],
+   [
+    "我的_坏了，开不了机，工作做不了。",
+    [
+     "笔记本电脑",
+     "办公室",
+     "邮件",
+     "信用卡"
+    ],
+    "Wǒ de ___ huài le, kāi bu liǎo jī, gōngzuò zuò bu liǎo.",
+    "Máy tính xách tay của tôi hỏng rồi, không mở máy được, không làm việc được."
+   ],
+   [
+    "下午要开会，_叫大家准备一下。",
+    [
+     "经理",
+     "会议",
+     "声音",
+     "地点"
+    ],
+    "Xiàwǔ yào kāihuì, ___ jiào dàjiā zhǔnbèi yíxià.",
+    "Chiều nay họp, giám đốc bảo mọi người chuẩn bị một chút."
+   ],
+   [
+    "车坏在路上了，我一点儿_也没有。",
+    [
+     "办法",
+     "地点",
+     "邮件",
+     "会议"
+    ],
+    "Chē huài zài lùshang le, wǒ yìdiǎnr ___ yě méiyǒu.",
+    "Xe hỏng giữa đường, tôi chẳng có cách nào cả."
+   ],
+   [
+    "今天的_很重要，大家都要参加。",
+    [
+     "会议",
+     "办法",
+     "声音",
+     "邮箱"
+    ],
+    "Jīntiān de ___ hěn zhòngyào, dàjiā dōu yào cānjiā.",
+    "Cuộc họp hôm nay rất quan trọng, mọi người đều phải tham gia."
+   ],
+   [
+    "自己能做的事，不要总是找_帮忙。",
+    [
+     "别人",
+     "自己",
+     "后天",
+     "地点"
+    ],
+    "Zìjǐ néng zuò de shì, bú yào zǒngshì zhǎo ___ bāngmáng.",
+    "Việc mình tự làm được thì đừng lúc nào cũng nhờ người khác giúp."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "我已经把房间打扫干净了。",
+    "Wǒ yǐjīng bǎ fángjiān dǎsǎo gānjìng le.",
+    "Tôi đã dọn phòng sạch sẽ rồi.",
+    [
+     "我把房间打扫干净了。",
+     "房间我已经打扫干净了。",
+     "我已经打扫干净房间了。"
+    ]
+   ],
+   [
+    "对我来说，家人最重要。",
+    "Duì wǒ lái shuō, jiārén zuì zhòngyào.",
+    "Đối với tôi, gia đình là quan trọng nhất.",
+    [
+     "对我来说，家人是最重要的。",
+     "对我来说，最重要的是家人。",
+     "家人对我来说最重要。"
+    ]
+   ],
+   [
+    "他是我以前的同事。",
+    "Tā shì wǒ yǐqián de tóngshì.",
+    "Anh ấy là đồng nghiệp trước đây của tôi."
+   ],
+   [
+    "我喜欢在大城市生活。",
+    "Wǒ xǐhuan zài dà chéngshì shēnghuó.",
+    "Tôi thích sống ở thành phố lớn.",
+    [
+     "我喜欢生活在大城市。",
+     "我喜欢住在大城市。",
+     "我喜欢在大城市里生活。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "妹妹_狗，一看见狗就跑。",
+    [
+     "怕",
+     "像",
+     "关心",
+     "选"
+    ],
+    "Mèimei ___ gǒu, yí kànjiàn gǒu jiù pǎo.",
+    "Em gái sợ chó, cứ nhìn thấy chó là chạy."
+   ],
+   [
+    "请把照片发到我的_里。",
+    [
+     "邮箱",
+     "冰箱",
+     "箱子",
+     "城市"
+    ],
+    "Qǐng bǎ zhàopiàn fādào wǒ de ___ lǐ.",
+    "Hãy gửi ảnh vào hộp thư điện tử của tôi."
+   ],
+   [
+    "我把作业写_了，可以看电视了吗？",
+    [
+     "完",
+     "会",
+     "懂",
+     "见"
+    ],
+    "Wǒ bǎ zuòyè xiě ___ le, kěyǐ kàn diànshì le ma?",
+    "Con làm xong bài tập rồi, được xem tivi chưa ạ?"
+   ],
+   [
+    "对爷爷奶奶_，身体健康最重要。",
+    [
+     "来说",
+     "看来",
+     "以外",
+     "以后"
+    ],
+    "Duì yéye nǎinai ___, shēntǐ jiànkāng zuì zhòngyào.",
+    "Đối với ông bà, sức khỏe là quan trọng nhất."
+   ]
+  ],
+  "order": [
+   [
+    "他 还没 把 衣服 洗 完",
+    "Tā|hái méi|bǎ|yīfu|xǐ|wán",
+    "。",
+    "Anh ấy vẫn chưa giặt xong quần áo."
+   ],
+   [
+    "弟弟 把 妈妈 做的 菜 吃完了",
+    "Dìdi|bǎ|māma|zuò de|cài|chīwán le",
+    "。",
+    "Em trai đã ăn hết món mẹ nấu."
+   ],
+   [
+    "谁 愿意 跟 我 一起去",
+    "Shéi|yuànyì|gēn|wǒ|yìqǐ qù",
+    "？",
+    "Ai sẵn lòng đi cùng tôi?"
+   ],
+   [
+    "他 把 邮件 发到 公司的 邮箱里 了",
+    "Tā|bǎ|yóujiàn|fādào|gōngsī de|yóuxiāng lǐ|le",
+    "。",
+    "Anh ấy đã gửi email vào hộp thư của công ty rồi."
+   ]
+  ],
+  "ttran": [
+   [
+    "我已经把门关上了。",
+    "Wǒ yǐjīng bǎ mén guānshang le.",
+    "Tôi đã đóng cửa lại rồi.",
+    [
+     "我把门关上了。",
+     "我已经把门关好了。",
+     "我已经关上门了。"
+    ]
+   ],
+   [
+    "你把这碗面吃完吧。",
+    "Nǐ bǎ zhè wǎn miàn chīwán ba.",
+    "Bạn ăn hết bát mì này đi.",
+    [
+     "把这碗面吃完吧。",
+     "你吃完这碗面吧。"
+    ]
+   ],
+   [
+    "他请了三天假。",
+    "Tā qǐngle sān tiān jià.",
+    "Anh ấy đã xin nghỉ ba ngày.",
+    [
+     "他请了三天的假。",
+     "他请假请了三天。"
+    ]
+   ],
+   [
+    "同事们都去吃饭了。",
+    "Tóngshìmen dōu qù chīfàn le.",
+    "Các đồng nghiệp đều đi ăn cơm rồi.",
+    [
+     "同事都去吃饭了。"
+    ]
+   ],
+   [
+    "我怕明天会迟到。",
+    "Wǒ pà míngtiān huì chídào.",
+    "Tôi sợ ngày mai sẽ đến muộn.",
+    [
+     "我怕明天迟到。",
+     "我怕我明天会迟到。"
+    ]
+   ],
+   [
+    "你愿意帮我这个忙吗？",
+    "Nǐ yuànyì bāng wǒ zhège máng ma?",
+    "Bạn có sẵn lòng giúp tôi việc này không?",
+    [
+     "你愿不愿意帮我这个忙？",
+     "你愿意帮我做这件事吗？",
+     "你愿意不愿意帮我这个忙？"
+    ]
+   ],
+   [
+    "这个城市的环境很好。",
+    "Zhège chéngshì de huánjìng hěn hǎo.",
+    "Môi trường của thành phố này rất tốt.",
+    [
+     "这个城市环境很好。"
+    ]
+   ],
+   [
+    "他二十岁离开了家。",
+    "Tā èrshí suì líkāile jiā.",
+    "Anh ấy rời nhà năm hai mươi tuổi.",
+    [
+     "他二十岁的时候离开了家。",
+     "他二十岁时离开了家。",
+     "他是二十岁离开家的。",
+     "他二十岁的时候离开家。"
+    ]
+   ],
+   [
+    "请再给我一次机会。",
+    "Qǐng zài gěi wǒ yí cì jīhuì.",
+    "Xin hãy cho tôi thêm một cơ hội nữa.",
+    [
+     "请再给我一个机会。",
+     "请你再给我一次机会。",
+     "再给我一次机会吧。"
+    ]
+   ],
+   [
+    "我已经习惯了这里的生活。",
+    "Wǒ yǐjīng xíguànle zhèlǐ de shēnghuó.",
+    "Tôi đã quen với cuộc sống ở đây rồi.",
+    [
+     "我习惯了这里的生活。",
+     "我已经习惯这里的生活了。",
+     "我习惯这里的生活了。",
+     "这里的生活我已经习惯了。"
+    ]
+   ],
+   [
+    "妈妈为我们做了很多事。",
+    "Māma wèi wǒmen zuòle hěn duō shì.",
+    "Mẹ đã làm rất nhiều việc vì chúng tôi.",
+    [
+     "妈妈为我们做了很多事情。"
+    ]
+   ],
+   [
+    "对她来说，这个工作很合适。",
+    "Duì tā lái shuō, zhège gōngzuò hěn héshì.",
+    "Đối với cô ấy, công việc này rất phù hợp.",
+    [
+     "这个工作对她来说很合适。"
+    ]
+   ],
+   [
+    "你什么时候休假？",
+    "Nǐ shénme shíhou xiūjià?",
+    "Khi nào bạn nghỉ phép?",
+    [
+     "什么时候你休假？"
+    ]
+   ],
+   [
+    "星期六或星期天我去看你。",
+    "Xīngqīliù huò xīngqītiān wǒ qù kàn nǐ.",
+    "Thứ bảy hoặc chủ nhật tôi đến thăm bạn.",
+    [
+     "星期六或者星期天我去看你。",
+     "我星期六或星期天去看你。",
+     "我星期六或者星期天去看你。",
+     "周六或周日我去看你。",
+     "周六或者周日我去看你。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "对不起，我把你的名字写_了。",
+    [
+     "错",
+     "懂",
+     "见",
+     "会"
+    ],
+    "Duìbuqǐ, wǒ bǎ nǐ de míngzi xiě ___ le.",
+    "Xin lỗi, tôi viết sai tên bạn rồi."
+   ],
+   [
+    "我_的时候去了海边，玩得很开心。",
+    [
+     "休假",
+     "开机",
+     "检票",
+     "起飞"
+    ],
+    "Wǒ ___ de shíhou qùle hǎibiān, wán de hěn kāixīn.",
+    "Lúc nghỉ phép tôi đã đi biển, chơi rất vui."
+   ],
+   [
+    "我的_都很热情，工作上经常帮助我。",
+    [
+     "同事",
+     "邮箱",
+     "城市",
+     "机会"
+    ],
+    "Wǒ de ___ dōu hěn rèqíng, gōngzuò shang jīngcháng bāngzhù wǒ.",
+    "Đồng nghiệp của tôi đều rất nhiệt tình, thường giúp đỡ tôi trong công việc."
+   ],
+   [
+    "他不_一个人去，你跟他一起去吧。",
+    [
+     "愿意",
+     "打扫",
+     "解决",
+     "发现"
+    ],
+    "Tā bú ___ yí ge rén qù, nǐ gēn tā yìqǐ qù ba.",
+    "Anh ấy không muốn đi một mình, bạn đi cùng anh ấy đi."
+   ],
+   [
+    "北京是一个很大的_。",
+    [
+     "城市",
+     "草原",
+     "小区",
+     "校园"
+    ],
+    "Běijīng shì yí ge hěn dà de ___.",
+    "Bắc Kinh là một thành phố rất lớn."
+   ],
+   [
+    "_家以前，请把灯关上。",
+    [
+     "离开",
+     "解决",
+     "提高",
+     "参加"
+    ],
+    "___ jiā yǐqián, qǐng bǎ dēng guānshang.",
+    "Trước khi rời khỏi nhà, hãy tắt đèn."
+   ],
+   [
+    "在中国学习了一年，他越来越喜欢那里的_了。",
+    [
+     "生活",
+     "得分",
+     "作业",
+     "号码"
+    ],
+    "Zài Zhōngguó xuéxíle yì nián, tā yuè lái yuè xǐhuan nàlǐ de ___ le.",
+    "Học ở Trung Quốc một năm, anh ấy ngày càng thích cuộc sống ở đó."
+   ],
+   [
+    "你找到了这么好的工作，我们都_你高兴。",
+    [
+     "为",
+     "把",
+     "比",
+     "离"
+    ],
+    "Nǐ zhǎodàole zhème hǎo de gōngzuò, wǒmen dōu ___ nǐ gāoxìng.",
+    "Bạn tìm được công việc tốt thế này, chúng tôi đều vui cho bạn."
+   ]
+  ]
+ }
+}

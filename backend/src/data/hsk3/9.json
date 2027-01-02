@@ -1,0 +1,1112 @@
+{
+ "rad": {
+  "卜": [
+   "bǔ",
+   "Bốc",
+   "xem bói"
+  ],
+  "贝": [
+   "bèi",
+   "Bối",
+   "vỏ sò, tiền của"
+  ],
+  "几": [
+   "jǐ",
+   "Kỷ",
+   "cái bàn nhỏ, mấy"
+  ],
+  "弓": [
+   "gōng",
+   "Cung",
+   "cây cung"
+  ],
+  "又": [
+   "yòu",
+   "Hựu",
+   "bàn tay phải, lại"
+  ],
+  "彡": [
+   "shān",
+   "Sam",
+   "nét vẽ, tia sáng"
+  ],
+  "刀": [
+   "dāo",
+   "Đao",
+   "con dao"
+  ],
+  "戈": [
+   "gē",
+   "Qua",
+   "cây giáo"
+  ]
+ },
+ "chars": {
+  "校": [
+   "木",
+   "Trái là 木 (gỗ), phải là 交 (jiāo, gợi âm đọc): ngôi trường xưa dựng bằng gỗ."
+  ],
+  "园": [
+   "囗",
+   "Ngoài là 囗 (tường vây), trong là 元 (yuán, gợi âm đọc): mảnh đất có tường vây quanh là vườn."
+  ],
+  "卡": [
+   "卜",
+   "Ghép 上 (trên) với 下 (dưới): kẹt ở giữa, không lên không xuống. Mượn âm để chỉ tấm thẻ (card)."
+  ],
+  "练": [
+   "纟",
+   "Trái là 纟 (sợi tơ): luộc tơ nhiều lần cho mềm, làm đi làm lại là luyện. Phải không phải 东."
+  ],
+  "参": [
+   "厶",
+   "Trên là 厶 và 大, dưới là 彡 ba nét phẩy: nhiều người cùng góp mặt là tham gia."
+  ],
+  "加": [
+   "力",
+   "Trái là 力 (sức lực), phải là 口 (miệng): vừa góp sức vừa góp lời là thêm vào."
+  ],
+  "赛": [
+   "贝",
+   "Trên là 宀 cùng phần giữa giống 寒, dưới là 贝 (tiền của): thi đấu để giành phần thưởng."
+  ],
+  "习": [
+   "冫",
+   "Nét ngoài như một cánh chim, trong là 冫 như hai sợi lông: chim non vỗ cánh tập bay."
+  ],
+  "多": [
+   "夕",
+   "Hai chữ 夕 (buổi tối) chồng lên nhau: hết tối này đến tối khác là nhiều."
+  ],
+  "几": [
+   "几",
+   "Hình cái bàn nhỏ có hai chân: trên bàn có mấy thứ?",
+   [
+    0,
+    1
+   ]
+  ],
+  "乎": [
+   "丿",
+   "Nét phẩy 丿 trên đầu như hơi thở bay ra: từ đệm cuối câu văn cổ, nay gặp trong 几乎."
+  ],
+  "只": [
+   "口",
+   "Trên là 口 (miệng), dưới là 八 (hai chân): chỉ có một cái miệng với hai cái chân."
+  ],
+  "啤": [
+   "口",
+   "Trái là 口 (miệng), phải là 卑 (bēi): chữ tạo ra để phiên âm \"beer\", thứ uống bằng miệng."
+  ],
+  "紧": [
+   "糸",
+   "Trên có 又 (bàn tay), dưới là 糸 (sợi tơ): tay kéo sợi dây cho thật chặt, thật căng."
+  ],
+  "张": [
+   "弓",
+   "Trái là 弓 (cây cung), phải là 长 (zhǎng, gợi âm đọc): kéo cung ra là giương, là căng."
+  ],
+  "主": [
+   "丶",
+   "Trên là một chấm 丶 như ngọn lửa, dưới như cây đèn: ngọn đèn giữa nhà là thứ chính."
+  ],
+  "受": [
+   "又",
+   "Trên là 爫 (bàn tay), dưới là 又 (bàn tay): tay này đưa, tay kia nhận lấy."
+  ],
+  "到": [
+   "刂",
+   "Trái là 至 (đến nơi), phải là 刂 (dāo, gợi âm đọc): đã đến nơi."
+  ],
+  "影": [
+   "彡",
+   "Trái là 景 (jǐng, ánh sáng và cảnh), phải là 彡 (tia sáng): ánh sáng chiếu vào tạo ra cái bóng."
+  ],
+  "响": [
+   "口",
+   "Trái là 口 (miệng), phải là 向 (xiàng, gợi âm đọc): miệng hô lên thì có tiếng vang."
+  ],
+  "分": [
+   "刀",
+   "Trên là 八 (tách đôi), dưới là 刀 (con dao): dùng dao cắt ra là chia, là từng phần, từng điểm."
+  ],
+  "育": [
+   "月",
+   "Trên như đứa bé lộn đầu xuống, dưới là 月 (thịt, cơ thể): sinh con rồi nuôi lớn là nuôi dưỡng."
+  ],
+  "世": [
+   "一",
+   "Vốn là ba chữ 十 (mười) nối vào nhau: ba mươi năm là một đời, một thế hệ.",
+   [
+    0
+   ]
+  ],
+  "界": [
+   "田",
+   "Trên là 田 (ruộng), dưới là 介 (jiè, gợi âm đọc): bờ ngăn giữa các thửa ruộng là ranh giới."
+  ],
+  "员": [
+   "口",
+   "Trên là 口 (miệng), dưới là 贝 (tiền của): người làm việc để có tiền nuôi miệng là nhân viên."
+  ],
+  "成": [
+   "戈",
+   "Khung là 戈 (cây giáo), bên trong là nét gợi âm 丁: cầm giáo đánh xong trận là thành công."
+  ],
+  "绩": [
+   "纟",
+   "Trái là 纟 (sợi tơ), phải là 责: xe được nhiều sợi tơ là có thành tích."
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "为了",
+    "wèile",
+    "để, vì"
+   ],
+   "cloze": [
+    "_买这个礼物，他走了好几家商店。",
+    [
+     "为了",
+     "除了",
+     "不但",
+     "虽然"
+    ],
+    "___ mǎi zhège lǐwù, tā zǒule hǎo jǐ jiā shāngdiàn.",
+    "Để mua món quà này, anh ấy đã đi mấy cửa hàng liền."
+   ],
+   "tran": [
+    "为了看比赛，他很早就起床了。",
+    "Wèile kàn bǐsài, tā hěn zǎo jiù qǐchuáng le.",
+    "Để xem trận đấu, anh ấy đã dậy từ rất sớm.",
+    [
+     "为了看比赛，他很早就起来了。",
+     "他为了看比赛，很早就起床了。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "参加",
+    "cānjiā",
+    "tham gia"
+   ],
+   "cloze": [
+    "下个星期有篮球比赛，你_吗？",
+    [
+     "参加",
+     "检查",
+     "打扫",
+     "感冒"
+    ],
+    "Xià ge xīngqī yǒu lánqiú bǐsài, nǐ ___ ma?",
+    "Tuần sau có trận bóng rổ, bạn có tham gia không?"
+   ],
+   "tran": [
+    "我想参加学校的运动会。",
+    "Wǒ xiǎng cānjiā xuéxiào de yùndònghuì.",
+    "Tôi muốn tham gia đại hội thể thao của trường.",
+    [
+     "我要参加学校的运动会。",
+     "我想参加学校运动会。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "比赛",
+    "bǐsài",
+    "trận đấu, thi đấu"
+   ],
+   "cloze": [
+    "昨天的足球_很好看，你看了吗？",
+    [
+     "比赛",
+     "信用卡",
+     "环境",
+     "号码"
+    ],
+    "Zuótiān de zúqiú ___ hěn hǎokàn, nǐ kànle ma?",
+    "Trận bóng đá hôm qua rất hay, bạn có xem không?"
+   ],
+   "tran": [
+    "这次比赛他是第一名。",
+    "Zhè cì bǐsài tā shì dì yī míng.",
+    "Cuộc thi lần này anh ấy đứng thứ nhất.",
+    [
+     "他这次比赛是第一名。",
+     "这次比赛他得了第一名。",
+     "他这次比赛得了第一名。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "练习",
+    "liànxí",
+    "luyện tập"
+   ],
+   "cloze": [
+    "他每天_写汉字，现在写得很漂亮。",
+    [
+     "练习",
+     "迟到",
+     "担心",
+     "结束"
+    ],
+    "Tā měi tiān ___ xiě Hànzì, xiànzài xiě de hěn piàoliang.",
+    "Hằng ngày anh ấy luyện viết chữ Hán, bây giờ viết rất đẹp."
+   ],
+   "tran": [
+    "你得多练习。",
+    "Nǐ děi duō liànxí.",
+    "Bạn phải luyện tập nhiều.",
+    [
+     "你得多练练。",
+     "你要多练习。",
+     "你必须多练习。",
+     "你得多练。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "几乎",
+    "jīhū",
+    "hầu như, gần như"
+   ],
+   "cloze": [
+    "他太忙了，_没有时间吃饭。",
+    [
+     "几乎",
+     "比较",
+     "一共",
+     "非常"
+    ],
+    "Tā tài máng le, ___ méiyǒu shíjiān chīfàn.",
+    "Anh ấy bận quá, gần như không có thời gian ăn cơm."
+   ],
+   "tran": [
+    "我几乎每天都喝咖啡。",
+    "Wǒ jīhū měi tiān dōu hē kāfēi.",
+    "Tôi hầu như ngày nào cũng uống cà phê.",
+    [
+     "我几乎天天喝咖啡。",
+     "我几乎每天喝咖啡。",
+     "我几乎天天都喝咖啡。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "紧张",
+    "jǐnzhāng",
+    "căng thẳng, hồi hộp"
+   ],
+   "cloze": [
+    "第一次参加这么大的比赛，他_得说不出话来。",
+    [
+     "紧张",
+     "干净",
+     "方便",
+     "年轻"
+    ],
+    "Dì yī cì cānjiā zhème dà de bǐsài, tā ___ de shuō bu chū huà lái.",
+    "Lần đầu tham gia cuộc thi lớn thế này, anh ấy hồi hộp đến mức không nói nên lời."
+   ],
+   "tran": [
+    "别紧张，慢慢说。",
+    "Bié jǐnzhāng, mànmàn shuō.",
+    "Đừng căng thẳng, cứ nói từ từ.",
+    [
+     "不要紧张，慢慢说。",
+     "你别紧张，慢慢说。",
+     "别紧张，慢慢儿说。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "影响",
+    "yǐngxiǎng",
+    "ảnh hưởng"
+   ],
+   "cloze": [
+    "手机看得太多会_学习。",
+    [
+     "影响",
+     "关心",
+     "参加",
+     "感冒"
+    ],
+    "Shǒujī kàn de tài duō huì ___ xuéxí.",
+    "Xem điện thoại quá nhiều sẽ ảnh hưởng đến việc học."
+   ],
+   "tran": [
+    "别影响爸爸工作。",
+    "Bié yǐngxiǎng bàba gōngzuò.",
+    "Đừng làm ảnh hưởng đến bố làm việc.",
+    [
+     "不要影响爸爸工作。",
+     "你别影响爸爸工作。",
+     "别影响爸爸的工作。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "世界",
+    "shìjiè",
+    "thế giới"
+   ],
+   "cloze": [
+    "他去过_上很多国家。",
+    [
+     "世界",
+     "校园",
+     "球场",
+     "草原"
+    ],
+    "Tā qùguo ___ shang hěn duō guójiā.",
+    "Anh ấy đã đến rất nhiều quốc gia trên thế giới."
+   ],
+   "tran": [
+    "这是世界上最高的山。",
+    "Zhè shì shìjiè shang zuì gāo de shān.",
+    "Đây là ngọn núi cao nhất thế giới.",
+    [
+     "这是世界最高的山。",
+     "这是世界上最高的一座山。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "运动员",
+    "yùndòngyuán",
+    "vận động viên"
+   ],
+   "cloze": [
+    "他是篮球_，每天要练习很长时间。",
+    [
+     "运动员",
+     "服务员",
+     "司机",
+     "医生"
+    ],
+    "Tā shì lánqiú ___, měi tiān yào liànxí hěn cháng shíjiān.",
+    "Anh ấy là vận động viên bóng rổ, mỗi ngày phải luyện tập rất lâu."
+   ],
+   "tran": [
+    "这个运动员跑得很快。",
+    "Zhège yùndòngyuán pǎo de hěn kuài.",
+    "Vận động viên này chạy rất nhanh.",
+    [
+     "这位运动员跑得很快。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "成绩",
+    "chéngjì",
+    "thành tích, kết quả"
+   ],
+   "cloze": [
+    "他这次考试的_非常好。",
+    [
+     "成绩",
+     "行李",
+     "箱子",
+     "服务"
+    ],
+    "Tā zhè cì kǎoshì de ___ fēicháng hǎo.",
+    "Kết quả thi lần này của cậu ấy rất tốt."
+   ],
+   "tran": [
+    "你的成绩越来越好了。",
+    "Nǐ de chéngjì yuè lái yuè hǎo le.",
+    "Thành tích của bạn ngày càng tốt rồi.",
+    [
+     "你的成绩越来越好。"
+    ]
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "这么多菜，我吃不完。",
+    "Zhème duō cài, wǒ chībuwán.",
+    "Nhiều món thế này, tôi ăn không hết.",
+    [
+     "菜这么多，我吃不完。",
+     "我吃不完这么多菜。"
+    ]
+   ],
+   [
+    "为了锻炼身体，他每天走路上班。",
+    "Wèile duànliàn shēntǐ, tā měi tiān zǒulù shàngbān.",
+    "Để rèn luyện sức khỏe, hằng ngày anh ấy đi bộ đi làm.",
+    [
+     "为了锻炼身体，他每天走着去上班。",
+     "为了锻炼身体，他每天走路去上班。",
+     "他为了锻炼身体，每天走路上班。",
+     "为了锻炼身体，他每天走着上班。"
+    ]
+   ],
+   [
+    "校园里有两个球场。",
+    "Xiàoyuán lǐ yǒu liǎng ge qiúchǎng.",
+    "Trong khuôn viên trường có hai sân bóng.",
+    [
+     "校园里面有两个球场。"
+    ]
+   ],
+   [
+    "你听得懂我的话吗？",
+    "Nǐ tīngdedǒng wǒ de huà ma?",
+    "Bạn nghe hiểu lời tôi nói không?",
+    [
+     "你能听懂我的话吗？",
+     "我的话你听得懂吗？",
+     "你听得懂我说的话吗？",
+     "你听得懂听不懂我的话？"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "进图书馆要刷校园_。",
+    [
+     "卡",
+     "票",
+     "船",
+     "包"
+    ],
+    "Jìn túshūguǎn yào shuā xiàoyuán ___.",
+    "Vào thư viện phải quẹt thẻ sinh viên."
+   ],
+   [
+    "我们班女生少，_多。",
+    [
+     "男生",
+     "司机",
+     "客人",
+     "服务员"
+    ],
+    "Wǒmen bān nǚshēng shǎo, ___ duō.",
+    "Lớp chúng tôi con gái ít, con trai nhiều."
+   ],
+   [
+    "运动会快到了，他们每天_跑步。",
+    [
+     "练",
+     "刷",
+     "搬",
+     "丢"
+    ],
+    "Yùndònghuì kuài dào le, tāmen měi tiān ___ pǎobù.",
+    "Sắp đến đại hội thể thao rồi, hằng ngày họ đều tập chạy."
+   ],
+   [
+    "别紧张，这_练习，不是比赛。",
+    [
+     "只是",
+     "总是",
+     "几乎",
+     "终于"
+    ],
+    "Bié jǐnzhāng, zhè ___ liànxí, bú shì bǐsài.",
+    "Đừng căng thẳng, đây chỉ là luyện tập, không phải thi đấu."
+   ]
+  ],
+  "order": [
+   [
+    "网球 比 羽毛球 有意思 多了",
+    "Wǎngqiú|bǐ|yǔmáoqiú|yǒuyìsi|duō le",
+    "。",
+    "Quần vợt thú vị hơn cầu lông nhiều."
+   ],
+   [
+    "他们 几乎 都 是 我的 同学",
+    "Tāmen|jīhū|dōu|shì|wǒ de|tóngxué",
+    "。",
+    "Họ hầu như đều là bạn học của tôi."
+   ],
+   [
+    "我 游 得 没有 那个 男生 快",
+    "Wǒ|yóu|de|méiyǒu|nàge|nánshēng|kuài",
+    "。",
+    "Tôi bơi không nhanh bằng bạn nam kia."
+   ],
+   [
+    "校园里 坐着 几个 外国 男生",
+    "Xiàoyuán lǐ|zuòzhe|jǐ ge|wàiguó|nánshēng",
+    "。",
+    "Trong khuôn viên trường có mấy bạn nam người nước ngoài đang ngồi."
+   ]
+  ],
+  "ttran": [
+   [
+    "我忘了带校园卡。",
+    "Wǒ wàngle dài xiàoyuánkǎ.",
+    "Tôi quên mang thẻ sinh viên.",
+    [
+     "我忘带校园卡了。",
+     "我忘了带校园卡了。",
+     "我忘记带校园卡了。"
+    ]
+   ],
+   [
+    "他说得太快，我听不懂。",
+    "Tā shuō de tài kuài, wǒ tīngbudǒng.",
+    "Anh ấy nói nhanh quá, tôi nghe không hiểu.",
+    [
+     "他说得太快了，我听不懂。",
+     "他说话太快，我听不懂。",
+     "他说话太快了，我听不懂。"
+    ]
+   ],
+   [
+    "下个月学校有运动会。",
+    "Xià ge yuè xuéxiào yǒu yùndònghuì.",
+    "Tháng sau trường có đại hội thể thao.",
+    [
+     "学校下个月有运动会。",
+     "下个月学校开运动会。"
+    ]
+   ],
+   [
+    "几个男生在踢足球。",
+    "Jǐ ge nánshēng zài tī zúqiú.",
+    "Mấy bạn nam đang đá bóng.",
+    [
+     "几个男生正在踢足球。",
+     "几个男生在踢球。",
+     "有几个男生在踢足球。"
+    ]
+   ],
+   [
+    "我参加过两次比赛。",
+    "Wǒ cānjiāguo liǎng cì bǐsài.",
+    "Tôi đã từng tham gia thi đấu hai lần."
+   ],
+   [
+    "她网球打得真好。",
+    "Tā wǎngqiú dǎ de zhēn hǎo.",
+    "Cô ấy đánh quần vợt giỏi thật.",
+    [
+     "她打网球打得真好。",
+     "她的网球打得真好。"
+    ]
+   ],
+   [
+    "我只是想帮你。",
+    "Wǒ zhǐshì xiǎng bāng nǐ.",
+    "Tôi chỉ là muốn giúp bạn thôi.",
+    [
+     "我只是想帮帮你。",
+     "我只是想帮助你。",
+     "我只是想帮你的忙。"
+    ]
+   ],
+   [
+    "球场离教室不远。",
+    "Qiúchǎng lí jiàoshì bù yuǎn.",
+    "Sân bóng cách lớp học không xa.",
+    [
+     "球场离教室不太远。"
+    ]
+   ],
+   [
+    "球场上有好多人在跑步。",
+    "Qiúchǎng shang yǒu hǎoduō rén zài pǎobù.",
+    "Trên sân bóng có khá nhiều người đang chạy bộ.",
+    [
+     "好多人在球场上跑步。",
+     "有好多人在球场上跑步。",
+     "球场上好多人在跑步。",
+     "球场上有很多人在跑步。"
+    ]
+   ],
+   [
+    "门太小了，沙发搬不进去。",
+    "Mén tài xiǎo le, shāfā bān bu jìnqu.",
+    "Cửa nhỏ quá, ghế sofa không bê vào được.",
+    [
+     "门太小，沙发搬不进去。",
+     "门太小了，沙发不能搬进去。"
+    ]
+   ],
+   [
+    "为了接她，我六点就起床了。",
+    "Wèile jiē tā, wǒ liù diǎn jiù qǐchuáng le.",
+    "Để đón cô ấy, tôi đã dậy từ sáu giờ.",
+    [
+     "为了接她，我六点就起来了。",
+     "为了去接她，我六点就起床了。",
+     "我为了接她，六点就起床了。"
+    ]
+   ],
+   [
+    "明天早上六点你起得来吗？",
+    "Míngtiān zǎoshang liù diǎn nǐ qǐdelái ma?",
+    "Sáu giờ sáng mai bạn có dậy nổi không?",
+    [
+     "你明天早上六点起得来吗？",
+     "明天早上六点你能起来吗？",
+     "你明天早上六点能起来吗？",
+     "明天早上六点你起得来起不来？"
+    ]
+   ],
+   [
+    "我几乎不认识他了。",
+    "Wǒ jīhū bú rènshi tā le.",
+    "Tôi gần như không nhận ra anh ấy nữa.",
+    [
+     "我几乎认不出他了。"
+    ]
+   ],
+   [
+    "打完球，我们一起回家吧。",
+    "Dǎwán qiú, wǒmen yìqǐ huíjiā ba.",
+    "Chơi bóng xong, chúng ta cùng về nhà nhé.",
+    [
+     "打完球，咱们一起回家吧。",
+     "打完球以后，我们一起回家吧。",
+     "打完球后，我们一起回家吧。",
+     "打完球以后，咱们一起回家吧。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "这本书太长了，我一天看不_。",
+    [
+     "完",
+     "见",
+     "住",
+     "上"
+    ],
+    "Zhè běn shū tài cháng le, wǒ yì tiān kàn bu ___.",
+    "Quyển sách này dài quá, tôi không đọc hết được trong một ngày."
+   ],
+   [
+    "_准备考试，他两个星期没看电视了。",
+    [
+     "为了",
+     "除了",
+     "虽然",
+     "而且"
+    ],
+    "___ zhǔnbèi kǎoshì, tā liǎng ge xīngqī méi kàn diànshì le.",
+    "Để chuẩn bị thi, anh ấy hai tuần nay không xem tivi."
+   ],
+   [
+    "他家里有_书，几个房间都放不下。",
+    [
+     "好多",
+     "几乎",
+     "比较",
+     "特别"
+    ],
+    "Tā jiā lǐ yǒu ___ shū, jǐ ge fángjiān dōu fàng bu xià.",
+    "Nhà anh ấy có rất nhiều sách, mấy phòng cũng không để hết."
+   ],
+   [
+    "下个月学校开运动会，我想_跑步比赛。",
+    [
+     "参加",
+     "介绍",
+     "感冒",
+     "担心"
+    ],
+    "Xià ge yuè xuéxiào kāi yùndònghuì, wǒ xiǎng ___ pǎobù bǐsài.",
+    "Tháng sau trường mở đại hội thể thao, tôi muốn tham gia thi chạy."
+   ],
+   [
+    "箱子里的东西太多了，关不_。",
+    [
+     "上",
+     "懂",
+     "见",
+     "会"
+    ],
+    "Xiāngzi lǐ de dōngxi tài duō le, guān bu ___.",
+    "Đồ trong va li nhiều quá, không đóng lại được."
+   ],
+   [
+    "今天太热了，_上一个打球的人也没有。",
+    [
+     "球场",
+     "菜单",
+     "沙发",
+     "照片"
+    ],
+    "Jīntiān tài rè le, ___ shang yí ge dǎqiú de rén yě méiyǒu.",
+    "Hôm nay nóng quá, trên sân bóng không có một ai chơi bóng."
+   ],
+   [
+    "我_得不多，所以打得不好。",
+    [
+     "练习",
+     "认识",
+     "打扫",
+     "满意"
+    ],
+    "Wǒ ___ de bù duō, suǒyǐ dǎ de bù hǎo.",
+    "Tôi luyện tập không nhiều nên chơi không tốt."
+   ],
+   [
+    "奶奶耳朵不好，我们说话她常听不_。",
+    [
+     "见",
+     "完",
+     "上",
+     "会"
+    ],
+    "Nǎinai ěrduo bù hǎo, wǒmen shuōhuà tā cháng tīng bu ___.",
+    "Tai bà không tốt, chúng tôi nói chuyện bà thường không nghe thấy."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "我们越走越累。",
+    "Wǒmen yuè zǒu yuè lèi.",
+    "Chúng tôi càng đi càng mệt."
+   ],
+   [
+    "这是怎么回事？",
+    "Zhè shì zěnme huí shì?",
+    "Chuyện này là thế nào?",
+    [
+     "这是怎么一回事？",
+     "这是怎么回事儿？"
+    ]
+   ],
+   [
+    "他得到了很好的成绩。",
+    "Tā dédàole hěn hǎo de chéngjì.",
+    "Anh ấy đã đạt được thành tích rất tốt.",
+    [
+     "他得到了非常好的成绩。",
+     "他得到了很不错的成绩。"
+    ]
+   ],
+   [
+    "体育老师让我们跑步。",
+    "Tǐyù lǎoshī ràng wǒmen pǎobù.",
+    "Thầy giáo thể dục bảo chúng tôi chạy bộ.",
+    [
+     "体育老师叫我们跑步。",
+     "体育老师让我们去跑步。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "我想去旅游，看看外面的_。",
+    [
+     "世界",
+     "成绩",
+     "得分",
+     "兴趣"
+    ],
+    "Wǒ xiǎng qù lǚyóu, kànkan wàimiàn de ___.",
+    "Tôi muốn đi du lịch, ngắm nhìn thế giới bên ngoài."
+   ],
+   [
+    "快要考试了，大家都很_。",
+    [
+     "紧张",
+     "新鲜",
+     "干净",
+     "方便"
+    ],
+    "Kuàiyào kǎoshì le, dàjiā dōu hěn ___.",
+    "Sắp thi rồi, mọi người đều rất căng thẳng."
+   ],
+   [
+    "因为下大雪，很多飞机_影响，不能起飞。",
+    [
+     "受到",
+     "收到",
+     "得到",
+     "听到"
+    ],
+    "Yīnwèi xià dà xuě, hěn duō fēijī ___ yǐngxiǎng, bù néng qǐfēi.",
+    "Vì tuyết rơi nhiều, rất nhiều máy bay bị ảnh hưởng, không thể cất cánh."
+   ],
+   [
+    "他来中国_是为了学习汉语。",
+    [
+     "主要",
+     "终于",
+     "非常",
+     "一共"
+    ],
+    "Tā lái Zhōngguó ___ shì wèile xuéxí Hànyǔ.",
+    "Anh ấy đến Trung Quốc chủ yếu là để học tiếng Trung."
+   ]
+  ],
+  "order": [
+   [
+    "孩子们 越玩 越 不想 回家",
+    "Háizimen|yuè wán|yuè|bù xiǎng|huíjiā",
+    "。",
+    "Bọn trẻ càng chơi càng không muốn về nhà."
+   ],
+   [
+    "天气 会 影响 运动员 的 成绩",
+    "Tiānqì|huì|yǐngxiǎng|yùndòngyuán|de|chéngjì",
+    "。",
+    "Thời tiết sẽ ảnh hưởng đến thành tích của vận động viên."
+   ],
+   [
+    "他的 病 是 怎么 回事",
+    "Tā de|bìng|shì|zěnme|huí shì",
+    "？",
+    "Bệnh của anh ấy là thế nào vậy?"
+   ],
+   [
+    "你们 一共 得了 多少 分",
+    "Nǐmen|yígòng|déle|duōshao|fēn",
+    "？",
+    "Các bạn được tổng cộng bao nhiêu điểm?"
+   ]
+  ],
+  "ttran": [
+   [
+    "中文越学越有意思。",
+    "Zhōngwén yuè xué yuè yǒuyìsi.",
+    "Tiếng Trung càng học càng thú vị.",
+    [
+     "汉语越学越有意思。"
+    ]
+   ],
+   [
+    "考试的时候别紧张。",
+    "Kǎoshì de shíhou bié jǐnzhāng.",
+    "Khi thi đừng căng thẳng.",
+    [
+     "考试时别紧张。",
+     "考试的时候不要紧张。",
+     "考试时不要紧张。",
+     "考试的时候你别紧张。"
+    ]
+   ],
+   [
+    "我的爱好是体育。",
+    "Wǒ de àihào shì tǐyù.",
+    "Sở thích của tôi là thể thao.",
+    [
+     "我的爱好是运动。",
+     "体育是我的爱好。"
+    ]
+   ],
+   [
+    "受到妈妈的影响，他很爱看书。",
+    "Shòudào māma de yǐngxiǎng, tā hěn ài kàn shū.",
+    "Chịu ảnh hưởng của mẹ, anh ấy rất thích đọc sách.",
+    [
+     "受到妈妈的影响，他很喜欢看书。",
+     "他受到妈妈的影响，很爱看书。",
+     "受妈妈的影响，他很爱看书。",
+     "受妈妈的影响，他很喜欢看书。"
+    ]
+   ],
+   [
+    "你这次考试成绩怎么样？",
+    "Nǐ zhè cì kǎoshì chéngjì zěnmeyàng?",
+    "Kết quả thi lần này của bạn thế nào?",
+    [
+     "你这次的考试成绩怎么样？",
+     "这次考试你的成绩怎么样？",
+     "你这次考试的成绩怎么样？"
+    ]
+   ],
+   [
+    "天气越冷，他越想睡觉。",
+    "Tiānqì yuè lěng, tā yuè xiǎng shuìjiào.",
+    "Trời càng lạnh, anh ấy càng muốn ngủ.",
+    [
+     "天越冷，他越想睡觉。"
+    ]
+   ],
+   [
+    "世界上有很多国家。",
+    "Shìjiè shang yǒu hěn duō guójiā.",
+    "Trên thế giới có rất nhiều quốc gia.",
+    [
+     "世界上有好多国家。",
+     "世界上国家很多。"
+    ]
+   ],
+   [
+    "他得到了一个新手机。",
+    "Tā dédàole yí ge xīn shǒujī.",
+    "Anh ấy đã nhận được một chiếc điện thoại mới.",
+    [
+     "他收到了一个新手机。",
+     "他得到了一个新的手机。"
+    ]
+   ],
+   [
+    "主要问题是没有钱。",
+    "Zhǔyào wèntí shì méiyǒu qián.",
+    "Vấn đề chính là không có tiền.",
+    [
+     "主要的问题是没有钱。",
+     "主要问题是没钱。",
+     "主要的问题是没钱。"
+    ]
+   ],
+   [
+    "我爸爸以前是运动员。",
+    "Wǒ bàba yǐqián shì yùndòngyuán.",
+    "Bố tôi trước đây là vận động viên.",
+    [
+     "爸爸以前是运动员。",
+     "以前我爸爸是运动员。",
+     "我爸爸以前是一个运动员。"
+    ]
+   ],
+   [
+    "昨天的比赛谁得分最多？",
+    "Zuótiān de bǐsài shéi défēn zuì duō?",
+    "Trận đấu hôm qua ai ghi được nhiều điểm nhất?",
+    [
+     "昨天的比赛谁得的分最多？",
+     "昨天的比赛谁的得分最多？",
+     "昨天比赛谁得分最多？",
+     "昨天的比赛谁得分最高？"
+    ]
+   ],
+   [
+    "他越着急，越说不清楚。",
+    "Tā yuè zháojí, yuè shuō bu qīngchu.",
+    "Anh ấy càng sốt ruột càng nói không rõ.",
+    [
+     "他越急越说不清楚。",
+     "他越着急越说不清。"
+    ]
+   ],
+   [
+    "睡得太晚会影响身体健康。",
+    "Shuì de tài wǎn huì yǐngxiǎng shēntǐ jiànkāng.",
+    "Ngủ quá muộn sẽ ảnh hưởng đến sức khỏe.",
+    [
+     "睡得太晚会影响健康。",
+     "睡得太晚会影响身体。",
+     "睡觉太晚会影响身体健康。",
+     "睡得太晚影响身体健康。",
+     "睡觉太晚会影响健康。"
+    ]
+   ],
+   [
+    "这次的得分比上次高。",
+    "Zhè cì de défēn bǐ shàng cì gāo.",
+    "Điểm số lần này cao hơn lần trước.",
+    [
+     "这次得分比上次高。",
+     "这次的得分比上次的高。",
+     "这次的分比上次高。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "我最喜欢上_课，可以打球、跑步。",
+    [
+     "体育",
+     "音乐",
+     "中文",
+     "画画"
+    ],
+    "Wǒ zuì xǐhuan shàng ___ kè, kěyǐ dǎqiú, pǎobù.",
+    "Tôi thích học giờ thể dục nhất, có thể chơi bóng, chạy bộ."
+   ],
+   [
+    "你唱歌_我学习了，出去唱吧。",
+    [
+     "影响",
+     "帮助",
+     "关心",
+     "参加"
+    ],
+    "Nǐ chànggē ___ wǒ xuéxí le, chūqu chàng ba.",
+    "Bạn hát làm ảnh hưởng đến việc học của tôi rồi, ra ngoài hát đi."
+   ],
+   [
+    "天快黑了，他们_走越快。",
+    [
+     "越",
+     "又",
+     "更",
+     "很"
+    ],
+    "Tiān kuài hēi le, tāmen ___ zǒu yuè kuài.",
+    "Trời sắp tối, họ càng đi càng nhanh."
+   ],
+   [
+    "他怎么没来？这是怎么一_事？",
+    [
+     "回",
+     "层",
+     "封",
+     "双"
+    ],
+    "Tā zěnme méi lái? Zhè shì zěnme yì ___ shì?",
+    "Sao anh ấy không đến? Chuyện này là thế nào?"
+   ],
+   [
+    "他每天练习十个小时，终于_了第一名。",
+    [
+     "得到",
+     "受到",
+     "听到",
+     "想到"
+    ],
+    "Tā měi tiān liànxí shí ge xiǎoshí, zhōngyú ___le dì yī míng.",
+    "Anh ấy luyện tập mười tiếng mỗi ngày, cuối cùng đã giành được hạng nhất."
+   ],
+   [
+    "足球比赛里，踢进一个球得一_。",
+    [
+     "分",
+     "层",
+     "岁",
+     "斤"
+    ],
+    "Zúqiú bǐsài lǐ, tījìn yí ge qiú dé yì ___.",
+    "Trong trận bóng đá, đá vào một quả được một điểm."
+   ],
+   [
+    "有二百多位_参加这次网球比赛。",
+    [
+     "运动员",
+     "服务员",
+     "司机",
+     "球场"
+    ],
+    "Yǒu èrbǎi duō wèi ___ cānjiā zhè cì wǎngqiú bǐsài.",
+    "Có hơn hai trăm vận động viên tham gia giải quần vợt lần này."
+   ],
+   [
+    "这次考试我没准备好，_不太好。",
+    [
+     "成绩",
+     "主意",
+     "环境",
+     "身高"
+    ],
+    "Zhè cì kǎoshì wǒ méi zhǔnbèi hǎo, ___ bú tài hǎo.",
+    "Kỳ thi lần này tôi chuẩn bị chưa tốt, kết quả không tốt lắm."
+   ]
+  ]
+ }
+}

@@ -15,6 +15,7 @@ const frameState = require('../services/frameState');
 const pageVersions = require('../services/pageVersions');
 const { limitOf, lockExamSet } = require('../utils/examSetLock');
 const { exposeState } = require('../utils/exposeState');
+const { hsk3Head } = require('../utils/hsk3Form');
 const { dropsVideo, deckOnly } = require('../utils/dropVideo');
 const { grammarTail } = require('../utils/grammarLayout');
 const seoWriter = require('../services/lessonSeoWriter');
@@ -225,7 +226,7 @@ router.get('/:id/view', framedOnly, asyncHandler(async (req, res) => {
   }
   // Mã riêng cho mục "Bài giảng": giáo viên có thể mở bài từ sáng, chiều mới nhập mật khẩu.
   const deckUrl = `deck?t=${jwt.sign({ deckOf: page.id, v: file.version }, JWT_SECRET, { expiresIn: '24h' })}`;
-  return streamHtml(res, exposeState(file.stream, page, file.version, deckUrl), head + file.head, { tail: await grammarTail(page, file.version) });
+  return streamHtml(res, exposeState(file.stream, page, file.version, deckUrl), head + hsk3Head(page, file.version) + file.head, { tail: await grammarTail(page, file.version) });
 }));
 
 // Mục "Bài giảng" của bài đã tách phần này ra (dropVideo.js). Nội dung gửi đi vẫn mã hoá, file tự giải mã bằng mật khẩu.

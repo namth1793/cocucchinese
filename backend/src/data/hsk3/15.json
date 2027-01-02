@@ -1,0 +1,129 @@
+{
+"rad":{"殳":["shū","Thù","binh khí cầm tay"],"马":["mǎ","Mã","con ngựa"],"戈":["gē","Qua","cái mác"],"角":["jiǎo","Giác","cái sừng"],"耳":["ěr","Nhĩ","cái tai"],"羊":["yáng","Dương","con dê"],"西":["xī","Tây","phía tây"],"见":["jiàn","Kiến","nhìn thấy"]},
+"chars":{
+"蓝":["艹","Trên là 艹 (cỏ), dưới là 监 (jiān): loại cỏ dùng để nhuộm vải màu xanh lam."],
+"段":["殳","Trái như vách đá có bậc, phải là 殳 (tay cầm dụng cụ): đục đá ra từng đoạn."],
+"附":["阜","Trái là 阝 (gò đất, viết gọn của 阜), phải là 付 (fù, cho âm đọc): nhà nằm sát bên gò đất là ở gần.",[0,1]],
+"马":["马","Hình con ngựa viết gọn: nét gập là đầu và lưng, nét ngang dưới là chân.",[0,1,2]],
+"平":["干","Giống 干 thêm hai chấm đều hai bên: cân bằng, bằng phẳng.",[0,3,4]],
+"放":["攵","Trái là 方 (fāng, cho âm đọc), phải là 攵 (hành động của tay): thả ra, đặt xuống."],
+"戏":["戈","Trái là 又 (bàn tay), phải là 戈 (cái mác): tay cầm mác giả múa may là diễn trò, chơi trò."],
+"老":["耂","Trên là 耂 (người già chống gậy), dưới là 匕: già.",[0,1,2,3]],
+"人":["人","Hai nét như hai chân của một người đang bước.",[0,1]],
+"根":["木","Trái là 木 (cây), phải là 艮 (gèn, cho âm đọc): phần rễ của cây, là gốc, là căn cứ."],
+"据":["扌","Trái là 扌 (bàn tay), phải là 居 (jū, cho âm đọc): tay nắm lấy chỗ dựa."],
+"解":["角","Trái là 角 (sừng), phải là 刀 (dao) trên 牛 (bò): cầm dao tách sừng bò, gỡ ra là hiểu."],
+"景":["日","Trên là 日 (mặt trời), dưới là 京 (kinh đô): nắng chiếu kinh đô thành cảnh đẹp."],
+"聊":["耳","Trái là 耳 (tai), phải là 卯: ghé tai nghe nhau trò chuyện."],
+"河":["氵","Trái là 氵 (nước), phải là 可 (kě, gần âm hé): dòng nước lớn là sông."],
+"关":["八","Trên là hai chấm 丷, dưới là 天: như cánh cửa khép lại, đóng.",[0,1]],
+"系":["糸","Trên là một nét phẩy, dưới là 糸 (sợi tơ): sợi dây buộc mọi thứ với nhau."],
+"养":["羊","Trên là 羊 (con dê, viết biến dạng), dưới là hai nét như chân đỡ: nuôi dê cho lớn.",[0,1,2,3,4,5]],
+"西":["西","Hình cái tổ chim có nắp: chim về tổ khi mặt trời lặn phía tây.",[0,1,2,3,4,5]],
+"草":["艹","Trên là 艹 (cỏ), dưới là 早 (zǎo, sớm): sáng sớm cỏ còn đọng sương."],
+"遇":["辶","Dưới là 辶 (bước đi), trên là 禺 (yú, cho âm đọc): đang đi thì gặp nhau."],
+"见":["见","Trên là khung con mắt, dưới là hai chân 儿: người mở mắt nhìn thấy.",[0,1,2,3]]
+},
+"old":[
+{"word":["附近","fùjìn","gần đó, lân cận"],"cloze":["我不想走太远，就在_吃点儿饭吧。",["附近","外地","平时","以上"],"Wǒ bù xiǎng zǒu tài yuǎn, jiù zài ___ chī diǎnr fàn ba.","Tôi không muốn đi xa quá, ăn chút gì đó quanh đây thôi."],"tran":["你家附近有公园吗？","Nǐ jiā fùjìn yǒu gōngyuán ma?","Gần nhà bạn có công viên không?",["你家附近有没有公园？","你们家附近有公园吗？"]]},
+{"word":["平时","píngshí","thường ngày"],"cloze":["我_不喝咖啡，今天太累了才喝一杯。",["平时","后来","刚才","终于"],"Wǒ ___ bù hē kāfēi, jīntiān tài lèi le cái hē yì bēi.","Thường ngày tôi không uống cà phê, hôm nay mệt quá mới uống một cốc."],"tran":["他平时骑自行车上班。","Tā píngshí qí zìxíngchē shàngbān.","Thường ngày anh ấy đạp xe đi làm.",["他平时骑自行车去上班。","平时他骑自行车上班。","平时他骑自行车去上班。"]]},
+{"word":["放学","fàngxué","tan học"],"cloze":["妹妹_了，正跟同学一起回家呢。",["放学","起飞","迟到","开花"],"Mèimei ___ le, zhèng gēn tóngxué yìqǐ huí jiā ne.","Em gái tan học rồi, đang cùng bạn về nhà."],"tran":["你们学校几点放学？","Nǐmen xuéxiào jǐ diǎn fàngxué?","Trường các bạn mấy giờ tan học?",["你们学校什么时候放学？"]]},
+{"word":["根据","gēnjù","căn cứ vào, dựa vào"],"cloze":["_大家的兴趣，老师选了这本书。",["根据","除了","离开","直到"],"___ dàjiā de xìngqù, lǎoshī xuǎnle zhè běn shū.","Dựa vào hứng thú của mọi người, thầy giáo đã chọn cuốn sách này."],"tran":["我们根据天气决定去哪儿。","Wǒmen gēnjù tiānqì juédìng qù nǎr.","Chúng tôi dựa vào thời tiết để quyết định đi đâu.",["我们根据天气来决定去哪儿。","根据天气，我们决定去哪儿。","我们根据天气决定去哪里。"]]},
+{"word":["了解","liǎojiě","hiểu rõ, tìm hiểu"],"cloze":["我们做了五年邻居，我很_他。",["了解","忘记","决定","打扫"],"Wǒmen zuòle wǔ nián línjū, wǒ hěn ___ tā.","Chúng tôi làm hàng xóm năm năm rồi, tôi rất hiểu anh ấy."],"tran":["我想多了解一下这个城市。","Wǒ xiǎng duō liǎojiě yíxià zhège chéngshì.","Tôi muốn tìm hiểu thêm về thành phố này.",["我想多了解这个城市。","我想多了解一下这座城市。","我想更了解这个城市。"]]},
+{"word":["可是","kěshì","nhưng, tuy nhiên"],"cloze":["我吃了药，_还是不舒服。",["可是","所以","因为","如果"],"Wǒ chīle yào, ___ háishi bù shūfu.","Tôi uống thuốc rồi nhưng vẫn khó chịu."],"tran":["他很累，可是很高兴。","Tā hěn lèi, kěshì hěn gāoxìng.","Anh ấy rất mệt nhưng rất vui.",["他很累，但是很高兴。","他很累，可是很开心。","他很累，但是很开心。"]]},
+{"word":["有名","yǒumíng","nổi tiếng"],"cloze":["这种茶很_，外国人也喜欢喝。",["有名","年轻","安静","着急"],"Zhè zhǒng chá hěn ___, wàiguórén yě xǐhuan hē.","Loại trà này rất nổi tiếng, người nước ngoài cũng thích uống."],"tran":["他是一位有名的医生。","Tā shì yí wèi yǒumíng de yīshēng.","Ông ấy là một bác sĩ nổi tiếng.",["他是一个有名的医生。","他是一名有名的医生。","他是位有名的医生。","他是一位很有名的医生。"]]},
+{"word":["关系","guānxi","quan hệ"],"cloze":["他是我的老朋友，我们的_一直很好。",["关系","地图","季节","楼层"],"Tā shì wǒ de lǎo péngyou, wǒmen de ___ yìzhí hěn hǎo.","Anh ấy là bạn cũ của tôi, quan hệ của chúng tôi luôn rất tốt."],"tran":["你们俩是什么关系？","Nǐmen liǎ shì shénme guānxi?","Hai bạn có quan hệ gì?",["你们两个人是什么关系？","你们两个是什么关系？","你们俩有什么关系？"]]},
+{"word":["经过","jīngguò","đi qua"],"cloze":["我每天上学都会_一个小公园。",["经过","遇见","变成","参加"],"Wǒ měi tiān shàngxué dōu huì ___ yí ge xiǎo gōngyuán.","Ngày nào đi học tôi cũng đi qua một công viên nhỏ."],"tran":["去机场要经过这条街。","Qù jīchǎng yào jīngguò zhè tiáo jiē.","Đi sân bay phải qua con phố này.",["去机场得经过这条街。","去机场必须经过这条街。"]]},
+{"word":["遇见","yùjiàn","gặp, tình cờ gặp"],"cloze":["真没想到，会在这儿_你！",["遇见","经过","变成","打扫"],"Zhēn méi xiǎngdào, huì zài zhèr ___ nǐ!","Thật không ngờ lại gặp bạn ở đây!"],"tran":["我在书店遇见了她。","Wǒ zài shūdiàn yùjiànle tā.","Tôi tình cờ gặp cô ấy ở hiệu sách.",["我在书店遇到了她。","我在书店遇见她了。","我在书店遇到她了。"]]}
+],
+"1":{
+"tran":[
+["学校附近有一家银行。","Xuéxiào fùjìn yǒu yì jiā yínháng.","Gần trường có một ngân hàng.",["学校附近有一个银行。","学校的附近有一家银行。","学校附近有家银行。"]],
+["过马路的时候要小心。","Guò mǎlù de shíhou yào xiǎoxīn.","Khi qua đường phải cẩn thận.",["过马路要小心。","过马路时要小心。","过马路的时候应该小心。"]],
+["我还不太了解他。","Wǒ hái bú tài liǎojiě tā.","Tôi vẫn chưa hiểu rõ anh ấy lắm.",["我对他还不太了解。","我还不太了解他这个人。"]],
+["我想看书，可是没有时间。","Wǒ xiǎng kàn shū, kěshì méiyǒu shíjiān.","Tôi muốn đọc sách nhưng không có thời gian.",["我想看书，但是没有时间。","我想看书，可是没时间。","我想看书，但是没时间。"]]
+],
+"cloze":[
+["我们_学生的兴趣，选了几个节目。",["根据","除了","离开","直到"],"Wǒmen ___ xuésheng de xìngqù, xuǎnle jǐ ge jiémù.","Chúng tôi dựa vào hứng thú của học sinh, chọn mấy tiết mục."],
+["天气真好，你看，天多_啊！",["蓝","甜","矮","饿"],"Tiānqì zhēn hǎo, nǐ kàn, tiān duō ___ a!","Thời tiết đẹp thật, bạn xem, trời xanh biết bao!"],
+["爸爸_七点下班，今天九点才回来。",["平时","刚才","几乎","后来"],"Bàba ___ qī diǎn xiàbān, jīntiān jiǔ diǎn cái huílai.","Thường ngày bố tan làm lúc bảy giờ, hôm nay chín giờ mới về."],
+["那件大衣很漂亮，_太贵了。",["可是","所以","如果","或者"],"Nà jiàn dàyī hěn piàoliang, ___ tài guì le.","Chiếc áo khoác đó rất đẹp nhưng đắt quá."]
+],
+"order":[
+["过了 马路 就 能 看见 图书馆","Guòle|mǎlù|jiù|néng|kànjiàn|túshūguǎn","。","Qua đường là có thể nhìn thấy thư viện."],
+["学生们 一个一个地 走进 教室 去 了","Xuéshengmen|yí ge yí ge de|zǒujìn|jiàoshì|qù|le","。","Các học sinh từng người một đi vào lớp rồi."],
+["她 对 这座 城市 不太 了解","Tā|duì|zhè zuò|chéngshì|bú tài|liǎojiě","。","Cô ấy không hiểu rõ thành phố này lắm."],
+["这些 游客 的 相机 都 很 贵","Zhèxiē|yóukè|de|xiàngjī|dōu|hěn|guì","。","Máy ảnh của những du khách này đều rất đắt."]
+],
+"ttran":[
+["她今天穿了一条蓝裙子。","Tā jīntiān chuānle yì tiáo lán qúnzi.","Hôm nay cô ấy mặc một chiếc váy xanh lam.",["今天她穿了一条蓝裙子。","她今天穿了一条蓝色的裙子。","今天她穿了一条蓝色的裙子。","她今天穿了一条蓝色裙子。"]],
+["我在上海住过一段时间。","Wǒ zài Shànghǎi zhùguo yí duàn shíjiān.","Tôi từng sống ở Thượng Hải một thời gian."],
+["放学以后，他们去踢球。","Fàngxué yǐhòu, tāmen qù tī qiú.","Sau khi tan học, họ đi đá bóng.",["放学后，他们去踢球。","他们放学以后去踢球。","放学以后，他们去踢足球。","他们放学后去踢球。","放学后，他们去踢足球。"]],
+["你平时几点起床？","Nǐ píngshí jǐ diǎn qǐchuáng?","Thường ngày bạn dậy lúc mấy giờ?",["平时你几点起床？","你平时什么时候起床？"]],
+["弟弟一放学就玩游戏。","Dìdi yí fàngxué jiù wán yóuxì.","Em trai cứ tan học là chơi trò chơi.",["弟弟放了学就玩游戏。","弟弟一放学就玩儿游戏。","弟弟一放学就做游戏。"]],
+["我根据地图找到了那家宾馆。","Wǒ gēnjù dìtú zhǎodàole nà jiā bīnguǎn.","Tôi dựa vào bản đồ tìm được khách sạn đó.",["根据地图，我找到了那家宾馆。","我根据地图找到了那个宾馆。","我根据地图找到那家宾馆了。"]],
+["这座城市有很多有名的景点。","Zhè zuò chéngshì yǒu hěn duō yǒumíng de jǐngdiǎn.","Thành phố này có rất nhiều điểm du lịch nổi tiếng.",["这个城市有很多有名的景点。","这座城市有很多有名景点。","这座城市里有很多有名的景点。"]],
+["夏天来这里的游客很多。","Xiàtiān lái zhèlǐ de yóukè hěn duō.","Mùa hè du khách đến đây rất đông.",["夏天来这儿的游客很多。","夏天有很多游客来这里。","夏天有很多游客来这儿。","夏天很多游客来这里。"]],
+["他是外地人，不认识这里的路。","Tā shì wàidì rén, bú rènshi zhèlǐ de lù.","Anh ấy là người nơi khác, không biết đường ở đây.",["他是外地人，不认识这儿的路。","他是外地人，不知道这里的路。"]],
+["请把汉字一个一个地写清楚。","Qǐng bǎ Hànzì yí ge yí ge de xiě qīngchu.","Xin hãy viết rõ từng chữ Hán một. (dùng 把)",["请把汉字一个一个写清楚。"]],
+["很多老人在公园里跳舞。","Hěn duō lǎorén zài gōngyuán lǐ tiàowǔ.","Nhiều người già nhảy múa trong công viên.",["公园里有很多老人在跳舞。","很多老人在公园跳舞。","有很多老人在公园里跳舞。"]],
+["七十岁以上的老人不用买票。","Qīshí suì yǐshàng de lǎorén búyòng mǎi piào.","Người già từ bảy mươi tuổi trở lên không cần mua vé.",["七十岁以上老人不用买票。","七十岁以上的老人不需要买票。"]],
+["我们一边喝咖啡一边聊。","Wǒmen yìbiān hē kāfēi yìbiān liáo.","Chúng ta vừa uống cà phê vừa nói chuyện.",["我们边喝咖啡边聊。","我们一边喝咖啡一边聊天儿。","咱们一边喝咖啡一边聊。","我们边喝咖啡边聊天儿。","咱们边喝咖啡边聊。"]],
+["他的身体一天一天地好起来了。","Tā de shēntǐ yì tiān yì tiān de hǎo qǐlai le.","Sức khoẻ của anh ấy tốt lên từng ngày.",["他的身体一天一天好起来了。","他的身体一天一天地变好了。","他身体一天一天地好起来了。"]]
+],
+"tcloze":[
+["我家_就有地铁站，上班很方便。",["附近","以上","外地","平时"],"Wǒ jiā ___ jiù yǒu dìtiězhàn, shàngbān hěn fāngbiàn.","Gần nhà tôi có ngay ga tàu điện ngầm, đi làm rất tiện."],
+["孩子们下午四点半_，爸爸妈妈在学校门口等他们。",["放学","请假","起飞","出院"],"Háizimen xiàwǔ sì diǎn bàn ___, bàba māma zài xuéxiào ménkǒu děng tāmen.","Bọn trẻ tan học lúc bốn rưỡi chiều, bố mẹ đợi ở cổng trường."],
+["前面那_路不好走，开车要慢点儿。",["段","层","辆","节"],"Qiánmiàn nà ___ lù bù hǎo zǒu, kāi chē yào màn diǎnr.","Đoạn đường phía trước khó đi, lái xe phải chậm một chút."],
+["听他说话，他不像我们这里的人，像_人。",["外地","附近","以上","平时"],"Tīng tā shuōhuà, tā bú xiàng wǒmen zhèlǐ de rén, xiàng ___ rén.","Nghe anh ấy nói, không giống người ở đây, giống người nơi khác."],
+["这位老师很_，我爸妈都听说过他。",["有名","一样","方便","新鲜"],"Zhè wèi lǎoshī hěn ___, wǒ bàmā dōu tīngshuōguo tā.","Thầy giáo này rất nổi tiếng, bố mẹ tôi đều từng nghe nói về thầy."],
+["你别急，把话一句_地说清楚。",["一句","两句","一声","一次"],"Nǐ bié jí, bǎ huà yí jù ___ de shuō qīngchu.","Bạn đừng vội, nói rõ từng câu một."],
+["八十分_的学生都可以参加比赛。",["以上","以后","以外","以前"],"Bāshí fēn ___ de xuésheng dōu kěyǐ cānjiā bǐsài.","Học sinh từ tám mươi điểm trở lên đều có thể tham gia cuộc thi."],
+["这几个_都很有名，每天去玩的人特别多。",["景点","游戏","报纸","客人"],"Zhè jǐ ge ___ dōu hěn yǒumíng, měi tiān qù wán de rén tèbié duō.","Mấy điểm du lịch này đều rất nổi tiếng, mỗi ngày người đến chơi đặc biệt đông."]
+]},
+"2":{
+"tran":[
+["我家旁边有一条小河。","Wǒ jiā pángbiān yǒu yì tiáo xiǎo hé.","Bên cạnh nhà tôi có một con sông nhỏ.",["我家的旁边有一条小河。","我们家旁边有一条小河。","我家旁边有条小河。"]],
+["在我看来，健康最重要。","Zài wǒ kànlái, jiànkāng zuì zhòngyào.","Theo tôi thấy, sức khoẻ là quan trọng nhất.",["在我看来，健康是最重要的。","在我看来，身体健康最重要。"]],
+["他们俩的关系非常好。","Tāmen liǎ de guānxi fēicháng hǎo.","Quan hệ của hai người họ vô cùng tốt.",["他们俩关系非常好。","他们两个人的关系非常好。","他们两个的关系非常好。"]],
+["我在路上遇见了老同学。","Wǒ zài lùshang yùjiànle lǎo tóngxué.","Tôi tình cờ gặp bạn học cũ trên đường.",["我在路上遇到了老同学。","我在路上遇见老同学了。","在路上我遇见了老同学。","我在路上遇到老同学了。"]]
+],
+"cloze":[
+["_妈妈看来，我还是个孩子。",["在","对","把","比"],"___ māma kànlái, wǒ háishi ge háizi.","Trong mắt mẹ, tôi vẫn là một đứa trẻ."],
+["昨天我在地铁上_了以前的邻居。",["遇见","经过","变成","打扫"],"Zuótiān wǒ zài dìtiě shang ___le yǐqián de línjū.","Hôm qua tôi tình cờ gặp hàng xóm cũ trên tàu điện ngầm."],
+["我们走得很快，_就到了山下。",["不一会儿","有时候","一点儿","好几次"],"Wǒmen zǒu de hěn kuài, ___ jiù dàole shān xià.","Chúng tôi đi rất nhanh, chẳng mấy chốc đã đến chân núi."],
+["夏天，很多人在_里游泳。",["河","船","街","地图"],"Xiàtiān, hěn duō rén zài ___ lǐ yóuyǒng.","Mùa hè, nhiều người bơi ở sông."]
+],
+"order":[
+["这条 小河 经过 我们 学校 门口","Zhè tiáo|xiǎo hé|jīngguò|wǒmen|xuéxiào|ménkǒu","。","Con sông nhỏ này chảy qua cổng trường chúng tôi."],
+["草地上 开 着 很多 蓝色的 小花","Cǎodì shang|kāi|zhe|hěn duō|lánsè de|xiǎo huā","。","Trên thảm cỏ nở rất nhiều bông hoa nhỏ màu xanh lam."],
+["这件事 跟 他 一点儿 关系 也 没有","Zhè jiàn shì|gēn|tā|yìdiǎnr|guānxi|yě|méiyǒu","。","Việc này chẳng liên quan chút nào đến anh ấy."],
+["她 把 小猫 养 得 很 胖","Tā|bǎ|xiǎomāo|yǎng|de|hěn|pàng","。","Cô ấy nuôi chú mèo con rất béo."]
+],
+"ttran":[
+["我奶奶养了两只猫。","Wǒ nǎinai yǎngle liǎng zhī māo.","Bà tôi nuôi hai con mèo.",["我的奶奶养了两只猫。","我奶奶养着两只猫。","我奶奶养两只猫。"]],
+["他不一会儿就睡着了。","Tā bù yíhuìr jiù shuìzháo le.","Chẳng mấy chốc anh ấy đã ngủ mất.",["不一会儿，他就睡着了。","不一会儿他就睡了。"]],
+["在他看来，学中文很有意思。","Zài tā kànlái, xué Zhōngwén hěn yǒu yìsi.","Theo anh ấy thấy, học tiếng Trung rất thú vị.",["在他看来，学习中文很有意思。","在他看来，学汉语很有意思。","在他看来，学习汉语很有意思。"]],
+["孩子们在草地上跑来跑去。","Háizimen zài cǎodì shang pǎo lái pǎo qù.","Bọn trẻ chạy qua chạy lại trên thảm cỏ."],
+["我每天上班都经过那个公园。","Wǒ měi tiān shàngbān dōu jīngguò nàge gōngyuán.","Hằng ngày đi làm tôi đều đi qua công viên đó.",["每天上班我都经过那个公园。","我每天上班都会经过那个公园。","我每天去上班都经过那个公园。"]],
+["他家在中国的西北。","Tā jiā zài Zhōngguó de xīběi.","Nhà anh ấy ở vùng tây bắc Trung Quốc.",["他的家在中国的西北。","他家在中国西北。","他家在中国的西北边。"]],
+["这件事跟你没有关系。","Zhè jiàn shì gēn nǐ méiyǒu guānxi.","Việc này không liên quan đến bạn.",["这件事跟你没关系。","这件事和你没有关系。","这件事和你没关系。","这件事情跟你没有关系。"]],
+["河边有很多人在拍照。","Hé biān yǒu hěn duō rén zài pāizhào.","Bên sông có rất nhiều người đang chụp ảnh.",["很多人在河边拍照。","河边有很多人在照相。","河边很多人在拍照。"]],
+["在老师看来，他是个好学生。","Zài lǎoshī kànlái, tā shì ge hǎo xuésheng.","Theo thầy giáo thấy, cậu ấy là một học sinh giỏi.",["在老师看来，他是一个好学生。","在老师看来，他是好学生。"]],
+["昨天我在超市遇见了校长。","Zuótiān wǒ zài chāoshì yùjiànle xiàozhǎng.","Hôm qua tôi tình cờ gặp hiệu trưởng ở siêu thị.",["我昨天在超市遇见了校长。","昨天我在超市遇到了校长。","我昨天在超市遇到了校长。","昨天我在超市遇见校长了。"]],
+["不一会儿，他们就吃完了。","Bù yíhuìr, tāmen jiù chīwán le.","Chẳng mấy chốc họ đã ăn xong.",["他们不一会儿就吃完了。"]],
+["爷爷养的花都开了。","Yéye yǎng de huā dōu kāi le.","Hoa ông trồng đều nở cả rồi.",["爷爷种的花都开了。","爷爷养的花都开花了。"]],
+["这条河经过三个城市。","Zhè tiáo hé jīngguò sān ge chéngshì.","Con sông này chảy qua ba thành phố.",["这条河经过三座城市。"]],
+["我们坐在草地上吃水果。","Wǒmen zuò zài cǎodì shang chī shuǐguǒ.","Chúng tôi ngồi trên thảm cỏ ăn trái cây.",["我们在草地上坐着吃水果。"]]
+],
+"tcloze":[
+["他喜欢小狗，家里_了三只。",["养","练","穿","点"],"Tā xǐhuan xiǎogǒu, jiā lǐ ___le sān zhī.","Anh ấy thích chó con, trong nhà nuôi ba con."],
+["从学校到我家要_一家医院。",["经过","遇见","离开","变成"],"Cóng xuéxiào dào wǒ jiā yào ___ yì jiā yīyuàn.","Từ trường đến nhà tôi phải đi qua một bệnh viện."],
+["小狗在公园的_上睡着了。",["草地","月亮","黑板","盘子"],"Xiǎogǒu zài gōngyuán de ___ shang shuìzháo le.","Chú chó con ngủ thiếp đi trên bãi cỏ trong công viên."],
+["你感冒跟天气变化有_。",["关系","兴趣","机会","办法"],"Nǐ gǎnmào gēn tiānqì biànhuà yǒu ___.","Bạn bị cảm có liên quan đến thay đổi thời tiết."],
+["在我_，他说得没错。",["看来","起来","看见","听说"],"Zài wǒ ___, tā shuō de méi cuò.","Theo tôi thấy, anh ấy nói không sai."],
+["作业不多，他_就写完了。",["不一会儿","好久","有时候","一点儿"],"Zuòyè bù duō, tā ___ jiù xiěwán le.","Bài tập không nhiều, chẳng mấy chốc cậu ấy đã làm xong."],
+["你看地图，左上边是_，右上边是东北。",["西北","东方","南方","中间"],"Nǐ kàn dìtú, zuǒ shàngbiān shì ___, yòu shàngbiān shì dōngběi.","Bạn nhìn bản đồ nhé, góc trên bên trái là tây bắc, góc trên bên phải là đông bắc."],
+["这条_里的水很干净，可以看见小鱼。",["河","街","船","裙子"],"Zhè tiáo ___ lǐ de shuǐ hěn gānjìng, kěyǐ kànjiàn xiǎo yú.","Nước trong con sông này rất sạch, có thể nhìn thấy cá nhỏ."]
+]}
+}

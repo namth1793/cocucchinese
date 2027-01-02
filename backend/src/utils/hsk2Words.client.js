@@ -5,8 +5,9 @@
 (function () {
   var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
   var no = (/HSK 2 · Bài (\d+) · .*Bài học tương tác/.exec(document.title) || [])[1];
-  var view = document.getElementById('view');
-  if (!view || READY.indexOf(+no) < 0 || !document.getElementById('vids') || !window.IntersectionObserver || window.__hskHanzi) return;
+  var h3 = !!window.__h3; // bài HSK 3 theo khuôn HSK 2 (hsk3Form.client.js) dựng thẻ từ cùng cấu trúc
+  var view = document.getElementById(h3 ? 'inner' : 'view');
+  if (!view || (!h3 && (READY.indexOf(+no) < 0 || !document.getElementById('vids'))) || !window.IntersectionObserver || window.__hskHanzi) return;
   window.__hskHanzi = true;
 
   var NAVY = '#233B5D', RED = '#D32F2F';
@@ -174,5 +175,6 @@
     }).catch(function () { cards.forEach(function (c) { c.__hzseen = false; }); });
   }
   new MutationObserver(scan).observe(view, { childList: true });
+  window.__hskScan = scan; // hsk3Form.client.js gọi khi thẻ từ nằm sâu hơn một lớp
   scan();
 })();

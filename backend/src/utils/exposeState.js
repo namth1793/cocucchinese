@@ -4,6 +4,7 @@ const { Transform, pipeline } = require('stream');
 const { greenTheme, keepsOwnLook } = require('./greenTheme');
 const { dropsVideo, emptyBlocks, PAIRS: NO_VIDEO } = require('./dropVideo');
 const { listenPairs } = require('./workbookListen');
+const { hsk3Pairs } = require('./hsk3Form');
 
 /**
  * Các chỗ sửa nhỏ trong file HTML lúc gửi đi. File gốc trên ổ đĩa không bị sửa.
@@ -25,6 +26,7 @@ const { listenPairs } = require('./workbookListen');
  * 9. Bài HSK 2 bỏ video bài khóa, giữ giọng đọc và chữ chạy theo (dropVideo.js).
  * 10. Sách bài tập HSK 2: nghe cả bài, từng câu, từng câu thoại, nhớ chỗ nghe dở (workbookListen.js).
  * 11. Khuôn "Sách bài tập": ô chữ "HSK360" ở đầu trang đổi thành logo của trang chủ, cỡ nhỏ (phần hình và chữ HSK360); điện thoại ẩn để khỏi che bài.
+ * 12. Bài HSK 3 theo khuôn bài HSK 2 (hsk3Form.js).
  */
 const PINYIN_WATCH = 'new MutationObserver(m=>{if(pyBusy)return;run();}).observe(document.body,{childList:true,subtree:true,characterData:true});';
 const WORKBOOK_THEME = fs.readFileSync(path.join(__dirname, 'workbookTheme.css'), 'utf8');
@@ -174,7 +176,7 @@ function exposeState(source, page, version, deckUrl) {
   const noVideo = dropsVideo(page, version) ? [emptyBlocks(deckUrl), replaceAll(NO_VIDEO)] : [];
   const listen = (listenPairs(page, version) || []).map(replaceFirst);
   // LOGO đứng sau BRAND: có file ghi tên cũ trong ô này.
-  const steps = [fixHead(page), ...noVideo, ...listen, ...EDITS.map(replaceFirst), replaceAll(BRAND), replaceFirst(LOGO)];
+  const steps = [fixHead(page), ...noVideo, ...listen, ...hsk3Pairs(page, version).map(replaceFirst), ...EDITS.map(replaceFirst), replaceAll(BRAND), replaceFirst(LOGO)];
   // pipeline: lỗi đọc file được chuyển sang bước cuối; người nhận ngắt kết nối thì đóng luôn file nguồn.
   pipeline(source, ...steps, () => {});
   return steps[steps.length - 1];

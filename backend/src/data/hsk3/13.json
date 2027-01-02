@@ -1,0 +1,132 @@
+{
+"rad":{"十":["shí","Thập","số mười"],"尸":["shī","Thi","người ngồi, mái nhà"],"皿":["mǐn","Mãnh","bát đĩa"],"耳":["ěr","Nhĩ","cái tai"],"文":["wén","Văn","chữ viết, văn vẻ"]},
+"chars":{
+"请":["讠","Trái là 讠 (lời nói), phải là 青 (qīng, cho âm đọc): nói lời lễ phép để mời."],
+"南":["十","Trên là 十, dưới là khung nhà có 丷 và 干 bên trong: ngôi nhà mở cửa về hướng nam.",[0,1]],
+"方":["方","Một chấm ở trên, dưới là 万 (vạn): một điểm toả đi vạn phương.",[0,1,2,3]],
+"做":["亻","Trái là 亻 (người), phải là 故: có người thì việc mới được làm."],
+"法":["氵","Trái là 氵 (nước), phải là 去 (đi): nước chảy đi theo cách của nó."],
+"同":["口","Khung 冂 ở ngoài, trong có 一 và 口 (miệng): mọi người chung một mái, nói cùng một lời."],
+"加":["力","Trái là 力 (sức), phải là 口 (miệng): vừa ra sức vừa hô hào để thêm vào."],
+"话":["讠","Trái là 讠 (lời nói), phải là 舌 (cái lưỡi): lưỡi cử động thành lời nói."],
+"邻":["阝","Trái là 令 (lìng, gần âm lín), phải là 阝 (vùng đất): người ở vùng đất sát bên."],
+"居":["尸","Trên là 尸 (như mái nhà), dưới là 古 (cũ): ở mãi một chỗ thành nhà cũ."],
+"放":["攵","Trái là 方 (fāng, cho âm đọc), phải là 攵 (hành động của tay): tay đặt đồ xuống."],
+"心":["心","Hình trái tim có ba chấm như ba giọt máu.",[0,1,2,3]],
+"人":["人","Hai nét như hai chân của một người đang bước.",[0,1]],
+"晚":["日","Trái là 日 (mặt trời), phải là 免 (miễn): mặt trời nghỉ làm là trời tối."],
+"家":["宀","Trên là 宀 (mái nhà), dưới là 豕 (con lợn): nhà xưa nuôi lợn dưới mái."],
+"盘":["皿","Trên là 舟 (con thuyền), dưới là 皿 (bát đĩa): cái đĩa dẹt như chiếc thuyền."],
+"聊":["耳","Trái là 耳 (tai), phải là 卯: ghé tai nghe nhau trò chuyện."],
+"天":["大","Trên là nét 一, dưới là 大 (người dang tay): thứ ở trên đầu người là trời."],
+"直":["目","Trên là 十, giữa là 目 (mắt), dưới là nét ngang: mắt nhìn thẳng về phía trước."],
+"到":["刂","Trái là 至 (đến), phải là 刂 (dao, dāo cho âm đọc): đã đến nơi."],
+"图":["囗","Ngoài là khung 囗, trong là 冬 (mùa đông): bức tranh mùa đông trong khung."],
+"感":["心","Trên là 咸 (xián), dưới là 心 (trái tim): cảm nhận bằng trái tim."],
+"东":["一","Nét ngang đầu, nét gập, rồi nét sổ móc với hai chấm hai bên: phía mặt trời mọc.",[0]],
+"文":["文","Chấm và nét ngang ở trên, hai nét chéo nhau ở dưới như hoa văn, thành chữ viết.",[0,1,2,3]],
+"化":["亻","Trái là 亻 (người đứng), phải là 匕 (như người lộn ngược): từ dáng này hoá dáng khác.",[0,1]]
+},
+"old":[
+{"word":["请客","qǐngkè","đãi khách, mời khách"],"cloze":["上次是你_，这次我来吧。",["请客","请假","迟到","出院"],"Shàng cì shì nǐ ___, zhè cì wǒ lái ba.","Lần trước là bạn mời, lần này để tôi nhé."],"tran":["今天我请客，你来点菜吧。","Jīntiān wǒ qǐngkè, nǐ lái diǎn cài ba.","Hôm nay tôi mời, bạn gọi món đi.",["今天我请客，你点菜吧。","我今天请客，你来点菜吧。","我今天请客，你点菜吧。"]]},
+{"word":["邻居","línjū","hàng xóm"],"cloze":["我的_是一对年轻夫妻。",["邻居","礼物","地图","晚会"],"Wǒ de ___ shì yí duì niánqīng fūqī.","Hàng xóm của tôi là một cặp vợ chồng trẻ."],"tran":["邻居送给我们一个大西瓜。","Línjū sòng gěi wǒmen yí ge dà xīguā.","Hàng xóm tặng chúng tôi một quả dưa hấu to.",["邻居送了我们一个大西瓜。","邻居送我们一个大西瓜。","邻居送给了我们一个大西瓜。"]]},
+{"word":["放心","fàngxīn","yên tâm"],"cloze":["你_，我会把这件事做好的。",["放心","感冒","开花","休假"],"Nǐ ___, wǒ huì bǎ zhè jiàn shì zuòhǎo de.","Bạn yên tâm, tôi sẽ làm tốt việc này."],"tran":["孩子一个人出门，妈妈不放心。","Háizi yí ge rén chūmén, māma bú fàngxīn.","Con ra ngoài một mình, mẹ không yên tâm.",["孩子自己出门，妈妈不放心。","孩子一个人出去，妈妈不放心。","孩子自己出去，妈妈不放心。"]]},
+{"word":["客人","kèrén","khách, khách hàng"],"cloze":["今天饭馆里的_很多，服务员忙坏了。",["客人","月亮","季节","兴趣"],"Jīntiān fànguǎn lǐ de ___ hěn duō, fúwùyuán mánghuài le.","Hôm nay khách trong quán ăn rất đông, nhân viên phục vụ bận tối mắt."],"tran":["这位客人想喝热茶。","Zhè wèi kèrén xiǎng hē rè chá.","Vị khách này muốn uống trà nóng.",["这位客人要喝热茶。","这个客人想喝热茶。"]]},
+{"word":["礼物","lǐwù","món quà"],"cloze":["快打开看看，这是我给你买的_。",["礼物","邻居","声音","天气"],"Kuài dǎkāi kànkan, zhè shì wǒ gěi nǐ mǎi de ___.","Mau mở ra xem đi, đây là món quà tôi mua cho bạn."],"tran":["谢谢你送我的礼物，我很喜欢。","Xièxie nǐ sòng wǒ de lǐwù, wǒ hěn xǐhuan.","Cảm ơn món quà bạn tặng tôi, tôi rất thích.",["谢谢你送给我的礼物，我很喜欢。","谢谢你送我的礼物，我非常喜欢。"]]},
+{"word":["一边","yìbiān","vừa (…vừa…)"],"cloze":["姐姐_做饭，一边唱歌。",["一边","一定","一共","一样"],"Jiějie ___ zuò fàn, yìbiān chàng gē.","Chị vừa nấu cơm vừa hát."],"tran":["我们一边爬山一边拍照。","Wǒmen yìbiān pá shān yìbiān pāizhào.","Chúng tôi vừa leo núi vừa chụp ảnh.",["我们边爬山边拍照。","我们一边爬山一边照相。","我们边爬山边照相。"]]},
+{"word":["聊天儿","liáotiānr","trò chuyện"],"cloze":["上课的时候别跟同学_。",["聊天儿","迟到","出院","起飞"],"Shàngkè de shíhou bié gēn tóngxué ___.","Trong giờ học đừng nói chuyện với bạn."],"tran":["奶奶喜欢跟邻居聊天儿。","Nǎinai xǐhuan gēn línjū liáotiānr.","Bà thích trò chuyện với hàng xóm.",["奶奶喜欢和邻居聊天儿。","奶奶喜欢跟邻居聊天。","奶奶喜欢和邻居聊天。"]]},
+{"word":["来自","láizì","đến từ"],"cloze":["这些水果都_南方。",["来自","感到","变成","听说"],"Zhèxiē shuǐguǒ dōu ___ nánfāng.","Những trái cây này đều đến từ miền Nam."],"tran":["他来自一个很小的城市。","Tā láizì yí ge hěn xiǎo de chéngshì.","Anh ấy đến từ một thành phố rất nhỏ.",["他来自一座很小的城市。","他从一个很小的城市来。"]]},
+{"word":["地图","dìtú","bản đồ"],"cloze":["第一次来这个城市，我得买一张_。",["地图","客人","空调","文化"],"Dì yī cì lái zhège chéngshì, wǒ děi mǎi yì zhāng ___.","Lần đầu đến thành phố này, tôi phải mua một tấm bản đồ."],"tran":["我把地图放在包里了。","Wǒ bǎ dìtú fàng zài bāo lǐ le.","Tôi để bản đồ trong túi rồi.",["我把地图放进包里了。","地图我放在包里了。"]]},
+{"word":["文化","wénhuà","văn hoá"],"cloze":["这本书介绍了中国的茶_。",["文化","季节","成绩","声音"],"Zhè běn shū jièshàole Zhōngguó de chá ___.","Cuốn sách này giới thiệu văn hoá trà của Trung Quốc."],"tran":["他很喜欢中国的历史文化。","Tā hěn xǐhuan Zhōngguó de lìshǐ wénhuà.","Anh ấy rất thích văn hoá lịch sử của Trung Quốc.",["他非常喜欢中国的历史文化。","他很喜欢中国历史文化。"]]}
+],
+"1":{
+"tran":[
+["下雨的话，我们就不去爬山了。","Xià yǔ dehuà, wǒmen jiù bú qù pá shān le.","Nếu trời mưa thì chúng tôi không đi leo núi nữa.",["如果下雨，我们就不去爬山了。","如果下雨的话，我们就不去爬山了。","下雨的话，我们就不爬山了。"]],
+["请把这些书放在桌子上。","Qǐng bǎ zhèxiē shū fàng zài zhuōzi shang.","Xin hãy đặt những quyển sách này lên bàn.",["请把这些书放到桌子上。","把这些书放在桌子上吧。"]],
+["你放心，我一定不会迟到。","Nǐ fàngxīn, wǒ yídìng bú huì chídào.","Bạn yên tâm, tôi nhất định sẽ không đến muộn.",["你放心吧，我一定不会迟到。","放心吧，我一定不会迟到。","你放心，我一定不会迟到的。"]],
+["我是北方人，喜欢吃面条。","Wǒ shì běifāng rén, xǐhuan chī miàntiáo.","Tôi là người miền Bắc, thích ăn mì.",["我是北方人，喜欢吃面。","我是北方人，我喜欢吃面条。"]]
+],
+"cloze":[
+["晚上吃饭我_，你们别带钱。",["请客","请假","搬家","出院"],"Wǎnshang chī fàn wǒ ___, nǐmen bié dài qián.","Bữa tối nay tôi mời, các bạn đừng mang tiền."],
+["他家在_，冬天常常下大雪。",["北方","南方","春天","后来"],"Tā jiā zài ___, dōngtiān chángcháng xià dà xuě.","Nhà anh ấy ở miền Bắc, mùa đông thường có tuyết lớn."],
+["这杯咖啡不好喝，_点儿牛奶就好了。",["加","穿","搬","骑"],"Zhè bēi kāfēi bù hǎohē, ___ diǎnr niúnǎi jiù hǎo le.","Cốc cà phê này không ngon, thêm chút sữa là được."],
+["你走路去_，十分钟就能到。",["的话","以前","以后","时候"],"Nǐ zǒulù qù ___, shí fēnzhōng jiù néng dào.","Nếu bạn đi bộ thì mười phút là đến."]
+],
+"order":[
+["弟弟 把 新鞋 放在 床下面 了","Dìdi|bǎ|xīn xié|fàng zài|chuáng xiàmiàn|le","。","Em trai để đôi giày mới dưới gầm giường rồi."],
+["我 想 请 新邻居 来家里 做客","Wǒ|xiǎng|qǐng|xīn línjū|lái jiā lǐ|zuòkè","。","Tôi muốn mời hàng xóm mới đến nhà chơi."],
+["太贵 的话 我 就 不 买了","Tài guì|dehuà|wǒ|jiù|bù|mǎi le","。","Nếu đắt quá thì tôi không mua nữa."],
+["这个菜的 做法 一点儿 也 不 难","Zhège cài de|zuòfǎ|yìdiǎnr|yě|bù|nán","。","Cách làm món này không khó chút nào."]
+],
+"ttran":[
+["今天晚上我请客，你别客气。","Jīntiān wǎnshang wǒ qǐngkè, nǐ bié kèqi.","Tối nay tôi mời, bạn đừng khách sáo.",["今晚我请客，你别客气。","我今天晚上请客，你别客气。","今天晚上我请客，别客气。"]],
+["南方的冬天没有北方冷。","Nánfāng de dōngtiān méiyǒu běifāng lěng.","Mùa đông miền Nam không lạnh bằng miền Bắc.",["南方的冬天没有北方的冬天冷。","南方冬天没有北方冷。","南方的冬天没有北方那么冷。","南方的冬天没北方冷。"]],
+["这种面条的做法很简单。","Zhè zhǒng miàntiáo de zuòfǎ hěn jiǎndān.","Cách làm loại mì này rất đơn giản.",["这种面的做法很简单。","这种面条的做法非常简单。"]],
+["我和姐姐的兴趣不同。","Wǒ hé jiějie de xìngqù bù tóng.","Sở thích của tôi và chị gái khác nhau.",["我跟姐姐的兴趣不同。","我和姐姐的兴趣不一样。","我跟姐姐的兴趣不一样。","姐姐和我的兴趣不同。"]],
+["我喝咖啡的时候喜欢加牛奶。","Wǒ hē kāfēi de shíhou xǐhuan jiā niúnǎi.","Khi uống cà phê tôi thích thêm sữa.",["喝咖啡的时候，我喜欢加牛奶。","我喝咖啡时喜欢加牛奶。"]],
+["喜欢的话，你就买一件吧。","Xǐhuan dehuà, nǐ jiù mǎi yí jiàn ba.","Nếu thích thì bạn mua một chiếc (áo) đi.",["你喜欢的话，就买一件吧。","如果喜欢，你就买一件吧。","如果你喜欢，就买一件吧。","喜欢的话，就买一件吧。"]],
+["我们的新邻居是一位医生。","Wǒmen de xīn línjū shì yí wèi yīshēng.","Hàng xóm mới của chúng tôi là một bác sĩ.",["我们的新邻居是医生。","我们的新邻居是一个医生。","我们的新邻居是一名医生。"]],
+["你放心吧，孩子已经睡着了。","Nǐ fàngxīn ba, háizi yǐjīng shuìzháo le.","Bạn yên tâm đi, đứa bé đã ngủ rồi.",["放心吧，孩子已经睡着了。","你放心吧，孩子已经睡了。","放心吧，孩子已经睡了。"]],
+["客人来了，快去开门。","Kèrén lái le, kuài qù kāimén.","Khách đến rồi, mau ra mở cửa.",["客人到了，快去开门。","客人来了，快去开门吧。"]],
+["你把椅子搬到外面去吧。","Nǐ bǎ yǐzi bān dào wàimiàn qù ba.","Bạn chuyển cái ghế ra ngoài đi.",["你把椅子搬到外面吧。","你把椅子搬出去吧。","把椅子搬到外面去吧。","把椅子搬出去吧。"]],
+["他把车开得太快了。","Tā bǎ chē kāi de tài kuài le.","Anh ấy lái xe nhanh quá. (dùng 把)",["他把车开得太快。"]],
+["昨天我去老同学家做客了。","Zuótiān wǒ qù lǎo tóngxué jiā zuòkè le.","Hôm qua tôi đến nhà bạn học cũ chơi.",["我昨天去老同学家做客了。","昨天我到老同学家做客了。","我昨天到老同学家做客了。"]],
+["明天不上班的话，我就在家睡觉。","Míngtiān bú shàngbān dehuà, wǒ jiù zài jiā shuìjiào.","Nếu ngày mai không đi làm thì tôi ở nhà ngủ.",["如果明天不上班，我就在家睡觉。","如果明天不上班的话，我就在家睡觉。","明天不上班的话，就在家睡觉。"]],
+["你把这件事想得太简单了。","Nǐ bǎ zhè jiàn shì xiǎng de tài jiǎndān le.","Bạn nghĩ việc này đơn giản quá rồi.",["你把这个事想得太简单了。","你把这件事情想得太简单了。"]]
+],
+"tcloze":[
+["他就住在我家旁边，是我的_。",["邻居","客人","地点","房子"],"Tā jiù zhù zài wǒ jiā pángbiān, shì wǒ de ___.","Anh ấy sống ngay cạnh nhà tôi, là hàng xóm của tôi."],
+["家里来了_，妈妈做了很多菜。",["客人","环境","机会","菜单"],"Jiā lǐ láile ___, māma zuòle hěn duō cài.","Nhà có khách đến, mẹ nấu rất nhiều món."],
+["北方人常吃面，_人常吃米饭。",["南方","季节","月亮","楼层"],"Běifāng rén cháng chī miàn, ___ rén cháng chī mǐfàn.","Người miền Bắc hay ăn mì, người miền Nam hay ăn cơm."],
+["这两件衣服颜色一样，大小_。",["不同","不用","不但","不是"],"Zhè liǎng jiàn yīfu yánsè yíyàng, dàxiǎo ___.","Hai chiếc áo này màu giống nhau, cỡ thì khác nhau."],
+["爸爸已经到机场了，你_吧。",["放心","关心","感冒","迟到"],"Bàba yǐjīng dào jīchǎng le, nǐ ___ ba.","Bố đã đến sân bay rồi, bạn yên tâm đi."],
+["考试要开始了，请把手机_在包里。",["放","关","打","用"],"Kǎoshì yào kāishǐ le, qǐng bǎ shǒujī ___ zài bāo lǐ.","Sắp thi rồi, xin để điện thoại vào trong túi."],
+["妈妈教了我这个菜的_，我回家就试试。",["做法","菜单","地点","作业"],"Māma jiāole wǒ zhège cài de ___, wǒ huí jiā jiù shìshi.","Mẹ đã dạy tôi cách làm món này, về nhà tôi sẽ làm thử ngay."],
+["去别人家_的时候，应该带点儿水果。",["做客","起飞","搬家","请假"],"Qù biéren jiā ___ de shíhou, yīnggāi dài diǎnr shuǐguǒ.","Khi đến nhà người khác làm khách thì nên mang theo ít trái cây."]
+]},
+"2":{
+"tran":[
+["这个礼物是送给你的。","Zhège lǐwù shì sòng gěi nǐ de.","Món quà này là tặng cho bạn.",["这个礼物是给你的。","这是送给你的礼物。","这件礼物是送给你的。","这份礼物是送给你的。"]],
+["我喜欢一边洗碗一边听音乐。","Wǒ xǐhuan yìbiān xǐ wǎn yìbiān tīng yīnyuè.","Tôi thích vừa rửa bát vừa nghe nhạc.",["我喜欢边洗碗边听音乐。","我喜欢一边听音乐一边洗碗。"]],
+["我的老师来自中国北方。","Wǒ de lǎoshī láizì Zhōngguó běifāng.","Giáo viên của tôi đến từ miền Bắc Trung Quốc.",["我老师来自中国北方。","我的老师来自中国的北方。","我的老师是从中国北方来的。"]],
+["我们聊天儿聊到很晚。","Wǒmen liáotiānr liáo dào hěn wǎn.","Chúng tôi trò chuyện đến rất muộn.",["我们聊天聊到很晚。","我们聊天儿聊得很晚。","我们聊到很晚。"]]
+],
+"cloze":[
+["桌子上的_里有很多水果。",["盘子","筷子","地图","裙子"],"Zhuōzi shang de ___ lǐ yǒu hěn duō shuǐguǒ.","Trong chiếc đĩa trên bàn có rất nhiều trái cây."],
+["他_喝茶，一边看书。",["一边","一共","一定","一样"],"Tā ___ hē chá, yìbiān kàn shū.","Anh ấy vừa uống trà vừa đọc sách."],
+["我看了_才知道，这座山在北方。",["地图","礼物","菜单","护照"],"Wǒ kànle ___ cái zhīdào, zhè zuò shān zài běifāng.","Tôi xem bản đồ mới biết ngọn núi này ở miền Bắc."],
+["他们俩结婚十年了，是一对好_。",["夫妻","邻居","同事","画家"],"Tāmen liǎ jiéhūn shí nián le, shì yí duì hǎo ___.","Hai người họ cưới nhau mười năm rồi, là một cặp vợ chồng tốt."]
+],
+"order":[
+["我 感到 今天的 晚会 特别 有意思","Wǒ|gǎndào|jīntiān de|wǎnhuì|tèbié|yǒu yìsi","。","Tôi cảm thấy buổi dạ hội hôm nay đặc biệt thú vị."],
+["我的 新同学 都 来自 北方","Wǒ de|xīn tóngxué|dōu|láizì|běifāng","。","Các bạn học mới của tôi đều đến từ miền Bắc."],
+["这位 画家 最 喜欢 画 马","Zhè wèi|huàjiā|zuì|xǐhuan|huà|mǎ","。","Vị hoạ sĩ này thích vẽ ngựa nhất."],
+["请 把 洗好的 盘子 拿 过来","Qǐng|bǎ|xǐhǎo de|pánzi|ná|guòlai","。","Xin hãy mang mấy chiếc đĩa đã rửa xong lại đây."]
+],
+"ttran":[
+["我给奶奶准备了一个生日礼物。","Wǒ gěi nǎinai zhǔnbèile yí ge shēngrì lǐwù.","Tôi đã chuẩn bị cho bà một món quà sinh nhật.",["我为奶奶准备了一个生日礼物。","我给奶奶准备了一份生日礼物。","我给奶奶准备了一件生日礼物。","我准备了一个生日礼物给奶奶。"]],
+["这位画家画的马特别好看。","Zhè wèi huàjiā huà de mǎ tèbié hǎokàn.","Ngựa mà vị hoạ sĩ này vẽ đặc biệt đẹp.",["这位画家画的马特别漂亮。","这个画家画的马特别好看。","这个画家画的马特别漂亮。"]],
+["请帮我把盘子洗干净。","Qǐng bāng wǒ bǎ pánzi xǐ gānjìng.","Xin giúp tôi rửa sạch đĩa.",["请帮我洗干净盘子。","请帮我把盘子洗干净吧。"]],
+["他们一边走路一边说话。","Tāmen yìbiān zǒulù yìbiān shuōhuà.","Họ vừa đi bộ vừa nói chuyện.",["他们边走路边说话。","他们一边走一边说话。","他们一边走路一边聊天儿。","他们边走边聊天儿。","他们一边走一边聊天儿。"]],
+["别一边吃饭一边看手机。","Bié yìbiān chī fàn yìbiān kàn shǒujī.","Đừng vừa ăn cơm vừa xem điện thoại.",["别边吃饭边看手机。","不要一边吃饭一边看手机。","不要边吃饭边看手机。"]],
+["那对夫妻都是医生。","Nà duì fūqī dōu shì yīshēng.","Cặp vợ chồng đó đều là bác sĩ."],
+["他直到昨天晚上才收到礼物。","Tā zhídào zuótiān wǎnshang cái shōudào lǐwù.","Mãi đến tối hôm qua anh ấy mới nhận được quà.",["直到昨天晚上他才收到礼物。","他直到昨晚才收到礼物。","直到昨晚他才收到礼物。","他昨天晚上才收到礼物。"]],
+["教室里有一张中国地图。","Jiàoshì lǐ yǒu yì zhāng Zhōngguó dìtú.","Trong lớp học có một tấm bản đồ Trung Quốc.",["教室里有一张中国的地图。"]],
+["你可以在手机上看地图。","Nǐ kěyǐ zài shǒujī shang kàn dìtú.","Bạn có thể xem bản đồ trên điện thoại.",["你可以用手机看地图。","你能在手机上看地图。"]],
+["听了他的话，我感到很高兴。","Tīngle tā de huà, wǒ gǎndào hěn gāoxìng.","Nghe lời anh ấy nói, tôi cảm thấy rất vui.",["听了他的话，我觉得很高兴。","听了他的话，我感到很开心。"]],
+["很多外国人对东方文化感兴趣。","Hěn duō wàiguórén duì dōngfāng wénhuà gǎn xìngqù.","Nhiều người nước ngoài hứng thú với văn hoá phương Đông.",["很多外国人对东方文化很感兴趣。","很多外国人对东方的文化感兴趣。","许多外国人对东方文化感兴趣。"]],
+["昨天的晚会八点才开始。","Zuótiān de wǎnhuì bā diǎn cái kāishǐ.","Dạ hội hôm qua tám giờ mới bắt đầu.",["昨天晚会八点才开始。","昨天的晚会到八点才开始。"]],
+["我们班的同学来自不同的城市。","Wǒmen bān de tóngxué láizì bù tóng de chéngshì.","Các bạn lớp tôi đến từ những thành phố khác nhau.",["我们班同学来自不同的城市。","我班的同学来自不同的城市。","我们班的同学来自不同城市。"]],
+["下课以后，他们常常一起聊天儿。","Xiàkè yǐhòu, tāmen chángcháng yìqǐ liáotiānr.","Sau khi tan học, họ thường trò chuyện cùng nhau.",["下课后，他们常常一起聊天儿。","下课以后，他们经常一起聊天儿。","下课以后，他们常一起聊天儿。","他们下课以后常常一起聊天儿。","下课后，他们经常一起聊天儿。"]]
+],
+"tcloze":[
+["昨天他工作很忙，_十点才回家。",["直到","为了","除了","还是"],"Zuótiān tā gōngzuò hěn máng, ___ shí diǎn cái huí jiā.","Hôm qua anh ấy bận việc, mãi đến mười giờ mới về nhà."],
+["地图上的这个小红_就是我们学校。",["点","层","声","页"],"Dìtú shang de zhège xiǎo hóng ___ jiù shì wǒmen xuéxiào.","Chấm đỏ nhỏ này trên bản đồ chính là trường chúng tôi."],
+["生日那天，朋友们送了我很多_。",["礼物","邻居","客人","季节"],"Shēngrì nà tiān, péngyoumen sòngle wǒ hěn duō ___.","Hôm sinh nhật, bạn bè tặng tôi rất nhiều quà."],
+["离开老朋友，我_有点儿难过。",["感到","来自","得到","变成"],"Líkāi lǎo péngyou, wǒ ___ yǒudiǎnr nánguò.","Xa những người bạn cũ, tôi cảm thấy hơi buồn."],
+["她对中国的历史和_很感兴趣。",["文化","感冒","邮箱","楼层"],"Tā duì Zhōngguó de lìshǐ hé ___ hěn gǎn xìngqù.","Cô ấy rất hứng thú với lịch sử và văn hoá Trung Quốc."],
+["她_中国南方，会做很多南方菜。",["来自","感到","直到","得到"],"Tā ___ Zhōngguó nánfāng, huì zuò hěn duō nánfāng cài.","Cô ấy đến từ miền Nam Trung Quốc, biết nấu nhiều món miền Nam."],
+["爷爷喜欢在公园里跟老朋友_。",["聊天儿","结束","起飞","开花"],"Yéye xǐhuan zài gōngyuán lǐ gēn lǎo péngyou ___.","Ông thích trò chuyện với bạn già trong công viên."],
+["学校的_上，同学们又唱歌又跳舞。",["晚会","地图","黑板","盘子"],"Xuéxiào de ___ shang, tóngxuémen yòu chàng gē yòu tiàowǔ.","Tại dạ hội của trường, các bạn vừa hát vừa nhảy múa."]
+]}
+}

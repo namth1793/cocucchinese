@@ -1,0 +1,1161 @@
+{
+ "rad": {
+  "羽": [
+   "yǔ",
+   "Vũ",
+   "lông chim"
+  ],
+  "毛": [
+   "máo",
+   "Mao",
+   "lông"
+  ],
+  "耳": [
+   "ěr",
+   "Nhĩ",
+   "cái tai"
+  ],
+  "又": [
+   "yòu",
+   "Hựu",
+   "bàn tay phải, lại"
+  ],
+  "穴": [
+   "xué",
+   "Huyệt",
+   "cái hang"
+  ],
+  "禾": [
+   "hé",
+   "Hoà",
+   "cây lúa"
+  ]
+ },
+ "chars": {
+  "育": [
+   "月",
+   "Trên như đứa bé lộn đầu xuống, dưới là 月 (thịt, cơ thể): sinh con rồi nuôi lớn là nuôi dưỡng."
+  ],
+  "习": [
+   "冫",
+   "Nét ngoài như một cánh chim, trong là 冫 như hai sợi lông: chim non vỗ cánh tập bay."
+  ],
+  "惯": [
+   "忄",
+   "Trái là 忄 (tim), phải là 贯 (guàn, xuyên suốt): việc làm suốt đã ăn vào lòng là quen."
+  ],
+  "胖": [
+   "月",
+   "Trái là 月 (thịt), phải là 半 (bàn, gợi âm đọc): người nhiều thịt là béo."
+  ],
+  "健": [
+   "亻",
+   "Trái là 亻 (người), phải là 建 (jiàn, xây dựng): người vững như nhà mới xây là khỏe mạnh."
+  ],
+  "康": [
+   "广",
+   "Ngoài là 广 (mái nhà), trong là 隶: trong nhà ai cũng bình yên, mạnh khỏe."
+  ],
+  "羽": [
+   "羽",
+   "Hình hai cánh chim đặt cạnh nhau: lông vũ.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "毛": [
+   "毛",
+   "Hình một sợi lông có các nhánh nhỏ: lông. 羽毛球 là quả cầu làm bằng lông.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "耳": [
+   "耳",
+   "Hình vành tai nhìn nghiêng: cái tai.",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "朵": [
+   "木",
+   "Trên như bông hoa rủ xuống, dưới là 木 (cây): đóa hoa trên cây."
+  ],
+  "感": [
+   "心",
+   "Trên là 咸, dưới là 心 (trái tim): trái tim rung lên là cảm nhận."
+  ],
+  "冒": [
+   "目",
+   "Trên như cái mũ, dưới là 目 (mắt): mũ trùm xuống tận mắt, đội ra ngoài gió vẫn bị cảm.",
+   [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "发": [
+   "又",
+   "Dưới là 又 (bàn tay), thêm một chấm ở góc trên: tay bắn mũi tên đi là phát ra."
+  ],
+  "烧": [
+   "火",
+   "Trái là 火 (lửa), phải là 尧: lửa bốc cao là đốt, người nóng như lửa là sốt."
+  ],
+  "低": [
+   "亻",
+   "Trái là 亻 (người), phải là 氐 (dǐ, gợi âm đọc): người cúi xuống sát đất là thấp."
+  ],
+  "关": [
+   "八",
+   "Trên là hai chấm như 八 lật ngược, dưới là 天: hai cánh cửa khép lại là đóng."
+  ],
+  "心": [
+   "心",
+   "Hình trái tim với ba chấm như giọt máu: trái tim.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "注": [
+   "氵",
+   "Trái là 氵 (nước), phải là 主 (zhǔ, gợi âm đọc): dồn nước vào một chỗ, dồn lòng vào một việc là chú ý."
+  ],
+  "突": [
+   "穴",
+   "Trên là 穴 (cái hang), dưới là 犬 (con chó): chó trong hang bất ngờ lao ra là đột ngột."
+  ],
+  "住": [
+   "亻",
+   "Trái là 亻 (người), phải là 主 (chủ): người làm chủ căn nhà thì ở trong nhà đó."
+  ],
+  "院": [
+   "阜",
+   "Trái là 阝 (gò đất, viết gọn của 阜), phải là 完 (wán): khu đất có tường bao là cái sân, cái viện."
+  ],
+  "担": [
+   "扌",
+   "Trái là 扌 (bàn tay), phải là 旦 (dàn, gợi âm đọc): tay đỡ lấy gánh nặng là gánh vác."
+  ],
+  "腿": [
+   "月",
+   "Trái là 月 (thịt, cơ thể), phải là 退 (tuì, lùi lại): bộ phận giúp tiến lùi là cái chân."
+  ],
+  "病": [
+   "疒",
+   "Ngoài là 疒 (giường bệnh), trong là 丙 (bǐng, gợi âm đọc): nằm trên giường là ốm."
+  ],
+  "人": [
+   "人",
+   "Hình người đứng dạng hai chân: người.",
+   [
+    0,
+    1
+   ]
+  ],
+  "差": [
+   "工",
+   "Trên như 羊 (con dê), dưới là 工 (công việc): giao việc cho dê làm thì kém, sai lệch."
+  ],
+  "多": [
+   "夕",
+   "Hai chữ 夕 (buổi tối) chồng lên nhau: hết tối này đến tối khác là nhiều."
+  ],
+  "种": [
+   "禾",
+   "Trái là 禾 (cây lúa), phải là 中 (zhōng, gợi âm đọc): các loại lúa, từ đó có nghĩa là loại."
+  ],
+  "方": [
+   "方",
+   "Một chấm trên đầu, dưới như người dang tay chỉ hướng: phương hướng, cách làm.",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "法": [
+   "氵",
+   "Trái là 氵 (nước), phải là 去 (đi): nước cứ theo phép của nó mà chảy đi."
+  ],
+  "其": [
+   "八",
+   "Trên như cái sọt đan, dưới là 八 như cái kệ: chỉ vào cái sọt kia, những thứ đó."
+  ],
+  "他": [
+   "亻",
+   "Trái là 亻 (người), phải là 也 (cũng): cũng là người, nhưng là người khác, anh ấy."
+  ]
+ },
+ "old": [
+  {
+   "word": [
+    "最近",
+    "zuìjìn",
+    "gần đây"
+   ],
+   "cloze": [
+    "我_很忙，没时间看电影。",
+    [
+     "最近",
+     "马上",
+     "以外",
+     "一共"
+    ],
+    "Wǒ ___ hěn máng, méi shíjiān kàn diànyǐng.",
+    "Gần đây tôi rất bận, không có thời gian xem phim."
+   ],
+   "tran": [
+    "你最近身体怎么样？",
+    "Nǐ zuìjìn shēntǐ zěnmeyàng?",
+    "Dạo này sức khỏe của bạn thế nào?",
+    [
+     "最近你身体怎么样？",
+     "你最近身体好吗？",
+     "最近你的身体怎么样？",
+     "你的身体最近怎么样？"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "习惯",
+    "xíguàn",
+    "thói quen, quen với"
+   ],
+   "cloze": [
+    "我有一个好_，每天早睡早起。",
+    [
+     "习惯",
+     "号码",
+     "行李",
+     "水平"
+    ],
+    "Wǒ yǒu yí ge hǎo ___, měi tiān zǎo shuì zǎo qǐ.",
+    "Tôi có một thói quen tốt, hằng ngày ngủ sớm dậy sớm."
+   ],
+   "tran": [
+    "我还不习惯早起。",
+    "Wǒ hái bù xíguàn zǎoqǐ.",
+    "Tôi vẫn chưa quen dậy sớm.",
+    [
+     "我还没习惯早起。",
+     "我还不习惯早起床。",
+     "早起我还不习惯。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "健康",
+    "jiànkāng",
+    "khỏe mạnh"
+   ],
+   "cloze": [
+    "爷爷八十岁了，身体还很_。",
+    [
+     "健康",
+     "干净",
+     "方便",
+     "简单"
+    ],
+    "Yéye bāshí suì le, shēntǐ hái hěn ___.",
+    "Ông tám mươi tuổi rồi mà cơ thể vẫn rất khỏe mạnh."
+   ],
+   "tran": [
+    "健康比什么都重要。",
+    "Jiànkāng bǐ shénme dōu zhòngyào.",
+    "Sức khỏe quan trọng hơn bất cứ thứ gì.",
+    [
+     "身体健康比什么都重要。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "以后",
+    "yǐhòu",
+    "sau, sau này"
+   ],
+   "cloze": [
+    "看完电影_，我们去喝咖啡吧。",
+    [
+     "以后",
+     "以前",
+     "以外",
+     "中间"
+    ],
+    "Kànwán diànyǐng ___, wǒmen qù hē kāfēi ba.",
+    "Xem phim xong, chúng ta đi uống cà phê nhé."
+   ],
+   "tran": [
+    "下课以后，我去打球。",
+    "Xiàkè yǐhòu, wǒ qù dǎqiú.",
+    "Sau khi tan học, tôi đi chơi bóng.",
+    [
+     "我下课以后去打球。",
+     "下课后，我去打球。",
+     "我下课后去打球。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "感冒",
+    "gǎnmào",
+    "bị cảm"
+   ],
+   "cloze": [
+    "你_了，多喝水，早点儿睡觉。",
+    [
+     "感冒",
+     "起飞",
+     "开机",
+     "检票"
+    ],
+    "Nǐ ___ le, duō hē shuǐ, zǎodiǎnr shuìjiào.",
+    "Bạn bị cảm rồi, uống nhiều nước, ngủ sớm một chút nhé."
+   ],
+   "tran": [
+    "他感冒了，今天没来上班。",
+    "Tā gǎnmào le, jīntiān méi lái shàngbān.",
+    "Anh ấy bị cảm, hôm nay không đến đi làm.",
+    [
+     "他感冒了，今天没有来上班。",
+     "他今天感冒了，没来上班。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "注意",
+    "zhùyì",
+    "chú ý"
+   ],
+   "cloze": [
+    "晚上开车要_，别开得太快。",
+    [
+     "注意",
+     "安静",
+     "热情",
+     "客气"
+    ],
+    "Wǎnshang kāichē yào ___, bié kāi de tài kuài.",
+    "Lái xe buổi tối phải chú ý, đừng chạy quá nhanh."
+   ],
+   "tran": [
+    "天冷了，你要注意身体。",
+    "Tiān lěng le, nǐ yào zhùyì shēntǐ.",
+    "Trời lạnh rồi, bạn phải chú ý sức khỏe.",
+    [
+     "天气冷了，你要注意身体。",
+     "天冷了，要注意身体。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "突然",
+    "tūrán",
+    "đột nhiên"
+   ],
+   "cloze": [
+    "他正打着电话，手机_没电了。",
+    [
+     "突然",
+     "一共",
+     "总是",
+     "必须"
+    ],
+    "Tā zhèng dǎzhe diànhuà, shǒujī ___ méi diàn le.",
+    "Anh ấy đang gọi điện thì điện thoại đột nhiên hết pin."
+   ],
+   "tran": [
+    "外面突然下雨了。",
+    "Wàimiàn tūrán xià yǔ le.",
+    "Bên ngoài đột nhiên mưa rồi.",
+    [
+     "外面突然下起雨了。",
+     "外面突然下起了雨。",
+     "外面突然下起雨来了。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "担心",
+    "dānxīn",
+    "lo lắng"
+   ],
+   "cloze": [
+    "他一个人去旅游，妈妈很_。",
+    [
+     "担心",
+     "干净",
+     "简单",
+     "方便"
+    ],
+    "Tā yí ge rén qù lǚyóu, māma hěn ___.",
+    "Anh ấy đi du lịch một mình, mẹ rất lo lắng."
+   ],
+   "tran": [
+    "别担心，我没事。",
+    "Bié dānxīn, wǒ méi shì.",
+    "Đừng lo, tôi không sao.",
+    [
+     "你别担心，我没事。",
+     "不要担心，我没事。",
+     "别担心，我没事儿。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "得",
+    "děi",
+    "phải, cần"
+   ],
+   "cloze": [
+    "时间不早了，我_回家了。",
+    [
+     "得",
+     "像",
+     "才",
+     "比"
+    ],
+    "Shíjiān bù zǎo le, wǒ ___ huíjiā le.",
+    "Không còn sớm nữa, tôi phải về nhà rồi."
+   ],
+   "tran": [
+    "你感冒了，得多休息。",
+    "Nǐ gǎnmào le, děi duō xiūxi.",
+    "Bạn bị cảm rồi, phải nghỉ ngơi nhiều.",
+    [
+     "你感冒了，要多休息。",
+     "你感冒了，必须多休息。"
+    ]
+   ]
+  },
+  {
+   "word": [
+    "方法",
+    "fāngfǎ",
+    "phương pháp"
+   ],
+   "cloze": [
+    "这个学习_很好，你可以试试。",
+    [
+     "方法",
+     "号码",
+     "行李",
+     "箱子"
+    ],
+    "Zhège xuéxí ___ hěn hǎo, nǐ kěyǐ shìshi.",
+    "Phương pháp học này rất hay, bạn có thể thử xem."
+   ],
+   "tran": [
+    "这个方法很简单。",
+    "Zhège fāngfǎ hěn jiǎndān.",
+    "Phương pháp này rất đơn giản."
+   ]
+  }
+ ],
+ "1": {
+  "tran": [
+   [
+    "我最近胖了两公斤。",
+    "Wǒ zuìjìn pàngle liǎng gōngjīn.",
+    "Gần đây tôi béo lên hai ki-lô-gam.",
+    [
+     "最近我胖了两公斤。"
+    ]
+   ],
+   [
+    "游完泳以后，我们去吃饭吧。",
+    "Yóuwán yǒng yǐhòu, wǒmen qù chīfàn ba.",
+    "Bơi xong, chúng ta đi ăn cơm nhé.",
+    [
+     "游完泳以后，咱们去吃饭吧。",
+     "游完泳，我们去吃饭吧。",
+     "游完泳，咱们去吃饭吧。",
+     "游完泳后，我们去吃饭吧。"
+    ]
+   ],
+   [
+    "你别再瘦下去了。",
+    "Nǐ bié zài shòu xiàqu le.",
+    "Bạn đừng gầy thêm nữa.",
+    [
+     "别再瘦下去了。",
+     "你不要再瘦下去了。",
+     "不要再瘦下去了。"
+    ]
+   ],
+   [
+    "体育馆里有很多人。",
+    "Tǐyùguǎn lǐ yǒu hěn duō rén.",
+    "Trong nhà thi đấu có rất nhiều người.",
+    [
+     "体育馆里有好多人。",
+     "体育馆里人很多。",
+     "体育馆里面有很多人。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "你的_怎么这么红？是不是太冷了？",
+    [
+     "耳朵",
+     "箱子",
+     "电梯",
+     "主意"
+    ],
+    "Nǐ de ___ zěnme zhème hóng? Shì bu shì tài lěng le?",
+    "Tai bạn sao đỏ thế? Có phải lạnh quá không?"
+   ],
+   [
+    "爸爸_打羽毛球，身体非常好。",
+    [
+     "常",
+     "才",
+     "太",
+     "极"
+    ],
+    "Bàba ___ dǎ yǔmáoqiú, shēntǐ fēicháng hǎo.",
+    "Bố thường đánh cầu lông, sức khỏe rất tốt."
+   ],
+   [
+    "孩子_了，头很热，快去医院吧。",
+    [
+     "发烧",
+     "起飞",
+     "结束",
+     "开机"
+    ],
+    "Háizi ___ le, tóu hěn rè, kuài qù yīyuàn ba.",
+    "Con bị sốt rồi, đầu rất nóng, mau đi bệnh viện thôi."
+   ],
+   [
+    "这个沙发太_了，奶奶坐着不舒服。",
+    [
+     "低",
+     "甜",
+     "急",
+     "渴"
+    ],
+    "Zhège shāfā tài ___ le, nǎinai zuòzhe bù shūfu.",
+    "Ghế sofa này thấp quá, bà ngồi không thoải mái."
+   ]
+  ],
+  "order": [
+   [
+    "她的 耳朵 还 有点儿 疼",
+    "Tā de|ěrduo|hái|yǒudiǎnr|téng",
+    "。",
+    "Tai của cô ấy vẫn còn hơi đau."
+   ],
+   [
+    "谢谢 大家 这么 关心 我",
+    "Xièxie|dàjiā|zhème|guānxīn|wǒ",
+    "！",
+    "Cảm ơn mọi người đã quan tâm đến tôi như vậy!"
+   ],
+   [
+    "你 不能再 这么 瘦 下去 了",
+    "Nǐ|bù néng zài|zhème|shòu|xiàqu|le",
+    "。",
+    "Bạn không thể cứ gầy đi thế này nữa."
+   ],
+   [
+    "他 打 羽毛球 打得 比 我 好",
+    "Tā|dǎ|yǔmáoqiú|dǎ de|bǐ|wǒ|hǎo",
+    "。",
+    "Anh ấy đánh cầu lông giỏi hơn tôi."
+   ]
+  ],
+  "ttran": [
+   [
+    "爸爸常去体育馆打球。",
+    "Bàba cháng qù tǐyùguǎn dǎqiú.",
+    "Bố thường đến nhà thi đấu chơi bóng.",
+    [
+     "爸爸经常去体育馆打球。",
+     "爸爸常常去体育馆打球。"
+    ]
+   ],
+   [
+    "每天跑步是个好习惯。",
+    "Měi tiān pǎobù shì ge hǎo xíguàn.",
+    "Chạy bộ mỗi ngày là một thói quen tốt.",
+    [
+     "每天跑步是一个好习惯。"
+    ]
+   ],
+   [
+    "我弟弟又长胖了。",
+    "Wǒ dìdi yòu zhǎng pàng le.",
+    "Em trai tôi lại béo lên rồi.",
+    [
+     "我弟弟又胖了。",
+     "弟弟又长胖了。"
+    ]
+   ],
+   [
+    "睡觉以前别看手机。",
+    "Shuìjiào yǐqián bié kàn shǒujī.",
+    "Trước khi ngủ đừng xem điện thoại.",
+    [
+     "睡觉前别看手机。",
+     "睡觉以前不要看手机。",
+     "睡觉前不要看手机。",
+     "睡前别看手机。"
+    ]
+   ],
+   [
+    "你会打羽毛球吗？",
+    "Nǐ huì dǎ yǔmáoqiú ma?",
+    "Bạn có biết đánh cầu lông không?",
+    [
+     "你会不会打羽毛球？"
+    ]
+   ],
+   [
+    "我好像感冒了。",
+    "Wǒ hǎoxiàng gǎnmào le.",
+    "Hình như tôi bị cảm rồi.",
+    [
+     "好像我感冒了。"
+    ]
+   ],
+   [
+    "他发烧了，今天不能上课。",
+    "Tā fāshāo le, jīntiān bù néng shàngkè.",
+    "Cậu ấy bị sốt rồi, hôm nay không thể đi học.",
+    [
+     "他发烧了，今天不能去上课。",
+     "他发烧了，今天上不了课。"
+    ]
+   ],
+   [
+    "谢谢你关心我妈妈。",
+    "Xièxie nǐ guānxīn wǒ māma.",
+    "Cảm ơn bạn đã quan tâm đến mẹ tôi.",
+    [
+     "谢谢你对我妈妈的关心。"
+    ]
+   ],
+   [
+    "开车的时候要注意红绿灯。",
+    "Kāichē de shíhou yào zhùyì hónglǜdēng.",
+    "Khi lái xe phải chú ý đèn giao thông.",
+    [
+     "开车时要注意红绿灯。"
+    ]
+   ],
+   [
+    "我不想再胖下去了。",
+    "Wǒ bù xiǎng zài pàng xiàqu le.",
+    "Tôi không muốn béo thêm nữa."
+   ],
+   [
+    "这个桌子太低了。",
+    "Zhège zhuōzi tài dī le.",
+    "Cái bàn này thấp quá.",
+    [
+     "这张桌子太低了。",
+     "这个桌子太矮了。",
+     "这张桌子太矮了。"
+    ]
+   ],
+   [
+    "我想回家睡一觉。",
+    "Wǒ xiǎng huíjiā shuì yí jiào.",
+    "Tôi muốn về nhà ngủ một giấc.",
+    [
+     "我想回家睡个觉。",
+     "我想回家睡一个觉。"
+    ]
+   ],
+   [
+    "下班后，咱们去游泳吧。",
+    "Xiàbān hòu, zánmen qù yóuyǒng ba.",
+    "Tan làm xong, chúng ta đi bơi nhé.",
+    [
+     "下班以后，咱们去游泳吧。",
+     "下班后，我们去游泳吧。",
+     "下班以后，我们去游泳吧。",
+     "咱们下班后去游泳吧。",
+     "咱们下班以后去游泳吧。"
+    ]
+   ],
+   [
+    "那只小狗的耳朵很大。",
+    "Nà zhī xiǎo gǒu de ěrduo hěn dà.",
+    "Tai của chú chó nhỏ kia rất to.",
+    [
+     "那个小狗的耳朵很大。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "多吃水果，多运动，身体才能_。",
+    [
+     "健康",
+     "方便",
+     "简单",
+     "新鲜"
+    ],
+    "Duō chī shuǐguǒ, duō yùndòng, shēntǐ cái néng ___.",
+    "Ăn nhiều trái cây, vận động nhiều thì cơ thể mới khỏe mạnh."
+   ],
+   [
+    "说错了也没关系，让他说_。",
+    [
+     "下去",
+     "上去",
+     "进来",
+     "过去"
+    ],
+    "Shuōcuò le yě méi guānxi, ràng tā shuō ___.",
+    "Nói sai cũng không sao, để cậu ấy nói tiếp."
+   ],
+   [
+    "我_常去体育馆锻炼，瘦了两公斤。",
+    [
+     "最近",
+     "马上",
+     "一共",
+     "终于"
+    ],
+    "Wǒ ___ cháng qù tǐyùguǎn duànliàn, shòule liǎng gōngjīn.",
+    "Gần đây tôi thường đến nhà thi đấu tập luyện, gầy đi hai ki-lô-gam."
+   ],
+   [
+    "每天起床_，他先喝一杯水。",
+    [
+     "以后",
+     "以外",
+     "中间",
+     "里面"
+    ],
+    "Měi tiān qǐchuáng ___, tā xiān hē yì bēi shuǐ.",
+    "Hằng ngày sau khi ngủ dậy, anh ấy uống một cốc nước trước."
+   ],
+   [
+    "姐姐不喜欢打_，她觉得跑步更有意思。",
+    [
+     "羽毛球",
+     "音乐",
+     "照片",
+     "公斤"
+    ],
+    "Jiějie bù xǐhuan dǎ ___, tā juéde pǎobù gèng yǒuyìsi.",
+    "Chị gái không thích đánh cầu lông, chị thấy chạy bộ thú vị hơn."
+   ],
+   [
+    "医生，我头疼，昨天晚上还_了。",
+    [
+     "发烧",
+     "搬家",
+     "检票",
+     "开机"
+    ],
+    "Yīshēng, wǒ tóuténg, zuótiān wǎnshang hái ___ le.",
+    "Bác sĩ ơi, tôi đau đầu, tối qua còn bị sốt nữa."
+   ],
+   [
+    "爸爸总是很忙，但是他很_我们。",
+    [
+     "关心",
+     "打扫",
+     "决定",
+     "结束"
+    ],
+    "Bàba zǒngshì hěn máng, dànshì tā hěn ___ wǒmen.",
+    "Bố lúc nào cũng bận, nhưng bố rất quan tâm chúng tôi."
+   ],
+   [
+    "这个月只下了两_雨。",
+    [
+     "次",
+     "辆",
+     "条",
+     "双"
+    ],
+    "Zhège yuè zhǐ xiàle liǎng ___ yǔ.",
+    "Tháng này chỉ mưa hai lần."
+   ]
+  ]
+ },
+ "2": {
+  "tran": [
+   [
+    "他已经住院三天了。",
+    "Tā yǐjīng zhùyuàn sān tiān le.",
+    "Anh ấy đã nằm viện ba ngày rồi.",
+    [
+     "他住院已经三天了。",
+     "他住院三天了。",
+     "他已经住了三天院了。"
+    ]
+   ],
+   [
+    "这种药一天吃两次。",
+    "Zhè zhǒng yào yì tiān chī liǎng cì.",
+    "Loại thuốc này một ngày uống hai lần.",
+    [
+     "这种药每天吃两次。"
+    ]
+   ],
+   [
+    "你的腿还疼吗？",
+    "Nǐ de tuǐ hái téng ma?",
+    "Chân của bạn còn đau không?",
+    [
+     "你的腿还疼不疼？"
+    ]
+   ],
+   [
+    "我心里特别开心。",
+    "Wǒ xīnlǐ tèbié kāixīn.",
+    "Trong lòng tôi đặc biệt vui.",
+    [
+     "我心里特别高兴。"
+    ]
+   ]
+  ],
+  "cloze": [
+   [
+    "他的病好了，下午就可以_了。",
+    [
+     "出院",
+     "住院",
+     "迟到",
+     "起飞"
+    ],
+    "Tā de bìng hǎo le, xiàwǔ jiù kěyǐ ___ le.",
+    "Anh ấy khỏi bệnh rồi, chiều nay là có thể xuất viện."
+   ],
+   [
+    "我来中国_一年了，再过几天就一年了。",
+    [
+     "差不多",
+     "特别",
+     "终于",
+     "必须"
+    ],
+    "Wǒ lái Zhōngguó ___ yì nián le, zài guò jǐ tiān jiù yì nián le.",
+    "Tôi đến Trung Quốc gần một năm rồi, mấy ngày nữa là tròn một năm."
+   ],
+   [
+    "医生给奶奶_了三种药。",
+    [
+     "开",
+     "办",
+     "点",
+     "搬"
+    ],
+    "Yīshēng gěi nǎinai ___le sān zhǒng yào.",
+    "Bác sĩ đã kê cho bà ba loại thuốc."
+   ],
+   [
+    "除了小明，_同学都来了。",
+    [
+     "其他",
+     "自己",
+     "多少",
+     "这么"
+    ],
+    "Chúle Xiǎomíng, ___ tóngxué dōu lái le.",
+    "Ngoài Tiểu Minh ra, các bạn khác đều đến rồi."
+   ]
+  ],
+  "order": [
+   [
+    "我 得 送 他 去 医院",
+    "Wǒ|děi|sòng|tā|qù|yīyuàn",
+    "。",
+    "Tôi phải đưa anh ấy đến bệnh viện."
+   ],
+   [
+    "医生 给他 开了 两种 感冒药",
+    "Yīshēng|gěi tā|kāile|liǎng zhǒng|gǎnmàoyào",
+    "。",
+    "Bác sĩ đã kê cho anh ấy hai loại thuốc cảm."
+   ],
+   [
+    "他 不想 让 奶奶 担心",
+    "Tā|bù xiǎng|ràng|nǎinai|dānxīn",
+    "。",
+    "Anh ấy không muốn để bà lo lắng."
+   ],
+   [
+    "我 等了 他 半个 多 小时",
+    "Wǒ|děngle|tā|bàn ge|duō|xiǎoshí",
+    "。",
+    "Tôi đã đợi anh ấy hơn nửa tiếng."
+   ]
+  ],
+  "ttran": [
+   [
+    "她突然走了，大家都很担心。",
+    "Tā tūrán zǒu le, dàjiā dōu hěn dānxīn.",
+    "Cô ấy đột nhiên đi mất, mọi người đều rất lo lắng.",
+    [
+     "她突然走了，大家都非常担心。"
+    ]
+   ],
+   [
+    "我下个星期一出院。",
+    "Wǒ xià ge xīngqīyī chūyuàn.",
+    "Thứ hai tuần sau tôi xuất viện.",
+    [
+     "下个星期一我出院。",
+     "我下周一出院。",
+     "下周一我出院。",
+     "我下星期一出院。",
+     "下星期一我出院。"
+    ]
+   ],
+   [
+    "医院里有很多病人。",
+    "Yīyuàn lǐ yǒu hěn duō bìngrén.",
+    "Trong bệnh viện có rất nhiều bệnh nhân.",
+    [
+     "医院里病人很多。",
+     "医院里有好多病人。",
+     "医院里面有很多病人。"
+    ]
+   ],
+   [
+    "我今天得早点儿睡觉。",
+    "Wǒ jīntiān děi zǎodiǎnr shuìjiào.",
+    "Hôm nay tôi phải đi ngủ sớm một chút.",
+    [
+     "今天我得早点儿睡觉。",
+     "我今天得早点儿睡。",
+     "今天我得早点儿睡。",
+     "我今天要早点儿睡觉。",
+     "我今天得早一点儿睡觉。"
+    ]
+   ],
+   [
+    "他的腿比我的长。",
+    "Tā de tuǐ bǐ wǒ de cháng.",
+    "Chân của anh ấy dài hơn chân tôi.",
+    [
+     "他的腿比我的腿长。",
+     "他的腿比我长。"
+    ]
+   ],
+   [
+    "我们认识差不多十年了。",
+    "Wǒmen rènshi chàbuduō shí nián le.",
+    "Chúng tôi quen nhau gần mười năm rồi.",
+    [
+     "我们认识快十年了。",
+     "我们差不多认识十年了。",
+     "我们已经认识差不多十年了。",
+     "我们认识已经差不多十年了。"
+    ]
+   ],
+   [
+    "这种水果我没吃过。",
+    "Zhè zhǒng shuǐguǒ wǒ méi chīguo.",
+    "Loại trái cây này tôi chưa ăn bao giờ.",
+    [
+     "我没吃过这种水果。",
+     "这种水果我没有吃过。",
+     "我没有吃过这种水果。",
+     "这种水果我还没吃过。",
+     "我还没吃过这种水果。"
+    ]
+   ],
+   [
+    "这两个箱子差不多大。",
+    "Zhè liǎng ge xiāngzi chàbuduō dà.",
+    "Hai chiếc va li này to gần như nhau.",
+    [
+     "这两个箱子差不多一样大。",
+     "这两个箱子大小差不多。"
+    ]
+   ],
+   [
+    "收到礼物，她非常开心。",
+    "Shōudào lǐwù, tā fēicháng kāixīn.",
+    "Nhận được quà, cô ấy rất vui.",
+    [
+     "收到礼物，她很开心。",
+     "收到礼物，她非常高兴。",
+     "收到礼物，她很高兴。",
+     "她收到礼物，非常开心。"
+    ]
+   ],
+   [
+    "其他人都回家了。",
+    "Qítā rén dōu huíjiā le.",
+    "Những người khác đều về nhà rồi.",
+    [
+     "别人都回家了。",
+     "其他人都已经回家了。",
+     "别的人都回家了。",
+     "其他的人都回家了。"
+    ]
+   ],
+   [
+    "他走了三个小时了。",
+    "Tā zǒule sān ge xiǎoshí le.",
+    "Anh ấy đi được ba tiếng rồi.",
+    [
+     "他已经走了三个小时了。",
+     "他走了已经三个小时了。"
+    ]
+   ],
+   [
+    "放心吧，他一定会来的。",
+    "Fàngxīn ba, tā yídìng huì lái de.",
+    "Yên tâm đi, anh ấy nhất định sẽ đến.",
+    [
+     "放心吧，他一定会来。",
+     "你放心吧，他一定会来的。",
+     "放心，他一定会来的。"
+    ]
+   ],
+   [
+    "你有学习中文的好方法吗？",
+    "Nǐ yǒu xuéxí Zhōngwén de hǎo fāngfǎ ma?",
+    "Bạn có phương pháp học tiếng Trung nào hay không?",
+    [
+     "你有什么学习中文的好方法吗？",
+     "你有没有学习中文的好方法？",
+     "你有学中文的好方法吗？",
+     "你有什么学习中文的好方法？",
+     "你有学习汉语的好方法吗？"
+    ]
+   ],
+   [
+    "睡觉前要吃这种药。",
+    "Shuìjiào qián yào chī zhè zhǒng yào.",
+    "Trước khi ngủ phải uống loại thuốc này.",
+    [
+     "睡觉以前要吃这种药。",
+     "睡前要吃这种药。",
+     "这种药睡觉前要吃。",
+     "这种药要睡觉前吃。",
+     "这种药要在睡觉前吃。"
+    ]
+   ]
+  ],
+  "tcloze": [
+   [
+    "上午还是晴天，下午_下雨了。",
+    [
+     "突然",
+     "一起",
+     "比较",
+     "一共"
+    ],
+    "Shàngwǔ hái shì qíngtiān, xiàwǔ ___ xià yǔ le.",
+    "Buổi sáng trời vẫn nắng, buổi chiều đột nhiên mưa."
+   ],
+   [
+    "他昨天跑了三个小时，今天_疼得走不了路。",
+    [
+     "腿",
+     "耳朵",
+     "头发",
+     "眼睛"
+    ],
+    "Tā zuótiān pǎole sān ge xiǎoshí, jīntiān ___ téng de zǒubuliǎo lù.",
+    "Hôm qua anh ấy chạy ba tiếng đồng hồ, hôm nay chân đau đến mức không đi được."
+   ],
+   [
+    "你的病还没好，_再住两天医院。",
+    [
+     "得",
+     "才",
+     "像",
+     "比"
+    ],
+    "Nǐ de bìng hái méi hǎo, ___ zài zhù liǎng tiān yīyuàn.",
+    "Bệnh của bạn vẫn chưa khỏi, phải nằm viện thêm hai ngày nữa."
+   ],
+   [
+    "奶奶_了，我们每天去医院看她。",
+    [
+     "住院",
+     "出院",
+     "起飞",
+     "开机"
+    ],
+    "Nǎinai ___ le, wǒmen měi tiān qù yīyuàn kàn tā.",
+    "Bà phải nằm viện, hằng ngày chúng tôi đến bệnh viện thăm bà."
+   ],
+   [
+    "红的和黑的，你喜欢哪_颜色？",
+    [
+     "种",
+     "辆",
+     "双",
+     "封"
+    ],
+    "Hóng de hé hēi de, nǐ xǐhuan nǎ ___ yánsè?",
+    "Đỏ và đen, bạn thích loại màu nào?"
+   ],
+   [
+    "他没说话，但是_很难过。",
+    [
+     "心里",
+     "中间",
+     "以外",
+     "路口"
+    ],
+    "Tā méi shuōhuà, dànshì ___ hěn nánguò.",
+    "Anh ấy không nói gì, nhưng trong lòng rất buồn."
+   ],
+   [
+    "今天是我的生日，朋友们都来了，我_极了！",
+    [
+     "开心",
+     "新鲜",
+     "合适",
+     "方便"
+    ],
+    "Jīntiān shì wǒ de shēngrì, péngyoumen dōu lái le, wǒ ___ jí le!",
+    "Hôm nay là sinh nhật tôi, bạn bè đều đến, tôi vui cực kỳ!"
+   ],
+   [
+    "哥哥回国已经一个多_了。",
+    [
+     "星期",
+     "昨天",
+     "后来",
+     "以前"
+    ],
+    "Gēge huíguó yǐjīng yí ge duō ___ le.",
+    "Anh trai về nước đã hơn một tuần rồi."
+   ]
+  ]
+ }
+}

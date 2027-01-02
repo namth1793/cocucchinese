@@ -1,0 +1,182 @@
+{
+ "rad": {
+  "厂": ["hàn", "Hán", "sườn núi, mái che"],
+  "马": ["mǎ", "Mã", "con ngựa"],
+  "羊": ["yáng", "Dương", "con dê, con cừu"],
+  "牛": ["niú", "Ngưu", "con trâu, bò"]
+ },
+ "chars": {
+  "假": ["亻", "Trái là 亻 (người), phải là 叚 (jiǎ, gợi âm): người được nghỉ. Trong 假期 đọc jià."],
+  "期": ["月", "Trái là 其 (qí, gợi âm), phải là 月 (mặt trăng): nhìn trăng tròn khuyết để tính kỳ hạn."],
+  "海": ["氵", "Trái là 氵 (nước), phải là 每 (mỗi): mỗi dòng nước đều chảy ra biển."],
+  "草": ["艹", "Trên là 艹 (cây cỏ), dưới là 早 (zǎo, gợi âm): cỏ mọc từ sáng sớm."],
+  "原": ["厂", "Ngoài là 厂 (sườn núi), trong có 白 và 小: dòng suối nhỏ chảy từ sườn núi ra đồng bằng."],
+  "主": ["丶", "Nét chấm 丶 trên đầu chữ 王 (vua): người đội vương miện là chủ."],
+  "骑": ["马", "Trái là 马 (ngựa), phải là 奇 (qí, chỉ âm đọc): ngồi lên lưng ngựa là cưỡi."],
+  "马": ["马", "Chữ vẽ con ngựa: có đầu, lưng, nét ngang là chân đang chạy.", [0, 1, 2]],
+  "羊": ["羊", "Chữ vẽ đầu con cừu: hai chấm trên là hai cái sừng.", [0, 1, 2, 3, 4, 5]],
+  "月": ["月", "Chữ vẽ vầng trăng khuyết, hai nét ngang là bóng mờ trên mặt trăng.", [0, 1, 2, 3]],
+  "亮": ["亠", "Trên giống phần đầu của 高 (cao), dưới là 几: trăng treo càng cao thì càng sáng."],
+  "定": ["宀", "Trên là 宀 (mái nhà), dưới gần giống 走 bỏ bớt nét: về dưới mái nhà là yên định."],
+  "刻": ["刂", "Trái là 亥 (hài, gợi âm), phải là 刂 (con dao): lấy dao khắc vạch chia giờ, mỗi khắc là 15 phút."],
+  "宾": ["宀", "Trên là 宀 (mái nhà), dưới là 兵 (bīng, gợi âm): khách đến ở dưới mái nhà."],
+  "特": ["牜", "Trái là 牜 (con bò), phải là 寺 (ngôi chùa): con bò ở trong chùa thì thật đặc biệt."],
+  "牛": ["牛", "Chữ vẽ đầu con bò, nét phẩy bên trái là chiếc sừng.", [0, 1, 2, 3]],
+  "相": ["目", "Trái là 木 (cây), phải là 目 (mắt): mắt ngắm kỹ dáng cây. Trong 相机 đọc xiàng."],
+  "欢": ["欠", "Trái là 又, phải là 欠 (há miệng): há miệng cười vui."],
+  "迎": ["辶", "Trong là 卬, ngoài là 辶 (bước đi): bước ra ngoài để đón khách."],
+  "司": ["口", "Ngoài là nét gập, trong là 一 và 口 (miệng): người mở miệng ra lệnh, người quản lý."],
+  "晚": ["日", "Trái là 日 (mặt trời), phải là 免 (miǎn, gợi âm): mặt trời lặn rồi là muộn, là tối."],
+  "久": ["丿", "Ba nét như một người bị níu chân lại phía sau: đứng mãi, rất lâu.", [0]],
+  "除": ["阜", "Trái là 阝 (gò đất, viết gọn của 阜), phải là 余 (yú, gợi âm): dọn bỏ đống đất thừa."],
+  "先": ["儿", "Trên như dấu chân, dưới là 儿 (chân người): bước chân đi trước."],
+  "直": ["目", "Trên là 十, giữa là 目 (mắt), dưới là nét ngang: mười con mắt nhìn thì phải làm cho thẳng."],
+  "干": ["干", "Hai nét ngang và một nét sổ, giống cây sào phơi đồ: phơi cho khô. Trong 干净 đọc gān.", [0, 1, 2]],
+  "净": ["冫", "Trái là 冫 (nước đá), phải là 争 (zhēng, gợi âm): trong như nước đá là sạch."],
+  "满": ["氵", "Trái là 氵 (nước), phải trên là 艹, dưới là 两: nước rót đầy tràn."]
+ },
+ "old": [
+  {
+   "word": ["假期", "jiàqī", "kỳ nghỉ"],
+   "cloze": ["下个月有五天_，我想去旅游。", ["假期", "主意", "司机", "草原"], "Xià ge yuè yǒu wǔ tiān ___, wǒ xiǎng qù lǚyóu.", "Tháng sau có năm ngày nghỉ, tôi muốn đi du lịch."],
+   "tran": ["这个假期你想做什么？", "Zhège jiàqī nǐ xiǎng zuò shénme?", "Kỳ nghỉ này bạn muốn làm gì?", ["你这个假期想做什么？"]]
+  },
+  {
+   "word": ["主意", "zhǔyi", "ý tưởng"],
+   "cloze": ["你的这个_真好，我们就这么做吧。", ["主意", "月亮", "假期", "相机"], "Nǐ de zhège ___ zhēn hǎo, wǒmen jiù zhème zuò ba.", "Ý này của bạn hay thật, chúng ta cứ làm như vậy đi."],
+   "tran": ["谁有好主意？", "Shéi yǒu hǎo zhǔyi?", "Ai có ý hay?", ["谁有好的主意？"]]
+  },
+  {
+   "word": ["骑", "qí", "cưỡi"],
+   "cloze": ["草原上的孩子都会_马。", ["骑", "开", "坐", "搬"], "Cǎoyuán shang de háizi dōu huì ___ mǎ.", "Trẻ em trên thảo nguyên đều biết cưỡi ngựa."],
+   "tran": ["我一次马也没骑过。", "Wǒ yí cì mǎ yě méi qíguo.", "Tôi chưa cưỡi ngựa lần nào.", ["我一次也没骑过马。", "我一次马都没骑过。", "我一次都没骑过马。"]]
+  },
+  {
+   "word": ["一定", "yídìng", "nhất định"],
+   "cloze": ["明天是你的生日，我_来。", ["一定", "一样", "特别", "别的"], "Míngtiān shì nǐ de shēngrì, wǒ ___ lái.", "Mai là sinh nhật bạn, tôi nhất định sẽ đến."],
+   "tran": ["这个菜你一定会喜欢。", "Zhège cài nǐ yídìng huì xǐhuan.", "Món này bạn nhất định sẽ thích.", ["你一定会喜欢这个菜。", "这个菜你一定会喜欢的。", "你一定会喜欢这个菜的。"]]
+  },
+  {
+   "word": ["特别", "tèbié", "đặc biệt"],
+   "cloze": ["今天_冷，别出去了。", ["特别", "一样", "别的", "满意"], "Jīntiān ___ lěng, bié chūqu le.", "Hôm nay đặc biệt lạnh, đừng ra ngoài nữa."],
+   "tran": ["我特别喜欢吃羊肉。", "Wǒ tèbié xǐhuan chī yángròu.", "Tôi đặc biệt thích ăn thịt cừu.", ["我特别爱吃羊肉。"]]
+  },
+  {
+   "word": ["一样", "yíyàng", "giống nhau"],
+   "cloze": ["我和弟弟_高，都是一米七。", ["一样", "一定", "满意", "别的"], "Wǒ hé dìdi ___ gāo, dōu shì yì mǐ qī.", "Tôi và em trai cao bằng nhau, đều một mét bảy."],
+   "tran": ["我买的书跟你的一样。", "Wǒ mǎi de shū gēn nǐ de yíyàng.", "Quyển sách tôi mua giống quyển của bạn.", ["我买的书和你的一样。", "我买的书跟你买的一样。", "我买的书跟你的书一样。"]]
+  },
+  {
+   "word": ["除了", "chúle", "ngoài … ra"],
+   "cloze": ["_弟弟，我们一家人都会游泳。", ["除了", "因为", "虽然", "一直"], "___ dìdi, wǒmen yì jiā rén dōu huì yóuyǒng.", "Ngoài em trai ra, cả nhà tôi đều biết bơi."],
+   "tran": ["除了我，大家都来了。", "Chúle wǒ, dàjiā dōu lái le.", "Ngoài tôi ra, mọi người đều đến rồi.", ["除了我以外，大家都来了。", "除了我，别人都来了。"]]
+  },
+  {
+   "word": ["先", "xiān", "trước, trước tiên"],
+   "cloze": ["你_洗手，再吃饭。", ["先", "才", "又", "挺"], "Nǐ ___ xǐ shǒu, zài chī fàn.", "Bạn rửa tay trước rồi hãy ăn cơm."],
+   "tran": ["你先走吧，我等他。", "Nǐ xiān zǒu ba, wǒ děng tā.", "Bạn đi trước đi, tôi đợi anh ấy.", ["你先走，我等他。", "你先去吧，我等他。"]]
+  },
+  {
+   "word": ["一直", "yìzhí", "luôn luôn, suốt"],
+   "cloze": ["他从早上到现在_在工作。", ["一直", "一样", "特别", "先"], "Tā cóng zǎoshang dào xiànzài ___ zài gōngzuò.", "Anh ấy làm việc suốt từ sáng đến giờ."],
+   "tran": ["我一直很喜欢中国菜。", "Wǒ yìzhí hěn xǐhuan Zhōngguó cài.", "Tôi vẫn luôn rất thích món Trung Quốc.", ["我一直非常喜欢中国菜。", "我一直都很喜欢中国菜。", "我一直很喜欢吃中国菜。"]]
+  },
+  {
+   "word": ["干净", "gānjìng", "sạch sẽ"],
+   "cloze": ["这些衣服洗得很_。", ["干净", "满意", "一样", "年轻"], "Zhèxiē yīfu xǐ de hěn ___.", "Những quần áo này giặt rất sạch."],
+   "tran": ["这个卫生间不太干净。", "Zhège wèishēngjiān bú tài gānjìng.", "Nhà vệ sinh này không sạch lắm.", ["这个卫生间不是很干净。", "这个卫生间不怎么干净。"]]
+  }
+ ],
+ "1": {
+  "tran": [
+   ["我一分钱都没带。", "Wǒ yì fēn qián dōu méi dài.", "Tôi không mang theo một đồng nào.", ["我一分钱也没带。", "我一块钱都没带。", "我一块钱也没带。"]],
+   ["我跟我哥哥一样高。", "Wǒ gēn wǒ gēge yíyàng gāo.", "Tôi cao bằng anh trai tôi.", ["我和我哥哥一样高。", "我跟哥哥一样高。", "我和哥哥一样高。"]],
+   ["飞机马上要起飞了。", "Fēijī mǎshàng yào qǐfēi le.", "Máy bay sắp cất cánh ngay rồi.", ["飞机马上就要起飞了。", "飞机马上起飞了。", "飞机马上就起飞了。"]],
+   ["草原上有很多牛和羊。", "Cǎoyuán shang yǒu hěn duō niú hé yáng.", "Trên thảo nguyên có rất nhiều bò và cừu.", ["草原上有很多牛羊。", "草原上牛和羊很多。", "草原有很多牛和羊。"]]
+  ],
+  "cloze": [
+   ["这个_不错，咱们就去海边吧。", ["主意", "月亮", "相机", "护照"], "Zhège ___ búcuò, zánmen jiù qù hǎibiān ba.", "Ý này hay đấy, chúng ta ra biển đi."],
+   ["明天早上六点飞机_，我们四点就要出门。", ["起飞", "开门", "搬家", "欢迎"], "Míngtiān zǎoshang liù diǎn fēijī ___, wǒmen sì diǎn jiù yào chūmén.", "Sáu giờ sáng mai máy bay cất cánh, bốn giờ chúng ta phải ra khỏi nhà."],
+   ["你这件衣服跟我的_，都是在网上买的。", ["一样", "一定", "一直", "特别"], "Nǐ zhè jiàn yīfu gēn wǒ de ___, dōu shì zài wǎngshang mǎi de.", "Chiếc áo này của bạn giống của tôi, đều mua trên mạng."],
+   ["旅游的照片都在我的_里。", ["相机", "护照", "菜单", "草原"], "Lǚyóu de zhàopiàn dōu zài wǒ de ___ li.", "Ảnh đi du lịch đều ở trong máy ảnh của tôi."]
+  ],
+  "order": [
+   ["这儿的 羊肉 一点儿 也 不 贵", "Zhèr de|yángròu|yìdiǎnr|yě|bú|guì", "。", "Thịt cừu ở đây chẳng đắt chút nào."],
+   ["她 特别 喜欢 看 海边的 月亮", "Tā|tèbié|xǐhuan|kàn|hǎibiān de|yuèliang", "。", "Cô ấy đặc biệt thích ngắm trăng bên bờ biển."],
+   ["去 北京的 飞机 已经 起飞 了", "Qù|Běijīng de|fēijī|yǐjīng|qǐfēi|le", "。", "Chuyến bay đi Bắc Kinh đã cất cánh rồi."],
+   ["你 还 要 别的 饮料 吗", "Nǐ|hái|yào|biéde|yǐnliào|ma", "？", "Bạn còn muốn đồ uống khác không?"]
+  ],
+  "ttran": [
+   ["今天晚上的月亮真大。", "Jīntiān wǎnshang de yuèliang zhēn dà.", "Mặt trăng tối nay to thật.", ["今晚的月亮真大。", "今天晚上月亮真大。", "今天晚上的月亮真大啊。"]],
+   ["我们住的宾馆在海边。", "Wǒmen zhù de bīnguǎn zài hǎibiān.", "Khách sạn chúng tôi ở nằm bên bờ biển.", ["我们住的宾馆就在海边。", "我们的宾馆在海边。", "我们住的饭店在海边。"]],
+   ["我想买一个新相机。", "Wǒ xiǎng mǎi yí ge xīn xiàngjī.", "Tôi muốn mua một chiếc máy ảnh mới.", ["我想买个新相机。", "我想买一个新的相机。", "我要买一个新相机。"]],
+   ["这个假期我哪儿都不去。", "Zhège jiàqī wǒ nǎr dōu bú qù.", "Kỳ nghỉ này tôi không đi đâu cả.", ["这个假期我哪儿也不去。", "我这个假期哪儿也不去。", "我这个假期哪儿都不去。"]],
+   ["他会骑马，我不会。", "Tā huì qí mǎ, wǒ bú huì.", "Anh ấy biết cưỡi ngựa, tôi thì không.", ["他会骑马，但是我不会。", "他会骑马，我不会骑。", "他会骑马，可是我不会。"]],
+   ["今天一点儿也不热。", "Jīntiān yìdiǎnr yě bú rè.", "Hôm nay chẳng nóng chút nào.", ["今天一点儿都不热。", "今天天气一点儿也不热。", "今天天气一点儿都不热。"]],
+   ["现在是八点一刻。", "Xiànzài shì bā diǎn yí kè.", "Bây giờ là 8 giờ 15 phút.", ["现在八点一刻。", "现在是八点十五分。", "现在八点十五分。"]],
+   ["我的主意跟你的不一样。", "Wǒ de zhǔyi gēn nǐ de bù yíyàng.", "Ý tưởng của tôi khác với của bạn.", ["我的主意和你的不一样。", "我的主意跟你的主意不一样。"]],
+   ["这家宾馆特别漂亮。", "Zhè jiā bīnguǎn tèbié piàoliang.", "Khách sạn này đặc biệt đẹp.", ["这个宾馆特别漂亮。", "这家饭店特别漂亮。"]],
+   ["你还有别的问题吗？", "Nǐ hái yǒu biéde wèntí ma?", "Bạn còn câu hỏi nào khác không?", ["还有别的问题吗？", "你还有没有别的问题？"]],
+   ["你喜欢吃牛肉还是羊肉？", "Nǐ xǐhuan chī niúròu háishi yángròu?", "Bạn thích ăn thịt bò hay thịt cừu?", ["你喜欢牛肉还是羊肉？", "你爱吃牛肉还是羊肉？"]],
+   ["我一定会好好儿学习。", "Wǒ yídìng huì hǎohāor xuéxí.", "Tôi nhất định sẽ học hành chăm chỉ.", ["我一定会好好学习。", "我一定好好学习。", "我一定好好儿学习。", "我一定会好好学习的。"]],
+   ["路上一个人也没有。", "Lùshang yí ge rén yě méiyǒu.", "Trên đường không có một ai.", ["路上一个人都没有。"]],
+   ["这个字跟那个字一样吗？", "Zhège zì gēn nàge zì yíyàng ma?", "Chữ này có giống chữ kia không?", ["这个字和那个字一样吗？", "这个字跟那个一样吗？", "这个字跟那个字一样不一样？"]]
+  ],
+  "tcloze": [
+   ["他家就在_边，每天都能去游泳。", ["海", "马", "羊", "牛"], "Tā jiā jiù zài ___biān, měi tiān dōu néng qù yóuyǒng.", "Nhà anh ấy ở ngay bờ biển, ngày nào cũng có thể đi bơi."],
+   ["现在三点一_，我五点才能下班。", ["刻", "层", "双", "张"], "Xiànzài sān diǎn yí ___, wǒ wǔ diǎn cái néng xiàbān.", "Bây giờ là ba giờ mười lăm, năm giờ tôi mới tan làm được."],
+   ["我不太喜欢这个，有没有_？", ["别的", "特别", "一样", "一定"], "Wǒ bú tài xǐhuan zhège, yǒu méiyǒu ___?", "Tôi không thích cái này lắm, có cái khác không?"],
+   ["这里的_特别多，所以牛奶很便宜。", ["牛", "羊", "马", "鸟"], "Zhèlǐ de ___ tèbié duō, suǒyǐ niúnǎi hěn piányi.", "Ở đây đặc biệt nhiều bò, nên sữa bò rất rẻ."],
+   ["出去旅游的时候，我喜欢住_，每天有人打扫房间。", ["宾馆", "初中", "银行", "花园"], "Chūqu lǚyóu de shíhou, wǒ xǐhuan zhù ___, měi tiān yǒu rén dǎsǎo fángjiān.", "Khi đi du lịch, tôi thích ở khách sạn, ngày nào cũng có người dọn phòng."],
+   ["别着急，你_能找到你的护照。", ["一定", "一样", "特别", "别的"], "Bié zháojí, nǐ ___ néng zhǎodào nǐ de hùzhào.", "Đừng sốt ruột, bạn nhất định sẽ tìm được hộ chiếu của mình."],
+   ["这个女孩儿_会唱歌，大家都很喜欢她。", ["特别", "一样", "满意", "别的"], "Zhège nǚháir ___ huì chàng gē, dàjiā dōu hěn xǐhuan tā.", "Cô bé này hát đặc biệt hay, mọi người đều rất thích cô bé."],
+   ["我今天太累了，一个字_没写。", ["也", "才", "就", "又"], "Wǒ jīntiān tài lèi le, yí ge zì ___ méi xiě.", "Hôm nay tôi mệt quá, không viết được chữ nào."]
+  ]
+ },
+ "2": {
+  "tran": [
+   ["欢迎你们来我家玩儿。", "Huānyíng nǐmen lái wǒ jiā wánr.", "Chào mừng các bạn đến nhà tôi chơi.", ["欢迎你们来我家玩。", "欢迎你们到我家来玩儿。", "欢迎你们到我家玩儿。"]],
+   ["除了跑步，我还喜欢游泳。", "Chúle pǎobù, wǒ hái xǐhuan yóuyǒng.", "Ngoài chạy bộ, tôi còn thích bơi.", ["除了跑步以外，我还喜欢游泳。", "除了跑步，我也喜欢游泳。", "除了跑步以外，我也喜欢游泳。"]],
+   ["你等了多久？", "Nǐ děngle duō jiǔ?", "Bạn đã đợi bao lâu?", ["你等多久了？", "你等了多久了？", "你等了多长时间？"]],
+   ["房间已经打扫干净了。", "Fángjiān yǐjīng dǎsǎo gānjìng le.", "Phòng đã dọn sạch rồi.", ["房间打扫干净了。", "房间已经打扫得很干净了。"]]
+  ],
+  "cloze": [
+   ["我_星期二以外，每天都要上课。", ["除了", "因为", "从", "离"], "Wǒ ___ xīngqī'èr yǐwài, měi tiān dōu yào shàngkè.", "Ngoài thứ Ba ra, ngày nào tôi cũng phải lên lớp."],
+   ["我们的_还没来，我给他打个电话。", ["司机", "相机", "宾馆", "主意"], "Wǒmen de ___ hái méi lái, wǒ gěi tā dǎ ge diànhuà.", "Tài xế của chúng ta vẫn chưa đến, để tôi gọi điện cho anh ấy."],
+   ["教室打扫得很_，老师非常高兴。", ["干净", "满意", "晚点", "好久"], "Jiàoshì dǎsǎo de hěn ___, lǎoshī fēicháng gāoxìng.", "Lớp học được dọn rất sạch, thầy giáo rất vui."],
+   ["外面冷，你_进来喝杯茶吧。", ["先", "才", "又", "挺"], "Wàimiàn lěng, nǐ ___ jìnlai hē bēi chá ba.", "Bên ngoài lạnh, bạn cứ vào uống cốc trà trước đã."]
+  ],
+  "order": [
+   ["他对 宾馆的 环境 非常 满意", "Tā duì|bīnguǎn de|huánjìng|fēicháng|mǎnyì", "。", "Anh ấy rất hài lòng với môi trường của khách sạn."],
+   ["我 一直 没 找到 满意的 工作", "Wǒ|yìzhí|méi|zhǎodào|mǎnyì de|gōngzuò", "。", "Tôi mãi vẫn chưa tìm được công việc ưng ý."],
+   ["咱们 先 吃 点儿 东西 吧", "Zánmen|xiān|chī|diǎnr|dōngxi|ba", "。", "Chúng ta ăn chút gì trước đi."],
+   ["欢迎 你们 来 我们学校 学习", "Huānyíng|nǐmen|lái|wǒmen xuéxiào|xuéxí", "。", "Chào mừng các bạn đến trường chúng tôi học tập."]
+  ],
+  "ttran": [
+   ["妈妈对我的工作很满意。", "Māma duì wǒ de gōngzuò hěn mǎnyì.", "Mẹ rất hài lòng với công việc của tôi.", ["妈妈对我的工作非常满意。", "我妈妈对我的工作很满意。"]],
+   ["我先去洗手，你们吃吧。", "Wǒ xiān qù xǐ shǒu, nǐmen chī ba.", "Tôi đi rửa tay trước, các bạn ăn đi.", ["我先去洗手，你们先吃吧。", "我先去洗洗手，你们吃吧。"]],
+   ["不好意思，让你久等了。", "Bù hǎoyìsi, ràng nǐ jiǔ děng le.", "Xin lỗi, để bạn đợi lâu rồi.", ["对不起，让你久等了。", "不好意思，让您久等了。", "不好意思，让你等了很久。"]],
+   ["去北京的火车晚点了。", "Qù Běijīng de huǒchē wǎndiǎn le.", "Chuyến tàu đi Bắc Kinh bị trễ giờ.", ["到北京的火车晚点了。"]],
+   ["昨天下午一直在下雨。", "Zuótiān xiàwǔ yìzhí zài xià yǔ.", "Chiều hôm qua trời mưa suốt.", ["昨天下午一直下雨。"]],
+   ["除了他，我们都去过北京。", "Chúle tā, wǒmen dōu qùguo Běijīng.", "Ngoài anh ấy ra, chúng tôi đều từng đi Bắc Kinh.", ["除了他以外，我们都去过北京。"]],
+   ["他爸爸是出租车司机。", "Tā bàba shì chūzūchē sījī.", "Bố anh ấy là tài xế taxi.", ["他爸爸是一位出租车司机。", "他爸爸是一个出租车司机。", "他的爸爸是出租车司机。"]],
+   ["杯子洗干净了吗？", "Bēizi xǐ gānjìng le ma?", "Cốc đã rửa sạch chưa?", ["杯子洗干净了没有？", "杯子已经洗干净了吗？", "你洗干净杯子了吗？"]],
+   ["除了茶，你们还有别的饮料吗？", "Chúle chá, nǐmen hái yǒu biéde yǐnliào ma?", "Ngoài trà ra, các bạn còn đồ uống nào khác không?", ["除了茶以外，你们还有别的饮料吗？"]],
+   ["我一点儿也不着急。", "Wǒ yìdiǎnr yě bù zháojí.", "Tôi chẳng sốt ruột chút nào.", ["我一点儿都不着急。"]],
+   ["请您先看一下菜单。", "Qǐng nín xiān kàn yíxià càidān.", "Mời anh xem thực đơn trước.", ["请您先看看菜单。", "请你先看一下菜单。", "请先看一下菜单。", "您先看一下菜单。"]],
+   ["他一直住在这个小区。", "Tā yìzhí zhù zài zhège xiǎoqū.", "Anh ấy vẫn luôn sống ở khu dân cư này.", ["他一直住在这个小区里。", "他一直都住在这个小区。", "他一直在这个小区住。"]],
+   ["飞机晚点了两个小时。", "Fēijī wǎndiǎnle liǎng ge xiǎoshí.", "Máy bay trễ hai tiếng.", ["飞机晚点两个小时。", "飞机晚点两个小时了。", "飞机晚了两个小时。"]],
+   ["你对这个房子满意吗？", "Nǐ duì zhège fángzi mǎnyì ma?", "Bạn có hài lòng với căn nhà này không?", ["这个房子你满意吗？", "你对这房子满意吗？", "你对这个房子满意不满意？"]]
+  ],
+  "tcloze": [
+   ["我已经来了很_了，他怎么还不来？", ["久", "满意", "干净", "先"], "Wǒ yǐjīng láile hěn ___ le, tā zěnme hái bù lái?", "Tôi đến lâu rồi, sao anh ấy vẫn chưa đến?"],
+   ["不好意思，火车_了，我来晚了。", ["晚点", "打扫", "欢迎", "搬家"], "Bù hǎoyìsi, huǒchē ___ le, wǒ lái wǎn le.", "Xin lỗi, tàu bị trễ giờ nên tôi đến muộn."],
+   ["这是我们的新同学，我们_他！", ["欢迎", "满意", "晚点", "准备"], "Zhè shì wǒmen de xīn tóngxué, wǒmen ___ tā!", "Đây là bạn học mới của chúng ta, chúng ta chào mừng bạn ấy!"],
+   ["除了我_，别的人都会骑马。", ["以外", "里面", "外面", "以为"], "Chúle wǒ ___, biéde rén dōu huì qí mǎ.", "Ngoài tôi ra, những người khác đều biết cưỡi ngựa."],
+   ["他对新买的相机很_。", ["满意", "干净", "一样", "年轻"], "Tā duì xīn mǎi de xiàngjī hěn ___.", "Anh ấy rất hài lòng với chiếc máy ảnh mới mua."],
+   ["从上个星期到今天，天气_很冷。", ["一直", "一样", "先", "别的"], "Cóng shàng ge xīngqī dào jīntiān, tiānqì ___ hěn lěng.", "Từ tuần trước đến hôm nay, thời tiết lúc nào cũng rất lạnh."],
+   ["除了看书以外，她_喜欢听歌。", ["还", "都", "就", "才"], "Chúle kàn shū yǐwài, tā ___ xǐhuan tīng gē.", "Ngoài đọc sách ra, cô ấy còn thích nghe nhạc."],
+   ["你的手不_，快去洗洗。", ["干净", "满意", "年轻", "着急"], "Nǐ de shǒu bù ___, kuài qù xǐxi.", "Tay bạn không sạch, mau đi rửa đi."]
+  ]
+ }
+}
