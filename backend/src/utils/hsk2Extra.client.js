@@ -586,7 +586,7 @@ window.hsk2Extra = {
       order: [
         ['这 是 我 买的 电影票', 'zhè|shì|wǒ|mǎi de|diànyǐngpiào', '。'],
         ['你 过来 看 一下', 'nǐ|guòlái|kàn|yíxià', '。'],
-        ['这本书 是 妈妈 给我 的', 'zhè běn shū|shì|māma|gěi wǒ|de', '。']
+        ['这本书是 妈妈 给我 的', 'zhè běn shū shì|māma|gěi wǒ|de', '。']
       ],
       ttran: [
         ['别在这儿说话。', 'Bié zài zhèr shuō huà.', 'Đừng nói chuyện ở đây.'],
@@ -1347,7 +1347,7 @@ window.hsk2Extra = {
       ],
       cloze: [],
       order: [
-        ['孩子们 在 外面 玩 呢', 'háizimen|zài|wàimiàn|wán|ne', '。'],
+        ['孩子们在 外面 玩得 很 高兴', 'háizimen zài|wàimiàn|wán de|hěn|gāoxìng', '。'],
         ['我 正 准备 给你 打电话 呢', 'wǒ|zhèng|zhǔnbèi|gěi nǐ|dǎ diànhuà|ne', '。']
       ],
       ttran: [
@@ -1387,9 +1387,9 @@ window.hsk2Extra = {
         ['今天_冷啊，多穿点儿衣服吧。', ['好', '站', '楼', '地铁'], 'Jīntiān ___ lěng a, duō chuān diǎnr yīfu ba.', 'Hôm nay lạnh quá, mặc thêm áo vào nhé.']
       ],
       order: [
-        ['我们 坐 两站 地铁 就 到了', 'wǒmen|zuò|liǎng zhàn|dìtiě|jiù|dào le', '。'],
-        ['他 从小 就 喜欢 画画', 'tā|cóngxiǎo|jiù|xǐhuan|huà huà', '。'],
-        ['弟弟 跑步 跑得 比我 快', 'dìdi|pǎobù|pǎo de|bǐ wǒ|kuài', '。']
+        ['我们坐 两站 地铁 就 到了', 'wǒmen zuò|liǎng zhàn|dìtiě|jiù|dào le', '。'],
+        ['他从小 就 喜欢 画画', 'tā cóngxiǎo|jiù|xǐhuan|huà huà', '。'],
+        ['弟弟 跑步 跑得比我 快 多了', 'dìdi|pǎobù|pǎo de bǐ wǒ|kuài|duō le', '。']
       ],
       ttran: [
         ['地铁站离这儿很近。', 'Dìtiězhàn lí zhèr hěn jìn.', 'Ga tàu điện ngầm rất gần đây.'],
@@ -1430,7 +1430,7 @@ window.hsk2Extra = {
         ['桌子_有一本书。', ['上面', '希望', '新年', '洗手间'], 'Zhuōzi ___ yǒu yì běn shū.', 'Trên bàn có một quyển sách.']
       ],
       order: [
-        ['我 希望 你 天天 快乐', 'wǒ|xīwàng|nǐ|tiāntiān|kuàilè', '。'],
+        ['我希望 你 天天 都 快乐', 'wǒ xīwàng|nǐ|tiāntiān|dōu|kuàilè', '。'],
         ['他 比我 多 买了 两本', 'tā|bǐ wǒ|duō|mǎi le|liǎng běn', '。']
       ],
       ttran: [
@@ -1471,8 +1471,8 @@ window.hsk2Extra = {
       ],
       order: [
         ['请你 告诉 我 你的名字', 'qǐng nǐ|gàosu|wǒ|nǐ de míngzi', '。'],
-        ['他 今天 可能 不来 上课', 'tā|jīntiān|kěnéng|bù lái|shàngkè', '。'],
-        ['这件衣服 我是 上网 买 的', 'zhè jiàn yīfu|wǒ shì|shàngwǎng|mǎi|de', '。']
+        ['他今天 可能 不来 上课 了', 'tā jīntiān|kěnéng|bù lái|shàngkè|le', '。'],
+        ['我们班 没有 人 喜欢 上网', 'wǒmen bān|méiyǒu|rén|xǐhuan|shàngwǎng', '。']
       ],
       ttran: [
         ['明天可能会下雪。', 'Míngtiān kěnéng huì xià xuě.', 'Ngày mai có thể sẽ có tuyết.'],
@@ -1519,7 +1519,7 @@ window.hsk2Extra = {
         ['你过年回家吗？', 'Nǐ guònián huí jiā ma?', 'Tết bạn có về nhà không?'],
         ['他站在我旁边。', 'Tā zhàn zài wǒ pángbiān.', 'Anh ấy đứng bên cạnh tôi.'],
         ['这位是王医生。', 'Zhè wèi shì Wáng yīshēng.', 'Vị này là bác sĩ Vương.'],
-        ['桌子上放着一本书。', 'Zhuōzi shang fàng zhe yì běn shū.', 'Trên bàn có đặt một quyển sách.'],
+        ['门上写着两个字。', 'Mén shang xiě zhe liǎng ge zì.', 'Trên cửa có viết hai chữ.'],
         ['前面那个人是谁？', 'Qiánmiàn nàge rén shì shéi?', 'Người phía trước kia là ai?'],
         ['一个人吃饭没意思。', 'Yí ge rén chī fàn méi yìsi.', 'Ăn cơm một mình chán lắm.'],
         ['我们快过去吧。', 'Wǒmen kuài guòqu ba.', 'Chúng ta mau qua đó đi.'],
@@ -1551,9 +1551,9 @@ window.hsk2Extra = {
         ['我们学校有两个老师都_王。', ['姓', '跳舞', '眼睛', '房子'], 'Wǒmen xuéxiào yǒu liǎng ge lǎoshī dōu ___ Wáng.', 'Trường tôi có hai giáo viên đều họ Vương.']
       ],
       order: [
-        ['那个 小孩儿 正在 楼上 跳舞', 'nàge|xiǎoháir|zhèngzài|lóushàng|tiàowǔ', '。'],
+        ['那个 小孩儿 跳舞 跳得 非常 好', 'nàge|xiǎoháir|tiàowǔ|tiào de|fēicháng|hǎo', '。'],
         ['他 买的 房子 离公司 很近', 'tā|mǎi de|fángzi|lí gōngsī|hěn jìn', '。'],
-        ['她 的 眼睛 又大 又漂亮', 'tā|de|yǎnjing|yòu dà|yòu piàoliang', '。']
+        ['那个穿着 红裙子 的 女孩儿 姓王', 'nàge chuān zhe|hóng qúnzi|de|nǚháir|xìng Wáng', '。']
       ],
       ttran: [
         ['你的眼睛真大。', 'Nǐ de yǎnjing zhēn dà.', 'Mắt bạn to thật.'],
@@ -1572,7 +1572,7 @@ window.hsk2Extra = {
       tcloze: [
         ['你看，那个_穿着红裙子，真好看。', ['女孩儿', '房子', '眼睛', '跳舞'], 'Nǐ kàn, nàge ___ chuān zhe hóng qúnzi, zhēn hǎokàn.', 'Bạn xem, cô bé kia mặc váy đỏ, xinh thật.'],
         ['我的_不太好，看不见前面的字。', ['眼睛', '房子', '女孩儿', '跳舞'], 'Wǒ de ___ bú tài hǎo, kàn bu jiàn qiánmiàn de zì.', 'Mắt tôi không tốt lắm, không nhìn thấy chữ ở phía trước.'],
-        ['他们家换了一个大_，有五个房间。', ['房子', '眼睛', '小孩儿', '跳舞'], 'Tāmen jiā huàn le yí ge dà ___, yǒu wǔ ge fángjiān.', 'Nhà họ đổi sang một căn nhà lớn, có năm phòng.'],
+        ['他们家买了一个大_，有五个房间。', ['房子', '眼睛', '小孩儿', '跳舞'], 'Tāmen jiā mǎi le yí ge dà ___, yǒu wǔ ge fángjiān.', 'Nhà họ mua một căn nhà lớn, có năm phòng.'],
         ['我妹妹从小就学_，现在跳得非常好。', ['跳舞', '姓', '眼睛', '房子'], 'Wǒ mèimei cóngxiǎo jiù xué ___, xiànzài tiào de fēicháng hǎo.', 'Em gái tôi học nhảy từ nhỏ, bây giờ nhảy cực kỳ đẹp.'],
         ['您好，我_李，是新来的老师。', ['姓', '跳舞', '房子', '眼睛'], 'Nín hǎo, wǒ ___ Lǐ, shì xīn lái de lǎoshī.', 'Chào ngài, tôi họ Lý, là giáo viên mới đến.'],
         ['这个_太小了，还不会说话。', ['小孩儿', '房子', '眼睛', '跳舞'], 'Zhège ___ tài xiǎo le, hái bú huì shuō huà.', 'Đứa bé này nhỏ quá, còn chưa biết nói.'],
@@ -1593,7 +1593,7 @@ window.hsk2Extra = {
       cloze: [],
       order: [
         ['你 可以 再说 一次 吗', 'nǐ|kěyǐ|zài shuō|yí cì|ma', '？'],
-        ['他 是 我的 高中 老师', 'tā|shì|wǒ de|gāozhōng|lǎoshī', '。']
+        ['他是 我的 高中 老师', 'tā shì|wǒ de|gāozhōng|lǎoshī', '。']
       ],
       ttran: [
         ['我想出国学习。', 'Wǒ xiǎng chūguó xuéxí.', 'Tôi muốn ra nước ngoài học.'],
@@ -1632,9 +1632,9 @@ window.hsk2Extra = {
         ['明天我要去_送一个朋友，她要回国了。', ['机场', '机票', '好像', '飞'], 'Míngtiān wǒ yào qù ___ sòng yí ge péngyou, tā yào huí guó le.', 'Ngày mai tôi sẽ ra sân bay tiễn một người bạn, cô ấy sắp về nước.']
       ],
       order: [
-        ['我 已经 买好 去北京的 机票 了', 'wǒ|yǐjīng|mǎi hǎo|qù Běijīng de|jīpiào|le', '。'],
-        ['我 好像 在哪儿 见过 她', 'wǒ|hǎoxiàng|zài nǎr|jiàn guo|tā', '。'],
-        ['我们 有 两年 没 见面 了', 'wǒmen|yǒu|liǎng nián|méi|jiànmiàn|le', '。']
+        ['小鸟从 前面 飞 过来了', 'xiǎoniǎo cóng|qiánmiàn|fēi|guòlai le', '。'],
+        ['孩子好像 不想 吃 那个 蛋糕', 'háizi hǎoxiàng|bù xiǎng|chī|nàge|dàngāo', '。'],
+        ['我们有 两年 没 见面 了', 'wǒmen yǒu|liǎng nián|méi|jiànmiàn|le', '。']
       ],
       ttran: [
         ['机票比火车票贵。', 'Jīpiào bǐ huǒchēpiào guì.', 'Vé máy bay đắt hơn vé tàu hoả.'],
