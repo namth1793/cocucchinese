@@ -16,7 +16,9 @@ router.get('/writer.js', (req, res) => {
 });
 
 // Bộ thủ và cách nhớ của từng chữ (data/hanziNotes.json): { 电: ['日', 'rì', 'bộ Nhật', 'mặt trời', 'Phần khung là 日…', [nét của bộ thủ]] }.
-const NOTES = require('../data/hanziNotes.json');
+// Chữ của bài HSK 3 nằm cùng câu soạn của từng bài (data/hsk3/<bài>.json).
+const NOTES = [require('../data/hanziNotes.json'), ...Object.values(require('../utils/hsk3Form').LESSONS)]
+  .reduce((all, x) => ({ rad: { ...x.rad, ...all.rad }, chars: { ...x.chars, ...all.chars } }), { rad: {}, chars: {} });
 function noteOf(c) {
   const [rad, how, strokes] = NOTES.chars[c] || [];
   return rad ? [rad, NOTES.rad[rad][0], `bộ ${NOTES.rad[rad][1]}`, NOTES.rad[rad][2], how, strokes] : undefined;

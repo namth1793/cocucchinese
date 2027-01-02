@@ -3,7 +3,7 @@
  * nút hiện đáp án, A− A+. Câu lấy từ window.__hskDeck (hsk2Practice.client.js); không ghi điểm, không đụng bài học sinh đang làm. */
 (function () {
   /* global S, PART:writable, CL, playKey, speak, stopAudio, render:writable */
-  var tabs = document.getElementById('partbar');
+  var tabs = window.__h3 ? window.__h3.bar() : document.getElementById('partbar'); // bài HSK 3: thanh Phần 1 / Phần 2 chỉ nằm trên trang lúc mở Luyện tập, Kiểm tra
   if (window.__hskTeach || !window.__hskDeck || !tabs) return;
   window.__hskTeach = true;
   var css = document.createElement('style');
@@ -66,7 +66,7 @@
     } else if (id === 'order') {
       q.pick = q.pick || [];
       var chip = function (i) { return '<button type="button" data-p="' + i + '" ' + (shown ? 'disabled' : '') + '>' + esc(q.parts[i][0]) + '</button>'; };
-      h = '<div class="tc-tk tc-pick">' + (q.pick.map(chip).join('') || '<span>Bấm các từ theo đúng thứ tự</span>') + '</div><div class="tc-tk">'
+      h = (q.vi ? '<div class="tc-ts hint">' + esc(q.vi) + '</div>' : '') + '<div class="tc-tk tc-pick">' + (q.pick.map(chip).join('') || '<span>Bấm các từ theo đúng thứ tự</span>') + '</div><div class="tc-tk">'
         + q.parts.map(function (x, i) { return q.pick.indexOf(i) < 0 ? chip(i) : ''; }).join('') + '</div>'
         + (shown ? '<div class="tc-ta">' + (q.ok === true ? '✓ Đúng!' : 'Đáp án:') + '<b>' + esc(q.ans) + '</b><div class="tc-tp">' + esc(q.py) + '</div></div>' : q.ok === false ? '<div class="tc-ta">✗ Chưa đúng, xếp lại nhé.</div>' : '');
     } else {
