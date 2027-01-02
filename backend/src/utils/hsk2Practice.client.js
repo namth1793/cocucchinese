@@ -4,9 +4,10 @@
  * Mỗi bài luyện tập đúng 50 câu (xem SIZE); dạng nào của phần đang học thiếu câu thì lấy thêm câu ở phần kia của chính bài đó.
  * Câu hỏi và cách chấm từng câu vẫn là của file. Điểm tính theo lần trả lời đầu tiên của mỗi câu.
  * dropVideo.js đổi nút và lệnh vẽ của file để gọi __hskFlow (mục Luyện tập) và __hskSkills (kết quả Kiểm tra).
- * Chỗ đang làm được ghi lại theo từng phần của bài: thoát ra vào lại thì làm tiếp từ dạng đang dở. */
+ * Thoát ra vào lại thì làm tiếp đúng câu đang dở: ghi "hạt giống" trộn câu và từng nút đã bấm, lúc mở lại dựng đúng
+ * các câu đó rồi bấm lại lặng lẽ (không tiếng, không cộng điểm lần nữa). */
 (function () {
-  /* global S, PART, LV:writable, LEVELS, OLDL, CL, tcjk, shuffle, listenItems:writable, newTrans:writable, newType:writable, quizPool:writable, tr:writable, tp, qz, store, render:writable, rec:writable, go, stopAudio, vLis, vCloze, vTrans, vOrder, vMatch */
+  /* global S, PART, LV:writable, LEVELS, OLDL, CL, tcjk, shuffle, soundOn:writable, speak:writable, toast:writable, listenItems:writable, newTrans:writable, newType:writable, quizPool:writable, tr:writable, tp, qz, store, render:writable, rec:writable, go, stopAudio, vLis, vCloze, vTrans, vOrder, vMatch */
   var view = document.getElementById('view');
   if (!view || window.__hskFlow || !/^HSK360 · HSK 2|HSK 2 · Bài \d+ · /.test(document.title)) return;
   try { if (typeof SUBS === 'undefined' || SUBS.practice[0][0] !== 'flow') return; } catch (e) { return; } // eslint-disable-line no-undef
@@ -21,7 +22,7 @@
     { id: 'match', name: 'Ghép từ', skill: 'Đọc', draw: function () { vMatch(); } }
   ];
   var SIZE = { lis: 15, cloze: 8, tf: 15, order: 6, match: 6 }; // Nghe 15, Dịch 15, Đọc 20
-  var TEST = { lis: 2, read: 4, type: 1, tran: 3 }; // Kiểm tra 10 câu mỗi phần: Nghe 3, Dịch 3, Đọc 4
+  var TEST = { lis: 5, read: 10, type: 5, tran: 10 }; // Kiểm tra mỗi kỹ năng 10 câu: nghe = 5 chọn + 5 gõ lại
   var step = function (id) { return STEPS.filter(function (s) { return s.id === id; })[0]; };
   var all = function () { return STEPS.map(function (s) { return s.id; }); };
 
@@ -93,6 +94,7 @@
     try { LV = LEVELS[4]; more = pool0(); } finally { LV = now; }
     var part = function (list, lis) { return list.filter(function (q) { return (q.k === 'l') === lis; }); };
     var same = function (q) { return q.tag + (q.au || q.stem) + q.ans; };
+    // Khuôn chỉ lấy 10 câu trong danh sách này: xem vQuiz ở dropVideo.js.
     return fill(part(own, true), part(more, true), TEST.lis, same).concat(fill(part(own, false), part(more, false), TEST.read, same));
   };
   var type0 = newType;
@@ -105,10 +107,47 @@
       .filter(function (x) { return used.indexOf(x.c) < 0; }).slice(0, TEST.tran);
   };
 
-  // ---- trạng thái: { todo: [các dạng còn phải làm], res: { dạng: [đúng, tổng] } }
+  // ---- trạng thái: { todo: [các dạng còn phải làm], res: { dạng: [đúng, tổng] }, và của dạng đang mở: seed, log: [nút đã bấm], typed: {ô: chữ} }
   var flow = null;
   var key = '';
   var run = {}; // lần làm dạng đang mở: { retry, first: {câu: đúng/sai}, asked, bad: {chữ ghép sai} }
+  var replaying = false;
+  var KEEP = ['n', 'c', 'i', 'k', 'r', 'clr', 'chk', 'l', 'rr']; // thuộc tính data-* nhận ra nút trả lời
+  function begin() { flow.seed = Math.floor(Math.random() * 4294967296) || 1; flow.log = []; flow.typed = {}; }
+  function seeded(seed, fn) {
+    var random = Math.random;
+    var x = seed;
+    Math.random = function () { // mulberry32
+      x = (x + 0x6D2B79F5) | 0;
+      var t = Math.imul(x ^ (x >>> 15), 1 | x);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    try { fn(); } finally { Math.random = random; }
+  }
+  /** Bấm lại các nút đã bấm và điền lại chữ đã gõ của dạng đang mở. */
+  function replay(id) {
+    var old = [soundOn, speak, toast, Element.prototype.scrollIntoView];
+    var none = function () {};
+    replaying = true;
+    soundOn = false; speak = toast = Element.prototype.scrollIntoView = none; // eslint-disable-line no-global-assign
+    try {
+      flow.log.every(function (q) {
+        var b = view.querySelector(q);
+        if (b) b.click();
+        return !!b;
+      });
+      Object.keys(flow.typed).forEach(function (k) { var x = document.getElementById(k); if (x) x.value = flow.typed[k]; });
+    } finally {
+      soundOn = old[0]; speak = old[1]; toast = old[2]; Element.prototype.scrollIntoView = old[3]; // eslint-disable-line no-global-assign
+      replaying = false;
+    }
+    // Đưa tới câu đầu tiên chưa làm.
+    var left = [].filter.call(view.querySelectorAll('.q'), function (q, i) {
+      return id === 'order' ? run.first[i] === undefined : id === 'tf' ? !q.querySelector('.tin').value : !q.querySelector('.chip2.ok,.chip2.bad');
+    })[0];
+    if (left) left.scrollIntoView({ block: 'center' });
+  }
   function load() {
     var k = 'flow' + PART;
     if (flow && key === k) return;
@@ -116,6 +155,7 @@
     flow = store(k);
     var ok = flow && Array.isArray(flow.todo) && flow.res && flow.todo.every(step);
     if (!ok) flow = { todo: all(), res: {} };
+    if (!flow.seed || !Array.isArray(flow.log) || !flow.typed) begin();
   }
   var save = function () { store(key, flow); };
   var here = function () { return S.main === 'practice'; };
@@ -168,14 +208,15 @@
     if (id === 'tf' && !flow.res.tf && typed()) { document.getElementById('rchk').click(); return; }
     if (!flow.res[id]) { var c = count(id); flow.res[id] = [c.r, c.t]; }
     flow.todo.shift();
+    begin();
     save();
     open(true);
   }
 
   function start(ids) {
     ids.forEach(function (id) { delete flow.res[id]; });
-    if (ids.indexOf('tf') >= 0) tr = null;
     flow.todo = ids;
+    begin();
     save();
     open();
   }
@@ -187,18 +228,18 @@
     view.onclick = null;
     view.onkeydown = null;
     // Dạng đã làm hết mà chưa bấm "Làm tiếp" thì coi như đã qua.
-    while (flow.todo.length && flow.res[flow.todo[0]]) { flow.todo.shift(); fresh = true; save(); }
+    while (flow.todo.length && flow.res[flow.todo[0]]) { flow.todo.shift(); begin(); fresh = true; save(); }
     var id = flow.todo[0];
     if (!id) { finish(fresh); sync(); window.scrollTo({ top: 0 }); return; }
     var at = all().indexOf(id);
     top.innerHTML = '<span>Dạng ' + (at + 1) + '/' + STEPS.length + ' · Kỹ năng ' + step(id).skill + '</span><div>'
       + STEPS.map(function (s, i) { return '<i class="' + (i === at ? 'on' : flow.res[s.id] ? 'ok' : '') + '"></i>'; }).join('') + '</div>';
     end.innerHTML = '<button type="button" class="btn2 alt"></button>';
-    if (id === 'tf' && tr && tr.done) tr = null;
-    LV = content(id);
-    step(id).draw();
-    sync();
+    if (id === 'tf') tr = null;
+    seeded(flow.seed, function () { LV = content(id); step(id).draw(); });
     window.scrollTo({ top: 0 });
+    if (flow.log.length || Object.keys(flow.typed).length) replay(id);
+    sync();
   }
 
   var num = function (x) { return String(Math.round(x * 2) / 2).replace('.', ','); };
@@ -254,8 +295,12 @@
     var b = here() && flow && flow.todo.length && e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
     if (b.hasAttribute('data-next') || b.parentNode === end) { e.stopPropagation(); next(); return; }
+    if (b.id === 'again' || b.id === 'rnew') { e.stopPropagation(); delete flow.res[flow.todo[0]]; begin(); save(); open(); return; }
+    if (!replaying && !flow.res[flow.todo[0]] && view.contains(b)) {
+      var q = KEEP.filter(function (k) { return b.dataset[k] !== undefined; }).map(function (k) { return '[data-' + k + '=' + JSON.stringify(b.dataset[k]) + ']'; }).join('');
+      if (q) { flow.log.push('button' + q); save(); }
+    }
     if (b.hasAttribute('data-retry')) run.retry = true;
-    else if (b.id === 'again' || b.id === 'rnew') { run = { first: {}, bad: {} }; delete flow.res[flow.todo[0]]; }
     else if (b.dataset.chk !== undefined) run.asked = b.dataset.chk;
     else if (b.dataset.rr !== undefined) {
       var sel = view.querySelector('.mb.sel');
@@ -264,8 +309,15 @@
   }, true);
   var rec0 = rec;
   rec = function (tag, ok) { // eslint-disable-line no-global-assign
-    rec0.apply(this, arguments);
+    if (!replaying) rec0.apply(this, arguments);
     if (tag === 'Trật tự câu' && here() && run.first && run.asked !== undefined && run.first[run.asked] === undefined) run.first[run.asked] = ok;
   };
+  document.addEventListener('input', function (e) {
+    if (!here() || !flow || flow.todo[0] !== 'tf' || !/^ri\d+$/.test(e.target.id)) return;
+    flow.typed[e.target.id] = e.target.value;
+    save();
+  }, true);
+  /** resume.client.js báo trang web: thoát ra vào lại vẫn còn bài luyện tập. */
+  window.__hskKept = function () { return here() && !!flow && flow.todo.length > 0 && (flow.log.length > 0 || Object.keys(flow.typed).length > 0); };
   new MutationObserver(sync).observe(view, { childList: true, subtree: true });
 }());

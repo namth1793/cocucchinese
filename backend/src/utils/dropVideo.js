@@ -101,6 +101,11 @@ const PAIRS = [
   ['Nghe và gõ lại (10 câu)', 'Nghe và gõ lại (${tp.A.length} câu)'],
   ['Dịch sang tiếng Trung (5 câu)', 'Dịch sang tiếng Trung (${tp.B.length} câu)'],
   ['CÂU ${i+11}', 'CÂU ${i+1+tp.A.length}'],
+  ['const pool=pick(quizPool(),10);', 'const pool=window.__hskFlow?shuffle(quizPool()):pick(quizPool(),10);'],
+  // Sắp xếp câu: sai 2 lần thì cho xem đáp án.
+  ['const P=shuffle(LV.ORDER);', 'const P=shuffle(LV.ORDER),miss=P.map(()=>0);'],
+  ['const ok=got===P[i][1];', 'const ok=got===P[i][1];if(!ok)miss[i]++;'],
+  ["'✗ Chưa đúng, thử lại nhé.'", "(miss[i]>1?`✗ Chưa đúng. Đáp án: <span class=\"hz\" style=\"font-size:1.3rem\">${q[1]}</span><br><span class=\"py\">${q[2]}</span>`:'✗ Chưa đúng, thử lại nhé.')"],
   // Điểm cao nhất tính cả bài Kiểm tra; ghi tên mới vì số cũ là của bài 10 câu trắc nghiệm.
   ["const best=store('best'),N=", "const best=store('bestAll'),N="],
   ['<b>${best}/${N}</b>', '<b>${best}</b>'],
