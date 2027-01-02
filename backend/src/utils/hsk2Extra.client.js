@@ -359,6 +359,38 @@ window.hsk2Extra = {
       { word: ['动', 'dòng', 'động, cử động'],
         cloze: ['别_，我在给你洗头呢。', ['动', '疼', '慢', '药'], 'Bié ___, wǒ zài gěi nǐ xǐ tóu ne.', 'Đừng cử động, tôi đang gội đầu cho bạn mà.'],
         tran: ['我不想动。', 'Wǒ bù xiǎng dòng.', 'Tôi không muốn cử động.'] }
+    ],
+    12: [
+      { word: ['事情', 'shìqing', 'việc, sự việc'],
+        cloze: ['你有什么_就给我打电话。', ['事情', '外面', '地铁', '小时候'], 'Nǐ yǒu shénme ___ jiù gěi wǒ dǎ diànhuà.', 'Bạn có việc gì thì gọi điện cho tôi.'],
+        tran: ['今天的事情太多了。', 'Jīntiān de shìqing tài duō le.', 'Hôm nay nhiều việc quá.'] },
+      { word: ['地铁', 'dìtiě', 'tàu điện ngầm'],
+        cloze: ['坐_去医院很快。', ['地铁', '外面', '事情', '小时候'], 'Zuò ___ qù yīyuàn hěn kuài.', 'Đi tàu điện ngầm đến bệnh viện rất nhanh.'],
+        tran: ['你是坐地铁来的吗？', 'Nǐ shì zuò dìtiě lái de ma?', 'Bạn đến bằng tàu điện ngầm à?'] },
+      { word: ['外面', 'wàimiàn', 'bên ngoài'],
+        cloze: ['_很冷，你多穿点儿衣服。', ['外面', '事情', '地铁', '从小'], '___ hěn lěng, nǐ duō chuān diǎnr yīfu.', 'Bên ngoài rất lạnh, bạn mặc thêm áo vào.'],
+        tran: ['外面有很多人。', 'Wàimiàn yǒu hěn duō rén.', 'Bên ngoài có rất nhiều người.'] },
+      { word: ['楼', 'lóu', 'toà nhà; tầng lầu'],
+        cloze: ['我家在二_，不高。', ['楼', '站', '事情', '晴'], 'Wǒ jiā zài èr ___, bù gāo.', 'Nhà tôi ở tầng hai, không cao.'],
+        tran: ['妈妈在楼下等我。', 'Māma zài lóuxià děng wǒ.', 'Mẹ đợi tôi ở dưới nhà.'] },
+      { word: ['正', 'zhèng', 'đang'],
+        cloze: ['他们_看电视呢。', ['正', '晴', '阴', '楼'], 'Tāmen ___ kàn diànshì ne.', 'Họ đang xem tivi.'],
+        tran: ['我正学习呢。', 'Wǒ zhèng xuéxí ne.', 'Tôi đang học.'] },
+      { word: ['站', 'zhàn', 'trạm, ga'],
+        cloze: ['我们在下一_下车。', ['站', '楼', '晴', '事情'], 'Wǒmen zài xià yí ___ xià chē.', 'Chúng ta xuống xe ở trạm tiếp theo.'],
+        tran: ['地铁站远吗？', 'Dìtiězhàn yuǎn ma?', 'Ga tàu điện ngầm có xa không?'] },
+      { word: ['晴', 'qíng', 'nắng ráo, quang đãng'],
+        cloze: ['昨天下雨，今天天_了。', ['晴', '正', '楼', '站'], 'Zuótiān xià yǔ, jīntiān tiān ___ le.', 'Hôm qua mưa, hôm nay trời nắng rồi.'],
+        tran: ['明天是晴天。', 'Míngtiān shì qíngtiān.', 'Ngày mai trời nắng.'] },
+      { word: ['小时候', 'xiǎoshíhou', 'hồi nhỏ'],
+        cloze: ['我_很喜欢吃蛋糕。', ['小时候', '地铁', '外面', '事情'], 'Wǒ ___ hěn xǐhuan chī dàngāo.', 'Hồi nhỏ tôi rất thích ăn bánh kem.'],
+        tran: ['你小时候住在哪儿？', 'Nǐ xiǎoshíhou zhù zài nǎr?', 'Hồi nhỏ bạn sống ở đâu?'] },
+      { word: ['阴', 'yīn', 'âm u, nhiều mây'],
+        cloze: ['今天天很_，可能要下雪。', ['阴', '正', '楼', '站'], 'Jīntiān tiān hěn ___, kěnéng yào xià xuě.', 'Hôm nay trời rất âm u, có lẽ sắp có tuyết.'],
+        tran: ['今天是阴天。', 'Jīntiān shì yīntiān.', 'Hôm nay trời âm u.'] },
+      { word: ['从小', 'cóngxiǎo', 'từ nhỏ'],
+        cloze: ['她_就喜欢唱歌。', ['从小', '外面', '地铁', '事情'], 'Tā ___ jiù xǐhuan chàng gē.', 'Từ nhỏ cô ấy đã thích ca hát.'],
+        tran: ['我从小就喜欢运动。', 'Wǒ cóngxiǎo jiù xǐhuan yùndòng.', 'Từ nhỏ tôi đã thích thể thao.'] }
     ]
   },
   1: {
@@ -1320,6 +1352,89 @@ window.hsk2Extra = {
         ['这一_是北京大学，我们下车吧。', ['站', '楼', '从小', '好'], 'Zhè yí ___ shì Běijīng Dàxué, wǒmen xià chē ba.', 'Trạm này là Đại học Bắc Kinh, chúng ta xuống xe thôi.'],
         ['我_在北京上学，中文说得不错。', ['从小', '站', '楼', '地铁'], 'Wǒ ___ zài Běijīng shàng xué, Zhōngwén shuō de búcuò.', 'Từ nhỏ tôi đã đi học ở Bắc Kinh, nói tiếng Trung khá tốt.'],
         ['坐_比坐公交车快多了。', ['地铁', '楼', '小时候', '从小'], 'Zuò ___ bǐ zuò gōngjiāochē kuài duō le.', 'Đi tàu điện ngầm nhanh hơn đi xe buýt nhiều.']
+      ]
+    }
+  },
+  13: {
+    1: {
+      tran: [
+        ['新年快乐！', 'Xīnnián kuàilè!', 'Chúc mừng năm mới!'],
+        ['谁教你们中文？', 'Shéi jiāo nǐmen Zhōngwén?', 'Ai dạy các bạn tiếng Trung?'],
+        ['洗手间在哪儿？', 'Xǐshǒujiān zài nǎr?', 'Nhà vệ sinh ở đâu?']
+      ],
+      cloze: [
+        ['桌子_有一本书。', ['上面', '希望', '新年', '洗手间'], 'Zhuōzi ___ yǒu yì běn shū.', 'Trên bàn có một quyển sách.']
+      ],
+      order: [
+        ['我 希望 你 天天 快乐', 'wǒ|xīwàng|nǐ|tiāntiān|kuàilè', '。'],
+        ['他 比我 多 买了 两本', 'tā|bǐ wǒ|duō|mǎi le|liǎng běn', '。']
+      ],
+      ttran: [
+        ['这些花很漂亮。', 'Zhèxiē huā hěn piàoliang.', 'Những bông hoa này rất đẹp.'],
+        ['房间里面有人吗？', 'Fángjiān lǐmiàn yǒu rén ma?', 'Trong phòng có người không?'],
+        ['我希望明天不下雨。', 'Wǒ xīwàng míngtiān bú xià yǔ.', 'Tôi hy vọng ngày mai không mưa.'],
+        ['手机在桌子上面。', 'Shǒujī zài zhuōzi shàngmiàn.', 'Điện thoại ở trên bàn.'],
+        ['我送给妈妈一些花。', 'Wǒ sòng gěi māma yìxiē huā.', 'Tôi tặng mẹ một ít hoa.'],
+        ['他教我游泳。', 'Tā jiāo wǒ yóuyǒng.', 'Anh ấy dạy tôi bơi.'],
+        ['我去一下洗手间。', 'Wǒ qù yíxià xǐshǒujiān.', 'Tôi đi vệ sinh một lát.'],
+        ['新年你回家吗？', 'Xīnnián nǐ huí jiā ma?', 'Năm mới bạn có về nhà không?'],
+        ['这个字有几笔？', 'Zhège zì yǒu jǐ bǐ?', 'Chữ này có mấy nét?'],
+        ['杯子里面没有水。', 'Bēizi lǐmiàn méiyǒu shuǐ.', 'Trong cốc không có nước.'],
+        ['我希望你喜欢这个礼物。', 'Wǒ xīwàng nǐ xǐhuan zhège lǐwù.', 'Tôi hy vọng bạn thích món quà này.'],
+        ['今天比昨天多了两个人。', 'Jīntiān bǐ zuótiān duō le liǎng ge rén.', 'Hôm nay nhiều hơn hôm qua hai người.']
+      ],
+      tcloze: [
+        ['_到了，我要回家看爸爸妈妈。', ['新年', '希望', '里面', '洗手间'], '___ dào le, wǒ yào huí jiā kàn bàba māma.', 'Năm mới đến rồi, tôi sẽ về nhà thăm bố mẹ.'],
+        ['妈妈在_我做饭。', ['教', '花', '笔', '希望'], 'Māma zài ___ wǒ zuò fàn.', 'Mẹ đang dạy tôi nấu ăn.'],
+        ['今天是妈妈的生日，我买了一些_送给她。', ['花', '笔', '教', '新年'], 'Jīntiān shì māma de shēngrì, wǒ mǎi le yìxiē ___ sòng gěi tā.', 'Hôm nay là sinh nhật mẹ, tôi mua một ít hoa tặng mẹ.'],
+        ['我_你能来我家玩儿。', ['希望', '新年', '里面', '洗手间'], 'Wǒ ___ nǐ néng lái wǒ jiā wánr.', 'Tôi hy vọng bạn có thể đến nhà tôi chơi.'],
+        ['你的手机在桌子_，你没看见吗？', ['上面', '新年', '希望', '教'], 'Nǐ de shǒujī zài zhuōzi ___, nǐ méi kànjiàn ma?', 'Điện thoại của bạn ở trên bàn, bạn không nhìn thấy à?'],
+        ['请等一下，我去_洗洗手。', ['洗手间', '新年', '希望', '教'], 'Qǐng děng yíxià, wǒ qù ___ xǐxi shǒu.', 'Xin đợi một chút, tôi vào nhà vệ sinh rửa tay.'],
+        ['外面太冷了，我们去商场_吧。', ['里面', '希望', '新年', '笔'], 'Wàimiàn tài lěng le, wǒmen qù shāngchǎng ___ ba.', 'Bên ngoài lạnh quá, chúng ta vào trong trung tâm thương mại đi.'],
+        ['“大”字比“人”字多一_。', ['笔', '花', '里面', '教'], '“Dà” zì bǐ “rén” zì duō yì ___.', 'Chữ “大” nhiều hơn chữ “人” một nét.']
+      ]
+    },
+    2: {
+      tran: [
+        ['他可能不来了。', 'Tā kěnéng bù lái le.', 'Có lẽ anh ấy không đến nữa.'],
+        ['你告诉他了吗？', 'Nǐ gàosu tā le ma?', 'Bạn nói cho anh ấy biết chưa?'],
+        ['我们班有二十个人。', 'Wǒmen bān yǒu èrshí ge rén.', 'Lớp tôi có hai mươi người.']
+      ],
+      cloze: [
+        ['弟弟每天晚上都_看电影。', ['上网', '告诉', '可能', '那样'], 'Dìdi měi tiān wǎnshang dōu ___ kàn diànyǐng.', 'Em trai tối nào cũng lên mạng xem phim.'],
+        ['别_做，老师会不高兴的。', ['那样', '上网', '可能', '班'], 'Bié ___ zuò, lǎoshī huì bù gāoxìng de.', 'Đừng làm như vậy, giáo viên sẽ không vui đâu.'],
+        ['你是哪个_的学生？', ['班', '可能', '那样', '上网'], 'Nǐ shì nǎge ___ de xuésheng?', 'Bạn là học sinh lớp nào?']
+      ],
+      order: [
+        ['请你 告诉 我 你的名字', 'qǐng nǐ|gàosu|wǒ|nǐ de míngzi', '。'],
+        ['他 今天 可能 不来 上课', 'tā|jīntiān|kěnéng|bù lái|shàngkè', '。'],
+        ['这件衣服 我是 上网 买 的', 'zhè jiàn yīfu|wǒ shì|shàngwǎng|mǎi|de', '。']
+      ],
+      ttran: [
+        ['明天可能会下雪。', 'Míngtiān kěnéng huì xià xuě.', 'Ngày mai có thể sẽ có tuyết.'],
+        ['你常常上网吗？', 'Nǐ chángcháng shàngwǎng ma?', 'Bạn có thường lên mạng không?'],
+        ['我告诉你一件事。', 'Wǒ gàosu nǐ yí jiàn shì.', 'Tôi nói cho bạn biết một chuyện.'],
+        ['你们班有多少人？', 'Nǐmen bān yǒu duōshao rén?', 'Lớp các bạn có bao nhiêu người?'],
+        ['这件衣服没那么贵。', 'Zhè jiàn yīfu méi nàme guì.', 'Cái áo này không đắt đến thế.'],
+        ['别告诉妈妈。', 'Bié gàosu māma.', 'Đừng nói cho mẹ biết.'],
+        ['他可能生病了。', 'Tā kěnéng shēngbìng le.', 'Có lẽ anh ấy bị ốm rồi.'],
+        ['他是我们班的同学。', 'Tā shì wǒmen bān de tóngxué.', 'Anh ấy là bạn học lớp tôi.'],
+        ['我不喜欢那样做。', 'Wǒ bù xǐhuan nàyàng zuò.', 'Tôi không thích làm như vậy.'],
+        ['这个本子是在哪儿买的？', 'Zhège běnzi shì zài nǎr mǎi de?', 'Quyển vở này mua ở đâu?'],
+        ['孩子不能上网太长时间。', 'Háizi bù néng shàngwǎng tài cháng shíjiān.', 'Trẻ con không được lên mạng quá lâu.'],
+        ['他没告诉我他的名字。', 'Tā méi gàosu wǒ tā de míngzi.', 'Anh ấy không nói cho tôi biết tên của anh ấy.']
+      ],
+      tcloze: [
+        ['外面正下大雨呢，他_不来了。', ['可能', '告诉', '上网', '那样'], 'Wàimiàn zhèng xià dàyǔ ne, tā ___ bù lái le.', 'Bên ngoài đang mưa to, có lẽ anh ấy không đến nữa.'],
+        ['我房间里不能_，我去咖啡店学习吧。', ['上网', '告诉', '那样', '可能'], 'Wǒ fángjiān li bù néng ___, wǒ qù kāfēidiàn xuéxí ba.', 'Phòng tôi không vào mạng được, tôi ra quán cà phê học vậy.'],
+        ['你别_说，她会生气的。', ['那样', '上网', '可能', '班'], 'Nǐ bié ___ shuō, tā huì shēngqì de.', 'Bạn đừng nói như vậy, cô ấy sẽ giận đấy.'],
+        ['医生_我，这个药一天吃两次。', ['告诉', '可能', '上网', '那样'], 'Yīshēng ___ wǒ, zhège yào yì tiān chī liǎng cì.', 'Bác sĩ nói với tôi, thuốc này một ngày uống hai lần.'],
+        ['我们_的中文老师是北京人。', ['班', '可能', '那样', '上网'], 'Wǒmen ___ de Zhōngwén lǎoshī shì Běijīng rén.', 'Giáo viên tiếng Trung của lớp tôi là người Bắc Kinh.'],
+        ['今天路上车很多，我_会晚到一会儿。', ['可能', '告诉', '那样', '班'], 'Jīntiān lùshang chē hěn duō, wǒ ___ huì wǎn dào yíhuìr.', 'Hôm nay trên đường nhiều xe, có thể tôi sẽ đến muộn một lát.'],
+        ['我不知道他住哪儿，他没_我。', ['告诉', '可能', '上网', '班'], 'Wǒ bù zhīdào tā zhù nǎr, tā méi ___ wǒ.', 'Tôi không biết anh ấy sống ở đâu, anh ấy không nói cho tôi biết.'],
+        ['你不能_跟妈妈说话，快说对不起。', ['那样', '告诉', '班', '上网'], 'Nǐ bù néng ___ gēn māma shuō huà, kuài shuō duìbuqǐ.', 'Con không được nói chuyện với mẹ như vậy, mau xin lỗi đi.'],
+        ['我和她是一个_的，每天一起上课。', ['班', '可能', '那样', '告诉'], 'Wǒ hé tā shì yí ge ___ de, měi tiān yìqǐ shàngkè.', 'Tôi và cô ấy học cùng một lớp, ngày nào cũng lên lớp cùng nhau.'],
+        ['他每天都_买东西。', ['上网', '告诉', '那样', '班'], 'Tā měi tiān dōu ___ mǎi dōngxi.', 'Ngày nào anh ấy cũng lên mạng mua đồ.']
       ]
     }
   }

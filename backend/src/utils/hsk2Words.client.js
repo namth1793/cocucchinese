@@ -3,7 +3,7 @@
  * bộ thủ và cách nhớ; cuối cùng là nút "Tự viết" mở ô cho học viên viết theo từng nét.
  * Dữ liệu: backend/src/data/hanziNotes.json qua /api/hanzi-data. Thêm bài mới: soạn chữ của bài đó rồi thêm số bài vào READY. */
 (function () {
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
   var no = (/HSK 2 · Bài (\d+) · .*Bài học tương tác/.exec(document.title) || [])[1];
   var view = document.getElementById('view');
   if (!view || READY.indexOf(+no) < 0 || !document.getElementById('vids') || !window.IntersectionObserver || window.__hskHanzi) return;

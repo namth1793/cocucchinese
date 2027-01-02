@@ -100,7 +100,10 @@
     "目": ["mù", "Mục", "mắt"],
     "身": ["shēn", "Thân", "thân mình"],
     "小": ["xiǎo", "Tiểu", "nhỏ"],
-    "阜": ["fù", "Phụ", "gò đất"]
+    "阜": ["fù", "Phụ", "gò đất"],
+    "斤": ["jīn", "Cân", "cái rìu"],
+    "干": ["gān", "Can", "khô"],
+    "里": ["lǐ", "Lý", "dặm, làng xóm"]
   },
   "chars": {
     "就": ["尢", "Trái là 京 (kinh đô), phải là 尤. Đến kinh đô là thấy ngay “chính là” đây.", [8, 9, 10, 11]],
@@ -303,6 +306,16 @@
     "楼": ["木", "Trái là 木 (gỗ), phải là 娄: dựng gỗ chồng nhiều tầng thành toà lầu."],
     "正": ["止", "Trên là nét ngang 一 như vạch đích, dưới là 止 (dừng lại): dừng đúng vạch là ngay thẳng, chính giữa."],
     "铁": ["钅", "Trái là 钅 (kim loại), phải là 失: kim loại hay bị gỉ mất đi là sắt."],
-    "阴": ["阜", "Trái là 阝 (gò đất, viết gọn của 阜), phải là 月 (mặt trăng): chỉ có trăng, không có nắng là âm u."]
+    "阴": ["阜", "Trái là 阝 (gò đất, viết gọn của 阜), phải là 月 (mặt trăng): chỉ có trăng, không có nắng là âm u."],
+    "可": ["口", "Ngoài là 丁, trong là 口 (miệng): miệng nói “được”, có thể."],
+    "告": ["口", "Trên giống 牛 (bò) cụt chân, dưới là 口 (miệng): dùng miệng báo cho biết."],
+    "希": ["巾", "Trên là hai nét bắt chéo, dưới là 巾 (khăn): cầm khăn vẫy, mong người về.", [4, 5, 6]],
+    "年": ["干", "Nét phẩy đầu như bông lúa cúi xuống: lúa chín một mùa là hết một năm."],
+    "新": ["斤", "Trái là 亲 (người thân), phải là 斤 (cái rìu): chặt gỗ làm đồ mới."],
+    "望": ["月", "Trên là 亡 và 月 (mặt trăng), dưới là 王: ngẩng nhìn trăng mà mong ngóng."],
+    "班": ["王", "Hai bên đều là 王, ở giữa như một vạch chia: chia học sinh thành các lớp."],
+    "能": ["月", "Trái có 厶 và 月, phải là hai chữ 匕 chồng nhau: có đủ sức thì làm được."],
+    "诉": ["讠", "Trái là 讠 (lời nói), phải là 斥: nói ra cho người khác nghe."],
+    "里": ["里", "Trên là 田 (ruộng), dưới là 土 (đất): làng nằm bên trong ruộng đất."]
   }
 }
