@@ -98,7 +98,9 @@
     "覀": ["yà", "Á", "che đậy"],
     "疒": ["nè", "Nạch", "bệnh tật"],
     "目": ["mù", "Mục", "mắt"],
-    "身": ["shēn", "Thân", "thân mình"]
+    "身": ["shēn", "Thân", "thân mình"],
+    "小": ["xiǎo", "Tiểu", "nhỏ"],
+    "阜": ["fù", "Phụ", "gò đất"]
   },
   "chars": {
     "就": ["尢", "Trái là 京 (kinh đô), phải là 尤. Đến kinh đô là thấy ngay “chính là” đây.", [8, 9, 10, 11]],
@@ -294,6 +296,13 @@
     "药": ["艹", "Trên là 艹 (cỏ), dưới là 约: cây cỏ chữa bệnh là thuốc."],
     "身": ["身", "Hình người mang bụng bầu nhìn nghiêng: thân mình."],
     "体": ["亻", "Trái là 亻 (người), phải là 本 (gốc): cái gốc của con người là cơ thể."],
-    "最": ["曰", "Trên là 曰, dưới là 取 (lấy): lấy được cái đứng đầu là nhất.", [0, 1, 2, 3]]
+    "最": ["曰", "Trên là 曰, dưới là 取 (lấy): lấy được cái đứng đầu là nhất.", [0, 1, 2, 3]],
+    "候": ["亻", "Trái là 亻 (người), giữa có một nét sổ như cây gậy: người đứng chờ thời điểm đến."],
+    "小": ["小", "Nét sổ móc ở giữa, hai bên là hai chấm nhỏ: nhỏ bé."],
+    "晴": ["日", "Trái là 日 (mặt trời), phải là 青 (xanh): mặt trời trên nền trời xanh là nắng ráo."],
+    "楼": ["木", "Trái là 木 (gỗ), phải là 娄: dựng gỗ chồng nhiều tầng thành toà lầu."],
+    "正": ["止", "Trên là nét ngang 一 như vạch đích, dưới là 止 (dừng lại): dừng đúng vạch là ngay thẳng, chính giữa."],
+    "铁": ["钅", "Trái là 钅 (kim loại), phải là 失: kim loại hay bị gỉ mất đi là sắt."],
+    "阴": ["阜", "Trái là 阝 (gò đất, viết gọn của 阜), phải là 月 (mặt trăng): chỉ có trăng, không có nắng là âm u."]
   }
 }

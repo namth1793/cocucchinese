@@ -327,6 +327,38 @@ window.hsk2Extra = {
       { word: ['本子', 'běnzi', 'quyển vở'],
         cloze: ['老师让我们买一个新_。', ['本子', '门', '词', '题'], 'Lǎoshī ràng wǒmen mǎi yí gè xīn ___.', 'Giáo viên bảo chúng tôi mua một quyển vở mới.'],
         tran: ['我的本子在哪儿？', 'Wǒ de běnzi zài nǎr?', 'Vở của tôi ở đâu?'] }
+    ],
+    11: [
+      { word: ['头', 'tóu', 'đầu'],
+        cloze: ['我的_很疼，不想吃饭。', ['头', '药', '路上', '最'], 'Wǒ de ___ hěn téng, bù xiǎng chī fàn.', 'Đầu tôi rất đau, không muốn ăn cơm.'],
+        tran: ['你洗头了吗？', 'Nǐ xǐ tóu le ma?', 'Bạn gội đầu chưa?'] },
+      { word: ['身体', 'shēntǐ', 'cơ thể, sức khoẻ'],
+        cloze: ['奶奶_不太好，经常生病。', ['身体', '药', '路上', '最'], 'Nǎinai ___ bú tài hǎo, jīngcháng shēngbìng.', 'Sức khoẻ của bà không tốt lắm, hay bị ốm.'],
+        tran: ['你爸爸身体好吗？', 'Nǐ bàba shēntǐ hǎo ma?', 'Bố bạn có khoẻ không?'] },
+      { word: ['经常', 'jīngcháng', 'thường xuyên, hay'],
+        cloze: ['我们_一起打篮球。', ['经常', '疼', '慢', '最'], 'Wǒmen ___ yìqǐ dǎ lánqiú.', 'Chúng tôi thường xuyên cùng chơi bóng rổ.'],
+        tran: ['你经常运动吗？', 'Nǐ jīngcháng yùndòng ma?', 'Bạn có thường xuyên tập thể dục không?'] },
+      { word: ['药', 'yào', 'thuốc'],
+        cloze: ['你头疼，吃点儿_吧。', ['药', '路上', '时', '身体'], 'Nǐ tóu téng, chī diǎnr ___ ba.', 'Bạn đau đầu, uống ít thuốc đi.'],
+        tran: ['这是什么药？', 'Zhè shì shénme yào?', 'Đây là thuốc gì?'] },
+      { word: ['慢', 'màn', 'chậm'],
+        cloze: ['你说得太快了，_一点儿。', ['慢', '疼', '最', '经常'], 'Nǐ shuō de tài kuài le, ___ yìdiǎnr.', 'Bạn nói nhanh quá, chậm một chút.'],
+        tran: ['他吃饭很慢。', 'Tā chī fàn hěn màn.', 'Anh ấy ăn cơm rất chậm.'] },
+      { word: ['最', 'zuì', 'nhất'],
+        cloze: ['我们家妈妈_忙。', ['最', '药', '时', '头'], 'Wǒmen jiā māma ___ máng.', 'Nhà tôi mẹ bận nhất.'],
+        tran: ['你最喜欢哪个？', 'Nǐ zuì xǐhuan nǎge?', 'Bạn thích cái nào nhất?'] },
+      { word: ['路上', 'lùshang', 'trên đường, dọc đường'],
+        cloze: ['回家的_，他买了一个蛋糕。', ['路上', '身体', '药', '头'], 'Huí jiā de ___, tā mǎi le yí gè dàngāo.', 'Trên đường về nhà, anh ấy mua một cái bánh kem.'],
+        tran: ['路上人不多。', 'Lùshang rén bù duō.', 'Trên đường không đông người.'] },
+      { word: ['药店', 'yàodiàn', 'hiệu thuốc, nhà thuốc'],
+        cloze: ['请问，_在哪儿？我想买药。', ['药店', '身体', '路上', '最'], 'Qǐngwèn, ___ zài nǎr? Wǒ xiǎng mǎi yào.', 'Xin hỏi, hiệu thuốc ở đâu? Tôi muốn mua thuốc.'],
+        tran: ['药店还没开门。', 'Yàodiàn hái méi kāi mén.', 'Hiệu thuốc vẫn chưa mở cửa.'] },
+      { word: ['疼', 'téng', 'đau'],
+        cloze: ['医生，我的手很_。', ['疼', '慢', '药', '最'], 'Yīshēng, wǒ de shǒu hěn ___.', 'Bác sĩ ơi, tay tôi rất đau.'],
+        tran: ['你哪儿疼？', 'Nǐ nǎr téng?', 'Bạn đau ở đâu?'] },
+      { word: ['动', 'dòng', 'động, cử động'],
+        cloze: ['别_，我在给你洗头呢。', ['动', '疼', '慢', '药'], 'Bié ___, wǒ zài gěi nǐ xǐ tóu ne.', 'Đừng cử động, tôi đang gội đầu cho bạn mà.'],
+        tran: ['我不想动。', 'Wǒ bù xiǎng dòng.', 'Tôi không muốn cử động.'] }
     ]
   },
   1: {
@@ -1207,6 +1239,87 @@ window.hsk2Extra = {
         ['学校旁边有一家_，可以买药。', ['药店', '身体', '时', '最'], 'Xuéxiào pángbiān yǒu yì jiā ___, kěyǐ mǎi yào.', 'Bên cạnh trường có một hiệu thuốc, có thể mua thuốc.'],
         ['他今天_不太好，在家休息。', ['身体', '药店', '时', '最'], 'Tā jīntiān ___ bú tài hǎo, zài jiā xiūxi.', 'Hôm nay anh ấy không được khoẻ, ở nhà nghỉ ngơi.'],
         ['我下班_，外边已经下雨了。', ['时', '最', '药', '进'], 'Wǒ xiàbān ___, wàibian yǐjīng xià yǔ le.', 'Lúc tôi tan làm, bên ngoài đã mưa rồi.']
+      ]
+    }
+  },
+  12: {
+    1: {
+      tran: [
+        ['今天是晴天。', 'Jīntiān shì qíngtiān.', 'Hôm nay trời nắng.'],
+        ['我正吃饭呢。', 'Wǒ zhèng chī fàn ne.', 'Tôi đang ăn cơm.'],
+        ['外面很冷。', 'Wàimiàn hěn lěng.', 'Bên ngoài rất lạnh.']
+      ],
+      cloze: [],
+      order: [
+        ['孩子们 在 外面 玩 呢', 'háizimen|zài|wàimiàn|wán|ne', '。'],
+        ['我 正 准备 给你 打电话 呢', 'wǒ|zhèng|zhǔnbèi|gěi nǐ|dǎ diànhuà|ne', '。']
+      ],
+      ttran: [
+        ['明天是阴天。', 'Míngtiān shì yīntiān.', 'Ngày mai trời âm u.'],
+        ['他在外面等你。', 'Tā zài wàimiàn děng nǐ.', 'Anh ấy đợi bạn ở bên ngoài.'],
+        ['今天比昨天冷多了。', 'Jīntiān bǐ zuótiān lěng duō le.', 'Hôm nay lạnh hơn hôm qua nhiều.'],
+        ['我有很多事情要做。', 'Wǒ yǒu hěn duō shìqing yào zuò.', 'Tôi có rất nhiều việc phải làm.'],
+        ['今天天晴了。', 'Jīntiān tiān qíng le.', 'Hôm nay trời nắng rồi.'],
+        ['我们正上课呢。', 'Wǒmen zhèng shàngkè ne.', 'Chúng tôi đang trong giờ học.'],
+        ['外面下雪了。', 'Wàimiàn xià xuě le.', 'Bên ngoài tuyết rơi rồi.'],
+        ['这个比那个贵多了。', 'Zhège bǐ nàge guì duō le.', 'Cái này đắt hơn cái kia nhiều.'],
+        ['你找我有什么事情？', 'Nǐ zhǎo wǒ yǒu shénme shìqing?', 'Bạn tìm tôi có việc gì?'],
+        ['妈妈正做饭呢。', 'Māma zhèng zuò fàn ne.', 'Mẹ đang nấu cơm.'],
+        ['我们去外面走走吧。', 'Wǒmen qù wàimiàn zǒuzou ba.', 'Chúng ta ra ngoài đi dạo đi.'],
+        ['今天是晴天还是阴天？', 'Jīntiān shì qíngtiān háishi yīntiān?', 'Hôm nay trời nắng hay âm u?']
+      ],
+      tcloze: [
+        ['你吃吧，我还有一些_要做。', ['事情', '外面', '阴', '晴'], 'Nǐ chī ba, wǒ hái yǒu yìxiē ___ yào zuò.', 'Bạn ăn đi, tôi còn một ít việc phải làm.'],
+        ['老师_上课呢，你等一会儿吧。', ['正', '晴', '阴', '外面'], 'Lǎoshī ___ shàngkè ne, nǐ děng yíhuìr ba.', 'Giáo viên đang dạy học, bạn đợi một lát nhé.'],
+        ['明天不是晴天，是_天。', ['阴', '正', '外面', '事情'], 'Míngtiān bú shì qíngtiān, shì ___tiān.', 'Ngày mai không nắng, trời âm u.'],
+        ['雨不下了，天_了。', ['晴', '正', '外面', '事情'], 'Yǔ bú xià le, tiān ___ le.', 'Mưa tạnh rồi, trời nắng rồi.'],
+        ['房间里太热了，我们去_坐吧。', ['外面', '事情', '正', '阴'], 'Fángjiān li tài rè le, wǒmen qù ___ zuò ba.', 'Trong phòng nóng quá, chúng ta ra ngoài ngồi đi.'],
+        ['我_想给你打电话呢，你就来了。', ['正', '晴', '阴', '外面'], 'Wǒ ___ xiǎng gěi nǐ dǎ diànhuà ne, nǐ jiù lái le.', 'Tôi đang định gọi điện cho bạn thì bạn đến.'],
+        ['工作上的_，明天再说吧。', ['事情', '外面', '晴', '正'], 'Gōngzuò shang de ___, míngtiān zài shuō ba.', 'Chuyện công việc, ngày mai hãy nói nhé.'],
+        ['_在下雨，你别出去了。', ['外面', '事情', '晴', '阴'], '___ zài xià yǔ, nǐ bié chūqù le.', 'Bên ngoài đang mưa, bạn đừng ra ngoài nữa.']
+      ]
+    },
+    2: {
+      tran: [
+        ['我坐地铁上班。', 'Wǒ zuò dìtiě shàngbān.', 'Tôi đi làm bằng tàu điện ngầm.'],
+        ['他家在三楼。', 'Tā jiā zài sān lóu.', 'Nhà anh ấy ở tầng ba.'],
+        ['你小时候喜欢什么？', 'Nǐ xiǎoshíhou xǐhuan shénme?', 'Hồi nhỏ bạn thích gì?']
+      ],
+      cloze: [
+        ['地铁_就在商场旁边。', ['站', '楼', '好', '从小'], 'Dìtiě___ jiù zài shāngchǎng pángbiān.', 'Ga tàu điện ngầm ở ngay bên cạnh trung tâm thương mại.'],
+        ['我_住在北京。', ['小时候', '地铁', '站', '楼'], 'Wǒ ___ zhù zài Běijīng.', 'Hồi nhỏ tôi sống ở Bắc Kinh.'],
+        ['今天_冷啊，多穿点儿衣服吧。', ['好', '站', '楼', '地铁'], 'Jīntiān ___ lěng a, duō chuān diǎnr yīfu ba.', 'Hôm nay lạnh quá, mặc thêm áo vào nhé.']
+      ],
+      order: [
+        ['我们 坐 两站 地铁 就 到了', 'wǒmen|zuò|liǎng zhàn|dìtiě|jiù|dào le', '。'],
+        ['他 从小 就 喜欢 画画', 'tā|cóngxiǎo|jiù|xǐhuan|huà huà', '。'],
+        ['弟弟 跑步 跑得 比我 快', 'dìdi|pǎobù|pǎo de|bǐ wǒ|kuài', '。']
+      ],
+      ttran: [
+        ['地铁站离这儿很近。', 'Dìtiězhàn lí zhèr hěn jìn.', 'Ga tàu điện ngầm rất gần đây.'],
+        ['我从小就爱看书。', 'Wǒ cóngxiǎo jiù ài kàn shū.', 'Từ nhỏ tôi đã thích đọc sách.'],
+        ['你住几楼？', 'Nǐ zhù jǐ lóu?', 'Bạn sống ở tầng mấy?'],
+        ['坐地铁比打车便宜。', 'Zuò dìtiě bǐ dǎchē piányi.', 'Đi tàu điện ngầm rẻ hơn bắt taxi.'],
+        ['我们在楼下见。', 'Wǒmen zài lóuxià jiàn.', 'Chúng ta gặp nhau ở dưới nhà.'],
+        ['他小时候不爱吃鱼。', 'Tā xiǎoshíhou bú ài chī yú.', 'Hồi nhỏ anh ấy không thích ăn cá.'],
+        ['今天好热啊！', 'Jīntiān hǎo rè a!', 'Hôm nay nóng quá!'],
+        ['下一站是哪儿？', 'Xià yí zhàn shì nǎr?', 'Trạm tiếp theo là trạm nào?'],
+        ['他中文说得比我好。', 'Tā Zhōngwén shuō de bǐ wǒ hǎo.', 'Anh ấy nói tiếng Trung giỏi hơn tôi.'],
+        ['我小时候住在爷爷家。', 'Wǒ xiǎoshíhou zhù zài yéye jiā.', 'Hồi nhỏ tôi sống ở nhà ông.'],
+        ['这个楼很高。', 'Zhège lóu hěn gāo.', 'Toà nhà này rất cao.'],
+        ['地铁来了。', 'Dìtiě lái le.', 'Tàu điện ngầm đến rồi.']
+      ],
+      tcloze: [
+        ['我们坐_去吧，路上车太多了。', ['地铁', '楼', '站', '小时候'], 'Wǒmen zuò ___ qù ba, lùshang chē tài duō le.', 'Chúng ta đi tàu điện ngầm đi, trên đường nhiều xe quá.'],
+        ['老师的房间在五_。', ['楼', '站', '地铁', '从小'], 'Lǎoshī de fángjiān zài wǔ ___.', 'Phòng của giáo viên ở tầng năm.'],
+        ['我_就跟爸爸学游泳，现在游得很好。', ['从小', '站', '楼', '地铁'], 'Wǒ ___ jiù gēn bàba xué yóuyǒng, xiànzài yóu de hěn hǎo.', 'Từ nhỏ tôi đã học bơi với bố, bây giờ bơi rất giỏi.'],
+        ['再坐三_就到医院了。', ['站', '楼', '从小', '好'], 'Zài zuò sān ___ jiù dào yīyuàn le.', 'Đi thêm ba trạm nữa là đến bệnh viện.'],
+        ['你看，那家商场人_多啊！', ['好', '站', '楼', '从小'], 'Nǐ kàn, nà jiā shāngchǎng rén ___ duō a!', 'Bạn xem, trung tâm thương mại kia đông người quá!'],
+        ['爸爸说他_家里没有电视。', ['小时候', '地铁', '站', '楼'], 'Bàba shuō tā ___ jiā li méiyǒu diànshì.', 'Bố nói hồi nhỏ nhà bố không có tivi.'],
+        ['你在_下等我，我一会儿就下去。', ['楼', '好', '地铁', '从小'], 'Nǐ zài ___xià děng wǒ, wǒ yíhuìr jiù xiàqù.', 'Bạn đợi tôi ở dưới nhà, lát nữa tôi xuống ngay.'],
+        ['这一_是北京大学，我们下车吧。', ['站', '楼', '从小', '好'], 'Zhè yí ___ shì Běijīng Dàxué, wǒmen xià chē ba.', 'Trạm này là Đại học Bắc Kinh, chúng ta xuống xe thôi.'],
+        ['我_在北京上学，中文说得不错。', ['从小', '站', '楼', '地铁'], 'Wǒ ___ zài Běijīng shàng xué, Zhōngwén shuō de búcuò.', 'Từ nhỏ tôi đã đi học ở Bắc Kinh, nói tiếng Trung khá tốt.'],
+        ['坐_比坐公交车快多了。', ['地铁', '楼', '小时候', '从小'], 'Zuò ___ bǐ zuò gōngjiāochē kuài duō le.', 'Đi tàu điện ngầm nhanh hơn đi xe buýt nhiều.']
       ]
     }
   }

@@ -8,8 +8,8 @@ require('../src/utils/hsk2Extra.client.js');
 const X = global.window.hsk2Extra;
 const han = (s) => s.replace(/[^\u4e00-\u9fff]/g, '');
 const filled = (c) => han(c[0].replace('_', c[1][0]));
-const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
-const old = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((b) => X.old[b]);
+const parts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap((b) => [1, 2].map((p) => [`bài ${b} phần ${p}`, X[b][p]]));
+const old = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap((b) => X.old[b]);
 const clozes = parts.flatMap(([, o]) => o.cloze.concat(o.tcloze)).concat(old.map((o) => o.cloze));
 const trans = parts.flatMap(([, o]) => o.tran.concat(o.ttran)).concat(old.map((o) => o.tran));
 
@@ -34,7 +34,7 @@ test('câu ôn có đúng từ cần ôn', () => {
 test('đủ câu mới cho 2 đề Kiểm tra (trừ câu quen và câu ôn)', () => {
   parts.forEach(([name, o], i) => {
     assert.ok(o.ttran.length >= (i < 2 ? 14 : 12), name);
-    assert.ok(o.tcloze.length >= (i < 6 ? (i < 6 ? (i < 6 ? [7, 8, 7, 10, 8, 9][i] : i % 2 ? 10 : 8) : i % 2 ? 10 : 8) : i % 2 ? 10 : 8), name);
+    assert.ok(o.tcloze.length >= (i < 6 ? (i < 6 ? (i < 6 ? (i < 6 ? [7, 8, 7, 10, 8, 9][i] : i % 2 ? 10 : 8) : i % 2 ? 10 : 8) : i % 2 ? 10 : 8) : i % 2 ? 10 : 8), name);
   });
 });
 test('cách dịch khác nhưng đúng vẫn được tính đúng', () => {
